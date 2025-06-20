@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21d1ff9b_34e2304f",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1868,
+      "author": {
+        "id": 1526357
+      },
+      "writtenOn": "2025-06-20T01:10:51Z",
+      "side": 1,
+      "message": "Thought: I should probably add helpers that can be used in generic contexts for CONSTRUCTOR so that ConstructRustWrappingType doesn\u0027t need to declare them each time.",
+      "revId": "c5331211e428d9820abd10608f1b4759e495d5ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
