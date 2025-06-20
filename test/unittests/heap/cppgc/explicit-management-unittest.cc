@@ -4,6 +4,7 @@
 
 #include "include/cppgc/explicit-management.h"
 
+#include "include/cppgc/dynamically-sized-garbage-collected-mixin.h"
 #include "include/cppgc/garbage-collected.h"
 #include "src/heap/cppgc/globals.h"
 #include "src/heap/cppgc/heap-base.h"
@@ -39,16 +40,21 @@ class ExplicitManagementTest : public testing::TestWithHeap {
 
 namespace {
 
-class DynamicallySized final : public GarbageCollected<DynamicallySized> {
+class DynamicallySized final
+    : public GarbageCollected<DynamicallySized>,
+      public DynamicallySizedGarbageCollectedMixin<DynamicallySized, uint8_t> {
  public:
-  void Trace(Visitor*) const {}
+  void Trace(Visitor*) const { USE(non_empty_object_); }
+
+ private:
+  int non_empty_object_ = 0;
 };
 
 }  // namespace
 
 TEST_F(ExplicitManagementTest, FreeRegularObjectToLAB) {
-  auto* o =
-      MakeGarbageCollected<DynamicallySized>(GetHeap()->GetAllocationHandle());
+  auto* o = MakeGarbageCollected<DynamicallySized>(
+      GetHeap()->GetAllocationHandle(), DynamicallySized::kNoElements);
   const auto& space = NormalPageSpace::From(BasePage::FromPayload(o)->space());
   const auto& lab = space.linear_allocation_buffer();
   auto& header = HeapObjectHeader::FromObject(o);
@@ -67,8 +73,8 @@ TEST_F(ExplicitManagementTest, FreeRegularObjectToLAB) {
 }
 
 TEST_F(ExplicitManagementTest, FreeRegularObjectToFreeList) {
-  auto* o =
-      MakeGarbageCollected<DynamicallySized>(GetHeap()->GetAllocationHandle());
+  auto* o = MakeGarbageCollected<DynamicallySized>(
+      GetHeap()->GetAllocationHandle(), DynamicallySized::kNoElements);
   const auto& space = NormalPageSpace::From(BasePage::FromPayload(o)->space());
   const auto& lab = space.linear_allocation_buffer();
   auto& header = HeapObjectHeader::FromObject(o);
@@ -86,8 +92,7 @@ TEST_F(ExplicitManagementTest, FreeRegularObjectToFreeList) {
 
 TEST_F(ExplicitManagementTest, FreeLargeObject) {
   auto* o = MakeGarbageCollected<DynamicallySized>(
-      GetHeap()->GetAllocationHandle(),
-      AdditionalBytes(kLargeObjectSizeThreshold));
+      GetHeap()->GetAllocationHandle(), kLargeObjectSizeThreshold);
   const auto* page = BasePage::FromPayload(o);
   auto& heap = page->heap();
   ASSERT_TRUE(page->is_large());
@@ -102,8 +107,8 @@ TEST_F(ExplicitManagementTest, FreeLargeObject) {
 
 TEST_F(ExplicitManagementTest, FreeBailsOutDuringGC) {
   const size_t snapshot_before = AllocatedObjectSize();
-  auto* o =
-      MakeGarbageCollected<DynamicallySized>(GetHeap()->GetAllocationHandle());
+  auto* o = MakeGarbageCollected<DynamicallySized>(
+      GetHeap()->GetAllocationHandle(), DynamicallySized::kNoElements);
   auto& heap = BasePage::FromPayload(o)->heap();
   heap.SetInAtomicPauseForTesting(true);
   const size_t allocated_size_before = AllocatedObjectSize();
@@ -116,17 +121,17 @@ TEST_F(ExplicitManagementTest, FreeBailsOutDuringGC) {
 }
 
 TEST_F(ExplicitManagementTest, GrowAtLAB) {
-  auto* o =
-      MakeGarbageCollected<DynamicallySized>(GetHeap()->GetAllocationHandle());
+  auto* o = MakeGarbageCollected<DynamicallySized>(
+      GetHeap()->GetAllocationHandle(), DynamicallySized::kNoElements);
   auto& header = HeapObjectHeader::FromObject(o);
   ASSERT_TRUE(!header.IsLargeObject());
   constexpr size_t size_of_o = sizeof(DynamicallySized);
-  constexpr size_t kFirstDelta = 8;
-  EXPECT_TRUE(subtle::Resize(*o, AdditionalBytes(kFirstDelta)));
+  constexpr size_t kFirstDelta = 9;
+  EXPECT_TRUE(subtle::Resize(*o, kFirstDelta));
   EXPECT_EQ(RoundUp<kAllocationGranularity>(size_of_o + kFirstDelta),
             header.ObjectSize());
-  constexpr size_t kSecondDelta = 9;
-  EXPECT_TRUE(subtle::Resize(*o, AdditionalBytes(kSecondDelta)));
+  constexpr size_t kSecondDelta = 10;
+  EXPECT_TRUE(subtle::Resize(*o, kSecondDelta));
   EXPECT_EQ(RoundUp<kAllocationGranularity>(size_of_o + kSecondDelta),
             header.ObjectSize());
   // Second round didn't actually grow object because alignment restrictions
@@ -134,36 +139,35 @@ TEST_F(ExplicitManagementTest, GrowAtLAB) {
   EXPECT_EQ(RoundUp<kAllocationGranularity>(size_of_o + kFirstDelta),
             RoundUp<kAllocationGranularity>(size_of_o + kSecondDelta));
   constexpr size_t kThirdDelta = 16;
-  EXPECT_TRUE(subtle::Resize(*o, AdditionalBytes(kThirdDelta)));
+  EXPECT_TRUE(subtle::Resize(*o, kThirdDelta));
   EXPECT_EQ(RoundUp<kAllocationGranularity>(size_of_o + kThirdDelta),
             header.ObjectSize());
 }
 
 TEST_F(ExplicitManagementTest, GrowShrinkAtLAB) {
-  auto* o =
-      MakeGarbageCollected<DynamicallySized>(GetHeap()->GetAllocationHandle());
+  auto* o = MakeGarbageCollected<DynamicallySized>(
+      GetHeap()->GetAllocationHandle(), DynamicallySized::kNoElements);
   auto& header = HeapObjectHeader::FromObject(o);
   ASSERT_TRUE(!header.IsLargeObject());
   constexpr size_t size_of_o = sizeof(DynamicallySized);
   constexpr size_t kDelta = 27;
-  EXPECT_TRUE(subtle::Resize(*o, AdditionalBytes(kDelta)));
+  EXPECT_TRUE(subtle::Resize(*o, kDelta));
   EXPECT_EQ(RoundUp<kAllocationGranularity>(size_of_o + kDelta),
             header.ObjectSize());
-  EXPECT_TRUE(subtle::Resize(*o, AdditionalBytes(0)));
+  EXPECT_TRUE(subtle::Resize(*o, DynamicallySized::kNoElements));
   EXPECT_EQ(RoundUp<kAllocationGranularity>(size_of_o), header.ObjectSize());
 }
 
 TEST_F(ExplicitManagementTest, ShrinkFreeList) {
   auto* o = MakeGarbageCollected<DynamicallySized>(
-      GetHeap()->GetAllocationHandle(),
-      AdditionalBytes(ObjectAllocator::kSmallestSpaceSize));
+      GetHeap()->GetAllocationHandle(), ObjectAllocator::kSmallestSpaceSize);
   const auto& space = NormalPageSpace::From(BasePage::FromPayload(o)->space());
   // Force returning to free list by removing the LAB.
   ResetLinearAllocationBuffers();
   auto& header = HeapObjectHeader::FromObject(o);
   ASSERT_TRUE(!header.IsLargeObject());
   constexpr size_t size_of_o = sizeof(DynamicallySized);
-  EXPECT_TRUE(subtle::Resize(*o, AdditionalBytes(0)));
+  EXPECT_TRUE(subtle::Resize(*o, DynamicallySized::kNoElements));
   EXPECT_EQ(RoundUp<kAllocationGranularity>(size_of_o), header.ObjectSize());
   EXPECT_TRUE(space.free_list().ContainsForTesting(
       {header.ObjectEnd(), ObjectAllocator::kSmallestSpaceSize}));
@@ -172,16 +176,16 @@ TEST_F(ExplicitManagementTest, ShrinkFreeList) {
 TEST_F(ExplicitManagementTest, ShrinkFreeListBailoutAvoidFragmentation) {
   auto* o = MakeGarbageCollected<DynamicallySized>(
       GetHeap()->GetAllocationHandle(),
-      AdditionalBytes(ObjectAllocator::kSmallestSpaceSize - 1));
+      ObjectAllocator::kSmallestSpaceSize / 2);
   const auto& space = NormalPageSpace::From(BasePage::FromPayload(o)->space());
   // Force returning to free list by removing the LAB.
   ResetLinearAllocationBuffers();
   auto& header = HeapObjectHeader::FromObject(o);
   ASSERT_TRUE(!header.IsLargeObject());
   constexpr size_t size_of_o = sizeof(DynamicallySized);
-  EXPECT_TRUE(subtle::Resize(*o, AdditionalBytes(0)));
+  EXPECT_TRUE(subtle::Resize(*o, DynamicallySized::kNoElements));
   EXPECT_EQ(RoundUp<kAllocationGranularity>(
-                size_of_o + ObjectAllocator::kSmallestSpaceSize - 1),
+                size_of_o + ObjectAllocator::kSmallestSpaceSize / 2),
             header.ObjectSize());
   EXPECT_FALSE(space.free_list().ContainsForTesting(
       {header.ObjectStart() + RoundUp<kAllocationGranularity>(size_of_o),
@@ -191,15 +195,14 @@ TEST_F(ExplicitManagementTest, ShrinkFreeListBailoutAvoidFragmentation) {
 TEST_F(ExplicitManagementTest, ResizeBailsOutDuringGC) {
   auto* o = MakeGarbageCollected<DynamicallySized>(
       GetHeap()->GetAllocationHandle(),
-      AdditionalBytes(ObjectAllocator::kSmallestSpaceSize - 1));
+      ObjectAllocator::kSmallestSpaceSize - 1);
   auto& heap = BasePage::FromPayload(o)->heap();
   heap.SetInAtomicPauseForTesting(true);
   const size_t allocated_size_before = AllocatedObjectSize();
   // Grow:
-  EXPECT_FALSE(
-      subtle::Resize(*o, AdditionalBytes(ObjectAllocator::kSmallestSpaceSize)));
+  EXPECT_FALSE(subtle::Resize(*o, ObjectAllocator::kSmallestSpaceSize));
   // Shrink:
-  EXPECT_FALSE(subtle::Resize(*o, AdditionalBytes(0)));
+  EXPECT_FALSE(subtle::Resize(*o, DynamicallySized::kNoElements));
   EXPECT_EQ(allocated_size_before, AllocatedObjectSize());
   heap.SetInAtomicPauseForTesting(false);
 }
