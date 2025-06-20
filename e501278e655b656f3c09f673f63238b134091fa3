@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "697f166f_41a903ac",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-06-20T08:33:56Z",
+      "side": 1,
+      "message": "Drive-by question: By allocation failure, do you mean a GC on allocation failure?\nReducing number of GCs is good, but I\u0027m wondering if you\u0027re just replacing GCs with OOM crashes which would overall be undesirable (e.g. if we\u0027re getting OOM because the we hit the global limit and can\u0027t free enough memory via GCs, but there\u0027s still memory available in the v8 cage).",
+      "range": {
+        "startLine": 12,
+        "startChar": 14,
+        "endLine": 12,
+        "endChar": 21
+      },
+      "revId": "e501278e655b656f3c09f673f63238b134091fa3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
