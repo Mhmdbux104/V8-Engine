@@ -24,6 +24,7 @@
 #include "src/interpreter/interpreter-intrinsics-generator.h"
 #include "src/objects/cell.h"
 #include "src/objects/js-generator.h"
+#include "src/objects/js-objects.h"
 #include "src/objects/objects-inl.h"
 #include "src/objects/oddball.h"
 #include "src/objects/shared-function-info.h"
@@ -3273,6 +3274,93 @@ IGNITION_HANDLER(ForInStep, InterpreterAssembler) {
   TNode<Smi> one = SmiConstant(1);
   TNode<Smi> result = SmiAdd(index, one);
   StoreRegisterAtOperandIndex(result, 0);
+  Dispatch();
+}
+
+// ForOfArrayIterator <iterator>
+//
+// If the iterator is JSArrayIterator, get the underlying array and next index
+// and store in registers.
+IGNITION_HANDLER(ForOfArrayNext, InterpreterAssembler) {
+  TNode<Object> iterator = LoadRegisterAtOperandIndex(0);
+
+  Label if_not_array_iterator(this), done(this);
+
+  ////////////////////////////////////////////
+  // The code is coming form bytecode generator, so it should be translated
+  if (v8_flags.for_of_optimization) {
+    TNode<BoolT> is_array_iterator = IsJSArrayIterator(CAST(iterator));
+    GotoIfNot(is_array_iterator, &if_not_array_iterator);
+
+    // value = underlying_array[i++]
+    // what is feedback slot here and in other places?
+    builder()
+        ->LoadAccumulatorWithRegister(array_index)
+        .LoadKeyedProperty(underlying_array, slot)
+        .JumpIfNotUndefined(&visit_body);
+
+    builder()
+        ->LoadLiteral(Smi::FromInt(1))
+        .  // Add to array_index
+        .  // if i == underlying_array.length then exit
+
+        TNode<JSArrayIterator>
+            array_iterator = UncheckedCast<JSArrayIterator>(iterator);
+    TNode<JSArray> underlying_array = LoadObjectField<JSArray>(
+        array_iterator, JSArrayIterator::kIteratedObjectOffset);
+    TNode<Number> current_index = LoadObjectField<Number>(
+        array_iterator, JSArrayIterator::kNextIndexOffset);
+
+    StoreRegisterAtOperandIndex(underlying_array, 0);
+    StoreRegisterAtOperandIndex(current_index, 1);
+    StoreRegisterAtOperandIndex(TrueConstant(), 2);
+    Goto(&done);
+  }
+
+  // Not sure if we need this Goto
+  // Goto(if_not_array_iterator);
+
+  builder()->Bind(&not_js_array_iterator_path);
+  {
+    RegisterAllocationScope allocation_scope(this);
+    Register next_result = register_allocator()->NewRegister();
+
+    // Call the iterator's .next() method. Break from the loop if the
+    // `done` property is truthy, otherwise load the value from the
+    // iterator result and append the argument.
+    builder()->SetExpressionAsStatementPosition(stmt->each(),
+                                                /* is_breakable */ false);
+    BuildIteratorNext(iterator, next_result);
+    builder()->LoadNamedProperty(
+        next_result, ast_string_constants()->done_string(),
+        feedback_index(feedback_spec()->AddLoadICSlot()));
+    loop_builder.BreakIfTrue(ToBooleanMode::kConvertToBoolean);
+
+    builder()
+        // value = value.value
+        ->LoadNamedProperty(next_result, ast_string_constants()->value_string(),
+                            feedback_index(feedback_spec()->AddLoadICSlot()));
+    // done = false, before the assignment to each happens, so that done
+    // is false if the assignment throws.
+    builder()
+        ->StoreAccumulatorInRegister(next_result)
+        .LoadFalse()
+        .StoreAccumulatorInRegister(done);
+
+    // Assign to the 'each' target.
+    builder()->SetExpressionAsStatementPosition(stmt->each());
+    AssignmentLhsData lhs_data = PrepareAssignmentLhs(stmt->each());
+    builder()->LoadAccumulatorWithRegister(next_result);
+    BuildAssignment(lhs_data, Token::kAssign, LookupHoistingMode::kNormal);
+
+    SetAccumulator(iterator);
+    StoreRegisterAtOperandIndex(iterator, 0);
+    StoreRegisterAtOperandIndex(SmiConstant(0), 1);
+    StoreRegisterAtOperandIndex(FalseConstant(), 2);
+  }
+  ////////////////////////////
+
+  BIND(&done);
   Dispatch();
 }
 
