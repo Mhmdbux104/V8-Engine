@@ -70,6 +70,21 @@ class V8_BASE_EXPORT EmulatedVirtualAddressSubspace final
       Address hint, size_t size, size_t alignment,
       PagePermissions max_page_permissions) override;
 
+  // Emulated subspaces don't currently support memory protection keys.
+  // It would be feasible to implement support for them, but there is currently
+  // no use case that would require such support.
+  bool SupportsMemoryProtectionKeys() override { return false; }
+
+  MemoryProtectionKeyId ActiveMemoryProtectionKey() override {
+    return kNoMemoryProtectionKey;
+  }
+
+  std::unique_ptr<v8::VirtualAddressSpace>
+  AllocateSubspaceWithMemoryProtectionKey(Address hint, size_t size,
+                                          size_t alignment,
+                                          PagePermissions max_page_permissions,
+                                          MemoryProtectionKeyId key) override;
+
   bool RecommitPages(Address address, size_t size,
                      PagePermissions permissions) override;
 
