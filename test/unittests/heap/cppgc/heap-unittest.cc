@@ -10,6 +10,8 @@
 
 #include "include/cppgc/allocation.h"
 #include "include/cppgc/cross-thread-persistent.h"
+#include "include/cppgc/dynamically-sized-garbage-collected-mixin.h"
+#include "include/cppgc/garbage-collected.h"
 #include "include/cppgc/heap-consistency.h"
 #include "include/cppgc/heap-state.h"
 #include "include/cppgc/persistent.h"
@@ -37,14 +39,21 @@ class GCHeapTest : public testing::TestWithHeap {
 
 class GCHeapDeathTest : public GCHeapTest {};
 
-class Foo : public GarbageCollected<Foo> {
+class Foo final : public GarbageCollected<Foo>,
+                  public DynamicallySizedGarbageCollectedMixin<Foo, uint8_t> {
  public:
   static size_t destructor_callcount;
 
-  Foo() { destructor_callcount = 0; }
+  Foo() {
+    destructor_callcount = 0;
+    USE(non_empty_object_);
+  }
   ~Foo() { destructor_callcount++; }
 
   void Trace(cppgc::Visitor*) const {}
+
+ private:
+  int non_empty_object_ = 0;
 };
 
 size_t Foo::destructor_callcount;
@@ -60,7 +69,7 @@ class GCed : public GarbageCollected<GCed<Size>> {
 
 TEST_F(GCHeapTest, PreciseGCReclaimsObjectOnStack) {
   Foo* volatile do_not_access =
-      MakeGarbageCollected<Foo>(GetAllocationHandle());
+      MakeGarbageCollected<Foo>(GetAllocationHandle(), Foo::kNoElements);
   USE(do_not_access);
   EXPECT_EQ(0u, Foo::destructor_callcount);
   PreciseGC();
@@ -81,7 +90,8 @@ const void* ConservativeGCReturningObject(cppgc::Heap* heap,
 }  // namespace
 
 TEST_F(GCHeapTest, ConservativeGCRetainsObjectOnStack) {
-  Foo* volatile object = MakeGarbageCollected<Foo>(GetAllocationHandle());
+  Foo* volatile object =
+      MakeGarbageCollected<Foo>(GetAllocationHandle(), Foo::kNoElements);
   EXPECT_EQ(0u, Foo::destructor_callcount);
   EXPECT_EQ(object, ConservativeGCReturningObject(GetHeap(), object));
   EXPECT_EQ(0u, Foo::destructor_callcount);
@@ -172,19 +182,19 @@ TEST_F(GCHeapTest, AllocateWithAdditionalBytes) {
   static constexpr size_t kBaseSize = sizeof(HeapObjectHeader) + sizeof(Foo);
   static constexpr size_t kAdditionalBytes = 10u * kAllocationGranularity;
   {
-    Foo* object = MakeGarbageCollected<Foo>(GetAllocationHandle());
+    Foo* object =
+        MakeGarbageCollected<Foo>(GetAllocationHandle(), Foo::kNoElements);
     EXPECT_LE(kBaseSize, HeapObjectHeader::FromObject(object).AllocatedSize());
   }
   {
-    Foo* object = MakeGarbageCollected<Foo>(GetAllocationHandle(),
-                                            AdditionalBytes(kAdditionalBytes));
+    Foo* object =
+        MakeGarbageCollected<Foo>(GetAllocationHandle(), kAdditionalBytes);
     EXPECT_LE(kBaseSize + kAdditionalBytes,
               HeapObjectHeader::FromObject(object).AllocatedSize());
   }
   {
     Foo* object = MakeGarbageCollected<Foo>(
-        GetAllocationHandle(),
-        AdditionalBytes(kAdditionalBytes * kAdditionalBytes));
+        GetAllocationHandle(), kAdditionalBytes * kAdditionalBytes);
     EXPECT_LE(kBaseSize + kAdditionalBytes * kAdditionalBytes,
               HeapObjectHeader::FromObject(object).AllocatedSize());
   }
@@ -192,12 +202,12 @@ TEST_F(GCHeapTest, AllocateWithAdditionalBytes) {
 
 TEST_F(GCHeapTest, AllocatedSizeDependOnAdditionalBytes) {
   static constexpr size_t kAdditionalBytes = 10u * kAllocationGranularity;
-  Foo* object = MakeGarbageCollected<Foo>(GetAllocationHandle());
-  Foo* object_with_bytes = MakeGarbageCollected<Foo>(
-      GetAllocationHandle(), AdditionalBytes(kAdditionalBytes));
+  Foo* object =
+      MakeGarbageCollected<Foo>(GetAllocationHandle(), Foo::kNoElements);
+  Foo* object_with_bytes =
+      MakeGarbageCollected<Foo>(GetAllocationHandle(), kAdditionalBytes);
   Foo* object_with_more_bytes = MakeGarbageCollected<Foo>(
-      GetAllocationHandle(),
-      AdditionalBytes(kAdditionalBytes * kAdditionalBytes));
+      GetAllocationHandle(), kAdditionalBytes * kAdditionalBytes);
   EXPECT_LT(HeapObjectHeader::FromObject(object).AllocatedSize(),
             HeapObjectHeader::FromObject(object_with_bytes).AllocatedSize());
   EXPECT_LT(
@@ -331,14 +341,16 @@ TEST_F(GCHeapTest, IsInAtomicPause) {
 TEST_F(GCHeapTest, TerminateEmptyHeap) { Heap::From(GetHeap())->Terminate(); }
 
 TEST_F(GCHeapTest, TerminateClearsPersistent) {
-  Persistent<Foo> foo = MakeGarbageCollected<Foo>(GetAllocationHandle());
+  Persistent<Foo> foo =
+      MakeGarbageCollected<Foo>(GetAllocationHandle(), Foo::kNoElements);
   EXPECT_TRUE(foo.Get());
   Heap::From(GetHeap())->Terminate();
   EXPECT_FALSE(foo.Get());
 }
 
 TEST_F(GCHeapTest, TerminateInvokesDestructor) {
-  Persistent<Foo> foo = MakeGarbageCollected<Foo>(GetAllocationHandle());
+  Persistent<Foo> foo =
+      MakeGarbageCollected<Foo>(GetAllocationHandle(), Foo::kNoElements);
   EXPECT_EQ(0u, Foo::destructor_callcount);
   Heap::From(GetHeap())->Terminate();
   EXPECT_EQ(1u, Foo::destructor_callcount);
@@ -405,8 +417,8 @@ TEST_F(GCHeapTest, TerminateReclaimsNewState) {
 
 TEST_F(GCHeapDeathTest, TerminateProhibitsAllocation) {
   Heap::From(GetHeap())->Terminate();
-  EXPECT_DEATH_IF_SUPPORTED(MakeGarbageCollected<Foo>(GetAllocationHandle()),
-                            "");
+  EXPECT_DEATH_IF_SUPPORTED(
+      MakeGarbageCollected<Foo>(GetAllocationHandle(), Foo::kNoElements), "");
 }
 
 template <template <typename> class PersistentType>

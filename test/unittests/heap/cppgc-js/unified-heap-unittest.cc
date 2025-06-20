@@ -5,6 +5,7 @@
 #include <memory>
 
 #include "include/cppgc/allocation.h"
+#include "include/cppgc/dynamically-sized-garbage-collected-mixin.h"
 #include "include/cppgc/explicit-management.h"
 #include "include/cppgc/garbage-collected.h"
 #include "include/cppgc/heap-consistency.h"
@@ -100,7 +101,10 @@ TEST_F(UnifiedHeapTest, WriteBarrierV8ToCppReference) {
 
 #if DEBUG
 namespace {
-class Unreferenced : public cppgc::GarbageCollected<Unreferenced> {
+class Unreferenced final
+    : public cppgc::GarbageCollected<Unreferenced>,
+      public cppgc::DynamicallySizedGarbageCollectedMixin<Unreferenced,
+                                                          uint8_t> {
  public:
   void Trace(cppgc::Visitor*) const {}
 };
@@ -108,8 +112,7 @@ class Unreferenced : public cppgc::GarbageCollected<Unreferenced> {
 
 TEST_F(UnifiedHeapTest, FreeUnreferencedDuringNoGcScope) {
   auto* unreferenced = cppgc::MakeGarbageCollected<Unreferenced>(
-      allocation_handle(),
-      cppgc::AdditionalBytes(cppgc::internal::api_constants::kMB));
+      allocation_handle(), cppgc::internal::api_constants::kMB);
   // Force safepoint to force flushing of cached allocated/freed sizes in cppgc.
   cpp_heap().stats_collector()->NotifySafePointForTesting();
   {
@@ -127,7 +130,7 @@ TEST_F(UnifiedHeapTest, FreeUnreferencedDuringNoGcScope) {
   // If CppHeap didn't clear it's cached values when the counters were reset,
   // the next safepoint will try to decrease the cached value from the last
   // marked bytes (which is smaller than the cached value) and crash.
-  cppgc::MakeGarbageCollected<Unreferenced>(allocation_handle());
+  cppgc::MakeGarbageCollected<Unreferenced>(allocation_handle(), 0);
   cpp_heap().stats_collector()->NotifySafePointForTesting();
 }
 #endif  // DEBUG
