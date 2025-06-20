@@ -3207,7 +3207,110 @@ MaybeDirectHandle<JSTemporalDuration> JSTemporalDuration::From(
 MaybeDirectHandle<JSTemporalDuration> JSTemporalDuration::Round(
     Isolate* isolate, DirectHandle<JSTemporalDuration> duration,
     DirectHandle<Object> round_to_obj) {
-  UNIMPLEMENTED();
+  const char method_name[] = "Temporal.Duration.prototype.round";
+  // 1. Let duration be the this value.
+  // 2. Perform ? RequireInternalSlot(duration,
+  // [[InitializedTemporalDuration]]).
+
+  // (handled by type system)
+  // 3. If roundTo is undefined, then
+  if (IsUndefined(*round_to_obj)) {
+    // a. Throw a TypeError exception.
+    THROW_NEW_ERROR(isolate, NEW_TEMPORAL_INVALID_ARG_TYPE_ERROR());
+  }
+
+  DirectHandle<JSReceiver> round_to;
+  auto factory = isolate->factory();
+
+  // 4. If roundTo is a String, then
+  if (IsString(*round_to)) {
+    // a. Let paramString be roundTo.
+    DirectHandle<String> param_string = Cast<String>(round_to);
+    // b. Set roundTo to ! OrdinaryObjectCreate(null).
+    round_to = factory->NewJSObjectWithNullProto();
+    // c. c. Perform ! CreateDataPropertyOrThrow(roundTo, "smallestUnit",
+    // paramString).
+    CHECK(JSReceiver::CreateDataProperty(isolate, round_to,
+                                         factory->smallestUnit_string(),
+                                         param_string, Just(kThrowOnError))
+              .FromJust());
+    // 5. Else,
+  } else {
+    // a. Set roundTo to ? GetOptionsObject(roundTo).
+    // We have already checked for undefined, we can hoist the JSReceiver
+    // check out and just cast
+    if (!IsJSReceiver(*round_to_obj)) {
+      THROW_NEW_ERROR(isolate, NEW_TEMPORAL_INVALID_ARG_TYPE_ERROR());
+    }
+    round_to = Cast<JSReceiver>(round_to_obj);
+  }
+
+  // 6. Let smallestUnitPresent be true.
+  // 7. Let largestUnitPresent be true.
+
+  // (handled by Rust)
+
+  // 8. NOTE: (...)
+
+  // 9. Let largestUnit be ? GetTemporalUnitValuedOption(roundTo, "largestUnit",
+  // datetime, unset, « auto »).
+  std::optional<Unit> largest_unit;
+  MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
+      isolate, largest_unit,
+      temporal::GetTemporalUnit(isolate, round_to, "largestUnit",
+                                UnitGroup::kDateTime, std::nullopt, false,
+                                method_name, Unit::Auto),
+      kNullMaybeHandle);
+
+  // 10. Let relativeToRecord be ? GetTemporalRelativeToOption(roundTo).
+  // 11. Let zonedRelativeTo be relativeToRecord.[[ZonedRelativeTo]].
+  // 12. Let plainRelativeTo be relativeToRecord.[[PlainRelativeTo]].
+
+  temporal::OwnedRelativeTo relative_to;
+
+  MAYBE_MOVE_RETURN_ON_EXCEPTION_VALUE(
+      isolate, relative_to,
+      temporal::GetTemporalRelativeToOptionHandleUndefined(isolate, round_to),
+      kNullMaybeHandle);
+
+  // 13. Let roundingIncrement be ? GetRoundingIncrementOption(roundTo).
+
+  uint32_t rounding_increment;
+  MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
+      isolate, rounding_increment,
+      temporal::GetRoundingIncrementOption(isolate, round_to),
+      kNullMaybeHandle);
+
+  // 8. Let roundingMode be ? GetRoundingModeOption(roundTo, half-expand).
+  RoundingMode rounding_mode;
+  MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
+      isolate, rounding_mode,
+      temporal::GetRoundingModeOption(isolate, round_to,
+                                      RoundingMode::HalfExpand, method_name),
+      kNullMaybeHandle);
+
+  // 15. Let smallestUnit be ? GetTemporalUnitValuedOption(roundTo,
+  // "smallestUnit", datetime, unset).
+  std::optional<Unit> smallest_unit;
+  MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
+      isolate, smallest_unit,
+      temporal::GetTemporalUnit(isolate, round_to, "smallestUnit",
+                                UnitGroup::kDateTime, std::nullopt, false,
+                                method_name),
+      kNullMaybeHandle);
+
+  // Rest of the steps handled in Rust
+
+  auto options = temporal_rs::RoundingOptions{.largest_unit = largest_unit,
+                                              .smallest_unit = smallest_unit,
+                                              .rounding_mode = rounding_mode,
+                                              .increment = rounding_increment};
+
+  auto rounded =
+      duration->duration()->raw()->round(options, relative_to.ToRust());
+  return ConstructRustWrappingType<JSTemporalDuration>(
+      isolate, CONSTRUCTOR(duration), CONSTRUCTOR(duration),
+      std::move(rounded));
 }
 
 // https://tc39.es/proposal-temporal/#sec-temporal.duration.prototype.total
@@ -4055,7 +4158,84 @@ MaybeDirectHandle<JSTemporalPlainDateTime> JSTemporalPlainDateTime::NowISO(
 MaybeDirectHandle<JSTemporalPlainDateTime> JSTemporalPlainDateTime::Round(
     Isolate* isolate, DirectHandle<JSTemporalPlainDateTime> date_time,
     DirectHandle<Object> round_to_obj) {
-  UNIMPLEMENTED();
+  const char method_name[] = "Temporal.PlainDateTime.prototype.round";
+  // 1. Let dateTime be the this value.
+  // 2. Perform ? RequireInternalSlot(dateTime,
+  // [[InitializedTemporalDateTime]]).
+
+  // (handled by type system)
+
+  // 3. If roundTo is undefined, then
+  if (IsUndefined(*round_to_obj)) {
+    // a. Throw a TypeError exception.
+    THROW_NEW_ERROR(isolate, NEW_TEMPORAL_INVALID_ARG_TYPE_ERROR());
+  }
+
+  DirectHandle<JSReceiver> round_to;
+  auto factory = isolate->factory();
+
+  // 4. If roundTo is a String, then
+  if (IsString(*round_to)) {
+    // a. Let paramString be roundTo.
+    DirectHandle<String> param_string = Cast<String>(round_to);
+    // b. Set roundTo to ! OrdinaryObjectCreate(null).
+    round_to = factory->NewJSObjectWithNullProto();
+    // c. c. Perform ! CreateDataPropertyOrThrow(roundTo, "smallestUnit",
+    // paramString).
+    CHECK(JSReceiver::CreateDataProperty(isolate, round_to,
+                                         factory->smallestUnit_string(),
+                                         param_string, Just(kThrowOnError))
+              .FromJust());
+    // 5. Else,
+  } else {
+    // a. Set roundTo to ? GetOptionsObject(roundTo).
+    // We have already checked for undefined, we can hoist the JSReceiver
+    // check out and just cast
+    if (!IsJSReceiver(*round_to_obj)) {
+      THROW_NEW_ERROR(isolate, NEW_TEMPORAL_INVALID_ARG_TYPE_ERROR());
+    }
+    round_to = Cast<JSReceiver>(round_to_obj);
+  }
+
+  // 6. NOTE: (...)
+
+  // 7. Let roundingIncrement be ? GetRoundingIncrementOption(roundTo).
+
+  uint32_t rounding_increment;
+  MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
+      isolate, rounding_increment,
+      temporal::GetRoundingIncrementOption(isolate, round_to),
+      kNullMaybeHandle);
+
+  // 8. Let roundingMode be ? GetRoundingModeOption(roundTo, half-expand).
+  RoundingMode rounding_mode;
+  MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
+      isolate, rounding_mode,
+      temporal::GetRoundingModeOption(isolate, round_to,
+                                      RoundingMode::HalfExpand, method_name),
+      kNullMaybeHandle);
+
+  // 9. Let smallestUnit be ? GetTemporalUnitValuedOption(roundTo,
+  // "smallestUnit", time, required, « day »).
+  std::optional<Unit> smallest_unit;
+  MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
+      isolate, smallest_unit,
+      temporal::GetTemporalUnit(isolate, round_to, "smallestUnit",
+                                UnitGroup::kDateTime, std::nullopt, true,
+                                method_name, Unit::Day),
+      kNullMaybeHandle);
+
+  // Rest of the steps handled in Rust
+
+  auto options = temporal_rs::RoundingOptions{.largest_unit = std::nullopt,
+                                              .smallest_unit = smallest_unit,
+                                              .rounding_mode = rounding_mode,
+                                              .increment = rounding_increment};
+
+  auto rounded = date_time->date_time()->raw()->round(options);
+  return ConstructRustWrappingType<JSTemporalPlainDateTime>(
+      isolate, CONSTRUCTOR(plain_date_time), CONSTRUCTOR(plain_date_time),
+      std::move(rounded));
 }
 
 // https://tc39.es/proposal-temporal/#sec-temporal.plaindatetime.prototype.add
@@ -4585,7 +4765,79 @@ MaybeDirectHandle<Oddball> JSTemporalPlainTime::Equals(
 MaybeDirectHandle<JSTemporalPlainTime> JSTemporalPlainTime::Round(
     Isolate* isolate, DirectHandle<JSTemporalPlainTime> temporal_time,
     DirectHandle<Object> round_to_obj) {
-  UNIMPLEMENTED();
+  const char method_name[] = "Temporal.PlainDateTime.prototype.round";
+  // 1. Let temporalTime be the this value.
+  // 2. Perform ? RequireInternalSlot(dateTime, [[InitializedTemporalTime]]).
+
+  // (handled by type system)
+
+  // 3. If roundTo is undefined, then
+  if (IsUndefined(*round_to_obj)) {
+    // a. Throw a TypeError exception.
+    THROW_NEW_ERROR(isolate, NEW_TEMPORAL_INVALID_ARG_TYPE_ERROR());
+  }
+
+  DirectHandle<JSReceiver> round_to;
+  auto factory = isolate->factory();
+
+  // 4. If roundTo is a String, then
+  if (IsString(*round_to)) {
+    // a. Let paramString be roundTo.
+    DirectHandle<String> param_string = Cast<String>(round_to);
+    // b. Set roundTo to ! OrdinaryObjectCreate(null).
+    round_to = factory->NewJSObjectWithNullProto();
+    // c. c. Perform ! CreateDataPropertyOrThrow(roundTo, "smallestUnit",
+    // paramString).
+    CHECK(JSReceiver::CreateDataProperty(isolate, round_to,
+                                         factory->smallestUnit_string(),
+                                         param_string, Just(kThrowOnError))
+              .FromJust());
+    // 5. Else,
+  } else {
+    // a. Set roundTo to ? GetOptionsObject(roundTo).
+    // We have already checked for undefined, we can hoist the JSReceiver
+    // check out and just cast
+    if (!IsJSReceiver(*round_to_obj)) {
+      THROW_NEW_ERROR(isolate, NEW_TEMPORAL_INVALID_ARG_TYPE_ERROR());
+    }
+    round_to = Cast<JSReceiver>(round_to_obj);
+  }
+
+  // 6. NOTE: (...)
+
+  // 7. Let roundingIncrement be ? GetRoundingIncrementOption(roundTo).
+
+  uint32_t rounding_increment;
+  MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
+      isolate, rounding_increment,
+      temporal::GetRoundingIncrementOption(isolate, round_to),
+      kNullMaybeHandle);
+
+  // 8. Let roundingMode be ? GetRoundingModeOption(roundTo, half-expand).
+  RoundingMode rounding_mode;
+  MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
+      isolate, rounding_mode,
+      temporal::GetRoundingModeOption(isolate, round_to,
+                                      RoundingMode::HalfExpand, method_name),
+      kNullMaybeHandle);
+
+  // 9. Let smallestUnit be ? GetTemporalUnitValuedOption(roundTo,
+  // "smallestUnit", time, required).
+  std::optional<Unit> smallest_unit;
+  MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
+      isolate, smallest_unit,
+      temporal::GetTemporalUnit(isolate, round_to, "smallestUnit",
+                                UnitGroup::kTime, std::nullopt, true,
+                                method_name),
+      kNullMaybeHandle);
+
+  // Rest of the steps handled in Rust
+
+  auto rounded = temporal_time->time()->raw()->round(
+      smallest_unit.value(), rounding_increment, rounding_mode);
+  return ConstructRustWrappingType<JSTemporalPlainTime>(
+      isolate, CONSTRUCTOR(plain_time), CONSTRUCTOR(plain_time),
+      std::move(rounded));
 }
 
 // https://tc39.es/proposal-temporal/#sec-temporal.plaintime.prototype.with
@@ -4919,7 +5171,84 @@ MaybeDirectHandle<JSTemporalZonedDateTime> JSTemporalZonedDateTime::NowISO(
 MaybeDirectHandle<JSTemporalZonedDateTime> JSTemporalZonedDateTime::Round(
     Isolate* isolate, DirectHandle<JSTemporalZonedDateTime> zoned_date_time,
     DirectHandle<Object> round_to_obj) {
-  UNIMPLEMENTED();
+  const char method_name[] = "Temporal.PlainDateTime.prototype.round";
+  // 1. Let zonedDateTime be the this value.
+  // 2. Perform ? RequireInternalSlot(zonedDateTime,
+  // [[InitializedTemporalZonedDateTime]]).
+
+  // (handled by type system)
+
+  // 3. If roundTo is undefined, then
+  if (IsUndefined(*round_to_obj)) {
+    // a. Throw a TypeError exception.
+    THROW_NEW_ERROR(isolate, NEW_TEMPORAL_INVALID_ARG_TYPE_ERROR());
+  }
+
+  DirectHandle<JSReceiver> round_to;
+  auto factory = isolate->factory();
+
+  // 4. If roundTo is a String, then
+  if (IsString(*round_to)) {
+    // a. Let paramString be roundTo.
+    DirectHandle<String> param_string = Cast<String>(round_to);
+    // b. Set roundTo to ! OrdinaryObjectCreate(null).
+    round_to = factory->NewJSObjectWithNullProto();
+    // c. c. Perform ! CreateDataPropertyOrThrow(roundTo, "smallestUnit",
+    // paramString).
+    CHECK(JSReceiver::CreateDataProperty(isolate, round_to,
+                                         factory->smallestUnit_string(),
+                                         param_string, Just(kThrowOnError))
+              .FromJust());
+    // 5. Else,
+  } else {
+    // a. Set roundTo to ? GetOptionsObject(roundTo).
+    // We have already checked for undefined, we can hoist the JSReceiver
+    // check out and just cast
+    if (!IsJSReceiver(*round_to_obj)) {
+      THROW_NEW_ERROR(isolate, NEW_TEMPORAL_INVALID_ARG_TYPE_ERROR());
+    }
+    round_to = Cast<JSReceiver>(round_to_obj);
+  }
+
+  // 6. NOTE: (...)
+
+  // 7. Let roundingIncrement be ? GetRoundingIncrementOption(roundTo).
+
+  uint32_t rounding_increment;
+  MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
+      isolate, rounding_increment,
+      temporal::GetRoundingIncrementOption(isolate, round_to),
+      kNullMaybeHandle);
+
+  // 8. Let roundingMode be ? GetRoundingModeOption(roundTo, half-expand).
+  RoundingMode rounding_mode;
+  MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
+      isolate, rounding_mode,
+      temporal::GetRoundingModeOption(isolate, round_to,
+                                      RoundingMode::HalfExpand, method_name),
+      kNullMaybeHandle);
+
+  // 9. Let smallestUnit be ? GetTemporalUnitValuedOption(roundTo,
+  // "smallestUnit", time, required, « day »).
+  std::optional<Unit> smallest_unit;
+  MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
+      isolate, smallest_unit,
+      temporal::GetTemporalUnit(isolate, round_to, "smallestUnit",
+                                UnitGroup::kTime, std::nullopt, true,
+                                method_name, Unit::Day),
+      kNullMaybeHandle);
+
+  // Rest of the steps handled in Rust
+
+  auto options = temporal_rs::RoundingOptions{.largest_unit = std::nullopt,
+                                              .smallest_unit = smallest_unit,
+                                              .rounding_mode = rounding_mode,
+                                              .increment = rounding_increment};
+
+  auto rounded = zoned_date_time->zoned_date_time()->raw()->round(options);
+  return ConstructRustWrappingType<JSTemporalZonedDateTime>(
+      isolate, CONSTRUCTOR(zoned_date_time), CONSTRUCTOR(zoned_date_time),
+      std::move(rounded));
 }
 
 // https://tc39.es/proposal-temporal/#sec-temporal.zoneddatetime.prototype.add
