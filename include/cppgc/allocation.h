@@ -216,6 +216,9 @@ class MakeGarbageCollectedTraitBase
  * \endcode
  */
 struct AdditionalBytes {
+  // TODO (v8:14604): Make ctor private and befriend
+  // DynamicallySizedGarbageCollectedMixin once all users of AdditionalBytes
+  // have been migrated.
   constexpr explicit AdditionalBytes(size_t bytes) : value(bytes) {}
   const size_t value;
 };
@@ -273,9 +276,21 @@ struct PostConstructionCallbackTrait {
  * \returns an instance of type T.
  */
 template <typename T, typename... Args>
+  requires(!internal::HasUsingAdditionalBytesMarker<T>::value)
 V8_INLINE T* MakeGarbageCollected(AllocationHandle& handle, Args&&... args) {
   T* object =
       MakeGarbageCollectedTrait<T>::Call(handle, std::forward<Args>(args)...);
+  PostConstructionCallbackTrait<T>::Call(object);
+  return object;
+}
+
+template <typename T, typename... Args>
+  requires(internal::HasUsingAdditionalBytesMarker<T>::value)
+V8_INLINE T* MakeGarbageCollected(AllocationHandle& handle, size_t num_elements,
+                                  Args&&... args) {
+  T* object = MakeGarbageCollectedTrait<T>::Call(
+      handle, T::AdditionalBytesForDynamicFields(num_elements),
+      std::forward<Args>(args)...);
   PostConstructionCallbackTrait<T>::Call(object);
   return object;
 }
@@ -290,10 +305,13 @@ V8_INLINE T* MakeGarbageCollected(AllocationHandle& handle, Args&&... args) {
  *   constructed.
  * \returns an instance of type T.
  */
+// TODO(v8:14604): Deprecate and remove once all users of AdditionalBytes have
+// been migrated.
 template <typename T, typename... Args>
 V8_INLINE T* MakeGarbageCollected(AllocationHandle& handle,
                                   AdditionalBytes additional_bytes,
                                   Args&&... args) {
+  static_assert(!internal::HasUsingAdditionalBytesMarker<T>::value);
   T* object = MakeGarbageCollectedTrait<T>::Call(handle, additional_bytes,
                                                  std::forward<Args>(args)...);
   PostConstructionCallbackTrait<T>::Call(object);
