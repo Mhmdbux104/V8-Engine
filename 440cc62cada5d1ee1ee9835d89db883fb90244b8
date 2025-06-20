@@ -39,6 +39,30 @@
       },
       "revId": "440cc62cada5d1ee1ee9835d89db883fb90244b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ad64258_c7a735c5",
+        "filename": "src/deoptimizer/x64/deoptimizer-x64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2025-06-20T05:20:49Z",
+      "side": 1,
+      "message": "I fixed the fast C call, that\u0027s why the check in the deoptimizer had to be changed. The holes here exist because the GC looks at some fields in the code objects, and if we overwrite these fields, then the GC cannot handle it. We could either teach the GC to handle them, or not zap the fields. I looked into both, and not zapping the fields is much easier and faster.\n\nI will add a comment here that says why the RelocIterator is necessary here.",
+      "parentUuid": "f96fcd9a_df6018ea",
+      "range": {
+        "startLine": 54,
+        "startChar": 33,
+        "endLine": 54,
+        "endChar": 42
+      },
+      "revId": "440cc62cada5d1ee1ee9835d89db883fb90244b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
