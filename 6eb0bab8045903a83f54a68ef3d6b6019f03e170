@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4085bfc_34b47f30",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2025-06-20T03:15:41Z",
+      "side": 1,
+      "message": "The fix in PA I submitted was not yet rolled, so I cannot check the bots for now",
+      "revId": "6eb0bab8045903a83f54a68ef3d6b6019f03e170",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
