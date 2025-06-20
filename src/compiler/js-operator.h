@@ -814,6 +814,23 @@ std::ostream& operator<<(std::ostream&, GetIteratorParameters const&);
 
 const GetIteratorParameters& GetIteratorParametersOf(const Operator* op);
 
+class ForOfArrayIteratorParameters final {
+ public:
+  ForOfArrayIteratorParameters(const FeedbackSource& load_feedback,
+                               const FeedbackSource& call_feedback)
+      : load_feedback_(load_feedback), call_feedback_(call_feedback) {}
+
+  FeedbackSource const& loadFeedback() const { return load_feedback_; }
+  FeedbackSource const& callFeedback() const { return call_feedback_; }
+
+ private:
+  FeedbackSource const load_feedback_;
+  FeedbackSource const call_feedback_;
+};
+
+const ForOfArrayIteratorParameters& ForOfArrayIteratorParametersOf(
+    const Operator* op);
+
 enum class ForInMode : uint8_t {
   kUseEnumCacheKeysAndIndices,
   kUseEnumCacheKeys,
@@ -1116,6 +1133,8 @@ class V8_EXPORT_PRIVATE JSOperatorBuilder final
   const Operator* GetIterator(FeedbackSource const& load_feedback,
                               FeedbackSource const& call_feedback);
 
+  const Operator* ForOfArrayIterator(FeedbackSource const& feedback);
+
  private:
   Zone* zone() const { return zone_; }
 
@@ -1208,6 +1227,24 @@ class JSGetIteratorNode final : public JSNodeWrapperBase {
 
   const GetIteratorParameters& Parameters() const {
     return GetIteratorParametersOf(node()->op());
+  }
+
+#define INPUTS(V)                  \
+  V(Receiver, receiver, 0, Object) \
+  V(FeedbackVector, feedback_vector, 1, HeapObject)
+  INPUTS(DEFINE_INPUT_ACCESSORS)
+#undef INPUTS
+};
+
+class JSForOfArrayIteratorNode final : public JSNodeWrapperBase {
+ public:
+  explicit constexpr JSForOfArrayIteratorNode(Node* node)
+      : JSNodeWrapperBase(node) {
+    DCHECK_EQ(IrOpcode::kJSForOfArrayIterator, node->opcode());
+  }
+
+  const ForOfArrayIteratorParameters& Parameters() const {
+    return ForOfArrayIteratorParametersOf(node()->op());
   }
 
 #define INPUTS(V)                  \
