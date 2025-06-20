@@ -22,6 +22,30 @@
       },
       "revId": "99965ab37ecb2af29257d93fa9444b93d083b647",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ed25e41_b8d77f38",
+        "filename": "test/inspector/debugger/wasm-jspi-async-stack.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2025-06-20T05:26:47Z",
+      "side": 0,
+      "message": "Acknowledged",
+      "parentUuid": "298abc8c_06e93d46",
+      "range": {
+        "startLine": 5,
+        "startChar": 10,
+        "endLine": 5,
+        "endChar": 47
+      },
+      "revId": "99965ab37ecb2af29257d93fa9444b93d083b647",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
