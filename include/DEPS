@@ -13,4 +13,6 @@ include_rules = [
   # Used by v8-object.h, for Object::wrap().
   "+cppgc/name-provider.h",
   "+cppgc/garbage-collected.h",
+  # Used by v8-traced-handle.h to specialize IsTraceable
+  "+cppgc/type-traits.h",
 ]
