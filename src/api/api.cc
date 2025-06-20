@@ -3209,8 +3209,8 @@ bool StackFrame::IsUserJavaScript() const {
 
 // --- J S O N ---
 
-MaybeLocal<Value> JSON::Parse(Local<Context> context,
-                              Local<String> json_string) {
+MaybeLocal<Value> JSON::Parse(Local<Context> context, Local<String> json_string,
+                              std::optional<ScriptOrigin> origin) {
   PrepareForExecutionScope api_scope{context, RCCId::kAPI_JSON_Parse};
   i::Isolate* i_isolate = api_scope.i_isolate();
   auto string = Utils::OpenHandle(*json_string);
@@ -3218,8 +3218,9 @@ MaybeLocal<Value> JSON::Parse(Local<Context> context,
   i::Handle<i::Object> undefined = i_isolate->factory()->undefined_value();
   auto maybe_result =
       source->IsOneByteRepresentation()
-          ? i::JsonParser<uint8_t>::Parse(i_isolate, source, undefined)
-          : i::JsonParser<uint16_t>::Parse(i_isolate, source, undefined);
+          ? i::JsonParser<uint8_t>::Parse(i_isolate, source, undefined, origin)
+          : i::JsonParser<uint16_t>::Parse(i_isolate, source, undefined,
+                                           origin);
   return api_scope.EscapeMaybe(maybe_result);
 }
 

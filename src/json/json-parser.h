@@ -164,13 +164,14 @@ class JsonParser final {
   }
 
   V8_WARN_UNUSED_RESULT static MaybeHandle<Object> Parse(
-      Isolate* isolate, Handle<String> source, Handle<Object> reviver) {
+      Isolate* isolate, Handle<String> source, Handle<Object> reviver,
+      std::optional<ScriptOrigin> origin = std::nullopt) {
     HighAllocationThroughputScope high_throughput_scope(
         V8::GetCurrentPlatform());
     Handle<Object> result;
     MaybeHandle<Object> val_node;
     {
-      JsonParser parser(isolate, source);
+      JsonParser parser(isolate, source, origin);
       ASSIGN_RETURN_ON_EXCEPTION(isolate, result, parser.ParseJson(reviver));
       val_node = parser.parsed_val_node_;
     }
@@ -210,7 +211,8 @@ class JsonParser final {
     uint32_t elements;
   };
 
-  JsonParser(Isolate* isolate, Handle<String> source);
+  JsonParser(Isolate* isolate, Handle<String> source,
+             std::optional<ScriptOrigin> origin = std::nullopt);
   ~JsonParser();
 
   // Parse a string containing a single JSON value.
@@ -418,6 +420,9 @@ class JsonParser final {
   Handle<JSFunction> object_constructor_;
   const Handle<String> original_source_;
   Handle<String> source_;
+  // Script origin for error reporting. When provided, error Script objects
+  // will use these origin options instead of inferring from the stack frame.
+  std::optional<ScriptOrigin> script_origin_;
   // The parsed value's source to be passed to the reviver, if the reviver is
   // callable.
   MaybeHandle<Object> parsed_val_node_;
