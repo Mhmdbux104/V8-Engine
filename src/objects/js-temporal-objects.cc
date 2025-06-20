@@ -1861,6 +1861,13 @@ Maybe<CombinedRecord> PrepareCalendarFields(Isolate* isolate,
 
 // ====== Construction operations ======
 
+// Implementing val.toFoo() for different Temporal types Foo
+// (this is distinct from the ToTemporalFoo abstract operations below)
+#define IMPL_TO_TEMPORAL_METHOD(isolate, val, OtherType, other_type) \
+  return ConstructRustWrappingType<OtherType>(                       \
+      isolate, CONSTRUCTOR(other_type), CONSTRUCTOR(other_type),     \
+      val->wrapped_rust().to_##other_type())
+
 // https://tc39.es/proposal-temporal/#sec-temporal-totemporalduration
 MaybeDirectHandle<JSTemporalDuration> ToTemporalDuration(
     Isolate* isolate, DirectHandle<Object> item, const char* method_name) {
@@ -3567,17 +3574,15 @@ MaybeDirectHandle<Oddball> JSTemporalPlainDate::Equals(
 MaybeDirectHandle<JSTemporalPlainYearMonth>
 JSTemporalPlainDate::ToPlainYearMonth(
     Isolate* isolate, DirectHandle<JSTemporalPlainDate> temporal_date) {
-  return ConstructRustWrappingType<JSTemporalPlainYearMonth>(
-      isolate, CONSTRUCTOR(plain_year_month), CONSTRUCTOR(plain_year_month),
-      temporal_date->date()->raw()->to_plain_year_month());
+  IMPL_TO_TEMPORAL_METHOD(isolate, temporal_date, JSTemporalPlainYearMonth,
+                          plain_year_month);
 }
 
 // https://tc39.es/proposal-temporal/#sec-temporal.plaindate.prototype.toplainmonthday
 MaybeDirectHandle<JSTemporalPlainMonthDay> JSTemporalPlainDate::ToPlainMonthDay(
     Isolate* isolate, DirectHandle<JSTemporalPlainDate> temporal_date) {
-  return ConstructRustWrappingType<JSTemporalPlainMonthDay>(
-      isolate, CONSTRUCTOR(plain_year_month), CONSTRUCTOR(plain_year_month),
-      temporal_date->date()->raw()->to_plain_month_day());
+  IMPL_TO_TEMPORAL_METHOD(isolate, temporal_date, JSTemporalPlainYearMonth,
+                          plain_month_day);
 }
 
 // https://tc39.es/proposal-temporal/#sec-temporal.plaindate.prototype.toplaindatetime
@@ -3943,20 +3948,6 @@ JSTemporalPlainDateTime::WithPlainTime(
   UNIMPLEMENTED();
 }
 
-// https://tc39.es/proposal-temporal/#sec-temporal.plaindatetime.prototype.toplainyearmonth
-MaybeDirectHandle<JSTemporalPlainYearMonth>
-JSTemporalPlainDateTime::ToPlainYearMonth(
-    Isolate* isolate, DirectHandle<JSTemporalPlainDateTime> date_time) {
-  UNIMPLEMENTED();
-}
-
-// https://tc39.es/proposal-temporal/#sec-temporal.plaindatetime.prototype.toplainmonthday
-MaybeDirectHandle<JSTemporalPlainMonthDay>
-JSTemporalPlainDateTime::ToPlainMonthDay(
-    Isolate* isolate, DirectHandle<JSTemporalPlainDateTime> date_time) {
-  UNIMPLEMENTED();
-}
-
 // https://tc39.es/proposal-temporal/#sec-temporal.plaindatetime.prototype.tozoneddatetime
 MaybeDirectHandle<JSTemporalZonedDateTime>
 JSTemporalPlainDateTime::ToZonedDateTime(
@@ -4099,13 +4090,13 @@ MaybeDirectHandle<JSTemporalDuration> JSTemporalPlainDateTime::Since(
 // https://tc39.es/proposal-temporal/#sec-temporal.plaindatetime.prototype.toplaindate
 MaybeDirectHandle<JSTemporalPlainDate> JSTemporalPlainDateTime::ToPlainDate(
     Isolate* isolate, DirectHandle<JSTemporalPlainDateTime> date_time) {
-  UNIMPLEMENTED();
+  IMPL_TO_TEMPORAL_METHOD(isolate, date_time, JSTemporalPlainDate, plain_date);
 }
 
 // https://tc39.es/proposal-temporal/#sec-temporal.plaindatetime.prototype.toplaintime
 MaybeDirectHandle<JSTemporalPlainTime> JSTemporalPlainDateTime::ToPlainTime(
     Isolate* isolate, DirectHandle<JSTemporalPlainDateTime> date_time) {
-  UNIMPLEMENTED();
+  IMPL_TO_TEMPORAL_METHOD(isolate, date_time, JSTemporalPlainTime, plain_time);
 }
 
 // https://tc39.es/proposal-temporal/#sec-temporal.plainmonthday
@@ -5005,27 +4996,30 @@ JSTemporalZonedDateTime::GetTimeZoneTransition(
 // https://tc39.es/proposal-temporal/#sec-temporal.zoneddatetime.prototype.toinstant
 MaybeDirectHandle<JSTemporalInstant> JSTemporalZonedDateTime::ToInstant(
     Isolate* isolate, DirectHandle<JSTemporalZonedDateTime> zoned_date_time) {
-  TEMPORAL_ENTER_FUNC();
-  UNIMPLEMENTED();
+  IMPL_TO_TEMPORAL_METHOD(isolate, zoned_date_time, JSTemporalInstant, instant);
 }
 
 // https://tc39.es/proposal-temporal/#sec-temporal.zoneddatetime.prototype.toplaindate
 MaybeDirectHandle<JSTemporalPlainDate> JSTemporalZonedDateTime::ToPlainDate(
     Isolate* isolate, DirectHandle<JSTemporalZonedDateTime> zoned_date_time) {
-  UNIMPLEMENTED();
+  IMPL_TO_TEMPORAL_METHOD(isolate, zoned_date_time, JSTemporalPlainDate,
+                          plain_date);
 }
 
 // https://tc39.es/proposal-temporal/#sec-temporal.zoneddatetime.prototype.toplaintime
 MaybeDirectHandle<JSTemporalPlainTime> JSTemporalZonedDateTime::ToPlainTime(
     Isolate* isolate, DirectHandle<JSTemporalZonedDateTime> zoned_date_time) {
-  UNIMPLEMENTED();
+  IMPL_TO_TEMPORAL_METHOD(isolate, zoned_date_time, JSTemporalPlainTime,
+                          plain_time);
 }
 
 // https://tc39.es/proposal-temporal/#sec-temporal.zoneddatetime.prototype.toplaindatetime
 MaybeDirectHandle<JSTemporalPlainDateTime>
 JSTemporalZonedDateTime::ToPlainDateTime(
     Isolate* isolate, DirectHandle<JSTemporalZonedDateTime> zoned_date_time) {
-  UNIMPLEMENTED();
+  return ConstructRustWrappingType<JSTemporalZonedDateTime>(
+      isolate, CONSTRUCTOR(plain_date_time), CONSTRUCTOR(plain_date_time),
+      val->wrapped_rust().to_plain_datetime());
 }
 
 namespace temporal {
