@@ -3856,13 +3856,25 @@ void CheckTypedArrayBounds::GenerateCode(MaglevAssembler* masm,
 
 void CheckInt32Condition::SetValueLocationConstraints() {
   UseRegister(left_input());
-  UseRegister(right_input());
+  if (TryGetInt32ConstantInput(kRightIndex)) {
+    UseAny(right_input());
+  } else {
+    UseRegister(right_input());
+  }
 }
 void CheckInt32Condition::GenerateCode(MaglevAssembler* masm,
                                        const ProcessingState& state) {
   Label* fail = __ GetDeoptLabel(this, deoptimize_reason());
-  __ CompareInt32AndJumpIf(ToRegister(left_input()), ToRegister(right_input()),
-                           NegateCondition(ToCondition(condition())), fail);
+  if (TryGetInt32ConstantInput(kRightIndex)) {
+    auto right_const = TryGetInt32ConstantInput(kRightIndex);
+    DCHECK(right_const);
+    __ CompareInt32AndJumpIf(ToRegister(left_input()), *right_const,
+                             NegateCondition(ToCondition(condition())), fail);
+  } else {
+    __ CompareInt32AndJumpIf(ToRegister(left_input()),
+                             ToRegister(right_input()),
+                             NegateCondition(ToCondition(condition())), fail);
+  }
 }
 
 int StoreContextSlotWithWriteBarrier::MaxCallStackArgs() const {
