@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3e0609b_0ebcafaa",
+        "filename": "src/base/virtual-address-space.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2025-06-20T11:56:24Z",
+      "side": 1,
+      "message": "should this be a MemoryProtectionKeyId?",
+      "range": {
+        "startLine": 194,
+        "startChar": 2,
+        "endLine": 194,
+        "endChar": 5
+      },
+      "revId": "058f18158c008e68bda26a97bb0136dd82132883",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
