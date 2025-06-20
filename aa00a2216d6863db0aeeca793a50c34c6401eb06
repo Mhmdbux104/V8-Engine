@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b254c228_8c3edbb2",
+        "filename": "include/v8-json.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2025-06-20T21:28:23Z",
+      "side": 1,
+      "message": "Can you forward-declare this class and add the include in the `.cc`?",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 28
+      },
+      "revId": "aa00a2216d6863db0aeeca793a50c34c6401eb06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef095d00_0bbfee82",
+        "filename": "include/v8-json.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2025-06-20T21:28:23Z",
+      "side": 1,
+      "message": "Can you add a comment summarizing what happens if this param is not provided?",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 69
+      },
+      "revId": "aa00a2216d6863db0aeeca793a50c34c6401eb06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ce820d5_1d0e1052",
+        "filename": "include/v8-json.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2025-06-20T21:28:23Z",
+      "side": 1,
+      "message": "Is there a reason why this should be `ScriptOrigin` instead of `ScriptOriginOptions`?",
+      "range": {
+        "startLine": 36,
+        "startChar": 20,
+        "endLine": 36,
+        "endChar": 32
+      },
+      "revId": "aa00a2216d6863db0aeeca793a50c34c6401eb06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f41cf1aa_e411d0ca",
+        "filename": "src/json/json-parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 486,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2025-06-20T21:28:23Z",
+      "side": 1,
+      "message": "Even if this works in the current cases, it sounds odd that you are using the presence of `script_origin_` to skip setting the value of `eval_from_shared`. It might be more \"correct\" to move this `if` after `script-\u003eset_eval_from_shared(summary.AsJavaScript().function()-\u003eshared());`",
+      "range": {
+        "startLine": 486,
+        "startChar": 2,
+        "endLine": 486,
+        "endChar": 33
+      },
+      "revId": "aa00a2216d6863db0aeeca793a50c34c6401eb06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5157bc55_082fd91c",
+        "filename": "src/json/json-parser.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2025-06-20T21:28:23Z",
+      "side": 1,
+      "message": "I\u0027d prefer if you remove the default value in the internal version of `Parse` and modify the callers.",
+      "range": {
+        "startLine": 168,
+        "startChar": 41,
+        "endLine": 168,
+        "endChar": 55
+      },
+      "revId": "aa00a2216d6863db0aeeca793a50c34c6401eb06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c19de7f1_8b841042",
+        "filename": "src/json/json-parser.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2025-06-20T21:28:23Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 215,
+        "startChar": 41,
+        "endLine": 215,
+        "endChar": 62
+      },
+      "revId": "aa00a2216d6863db0aeeca793a50c34c6401eb06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
