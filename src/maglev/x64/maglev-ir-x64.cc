@@ -200,19 +200,21 @@ void Int32Add::SetValueLocationConstraints() {
   UseRegister(left_input());
   if (TryGetInt32ConstantInput(kRightIndex)) {
     UseAny(right_input());
+    DefineAsRegister(this);
   } else {
     UseRegister(right_input());
+    DefineSameAsFirst(this);
   }
-  DefineSameAsFirst(this);
 }
 
 void Int32Add::GenerateCode(MaglevAssembler* masm,
                             const ProcessingState& state) {
   Register left = ToRegister(left_input());
   if (!right_input().operand().IsRegister()) {
+    Register result = ToRegister(this->result());
     auto right_const = TryGetInt32ConstantInput(kRightIndex);
     DCHECK(right_const);
-    __ addl(left, Immediate(*right_const));
+    __ leal(result, Operand(left, *right_const));
   } else {
     Register right = ToRegister(right_input());
     __ addl(left, right);

@@ -2402,6 +2402,21 @@ MaybeReduceResult MaglevGraphBuilder::TryFoldInt32BinaryOperation(
                                         DeoptimizeReason::kNotInt32);
         return GetInt32Constant(0);
       }
+      // x * 2^n == x << n
+      if (cst_right > 0 &&
+          std::has_single_bit(static_cast<uint32_t>(cst_right))) {
+        // We check if 2 ^ (32-n-1) <= x <= 2^(32-n-1) - 1.
+        // ie, 0 <= x + 2^(32-n-1) <= 2^(32-n) - 1
+        int n = std::countr_zero(static_cast<uint32_t>(cst_right));
+        int add_offset = 1 << (32 - n - 1);     // 2^(32-n-1)
+        int upper_bound = (1 << (32 - n)) - 1;  // 2^(32-n) - 1
+        ValueNode* bounds =
+            AddNewNode<Int32Add>({left, GetInt32Constant(add_offset)});
+        AddNewNode<CheckInt32Condition>({bounds, GetInt32Constant(upper_bound)},
+                                        AssertCondition::kUnsignedLessThanEqual,
+                                        DeoptimizeReason::kNotInt32);
+        return AddNewNode<Int32ShiftLeft>({left, GetInt32Constant(n)});
+      }
       return {};
     case Operation::kDivide:
       // x / -1 = 0 - x
