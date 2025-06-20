@@ -300,11 +300,13 @@ bool JsonParseInternalizer::RecurseAndApply(Handle<JSReceiver> holder,
 }
 
 template <typename Char>
-JsonParser<Char>::JsonParser(Isolate* isolate, Handle<String> source)
+JsonParser<Char>::JsonParser(Isolate* isolate, Handle<String> source,
+                             std::optional<ScriptOriginOptions> origin_options)
     : isolate_(isolate),
       hash_seed_(HashSeed(isolate)),
       object_constructor_(isolate_->object_function()),
-      original_source_(source) {
+      original_source_(source),
+      script_origin_options_(origin_options) {
   size_t start = 0;
   size_t length = source->length();
   PtrComprCageBase cage_base(isolate);
@@ -489,6 +491,10 @@ void JsonParser<Char>::ReportUnexpectedToken(
       script->set_origin_options(
           Cast<Script>(*summary.script())->origin_options());
     }
+  }
+
+  if (script_origin_options_.has_value()) {
+    script->set_origin_options(script_origin_options_.value());
   }
 
   // We should sent compile error event because we compile JSON object in
