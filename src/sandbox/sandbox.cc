@@ -178,7 +178,8 @@ void Sandbox::Initialize(v8::VirtualAddressSpace* vas) {
 #endif  // V8_ENABLE_WEBASSEMBLY && V8_TRAP_HANDLER_SUPPORTED
 
 #ifdef V8_ENABLE_SANDBOX_HARDWARE_SUPPORT
-  SandboxHardwareSupport::RegisterSandboxMemory(base(), size());
+  CHECK_EQ(address_space_->ActiveMemoryProtectionKey(),
+           SandboxHardwareSupport::SandboxPkey());
 #endif  // V8_ENABLE_SANDBOX_HARDWARE_SUPPORT
 
   DCHECK(initialized_);
@@ -220,10 +221,22 @@ bool Sandbox::Initialize(v8::VirtualAddressSpace* vas, size_t size,
   // (multiple seconds or even minutes for a 1TB sandbox on macOS 12.X), in
   // turn causing tests to time out. As such, the maximum page permission
   // inside the sandbox should be read + write.
-  address_space_ =
-      vas->AllocateSubspace(hint, true_reservation_size, kSandboxAlignment,
-                            PagePermissions::kReadWrite);
+  const PagePermissions kSandboxMaxPermissions = PagePermissions::kReadWrite;
 
+#ifdef V8_ENABLE_SANDBOX_HARDWARE_SUPPORT
+  VirtualAddressSpace::MemoryProtectionKeyId sandbox_pkey =
+      SandboxHardwareSupport::SandboxPkey();
+  CHECK_EQ(sandbox_pkey == VirtualAddressSpace::kNoMemoryProtectionKey,
+           !SandboxHardwareSupport::IsActive());
+  CHECK_IMPLIES(sandbox_pkey != VirtualAddressSpace::kNoMemoryProtectionKey,
+                vas->SupportsMemoryProtectionKeys());
+  address_space_ = vas->AllocateSubspaceWithMemoryProtectionKey(
+      hint, true_reservation_size, kSandboxAlignment, kSandboxMaxPermissions,
+      sandbox_pkey);
+#else
+  address_space_ = vas->AllocateSubspace(
+      hint, true_reservation_size, kSandboxAlignment, kSandboxMaxPermissions);
+#endif
   if (!address_space_) return false;
 
   reservation_base_ = address_space_->base();

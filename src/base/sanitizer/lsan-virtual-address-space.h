@@ -8,6 +8,7 @@
 #include "include/v8-platform.h"
 #include "src/base/base-export.h"
 #include "src/base/compiler-specific.h"
+#include "src/base/logging.h"
 
 namespace v8 {
 namespace base {
@@ -65,6 +66,20 @@ class V8_BASE_EXPORT LsanVirtualAddressSpace final
   std::unique_ptr<VirtualAddressSpace> AllocateSubspace(
       Address hint, size_t size, size_t alignment,
       PagePermissions max_page_permissions) override;
+
+  bool SupportsMemoryProtectionKeys() override { return false; }
+
+  MemoryProtectionKeyId ActiveMemoryProtectionKey() override {
+    return kNoMemoryProtectionKey;
+  }
+
+  std::unique_ptr<v8::VirtualAddressSpace>
+  AllocateSubspaceWithMemoryProtectionKey(Address hint, size_t size,
+                                          size_t alignment,
+                                          PagePermissions max_page_permissions,
+                                          MemoryProtectionKeyId key) override {
+    UNREACHABLE();
+  }
 
   bool DiscardSystemPages(Address address, size_t size) override {
     return vas_->DiscardSystemPages(address, size);

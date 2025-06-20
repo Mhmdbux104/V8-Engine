@@ -8,6 +8,7 @@
 #include "include/v8-platform.h"
 #include "src/base/base-export.h"
 #include "src/base/compiler-specific.h"
+#include "src/base/platform/memory-protection-key.h"
 #include "src/base/platform/mutex.h"
 #include "src/base/platform/platform.h"
 #include "src/base/region-allocator.h"
@@ -82,6 +83,16 @@ class V8_BASE_EXPORT VirtualAddressSpace : public VirtualAddressSpaceBase {
       Address hint, size_t size, size_t alignment,
       PagePermissions max_page_permissions) override;
 
+  bool SupportsMemoryProtectionKeys() override;
+
+  MemoryProtectionKeyId ActiveMemoryProtectionKey() override;
+
+  std::unique_ptr<v8::VirtualAddressSpace>
+  AllocateSubspaceWithMemoryProtectionKey(Address hint, size_t size,
+                                          size_t alignment,
+                                          PagePermissions max_page_permissions,
+                                          MemoryProtectionKeyId key) override;
+
   bool RecommitPages(Address address, size_t size,
                      PagePermissions access) override;
 
@@ -130,6 +141,16 @@ class V8_BASE_EXPORT VirtualAddressSubspace : public VirtualAddressSpaceBase {
       Address hint, size_t size, size_t alignment,
       PagePermissions max_page_permissions) override;
 
+  bool SupportsMemoryProtectionKeys() override;
+
+  MemoryProtectionKeyId ActiveMemoryProtectionKey() override;
+
+  std::unique_ptr<v8::VirtualAddressSpace>
+  AllocateSubspaceWithMemoryProtectionKey(Address hint, size_t size,
+                                          size_t alignment,
+                                          PagePermissions max_page_permissions,
+                                          MemoryProtectionKeyId key) override;
+
   bool RecommitPages(Address address, size_t size,
                      PagePermissions permissions) override;
 
@@ -146,7 +167,8 @@ class V8_BASE_EXPORT VirtualAddressSubspace : public VirtualAddressSpaceBase {
 
   VirtualAddressSubspace(AddressSpaceReservation reservation,
                          VirtualAddressSpaceBase* parent_space,
-                         PagePermissions max_page_permissions);
+                         PagePermissions max_page_permissions,
+                         MemoryProtectionKeyId key);
 
   // The address space reservation backing this subspace.
   AddressSpaceReservation reservation_;
@@ -165,6 +187,16 @@ class V8_BASE_EXPORT VirtualAddressSubspace : public VirtualAddressSpaceBase {
   // Pointer to the parent space. Must be kept alive by the owner of this
   // instance during its lifetime.
   VirtualAddressSpaceBase* parent_space_;
+
+#ifdef V8_HAS_PKU_SUPPORT
+  // Memory protection key for this address space.
+  // If set, all pages in this subspace will use this key.
+  //
+  // This is needed for FreePages to keep the memory protection key of the
+  // underlying memory as it effectively unmaps the pages, and so need to
+  // re-set the key afterwards.
+  int pkey_ = base::MemoryProtectionKey::kNoMemoryProtectionKey;
+#endif  // V8_HAS_PKU_SUPPORT
 };
 
 }  // namespace base

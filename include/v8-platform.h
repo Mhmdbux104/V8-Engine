@@ -1019,6 +1019,73 @@ class VirtualAddressSpace {
       Address hint, size_t size, size_t alignment,
       PagePermissions max_page_permissions) = 0;
 
+  /**
+   * Memory protection key support.
+   *
+   * If supported by the hardware and operating system, virtual address spaces
+   * can use memory protection keys in addition to the regular page
+   * permissions. The MemoryProtectionKeyId type identifies a memory protection
+   * key and is used by the related APIs in this class.
+   *
+   * TODO(saelo): consider renaming to just MemoryProtectionKey, but currently
+   * there's a naming conflict with base::MemoryProtectionKey.
+   */
+  using MemoryProtectionKeyId = int;
+
+  /**
+   * Constant to use if there is no memory protection key available.
+   */
+  static constexpr MemoryProtectionKeyId kNoMemoryProtectionKey = -1;
+
+  /**
+   * Returns true if this virtual address space supports memory protection keys.
+   *
+   * APIs for the use of memory protection keys can generally only be used if
+   * this method returns true.
+   */
+  virtual bool SupportsMemoryProtectionKeys() = 0;
+
+  /**
+   * Returns the active memory protection key of this space.
+   *
+   * All pages created in this space will use the active memory protection key.
+   * If this space does not use a memory protection key, this will return
+   * kNoMemoryProtectionKey instead.
+   */
+  virtual MemoryProtectionKeyId ActiveMemoryProtectionKey() = 0;
+
+  /**
+   * Allocate a subspace using the given memory protection key.
+   *
+   * This is similar to AllocateSubspace, but the new subspace will use the
+   * given memory protection key and ensure that all pages allocated by it use
+   * it. This method must only be used if memory protection key support is
+   * available (see SupportsMemoryProtectionKeys()).
+   *
+   * \param hint Hints where the subspace should be allocated. See
+   * AllocatePages() for more details.
+   *
+   * \param size The size in bytes of the subspace. Must be a multiple of the
+   * allocation_granularity().
+   *
+   * \param alignment The alignment of the subspace in bytes. Must be a multiple
+   * of the allocation_granularity() and should be a power of two.
+   *
+   * \param max_page_permissions The maximum permissions that pages allocated in
+   * the subspace can obtain.
+   *
+   * \param key The memory protection key for the subspace. If this is the
+   * kNoMemoryProtectionKey constant, then this method behaves identical to
+   * AllocateSubspace().
+   *
+   * \returns a new subspace or nullptr on failure.
+   */
+  virtual std::unique_ptr<VirtualAddressSpace>
+  AllocateSubspaceWithMemoryProtectionKey(Address hint, size_t size,
+                                          size_t alignment,
+                                          PagePermissions max_page_permissions,
+                                          MemoryProtectionKeyId key) = 0;
+
   //
   // TODO(v8) maybe refactor the methods below before stabilizing the API. For
   // example by combining them into some form of page operation method that

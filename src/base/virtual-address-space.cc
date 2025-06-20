@@ -148,9 +148,35 @@ void VirtualAddressSpace::FreeSharedPages(Address address, size_t size) {
 std::unique_ptr<v8::VirtualAddressSpace> VirtualAddressSpace::AllocateSubspace(
     Address hint, size_t size, size_t alignment,
     PagePermissions max_page_permissions) {
+  return AllocateSubspaceWithMemoryProtectionKey(
+      hint, size, alignment, max_page_permissions, kNoMemoryProtectionKey);
+}
+
+bool VirtualAddressSpace::SupportsMemoryProtectionKeys() {
+#ifdef V8_HAS_PKU_SUPPORT
+  // The cheap check for the availability of the required OS APIs should be
+  // enough to ensure that if the client code can obtain a pkey from somewhere,
+  // we'll be able to use it.
+  return MemoryProtectionKey::HasMemoryProtectionKeyAPIs();
+#else
+  return false;
+#endif
+}
+
+VirtualAddressSpace::MemoryProtectionKeyId
+VirtualAddressSpace::ActiveMemoryProtectionKey() {
+  return kNoMemoryProtectionKey;
+}
+
+std::unique_ptr<v8::VirtualAddressSpace>
+VirtualAddressSpace::AllocateSubspaceWithMemoryProtectionKey(
+    Address hint, size_t size, size_t alignment,
+    PagePermissions max_page_permissions, MemoryProtectionKeyId key) {
   DCHECK(IsAligned(alignment, allocation_granularity()));
   DCHECK(IsAligned(hint, alignment));
   DCHECK(IsAligned(size, allocation_granularity()));
+
+  CHECK_IMPLIES(key != kNoMemoryProtectionKey, SupportsMemoryProtectionKeys());
 
   std::optional<AddressSpaceReservation> reservation =
       OS::CreateAddressSpaceReservation(
@@ -158,8 +184,8 @@ std::unique_ptr<v8::VirtualAddressSpace> VirtualAddressSpace::AllocateSubspace(
           static_cast<OS::MemoryPermission>(max_page_permissions));
   if (!reservation.has_value())
     return std::unique_ptr<v8::VirtualAddressSpace>();
-  return std::unique_ptr<v8::VirtualAddressSpace>(
-      new VirtualAddressSubspace(*reservation, this, max_page_permissions));
+  return std::unique_ptr<v8::VirtualAddressSpace>(new VirtualAddressSubspace(
+      *reservation, this, max_page_permissions, key));
 }
 
 bool VirtualAddressSpace::RecommitPages(Address address, size_t size,
@@ -191,7 +217,7 @@ void VirtualAddressSpace::FreeSubspace(VirtualAddressSubspace* subspace) {
 
 VirtualAddressSubspace::VirtualAddressSubspace(
     AddressSpaceReservation reservation, VirtualAddressSpaceBase* parent_space,
-    PagePermissions max_page_permissions)
+    PagePermissions max_page_permissions, MemoryProtectionKeyId key)
     : VirtualAddressSpaceBase(parent_space->page_size(),
                               parent_space->allocation_granularity(),
                               reinterpret_cast<Address>(reservation.base()),
@@ -213,6 +239,17 @@ VirtualAddressSubspace::VirtualAddressSubspace(
     CHECK(reservation_.MergePlaceholders(reinterpret_cast<void*>(start), size));
   });
 #endif  // V8_OS_WIN
+
+  CHECK_IMPLIES(key != kNoMemoryProtectionKey, SupportsMemoryProtectionKeys());
+#ifdef V8_HAS_PKU_SUPPORT
+  pkey_ = key;
+  if (pkey_ != kNoMemoryProtectionKey) {
+    // Here we assume that the initial page permissions are kNoAccess, which is
+    // currently always the case.
+    base::MemoryProtectionKey::SetPermissionsAndKey(
+        {base(), size()}, PagePermissions::kNoAccess, pkey_);
+  }
+#endif
 }
 
 VirtualAddressSubspace::~VirtualAddressSubspace() {
@@ -255,6 +292,15 @@ Address VirtualAddressSubspace::AllocatePages(Address hint, size_t size,
     CHECK_EQ(size, region_allocator_.FreeRegion(address));
     return kNullAddress;
   }
+
+#if V8_HAS_PKU_SUPPORT
+  if (pkey_ != kNoMemoryProtectionKey) {
+    // TODO(saelo): should reservation_.Allocate already take care of this?
+    // Then we might be able to avoid doing an additional syscall here.
+    CHECK(base::MemoryProtectionKey::SetPermissionsAndKey({address, size},
+                                                          permissions, pkey_));
+  }
+#endif
 
   return address;
 }
@@ -344,6 +390,38 @@ std::unique_ptr<v8::VirtualAddressSpace>
 VirtualAddressSubspace::AllocateSubspace(Address hint, size_t size,
                                          size_t alignment,
                                          PagePermissions max_page_permissions) {
+  return AllocateSubspaceWithMemoryProtectionKey(
+      hint, size, alignment, max_page_permissions, kNoMemoryProtectionKey);
+}
+
+bool VirtualAddressSubspace::SupportsMemoryProtectionKeys() {
+#ifdef V8_HAS_PKU_SUPPORT
+  // The cheap check for the availability of the required OS APIs should be
+  // enough to ensure that if the client code can obtain a pkey from somewhere,
+  // we'll be able to use it.
+  return MemoryProtectionKey::HasMemoryProtectionKeyAPIs();
+#else
+  return false;
+#endif
+}
+
+VirtualAddressSpace::MemoryProtectionKeyId
+VirtualAddressSubspace::ActiveMemoryProtectionKey() {
+#ifdef V8_HAS_PKU_SUPPORT
+  return pkey_;
+#else
+  return kNoMemoryProtectionKey;
+#endif
+}
+
+std::unique_ptr<v8::VirtualAddressSpace>
+VirtualAddressSubspace::AllocateSubspaceWithMemoryProtectionKey(
+    Address hint, size_t size, size_t alignment,
+    PagePermissions max_page_permissions, MemoryProtectionKeyId key) {
+  // Currently we don't allow subspaces with different keys. We could implement
+  // support for that though if there's ever a good use case.
+  CHECK_EQ(pkey_, key);
+
   DCHECK(IsAligned(alignment, allocation_granularity()));
   DCHECK(IsAligned(hint, alignment));
   DCHECK(IsAligned(size, allocation_granularity()));
@@ -364,8 +442,8 @@ VirtualAddressSubspace::AllocateSubspace(Address hint, size_t size,
     CHECK_EQ(size, region_allocator_.FreeRegion(address));
     return nullptr;
   }
-  return std::unique_ptr<v8::VirtualAddressSpace>(
-      new VirtualAddressSubspace(*reservation, this, max_page_permissions));
+  return std::unique_ptr<v8::VirtualAddressSpace>(new VirtualAddressSubspace(
+      *reservation, this, max_page_permissions, key));
 }
 
 bool VirtualAddressSubspace::RecommitPages(Address address, size_t size,
