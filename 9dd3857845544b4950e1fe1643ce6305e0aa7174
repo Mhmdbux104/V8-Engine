@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f652dfd6_21102405",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-06-20T19:47:41Z",
+      "side": 1,
+      "message": "Oh, rubber stamper... didn\u0027t know that this guy is active here. Guess this is just fine, I\u0027ll have an eye on it if it still produces bugs...",
+      "revId": "9dd3857845544b4950e1fe1643ce6305e0aa7174",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
