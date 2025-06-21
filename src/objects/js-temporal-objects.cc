@@ -5018,27 +5018,25 @@ JSTemporalZonedDateTime::ToPlainDateTime(
 
 namespace temporal {
 
-// https://tc39.es/proposal-temporal/#sec-temporal-createtemporalinstant, but
-// this also performs the validity check
-MaybeDirectHandle<JSTemporalInstant> CreateTemporalInstantWithValidityCheck(
-    Isolate* isolate, DirectHandle<JSFunction> target,
-    DirectHandle<HeapObject> new_target,
-    DirectHandle<BigInt> epoch_nanoseconds) {
-  TEMPORAL_ENTER_FUNC();
-  if (epoch_nanoseconds->Words64Count() > 2) {
+// Throws RangeErrors for out-of-range BigInts
+Maybe<temporal_rs::I128Nanoseconds> GetI128FromBigInt(
+    Isolate* isolate, DirectHandle<BigInt> bigint) {
+  if (bigint->Words64Count() > 2) {
     // 3. If ! IsValidEpochNanoseconds(epochNanoseconds) is false, throw a
     // RangeError exception.
     // Most validation is performed by the Instant ctor.
-    THROW_NEW_ERROR(isolate, NEW_TEMPORAL_INVALID_ARG_RANGE_ERROR());
+    THROW_NEW_ERROR_RETURN_VALUE(isolate,
+                                 NEW_TEMPORAL_INVALID_ARG_RANGE_ERROR(), {});
   }
 
   uint64_t words[2] = {0, 0};
   uint32_t word_count = 2;
   int sign_bit = 0;
-  epoch_nanoseconds->ToWordsArray64(&sign_bit, &word_count, words);
+  bigint->ToWordsArray64(&sign_bit, &word_count, words);
 
   if (words[1] > std::numeric_limits<int64_t>::max()) {
-    THROW_NEW_ERROR(isolate, NEW_TEMPORAL_INVALID_ARG_RANGE_ERROR());
+    THROW_NEW_ERROR_RETURN_VALUE(isolate,
+                                 NEW_TEMPORAL_INVALID_ARG_RANGE_ERROR(), {});
   }
 
   int64_t high = static_cast<int64_t>(words[1]);
@@ -5046,7 +5044,21 @@ MaybeDirectHandle<JSTemporalInstant> CreateTemporalInstantWithValidityCheck(
     high = -high;
   }
 
-  auto ns = temporal_rs::I128Nanoseconds{.high = high, .low = words[0]};
+  return Just(temporal_rs::I128Nanoseconds{.high = high, .low = words[0]});
+}
+
+// https://tc39.es/proposal-temporal/#sec-temporal-createtemporalinstant, but
+// this also performs the validity check
+MaybeDirectHandle<JSTemporalInstant> CreateTemporalInstantWithValidityCheck(
+    Isolate* isolate, DirectHandle<JSFunction> target,
+    DirectHandle<HeapObject> new_target,
+    DirectHandle<BigInt> epoch_nanoseconds) {
+  TEMPORAL_ENTER_FUNC();
+
+  temporal_rs::I128Nanoseconds ns;
+  MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
+      isolate, ns, GetI128FromBigInt(isolate, epoch_nanoseconds),
+      kNullMaybeHandle);
 
   return ConstructRustWrappingType<JSTemporalInstant>(
       isolate, target, new_target, temporal_rs::Instant::try_new(ns));
@@ -5100,21 +5112,62 @@ MaybeDirectHandle<JSTemporalInstant> JSTemporalInstant::From(
 
 // https://tc39.es/proposal-temporal/#sec-temporal.instant.fromepochmilliseconds
 MaybeDirectHandle<JSTemporalInstant> JSTemporalInstant::FromEpochMilliseconds(
-    Isolate* isolate, DirectHandle<Object> item) {
-  UNIMPLEMENTED();
+    Isolate* isolate, DirectHandle<Object> epoch_milliseconds) {
+  // 1. Let number be ? ToNumber(epochMilliseconds).
+  DirectHandle<Number> number;
+  ASSIGN_RETURN_ON_EXCEPTION(isolate, number,
+                             Object::ToNumber(isolate, epoch_milliseconds));
+  double ms = Object::NumberValue(*number);
+
+  // 2. Set epochMilliseconds to ?NumberToBigInt(epochMilliseconds).
+  // 3. Let epochNanoseconds be epochMilliseconds × ℤ(10**6).
+  // 4. If IsValidEpochNanoseconds(epochNanoseconds) is false, throw a
+  // RangeError exception.
+  //
+  // These checks are handled by Rust, we just need to make sure we can safely
+  // convert to an int64_t NumberToBigInt also throws a RangeError.
+  if (!std::isfinite(ms) ||
+      ms < static_cast<double>(std::numeric_limits<int64_t>::min()) ||
+      ms > static_cast<double>(std::numeric_limits<int64_t>::max())) {
+    THROW_NEW_ERROR(isolate, NEW_TEMPORAL_INVALID_ARG_RANGE_ERROR());
+  }
+  auto ms_int = static_cast<int64_t>(ms);
+
+  return ConstructRustWrappingType<JSTemporalInstant>(
+      isolate, temporal_rs::Instant::from_epoch_milliseconds(ms_int));
 }
 
 // https://tc39.es/proposal-temporal/#sec-temporal.instant.fromepochnanoseconds
 MaybeDirectHandle<JSTemporalInstant> JSTemporalInstant::FromEpochNanoseconds(
-    Isolate* isolate, DirectHandle<Object> item) {
-  UNIMPLEMENTED();
+    Isolate* isolate, DirectHandle<Object> epoch_nanoseconds_obj) {
+  // 1. Set epochNanoseconds to ? ToBigInt(epochNanoseconds).
+  DirectHandle<BigInt> epoch_nanoseconds;
+  ASSIGN_RETURN_ON_EXCEPTION(
+      isolate, epoch_nanoseconds,
+      BigInt::FromObject(isolate, epoch_nanoseconds_obj));
+
+  // Rest of the steps handled by CreateTemporalInstantWithValidityCheck
+
+  return temporal::CreateTemporalInstantWithValidityCheck(isolate,
+                                                          epoch_nanoseconds);
 }
 
 // https://tc39.es/proposal-temporal/#sec-temporal.instant.compare
 MaybeDirectHandle<Smi> JSTemporalInstant::Compare(
     Isolate* isolate, DirectHandle<Object> one_obj,
     DirectHandle<Object> two_obj) {
-  UNIMPLEMENTED();
+  TEMPORAL_ENTER_FUNC();
+  const char method_name[] = "Temporal.Instant.compare";
+  DirectHandle<JSTemporalInstant> one;
+  ASSIGN_RETURN_ON_EXCEPTION(
+      isolate, one, temporal::ToTemporalInstant(isolate, one_obj, method_name));
+  DirectHandle<JSTemporalInstant> two;
+  ASSIGN_RETURN_ON_EXCEPTION(
+      isolate, two, temporal::ToTemporalInstant(isolate, two_obj, method_name));
+
+  return direct_handle(
+      Smi::FromInt(one->instant()->raw()->compare(*two->instant()->raw())),
+      isolate);
 }
 
 // https://tc39.es/proposal-temporal/#sec-temporal.instant.prototype.equals
