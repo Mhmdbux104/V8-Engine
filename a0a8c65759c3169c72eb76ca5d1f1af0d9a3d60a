@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa33da3f_e8ec71cc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-06-22T09:42:28Z",
+      "side": 1,
+      "message": "Note, I usually don\u0027t work on or review V8 source code. Only infra + build stuff. Please find a replacement for syg\u0027s reviews.",
+      "revId": "a0a8c65759c3169c72eb76ca5d1f1af0d9a3d60a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
