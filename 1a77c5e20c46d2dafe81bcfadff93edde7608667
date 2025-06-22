@@ -16,6 +16,24 @@
       "message": "Note, I usually don\u0027t work on or review V8 source code. Only infra + build stuff. Please find a replacement for syg\u0027s reviews.",
       "revId": "1a77c5e20c46d2dafe81bcfadff93edde7608667",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60dbd696_5e511d1f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1526357
+      },
+      "writtenOn": "2025-06-22T16:11:55Z",
+      "side": 1,
+      "message": "Sounds good! I\u0027ve been getting reviews from people I met with earlier this year, but I don\u0027t necessarily know everyone\u0027s specialties.\n\nI\u0027ve mostly been getting reviews from Leszek and Igor, but trying to pull in more people to distribute the load.\n\nThanks for letting me know!",
+      "parentUuid": "672314a6_d9e16a3b",
+      "revId": "1a77c5e20c46d2dafe81bcfadff93edde7608667",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
