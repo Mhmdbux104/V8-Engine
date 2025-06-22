@@ -10939,6 +10939,35 @@ MaybeReduceResult MaglevGraphBuilder::TryReduceMathPow(
 IEEE_754_UNARY_LIST(MATH_UNARY_IEEE_BUILTIN_REDUCER)
 #undef MATH_UNARY_IEEE_BUILTIN_REDUCER
 
+MaybeReduceResult MaglevGraphBuilder::TryReduceMathAtan2(
+    compiler::JSFunctionRef target, CallArguments& args) {
+  if (args.count() == 1) {
+    if (args.count() == 1 && args[0]->properties().is_tagged()) {
+      return {};
+    }
+    return GetRootConstant(RootIndex::kNanValue);
+  }
+  if (args.count() < 2) {
+    return GetRootConstant(RootIndex::kNanValue);
+  }
+  if (!CanSpeculateCall()) {
+    ValueRepresentation lhs_rep = args[0]->properties().value_representation();
+    ValueRepresentation rhs_rep = args[1]->properties().value_representation();
+    if (lhs_rep == ValueRepresentation::kTagged ||
+        lhs_rep == ValueRepresentation::kHoleyFloat64 ||
+        rhs_rep == ValueRepresentation::kTagged ||
+        rhs_rep == ValueRepresentation::kHoleyFloat64) {
+      return {};
+    }
+  }
+  ValueNode* lhs = GetFloat64ForToNumber(
+      args[0], NodeType::kNumber, TaggedToFloat64ConversionType::kOnlyNumber);
+  ValueNode* rhs = GetFloat64ForToNumber(
+      args[1], NodeType::kNumber, TaggedToFloat64ConversionType::kOnlyNumber);
+  return AddNewNode<Float64Ieee754Binary>(
+      {lhs, rhs}, Float64Ieee754Binary::Ieee754Function::kAtan2);
+}
+
 MaybeReduceResult MaglevGraphBuilder::TryReduceBuiltin(
     compiler::JSFunctionRef target, compiler::SharedFunctionInfoRef shared,
     CallArguments& args, const compiler::FeedbackSource& feedback_source) {
