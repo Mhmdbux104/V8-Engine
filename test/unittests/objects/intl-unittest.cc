@@ -203,16 +203,17 @@ TEST_F(IntlTest, GetStringOption) {
 TEST_F(IntlTest, GetBoolOption) {
   DirectHandle<JSObject> options =
       i_isolate()->factory()->NewJSObjectWithNullProto();
+  DirectHandle<String> key =
+      i_isolate()->factory()->NewStringFromAsciiChecked("foo");
+
   {
     bool result = false;
     Maybe<bool> found =
-        GetBoolOption(i_isolate(), options, "foo", "service", &result);
+        GetBoolOption(i_isolate(), options, key, "service", &result);
     CHECK(!found.FromJust());
     CHECK(!result);
   }
 
-  DirectHandle<String> key =
-      i_isolate()->factory()->NewStringFromAsciiChecked("foo");
   {
     LookupIterator it(i_isolate(), options, key);
     DirectHandle<Object> false_value(
@@ -223,7 +224,7 @@ TEST_F(IntlTest, GetBoolOption) {
         .Assert();
     bool result = false;
     Maybe<bool> found =
-        GetBoolOption(i_isolate(), options, "foo", "service", &result);
+        GetBoolOption(i_isolate(), options, key, "service", &result);
     CHECK(found.FromJust());
     CHECK(!result);
   }
@@ -238,7 +239,7 @@ TEST_F(IntlTest, GetBoolOption) {
         .Assert();
     bool result = false;
     Maybe<bool> found =
-        GetBoolOption(i_isolate(), options, "foo", "service", &result);
+        GetBoolOption(i_isolate(), options, key, "service", &result);
     CHECK(found.FromJust());
     CHECK(result);
   }
