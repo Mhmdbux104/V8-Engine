@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "22c81ee1_5f8c3472",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1537152
+      },
+      "writtenOn": "2025-06-23T16:36:21Z",
+      "side": 1,
+      "message": "Oh this is nice, thanks! Done.",
+      "parentUuid": "41164bc4_551a194b",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 65
+      },
+      "revId": "48d45be0ef662ed842b42bec82adb92f57b6cebb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "7488c15c_9fefb5e0",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 7
@@ -54,6 +78,30 @@
       "writtenOn": "2025-06-23T16:00:54Z",
       "side": 1,
       "message": "Can these two parts be mutually exclusive?",
+      "range": {
+        "startLine": 487,
+        "startChar": 0,
+        "endLine": 498,
+        "endChar": 3
+      },
+      "revId": "48d45be0ef662ed842b42bec82adb92f57b6cebb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9edc4b4b_7b3c36d2",
+        "filename": "src/json/json-parser.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 498,
+      "author": {
+        "id": 1537152
+      },
+      "writtenOn": "2025-06-23T16:36:21Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "cd9ef72d_2f1a6194",
       "range": {
         "startLine": 487,
         "startChar": 0,
