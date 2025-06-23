@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4365e099_9ce5ee80",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2025-06-23T16:42:53Z",
+      "side": 1,
+      "message": "Thanks! PTAL as +1s have been lost",
+      "revId": "b5e54e8c9d91e8ff2777df1aa1b9b743de8b0bb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
