@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "911b770c_f9467c0f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1310973
+      },
+      "writtenOn": "2025-06-23T05:04:59Z",
+      "side": 1,
+      "message": "Hi Matthias and Thibaud, there\u0027s one more issue reported for this bug. Could you help take a look? Thanks!",
+      "revId": "d512ad5debd876382eb466fbdc8986ce7b506640",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
