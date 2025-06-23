@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f54047bf_0fa28f94",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-06-23T07:20:06Z",
+      "side": 1,
+      "message": "Thank you, lgtm.",
+      "revId": "347fa9b17d5fc798ccf09c9139683efcd2b277d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c85f0c8_755d816a",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2603,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-06-23T07:20:06Z",
+      "side": 1,
+      "message": "nit: \u0027.\u0027",
+      "revId": "347fa9b17d5fc798ccf09c9139683efcd2b277d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6dadbe7_9bde4364",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2611,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-06-23T07:20:06Z",
+      "side": 1,
+      "message": "Did you consider macro helpers for these instantiations for brevity?\n\n```\nDEFINE_TO_TEMPORAL(JSTemporalInstant, ToTemporalInstant);\nDEFINE_TO_TEMPORAL(JSTemporalPlainTime, ToTemporalTime);\n...\n```",
+      "revId": "347fa9b17d5fc798ccf09c9139683efcd2b277d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1878e06_ac3efabb",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2935,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-06-23T07:20:06Z",
+      "side": 1,
+      "message": "Is \u0027calendared\u0027 a common term? Otherwise I\u0027d suggest `kTypeContainsCalendar` or so. Another option would be to define type traits or constants on the JS types.",
+      "revId": "347fa9b17d5fc798ccf09c9139683efcd2b277d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "304ae97a_cf08d8f5",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4850,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-06-23T07:20:06Z",
+      "side": 1,
+      "message": "nit: `static const char` or `static constexpr char kFoo[]`.",
+      "revId": "347fa9b17d5fc798ccf09c9139683efcd2b277d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
