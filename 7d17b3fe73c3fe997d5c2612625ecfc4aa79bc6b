@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0265aaf0_97dde35e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-06-23T23:00:42Z",
+      "side": 1,
+      "message": "Deepti, can you please +1 this? Thanks",
+      "revId": "7d17b3fe73c3fe997d5c2612625ecfc4aa79bc6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
