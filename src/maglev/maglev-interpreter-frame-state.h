@@ -329,6 +329,21 @@ struct KnownNodeAspects {
     return const_cast<KnownNodeAspects*>(this)->TryGetInfoFor(node);
   }
 
+  std::optional<PossibleMaps> TryGetPossibleMaps(ValueNode* node) {
+    if (auto alloc = node->TryCast<InlinedAllocation>()) {
+      if (alloc->object()->has_static_map()) {
+        return PossibleMaps{alloc->object()->map()};
+      }
+    }
+    NodeInfo* info = TryGetInfoFor(node);
+    if (info) {
+      if (info->possible_maps_are_known()) {
+        return info->possible_maps();
+      }
+    }
+    return {};
+  }
+
   NodeInfo* TryGetInfoFor(ValueNode* node) {
     auto info_it = FindInfo(node);
     if (!IsValid(info_it)) return nullptr;
