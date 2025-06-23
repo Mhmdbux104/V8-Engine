@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b427533c_76a062ba",
+        "filename": "test/cctest/wasm/test-jump-table-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-06-23T09:58:41Z",
+      "side": 1,
+      "message": "Would this happen automatically in the `MacroAssembler` destructor?\nIf so, then a nicer fix would be to scope the life time of the `MacroAssembler` to end here.",
+      "revId": "1334e07f8930671aa5e76a75fb646d9d83ec7710",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
