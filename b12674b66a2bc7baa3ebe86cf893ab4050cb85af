@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eac51ec6_899df65a",
+        "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32-inl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 1379,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-06-23T13:35:30Z",
+      "side": 1,
+      "message": "Done in the follow-up CL as it requires the `ClearRegister` change.",
+      "parentUuid": "2353fecc_f4312f60",
+      "range": {
+        "startLine": 1377,
+        "startChar": 2,
+        "endLine": 1379,
+        "endChar": 77
+      },
+      "revId": "b12674b66a2bc7baa3ebe86cf893ab4050cb85af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7c0693d7_2fd73a2a",
