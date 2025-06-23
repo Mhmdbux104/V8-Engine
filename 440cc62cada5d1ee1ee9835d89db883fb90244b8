@@ -20,6 +20,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "61eb759f_2d0cb199",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3041,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-06-23T07:48:28Z",
+      "side": 1,
+      "message": "is there a way to tighten this check, and only check LE if this is known to be a fast API call (or at least check EQ if it\u0027s known not to be)? Similar to the `enable_slow_asserts` check above.",
+      "range": {
+        "startLine": 3041,
+        "startChar": 36,
+        "endLine": 3041,
+        "endChar": 62
+      },
+      "revId": "440cc62cada5d1ee1ee9835d89db883fb90244b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f96fcd9a_df6018ea",
         "filename": "src/deoptimizer/x64/deoptimizer-x64.cc",
         "patchSetId": 5
@@ -60,6 +83,29 @@
         "startChar": 33,
         "endLine": 54,
         "endChar": 42
+      },
+      "revId": "440cc62cada5d1ee1ee9835d89db883fb90244b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da0a7865_01a47bea",
+        "filename": "src/objects/code.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-06-23T07:48:28Z",
+      "side": 1,
+      "message": "debug only? or is this intentionally also in release?",
+      "range": {
+        "startLine": 250,
+        "startChar": 17,
+        "endLine": 250,
+        "endChar": 24
       },
       "revId": "440cc62cada5d1ee1ee9835d89db883fb90244b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
