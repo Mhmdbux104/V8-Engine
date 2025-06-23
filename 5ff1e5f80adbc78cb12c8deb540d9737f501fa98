@@ -16,6 +16,92 @@
       "message": "Thanks!",
       "revId": "5ff1e5f80adbc78cb12c8deb540d9737f501fa98",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "100f75bb_ec282858",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-06-23T08:20:16Z",
+      "side": 1,
+      "message": "lgtm with higher level questions",
+      "revId": "5ff1e5f80adbc78cb12c8deb540d9737f501fa98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b8e06df_4bea3d13",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 1018,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-06-23T08:20:16Z",
+      "side": 1,
+      "message": "Should we really settle for 2 APIs to allocate subspaces in the long run?\n\nI\u0027d have suggested \n```\nvirtual std::unique_ptr\u003cVirtualAddressSpace\u003e AllocateSubspace(\n      Address hint, size_t size, size_t alignment,\n      PagePermissions max_page_permissions,\n      std::optional\u003cMemoryProtectionKeyId\u003e optional_pkey_id) \u003d 0;\n```\n\nMaybe it\u0027s better to separate but I worry a bit about duplicating implementations and being hard to use.",
+      "range": {
+        "startLine": 1018,
+        "startChar": 47,
+        "endLine": 1018,
+        "endChar": 63
+      },
+      "revId": "5ff1e5f80adbc78cb12c8deb540d9737f501fa98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "675de6ec_48f35074",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 1055,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-06-23T08:20:16Z",
+      "side": 1,
+      "message": "Looking through the implementation: Should we maybe combine the support+active key into something like \n`std::optional\u003cMemoryProtectionKeyId\u003e ActivePkey()`? (Or other naming)\n\nNot strictly necessary but maybe a bit easier to use instead of having 2 APIs that need to be used together.",
+      "range": {
+        "startLine": 1046,
+        "startChar": 0,
+        "endLine": 1055,
+        "endChar": 64
+      },
+      "revId": "5ff1e5f80adbc78cb12c8deb540d9737f501fa98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b86b819b_0df1f666",
+        "filename": "src/sandbox/hardware-support.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-06-23T08:20:16Z",
+      "side": 1,
+      "message": "nit: Lets put them together and sort.",
+      "range": {
+        "startLine": 92,
+        "startChar": 2,
+        "endLine": 95,
+        "endChar": 23
+      },
+      "revId": "5ff1e5f80adbc78cb12c8deb540d9737f501fa98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
