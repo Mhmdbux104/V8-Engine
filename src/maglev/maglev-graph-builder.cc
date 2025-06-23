@@ -7306,6 +7306,13 @@ MaybeReduceResult MaglevGraphBuilder::TryBuildPolymorphicPropertyAccess(
                     predecessor_count_for_offset_after_continuation - 1);
 #endif
           ++predecessor_count_[continuation->after_continuation];
+          // We might have created a MergePointInterpreterFrameState with the
+          // wrong predecessor count. Correct that, too.
+          if (merge_states_[continuation->after_continuation]) {
+            merge_states_[continuation->after_continuation]
+                ->set_predecessor_count(
+                    predecessor_count_[continuation->after_continuation]);
+          }
         }
         break;
       }
