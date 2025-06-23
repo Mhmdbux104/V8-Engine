@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91f7e52b_3b514443",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3082,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-06-23T06:13:20Z",
+      "side": 1,
+      "message": "Suggestion: Wdyt about `BinaryOperation`?",
+      "revId": "9387b819ca927201914f31a01a0c239e7f9071ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "124b5905_bf27d033",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3091,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-06-23T06:13:20Z",
+      "side": 1,
+      "message": "Hmm.. I only realized below that this also handles \u0027Sub\u0027. I see that the spec uses `AddDurationToDate` naming for sub as well. I guess it\u0027s best to stick to spec naming conventions, as you do.",
+      "revId": "9387b819ca927201914f31a01a0c239e7f9071ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a06568f_14ff0abc",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3118,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-06-23T06:13:20Z",
+      "side": 1,
+      "message": "nit: Here and elsewhere, please add the period.",
+      "revId": "9387b819ca927201914f31a01a0c239e7f9071ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "798ac06f_1e951fd0",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3669,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-06-23T06:13:20Z",
+      "side": 1,
+      "message": "nit: `static const char`",
+      "revId": "9387b819ca927201914f31a01a0c239e7f9071ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
