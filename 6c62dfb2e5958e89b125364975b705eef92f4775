@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec19b67e_2d9768b9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1334871
+      },
+      "writtenOn": "2025-06-23T15:40:11Z",
+      "side": 1,
+      "message": "FYI, ClusterFuzz found something after this:\n\nhttps://clusterfuzz.com/testcase-detail/5901017027641344\n\nhttps://clusterfuzz.com/testcase-detail/5205088813383680\n\nI\u0027m not sure why it didn\u0027t file an issue yet.",
+      "revId": "6c62dfb2e5958e89b125364975b705eef92f4775",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
