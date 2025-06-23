@@ -159,6 +159,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0919712_a38d973c",
+        "filename": "src/compiler/backend/arm64/code-generator-arm64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2494,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-06-23T14:13:13Z",
+      "side": 1,
+      "message": "The purpose of the flag is performance testing (similar to the \"ref.cast always succeeds\" flag). I would hope that the WB works just fine!",
+      "parentUuid": "a3c89654_903bb4f6",
+      "range": {
+        "startLine": 2494,
+        "startChar": 10,
+        "endLine": 2494,
+        "endChar": 41
+      },
+      "revId": "894586194fa2ab422609ee6194d8c171562c1c02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d4dd2a07_e1800a0c",
