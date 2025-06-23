@@ -33,6 +33,23 @@
       "message": "LGTM (No in-depth review for interpreter-only code, as usual. Sorry for the late reply, I assume most people were OOO due to a public holiday in Germany last week.)",
       "revId": "ffabd34b652fcbdec33f90a943c4723cf3a2510c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6584d6aa_c1b90989",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-06-23T09:26:46Z",
+      "side": 1,
+      "message": "LGTM as well.\nPlease generally pick only one or two reviewers per component (in case you touch multiple components). In this case two would have been enough.",
+      "revId": "ffabd34b652fcbdec33f90a943c4723cf3a2510c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
