@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "41164bc4_551a194b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2025-06-23T16:01:18Z",
+      "side": 1,
+      "message": "nit: use short link\n```suggestion\nhttps://crrev.com/c/6656128\n```",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 65
+      },
+      "revId": "48d45be0ef662ed842b42bec82adb92f57b6cebb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "7488c15c_9fefb5e0",
