@@ -167,7 +167,7 @@ std::unique_ptr<ProfileInformation> DeserializeTieringInformation(
   uint32_t start = module->num_imported_functions;
   uint32_t end = start + module->num_declared_functions;
   for (uint32_t func_index = start; func_index < end; ++func_index) {
-    uint8_t tiering_info = decoder.consume_u8("tiering info");
+    uint8_t tiering_info = decoder.consume_u8("tiering info TEST A THING");
     CHECK_EQ(0, tiering_info & ~3);
     bool was_executed = tiering_info & kFunctionExecutedBit;
     bool was_tiered_up = tiering_info & kFunctionTieredUpBit;
