@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "897d04a9_74eae539",
+        "filename": "src/codegen/riscv/assembler-riscv.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 598,
+      "author": {
+        "id": 1572588
+      },
+      "writtenOn": "2025-06-23T13:55:44Z",
+      "side": 1,
+      "message": "Then this line can be removed.",
+      "revId": "7487ba5445bedf5d121fc51959f9d109c0c2fef3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
