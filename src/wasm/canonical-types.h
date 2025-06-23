@@ -82,6 +82,8 @@ class TypeCanonicalizer {
       CanonicalTypeIndex index) const;
   V8_EXPORT_PRIVATE const CanonicalArrayType* LookupArray(
       CanonicalTypeIndex index) const;
+  V8_EXPORT_PRIVATE const CanonicalContType* LookupContSignature(
+      CanonicalTypeIndex index) const;
 
   // Returns if {canonical_sub_index} is a canonical subtype of
   // {canonical_super_index}.

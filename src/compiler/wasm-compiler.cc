@@ -1190,6 +1190,16 @@ wasm::WasmCompilationResult CompileWasmCapiCallWrapper(
       "WasmCapiCall", WasmStubAssemblerOptions(), nullptr);
 }
 
+wasm::WasmCompilationResult CompileWasmNewContWrapper(
+    const wasm::CanonicalSig* sig) {
+  TRACE_EVENT0(TRACE_DISABLED_BY_DEFAULT("v8.wasm.detailed"),
+               "wasm.CompileWasmNewContFunction");
+
+  return Pipeline::GenerateCodeForWasmNativeStubFromTurboshaft(
+      sig, wasm::WrapperCompilationInfo{CodeKind::WASM_NEW_CONT_FUNCTION},
+      "WasmNewCont", WasmStubAssemblerOptions(), nullptr);
+}
+
 bool IsFastCallSupportedSignature(const v8::CFunctionInfo* sig) {
   return fast_api_call::CanOptimizeFastSignature(sig);
 }
