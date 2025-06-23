@@ -1121,6 +1121,15 @@ void InstructionSelector::VisitMemoryCopy(OpIndex node) {
        g.UseRegister(memcpy.src_base()), g.UseRegister(memcpy.num_bytes()));
 }
 
+void InstructionSelector::VisitMemoryFill(OpIndex node) {
+  DCHECK(CpuFeatures::IsSupported(MOPS));
+  Arm64OperandGenerator g(this);
+  const auto& memset = this->Get(node).Cast<MemoryFillOp>();
+
+  Emit(kArm64Set, g.NoOutput(), g.UseRegister(memset.dst_base()),
+       g.UseRegister(memset.value()), g.UseRegister(memset.num_bytes()));
+}
+
 #endif  // V8_ENABLE_WEBASSEMBLY
 
 std::tuple<InstructionCode, ImmediateMode> GetLoadOpcodeAndImmediate(
