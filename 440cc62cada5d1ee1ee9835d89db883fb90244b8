@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "afea60c3_593751cc",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3041,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2025-06-23T14:12:40Z",
+      "side": 1,
+      "message": "There are some ways how we could determine if the deopt happens right after a fast API call, but in my opinion, all these ways are too expensive and not worth the effort:\n1) In the special deopt entry of fast API calls, set a flag on the isolate or somewhere else;\n2) Extend safepoints to store the information that a call is a fast API call;\n3) Same as for Maglev, get the deopt exit for the current PC, parse it and check if it calls the special deopt entry of fast API calls.\n\nSo far I only added a TODO that this is something we could do eventually.",
+      "parentUuid": "61eb759f_2d0cb199",
+      "range": {
+        "startLine": 3041,
+        "startChar": 36,
+        "endLine": 3041,
+        "endChar": 62
+      },
+      "revId": "440cc62cada5d1ee1ee9835d89db883fb90244b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f96fcd9a_df6018ea",
@@ -88,6 +112,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1dc1c44c_c72ae7a8",
+        "filename": "src/deoptimizer/x64/deoptimizer-x64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2025-06-23T14:12:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ad64258_c7a735c5",
+      "range": {
+        "startLine": 54,
+        "startChar": 33,
+        "endLine": 54,
+        "endChar": 42
+      },
+      "revId": "440cc62cada5d1ee1ee9835d89db883fb90244b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "da0a7865_01a47bea",
@@ -101,6 +149,30 @@
       "writtenOn": "2025-06-23T07:48:28Z",
       "side": 1,
       "message": "debug only? or is this intentionally also in release?",
+      "range": {
+        "startLine": 250,
+        "startChar": 17,
+        "endLine": 250,
+        "endChar": 24
+      },
+      "revId": "440cc62cada5d1ee1ee9835d89db883fb90244b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03cde1a0_c84b8977",
+        "filename": "src/objects/code.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2025-06-23T14:12:40Z",
+      "side": 1,
+      "message": "As discussed offline, deopt is not performance critical, so we use the Chrome policy of CHECK by default here.",
+      "parentUuid": "da0a7865_01a47bea",
       "range": {
         "startLine": 250,
         "startChar": 17,
