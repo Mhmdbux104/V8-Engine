@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7b2f73f_6f4e0c4f",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 4630,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-06-23T05:55:00Z",
+      "side": 1,
+      "message": "nit: `static const char`?",
+      "revId": "9e28cc0cc2104bb78f9c40c8e9d7aa17aa025cec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
