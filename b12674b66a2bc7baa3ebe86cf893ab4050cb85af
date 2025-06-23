@@ -134,6 +134,30 @@
       },
       "revId": "b12674b66a2bc7baa3ebe86cf893ab4050cb85af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e46a4a6_de19b5b5",
+        "filename": "src/wasm/baseline/x64/liftoff-assembler-x64-inl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 1069,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-06-23T13:35:58Z",
+      "side": 1,
+      "message": "https://chromium-review.googlesource.com/c/v8/v8/+/6657457",
+      "parentUuid": "6aa3836a_4b953c1b",
+      "range": {
+        "startLine": 1062,
+        "startChar": 0,
+        "endLine": 1069,
+        "endChar": 42
+      },
+      "revId": "b12674b66a2bc7baa3ebe86cf893ab4050cb85af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
