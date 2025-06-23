@@ -2083,6 +2083,7 @@ struct GlobalWasmState {
   // finished, and that has to happen before the WasmCodeManager gets destroyed.
   WasmCodeManager code_manager;
   WasmImportWrapperCache import_wrapper_cache;
+  WasmContWrapperCache cont_wrapper_cache;
   WasmEngine engine;
   CanonicalTypeNamesProvider type_names_provider;
 };
@@ -2135,6 +2136,11 @@ WasmCodeManager* GetWasmCodeManager() {
 WasmImportWrapperCache* GetWasmImportWrapperCache() {
   DCHECK_NOT_NULL(global_wasm_state);
   return &global_wasm_state->import_wrapper_cache;
+}
+
+WasmContWrapperCache* GetWasmContWrapperCache() {
+  DCHECK_NOT_NULL(global_wasm_state);
+  return &global_wasm_state->cont_wrapper_cache;
 }
 
 CanonicalTypeNamesProvider* GetCanonicalTypeNamesProvider() {
