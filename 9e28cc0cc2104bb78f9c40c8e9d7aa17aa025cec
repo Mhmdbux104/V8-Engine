@@ -51,6 +51,24 @@
       "message": "Also here. Maybe it makes sense to do a single pass through this file and update all occurrences (upcoming CLs add more).",
       "revId": "9e28cc0cc2104bb78f9c40c8e9d7aa17aa025cec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99b36011_27f72fea",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 4656,
+      "author": {
+        "id": 1526357
+      },
+      "writtenOn": "2025-06-23T08:05:41Z",
+      "side": 1,
+      "message": "Yes, this is also a preexisting norm from before I was working on the file. I\u0027ll do this separately; I don\u0027t think there\u0027s a benefit in doing it piecemeal at a time when I have 10+ open CLs on this file.\n\nWe may even end up getting rid of method_name entirely. There\u0027s a fair amount of pre-temporal_rs implementation scaffolding that needs cleanup.",
+      "parentUuid": "b40b8b91_47026b89",
+      "revId": "9e28cc0cc2104bb78f9c40c8e9d7aa17aa025cec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
