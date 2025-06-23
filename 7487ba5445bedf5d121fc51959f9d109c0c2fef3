@@ -34,6 +34,24 @@
       "parentUuid": "897d04a9_74eae539",
       "revId": "7487ba5445bedf5d121fc51959f9d109c0c2fef3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4fd94c6b_b109488e",
+        "filename": "src/codegen/riscv/assembler-riscv.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 598,
+      "author": {
+        "id": 1572588
+      },
+      "writtenOn": "2025-06-23T14:04:22Z",
+      "side": 1,
+      "message": "Oops, my bad. I got confused for a moment.",
+      "parentUuid": "1136b7c6_0bf4807a",
+      "revId": "7487ba5445bedf5d121fc51959f9d109c0c2fef3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
