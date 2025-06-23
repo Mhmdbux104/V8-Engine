@@ -9,10 +9,9 @@
 #include <type_traits>
 #include <utility>
 
-#include "src/base/hashing.h"
+#include "src/base/base-export.h"
 #include "src/base/logging.h"
 #include "src/base/vector.h"
-#include "src/codegen/external-reference.h"
 #include "src/codegen/source-position-table.h"
 #include "src/common/globals.h"
 #include "src/compiler/bytecode-analysis.h"
@@ -27,12 +26,14 @@
 #include "src/interpreter/bytecode-register.h"
 #include "src/interpreter/bytecodes.h"
 #include "src/interpreter/interpreter-intrinsics.h"
+#include "src/maglev/maglev-basic-block.h"
 #include "src/maglev/maglev-compilation-unit.h"
 #include "src/maglev/maglev-graph-labeller.h"
 #include "src/maglev/maglev-graph-printer.h"
 #include "src/maglev/maglev-graph.h"
 #include "src/maglev/maglev-interpreter-frame-state.h"
 #include "src/maglev/maglev-ir.h"
+#include "src/maglev/maglev-reducer.h"
 #include "src/objects/bytecode-array.h"
 #include "src/objects/elements-kind.h"
 #include "src/objects/string.h"
@@ -162,8 +163,6 @@ inline ReduceResult MaybeReduceResult::Checked() { return ReduceResult(*this); }
     using T = std::remove_pointer_t<std::decay_t<decltype(variable)>>; \
     variable = res.value()->Cast<T>();                                 \
   } while (false)
-
-enum class UseReprHintRecording { kRecord, kDoNotRecord };
 
 struct CatchBlockDetails {
   BasicBlockRef* ref = nullptr;
@@ -298,6 +297,8 @@ class MaglevGraphBuilder {
     return nullptr;
   }
 
+  MaglevReducer<MaglevGraphBuilder>& reducer() { return reducer_; }
+
   // True when this graph builder is building the subgraph of an inlined
   // function.
   bool is_inline() const { return caller_details_ != nullptr; }
@@ -312,6 +313,11 @@ class MaglevGraphBuilder {
   }
 
   DeoptFrame GetLatestCheckpointedFrame();
+  DeoptFrame GetDeoptFrameForEagerDeopt() {
+    return GetLatestCheckpointedFrame();
+  }
+  std::tuple<DeoptFrame, interpreter::Register, int>
+  GetDeoptFrameForLazyDeopt();
 
   bool need_checkpointed_loop_entry() {
     return v8_flags.maglev_speculative_hoist_phi_untagging ||
@@ -325,11 +331,12 @@ class MaglevGraphBuilder {
   V8_INLINE void RecordUseReprHintIfPhi(ValueNode* node,
                                         UseRepresentation repr);
 
+  V8_INLINE SourcePosition GetCurrentSourcePosition() const;
+
+  V8_INLINE BasicBlock* current_block() const;
   V8_INLINE void set_current_block(BasicBlock* block);
   BasicBlock* FinishInlinedBlockForCaller(
       ControlNode* control_node, ZoneVector<Node*> rem_nodes_in_call_block);
-
-  ZoneVector<Node*>& node_buffer() { return graph_->node_buffer(); }
 
   uint32_t NewObjectId() { return graph_->NewObjectId(); }
 
@@ -383,10 +390,24 @@ class MaglevGraphBuilder {
     }
   }
 
+  KnownNodeAspects& known_node_aspects() {
+    return *current_interpreter_frame_.known_node_aspects();
+  }
+
   DeoptFrame* AddInlinedArgumentsToDeoptFrame(DeoptFrame* deopt_frame,
                                               const MaglevCompilationUnit* unit,
                                               ValueNode* closure,
                                               base::Vector<ValueNode*> args);
+
+  std::pair<interpreter::Register, int> GetResultLocationAndSize() const;
+
+  V8_INLINE void AttachExceptionHandlerInfo(Node* node);
+
+  template <typename NodeT>
+  V8_INLINE void MarkPossibleSideEffect(NodeT* node);
+
+  template <bool is_possible_map_change = true>
+  V8_INLINE void ResetBuilderCachedState();
 
  private:
   // Helper class for building a subgraph with its own control flow, that is not
@@ -531,6 +552,17 @@ class MaglevGraphBuilder {
   INTRINSICS_LIST(DECLARE_VISITOR)
 #undef DECLARE_VISITOR
 
+  void TraceNewNode(Node* node) {
+#ifdef DEBUG
+    if (V8_UNLIKELY(v8_flags.trace_maglev_graph_building)) {
+      std::cout << "  " << node << "  "
+                << PrintNodeLabel(graph_labeller(), node) << ": "
+                << PrintNode(graph_labeller(), node) << std::endl;
+    }
+    new_nodes_.insert(node);
+#endif  // DEBUG
+  }
+
   // Add a new node with a dynamic set of inputs which are initialized by the
   // `post_create_input_initializer` function before the node is added to the
   // graph.
@@ -538,26 +570,14 @@ class MaglevGraphBuilder {
   V8_INLINE NodeT* AddNewNode(size_t input_count,
                               Function&& post_create_input_initializer,
                               Args&&... args);
-  template <typename NodeT, typename... Args>
-  V8_INLINE NodeT* AddNewNodeOrGetEquivalent(
-      std::initializer_list<ValueNode*> raw_inputs, Args&&... args);
   // Add a new node with a static set of inputs.
   template <typename NodeT, typename... Args>
   V8_INLINE NodeT* AddNewNode(std::initializer_list<ValueNode*> inputs,
                               Args&&... args);
-  template <typename NodeT, typename... Args>
-  V8_INLINE NodeT* CreateNewConstantNode(Args&&... args) const;
-  template <typename NodeT>
-  V8_INLINE NodeT* AttachExtraInfoAndAddToGraph(NodeT* node);
   template <typename NodeT>
   V8_INLINE void AttachDeoptCheckpoint(NodeT* node);
   template <typename NodeT>
   V8_INLINE void AttachEagerDeoptInfo(NodeT* node);
-  template <typename NodeT>
-  V8_INLINE void AttachLazyDeoptInfo(NodeT* node);
-  template <typename NodeT>
-  V8_INLINE void AttachExceptionHandlerInfo(NodeT* node);
-  V8_INLINE void AddInitializedNodeToGraph(Node* node);
 
   // Bytecode iterator of the current graph builder is inside a try-block
   // region.
@@ -713,9 +733,10 @@ class MaglevGraphBuilder {
     current_interpreter_frame_.set(dst, current_interpreter_frame_.get(src));
   }
 
-  ValueNode* GetTaggedValue(ValueNode* value,
-                            UseReprHintRecording record_use_repr_hint =
-                                UseReprHintRecording::kRecord);
+  V8_INLINE ValueNode* GetTaggedValue(
+      ValueNode* value, UseReprHintRecording record_use_repr_hint =
+                            UseReprHintRecording::kRecord);
+
   ReduceResult GetSmiValue(ValueNode* value,
                            UseReprHintRecording record_use_repr_hint =
                                UseReprHintRecording::kRecord);
@@ -727,12 +748,9 @@ class MaglevGraphBuilder {
     return GetSmiValue(value, record_use_repr_hint);
   }
 
-  ValueNode* GetTaggedValue(interpreter::Register reg,
-                            UseReprHintRecording record_use_repr_hint =
-                                UseReprHintRecording::kRecord) {
-    ValueNode* value = current_interpreter_frame_.get(reg);
-    return GetTaggedValue(value, record_use_repr_hint);
-  }
+  V8_INLINE ValueNode* GetTaggedValue(
+      interpreter::Register reg, UseReprHintRecording record_use_repr_hint =
+                                     UseReprHintRecording::kRecord);
 
   ValueNode* GetInternalizedString(interpreter::Register reg);
 
@@ -765,26 +783,21 @@ class MaglevGraphBuilder {
     return GetUint8ClampedForToNumber(current_interpreter_frame_.get(reg));
   }
 
-  std::optional<int32_t> TryGetInt32Constant(ValueNode* value);
+  V8_INLINE std::optional<int32_t> TryGetInt32Constant(ValueNode* value);
   std::optional<uint32_t> TryGetUint32Constant(ValueNode* value);
 
   // Get an Int32 representation node whose value is equivalent to the given
   // node.
   //
   // Deopts if the value is not exactly representable as an Int32.
-  ValueNode* GetInt32(ValueNode* value, bool can_be_heap_number = false);
+  V8_INLINE ValueNode* GetInt32(ValueNode* value,
+                                bool can_be_heap_number = false);
 
-  void EnsureInt32(ValueNode* value, bool can_be_heap_number = false) {
-    // Either the value is Int32 already, or we force a conversion to Int32 and
-    // cache the value in its alternative representation node.
-    GetInt32(value, can_be_heap_number);
-  }
+  V8_INLINE void EnsureInt32(ValueNode* value, bool can_be_heap_number = false);
 
-  void EnsureInt32(interpreter::Register reg) {
-    EnsureInt32(current_interpreter_frame_.get(reg));
-  }
+  V8_INLINE void EnsureInt32(interpreter::Register reg);
 
-  std::optional<double> TryGetFloat64Constant(
+  V8_INLINE std::optional<double> TryGetFloat64Constant(
       ValueNode* value, TaggedToFloat64ConversionType conversion_type);
 
 #ifdef V8_ENABLE_EXPERIMENTAL_UNDEFINED_DOUBLE
@@ -795,11 +808,8 @@ class MaglevGraphBuilder {
   // node.
   //
   // Deopts if the value is not exactly representable as a Float64.
-  ValueNode* GetFloat64(ValueNode* value);
-
-  ValueNode* GetFloat64(interpreter::Register reg) {
-    return GetFloat64(current_interpreter_frame_.get(reg));
-  }
+  V8_INLINE ValueNode* GetFloat64(ValueNode* value);
+  V8_INLINE ValueNode* GetFloat64(interpreter::Register reg);
 
   ValueNode* GetHoleyFloat64(ValueNode* value, bool convert_hole_to_undefined);
 
@@ -809,16 +819,12 @@ class MaglevGraphBuilder {
   //
   // Deopts if the ToNumber value is not exactly representable as a Float64, or
   // the ToNumber is non-trivial.
-  ValueNode* GetFloat64ForToNumber(
+  V8_INLINE ValueNode* GetFloat64ForToNumber(
       ValueNode* value, NodeType allowed_input_type,
       TaggedToFloat64ConversionType conversion_type);
-
-  ValueNode* GetFloat64ForToNumber(
+  V8_INLINE ValueNode* GetFloat64ForToNumber(
       interpreter::Register reg, NodeType allowed_input_type,
-      TaggedToFloat64ConversionType conversion_type) {
-    return GetFloat64ForToNumber(current_interpreter_frame_.get(reg),
-                                 allowed_input_type, conversion_type);
-  }
+      TaggedToFloat64ConversionType conversion_type);
 
   ValueNode* GetHoleyFloat64ForToNumber(
       ValueNode* value, NodeType allowed_input_type,
@@ -926,7 +932,6 @@ class MaglevGraphBuilder {
       std::pair<interpreter::Register, interpreter::Register> target,
       NodeT* value);
 
-  std::pair<interpreter::Register, int> GetResultLocationAndSize() const;
 #ifdef DEBUG
   bool HasOutputRegister(interpreter::Register reg) const;
 #endif
@@ -935,18 +940,10 @@ class MaglevGraphBuilder {
   DeoptFrame* GetDeoptFrameForEagerCall(const MaglevCompilationUnit* unit,
                                         ValueNode* closure,
                                         base::Vector<ValueNode*> args);
-  DeoptFrame GetDeoptFrameForLazyDeopt(interpreter::Register result_location,
-                                       int result_size);
   DeoptFrame GetDeoptFrameForLazyDeoptHelper(
       interpreter::Register result_location, int result_size,
       DeoptFrameScope* scope, bool mark_accumulator_dead);
   InterpretedDeoptFrame GetDeoptFrameForEntryStackCheck();
-
-  template <typename NodeT>
-  V8_INLINE void MarkPossibleSideEffect(NodeT* node);
-
-  template <bool is_possible_map_change = true>
-  V8_INLINE void ResetBuilderCachedState();
 
   int next_offset() const {
     return iterator_.current_offset() + iterator_.current_bytecode_size();
@@ -981,8 +978,6 @@ class MaglevGraphBuilder {
   template <UseReprHintRecording hint = UseReprHintRecording::kRecord>
   V8_INLINE ValueNode* ConvertInputTo(ValueNode* input,
                                       ValueRepresentation expected);
-
-  V8_INLINE void FlushNodesToBlock();
 
   template <typename NodeT>
   static constexpr UseReprHintRecording ShouldRecordUseReprHint() {
@@ -1292,8 +1287,8 @@ class MaglevGraphBuilder {
       ValueNode* this_function, ValueNode* new_target,
       std::pair<interpreter::Register, interpreter::Register> result);
 
-  ValueNode* BuildSmiUntag(ValueNode* node);
-  ValueNode* BuildNumberOrOddballToFloat64(
+  V8_INLINE ValueNode* BuildSmiUntag(ValueNode* node);
+  V8_INLINE ValueNode* BuildNumberOrOddballToFloat64(
       ValueNode* node, NodeType allowed_input_type,
       TaggedToFloat64ConversionType conversion_type);
 
@@ -1968,9 +1963,6 @@ class MaglevGraphBuilder {
   int parameter_count() const { return compilation_unit_->parameter_count(); }
   int parameter_count_without_receiver() const { return parameter_count() - 1; }
   int register_count() const { return compilation_unit_->register_count(); }
-  KnownNodeAspects& known_node_aspects() {
-    return *current_interpreter_frame_.known_node_aspects();
-  }
 
   float GetCurrentCallFrequency() {
     if (!is_inline()) return 1.0f;
@@ -1990,6 +1982,8 @@ class MaglevGraphBuilder {
     DCHECK(is_inline());
     return bytecode().length();
   }
+
+  MaglevReducer<MaglevGraphBuilder> reducer_;
 
   LocalIsolate* const local_isolate_;
   MaglevCompilationUnit* const compilation_unit_;
@@ -2054,6 +2048,8 @@ class MaglevGraphBuilder {
     return peeled_iteration_count_ > 0;
   }
 
+  V8_INLINE compiler::FeedbackSource current_speculation_feedback();
+
   // When loop SPeeling is enabled then the second-last peeling iteration
   // is the optimistic iteration. At the end we try to compile the JumpLoop and
   // only proceed with the fallback iteration 0, if the loop state is
@@ -2079,10 +2075,8 @@ class MaglevGraphBuilder {
 
   // Current block information.
   bool in_prologue_ = true;
-  BasicBlock* current_block_ = nullptr;
   std::optional<InterpretedDeoptFrame> entry_stack_check_frame_;
   std::optional<DeoptFrame> latest_checkpointed_frame_;
-  SourcePosition current_source_position_;
   struct ForInState {
     ValueNode* receiver = nullptr;
     ValueNode* cache_type = nullptr;
@@ -2100,7 +2094,6 @@ class MaglevGraphBuilder {
   MergePointInterpreterFrameState** merge_states_;
 
   InterpreterFrameState current_interpreter_frame_;
-  compiler::FeedbackSource current_speculation_feedback_;
   SpeculationMode current_speculation_mode_ =
       SpeculationMode::kDisallowSpeculation;
 
@@ -2134,56 +2127,6 @@ class MaglevGraphBuilder {
 
   std::unordered_set<Node*> new_nodes_;
 #endif
-
-  // Some helpers for CSE
-
-  static size_t fast_hash_combine(size_t seed, size_t h) {
-    // Implementation from boost. Good enough for GVN.
-    return h + 0x9e3779b9 + (seed << 6) + (seed >> 2);
-  }
-
-  template <typename T>
-  static size_t gvn_hash_value(const T& in) {
-    return base::hash_value(in);
-  }
-
-  static size_t gvn_hash_value(const compiler::MapRef& map) {
-    return map.hash_value();
-  }
-
-  static size_t gvn_hash_value(const interpreter::Register& reg) {
-    return base::hash_value(reg.index());
-  }
-
-  static size_t gvn_hash_value(const Representation& rep) {
-    return base::hash_value(rep.kind());
-  }
-
-  static size_t gvn_hash_value(const ExternalReference& ref) {
-    return base::hash_value(ref.address());
-  }
-
-  static size_t gvn_hash_value(const PolymorphicAccessInfo& access_info) {
-    return access_info.hash_value();
-  }
-
-  template <typename T>
-  static size_t gvn_hash_value(const v8::internal::ZoneCompactSet<T>& vector) {
-    size_t hash = base::hash_value(vector.size());
-    for (auto e : vector) {
-      hash = fast_hash_combine(hash, gvn_hash_value(e));
-    }
-    return hash;
-  }
-
-  template <typename T>
-  static size_t gvn_hash_value(const v8::internal::ZoneVector<T>& vector) {
-    size_t hash = base::hash_value(vector.size());
-    for (auto e : vector) {
-      hash = fast_hash_combine(hash, gvn_hash_value(e));
-    }
-    return hash;
-  }
 
   bool CanSpeculateCall() const {
     return current_speculation_mode_ == SpeculationMode::kAllowSpeculation;
