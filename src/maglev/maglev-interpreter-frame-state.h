@@ -1090,6 +1090,10 @@ class MergePointInterpreterFrameState {
     return catch_block_context_register_;
   }
 
+  void set_predecessor_count(uint32_t predecessor_count) {
+    predecessor_count_ = predecessor_count;
+  }
+
  private:
   using kBasicBlockTypeBits = base::BitField<BasicBlockType, 0, 2>;
   using kIsResumableLoopBit = kBasicBlockTypeBits::Next<bool, 1>;
