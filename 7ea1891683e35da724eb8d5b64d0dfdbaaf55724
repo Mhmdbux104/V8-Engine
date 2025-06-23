@@ -63,6 +63,30 @@
       },
       "revId": "7ea1891683e35da724eb8d5b64d0dfdbaaf55724",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21269353_a9ce8f50",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1526357
+      },
+      "writtenOn": "2025-06-23T15:11:42Z",
+      "side": 1,
+      "message": "Yeah so a missing piece here is that the actual validity check is far less than the full range of i128, and we should be performing that check earlier. I added am API upstream to do that (https://github.com/boa-dev/temporal/pull/363), but in light of these comments that needs to be fixed too.\n\nb/401065166 for fixing this.",
+      "parentUuid": "6c1106e3_c60255f2",
+      "range": {
+        "startLine": 366,
+        "startChar": 2,
+        "endLine": 368,
+        "endChar": 3
+      },
+      "revId": "7ea1891683e35da724eb8d5b64d0dfdbaaf55724",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
