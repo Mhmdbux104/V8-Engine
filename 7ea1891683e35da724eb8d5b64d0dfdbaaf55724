@@ -39,6 +39,30 @@
       },
       "revId": "7ea1891683e35da724eb8d5b64d0dfdbaaf55724",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c1106e3_c60255f2",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-06-23T14:56:38Z",
+      "side": 1,
+      "message": "Actually, now that you say it, can this overflow the signed I128 if you have the positive bigint `0xffff_ffff_ffff_ffff_ffff_ffff_ffff_ffff`?",
+      "parentUuid": "d32726b7_24995be8",
+      "range": {
+        "startLine": 366,
+        "startChar": 2,
+        "endLine": 368,
+        "endChar": 3
+      },
+      "revId": "7ea1891683e35da724eb8d5b64d0dfdbaaf55724",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
