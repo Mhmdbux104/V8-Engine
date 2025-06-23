@@ -19,8 +19,8 @@ void MaglevGraphBuilder::Build() {
   DCHECK(!is_inline());
 
   DCHECK_EQ(inlining_id_, SourcePosition::kNotInlined);
-  current_source_position_ = SourcePosition(
-      compilation_unit_->shared_function_info().StartPosition(), inlining_id_);
+  reducer_.SetBytecodeOffset(entrypoint_);
+  reducer_.SetStartSourcePosition(inlining_id_);
 
   StartPrologue();
   for (int i = 0; i < parameter_count(); i++) {
@@ -41,7 +41,7 @@ void MaglevGraphBuilder::Build() {
   new (function_entry_stack_check->lazy_deopt_info()) LazyDeoptInfo(
       zone(), GetDeoptFrameForEntryStackCheck(),
       interpreter::Register::invalid_value(), 0, compiler::FeedbackSource());
-  AddInitializedNodeToGraph(function_entry_stack_check);
+  reducer_.AddInitializedNodeToGraph(function_entry_stack_check);
 
   BuildMergeStates();
   EndPrologue();
@@ -62,13 +62,13 @@ void MaglevGraphBuilder::Build() {
 }
 
 void MaglevGraphBuilder::BuildBody() {
+  int position = 0;
   while (!source_position_iterator_.done() &&
          source_position_iterator_.code_offset() < entrypoint_) {
-    current_source_position_ = SourcePosition(
-        source_position_iterator_.source_position().ScriptOffset(),
-        inlining_id_);
+    position = source_position_iterator_.source_position().ScriptOffset();
     source_position_iterator_.Advance();
   }
+  reducer_.SetSourcePosition(position, inlining_id_);
   for (iterator_.SetOffset(entrypoint_); !iterator_.done();
        iterator_.Advance()) {
     local_isolate_->heap()->Safepoint();
@@ -98,8 +98,15 @@ void MaglevGraphBuilder::RecordUseReprHintIfPhi(ValueNode* node,
   }
 }
 
+SourcePosition MaglevGraphBuilder::GetCurrentSourcePosition() const {
+  return reducer_.current_provenance().position;
+}
+
+BasicBlock* MaglevGraphBuilder::current_block() const {
+  return reducer_.current_block();
+}
 void MaglevGraphBuilder::set_current_block(BasicBlock* block) {
-  current_block_ = block;
+  reducer_.set_current_block(block);
 }
 
 bool MaglevGraphBuilder::ShouldEmitInterruptBudgetChecks() {
@@ -142,8 +149,8 @@ BasicBlock* MaglevGraphBuilder::CreateEdgeSplitBlock(
     std::cout << "== New empty block ==" << std::endl;
     PrintVirtualObjects();
   }
-  DCHECK_NULL(current_block_);
-  current_block_ = zone()->New<BasicBlock>(nullptr, zone());
+  DCHECK_NULL(current_block());
+  set_current_block(zone()->New<BasicBlock>(nullptr, zone()));
   BasicBlock* result = FinishBlock<Jump>({}, &jump_targets);
   result->set_edge_split_block(predecessor);
 #ifdef DEBUG
@@ -173,7 +180,7 @@ void MaglevGraphBuilder::ProcessMergePointAtExceptionHandlerStart(int offset) {
     for (Phi* phi : *merge_states_[offset]->phis()) {
       graph_labeller()->RegisterNode(phi, compilation_unit_,
                                      BytecodeOffset(offset),
-                                     current_source_position_);
+                                     GetCurrentSourcePosition());
       if (v8_flags.trace_maglev_graph_building) {
         std::cout << "  " << phi << "  "
                   << PrintNodeLabel(graph_labeller(), phi) << ": "
@@ -261,7 +268,7 @@ void MaglevGraphBuilder::RegisterPhisWithGraphLabeller(
 // Called when a block is killed by an unconditional eager deopt.
 ReduceResult MaglevGraphBuilder::EmitUnconditionalDeopt(
     DeoptimizeReason reason) {
-  current_block_->set_deferred(true);
+  current_block()->set_deferred(true);
   // Create a block rather than calling finish, since we don't yet know the
   // next block's offset before the loop skipping the rest of the bytecodes.
   FinishBlock<Deopt>({}, reason);
@@ -298,7 +305,7 @@ void MaglevGraphBuilder::KillPeeledLoopTargets(int peelings) {
 }
 
 void MaglevGraphBuilder::MarkBytecodeDead() {
-  DCHECK_NULL(current_block_);
+  DCHECK_NULL(current_block());
   if (v8_flags.trace_maglev_graph_building) {
     std::cout << "== Dead ==\n"
               << std::setw(4) << iterator_.current_offset() << " : ";
@@ -344,7 +351,8 @@ void MaglevGraphBuilder::MarkBytecodeDead() {
 void MaglevGraphBuilder::UpdateSourceAndBytecodePosition(int offset) {
   if (source_position_iterator_.done()) return;
   if (source_position_iterator_.code_offset() == offset) {
-    current_source_position_ = SourcePosition(
+    reducer_.SetBytecodeOffset(iterator_.current_offset());
+    reducer_.SetSourcePosition(
         source_position_iterator_.source_position().ScriptOffset(),
         inlining_id_);
     source_position_iterator_.Advance();
@@ -377,7 +385,7 @@ void MaglevGraphBuilder::VisitSingleBytecode() {
     if (merge_state->is_resumable_loop()) {
       current_for_in_state.enum_cache_indices = nullptr;
     }
-    if (current_block_ != nullptr) {
+    if (current_block() != nullptr) {
       DCHECK(!preserve_known_node_aspects);
       // TODO(leszeks): Re-evaluate this DCHECK, we might hit it if the only
       // bytecodes in this basic block were only register juggling.
@@ -430,7 +438,7 @@ void MaglevGraphBuilder::VisitSingleBytecode() {
     // this block is guaranteed to have a merge_state_, and hence to not have
     // a `predecessor_` field.
     StartNewBlock(offset, /*predecessor*/ nullptr);
-  } else if (V8_UNLIKELY(current_block_ == nullptr)) {
+  } else if (V8_UNLIKELY(current_block() == nullptr)) {
     // If we don't have a current block, the bytecode must be dead (because of
     // some earlier deopt). Mark this bytecode dead too and return.
     // TODO(leszeks): Merge these two conditions by marking dead states with
@@ -471,7 +479,7 @@ void MaglevGraphBuilder::VisitSingleBytecode() {
     }
   }
 
-  DCHECK_NOT_NULL(current_block_);
+  DCHECK_NOT_NULL(current_block());
 #ifdef DEBUG
   // Clear new nodes for the next VisitFoo
   new_nodes_.clear();
@@ -499,24 +507,6 @@ void MaglevGraphBuilder::VisitSingleBytecode() {
   }
 }
 
-void MaglevGraphBuilder::AddInitializedNodeToGraph(Node* node) {
-  // VirtualObjects should never be add to the Maglev graph.
-  DCHECK(!node->Is<VirtualObject>());
-  node_buffer().push_back(node);
-  node->set_owner(current_block_);
-  if (has_graph_labeller())
-    graph_labeller()->RegisterNode(node, compilation_unit_,
-                                   BytecodeOffset(iterator_.current_offset()),
-                                   current_source_position_);
-  if (v8_flags.trace_maglev_graph_building) {
-    std::cout << "  " << node << "  " << PrintNodeLabel(graph_labeller(), node)
-              << ": " << PrintNode(graph_labeller(), node) << std::endl;
-  }
-#ifdef DEBUG
-  new_nodes_.insert(node);
-#endif
-}
-
 // Add a new node with a dynamic set of inputs which are initialized by the
 // `post_create_input_initializer` function before the node is added to the
 // graph.
@@ -524,154 +514,20 @@ template <typename NodeT, typename Function, typename... Args>
 NodeT* MaglevGraphBuilder::AddNewNode(size_t input_count,
                                       Function&& post_create_input_initializer,
                                       Args&&... args) {
-  NodeT* node =
-      NodeBase::New<NodeT>(zone(), input_count, std::forward<Args>(args)...);
-  post_create_input_initializer(node);
-  return AttachExtraInfoAndAddToGraph(node);
-}
-
-template <typename NodeT, typename... Args>
-NodeT* MaglevGraphBuilder::AddNewNodeOrGetEquivalent(
-    std::initializer_list<ValueNode*> raw_inputs, Args&&... args) {
-  DCHECK(v8_flags.maglev_cse);
-  static constexpr Opcode op = Node::opcode_of<NodeT>;
-  static_assert(Node::participate_in_cse(op));
-  using options_result =
-      std::invoke_result_t<decltype(&NodeT::options), const NodeT>;
-  static_assert(std::is_assignable_v<options_result, std::tuple<Args...>>,
-                "Instruction participating in CSE needs options() returning "
-                "a tuple matching the constructor arguments");
-  static_assert(IsFixedInputNode<NodeT>());
-  static_assert(NodeT::kInputCount <= 3);
-
-  std::array<ValueNode*, NodeT::kInputCount> inputs;
-  // Nodes with zero input count don't have kInputTypes defined.
-  if constexpr (NodeT::kInputCount > 0) {
-    int i = 0;
-    constexpr UseReprHintRecording hint = ShouldRecordUseReprHint<NodeT>();
-    for (ValueNode* raw_input : raw_inputs) {
-      // TODO(marja): Here we might already have the empty type for the
-      // node. Generate a deopt and make callers handle it.
-      inputs[i] = ConvertInputTo<hint>(raw_input, NodeT::kInputTypes[i]);
-      i++;
-    }
-    if constexpr (IsCommutativeNode(Node::opcode_of<NodeT>)) {
-      static_assert(NodeT::kInputCount == 2);
-      if ((IsConstantNode(inputs[0]->opcode()) || inputs[0] > inputs[1]) &&
-          !IsConstantNode(inputs[1]->opcode())) {
-        std::swap(inputs[0], inputs[1]);
-      }
-    }
-  }
-
-  uint32_t value_number;
-  {
-    size_t tmp_value_number = base::hash_value(op);
-    (
-        [&] {
-          tmp_value_number =
-              fast_hash_combine(tmp_value_number, gvn_hash_value(args));
-        }(),
-        ...);
-    for (const auto& inp : inputs) {
-      tmp_value_number =
-          fast_hash_combine(tmp_value_number, base::hash_value(inp));
-    }
-    value_number = static_cast<uint32_t>(tmp_value_number);
-  }
-
-  auto exists = known_node_aspects().available_expressions.find(value_number);
-  if (exists != known_node_aspects().available_expressions.end()) {
-    auto candidate = exists->second.node;
-    const bool sanity_check =
-        candidate->Is<NodeT>() &&
-        static_cast<size_t>(candidate->input_count()) == inputs.size();
-    DCHECK_IMPLIES(sanity_check,
-                   (StaticPropertiesForOpcode(op) & candidate->properties()) ==
-                       candidate->properties());
-    const bool epoch_check =
-        !Node::needs_epoch_check(op) ||
-        known_node_aspects().effect_epoch() <= exists->second.effect_epoch;
-    if (sanity_check && epoch_check) {
-      if (static_cast<NodeT*>(candidate)->options() ==
-          std::tuple{std::forward<Args>(args)...}) {
-        int i = 0;
-        for (const auto& inp : inputs) {
-          if (inp != candidate->input(i).node()) {
-            break;
-          }
-          i++;
-        }
-        if (static_cast<size_t>(i) == inputs.size()) {
-          return static_cast<NodeT*>(candidate);
-        }
-      }
-    }
-    if (!epoch_check) {
-      known_node_aspects().available_expressions.erase(exists);
-    }
-  }
-  NodeT* node =
-      NodeBase::New<NodeT>(zone(), inputs.size(), std::forward<Args>(args)...);
-  int i = 0;
-  for (ValueNode* input : inputs) {
-    DCHECK_NOT_NULL(input);
-    node->set_input(i++, input);
-  }
-  DCHECK_EQ(node->options(), std::tuple{std::forward<Args>(args)...});
-  uint32_t epoch = Node::needs_epoch_check(op)
-                       ? known_node_aspects().effect_epoch()
-                       : KnownNodeAspects::kEffectEpochForPureInstructions;
-  if (epoch != KnownNodeAspects::kEffectEpochOverflow) {
-    known_node_aspects().available_expressions[value_number] = {node, epoch};
-  }
-  return AttachExtraInfoAndAddToGraph(node);
+  NodeT* node = reducer_.AddNewNode<NodeT>(
+      input_count, std::move(post_create_input_initializer),
+      std::forward<Args>(args)...);
+  TraceNewNode(node);
+  MarkPossibleSideEffect(node);
+  return node;
 }
 
 // Add a new node with a static set of inputs.
 template <typename NodeT, typename... Args>
 NodeT* MaglevGraphBuilder::AddNewNode(std::initializer_list<ValueNode*> inputs,
                                       Args&&... args) {
-  static_assert(IsFixedInputNode<NodeT>());
-  if constexpr (Node::participate_in_cse(Node::opcode_of<NodeT>)) {
-    if (v8_flags.maglev_cse) {
-      return AddNewNodeOrGetEquivalent<NodeT>(inputs,
-                                              std::forward<Args>(args)...);
-    }
-  }
-  NodeT* node =
-      NodeBase::New<NodeT>(zone(), inputs.size(), std::forward<Args>(args)...);
-  SetNodeInputs(node, inputs);
-  return AttachExtraInfoAndAddToGraph(node);
-}
-
-template <typename NodeT, typename... Args>
-NodeT* MaglevGraphBuilder::CreateNewConstantNode(Args&&... args) const {
-  static_assert(IsConstantNode(Node::opcode_of<NodeT>));
-  NodeT* node = NodeBase::New<NodeT>(zone(), std::forward<Args>(args)...);
-  static_assert(!NodeT::kProperties.can_eager_deopt());
-  static_assert(!NodeT::kProperties.can_lazy_deopt());
-  static_assert(!NodeT::kProperties.can_throw());
-  static_assert(!NodeT::kProperties.can_write());
-  if (has_graph_labeller()) graph_labeller()->RegisterNode(node);
-  if (v8_flags.trace_maglev_graph_building) {
-    std::cout << "  " << node << "  " << PrintNodeLabel(graph_labeller(), node)
-              << ": " << PrintNode(graph_labeller(), node) << std::endl;
-  }
-  return node;
-}
-
-template <typename NodeT>
-NodeT* MaglevGraphBuilder::AttachExtraInfoAndAddToGraph(NodeT* node) {
-  static_assert(NodeT::kProperties.is_deopt_checkpoint() +
-                    NodeT::kProperties.can_eager_deopt() +
-                    NodeT::kProperties.can_lazy_deopt() <=
-                1);
-  AttachDeoptCheckpoint(node);
-  AttachEagerDeoptInfo(node);
-  AttachLazyDeoptInfo(node);
-  AttachExceptionHandlerInfo(node);
-  AddInitializedNodeToGraph(node);
+  NodeT* node = reducer_.AddNewNode<NodeT>(inputs, std::forward<Args>(args)...);
+  TraceNewNode(node);
   MarkPossibleSideEffect(node);
   return node;
 }
@@ -687,90 +543,7 @@ template <typename NodeT>
 void MaglevGraphBuilder::AttachEagerDeoptInfo(NodeT* node) {
   if constexpr (NodeT::kProperties.can_eager_deopt()) {
     node->SetEagerDeoptInfo(zone(), GetLatestCheckpointedFrame(),
-                            current_speculation_feedback_);
-  }
-}
-
-template <typename NodeT>
-void MaglevGraphBuilder::AttachLazyDeoptInfo(NodeT* node) {
-  if constexpr (NodeT::kProperties.can_lazy_deopt()) {
-    interpreter::Register result_location;
-    int result_size;
-    if (lazy_deopt_result_location_scope_) {
-      result_location = lazy_deopt_result_location_scope_->result_location();
-      result_size = lazy_deopt_result_location_scope_->result_size();
-    } else {
-      std::tie(result_location, result_size) = GetResultLocationAndSize();
-    }
-    new (node->lazy_deopt_info()) LazyDeoptInfo(
-        zone(), GetDeoptFrameForLazyDeopt(result_location, result_size),
-        result_location, result_size, current_speculation_feedback_);
-  }
-}
-
-template <typename NodeT>
-void MaglevGraphBuilder::AttachExceptionHandlerInfo(NodeT* node) {
-  if constexpr (NodeT::kProperties.can_throw()) {
-    CatchBlockDetails catch_block = GetCurrentTryCatchBlock();
-    if (catch_block.ref) {
-      if (!catch_block.exception_handler_was_used) {
-        // Attach an empty live exception handler to mark that there's a
-        // matching catch but we'll lazy deopt if we ever throw.
-        new (node->exception_handler_info())
-            ExceptionHandlerInfo(ExceptionHandlerInfo::kLazyDeopt);
-        DCHECK(node->exception_handler_info()->HasExceptionHandler());
-        DCHECK(node->exception_handler_info()->ShouldLazyDeopt());
-        if constexpr (std ::is_same_v<NodeT, CallKnownJSFunction>) {
-          if (is_non_eager_inlining_enabled()) {
-            // Ensure that we always have the handler of inline call
-            // candidates.
-            current_block_->AddExceptionHandler(node->exception_handler_info());
-          }
-        }
-        return;
-      }
-
-      DCHECK_IMPLIES(!IsInsideTryBlock(), is_inline());
-      if (catch_block.block_already_exists) {
-        DCHECK(!IsInsideTryBlock());
-        // If we are inlining a function non-eagerly and we are not inside a
-        // try block, then the catch block already exists.
-        new (node->exception_handler_info()) ExceptionHandlerInfo(
-            catch_block.ref->block_ptr(), catch_block.deopt_frame_distance);
-      } else {
-        // If we are inside a try block for the current builder or if we are
-        // inside an eager inlined call inside a try block, the catch basic
-        // block doesn't exist yet, use the ref-list mechanism.
-        new (node->exception_handler_info()) ExceptionHandlerInfo(
-            catch_block.ref, catch_block.deopt_frame_distance);
-      }
-
-      DCHECK(node->exception_handler_info()->HasExceptionHandler());
-      DCHECK(!node->exception_handler_info()->ShouldLazyDeopt());
-
-      current_block_->AddExceptionHandler(node->exception_handler_info());
-
-      if (IsInsideTryBlock()) {
-        // Merge the current state into the handler state.
-        auto state = GetCatchBlockFrameState();
-        DCHECK_NOT_NULL(state);
-        state->MergeThrow(this, compilation_unit_,
-                          *current_interpreter_frame_.known_node_aspects(),
-                          current_interpreter_frame_.virtual_objects());
-      }
-    } else {
-      // Patch no exception handler marker.
-      // TODO(victorgomes): Avoid allocating exception handler data in this
-      // case.
-      new (node->exception_handler_info()) ExceptionHandlerInfo();
-      DCHECK(!node->exception_handler_info()->HasExceptionHandler());
-      if constexpr (std ::is_same_v<NodeT, CallKnownJSFunction>) {
-        if (is_non_eager_inlining_enabled()) {
-          // Ensure that we always have the handler of inline call candidates.
-          current_block_->AddExceptionHandler(node->exception_handler_info());
-        }
-      }
-    }
+                            current_speculation_feedback());
   }
 }
 
@@ -959,7 +732,7 @@ ValueNode* MaglevGraphBuilder::GetSecondValue(ValueNode* result) {
     DCHECK_EQ(result->opcode(), Opcode::kForInPrepare);
   }
   // {result} must be the last node in the current block.
-  DCHECK_EQ(node_buffer().back(), result);
+  // DCHECK_EQ(node_buffer().back(), result);
   return AddNewNode<GetSecondReturnedValue>({});
 }
 
@@ -997,6 +770,69 @@ void MaglevGraphBuilder::StoreRegisterPair(
                  value->lazy_deopt_info()->IsResultRegister(target1));
 }
 
+void MaglevGraphBuilder::AttachExceptionHandlerInfo(Node* node) {
+  CatchBlockDetails catch_block = GetCurrentTryCatchBlock();
+  if (catch_block.ref) {
+    if (!catch_block.exception_handler_was_used) {
+      // Attach an empty live exception handler to mark that there's a
+      // matching catch but we'll lazy deopt if we ever throw.
+      new (node->exception_handler_info())
+          ExceptionHandlerInfo(ExceptionHandlerInfo::kLazyDeopt);
+      DCHECK(node->exception_handler_info()->HasExceptionHandler());
+      DCHECK(node->exception_handler_info()->ShouldLazyDeopt());
+      if (node->Is<CallKnownJSFunction>()) {
+        if (is_non_eager_inlining_enabled()) {
+          // Ensure that we always have the handler of inline call
+          // candidates.
+          current_block()->AddExceptionHandler(node->exception_handler_info());
+        }
+      }
+      return;
+    }
+
+    DCHECK_IMPLIES(!IsInsideTryBlock(), is_inline());
+    if (catch_block.block_already_exists) {
+      DCHECK(!IsInsideTryBlock());
+      // If we are inlining a function non-eagerly and we are not inside a
+      // try block, then the catch block already exists.
+      new (node->exception_handler_info()) ExceptionHandlerInfo(
+          catch_block.ref->block_ptr(), catch_block.deopt_frame_distance);
+    } else {
+      // If we are inside a try block for the current builder or if we are
+      // inside an eager inlined call inside a try block, the catch basic
+      // block doesn't exist yet, use the ref-list mechanism.
+      new (node->exception_handler_info()) ExceptionHandlerInfo(
+          catch_block.ref, catch_block.deopt_frame_distance);
+    }
+
+    DCHECK(node->exception_handler_info()->HasExceptionHandler());
+    DCHECK(!node->exception_handler_info()->ShouldLazyDeopt());
+
+    current_block()->AddExceptionHandler(node->exception_handler_info());
+
+    if (IsInsideTryBlock()) {
+      // Merge the current state into the handler state.
+      auto state = GetCatchBlockFrameState();
+      DCHECK_NOT_NULL(state);
+      state->MergeThrow(this, compilation_unit_,
+                        *current_interpreter_frame_.known_node_aspects(),
+                        current_interpreter_frame_.virtual_objects());
+    }
+  } else {
+    // Patch no exception handler marker.
+    // TODO(victorgomes): Avoid allocating exception handler data in this
+    // case.
+    new (node->exception_handler_info()) ExceptionHandlerInfo();
+    DCHECK(!node->exception_handler_info()->HasExceptionHandler());
+    if (node->Is<CallKnownJSFunction>()) {
+      if (is_non_eager_inlining_enabled()) {
+        // Ensure that we always have the handler of inline call candidates.
+        current_block()->AddExceptionHandler(node->exception_handler_info());
+      }
+    }
+  }
+}
+
 template <typename NodeT>
 void MaglevGraphBuilder::MarkPossibleSideEffect(NodeT* node) {
   if constexpr (NodeT::kProperties.can_read() ||
@@ -1014,10 +850,6 @@ void MaglevGraphBuilder::MarkPossibleSideEffect(NodeT* node) {
 
   // Don't do anything for nodes without side effects.
   if constexpr (!NodeT::kProperties.can_write()) return;
-
-  if (v8_flags.maglev_cse) {
-    known_node_aspects().increment_effect_epoch();
-  }
 
   // We only need to clear unstable node aspects on the current builder, not
   // the parent, since we'll anyway copy the known_node_aspects to the parent
@@ -1070,15 +902,15 @@ void MaglevGraphBuilder::StartNewBlock(int offset, BasicBlock* predecessor) {
 void MaglevGraphBuilder::StartNewBlock(
     BasicBlock* predecessor, MergePointInterpreterFrameState* merge_state,
     BasicBlockRef& refs_to_block) {
-  DCHECK_NULL(current_block_);
-  current_block_ = zone()->New<BasicBlock>(merge_state, zone());
+  DCHECK_NULL(current_block());
+  set_current_block(zone()->New<BasicBlock>(merge_state, zone()));
   if (merge_state == nullptr) {
     DCHECK_NOT_NULL(predecessor);
-    current_block_->set_predecessor(predecessor);
+    current_block()->set_predecessor(predecessor);
   } else {
-    merge_state->InitializeWithBasicBlock(current_block_);
+    merge_state->InitializeWithBasicBlock(current_block());
   }
-  refs_to_block.Bind(current_block_);
+  refs_to_block.Bind(current_block());
 }
 
 template <UseReprHintRecording hint>
@@ -1099,15 +931,6 @@ ValueNode* MaglevGraphBuilder::ConvertInputTo(ValueNode* input,
       // These conversion should be explicitly done beforehand.
       UNREACHABLE();
   }
-}
-
-void MaglevGraphBuilder::FlushNodesToBlock() {
-  ZoneVector<Node*>& nodes = current_block_->nodes();
-  size_t old_size = nodes.size();
-  nodes.resize(old_size + node_buffer().size());
-  std::copy(node_buffer().begin(), node_buffer().end(),
-            nodes.begin() + old_size);
-  node_buffer().clear();
 }
 
 template <typename NodeT>
@@ -1136,8 +959,8 @@ BasicBlock* MaglevGraphBuilder::FinishBlock(
   static_assert(!ControlNodeT::kProperties.can_lazy_deopt());
   static_assert(!ControlNodeT::kProperties.can_throw());
   static_assert(!ControlNodeT::kProperties.can_write());
-  control_node->set_owner(current_block_);
-  current_block_->set_control_node(control_node);
+  control_node->set_owner(current_block());
+  current_block()->set_control_node(control_node);
   // Clear unobserved context slot stores when there is any controlflow.
   // TODO(olivf): More precision could be achieved by tracking dominating
   // stores within known_node_aspects. For this we could use a stack of
@@ -1147,15 +970,14 @@ BasicBlock* MaglevGraphBuilder::FinishBlock(
   // TODO(olivf): Support allocation folding across control flow.
   ClearCurrentAllocationBlock();
 
-  BasicBlock* block = current_block_;
-  FlushNodesToBlock();
-  current_block_ = nullptr;
+  BasicBlock* block = current_block();
+  reducer_.FlushNodesToBlock();
+  set_current_block(nullptr);
 
   graph()->Add(block);
   if (has_graph_labeller()) {
-    graph_labeller()->RegisterNode(control_node, compilation_unit_,
-                                   BytecodeOffset(iterator_.current_offset()),
-                                   current_source_position_);
+    graph_labeller()->RegisterNode(control_node,
+                                   &reducer_.current_provenance());
     if (v8_flags.trace_maglev_graph_building) {
       bool kSkipTargets = true;
       std::cout << "  " << control_node << "  "
@@ -1173,7 +995,7 @@ void MaglevGraphBuilder::StartFallthroughBlock(int next_block_offset,
   // which case we merge our state into it. That merge-point could also be a
   // loop header, in which case the merge state might not exist yet (if the
   // only predecessors are this path and the JumpLoop).
-  DCHECK_NULL(current_block_);
+  DCHECK_NULL(current_block());
 
   if (predecessor_count(next_block_offset) == 1) {
     if (v8_flags.trace_maglev_graph_building) {
