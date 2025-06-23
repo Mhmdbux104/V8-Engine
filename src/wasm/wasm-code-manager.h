@@ -52,6 +52,7 @@ class NativeModule;
 struct WasmCompilationResult;
 class WasmEngine;
 class WasmImportWrapperCache;
+class WasmContWrapperCache;
 struct WasmModule;
 enum class WellKnownImport : uint8_t;
 
@@ -94,6 +95,7 @@ class V8_EXPORT_PRIVATE WasmCode final {
     kWasmFunction,
     kWasmToCapiWrapper,
     kWasmToJsWrapper,
+    kWasmNewContWrapper,
 #if V8_ENABLE_DRUMBRAKE
     kInterpreterEntry,
 #endif  // V8_ENABLE_DRUMBRAKE
@@ -386,6 +388,7 @@ class V8_EXPORT_PRIVATE WasmCode final {
  private:
   friend class NativeModule;
   friend class WasmImportWrapperCache;
+  friend class WasmContWrapperCache;
 
   WasmCode(NativeModule* native_module, int index,
            base::Vector<uint8_t> instructions, int stack_slots, int ool_spills,
@@ -1225,6 +1228,7 @@ class V8_EXPORT_PRIVATE WasmCodeManager final {
   friend class WasmCodeLookupCache;
   friend class WasmEngine;
   friend class WasmImportWrapperCache;
+  friend class WasmContWrapperCache;
 
   std::shared_ptr<NativeModule> NewNativeModule(
       Isolate* isolate, WasmEnabledFeatures enabled_features,

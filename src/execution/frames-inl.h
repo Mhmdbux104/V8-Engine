@@ -329,6 +329,9 @@ inline WasmSegmentStartFrame::WasmSegmentStartFrame(
     StackFrameIteratorBase* iterator)
     : WasmFrame(iterator) {}
 
+inline WasmContStartFrame::WasmContStartFrame(StackFrameIteratorBase* iterator)
+    : WasmFrame(iterator) {}
+
 inline WasmExitFrame::WasmExitFrame(StackFrameIteratorBase* iterator)
     : WasmFrame(iterator) {}
 

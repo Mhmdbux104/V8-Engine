@@ -5,6 +5,7 @@
 #include "src/wasm/canonical-types.h"
 
 #include "src/base/hashing.h"
+#include "src/execution/frames.h"
 #include "src/execution/isolate.h"
 #include "src/handles/handles-inl.h"
 #include "src/heap/heap-inl.h"
@@ -192,6 +193,13 @@ const CanonicalSig* TypeCanonicalizer::LookupFunctionSignature(
   const CanonicalType* type = canonical_types_[index];
   SBXCHECK_EQ(type->kind, CanonicalType::kFunction);
   return type->function_sig;
+}
+
+const CanonicalContType* TypeCanonicalizer::LookupContSignature(
+    CanonicalTypeIndex index) const {
+  const CanonicalType* type = canonical_types_[index];
+  SBXCHECK_EQ(type->kind, CanonicalType::kCont);
+  return type->cont_type;
 }
 
 const CanonicalStructType* TypeCanonicalizer::LookupStruct(
