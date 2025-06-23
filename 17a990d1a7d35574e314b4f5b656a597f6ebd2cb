@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44ea4d10_bdc80077",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2025-06-23T19:09:11Z",
+      "side": 1,
+      "message": "PTAL, this is the original CL without changes. The issue for the revert was fixed in https://crrev.com/c/6662778.",
+      "revId": "17a990d1a7d35574e314b4f5b656a597f6ebd2cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
