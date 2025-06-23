@@ -14560,6 +14560,9 @@ ReduceResult MaglevGraphBuilder::VisitJumpLoop() {
   if (ShouldEmitInterruptBudgetChecks()) {
     int reduction = relative_jump_bytecode_offset *
                     v8_flags.osr_from_maglev_interrupt_scale_factor;
+    if (is_inline()) {
+      reduction *= v8_flags.maglev_inlined_interrupt_scale_factor;
+    }
     AddNewNode<ReduceInterruptBudgetForLoop>({GetFeedbackCell()},
                                              reduction > 0 ? reduction : 1);
   } else {
@@ -15359,8 +15362,12 @@ ReduceResult MaglevGraphBuilder::VisitReturn() {
   // See also: InterpreterAssembler::UpdateInterruptBudgetOnReturn.
   const uint32_t relative_jump_bytecode_offset = iterator_.current_offset();
   if (ShouldEmitInterruptBudgetChecks() && relative_jump_bytecode_offset > 0) {
+    int reduction = relative_jump_bytecode_offset;
+    if (is_inline()) {
+      reduction *= v8_flags.maglev_inlined_interrupt_scale_factor;
+    }
     AddNewNode<ReduceInterruptBudgetForReturn>({GetFeedbackCell()},
-                                               relative_jump_bytecode_offset);
+                                               reduction > 0 ? reduction : 1);
   }
 
   if (!is_inline()) {
@@ -15782,9 +15789,6 @@ void MaglevGraphBuilder::set_current_block(BasicBlock* block) {
 }
 
 bool MaglevGraphBuilder::ShouldEmitInterruptBudgetChecks() {
-  if (is_inline()) {
-    return false;
-  }
   if (is_turbolev()) {
     // As the top-tier compiler, Turboshaft doesn't need interrupt budget
     // checks.
