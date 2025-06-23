@@ -52,6 +52,24 @@
       "parentUuid": "154a175d_900dd502",
       "revId": "912e2709bacdaa52d246bf220b11799baf77635d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "46c100c6_dd64cc74",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-06-23T14:19:31Z",
+      "side": 1,
+      "message": "According to our process, I think it\u0027s WAI that a human needs to review the auto-roll CLs. Though we could think about changing that.",
+      "parentUuid": "749f526a_2d1b34c6",
+      "revId": "912e2709bacdaa52d246bf220b11799baf77635d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
