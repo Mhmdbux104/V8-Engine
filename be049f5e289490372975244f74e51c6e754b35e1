@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9024a0aa_3472ffd1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1526357
+      },
+      "writtenOn": "2025-06-23T19:52:43Z",
+      "side": 1,
+      "message": "Failure due to interned string list differentiating between intl and non-intl APIs (multiple build configurations). Will have to fix and regen.",
+      "revId": "be049f5e289490372975244f74e51c6e754b35e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
