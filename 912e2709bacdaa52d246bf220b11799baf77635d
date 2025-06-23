@@ -34,6 +34,24 @@
       "parentUuid": "976446e7_3bdb39e9",
       "revId": "912e2709bacdaa52d246bf220b11799baf77635d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "749f526a_2d1b34c6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-06-23T14:03:05Z",
+      "side": 1,
+      "message": "Yes, there were red crosses (indicating lack of owner approval) next to all of the files.",
+      "parentUuid": "154a175d_900dd502",
+      "revId": "912e2709bacdaa52d246bf220b11799baf77635d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
