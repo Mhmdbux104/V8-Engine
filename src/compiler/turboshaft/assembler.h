@@ -4563,14 +4563,15 @@ class TurboshaftAssemblerOpInterface
   }
 
 #ifdef V8_INTL_SUPPORT
-  V<String> StringToCaseIntl(V<String> string, StringToCaseIntlOp::Kind kind) {
-    return ReduceIfReachableStringToCaseIntl(string, kind);
+  V<String> StringToCaseIntl(V<String> string, V<Context> context,
+                             StringToCaseIntlOp::Kind kind) {
+    return ReduceIfReachableStringToCaseIntl(string, context, kind);
   }
-  V<String> StringToLowerCaseIntl(V<String> string) {
-    return StringToCaseIntl(string, StringToCaseIntlOp::Kind::kLower);
+  V<String> StringToLowerCaseIntl(V<String> string, V<Context> context) {
+    return StringToCaseIntl(string, context, StringToCaseIntlOp::Kind::kLower);
   }
-  V<String> StringToUpperCaseIntl(V<String> string) {
-    return StringToCaseIntl(string, StringToCaseIntlOp::Kind::kUpper);
+  V<String> StringToUpperCaseIntl(V<String> string, V<Context> context) {
+    return StringToCaseIntl(string, context, StringToCaseIntlOp::Kind::kUpper);
   }
 #endif  // V8_INTL_SUPPORT
 
