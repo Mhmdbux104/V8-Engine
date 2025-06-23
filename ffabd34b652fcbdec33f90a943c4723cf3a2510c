@@ -16,6 +16,23 @@
       "message": "Gentle ping",
       "revId": "ffabd34b652fcbdec33f90a943c4723cf3a2510c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c0139a9_d69fd502",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-06-23T09:23:34Z",
+      "side": 1,
+      "message": "LGTM (No in-depth review for interpreter-only code, as usual. Sorry for the late reply, I assume most people were OOO due to a public holiday in Germany last week.)",
+      "revId": "ffabd34b652fcbdec33f90a943c4723cf3a2510c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
