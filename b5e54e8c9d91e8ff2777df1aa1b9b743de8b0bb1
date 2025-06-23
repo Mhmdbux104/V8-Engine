@@ -16,6 +16,23 @@
       "message": "Thanks! PTAL as +1s have been lost",
       "revId": "b5e54e8c9d91e8ff2777df1aa1b9b743de8b0bb1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37195906_71d2ce6d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-06-23T18:11:21Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "b5e54e8c9d91e8ff2777df1aa1b9b743de8b0bb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
