@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc02287d_bb57cc2d",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2603,
+      "author": {
+        "id": 1526357
+      },
+      "writtenOn": "2025-06-23T08:18:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8c85f0c8_755d816a",
+      "revId": "347fa9b17d5fc798ccf09c9139683efcd2b277d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f6dadbe7_9bde4364",
@@ -65,6 +83,24 @@
       "writtenOn": "2025-06-23T07:20:06Z",
       "side": 1,
       "message": "Did you consider macro helpers for these instantiations for brevity?\n\n```\nDEFINE_TO_TEMPORAL(JSTemporalInstant, ToTemporalInstant);\nDEFINE_TO_TEMPORAL(JSTemporalPlainTime, ToTemporalTime);\n...\n```",
+      "revId": "347fa9b17d5fc798ccf09c9139683efcd2b277d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b50ce1c_d3d2f64b",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2611,
+      "author": {
+        "id": 1526357
+      },
+      "writtenOn": "2025-06-23T08:18:42Z",
+      "side": 1,
+      "message": "I did, ZonedDateTime being different made me less interested in it, but it seems like the others are all the same so it\u0027s still a net simplification. Done.",
+      "parentUuid": "f6dadbe7_9bde4364",
       "revId": "347fa9b17d5fc798ccf09c9139683efcd2b277d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -86,6 +122,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "64e5bfa7_c2b81b4e",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2935,
+      "author": {
+        "id": 1526357
+      },
+      "writtenOn": "2025-06-23T08:18:42Z",
+      "side": 1,
+      "message": "It\u0027s common enough in the spec space around this, I don\u0027t know if it\u0027s common outside of that. But that\u0027s a better idea anyway; fewer toggles in the actual code; more toggles accessible to generics.",
+      "parentUuid": "e1878e06_ac3efabb",
+      "revId": "347fa9b17d5fc798ccf09c9139683efcd2b277d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "304ae97a_cf08d8f5",
@@ -99,6 +153,24 @@
       "writtenOn": "2025-06-23T07:20:06Z",
       "side": 1,
       "message": "nit: `static const char` or `static constexpr char kFoo[]`.",
+      "revId": "347fa9b17d5fc798ccf09c9139683efcd2b277d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33ffcef2_3bef14d2",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4850,
+      "author": {
+        "id": 1526357
+      },
+      "writtenOn": "2025-06-23T08:18:42Z",
+      "side": 1,
+      "message": "(as discussed elsewhere, this is to be fixed later as one pass)",
+      "parentUuid": "304ae97a_cf08d8f5",
       "revId": "347fa9b17d5fc798ccf09c9139683efcd2b277d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
