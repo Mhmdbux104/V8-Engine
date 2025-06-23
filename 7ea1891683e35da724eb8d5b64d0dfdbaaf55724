@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17689882_f43a4f12",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-06-23T12:51:44Z",
+      "side": 1,
+      "message": "Drive-by comment.",
+      "revId": "7ea1891683e35da724eb8d5b64d0dfdbaaf55724",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d32726b7_24995be8",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-06-23T12:51:44Z",
+      "side": 1,
+      "message": "Are you sure this is correct?\nOur BigInts use \"sign + magnitude\" representation, so e.g. for `-1n` you\u0027d get `words[0] \u003d\u003d 1; words[1] \u003d\u003d 0; sign_bit \u003d\u003d 1`. `high \u003d -high` is a no-op then; I think what you\u0027d have to do instead is a 128-bit wide `x \u003d ~x + 1` two\u0027s complement conversion, or a 128-bit wide subtraction `x \u003d 0 - x`. Do you have a test that uses negative BigInt values and would flush out such an issue?\n\nAlso, let me know if these conversions become a performance bottleneck. We can probably craft something faster by reaching into BigInt internals.",
+      "range": {
+        "startLine": 366,
+        "startChar": 2,
+        "endLine": 368,
+        "endChar": 3
+      },
+      "revId": "7ea1891683e35da724eb8d5b64d0dfdbaaf55724",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
