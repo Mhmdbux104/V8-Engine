@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1be18a10_0c09cece",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-06-23T11:24:56Z",
+      "side": 1,
+      "message": "Wdyt? PTAL! I guess moving them to maglev-graph-builder.cc would also resolve the issue.",
+      "revId": "7dee9a5634159c2ebd39b0c571c263fde56380c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
