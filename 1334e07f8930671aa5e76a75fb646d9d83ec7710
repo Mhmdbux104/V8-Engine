@@ -16,6 +16,24 @@
       "message": "Would this happen automatically in the `MacroAssembler` destructor?\nIf so, then a nicer fix would be to scope the life time of the `MacroAssembler` to end here.",
       "revId": "1334e07f8930671aa5e76a75fb646d9d83ec7710",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27a1f188_0de129dc",
+        "filename": "test/cctest/wasm/test-jump-table-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-06-23T10:06:33Z",
+      "side": 1,
+      "message": "Unfortunately, it does not happen in the `MacroAssembler` destructor. The pattern seems to be that the destructor checks that it has already happened. The constant pool flushing is typically done in `Assembler::GetCode`, but this test is written in a style where the assembler writes directly into an externally allocated buffer (`thunk`).",
+      "parentUuid": "b427533c_76a062ba",
+      "revId": "1334e07f8930671aa5e76a75fb646d9d83ec7710",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
