@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7faeac0e_fcd2656e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2025-06-23T10:32:51Z",
+      "side": 1,
+      "message": "PTAL. I don\u0027t have a regression test ready, the reproducer from the fuzzer is very large so it might take some time to minimize it by hand or try to create one from scratch. I will give it a try but I will probably time box it.",
+      "revId": "6d4a41e455497549a696a944f7e64da74dc444d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
