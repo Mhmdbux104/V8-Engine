@@ -34,6 +34,24 @@
       "parentUuid": "b427533c_76a062ba",
       "revId": "1334e07f8930671aa5e76a75fb646d9d83ec7710",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05e0aeb1_08e4130a",
+        "filename": "test/cctest/wasm/test-jump-table-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-06-23T10:15:01Z",
+      "side": 1,
+      "message": "Alright, then keep it as is. It\u0027s only in test code anyway.",
+      "parentUuid": "27a1f188_0de129dc",
+      "revId": "1334e07f8930671aa5e76a75fb646d9d83ec7710",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
