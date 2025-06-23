@@ -507,6 +507,8 @@ class V8_EXPORT_PRIVATE GCTracer {
   void ReportIncrementalSweepingStepToRecorder(double v8_duration);
   void ReportYoungCycleToRecorder();
 
+  void ClearCachedEvents();
+
   // Pointer to the heap that owns this tracer.
   Heap* heap_;
 

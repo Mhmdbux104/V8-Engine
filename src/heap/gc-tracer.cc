@@ -1608,6 +1608,15 @@ void FlushBatchedEvents(
 
 }  // namespace
 
+void GCTracer::ClearCachedEvents() {
+  incremental_mark_batched_events_ = {};
+  incremental_sweep_batched_events_ = {};
+  auto* cpp_heap = v8::internal::CppHeap::From(heap_->cpp_heap());
+  if (cpp_heap) {
+    cpp_heap->GetMetricRecorder()->ClearCachedEvents();
+  }
+}
+
 void GCTracer::ReportFullCycleToRecorder() {
   DCHECK(!Event::IsYoungGenerationEvent(current_.type));
   DCHECK_EQ(Event::State::NOT_RUNNING, current_.state);
@@ -1618,11 +1627,7 @@ void GCTracer::ReportFullCycleToRecorder() {
       heap_->isolate()->metrics_recorder();
   DCHECK_NOT_NULL(recorder);
   if (!recorder->HasEmbedderRecorder()) {
-    incremental_mark_batched_events_ = {};
-    incremental_sweep_batched_events_ = {};
-    if (cpp_heap) {
-      cpp_heap->GetMetricRecorder()->ClearCachedEvents();
-    }
+    ClearCachedEvents();
     return;
   }
   if (!incremental_mark_batched_events_.events.empty()) {
@@ -1861,7 +1866,12 @@ void GCTracer::ReportYoungCycleToRecorder() {
   const std::shared_ptr<metrics::Recorder>& recorder =
       heap_->isolate()->metrics_recorder();
   DCHECK_NOT_NULL(recorder);
-  if (!recorder->HasEmbedderRecorder()) return;
+
+  auto* cpp_heap = v8::internal::CppHeap::From(heap_->cpp_heap());
+  if (!recorder->HasEmbedderRecorder()) {
+    ClearCachedEvents();
+    return;
+  }
 
   v8::metrics::GarbageCollectionYoungCycle event;
   // Reason:
@@ -1869,7 +1879,6 @@ void GCTracer::ReportYoungCycleToRecorder() {
   event.priority = current_.priority;
 #if defined(CPPGC_YOUNG_GENERATION)
   // Managed C++ heap statistics:
-  auto* cpp_heap = v8::internal::CppHeap::From(heap_->cpp_heap());
   if (cpp_heap && cpp_heap->generational_gc_supported()) {
     auto* metric_recorder = cpp_heap->GetMetricRecorder();
     const std::optional<cppgc::internal::MetricRecorder::GCCycle>
