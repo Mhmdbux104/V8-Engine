@@ -615,7 +615,8 @@ DirectHandle<Object> JSDateTimeFormat::TimeZoneId(Isolate* isolate,
   DirectHandle<String> timezone_value;
   ASSIGN_RETURN_ON_EXCEPTION_VALUE(
       isolate, timezone_value,
-      Intl::TimeZoneIdToString(isolate, canonical_time_zone), {});
+      Intl::TimeZoneIdToString(isolate, canonical_time_zone),
+      DirectHandle<Object>());
   return timezone_value;
 }
 
@@ -1026,9 +1027,8 @@ Maybe<DateTimeValueRecord> HandleDateTimeOthers(
     // 5. Else,
   } else {
     // a. Set x to ? ToNumber(x).
-    ASSIGN_RETURN_ON_EXCEPTION_VALUE(isolate, x_obj,
-                                     Object::ToNumber(isolate, x_obj),
-                                     Nothing<DateTimeValueRecord>());
+    ASSIGN_RETURN_ON_EXCEPTION(isolate, x_obj,
+                               Object::ToNumber(isolate, x_obj));
     x = Object::NumberValue(*x_obj);
   }
   // 6. Set x to TimeClip(x).
@@ -1301,11 +1301,10 @@ MaybeDirectHandle<String> FormatDateTimeWithTemporalSupport(
     DirectHandle<String> date_time_format_calendar, DirectHandle<Object> x,
     const char* method_name) {
   DateTimeValueRecord record;
-  MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
+  MAYBE_ASSIGN_RETURN_ON_EXCEPTION(
       isolate, record,
       HandleDateTimeValue(isolate, date_format, date_time_format_calendar, x,
-                          method_name),
-      {});
+                          method_name));
   return FormatMillisecondsByKindToString(isolate, date_format, record.kind,
                                           record.epoch_milliseconds);
 }
@@ -2220,11 +2219,10 @@ MaybeDirectHandle<JSDateTimeFormat> JSDateTimeFormat::CreateDateTimeFormat(
       // Let _value_ be ? GetNumberOption(options, "fractionalSecondDigits", 1,
       // 3, *undefined*). The *undefined* is represented by value 0 here.
       int fsd;
-      MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
+      MAYBE_ASSIGN_RETURN_ON_EXCEPTION(
           isolate, fsd,
           GetNumberOption(isolate, options,
-                          factory->fractionalSecondDigits_string(), 1, 3, 0),
-          {});
+                          factory->fractionalSecondDigits_string(), 1, 3, 0));
       if (fsd > 0) {
         explicit_format_components =
             FractionalSecondDigits::update(explicit_format_components, true);
@@ -2593,11 +2591,10 @@ MaybeDirectHandle<JSArray> FormatToPartsWithTemporalSupport(
 
   // 1. Let x be ? HandleDateTimeValue(dateTimeFormat, x).
   DateTimeValueRecord x_record;
-  MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
+  MAYBE_ASSIGN_RETURN_ON_EXCEPTION(
       isolate, x_record,
       HandleDateTimeValue(isolate, *format, GetCalendar(isolate, *format), x,
-                          method_name),
-      {});
+                          method_name));
 
   return FormatMillisecondsByKindToArray(isolate, *format, x_record.kind,
                                          x_record.epoch_milliseconds,
@@ -2744,9 +2741,8 @@ Maybe<bool> AddPartForFormatRange(
     const icu::UnicodeString& string, int32_t index, int32_t field,
     int32_t start, int32_t end, const Intl::FormatRangeSourceTracker& tracker) {
   DirectHandle<String> substring;
-  ASSIGN_RETURN_ON_EXCEPTION_VALUE(isolate, substring,
-                                   Intl::ToString(isolate, string, start, end),
-                                   Nothing<bool>());
+  ASSIGN_RETURN_ON_EXCEPTION(isolate, substring,
+                             Intl::ToString(isolate, string, start, end));
   Intl::AddElement(isolate, array, index,
                    IcuDateFieldIdToDateType(field, isolate), substring,
                    isolate->factory()->source_string(),
@@ -2920,19 +2916,17 @@ MaybeDirectHandle<T> FormatRangeCommonWithTemporalSupport(
   DirectHandle<String> date_time_format_calendar =
       GetCalendar(isolate, *icu_simple_date_format);
   DateTimeValueRecord x_record;
-  MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
+  MAYBE_ASSIGN_RETURN_ON_EXCEPTION(
       isolate, x_record,
       HandleDateTimeValue(isolate, *icu_simple_date_format,
-                          date_time_format_calendar, x_obj, method_name),
-      {});
+                          date_time_format_calendar, x_obj, method_name));
 
   // 7. Let y be ? HandleDateTimeValue(dateTimeFormat, y).
   DateTimeValueRecord y_record;
-  MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
+  MAYBE_ASSIGN_RETURN_ON_EXCEPTION(
       isolate, y_record,
       HandleDateTimeValue(isolate, *icu_simple_date_format,
-                          date_time_format_calendar, y_obj, method_name),
-      {});
+                          date_time_format_calendar, y_obj, method_name));
 
   std::unique_ptr<icu::DateIntervalFormat> format(
       LazyCreateDateIntervalFormat(isolate, date_time_format, x_record.kind));
