@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "39b4e18b_8b31cb2c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-06-24T14:31:01Z",
+      "side": 1,
+      "message": "Oops, I temporarily forgot the \"two reviewers\" rule. After consulting with my colleagues on this, I will also +1 this, okay to land once you resolve Victor\u0027s comments.",
+      "parentUuid": "a1b504ad_fec7856e",
+      "revId": "8f5091702c9cc87a55d841584eed4390b38c902c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "153ab6d5_f4bab642",
