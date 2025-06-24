@@ -16,6 +16,63 @@
       "message": "ptal",
       "revId": "8d4a966c8274ee154966b77c85509f83859322dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1aa586a_22e93f85",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-06-24T12:14:31Z",
+      "side": 1,
+      "message": "I like it! :)\nYou can run the pinpoint with --no-turbofan to see the impact with only Maglev.",
+      "revId": "8d4a966c8274ee154966b77c85509f83859322dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cecda82a_8ab6bee0",
+        "filename": "src/maglev/maglev-graph-builder.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 467,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-06-24T12:14:31Z",
+      "side": 1,
+      "message": "Move this method to KNA! It doesn\u0027t need to be in the maglev graph builder.",
+      "revId": "8d4a966c8274ee154966b77c85509f83859322dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6bbbdaf5_b0da2c64",
+        "filename": "src/maglev/maglev-graph-builder.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 469,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-06-24T12:14:31Z",
+      "side": 1,
+      "message": "Nit: `if (NodeInfo* info \u003d TryGetInfoFor(...)`",
+      "range": {
+        "startLine": 469,
+        "startChar": 8,
+        "endLine": 469,
+        "endChar": 12
+      },
+      "revId": "8d4a966c8274ee154966b77c85509f83859322dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
