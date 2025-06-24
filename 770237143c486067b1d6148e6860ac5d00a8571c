@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02438993_fa80e3ab",
+        "filename": "src/interpreter/interpreter.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-06-24T19:08:22Z",
+      "side": 1,
+      "message": "Tagged\u003c\u003e is a raw value that the GC doesn\u0027t know about. This is unsafe to use across calls that can trigger GC that can be triggered by e.g. `CurrentStackTrace()`. \n\nKeeping the values in Local/Handle is the proper fix.\n\n(Same with `Script`.)",
+      "range": {
+        "startLine": 345,
+        "startChar": 17,
+        "endLine": 345,
+        "endChar": 20
+      },
+      "revId": "770237143c486067b1d6148e6860ac5d00a8571c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
