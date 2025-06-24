@@ -50,6 +50,23 @@
       "message": "May I have a review of the simulator bits, please?",
       "revId": "b9d08c834e1828c80ecf0a50e12d1a50428c48a7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60ed07a9_a944f68a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2025-06-24T15:08:19Z",
+      "side": 1,
+      "message": "simulator lgtm",
+      "revId": "b9d08c834e1828c80ecf0a50e12d1a50428c48a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
