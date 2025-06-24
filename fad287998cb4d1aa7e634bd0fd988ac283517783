@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "acae4a76_8652208d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-06-24T13:51:30Z",
+      "side": 1,
+      "message": "nit: Please format.",
+      "range": {
+        "startLine": 10,
+        "startChar": 50,
+        "endLine": 12,
+        "endChar": 33
+      },
+      "revId": "fad287998cb4d1aa7e634bd0fd988ac283517783",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a2c06e1_181e626f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-06-24T13:51:30Z",
+      "side": 1,
+      "message": "Thanks for the contribution!\nMay I ask what the motivation for this change was? Did you see it in some profile or did you just look at the source code and identified this pattern?",
+      "revId": "fad287998cb4d1aa7e634bd0fd988ac283517783",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e719fec5_28fa75e5",
+        "filename": "src/regexp/arm64/regexp-macro-assembler-arm64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1654,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-06-24T13:51:30Z",
+      "side": 1,
+      "message": "Couldn\u0027t we simplifythe whole method to just:\n```\nDCHECK_NE(condition, al);\nif (to \u003d\u003d nullptr) {\n  to \u003d \u0026backtrack_label_;\n}\n__ CompareAndBranch(reg, immediate, condition, to);\n```",
+      "range": {
+        "startLine": 1654,
+        "startChar": 2,
+        "endLine": 1654,
+        "endChar": 23
+      },
+      "revId": "fad287998cb4d1aa7e634bd0fd988ac283517783",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
