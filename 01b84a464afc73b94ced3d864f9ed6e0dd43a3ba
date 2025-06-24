@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76a04b42_b3420304",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1526357
+      },
+      "writtenOn": "2025-06-24T01:20:54Z",
+      "side": 1,
+      "message": "If this looks ugly, another way to make this work past a third_party upgrade is to use `#ifdef TEMPORAL_CAPI_VERSION_0_0_9`, which is the general mechanism we have for handling this kind of thing. This code is a narrow enough change that I think using decltype works nicer.",
+      "revId": "01b84a464afc73b94ced3d864f9ed6e0dd43a3ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
