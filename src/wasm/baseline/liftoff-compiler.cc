@@ -2447,6 +2447,8 @@ class LiftoffCompiler {
     LiftoffRegister dst =
         CpuFeatures::IsSupported(AVX)
             ? __ GetUnusedRegister(result_rc, {src, mask}, {})
+        : src == mask
+            ? __ GetUnusedRegister(result_rc, LiftoffRegList{mask})
             : __ GetUnusedRegister(result_rc, {src}, LiftoffRegList{mask});
 #else
     LiftoffRegister dst = __ GetUnusedRegister(result_rc, {src, mask}, {});
