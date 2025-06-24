@@ -2863,11 +2863,13 @@ DirectHandle<JSObject> Factory::NewSuppressedErrorAtDisposal(
   return err;
 }
 
-#define DEFINE_ERROR(NAME, name)                                         \
-  Handle<JSObject> Factory::New##NAME(                                   \
-      MessageTemplate template_index,                                    \
-      base::Vector<const DirectHandle<Object>> args) {                   \
-    return NewError(isolate()->name##_function(), template_index, args); \
+#define DEFINE_ERROR(NAME, name)                                           \
+  Handle<JSObject> Factory::New##NAME(                                     \
+      MessageTemplate template_index,                                      \
+      base::Vector<const DirectHandle<Object>> args) {                     \
+    CHECK_WITH_MSG(!isolate()->raw_native_context().is_null(),             \
+                   "Cannot create NAME##Error without a native_context."); \
+    return NewError(isolate()->name##_function(), template_index, args);   \
   }
 DEFINE_ERROR(Error, error)
 DEFINE_ERROR(EvalError, eval_error)

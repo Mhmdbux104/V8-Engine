@@ -7121,6 +7121,7 @@ Reduction JSCallReducer::ReduceStringPrototypeToLowerCaseIntl(Node* node) {
   }
   Effect effect = n.effect();
   Control control = n.control();
+  TNode<Object> context = n.context();
 
   Node* receiver = effect = graph()->NewNode(
       simplified()->CheckString(p.feedback()), n.receiver(), effect, control);
@@ -7128,7 +7129,8 @@ Reduction JSCallReducer::ReduceStringPrototypeToLowerCaseIntl(Node* node) {
   NodeProperties::ReplaceEffectInput(node, effect);
   RelaxEffectsAndControls(node);
   node->ReplaceInput(0, receiver);
-  node->TrimInputCount(1);
+  node->ReplaceInput(1, context);
+  node->TrimInputCount(2);
   NodeProperties::ChangeOp(node, simplified()->StringToLowerCaseIntl());
   NodeProperties::SetType(node, Type::String());
   return Changed(node);
@@ -7142,6 +7144,7 @@ Reduction JSCallReducer::ReduceStringPrototypeToUpperCaseIntl(Node* node) {
   }
   Effect effect = n.effect();
   Control control = n.control();
+  TNode<Object> context = n.context();
 
   Node* receiver = effect = graph()->NewNode(
       simplified()->CheckString(p.feedback()), n.receiver(), effect, control);
@@ -7149,7 +7152,8 @@ Reduction JSCallReducer::ReduceStringPrototypeToUpperCaseIntl(Node* node) {
   NodeProperties::ReplaceEffectInput(node, effect);
   RelaxEffectsAndControls(node);
   node->ReplaceInput(0, receiver);
-  node->TrimInputCount(1);
+  node->ReplaceInput(1, context);
+  node->TrimInputCount(2);
   NodeProperties::ChangeOp(node, simplified()->StringToUpperCaseIntl());
   NodeProperties::SetType(node, Type::String());
   return Changed(node);

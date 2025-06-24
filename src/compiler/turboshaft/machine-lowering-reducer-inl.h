@@ -2578,15 +2578,13 @@ class MachineLoweringReducer : public Next {
   }
 
 #ifdef V8_INTL_SUPPORT
-  V<String> REDUCE(StringToCaseIntl)(V<String> string,
+  V<String> REDUCE(StringToCaseIntl)(V<String> string, V<Context> context,
                                      StringToCaseIntlOp::Kind kind) {
     if (kind == StringToCaseIntlOp::Kind::kLower) {
-      return __ CallBuiltin_StringToLowerCaseIntl(
-          isolate_, __ NoContextConstant(), string);
+      return __ CallBuiltin_StringToLowerCaseIntl(isolate_, context, string);
     } else {
       DCHECK_EQ(kind, StringToCaseIntlOp::Kind::kUpper);
-      return __ CallRuntime_StringToUpperCaseIntl(
-          isolate_, __ NoContextConstant(), string);
+      return __ CallRuntime_StringToUpperCaseIntl(isolate_, context, string);
     }
   }
 #endif  // V8_INTL_SUPPORT
