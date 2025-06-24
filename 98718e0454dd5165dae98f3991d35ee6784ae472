@@ -1,0 +1,140 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "824ae132_b0c3613c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-06-24T14:44:09Z",
+      "side": 1,
+      "message": "very cool :) almost happy. I added some comments.",
+      "revId": "98718e0454dd5165dae98f3991d35ee6784ae472",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "299f1c26_79c7f0ff",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 15720,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-06-24T14:44:09Z",
+      "side": 1,
+      "message": "I am not sure about this api. It seems way to easy to forget it. I would prefer if we don\u0027t store the bytecode offset on the reducer and instead pass it to the few methods that need it (actually just RegisterNode).",
+      "revId": "98718e0454dd5165dae98f3991d35ee6784ae472",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8cc9261_243733ed",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 16160,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-06-24T14:44:09Z",
+      "side": 1,
+      "message": "?",
+      "revId": "98718e0454dd5165dae98f3991d35ee6784ae472",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4d4426a_a6a99ef9",
+        "filename": "src/maglev/maglev-graph-builder.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 553,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-06-24T14:44:09Z",
+      "side": 1,
+      "message": "shouldn\u0027t this be in the reducer\u0027s add node method as well? otherwise we won\u0027t actually log nodes added there.",
+      "revId": "98718e0454dd5165dae98f3991d35ee6784ae472",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8a8f927_633b7ea5",
+        "filename": "src/maglev/maglev-reducer-inl.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-06-24T14:44:09Z",
+      "side": 1,
+      "message": "so we don\u0027t support disabling this anymore? it can be useful for debugging to know if to find bugs which are triggered by cse.",
+      "revId": "98718e0454dd5165dae98f3991d35ee6784ae472",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40d5db0b_78d5428b",
+        "filename": "src/maglev/maglev-reducer.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-06-24T14:44:09Z",
+      "side": 1,
+      "message": "Wdyt about *WithKNA. (and similar below *WithEagerDeopt, *WithEffectTracking)",
+      "revId": "98718e0454dd5165dae98f3991d35ee6784ae472",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3ebc4b8_a9efa5f3",
+        "filename": "src/maglev/maglev-reducer.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-06-24T14:44:09Z",
+      "side": 1,
+      "message": "I really struggle with `BaseT`. Wdyt about `TargetT target_`?",
+      "revId": "98718e0454dd5165dae98f3991d35ee6784ae472",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08021e9c_18b278a9",
+        "filename": "src/maglev/maglev-reducer.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-06-24T14:44:09Z",
+      "side": 1,
+      "message": "Please add assertions to the destructor and whenever we change the basic block, that the node buffers are empty.",
+      "revId": "98718e0454dd5165dae98f3991d35ee6784ae472",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
