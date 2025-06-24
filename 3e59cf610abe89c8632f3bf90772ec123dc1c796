@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "811bf19c_4728592d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-06-24T14:19:59Z",
+      "side": 1,
+      "message": "LGTM with comments/questions",
+      "revId": "3e59cf610abe89c8632f3bf90772ec123dc1c796",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d0a8483_c95f5728",
+        "filename": "src/objects/map-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 929,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-06-24T14:19:59Z",
+      "side": 1,
+      "message": "Won\u0027t this be a problem everywhere we access `Map::kPrototypeChainInvalid` in C++? Probably we should at least add a comment to `kPrototypeChainInvalid`. Maybe even a TODO to try to suppress GC mole warnings if we can proof that a Tagged constant is always cleared.",
+      "range": {
+        "startLine": 929,
+        "startChar": 16,
+        "endLine": 929,
+        "endChar": 26
+      },
+      "revId": "3e59cf610abe89c8632f3bf90772ec123dc1c796",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

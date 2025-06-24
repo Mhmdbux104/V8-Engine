@@ -22,6 +22,30 @@
       },
       "revId": "832373f2193adc637d37758da551d6b91e9be531",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cdb7b8cf_724683ef",
+        "filename": "src/common/ptr-compr-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-06-24T14:19:59Z",
+      "side": 1,
+      "message": "Is it OK that we now allow `ClearedWeakReferences` with empty upper part?\nIf that\u0027s the case, then I think at least this comment is outdated: https://crsrc.org/c/v8/src/objects/maybe-object-inl.h;drc\u003dabf58ba19b1f312aed36af2031182247a9e59375;l\u003d24.\nAnd we can probably even omit storing the cage base in the upper half as well?",
+      "parentUuid": "beafc14b_fbf49d19",
+      "range": {
+        "startLine": 91,
+        "startChar": 27,
+        "endLine": 91,
+        "endChar": 71
+      },
+      "revId": "832373f2193adc637d37758da551d6b91e9be531",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
