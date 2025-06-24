@@ -106,6 +106,24 @@
       "parentUuid": "ebeb827a_fa6d6569",
       "revId": "a7b14a0d53b39fb9e651fc02ea68633aa8cea51b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "635760b2_de265ba0",
+        "filename": "test/mjsunit/wasm/shared-everything/atomic-instructions.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2025-06-24T20:02:50Z",
+      "side": 1,
+      "message": "For sure, will let you know if anything comes up.",
+      "parentUuid": "0bc0d5dd_d82d70f5",
+      "revId": "a7b14a0d53b39fb9e651fc02ea68633aa8cea51b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
