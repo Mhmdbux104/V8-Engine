@@ -16,6 +16,57 @@
       "message": "PTAL! Igor FYI, this adds the \"strict\" pkey sandboxing mode where we remove write access to the default pkey",
       "revId": "b8ff32c4840fdded85fbadaeeb91c3b86d88c370",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe2e03b1_207acd31",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-06-24T11:24:14Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "b8ff32c4840fdded85fbadaeeb91c3b86d88c370",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8db2481f_03a59c07",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 5466,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-06-24T11:24:14Z",
+      "side": 1,
+      "message": "In general, there\u0027s no bottleneck because the platform (and thus the task runner) might be provided by embedder.\n\nWe had a similarish issue with setting current Isolate/cage base in tasks for multi-cage mode and we ended up using `SetCurrentIsolateScope` from `v8::JobTask::Run(..)` methods.",
+      "revId": "b8ff32c4840fdded85fbadaeeb91c3b86d88c370",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71a84977_79ae866e",
+        "filename": "src/sandbox/hardware-support.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-06-24T11:24:14Z",
+      "side": 1,
+      "message": "We might need to make it robust against multi-enabling, see the other comment.",
+      "revId": "b8ff32c4840fdded85fbadaeeb91c3b86d88c370",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
