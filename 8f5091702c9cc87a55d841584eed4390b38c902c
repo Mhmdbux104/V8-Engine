@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1b504ad_fec7856e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2025-06-24T14:23:44Z",
+      "side": 1,
+      "message": "Oh is it enough to +1 to submit CL in this CL or turbolev??",
+      "parentUuid": "7fdfc576_ac087119",
+      "revId": "8f5091702c9cc87a55d841584eed4390b38c902c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "153ab6d5_f4bab642",
@@ -48,6 +66,30 @@
       "writtenOn": "2025-06-24T06:15:56Z",
       "side": 1,
       "message": "Shouldn\u0027t this be a 2?",
+      "range": {
+        "startLine": 852,
+        "startChar": 29,
+        "endLine": 852,
+        "endChar": 31
+      },
+      "revId": "8f5091702c9cc87a55d841584eed4390b38c902c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3c8b4ac_6f39ce4d",
+        "filename": "src/maglev/arm/maglev-ir-arm.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 852,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2025-06-24T14:23:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "153ab6d5_f4bab642",
       "range": {
         "startLine": 852,
         "startChar": 29,
@@ -83,6 +125,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fcea6bda_fc34c8f4",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 10918,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2025-06-24T14:23:44Z",
+      "side": 1,
+      "message": "At first, without this caused the check failures on [1]. So, I checked what was I missing from the existing Math.pow.\n\nMath.atan2 spec [2] said that the first parameter is resolved before the second. I saw the TypeError thrown from the old CL [3] so it seems that the original logic make TypeError when first parameter is evaluated. This change make sure to keep that logic as-is.\n\n[1] https://source.chromium.org/chromium/chromium/src/+/main:v8/test/mjsunit/wasm/gc-js-interop-numeric.js;l\u003d63;drc\u003d9ee049a251ef7c38cdad4a2544d0e2c680b3dfbe\n[2] https://tc39.es/ecma262/#sec-math.atan2\n[3] https://chromium-review.googlesource.com/c/v8/v8/+/3879616/25/src/objects/js-objects-inl.h#104",
+      "parentUuid": "741a200b_5d158f98",
+      "range": {
+        "startLine": 10916,
+        "startChar": 0,
+        "endLine": 10918,
+        "endChar": 11
+      },
+      "revId": "8f5091702c9cc87a55d841584eed4390b38c902c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "33eb27ad_c7241fd8",
         "filename": "src/maglev/maglev-graph-builder.cc",
         "patchSetId": 7
@@ -106,6 +172,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4676ba84_065ecfe6",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 10932,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2025-06-24T14:23:44Z",
+      "side": 1,
+      "message": "Oh, is it same with this? should we change unary case also? If it is, could you explain bit more? :D",
+      "parentUuid": "33eb27ad_c7241fd8",
+      "range": {
+        "startLine": 10921,
+        "startChar": 0,
+        "endLine": 10932,
+        "endChar": 7
+      },
+      "revId": "8f5091702c9cc87a55d841584eed4390b38c902c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8c2c6a0b_f115ef3f",
         "filename": "test/mjsunit/turboshaft/maglev-frontend/math-atan2.js",
         "patchSetId": 7
@@ -117,6 +207,30 @@
       "writtenOn": "2025-06-24T06:15:56Z",
       "side": 1,
       "message": "Can you add a test for pow as well?",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 40
+      },
+      "revId": "8f5091702c9cc87a55d841584eed4390b38c902c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52d87eb7_100f14d6",
+        "filename": "test/mjsunit/turboshaft/maglev-frontend/math-atan2.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2025-06-24T14:23:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8c2c6a0b_f115ef3f",
       "range": {
         "startLine": 8,
         "startChar": 0,
