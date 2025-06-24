@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2e8aeceb_beb5c2db",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 15720,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-06-24T15:40:57Z",
+      "side": 1,
+      "message": "I see. The problem is we\u0027ll have a wrong position which could be quite misleading. maybe clear it after an AddNode? Also, I realized that we only need it for printing, but you know how it goes. Once it\u0027s there we\u0027ll certainly start using it for something load bearing at some point.",
+      "parentUuid": "84dfc25a_4f9b5b58",
+      "revId": "98718e0454dd5165dae98f3991d35ee6784ae472",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f8cc9261_243733ed",
         "filename": "src/maglev/maglev-graph-builder.cc",
         "patchSetId": 9
