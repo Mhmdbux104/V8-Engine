@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0db38a2b_997f5c4f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-06-24T14:51:27Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "b8ff32c4840fdded85fbadaeeb91c3b86d88c370",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8db2481f_03a59c07",
@@ -48,6 +65,24 @@
       "writtenOn": "2025-06-24T11:24:14Z",
       "side": 1,
       "message": "In general, there\u0027s no bottleneck because the platform (and thus the task runner) might be provided by embedder.\n\nWe had a similarish issue with setting current Isolate/cage base in tasks for multi-cage mode and we ended up using `SetCurrentIsolateScope` from `v8::JobTask::Run(..)` methods.",
+      "revId": "b8ff32c4840fdded85fbadaeeb91c3b86d88c370",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f57aa5f2_95e04843",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 5466,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-06-24T14:51:27Z",
+      "side": 1,
+      "message": "I guess for d8-only we can leave it here and mention that in the flags?\n\nIn general it\u0027s a concern indeed.",
+      "parentUuid": "8db2481f_03a59c07",
       "revId": "b8ff32c4840fdded85fbadaeeb91c3b86d88c370",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
