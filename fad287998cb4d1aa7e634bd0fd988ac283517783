@@ -43,6 +43,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9644a94e_1d85b3e3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1606033
+      },
+      "writtenOn": "2025-06-24T14:40:38Z",
+      "side": 1,
+      "message": "I do not have exact performance numbers, but I think doing one less instruction helps a bit. The change can be seen in the generated code.",
+      "parentUuid": "6a2c06e1_181e626f",
+      "revId": "fad287998cb4d1aa7e634bd0fd988ac283517783",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e719fec5_28fa75e5",
         "filename": "src/regexp/arm64/regexp-macro-assembler-arm64.cc",
         "patchSetId": 1
@@ -54,6 +72,30 @@
       "writtenOn": "2025-06-24T13:51:30Z",
       "side": 1,
       "message": "Couldn\u0027t we simplifythe whole method to just:\n```\nDCHECK_NE(condition, al);\nif (to \u003d\u003d nullptr) {\n  to \u003d \u0026backtrack_label_;\n}\n__ CompareAndBranch(reg, immediate, condition, to);\n```",
+      "range": {
+        "startLine": 1654,
+        "startChar": 2,
+        "endLine": 1654,
+        "endChar": 23
+      },
+      "revId": "fad287998cb4d1aa7e634bd0fd988ac283517783",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "206d2917_3070cf09",
+        "filename": "src/regexp/arm64/regexp-macro-assembler-arm64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1654,
+      "author": {
+        "id": 1606033
+      },
+      "writtenOn": "2025-06-24T14:40:38Z",
+      "side": 1,
+      "message": "I see, disallowing al makes sure we would not call Backtrack(). If that\u0027s not a problem - I don\u0027t see any callers with al now - than this is simpler.",
+      "parentUuid": "e719fec5_28fa75e5",
       "range": {
         "startLine": 1654,
         "startChar": 2,
