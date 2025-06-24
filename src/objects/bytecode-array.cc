@@ -121,29 +121,37 @@ void BytecodeArray::Disassemble(Handle<BytecodeArray> handle,
 
   interpreter::BytecodeArrayIterator iterator(handle);
   while (!iterator.done()) {
-    if (!source_positions.done() &&
-        iterator.current_offset() == source_positions.code_offset()) {
-      os << std::setw(5) << source_positions.source_position().ScriptOffset();
-      if (source_positions.is_breakable()) {
-        os << (source_positions.is_statement() ? " S> " : " E> ");
-      } else {
-        os << (source_positions.is_statement() ? " s> " : " e> ");
-      }
+    if (v8_flags.enable_bytecode_inspector) {
       source_positions.Advance();
     } else {
-      os << "         ";
+      if (!source_positions.done() &&
+          iterator.current_offset() == source_positions.code_offset()) {
+        os << std::setw(5) << source_positions.source_position().ScriptOffset();
+        if (source_positions.is_breakable()) {
+          os << (source_positions.is_statement() ? " S> " : " E> ");
+        } else {
+          os << (source_positions.is_statement() ? " s> " : " e> ");
+        }
+        source_positions.Advance();
+      } else {
+        os << "         ";
+      }
     }
     Address current_address = base_address + iterator.current_offset();
-    os << reinterpret_cast<const void*>(current_address) << " @ "
-       << std::setw(4) << iterator.current_offset() << " : ";
+    if (!v8_flags.enable_bytecode_inspector) {
+      os << reinterpret_cast<const void*>(current_address) << " @ "
+         << std::setw(4) << iterator.current_offset() << " : ";
+    }
     interpreter::BytecodeDecoder::Decode(
         os, reinterpret_cast<uint8_t*>(current_address));
-    if (interpreter::Bytecodes::IsJump(iterator.current_bytecode())) {
+    if (!v8_flags.enable_bytecode_inspector &&
+        interpreter::Bytecodes::IsJump(iterator.current_bytecode())) {
       Address jump_target = base_address + iterator.GetJumpTargetOffset();
       os << " (" << reinterpret_cast<void*>(jump_target) << " @ "
          << iterator.GetJumpTargetOffset() << ")";
     }
-    if (interpreter::Bytecodes::IsSwitch(iterator.current_bytecode())) {
+    if (!v8_flags.enable_bytecode_inspector &&
+        interpreter::Bytecodes::IsSwitch(iterator.current_bytecode())) {
       os << " {";
       bool first_entry = true;
       for (interpreter::JumpTableTargetOffset entry :
@@ -157,18 +165,26 @@ void BytecodeArray::Disassemble(Handle<BytecodeArray> handle,
       }
       os << " }";
     }
-    os << std::endl;
+    if (!v8_flags.enable_bytecode_inspector) {
+      os << std::endl;
+    }
     iterator.Advance();
   }
 
-  os << "Constant pool (size = " << handle->constant_pool()->length() << ")\n";
+  if (!v8_flags.enable_bytecode_inspector) {
+    os << "Constant pool (size = " << handle->constant_pool()->length()
+       << ")\n";
+  }
 #ifdef OBJECT_PRINT
   if (handle->constant_pool()->length() > 0) {
     Print(handle->constant_pool(), os);
   }
 #endif
 
-  os << "Handler Table (size = " << handle->handler_table()->length() << ")\n";
+  if (!v8_flags.enable_bytecode_inspector) {
+    os << "Handler Table (size = " << handle->handler_table()->length()
+       << ")\n";
+  }
 #ifdef ENABLE_DISASSEMBLER
   if (handle->handler_table()->length() > 0) {
     HandlerTable table(*handle);
@@ -176,15 +192,17 @@ void BytecodeArray::Disassemble(Handle<BytecodeArray> handle,
   }
 #endif
 
-  Tagged<TrustedByteArray> source_position_table =
-      handle->SourcePositionTable();
-  os << "Source Position Table (size = " << source_position_table->length()
-     << ")\n";
+  if (!v8_flags.enable_bytecode_inspector) {
+    Tagged<TrustedByteArray> source_position_table =
+        handle->SourcePositionTable();
+    os << "Source Position Table (size = " << source_position_table->length()
+       << ")\n";
 #ifdef OBJECT_PRINT
-  if (source_position_table->length() > 0) {
-    os << Brief(source_position_table) << std::endl;
-  }
+    if (source_position_table->length() > 0) {
+      os << Brief(source_position_table) << std::endl;
+    }
 #endif
+  }
 }
 
 void BytecodeArray::CopyBytecodesTo(Tagged<BytecodeArray> to) {
