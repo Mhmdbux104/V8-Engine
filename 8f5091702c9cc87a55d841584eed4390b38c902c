@@ -167,6 +167,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "759ef59d_f9476bf0",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 10918,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-06-24T14:44:30Z",
+      "side": 1,
+      "message": "I see the issue. So we want to guarantee that the input is a number.\nThis could be: `CheckType(arg[0], kNumber)` as well.\nOr if `CanSpeculateCall` is true, we can try to EnsureNumber (it doesn\u0027t exit, but see EnsureInt32).",
+      "parentUuid": "fcea6bda_fc34c8f4",
+      "range": {
+        "startLine": 10916,
+        "startChar": 0,
+        "endLine": 10918,
+        "endChar": 11
+      },
+      "revId": "8f5091702c9cc87a55d841584eed4390b38c902c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "33eb27ad_c7241fd8",
         "filename": "src/maglev/maglev-graph-builder.cc",
         "patchSetId": 7
@@ -202,6 +226,30 @@
       "side": 1,
       "message": "Oh, is it same with this? should we change unary case also? If it is, could you explain bit more? :D",
       "parentUuid": "33eb27ad_c7241fd8",
+      "range": {
+        "startLine": 10921,
+        "startChar": 0,
+        "endLine": 10932,
+        "endChar": 7
+      },
+      "revId": "8f5091702c9cc87a55d841584eed4390b38c902c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c9fb27c_0044a277",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 10932,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-06-24T14:44:30Z",
+      "side": 1,
+      "message": "They are slightly different. Value representation indicates the encoding of the result of the node. If the encoding is untagged, then we know it is a number.\n\nThe CheckType tracks the type more precisely, ie, it can be tagged but we statically know it is a number (due to some other effect).\n\nI believe the unary one was implemented before CheckTypes existed.\n\n+1 to change it as well. Perhaps in a following up CL.",
+      "parentUuid": "4676ba84_065ecfe6",
       "range": {
         "startLine": 10921,
         "startChar": 0,
