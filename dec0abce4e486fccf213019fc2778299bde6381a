@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "47a022e1_0e2c62af",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3388142
+      },
+      "writtenOn": "2025-06-24T08:55:34Z",
+      "side": 1,
+      "message": "The docs are here [0].\n\nTLDR:\n\nAutoroll - Updates are applied automatically by a service.\nStatic[.HardFork] - Updates come from chromium committers.\n\nManual - Everything in between.\n\nRight now our priority is identifying and documenting exceptions for \u0027Static\u0027 dependencies. Eventually/ideally we want to support as much as possible being autorolled without toil.\n\n[0] https://chromium.googlesource.com/chromium/src/+/main/docs/adding_to_third_party.md?pli\u003d1#update-mechanism",
+      "parentUuid": "2aa3481e_049d430f",
+      "revId": "dec0abce4e486fccf213019fc2778299bde6381a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f9f204ae_9b4f7356",
         "filename": "third_party/googletest/README.chromium",
         "patchSetId": 3
