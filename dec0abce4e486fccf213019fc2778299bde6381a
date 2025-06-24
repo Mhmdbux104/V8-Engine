@@ -16,6 +16,24 @@
       "message": "This is a new soon-to-be-compulsory field. I believe these dependencies should not be marked as Static, and I couldn\u0027t see evidence of an autorolling service.",
       "revId": "dec0abce4e486fccf213019fc2778299bde6381a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60022654_ea6afd2e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-06-24T08:14:08Z",
+      "side": 1,
+      "message": "For our understanding: Manual means managed on our own?\n\nI had to mark something as \"hard fork\" based on a bug here: https://chromium-review.googlesource.com/c/v8/v8/+/6638774",
+      "parentUuid": "8593a629_5de7fb7d",
+      "revId": "dec0abce4e486fccf213019fc2778299bde6381a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
