@@ -39,6 +39,30 @@
       },
       "revId": "cb0204877e5aa4eb3696b24e842c1b6a887a84c3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65dec02e_470b1a0f",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4349,
+      "author": {
+        "id": 1526357
+      },
+      "writtenOn": "2025-06-24T14:53:05Z",
+      "side": 1,
+      "message": "I discussed this with @jgruber: I plan to fix these up in a separate CL since this is a preexisting norm I\u0027ve been following and I have a lot of open CLs right now. It will be more efficient to do it all at once rather than in individual CLs.\n\nTracked in b/427123606",
+      "parentUuid": "4c954c79_0747ab19",
+      "range": {
+        "startLine": 4349,
+        "startChar": 2,
+        "endLine": 4349,
+        "endChar": 12
+      },
+      "revId": "cb0204877e5aa4eb3696b24e842c1b6a887a84c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
