@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40a472cb_6bf90242",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2025-06-24T09:31:09Z",
+      "side": 1,
+      "message": "I think this is ready for a first round of reviews.\n@mseaborn@chromium.org @mark@chromium.org Since you\u0027re in the Owners file, do any of you want to take a look at this change as well? There was a design doc about this change quite a while ago and I now left a couple more comments on open questions: https://docs.google.com/document/d/1PG95naF9_KYMmRfKHwYpqenBXfuoyRjt2CKwTrr8mPk/edit?usp\u003dsharing",
+      "revId": "4c5c55540b3610a87549da437f517a32200ff06d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
