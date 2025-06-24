@@ -2762,7 +2762,8 @@ std::optional<MaybeDirectHandle<String>> FormattedToString(
   UErrorCode status = U_ZERO_ERROR;
   icu::UnicodeString result = formatted.toString(status);
   if (U_FAILURE(status)) {
-    THROW_NEW_ERROR(isolate, NewTypeError(MessageTemplate::kIcuError));
+    THROW_NEW_ERROR_RETURN_VALUE(
+        isolate, NewTypeError(MessageTemplate::kIcuError), kNullMaybeHandle);
   }
   icu::ConstrainedFieldPosition cfpos;
   while (formatted.nextPosition(cfpos, status)) {
@@ -2828,7 +2829,10 @@ std::optional<MaybeDirectHandle<JSArray>> FormattedDateIntervalToJSArray(
   }
 
   if (U_FAILURE(status)) {
-    THROW_NEW_ERROR(isolate, NewTypeError(MessageTemplate::kIcuError));
+    // We use THROW_NEW_ERROR_RETURN_VALUE since we want to return
+    // a null maybe, not std::nullopt, on error cases.
+    THROW_NEW_ERROR_RETURN_VALUE(
+        isolate, NewTypeError(MessageTemplate::kIcuError), kNullMaybeHandle);
   }
 
   JSObject::ValidateElements(isolate, *array);
@@ -2852,18 +2856,25 @@ std::optional<MaybeDirectHandle<T>> PartitionDateTimeRangePattern(
   // 1. Let x be TimeClip(x).
   // 2. If x is NaN, throw a RangeError exception.
   if (!DateCache::TryTimeClip(&x)) {
-    THROW_NEW_ERROR(isolate, NewRangeError(MessageTemplate::kInvalidTimeValue));
+    // We use THROW_NEW_ERROR_RETURN_VALUE since we want to return
+    // a null maybe, not std::nullopt, on error cases.
+    THROW_NEW_ERROR_RETURN_VALUE(
+        isolate, NewRangeError(MessageTemplate::kInvalidTimeValue),
+        kNullMaybeHandle);
   }
   // 3. Let y be TimeClip(y).
   // 4. If y is NaN, throw a RangeError exception.
   if (!DateCache::TryTimeClip(&y)) {
-    THROW_NEW_ERROR(isolate, NewRangeError(MessageTemplate::kInvalidTimeValue));
+    THROW_NEW_ERROR_RETURN_VALUE(
+        isolate, NewRangeError(MessageTemplate::kInvalidTimeValue),
+        kNullMaybeHandle);
   }
 
   std::unique_ptr<icu::DateIntervalFormat> format(LazyCreateDateIntervalFormat(
       isolate, date_time_format, PatternKind::kDate));
   if (format.get() == nullptr) {
-    THROW_NEW_ERROR(isolate, NewTypeError(MessageTemplate::kIcuError));
+    THROW_NEW_ERROR_RETURN_VALUE(
+        isolate, NewTypeError(MessageTemplate::kIcuError), kNullMaybeHandle);
   }
 
   icu::SimpleDateFormat* date_format =
@@ -2890,7 +2901,10 @@ std::optional<MaybeDirectHandle<T>> CallICUFormatRange(
   icu::FormattedDateInterval formatted =
       format->formatToValue(*c1, *c2, status);
   if (U_FAILURE(status)) {
-    THROW_NEW_ERROR(isolate, NewTypeError(MessageTemplate::kIcuError));
+    // We use THROW_NEW_ERROR_RETURN_VALUE since we want to return
+    // a null maybe, not std::nullopt, on error cases.
+    THROW_NEW_ERROR_RETURN_VALUE(
+        isolate, NewTypeError(MessageTemplate::kIcuError), kNullMaybeHandle);
   }
   return Format(isolate, formatted);
 }
