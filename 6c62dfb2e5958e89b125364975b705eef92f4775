@@ -34,6 +34,24 @@
       "parentUuid": "ec19b67e_2d9768b9",
       "revId": "6c62dfb2e5958e89b125364975b705eef92f4775",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03a8277e_7de48b0d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2025-06-24T09:55:26Z",
+      "side": 1,
+      "message": "One of the new failures seems legitimate, it\u0027s a similar case to this one, here is the fix that I just prepared:\nhttps://chromium-review.googlesource.com/c/v8/v8/+/6664680\n\nBut I do see your point about the pinned list. My mental model of the pinned list was based on the overload of `GetUnusedregister()` that takes a single pinned list: in this case the returned register must not alias any of the pinned registers, this is documented and we rely on that. So it is counter intuitive to me that the `try_first` list breaches that contract.\n\nBut if we rely on it so be it, I don\u0027t have a better suggestion right now except to leave a comment to make that more explicit. I\u0027ll prepare a change to revert the DCHECK and the `EmitBinOpImm` change.",
+      "parentUuid": "9de1896a_cecb0dd7",
+      "revId": "6c62dfb2e5958e89b125364975b705eef92f4775",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
