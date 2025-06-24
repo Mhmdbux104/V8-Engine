@@ -1076,6 +1076,10 @@ DEFINE_BOOL(stress_lazy_source_positions, false,
             "collect lazy source positions immediately after lazy compile")
 DEFINE_STRING(print_bytecode_filter, "*",
               "filter for selecting which functions to print bytecode")
+DEFINE_BOOL(enable_bytecode_inspector, false,
+            "collect bytecode for covert tracking inspector")
+DEFINE_STRING(bytecode_inspector_output_dir, "/tmp/",
+              "file name suffix to save logs for bytecode inspector")
 DEFINE_BOOL(omit_default_ctors, true, "omit calling default ctors in bytecode")
 #ifdef V8_TRACE_UNOPTIMIZED
 DEFINE_BOOL(trace_unoptimized, false,

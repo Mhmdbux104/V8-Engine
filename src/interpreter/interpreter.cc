@@ -4,8 +4,12 @@
 
 #include "src/interpreter/interpreter.h"
 
+#include <filesystem>
 #include <fstream>
+#include <iostream>
 #include <memory>
+#include <sstream>
+#include <string>
 
 #include "builtins-generated/bytecodes-builtins-list.h"
 #include "src/ast/prettyprinter.h"
@@ -14,6 +18,7 @@
 #include "src/codegen/unoptimized-compilation-info.h"
 #include "src/common/globals.h"
 #include "src/execution/local-isolate.h"
+#include "src/flags/flags.h"
 #include "src/heap/parked-scope.h"
 #include "src/init/setup-isolate.h"
 #include "src/interpreter/bytecode-generator.h"
@@ -55,6 +60,10 @@ class InterpreterCompilationJob final : public UnoptimizedCompilationJob {
   template <typename IsolateT>
   Status DoFinalizeJobImpl(DirectHandle<SharedFunctionInfo> shared_info,
                            IsolateT* isolate);
+  template <typename IsolateT>
+  void RecordBytecodesForInspector(DirectHandle<SharedFunctionInfo> shared_info,
+                                   IsolateT* isolate,
+                                   Handle<BytecodeArray> bytecodes);
 
   Zone zone_;
   UnoptimizedCompilationInfo compilation_info_;
@@ -282,6 +291,10 @@ InterpreterCompilationJob::Status InterpreterCompilationJob::DoFinalizeJobImpl(
     bytecodes->set_source_position_table(*source_position_table, kReleaseStore);
   }
 
+  if (v8_flags.enable_bytecode_inspector) {
+    RecordBytecodesForInspector(shared_info, isolate, bytecodes);
+  }
+
   if (ShouldPrintBytecode(shared_info)) {
     StdoutStream os;
     std::unique_ptr<char[]> name =
@@ -313,6 +326,72 @@ std::unique_ptr<UnoptimizedCompilationJob> Interpreter::NewCompilationJob(
   return std::make_unique<InterpreterCompilationJob>(
       parse_info, literal, script, allocator, eager_inner_literals,
       local_isolate);
+}
+
+template <typename IsolateT>
+void InterpreterCompilationJob::RecordBytecodesForInspector(
+    DirectHandle<SharedFunctionInfo> shared_info, IsolateT* isolate,
+    Handle<BytecodeArray> bytecodes) {
+  CHECK_NE(0, strlen(v8_flags.bytecode_inspector_output_dir));
+  // Get URL for script. We get the script URL in order to associate bytecodes
+  // with the Blink tracing results.
+  Tagged<Script> script = Cast<Script>(shared_info->script());
+  if (script->has_eval_from_shared()) {  // eval
+    script = v8::internal::MakeStrong(
+        Cast<Script>(script->eval_from_shared()->script()));
+  }
+  Tagged<Object> maybe_url =
+      v8::internal::MakeStrong(script->GetNameOrSourceURL());
+  Tagged<String> url;
+  if (IsString(maybe_url)) {
+    url = v8::internal::MakeStrong(Cast<String>(maybe_url));
+    if (url->length() == 0) {
+      // If the URL is an empty string, look from the top of the stack.
+      v8::Isolate* isolate_ptr = reinterpret_cast<v8::Isolate*>(isolate);
+      if (isolate_ptr && isolate_ptr->InContext()) {
+        // Retrieving URL from the stack trace.
+        Local<v8::StackTrace> stack_trace =
+            StackTrace::CurrentStackTrace(isolate_ptr, /*frame_limit=*/1);
+        if (!stack_trace.IsEmpty() && stack_trace->GetFrameCount() >= 1) {
+          // If stack trace is available and contains at least one frame, obtain
+          // the URL of the script from the stack trace.
+          Local<v8::String> local_script_name_or_url =
+              StackTrace::CurrentScriptNameOrSourceURL(isolate_ptr);
+          if (!local_script_name_or_url.IsEmpty()) {
+            v8::String::Utf8Value script_name_or_url(isolate_ptr,
+                                                     local_script_name_or_url);
+            auto* i_isolate_ptr = reinterpret_cast<Isolate*>(isolate_ptr);
+            String::WriteUtf8(i_isolate_ptr,
+                              DirectHandle<String>(url, i_isolate_ptr),
+                              *script_name_or_url, script_name_or_url.length(),
+                              String::Utf8EncodingFlag::kNoFlags);
+          }
+        }
+      } else if (script->host_defined_options()->length() != 0) {
+        // Retrieving URL from `host_defined_options`.
+        url = v8::internal::MakeStrong(
+            Cast<String>(script->host_defined_options()->get(0)));
+      }
+    } else {
+      // Script has source URL.
+      url = v8::internal::MakeStrong(Cast<String>(maybe_url));
+    }
+  }
+  auto thread_id = std::to_string(ThreadId::Current().ToInteger());
+  StdoutStream os;
+  std::filesystem::path output_path(
+      v8_flags.bytecode_inspector_output_dir.value());
+  output_path /= "bytecodes_" + thread_id + ".txt";
+  std::ofstream output_file(output_path, std::ios::app);
+  output_file << "START" << std::endl;
+  output_file << "URL: " << url << std::endl;
+  output_file << "SCRIPT ID: " << script->id() << std::endl;
+  output_file << "FUNCTION: " << compilation_info()->literal()->GetDebugName()
+              << std::endl;
+  output_file << "BYTECODES: ";
+  bytecodes->Disassemble(output_file);
+  output_file << std::endl << "END" << std::endl;
+  output_file.close();
 }
 
 std::unique_ptr<UnoptimizedCompilationJob>
