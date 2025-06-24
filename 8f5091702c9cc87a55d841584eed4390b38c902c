@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30e097b1_53c15a0f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-06-24T06:15:56Z",
+      "side": 1,
+      "message": "LGTM % nits..",
+      "revId": "8f5091702c9cc87a55d841584eed4390b38c902c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "153ab6d5_f4bab642",
+        "filename": "src/maglev/arm/maglev-ir-arm.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 852,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-06-24T06:15:56Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be a 2?",
+      "range": {
+        "startLine": 852,
+        "startChar": 29,
+        "endLine": 852,
+        "endChar": 31
+      },
+      "revId": "8f5091702c9cc87a55d841584eed4390b38c902c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "741a200b_5d158f98",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 10918,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-06-24T06:15:56Z",
+      "side": 1,
+      "message": "Why do you need this?",
+      "range": {
+        "startLine": 10916,
+        "startChar": 0,
+        "endLine": 10918,
+        "endChar": 11
+      },
+      "revId": "8f5091702c9cc87a55d841584eed4390b38c902c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33eb27ad_c7241fd8",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 10932,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-06-24T06:15:56Z",
+      "side": 1,
+      "message": "Maybe we should do\n```\nif (!CanSpeculate() \u0026\u0026 (!CheckType(lhs, Type::kNumber) || !CheckType(rhs, Type::kNumber)) {\n  return {};\n}\n```",
+      "range": {
+        "startLine": 10921,
+        "startChar": 0,
+        "endLine": 10932,
+        "endChar": 7
+      },
+      "revId": "8f5091702c9cc87a55d841584eed4390b38c902c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c2c6a0b_f115ef3f",
+        "filename": "test/mjsunit/turboshaft/maglev-frontend/math-atan2.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-06-24T06:15:56Z",
+      "side": 1,
+      "message": "Can you add a test for pow as well?",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 40
+      },
+      "revId": "8f5091702c9cc87a55d841584eed4390b38c902c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
