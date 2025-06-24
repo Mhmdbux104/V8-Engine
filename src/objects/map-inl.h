@@ -924,6 +924,9 @@ bool Map::IsPrototypeValidityCellValid() const {
     // Smi validity cells should always be considered valid.
     return true;
   }
+  // Map::kPrototypeChainInvalid is a cleared reference, suppress GC mole
+  // warnings.
+  DisableGCMole no_gc_mole;
   return Cast<Cell>(validity_cell)->maybe_value() !=
          Map::kPrototypeChainInvalid;
 }
