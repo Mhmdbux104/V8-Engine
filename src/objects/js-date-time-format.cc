@@ -2852,18 +2852,25 @@ std::optional<MaybeDirectHandle<T>> PartitionDateTimeRangePattern(
   // 1. Let x be TimeClip(x).
   // 2. If x is NaN, throw a RangeError exception.
   if (!DateCache::TryTimeClip(&x)) {
-    THROW_NEW_ERROR(isolate, NewRangeError(MessageTemplate::kInvalidTimeValue));
+    // We use THROW_NEW_ERROR_RETURN_VALUE since we want to return
+    // a null maybe, not std::nullopt, on error cases.
+    THROW_NEW_ERROR_RETURN_VALUE(
+        isolate, NewRangeError(MessageTemplate::kInvalidTimeValue),
+        kNullMaybeHandle);
   }
   // 3. Let y be TimeClip(y).
   // 4. If y is NaN, throw a RangeError exception.
   if (!DateCache::TryTimeClip(&y)) {
-    THROW_NEW_ERROR(isolate, NewRangeError(MessageTemplate::kInvalidTimeValue));
+    THROW_NEW_ERROR_RETURN_VALUE(
+        isolate, NewRangeError(MessageTemplate::kInvalidTimeValue),
+        kNullMaybeHandle);
   }
 
   std::unique_ptr<icu::DateIntervalFormat> format(LazyCreateDateIntervalFormat(
       isolate, date_time_format, PatternKind::kDate));
   if (format.get() == nullptr) {
-    THROW_NEW_ERROR(isolate, NewTypeError(MessageTemplate::kIcuError));
+    THROW_NEW_ERROR_RETURN_VALUE(
+        isolate, NewTypeError(MessageTemplate::kIcuError), kNullMaybeHandle);
   }
 
   icu::SimpleDateFormat* date_format =
