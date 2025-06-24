@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b53813f_06918cb7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-06-24T13:03:46Z",
+      "side": 1,
+      "message": "PTAL. This is following in the footsteps of using `uint32_t` for string lengths. I\u0027m not aware of any actual bugs it would fix, but this seems like the right thing to do regardless? WDYT?",
+      "revId": "cf793a20b87c26390317a952f28f38cb1d5a33b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae669d63_fa416f9e",
+        "filename": "src/bigint/bigint.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 594,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-06-24T13:03:46Z",
+      "side": 1,
+      "message": "This is the only \"fix\" in this CL that I\u0027m aware of, but even that is harmless: we\u0027d overwrite zeros with zeros. However, I think the DCHECK on the next line could have failed for the last several years; I can\u0027t explain why it never did.",
+      "range": {
+        "startLine": 594,
+        "startChar": 4,
+        "endLine": 594,
+        "endChar": 18
+      },
+      "revId": "cf793a20b87c26390317a952f28f38cb1d5a33b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
