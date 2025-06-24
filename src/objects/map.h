@@ -535,7 +535,11 @@ class Map : public TorqueGeneratedMap<Map, HeapObject> {
 
   // Invalid state for prototype validity cell. Everything else is considered
   // as valid state.
-  static constexpr Tagged<Smi> kPrototypeChainInvalid = Smi::FromInt(0);
+  // In case GC mole is complaining about kPrototypeChainInvalid containing a
+  // stale value, suppress the warning with DisableGCMole no_gc_mole; and a
+  // TODO(ishell): support ClearedWeakValue in GC mole.
+  static constexpr Tagged<ClearedWeakValue> kPrototypeChainInvalid =
+      Tagged<ClearedWeakValue>(kClearedWeakHeapObjectLower32);
 
   // This sentinel is used in IC data handlers instead of actual validity cell
   // when there's nothing to guard against (when direct prototype is null or
