@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca620717_fc1ae8a6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3562289
+      },
+      "writtenOn": "2025-06-24T15:06:11Z",
+      "side": 1,
+      "message": "The bug was approved to merge to M132. PTAL.",
+      "revId": "daf0b6271d433977408c95f024b5abbceb3cc79c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
