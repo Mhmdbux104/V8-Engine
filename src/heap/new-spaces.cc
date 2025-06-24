@@ -152,7 +152,7 @@ void SemiSpace::FixPagesFlags() {
     MemoryChunk* chunk = page->Chunk();
     page->set_owner(this);
     if (id_ == kToSpace) {
-      chunk->SetFlagsNonExecutable(to_space_flags);
+      chunk->ReplaceFlagsNonExecutable(to_space_flags);
     } else {
       DCHECK_EQ(id_, kFromSpace);
       // From space must preserve `NEW_SPACE_BELOW_AGE_MARK` which is used for

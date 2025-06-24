@@ -88,8 +88,8 @@ bool HeapLayout::InTrustedSpace(Tagged<HeapObject> object) {
 
 bool HeapLayout::InBlackAllocatedPage(Tagged<HeapObject> object) {
   DCHECK(v8_flags.black_allocated_pages);
-  return MemoryChunk::FromHeapObject(object)->GetFlags() &
-         MemoryChunk::BLACK_ALLOCATED;
+  return MemoryChunk::FromHeapObject(object)->IsFlagSet(
+      MemoryChunk::BLACK_ALLOCATED);
 }
 
 // static

@@ -283,7 +283,7 @@ std::optional<MarkingHelper::WorklistTarget> MarkingHelper::ShouldMarkObject(
     return {};
   }
   if (v8_flags.black_allocated_pages &&
-      V8_UNLIKELY(flags & MemoryChunk::BLACK_ALLOCATED)) {
+      V8_UNLIKELY(chunk->Metadata()->IsFlagSet(MemoryChunk::BLACK_ALLOCATED))) {
     DCHECK(!(flags & MemoryChunk::kIsInYoungGenerationMask));
     return {};
   }
@@ -309,7 +309,7 @@ MarkingHelper::LivenessMode MarkingHelper::GetLivenessMode(
     return MarkingHelper::LivenessMode::kAlwaysLive;
   }
   if (v8_flags.black_allocated_pages &&
-      (flags & MemoryChunk::BLACK_ALLOCATED)) {
+      chunk->Metadata()->IsFlagSet(MemoryChunk::BLACK_ALLOCATED)) {
     return MarkingHelper::LivenessMode::kAlwaysLive;
   }
   if (V8_LIKELY(!(flags & MemoryChunk::IN_WRITABLE_SHARED_SPACE))) {

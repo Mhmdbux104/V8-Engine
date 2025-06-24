@@ -11,6 +11,12 @@
 #include "src/heap/read-only-spaces.h"
 #include "src/heap/trusted-range.h"
 
+#if V8_ENABLE_STICKY_MARK_BITS_BOOL
+#define UNREACHABLE_WITH_STICKY_MARK_BITS() UNREACHABLE()
+#else
+#define UNREACHABLE_WITH_STICKY_MARK_BITS()
+#endif
+
 namespace v8 {
 namespace internal {
 
@@ -41,12 +47,15 @@ constexpr MemoryChunk::MainThreadFlags
     MemoryChunk::kSkipEvacuationSlotsRecordingMask;
 
 MemoryChunk::MemoryChunk(MainThreadFlags flags, MemoryChunkMetadata* metadata)
-    : main_thread_flags_(flags)
+    : untrusted_main_thread_flags_(flags)
 #ifndef V8_ENABLE_SANDBOX
       ,
       metadata_(metadata)
 #endif
 {
+  // TODO(sroettger): move this to the MemoryChunkMetadata constructor once
+  //                  we've figured out which flags to move where.
+  metadata->ReplaceFlags(flags);
 #ifdef V8_ENABLE_SANDBOX
   auto metadata_index = MetadataTableIndex(address());
   MemoryChunkMetadata** metadata_pointer_table = MetadataTableAddress();
@@ -177,8 +186,12 @@ size_t MemoryChunk::OffsetMaybeOutOfRange(Address addr) const {
 
 #endif  // DEBUG
 
+MemoryChunk::MainThreadFlags MemoryChunk::GetFlags() const {
+  return Metadata()->GetFlags();
+}
+
 void MemoryChunk::SetFlagSlow(Flag flag) {
-  if (executable()) {
+  if (!AlwaysUseFlagInMetadata(flag) && executable()) {
     RwxMemoryWriteScope scope("Set a MemoryChunk flag in executable memory.");
     SetFlagUnlocked(flag);
   } else {
@@ -187,7 +200,7 @@ void MemoryChunk::SetFlagSlow(Flag flag) {
 }
 
 void MemoryChunk::ClearFlagSlow(Flag flag) {
-  if (executable()) {
+  if (!AlwaysUseFlagInMetadata(flag) && executable()) {
     RwxMemoryWriteScope scope("Clear a MemoryChunk flag in executable memory.");
     ClearFlagUnlocked(flag);
   } else {
@@ -254,7 +267,7 @@ void MemoryChunk::SetOldGenerationPageFlags(MarkingMode marking_mode,
     }
   }
 
-  SetFlagsUnlocked(flags_to_set, flags_to_set);
+  SetMultipleFlagsUnlocked(flags_to_set);
   ClearFlagsUnlocked(flags_to_clear);
 }
 
@@ -267,7 +280,7 @@ void MemoryChunk::SetYoungGenerationPageFlags(MarkingMode marking_mode) {
     flags_to_clear |= MemoryChunk::INCREMENTAL_MARKING;
   }
 
-  SetFlagsNonExecutable(flags_to_set, flags_to_set);
+  SetMultipleFlagsNonExecutable(flags_to_set);
   ClearFlagsNonExecutable(flags_to_clear);
 }
 
@@ -295,6 +308,143 @@ bool MemoryChunk::SandboxSafeInReadOnlySpace() const {
 
   return true;
 }
+#endif
+
+bool MemoryChunk::IsFlagSet(Flag flag) const {
+  return Metadata()->IsFlagSet(flag);
+  // if (AlwaysUseFlagInMetadata(flag)) {
+  //   return Metadata()->IsFlagSet(flag);
+  // }
+  // return untrusted_main_thread_flags_ & flag;
+}
+
+bool MemoryChunk::IsMarking() const { return IsFlagSet(INCREMENTAL_MARKING); }
+
+bool MemoryChunk::InWritableSharedSpace() const {
+  return IsFlagSet(IN_WRITABLE_SHARED_SPACE);
+}
+
+bool MemoryChunk::InYoungGeneration() const {
+  UNREACHABLE_WITH_STICKY_MARK_BITS();
+  constexpr uintptr_t kYoungGenerationMask = FROM_PAGE | TO_PAGE;
+  static_assert((AlwaysUseFlagInMetadataMask() & kYoungGenerationMask) == 0);
+  return Metadata()->GetFlags() & kYoungGenerationMask;
+}
+
+bool MemoryChunk::IsYoungOrSharedChunk() const {
+  constexpr uintptr_t kYoungOrSharedChunkMask =
+      FROM_PAGE | TO_PAGE | IN_WRITABLE_SHARED_SPACE;
+  static_assert((AlwaysUseFlagInMetadataMask() & kYoungOrSharedChunkMask) == 0);
+  return Metadata()->GetFlags() & kYoungOrSharedChunkMask;
+}
+
+#ifndef THREAD_SANITIZER
+// TODO(sroettger): merge this?
+bool MemoryChunk::InReadOnlySpace() const { return IsFlagSet(READ_ONLY_HEAP); }
+#endif
+
+bool MemoryChunk::InCodeSpace() const { return IsFlagSet(IS_EXECUTABLE); }
+
+bool MemoryChunk::InTrustedSpace() const { return IsFlagSet(IS_TRUSTED); }
+
+bool MemoryChunk::NeverEvacuate() const { return IsFlagSet(NEVER_EVACUATE); }
+void MemoryChunk::MarkNeverEvacuate() { SetFlagSlow(NEVER_EVACUATE); }
+
+bool MemoryChunk::CanAllocate() const {
+  return !IsEvacuationCandidate() && !IsFlagSet(NEVER_ALLOCATE_ON_PAGE);
+}
+
+bool MemoryChunk::IsEvacuationCandidate() const {
+  DCHECK(!(IsFlagSet(NEVER_EVACUATE) && IsFlagSet(EVACUATION_CANDIDATE)));
+  return IsFlagSet(EVACUATION_CANDIDATE);
+}
+
+bool MemoryChunk::ShouldSkipEvacuationSlotRecording() const {
+  MainThreadFlags flags = Metadata()->GetFlags();
+  return ((flags & kSkipEvacuationSlotsRecordingMask) != 0) &&
+         ((flags & COMPACTION_WAS_ABORTED) == 0);
+}
+
+Executability MemoryChunk::executable() const {
+  return IsFlagSet(IS_EXECUTABLE) ? EXECUTABLE : NOT_EXECUTABLE;
+}
+
+bool MemoryChunk::IsFromPage() const {
+  UNREACHABLE_WITH_STICKY_MARK_BITS();
+  return IsFlagSet(FROM_PAGE);
+}
+bool MemoryChunk::IsToPage() const {
+  UNREACHABLE_WITH_STICKY_MARK_BITS();
+  return IsFlagSet(TO_PAGE);
+}
+bool MemoryChunk::IsLargePage() const { return IsFlagSet(LARGE_PAGE); }
+bool MemoryChunk::InNewSpace() const {
+  return InYoungGeneration() && !IsLargePage();
+}
+bool MemoryChunk::InNewLargeObjectSpace() const {
+  return InYoungGeneration() && IsLargePage();
+}
+bool MemoryChunk::IsPinned() const { return IsFlagSet(PINNED); }
+bool MemoryChunk::IsOnlyOldOrMajorMarkingOn() const {
+  return Metadata()->GetFlags() & kIsOnlyOldOrMajorGCInProgressMask;
+}
+
+bool MemoryChunk::IsQuarantined() const { return IsFlagSet(IS_QUARANTINED); }
+
+void MemoryChunk::SetFlagUnlocked(Flag flag) {
+  Metadata()->SetFlag(flag);
+  if (AlwaysUseFlagInMetadata(flag)) return;
+  untrusted_main_thread_flags_ |= flag;
+}
+void MemoryChunk::ClearFlagUnlocked(Flag flag) {
+  Metadata()->ClearFlag(flag);
+  if (AlwaysUseFlagInMetadata(flag)) return;
+  untrusted_main_thread_flags_ = untrusted_main_thread_flags_.without(flag);
+}
+// Set or clear multiple flags at a time. `mask` indicates which flags are
+// should be replaced with new `flags`.
+void MemoryChunk::ClearFlagsUnlocked(MainThreadFlags flags) {
+  Metadata()->ClearFlags(flags);
+  if ((AlwaysUseFlagInMetadataMask() & flags) == flags) return;
+  untrusted_main_thread_flags_ &= ~flags;
+}
+
+void MemoryChunk::ReplaceFlagsUnlocked(MainThreadFlags flags) {
+  Metadata()->ReplaceFlags(flags);
+  if ((AlwaysUseFlagInMetadataMask() & flags) == flags) return;
+  untrusted_main_thread_flags_ = flags;
+}
+
+void MemoryChunk::SetMultipleFlagsUnlocked(MainThreadFlags flags) {
+  Metadata()->SetMultipleFlags(flags);
+  if ((AlwaysUseFlagInMetadataMask() & flags) == flags) return;
+  untrusted_main_thread_flags_ |= flags;
+}
+
+void MemoryChunk::SetFlagNonExecutable(Flag flag) {
+  return SetFlagUnlocked(flag);
+}
+void MemoryChunk::ClearFlagNonExecutable(Flag flag) {
+  return ClearFlagUnlocked(flag);
+}
+void MemoryChunk::SetMultipleFlagsNonExecutable(MainThreadFlags flags) {
+  return SetMultipleFlagsUnlocked(flags);
+}
+void MemoryChunk::ReplaceFlagsNonExecutable(MainThreadFlags flags) {
+  return ReplaceFlagsUnlocked(flags);
+}
+void MemoryChunk::ClearFlagsNonExecutable(MainThreadFlags flags) {
+  return ClearFlagsUnlocked(flags);
+}
+void MemoryChunk::SetMajorGCInProgress() {
+  SetFlagNonExecutable(IS_MAJOR_GC_IN_PROGRESS);
+}
+void MemoryChunk::ResetMajorGCInProgress() {
+  ClearFlagNonExecutable(IS_MAJOR_GC_IN_PROGRESS);
+}
+
+#ifndef DEBUG
+bool MemoryChunk::IsTrusted() const { return IsFlagSet(IS_TRUSTED); }
 #endif
 
 }  // namespace internal

@@ -31,6 +31,8 @@ class BaseSpace;
 
 class MemoryChunkMetadata {
  public:
+  using MainThreadFlags = base::Flags<MemoryChunk::Flag, uintptr_t>;
+
   // Only works if the pointer is in the first kPageSize of the MemoryChunk.
   V8_INLINE static MemoryChunkMetadata* FromAddress(Address a);
 
@@ -125,6 +127,25 @@ class MemoryChunkMetadata {
     return MemoryChunk::FromAddress(area_start());
   }
 
+  void ReplaceFlags(MainThreadFlags flags) {
+    trusted_main_thread_flags_ = flags;
+  }
+  bool IsFlagSet(MemoryChunk::Flag flag) const {
+    return trusted_main_thread_flags_ & flag;
+  }
+  void SetFlag(MemoryChunk::Flag flag) { trusted_main_thread_flags_ |= flag; }
+  void ClearFlag(MemoryChunk::Flag flag) {
+    trusted_main_thread_flags_ = trusted_main_thread_flags_.without(flag);
+  }
+  void ClearFlags(MainThreadFlags flags) {
+    trusted_main_thread_flags_ &= ~flags;
+  }
+  void SetMultipleFlags(MainThreadFlags flags) {
+    trusted_main_thread_flags_ |= flags;
+  }
+
+  MainThreadFlags GetFlags() const { return trusted_main_thread_flags_; }
+
  protected:
 #ifdef THREAD_SANITIZER
   // Perform a dummy acquire load to tell TSAN that there is no data race in
@@ -134,6 +155,9 @@ class MemoryChunkMetadata {
   void SynchronizedHeapStore();
   friend class MemoryChunk;
 #endif
+  // Flags that are only mutable from the main thread when no concurrent
+  // component (e.g. marker, sweeper, compilation, allocation) is running.
+  MainThreadFlags trusted_main_thread_flags_;
 
   // If the chunk needs to remember its memory reservation, it is stored here.
   VirtualMemory reservation_;

@@ -11,12 +11,6 @@
 #include "src/heap/memory-chunk-constants.h"
 #include "src/init/isolate-group.h"
 
-#if V8_ENABLE_STICKY_MARK_BITS_BOOL
-#define UNREACHABLE_WITH_STICKY_MARK_BITS() UNREACHABLE()
-#else
-#define UNREACHABLE_WITH_STICKY_MARK_BITS()
-#endif
-
 namespace v8 {
 namespace internal {
 
@@ -146,6 +140,53 @@ class V8_EXPORT_PRIVATE MemoryChunk final {
 
   using MainThreadFlags = base::Flags<Flag, uintptr_t>;
 
+  static constexpr bool AlwaysUseFlagInMetadata(Flag flag) {
+    switch (flag) {
+      case NO_FLAGS:
+        UNREACHABLE();
+      case POINTERS_TO_HERE_ARE_INTERESTING:
+      case POINTERS_FROM_HERE_ARE_INTERESTING:
+      case FROM_PAGE:
+      case TO_PAGE:
+      case READ_ONLY_HEAP:
+      case IN_WRITABLE_SHARED_SPACE:
+      case CONTAINS_ONLY_OLD:
+      case IS_MAJOR_GC_IN_PROGRESS:
+      case LARGE_PAGE:
+      case EVACUATION_CANDIDATE:
+      case INCREMENTAL_MARKING:
+        return false;
+      case BLACK_ALLOCATED:
+      case NEVER_EVACUATE:
+      case PAGE_NEW_OLD_PROMOTION:
+      case FORCE_EVACUATION_CANDIDATE_FOR_TESTING:
+      case NEVER_ALLOCATE_ON_PAGE:
+      case PRE_FREED:
+      case COMPACTION_WAS_ABORTED:
+      case NEW_SPACE_BELOW_AGE_MARK:
+      case UNREGISTERED:
+      case PINNED:
+      case IS_EXECUTABLE:
+      case IS_TRUSTED:
+      case IS_QUARANTINED:
+      case WILL_BE_PROMOTED:
+        return true;
+    }
+    UNREACHABLE();
+  }
+
+  static constexpr uintptr_t AlwaysUseFlagInMetadataMask() {
+    static_assert(WILL_BE_PROMOTED == (1 << 24));
+    uintptr_t mask = 0;
+    for (int i = 0; i <= 24; i++) {
+      Flag flag = static_cast<Flag>(1 << i);
+      if (AlwaysUseFlagInMetadata(flag)) {
+        mask |= flag;
+      }
+    }
+    return mask;
+  }
+
   static constexpr MainThreadFlags kAllFlagsMask = ~MainThreadFlags(NO_FLAGS);
   static constexpr MainThreadFlags kPointersToHereAreInterestingMask =
       POINTERS_TO_HERE_ARE_INTERESTING;
@@ -195,67 +236,37 @@ class V8_EXPORT_PRIVATE MemoryChunk final {
 
   V8_INLINE const MemoryChunkMetadata* Metadata() const;
 
-  V8_INLINE bool IsFlagSet(Flag flag) const {
-    return main_thread_flags_ & flag;
-  }
+  bool IsFlagSet(Flag flag) const;
 
-  V8_INLINE bool IsMarking() const { return IsFlagSet(INCREMENTAL_MARKING); }
+  bool IsMarking() const;
 
-  V8_INLINE bool InWritableSharedSpace() const {
-    return IsFlagSet(IN_WRITABLE_SHARED_SPACE);
-  }
+  bool InWritableSharedSpace() const;
 
-  V8_INLINE bool InYoungGeneration() const {
-    UNREACHABLE_WITH_STICKY_MARK_BITS();
-    constexpr uintptr_t kYoungGenerationMask = FROM_PAGE | TO_PAGE;
-    return GetFlags() & kYoungGenerationMask;
-  }
+  bool InYoungGeneration() const;
 
   // Checks whether chunk is either in young gen or shared heap.
-  V8_INLINE bool IsYoungOrSharedChunk() const {
-    constexpr uintptr_t kYoungOrSharedChunkMask =
-        FROM_PAGE | TO_PAGE | IN_WRITABLE_SHARED_SPACE;
-    return GetFlags() & kYoungOrSharedChunkMask;
-  }
+  bool IsYoungOrSharedChunk() const;
 
   void SetFlagSlow(Flag flag);
   void ClearFlagSlow(Flag flag);
 
-  V8_INLINE MainThreadFlags GetFlags() const { return main_thread_flags_; }
+  MainThreadFlags GetFlags() const;
 
-  V8_INLINE void SetFlagUnlocked(Flag flag) { main_thread_flags_ |= flag; }
-  V8_INLINE void ClearFlagUnlocked(Flag flag) {
-    main_thread_flags_ = main_thread_flags_.without(flag);
-  }
+  void SetFlagUnlocked(Flag flag);
+  void ClearFlagUnlocked(Flag flag);
   // Set or clear multiple flags at a time. `mask` indicates which flags are
   // should be replaced with new `flags`.
-  V8_INLINE void ClearFlagsUnlocked(MainThreadFlags flags) {
-    main_thread_flags_ &= ~flags;
-  }
-  V8_INLINE void SetFlagsUnlocked(MainThreadFlags flags,
-                                  MainThreadFlags mask = kAllFlagsMask) {
-    main_thread_flags_ = (main_thread_flags_ & ~mask) | (flags & mask);
-  }
+  void ClearFlagsUnlocked(MainThreadFlags flags);
+  void ReplaceFlagsUnlocked(MainThreadFlags flags);
+  void SetMultipleFlagsUnlocked(MainThreadFlags flags);
 
-  V8_INLINE void SetFlagNonExecutable(Flag flag) {
-    return SetFlagUnlocked(flag);
-  }
-  V8_INLINE void ClearFlagNonExecutable(Flag flag) {
-    return ClearFlagUnlocked(flag);
-  }
-  V8_INLINE void SetFlagsNonExecutable(MainThreadFlags flags,
-                                       MainThreadFlags mask = kAllFlagsMask) {
-    return SetFlagsUnlocked(flags, mask);
-  }
-  V8_INLINE void ClearFlagsNonExecutable(MainThreadFlags flags) {
-    return ClearFlagsUnlocked(flags);
-  }
-  V8_INLINE void SetMajorGCInProgress() {
-    SetFlagUnlocked(IS_MAJOR_GC_IN_PROGRESS);
-  }
-  V8_INLINE void ResetMajorGCInProgress() {
-    ClearFlagUnlocked(IS_MAJOR_GC_IN_PROGRESS);
-  }
+  void SetFlagNonExecutable(Flag flag);
+  void ClearFlagNonExecutable(Flag flag);
+  void ReplaceFlagsNonExecutable(MainThreadFlags flags);
+  void SetMultipleFlagsNonExecutable(MainThreadFlags flags);
+  void ClearFlagsNonExecutable(MainThreadFlags flags);
+  void SetMajorGCInProgress();
+  void ResetMajorGCInProgress();
 
   V8_INLINE Heap* GetHeap();
 
@@ -265,10 +276,8 @@ class V8_EXPORT_PRIVATE MemoryChunk final {
 
 #ifdef THREAD_SANITIZER
   void SynchronizedLoad() const;
-  bool InReadOnlySpace() const;
-#else
-  V8_INLINE bool InReadOnlySpace() const { return IsFlagSet(READ_ONLY_HEAP); }
 #endif
+  bool InReadOnlySpace() const;
 
 #ifdef V8_ENABLE_SANDBOX
   // Flags are stored in the page header and are not safe to rely on for sandbox
@@ -277,51 +286,24 @@ class V8_EXPORT_PRIVATE MemoryChunk final {
   bool SandboxSafeInReadOnlySpace() const;
 #endif
 
-  V8_INLINE bool InCodeSpace() const { return IsFlagSet(IS_EXECUTABLE); }
+  bool InCodeSpace() const;
+  bool InTrustedSpace() const;
+  bool NeverEvacuate() const;
+  void MarkNeverEvacuate();
+  bool CanAllocate() const;
+  bool IsEvacuationCandidate() const;
 
-  V8_INLINE bool InTrustedSpace() const { return IsFlagSet(IS_TRUSTED); }
+  bool ShouldSkipEvacuationSlotRecording() const;
 
-  bool NeverEvacuate() const { return IsFlagSet(NEVER_EVACUATE); }
-  void MarkNeverEvacuate() { SetFlagSlow(NEVER_EVACUATE); }
-
-  bool CanAllocate() const {
-    return !IsEvacuationCandidate() && !IsFlagSet(NEVER_ALLOCATE_ON_PAGE);
-  }
-
-  bool IsEvacuationCandidate() const {
-    DCHECK(!(IsFlagSet(NEVER_EVACUATE) && IsFlagSet(EVACUATION_CANDIDATE)));
-    return IsFlagSet(EVACUATION_CANDIDATE);
-  }
-
-  bool ShouldSkipEvacuationSlotRecording() const {
-    MainThreadFlags flags = GetFlags();
-    return ((flags & kSkipEvacuationSlotsRecordingMask) != 0) &&
-           ((flags & COMPACTION_WAS_ABORTED) == 0);
-  }
-
-  Executability executable() const {
-    return IsFlagSet(IS_EXECUTABLE) ? EXECUTABLE : NOT_EXECUTABLE;
-  }
-
-  bool IsFromPage() const {
-    UNREACHABLE_WITH_STICKY_MARK_BITS();
-    return IsFlagSet(FROM_PAGE);
-  }
-  bool IsToPage() const {
-    UNREACHABLE_WITH_STICKY_MARK_BITS();
-    return IsFlagSet(TO_PAGE);
-  }
-  bool IsLargePage() const { return IsFlagSet(LARGE_PAGE); }
-  bool InNewSpace() const { return InYoungGeneration() && !IsLargePage(); }
-  bool InNewLargeObjectSpace() const {
-    return InYoungGeneration() && IsLargePage();
-  }
-  bool IsPinned() const { return IsFlagSet(PINNED); }
-  bool IsOnlyOldOrMajorMarkingOn() const {
-    return GetFlags() & kIsOnlyOldOrMajorGCInProgressMask;
-  }
-
-  bool IsQuarantined() const { return IsFlagSet(IS_QUARANTINED); }
+  Executability executable() const;
+  bool IsFromPage() const;
+  bool IsToPage() const;
+  bool IsLargePage() const;
+  bool InNewSpace() const;
+  bool InNewLargeObjectSpace() const;
+  bool IsPinned() const;
+  bool IsOnlyOldOrMajorMarkingOn() const;
+  bool IsQuarantined() const;
 
   V8_INLINE static constexpr bool IsAligned(Address address) {
     return (address & kAlignmentMask) == 0;
@@ -335,11 +317,7 @@ class V8_EXPORT_PRIVATE MemoryChunk final {
                                  AllocationSpace space);
   void SetYoungGenerationPageFlags(MarkingMode marking_mode);
 
-#ifdef DEBUG
   bool IsTrusted() const;
-#else
-  bool IsTrusted() const { return IsFlagSet(IS_TRUSTED); }
-#endif
 
   static intptr_t GetAlignmentForAllocation() { return kAlignment; }
   // The macro and code stub assemblers need access to the alignment mask to
@@ -372,7 +350,7 @@ class V8_EXPORT_PRIVATE MemoryChunk final {
   // Keep offsets and masks private to only expose them with matching friend
   // declarations.
   static constexpr intptr_t FlagsOffset() {
-    return offsetof(MemoryChunk, main_thread_flags_);
+    return offsetof(MemoryChunk, untrusted_main_thread_flags_);
   }
 
   static constexpr intptr_t kAlignment =
@@ -411,7 +389,7 @@ class V8_EXPORT_PRIVATE MemoryChunk final {
 
   // Flags that are only mutable from the main thread when no concurrent
   // component (e.g. marker, sweeper, compilation, allocation) is running.
-  MainThreadFlags main_thread_flags_;
+  MainThreadFlags untrusted_main_thread_flags_;
 
 #ifdef V8_ENABLE_SANDBOX
   uint32_t metadata_index_;
@@ -458,7 +436,5 @@ struct hash<i::MemoryChunk*> {
 }  // namespace base
 
 }  // namespace v8
-
-#undef UNREACHABLE_WITH_STICKY_MARK_BITS
 
 #endif  // V8_HEAP_MEMORY_CHUNK_H_
