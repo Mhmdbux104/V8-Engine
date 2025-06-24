@@ -52,6 +52,24 @@
       "parentUuid": "9de1896a_cecb0dd7",
       "revId": "6c62dfb2e5958e89b125364975b705eef92f4775",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d09184b3_628088ce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2025-06-24T10:11:45Z",
+      "side": 1,
+      "message": "FIWIW the other failure also seems legitimate, it fails here:\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/src/wasm/baseline/liftoff-compiler.cc;drc\u003d3bd058b5a93493878f3a205690925fb4748bde2f;l\u003d5228\n\nAnd the macro operation relies on `dst !\u003d src1` and `dst !\u003d src2` in some cases.\n\nSo currently we\u0027d have to use the other overload of `GetUnusedRegister()` to ensure that the result does not alias the input, but then we lose the `try_first` optimization.\nI\u0027ll try to introduce some variant of `GetUnusedRegister()` that fits this particular use case: it would have a `try_first` list but would return a register that does not alias any of the `pinned` registers.",
+      "parentUuid": "03a8277e_7de48b0d",
+      "revId": "6c62dfb2e5958e89b125364975b705eef92f4775",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
