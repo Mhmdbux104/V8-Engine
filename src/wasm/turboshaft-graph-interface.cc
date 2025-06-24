@@ -1832,11 +1832,12 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
   }
 
 #if V8_INTL_SUPPORT
-  V<String> CallStringToLowercase(FullDecoder* decoder, V<String> string) {
+  V<String> CallStringToLowercase(FullDecoder* decoder, V<String> string,
+                                  V<Context> context) {
     BuildModifyThreadInWasmFlag(decoder->zone(), false);
     OpIndex result = CallBuiltinThroughJumptable<
-        BuiltinCallDescriptor::WasmStringToLowerCaseIntl>(
-        decoder, __ NoContextConstant(), {string});
+        BuiltinCallDescriptor::WasmStringToLowerCaseIntl>(decoder, context,
+                                                          {string});
     BuildModifyThreadInWasmFlag(decoder->zone(), true);
     return result;
   }
@@ -2575,7 +2576,9 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
             __ Unreachable();
           }
         }
-        V<String> result_value = CallStringToLowercase(decoder, string);
+        V<NativeContext> native_context = instance_cache_.native_context();
+        V<String> result_value =
+            CallStringToLowercase(decoder, string, native_context);
         result = __ AnnotateWasmType(result_value, kWasmRefString);
         decoder->detected_->add_stringref();
         break;
@@ -2592,7 +2595,9 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
           return false;
         }
         V<String> string = args[0].op;
-        V<String> result_value = CallStringToLowercase(decoder, string);
+        V<NativeContext> native_context = instance_cache_.native_context();
+        V<String> result_value =
+            CallStringToLowercase(decoder, string, native_context);
         result = __ AnnotateWasmType(result_value, kWasmRefExternString);
         decoder->detected_->add_imported_strings();
         break;
