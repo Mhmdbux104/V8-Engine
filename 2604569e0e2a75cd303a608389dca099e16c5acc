@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55481890_a84a3812",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1572588
+      },
+      "writtenOn": "2025-06-24T02:16:39Z",
+      "side": 1,
+      "message": "LGTM\nThe build error seems to be caused by recent changes to the baseline LiftoffAssembler.",
+      "revId": "2604569e0e2a75cd303a608389dca099e16c5acc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
