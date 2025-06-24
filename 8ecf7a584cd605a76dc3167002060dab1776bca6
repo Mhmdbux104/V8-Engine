@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09a7eea8_a852256d",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 7153,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-06-24T07:57:46Z",
+      "side": 1,
+      "message": "this is now a potentially throwing operation, I don\u0027t think relaxing control edges is correct anymore since we could have a try-catch that catches the error",
+      "range": {
+        "startLine": 7153,
+        "startChar": 2,
+        "endLine": 7153,
+        "endChar": 25
+      },
+      "revId": "8ecf7a584cd605a76dc3167002060dab1776bca6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
