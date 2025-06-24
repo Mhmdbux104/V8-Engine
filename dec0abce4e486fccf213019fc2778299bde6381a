@@ -52,6 +52,52 @@
       "parentUuid": "60022654_ea6afd2e",
       "revId": "dec0abce4e486fccf213019fc2778299bde6381a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9f204ae_9b4f7356",
+        "filename": "third_party/googletest/README.chromium",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-06-24T08:16:48Z",
+      "side": 1,
+      "message": "This is rolled into Chromium as well. If that\u0027s getting an autoroller, V8 can as well I guess.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 4
+      },
+      "revId": "dec0abce4e486fccf213019fc2778299bde6381a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ca17047_45b8e2e2",
+        "filename": "third_party/highway/README.chromium",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-06-24T08:16:48Z",
+      "side": 1,
+      "message": "This is rolled into Chromium as well. If that\u0027s getting an autoroller, V8 can as well I guess.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 4
+      },
+      "revId": "dec0abce4e486fccf213019fc2778299bde6381a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
