@@ -260,10 +260,10 @@
   # Temporal is stubbed out, and will be reenabled once we have significant implementation
   # from ICU4X/temporal_rs
   # See b/42201538
-  'built-ins/Temporal/*': [SKIP],
-  'intl402/Temporal/*': [SKIP],
-  'staging/Temporal/*': [SKIP],
-  'staging/Intl402/Temporal/*': [SKIP],
+  # 'built-ins/Temporal/*': [SKIP],
+  # 'intl402/Temporal/*': [SKIP],
+  # 'staging/Temporal/*': [SKIP],
+  # 'staging/Intl402/Temporal/*': [SKIP],
   'intl402/DateTimeFormat/prototype/formatRange/temporal*': [SKIP],
   'intl402/DateTimeFormat/prototype/formatRangeToParts/temporal*': [SKIP],
   'intl402/DateTimeFormat/prototype/format/temporal*': [SKIP],
