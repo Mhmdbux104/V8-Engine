@@ -16,6 +16,23 @@
       "message": "+Michael include/",
       "revId": "340cc6d248dbea75cfdf7ac71812a8fd40cbdd67",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "523d0eee_2985b807",
+        "filename": "include/v8-internal.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2025-06-24T12:32:23Z",
+      "side": 1,
+      "message": "Actually, while you\u0027re here, could you update this comment: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/sandbox/sandbox.h;l\u003d51;drc\u003db956533e595545414c0e83707cbc435b9e6c60a1 and add the new guard region size there as well? Thanks!",
+      "revId": "340cc6d248dbea75cfdf7ac71812a8fd40cbdd67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
