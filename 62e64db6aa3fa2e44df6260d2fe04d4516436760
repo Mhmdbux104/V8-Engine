@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d336c91_d28daba9",
+        "filename": "src/builtins/builtins-intl-gen.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-06-24T11:35:08Z",
+      "side": 1,
+      "message": "Note this is still a bit messy:\n\n- the descriptor in src/compiler/turboshaft/builtin-call-descriptors.h says `kNeedsContext \u003d true`\n- but then all TS-generated calls pass `NoContextConstant()`.\n\nWhile that formally satisfies requirements, it doesn\u0027t seem like the spirit of the annotation; and it\u0027s a bit unexpected.\n\nMaybe `kHasContextArgument` or so would be clearer.",
+      "revId": "62e64db6aa3fa2e44df6260d2fe04d4516436760",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

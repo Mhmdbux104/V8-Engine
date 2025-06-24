@@ -22,6 +22,30 @@
       },
       "revId": "8ecf7a584cd605a76dc3167002060dab1776bca6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6c5cd0f_eb834c57",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 7153,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-06-24T11:35:08Z",
+      "side": 1,
+      "message": "PTAL again. Changed it so NewError functions now CHECK-crash when we don\u0027t have a native context.",
+      "parentUuid": "09a7eea8_a852256d",
+      "range": {
+        "startLine": 7153,
+        "startChar": 2,
+        "endLine": 7153,
+        "endChar": 25
+      },
+      "revId": "8ecf7a584cd605a76dc3167002060dab1776bca6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
