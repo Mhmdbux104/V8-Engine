@@ -3173,6 +3173,10 @@ bool MaglevGraphBuilder::TryReduceCompareEqualAgainstConstant() {
   }
   if (!maybe_constant) return false;
 
+  if (IsEmptyNodeType(GetType(other))) {
+    return false;
+  }
+
   if (CheckType(other, NodeType::kBoolean)) {
     auto CompareOtherWith = [&](bool constant) {
       compiler::OptionalHeapObjectRef const_other = TryGetConstant(other);
