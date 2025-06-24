@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2c4cb14_6a762666",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1714,
+      "author": {
+        "id": 1526357
+      },
+      "writtenOn": "2025-06-24T21:36:45Z",
+      "side": 1,
+      "message": "I added DCHECKs",
+      "parentUuid": "1d13324e_bd2c3a8a",
+      "revId": "f1df90f5456827e9b561573f1a1b81e6ecce00c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "91430201_a51fe854",
@@ -48,6 +66,24 @@
       "writtenOn": "2025-06-24T09:29:44Z",
       "side": 1,
       "message": "Here and in other comments: please finish sentences with `.`.",
+      "revId": "f1df90f5456827e9b561573f1a1b81e6ecce00c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b037543e_c70c8c36",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3251,
+      "author": {
+        "id": 1526357
+      },
+      "writtenOn": "2025-06-24T21:36:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "91430201_a51fe854",
       "revId": "f1df90f5456827e9b561573f1a1b81e6ecce00c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

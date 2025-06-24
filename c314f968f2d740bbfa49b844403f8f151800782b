@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6246188_c95e246d",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1650,
+      "author": {
+        "id": 1526357
+      },
+      "writtenOn": "2025-06-24T21:36:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5eca2770_eabdcb9e",
+      "range": {
+        "startLine": 1650,
+        "startChar": 27,
+        "endLine": 1650,
+        "endChar": 31
+      },
+      "revId": "c314f968f2d740bbfa49b844403f8f151800782b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0e5ca0df_47420ebf",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-06-24T09:29:44Z",
       "side": 1,
       "message": "Nit: these are not necessary, `std::optional` is intitialized as empty by default.",
+      "range": {
+        "startLine": 1658,
+        "startChar": 8,
+        "endLine": 1659,
+        "endChar": 31
+      },
+      "revId": "c314f968f2d740bbfa49b844403f8f151800782b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0bfc38fe_eb58ce3f",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1659,
+      "author": {
+        "id": 1526357
+      },
+      "writtenOn": "2025-06-24T21:36:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0e5ca0df_47420ebf",
       "range": {
         "startLine": 1658,
         "startChar": 8,
@@ -64,6 +112,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ac82ba5_dc87d98f",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1885,
+      "author": {
+        "id": 1526357
+      },
+      "writtenOn": "2025-06-24T21:36:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2d6a15a6_66a6ad1f",
+      "revId": "c314f968f2d740bbfa49b844403f8f151800782b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0d4d14ae_fc4b88c1",
@@ -81,6 +147,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "33f8ad98_f60d0e34",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2397,
+      "author": {
+        "id": 1526357
+      },
+      "writtenOn": "2025-06-24T21:36:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0d4d14ae_fc4b88c1",
+      "revId": "c314f968f2d740bbfa49b844403f8f151800782b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1afdc0be_c57672e6",
@@ -94,6 +178,30 @@
       "writtenOn": "2025-06-24T09:29:44Z",
       "side": 1,
       "message": "Nit, here and all the other places: `static const char`.",
+      "range": {
+        "startLine": 3789,
+        "startChar": 2,
+        "endLine": 3789,
+        "endChar": 12
+      },
+      "revId": "c314f968f2d740bbfa49b844403f8f151800782b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81f9e2b4_080b50d4",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3789,
+      "author": {
+        "id": 1526357
+      },
+      "writtenOn": "2025-06-24T21:36:45Z",
+      "side": 1,
+      "message": "To be done in b/427123606 to avoid churn",
+      "parentUuid": "1afdc0be_c57672e6",
       "range": {
         "startLine": 3789,
         "startChar": 2,
