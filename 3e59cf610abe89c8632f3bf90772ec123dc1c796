@@ -39,6 +39,30 @@
       },
       "revId": "3e59cf610abe89c8632f3bf90772ec123dc1c796",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f20be410_c2740b05",
+        "filename": "src/objects/map-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 929,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-06-24T15:15:07Z",
+      "side": 1,
+      "message": "I was worried about this too, but GC was fine with all the other usages.\nI\u0027ll add a TODO for now and fix this in GC mole.",
+      "parentUuid": "7d0a8483_c95f5728",
+      "range": {
+        "startLine": 929,
+        "startChar": 16,
+        "endLine": 929,
+        "endChar": 26
+      },
+      "revId": "3e59cf610abe89c8632f3bf90772ec123dc1c796",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
