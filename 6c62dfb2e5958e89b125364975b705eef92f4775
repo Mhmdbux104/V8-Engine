@@ -16,6 +16,24 @@
       "message": "FYI, ClusterFuzz found something after this:\n\nhttps://clusterfuzz.com/testcase-detail/5901017027641344\n\nhttps://clusterfuzz.com/testcase-detail/5205088813383680\n\nI\u0027m not sure why it didn\u0027t file an issue yet.",
       "revId": "6c62dfb2e5958e89b125364975b705eef92f4775",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9de1896a_cecb0dd7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-06-24T08:46:43Z",
+      "side": 1,
+      "message": "Hm, yeah, thinking about this change again, I think this was completely in the wrong direction. The CL description seems to make sense at first glance, but especially for binary operations we do often have overlap in the `pinned` set and the `try_first` list. After popping LHS and RHS those registers need to be pinned so they stay alive until the emit the actual operation. But we often put `LHS` in the `try_first` list because this generates better code on some platforms. So if the register that holds `LHS` is *not* used for holding anything else in the value stack, we can reuse it for the result. If it *is* still used, we use any other register; this potentially needs to spill to free a register, but we *must not* spill `LHS` or `RHS` (which are pinned).\n\nSo I think we should only fix this in `emit_i64x2_ge_s` which has special requirements, but keep the other general `EmitBinOpImm` as it is.",
+      "parentUuid": "ec19b67e_2d9768b9",
+      "revId": "6c62dfb2e5958e89b125364975b705eef92f4775",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
