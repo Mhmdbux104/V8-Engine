@@ -87,8 +87,9 @@ Tagged_t V8HeapCompressionSchemeImpl<Cage>::CompressObject(Address tagged) {
   // This is used to help clang produce better code. Values which could be
   // invalid pointers need to be compressed with CompressAny.
 #ifdef V8_COMPRESS_POINTERS_IN_SHARED_CAGE
-  DCHECK_IMPLIES(!HAS_SMI_TAG(tagged),
-                 (tagged & kPtrComprCageBaseMask) == base());
+  DCHECK_IMPLIES(
+      !HAS_SMI_TAG(tagged) && (tagged != kClearedWeakHeapObjectLower32),
+      (tagged & kPtrComprCageBaseMask) == base());
 #endif
   return static_cast<Tagged_t>(tagged);
 }
