@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "84dfc25a_4f9b5b58",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 15720,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-06-24T14:50:28Z",
+      "side": 1,
+      "message": "The problem is that it infects everything! How would you pass this? Any AddNewNode will call RegisterNode. Any conversion node added in the reducer will call RegisterNode. Btw, if we don\u0027t pass it (like in the phi representation selector), it won\u0027t be an error. We just won\u0027t have the position when printing it.",
+      "parentUuid": "299f1c26_79c7f0ff",
+      "revId": "98718e0454dd5165dae98f3991d35ee6784ae472",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f8cc9261_243733ed",
         "filename": "src/maglev/maglev-graph-builder.cc",
         "patchSetId": 9
@@ -71,6 +89,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cc615480_5efbb50d",
+        "filename": "src/maglev/maglev-graph-builder.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 553,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-06-24T14:50:28Z",
+      "side": 1,
+      "message": "I guess you\u0027re right, I didn\u0027t port it because of the flag name! :) We are tracking maglev-graph-building. But that\u0027s okay to have it there...",
+      "parentUuid": "e4d4426a_a6a99ef9",
+      "revId": "98718e0454dd5165dae98f3991d35ee6784ae472",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e8a8f927_633b7ea5",
         "filename": "src/maglev/maglev-reducer-inl.h",
         "patchSetId": 9
@@ -82,6 +118,24 @@
       "writtenOn": "2025-06-24T14:44:09Z",
       "side": 1,
       "message": "so we don\u0027t support disabling this anymore? it can be useful for debugging to know if to find bugs which are triggered by cse.",
+      "revId": "98718e0454dd5165dae98f3991d35ee6784ae472",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a16cc1b3_2a85ff37",
+        "filename": "src/maglev/maglev-reducer-inl.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-06-24T14:50:28Z",
+      "side": 1,
+      "message": "Oh! I removed by mistake, I had a different boolean before I splitted the concepts... Thanks for finding this!",
+      "parentUuid": "e8a8f927_633b7ea5",
       "revId": "98718e0454dd5165dae98f3991d35ee6784ae472",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
