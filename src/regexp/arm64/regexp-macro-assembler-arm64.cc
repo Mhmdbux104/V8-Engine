@@ -1651,19 +1651,31 @@ void RegExpMacroAssemblerARM64::CompareAndBranchOrBacktrack(Register reg,
                                                             int immediate,
                                                             Condition condition,
                                                             Label* to) {
-  if ((immediate == 0) && ((condition == eq) || (condition == ne))) {
+  if (immediate == 0) {
     if (to == nullptr) {
       to = &backtrack_label_;
     }
-    if (condition == eq) {
-      __ Cbz(reg, to);
-    } else {
-      __ Cbnz(reg, to);
+    switch (condition) {
+      case eq:
+      case ls:
+        __ Cbz(reg, to);
+        return;
+      case lt:
+        __ Tbnz(reg, reg.SizeInBits() - 1, to);
+        return;
+      case ge:
+        __ Tbz(reg, reg.SizeInBits() - 1, to);
+        return;
+      case ne:
+      case hi:
+        __ Cbnz(reg, to);
+        return;
+      default:
+        break;
     }
-  } else {
+  }
     __ Cmp(reg, immediate);
     BranchOrBacktrack(condition, to);
-  }
 }
 
 void RegExpMacroAssemblerARM64::CallCFunctionFromIrregexpCode(
