@@ -1106,9 +1106,7 @@ Maybe<DateTimeValueRecord> HandleDateTimeOthers(
   // 6. Set x to TimeClip(x).
   // 7. If x is NaN, throw a RangeError exception.
   if (!DateCache::TryTimeClip(&x)) {
-    THROW_NEW_ERROR_RETURN_VALUE(
-        isolate, NewRangeError(MessageTemplate::kInvalidTimeValue),
-        Nothing<DateTimeValueRecord>());
+    THROW_NEW_ERROR(isolate, NewRangeError(MessageTemplate::kInvalidTimeValue));
   }
 
   // 8. Let epochNanoseconds be ℤ(x) × 10^6ℤ.
