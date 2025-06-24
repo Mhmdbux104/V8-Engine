@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f64fcac0_4265bc14",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001934
+      },
+      "writtenOn": "2025-06-24T23:52:35Z",
+      "side": 1,
+      "message": "Chromium gardener here. I\u0027m seeing failures here: https://ci.chromium.org/ui/p/chromium/builders/ci/Linux%20UBSan%20Tests/7747/overview and I believe it\u0027s related to this CL. I\u0027ve paused the V8 autoroller and will revert the V8 DEPS rolls into Chromium.",
+      "revId": "63e448ce841b8ed61f1688bc36d840e9327246b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
