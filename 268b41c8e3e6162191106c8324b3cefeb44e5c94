@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "268b41c8e3e6162191106c8324b3cefeb44e5c94",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f54a4a92_dfe608c2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-06-24T11:23:37Z",
+      "side": 1,
+      "message": "(LGTM, but no permission)",
+      "revId": "268b41c8e3e6162191106c8324b3cefeb44e5c94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
