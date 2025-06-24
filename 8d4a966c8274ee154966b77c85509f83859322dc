@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "01c9ae6e_d0a467b8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-06-24T13:50:03Z",
+      "side": 1,
+      "message": "thanks",
+      "revId": "8d4a966c8274ee154966b77c85509f83859322dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cecda82a_8ab6bee0",
@@ -52,6 +69,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "55e9129b_add20a6e",
+        "filename": "src/maglev/maglev-graph-builder.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 467,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-06-24T13:50:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cecda82a_8ab6bee0",
+      "revId": "8d4a966c8274ee154966b77c85509f83859322dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6bbbdaf5_b0da2c64",
@@ -65,6 +100,30 @@
       "writtenOn": "2025-06-24T12:14:31Z",
       "side": 1,
       "message": "Nit: `if (NodeInfo* info \u003d TryGetInfoFor(...)`",
+      "range": {
+        "startLine": 469,
+        "startChar": 8,
+        "endLine": 469,
+        "endChar": 12
+      },
+      "revId": "8d4a966c8274ee154966b77c85509f83859322dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8bae0411_ed9ad915",
+        "filename": "src/maglev/maglev-graph-builder.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 469,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-06-24T13:50:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6bbbdaf5_b0da2c64",
       "range": {
         "startLine": 469,
         "startChar": 8,
