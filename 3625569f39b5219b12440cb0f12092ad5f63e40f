@@ -16,6 +16,24 @@
       "message": "According to our discussion at https://docs.google.com/document/d/1tmbaX-kHzTyWGkw3iBYOSqu6PJ8jLWa5GBs15cBY5tk/edit?tab\u003dt.0#heading\u003dh.f4ro0lawnaml, I tried to evaluate the overhead of patching code. I do that in another CL (https://chromium-review.googlesource.com/c/v8/v8/+/6640930) in order not to bother you by a lot of pinpoint reports :)\n\nComparing to the initial poc, the currently CL reduces the cost of patching code from two aspects: 1) Reduce the cost of a single patch 2) Reduce the counts of patches.\n\nWith 1), now patching code can be basically neutral to the Speedometer3 performance. The conclusion is derived from a no-op patch experiment that patch the baseline code on every LoadIC miss (this means a ~10k patching per Speedometer3\u0027s iteration). https://pinpoint-dot-chromeperf.appspot.com/job/124fbce4110000\n\nWhat surprise me is that even the no-op patch seems to benefit the performance of TodoMVC-jQuery. (https://pinpoint-dot-chromeperf.appspot.com/job/15849175110000) I\u0027m not very sure if this is a variance but it seems to be reproducible. The test is to compare Patchset 12 and Patchset 15, the only difference between them is whether we do the no-op patch to baseline code: https://chromium-review.googlesource.com/c/v8/v8/+/6640930/12..15/src/ic/ic.cc#b753 If the improvement does exist, I guess the one of the reason might be that it somehow influence the ICache by prefetching the instructions in the returned address.\n\nAnother thing I want to discuss with you is that in the current CL we try to patch both the bytecode and baseline code. We patch the bytecode because if the feedback vector is allocated before the baseline code is compiled, then the IC misses can be from Interpreter frame and we might lost the chance of patching baseline code. However, I found that patching baseline code is good enough for Speedometer3\u0027s performance (https://pinpoint-dot-chromeperf.appspot.com/job/161fbce4110000). This is because the feedback vector will be cleared between the iterations so the IC miss will be in every iteration. Considering the impact, do we still need to support patching bytecode or maybe we can move this to another CL?",
       "revId": "3625569f39b5219b12440cb0f12092ad5f63e40f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c56b7876_e15e77e4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2025-06-24T16:24:26Z",
+      "side": 1,
+      "message": "Awesome work!\n\nI don\u0027t have a great explanation for the performance improvements. I could guess; e.g. that patching avoids icache misses on surrounding code for whatever reason; but you probably have better insights into that than I do :) (And you see to allude to something like that, so I guess we\u0027re guessing in the same direction :))\n\nYou can certainly move bytecode patching out. That\u0027s a fairly orthogonal idea.\n\nIf IC patching works, I\u0027d certainly like to explore binary ops and compare ops without feedback vector entires, since we can trim down custom stubs quite a bit compared to the generic stub that handles feedback-vector based feedback. This was a regression we swallowed when this was done (before sparkplug existed), so it would be nice to recover this performance.",
+      "parentUuid": "a04223d3_b3bef77d",
+      "revId": "3625569f39b5219b12440cb0f12092ad5f63e40f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
