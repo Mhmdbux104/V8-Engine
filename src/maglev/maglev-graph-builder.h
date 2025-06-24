@@ -310,7 +310,9 @@ class MaglevGraphBuilder {
                   interpreter::Bytecode::kJumpLoop);
         continue;
       }
-      VisitSingleBytecode();
+      if (VisitSingleBytecode().IsDoneWithAbort()) {
+        MarkBytecodeDead();
+      }
     }
     DCHECK_EQ(loop_effects_stack_.size(),
               is_inline() && caller_details_->loop_effects ? 1 : 0);
@@ -829,7 +831,7 @@ class MaglevGraphBuilder {
         std::cout, "* VOs (Interpreter Frame State): ", graph_labeller());
   }
 
-  void VisitSingleBytecode() {
+  ReduceResult VisitSingleBytecode() {
     if (v8_flags.trace_maglev_graph_building) {
       std::cout << std::setw(4) << iterator_.current_offset() << " : ";
       interpreter::BytecodeDecoder::Decode(std::cout,
@@ -880,8 +882,7 @@ class MaglevGraphBuilder {
         // dead.
         if (!jump_targets_[offset].has_ref() ||
             !merge_state->exception_handler_was_used()) {
-          MarkBytecodeDead();
-          return;
+          return ReduceResult::DoneWithAbort();
         }
         ProcessMergePointAtExceptionHandlerStart(offset);
       } else if (merge_state->is_unmerged_unreachable_loop()) {
@@ -889,8 +890,7 @@ class MaglevGraphBuilder {
         // back-edge, but the bytecode_analysis didn't notice upfront. This can
         // e.g. be a loop that is entered on a dead fall-through.
         static_assert(kLoopsMustBeEnteredThroughHeader);
-        MarkBytecodeDead();
-        return;
+        return ReduceResult::DoneWithAbort();
       } else {
         ProcessMergePoint(offset, preserve_known_node_aspects);
       }
@@ -913,8 +913,7 @@ class MaglevGraphBuilder {
       } else {
         CHECK_EQ(predecessor_count(offset), 0);
       }
-      MarkBytecodeDead();
-      return;
+      return ReduceResult::DoneWithAbort();
     }
 
     // Handle exceptions if we have a table.
@@ -954,21 +953,21 @@ class MaglevGraphBuilder {
       static_assert(kLoopsMustBeEnteredThroughHeader);
       CHECK(EmitUnconditionalDeopt(DeoptimizeReason::kOSREarlyExit)
                 .IsDoneWithAbort());
-      MarkBytecodeDead();
-      return;
+      return ReduceResult::DoneWithAbort();
     }
 
     switch (iterator_.current_bytecode()) {
-#define BYTECODE_CASE(name, ...)           \
-  case interpreter::Bytecode::k##name: {   \
-    if (Visit##name().IsDoneWithAbort()) { \
-      MarkBytecodeDead();                  \
-    }                                      \
-    break;                                 \
+#define BYTECODE_CASE(name, ...)            \
+  case interpreter::Bytecode::k##name: {    \
+    if (Visit##name().IsDoneWithAbort()) {  \
+      return ReduceResult::DoneWithAbort(); \
+    }                                       \
+    break;                                  \
   }
       BYTECODE_LIST(BYTECODE_CASE, BYTECODE_CASE)
 #undef BYTECODE_CASE
     }
+    return ReduceResult::Done();
   }
 
 #define BYTECODE_VISITOR(name, ...) ReduceResult Visit##name();
@@ -2599,7 +2598,7 @@ class MaglevGraphBuilder {
   };
   std::optional<ContinuationOffsets>
   FindContinuationForPolymorphicPropertyLoad();
-  void BuildContinuationForPolymorphicPropertyLoad(
+  ReduceResult BuildContinuationForPolymorphicPropertyLoad(
       const ContinuationOffsets& offsets);
 
   // Load elimination -- when loading or storing a simple property without

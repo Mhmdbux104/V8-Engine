@@ -7265,12 +7265,7 @@ MaybeReduceResult MaglevGraphBuilder::TryBuildPolymorphicPropertyAccess(
                     &*ret_val});
           }
         }
-
-#ifdef DEBUG
-        int predecessor_count_for_offset_after_continuation =
-            continuation ? predecessor_count_[continuation->after_continuation]
-                         : 0;
-#endif
+        bool do_goto = true;
         if (!is_any_store) {
           if (continuation) {
             // Generate code for further bytecodes inside the polymorphic
@@ -7279,33 +7274,22 @@ MaybeReduceResult MaglevGraphBuilder::TryBuildPolymorphicPropertyAccess(
             // First save the result of the property load in the accumulator.
             SetAccumulator(result.value());
 
-            BuildContinuationForPolymorphicPropertyLoad(*continuation);
-
-            // The continuation stored its value into the accumulator. Take that
-            // value as our value.
-            sub_graph.set(*ret_val,
-                          current_interpreter_frame_.get(
-                              interpreter::Register::virtual_accumulator()));
+            if (!BuildContinuationForPolymorphicPropertyLoad(*continuation)
+                     .IsDoneWithAbort()) {
+              // The continuation stored its value into the accumulator. Take
+              // that value as our value.
+              sub_graph.set(*ret_val,
+                            current_interpreter_frame_.get(
+                                interpreter::Register::virtual_accumulator()));
+            } else {
+              do_goto = false;
+            }
           } else {
             sub_graph.set(*ret_val, result.value());
           }
         }
-        if (current_block_) {
+        if (do_goto) {
           sub_graph.Goto(&*done);
-#ifdef DEBUG
-          if (continuation) {
-            DCHECK_EQ(predecessor_count_[continuation->after_continuation],
-                      predecessor_count_for_offset_after_continuation);
-          }
-#endif
-        } else {
-          // The continuation is dead. Marking it dead decreased the predecessor
-          // count of continuation->after_continuation. Correct for that.
-#ifdef DEBUG
-          DCHECK_EQ(predecessor_count_[continuation->after_continuation],
-                    predecessor_count_for_offset_after_continuation - 1);
-#endif
-          ++predecessor_count_[continuation->after_continuation];
         }
         break;
       }
@@ -7338,14 +7322,17 @@ MaybeReduceResult MaglevGraphBuilder::TryBuildPolymorphicPropertyAccess(
     if (continuation) {
       DCHECK(!is_any_store);
       SetAccumulator(generic_result.value());
-      BuildContinuationForPolymorphicPropertyLoad(*continuation);
+      ReduceResult continuation_result =
+          BuildContinuationForPolymorphicPropertyLoad(*continuation);
       if (!done.has_value()) {
         return current_interpreter_frame_.get(
             interpreter::Register::virtual_accumulator());
       }
-      sub_graph.set(*ret_val,
-                    current_interpreter_frame_.get(
-                        interpreter::Register::virtual_accumulator()));
+      if (!continuation_result.IsDoneWithAbort()) {
+        sub_graph.set(*ret_val,
+                      current_interpreter_frame_.get(
+                          interpreter::Register::virtual_accumulator()));
+      }
     } else {
       if (!done.has_value()) {
         return is_any_store ? ReduceResult::Done() : generic_result.value();
@@ -7438,12 +7425,15 @@ MaglevGraphBuilder::FindContinuationForPolymorphicPropertyLoad() {
   // can't assume it should call SetAccumulator after TryBuildLoadNamedProperty.
 }
 
-void MaglevGraphBuilder::BuildContinuationForPolymorphicPropertyLoad(
+ReduceResult MaglevGraphBuilder::BuildContinuationForPolymorphicPropertyLoad(
     const ContinuationOffsets& continuation) {
   while (iterator_.current_offset() < continuation.last_continuation) {
     iterator_.Advance();
-    VisitSingleBytecode();
+    if (VisitSingleBytecode().IsDoneWithAbort()) {
+      return ReduceResult::DoneWithAbort();
+    }
   }
+  return ReduceResult::Done();
 }
 
 void MaglevGraphBuilder::RecordKnownProperty(
@@ -14415,11 +14405,18 @@ void MaglevGraphBuilder::BuildLoopForPeeling() {
 
   while (iterator_.current_bytecode() != interpreter::Bytecode::kJumpLoop) {
     local_isolate_->heap()->Safepoint();
-    VisitSingleBytecode();
+    // TODO(marja): Simplify this. Don't mark the bytecode as dead but stop
+    // iterating, remove decremented_predecessor_offsets_ handling.
+    if (VisitSingleBytecode().IsDoneWithAbort()) {
+      MarkBytecodeDead();
+    }
     iterator_.Advance();
   }
 
-  VisitSingleBytecode();  // VisitJumpLoop
+  // VisitJumpLoop
+  if (VisitSingleBytecode().IsDoneWithAbort()) {
+    MarkBytecodeDead();
+  }
 
   DCHECK_EQ(was_in_peeled_iteration, in_peeled_iteration());
   if (!in_peeled_iteration()) {
