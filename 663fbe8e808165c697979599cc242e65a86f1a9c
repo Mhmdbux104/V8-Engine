@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f00482a7_8acb701c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2025-06-24T03:37:45Z",
+      "side": 1,
+      "message": ":-) I\u0027m happy to get into the lower-level area!",
+      "revId": "663fbe8e808165c697979599cc242e65a86f1a9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
