@@ -463,6 +463,23 @@ class MaglevGraphBuilder {
   NodeInfo* GetOrCreateInfoFor(ValueNode* node) {
     return known_node_aspects().GetOrCreateInfoFor(broker(), node);
   }
+
+  std::optional<PossibleMaps> TryGetPossibleMaps(ValueNode* node) {
+    NodeInfo* info = known_node_aspects().TryGetInfoFor(node);
+    if (info) {
+      if (info->possible_maps_are_known()) {
+        return info->possible_maps();
+      }
+      return {};
+    }
+    if (auto alloc = node->TryCast<InlinedAllocation>()) {
+      if (alloc->object()->has_static_map()) {
+        return PossibleMaps{alloc->object()->map()};
+      }
+    }
+    return {};
+  }
+
   // Returns true if we statically know that {lhs} and {rhs} have disjoint
   // types.
   bool HaveDisjointTypes(ValueNode* lhs, ValueNode* rhs) {
