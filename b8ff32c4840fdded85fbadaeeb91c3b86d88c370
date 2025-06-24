@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7037f33d_b9922b62",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2025-06-24T10:33:50Z",
+      "side": 1,
+      "message": "PTAL! Igor FYI, this adds the \"strict\" pkey sandboxing mode where we remove write access to the default pkey",
+      "revId": "b8ff32c4840fdded85fbadaeeb91c3b86d88c370",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
