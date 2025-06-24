@@ -244,6 +244,9 @@ class WaiterQueueNode;
     }                                                         \
   } while (false)
 
+#define MAYBE_RETURN_ON_EXCEPTION(isolate, call) \
+  MAYBE_RETURN_ON_EXCEPTION_VALUE(isolate, call, internal::kNullMaybe)
+
 /**
  * RETURN_RESULT_OR_FAILURE is used in functions with return type Object (such
  * as "RUNTIME_FUNCTION(...) {...}" or "BUILTIN(...) {...}" ) to return either
@@ -419,14 +422,6 @@ class WaiterQueueNode;
       DCHECK((isolate)->has_exception());                               \
       return value;                                                     \
     }                                                                   \
-  } while (false)
-
-#define MAYBE_RETURN_ON_EXCEPTION_VALUE(isolate, call, value) \
-  do {                                                        \
-    if ((call).IsNothing()) {                                 \
-      DCHECK((isolate)->has_exception());                     \
-      return value;                                           \
-    }                                                         \
   } while (false)
 
 #define MAYBE_RETURN_FAILURE_ON_EXCEPTION(isolate, call) \
