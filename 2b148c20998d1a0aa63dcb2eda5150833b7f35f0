@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c78cd453_39ed660d",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1289,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-06-24T13:02:06Z",
+      "side": 0,
+      "message": "This is not necessary since we recorded the exact native context that we are trying to get access to in IC handler. This works for both JSGlobalProxy and primitive lookup start objects (see how we set the `DoAccessCheckOnLookupStartObjectBits` bit here: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/ic/handler-configuration.cc?q\u003d%22if%20(IsPrimitiveMap(*lookup_start_object_map)%20%7C%7C%22\u0026ss\u003dchromium).",
+      "range": {
+        "startLine": 1287,
+        "startChar": 0,
+        "endLine": 1289,
+        "endChar": 0
+      },
+      "revId": "2b148c20998d1a0aa63dcb2eda5150833b7f35f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
