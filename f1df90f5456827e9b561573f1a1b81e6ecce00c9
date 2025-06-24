@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3dfefbf7_5f6d2435",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-06-24T09:29:44Z",
+      "side": 1,
+      "message": "lgtm with nits",
+      "revId": "f1df90f5456827e9b561573f1a1b81e6ecce00c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d13324e_bd2c3a8a",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1714,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-06-24T09:29:44Z",
+      "side": 1,
+      "message": "Here and below: I wonder if it makes sense to clear the other fields to ensure that we are not misusing the object? Maybe only in debug mode?",
+      "revId": "f1df90f5456827e9b561573f1a1b81e6ecce00c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91430201_a51fe854",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3251,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-06-24T09:29:44Z",
+      "side": 1,
+      "message": "Here and in other comments: please finish sentences with `.`.",
+      "revId": "f1df90f5456827e9b561573f1a1b81e6ecce00c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

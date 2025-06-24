@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5eca2770_eabdcb9e",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1650,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-06-24T09:29:44Z",
+      "side": 1,
+      "message": "Suggestion: instead of adding a default constructor, you could have just added a default value for the field: `date \u003d kNullPartialDate;`.\nAnd same for `time`.",
+      "range": {
+        "startLine": 1650,
+        "startChar": 27,
+        "endLine": 1650,
+        "endChar": 31
+      },
+      "revId": "c314f968f2d740bbfa49b844403f8f151800782b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e5ca0df_47420ebf",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1659,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-06-24T09:29:44Z",
+      "side": 1,
+      "message": "Nit: these are not necessary, `std::optional` is intitialized as empty by default.",
+      "range": {
+        "startLine": 1658,
+        "startChar": 8,
+        "endLine": 1659,
+        "endChar": 31
+      },
+      "revId": "c314f968f2d740bbfa49b844403f8f151800782b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d6a15a6_66a6ad1f",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1885,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-06-24T09:29:44Z",
+      "side": 1,
+      "message": "Nit: extra `;`.",
+      "revId": "c314f968f2d740bbfa49b844403f8f151800782b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d4d14ae_fc4b88c1",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2397,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-06-24T09:29:44Z",
+      "side": 1,
+      "message": "Ditto.",
+      "revId": "c314f968f2d740bbfa49b844403f8f151800782b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1afdc0be_c57672e6",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3789,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-06-24T09:29:44Z",
+      "side": 1,
+      "message": "Nit, here and all the other places: `static const char`.",
+      "range": {
+        "startLine": 3789,
+        "startChar": 2,
+        "endLine": 3789,
+        "endChar": 12
+      },
+      "revId": "c314f968f2d740bbfa49b844403f8f151800782b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
