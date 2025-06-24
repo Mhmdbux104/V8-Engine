@@ -22,6 +22,30 @@
       },
       "revId": "9656c3fbe244ce15e26e1bf1788caade0b805d3c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63c640d2_e56ed103",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 42
+      },
+      "lineNbr": 6776,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-06-24T09:53:18Z",
+      "side": 0,
+      "message": "I suggested this change because previously we used `JSTypedArray::kMaxByteLength` as a marker for exhausted iterator value (which matches the range provided by `kJSTypedArrayLengthType`: `[0, JSTypedArray::kMaxByteLength]`) but now we use `kMaxSafeInteger` which matches the range already provided by\n`AccessBuilder::ForJSArrayIteratorNextIndex()`: `[0, kPositiveSafeInteger]`.\n\nSo, we need to change the type range only for `JSArray` case.",
+      "parentUuid": "19bc08c2_66040125",
+      "range": {
+        "startLine": 6774,
+        "startChar": 1,
+        "endLine": 6776,
+        "endChar": 10
+      },
+      "revId": "9656c3fbe244ce15e26e1bf1788caade0b805d3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
