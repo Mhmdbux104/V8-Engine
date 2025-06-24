@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5cc8d90e_8e02021f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-06-24T20:34:12Z",
+      "side": 1,
+      "message": "lgtm. Thanks.",
+      "revId": "2c0101582e7af74ad3f2378d605e88ce068b4cff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a3a97ba4_5bb39859",
@@ -38,6 +55,30 @@
       "side": 1,
       "message": "I think @jgruber or someone in a different CL asked me to do `{}` instead of `Nothing\u003cT\u003e()` to be less verbose.\n\nBut I\u0027m going to try and massively improve this by making the MAYBE_ASSIGN_... macros not need to specify a return value 99% of the time.",
       "parentUuid": "a3a97ba4_5bb39859",
+      "range": {
+        "startLine": 1604,
+        "startChar": 6,
+        "endLine": 1604,
+        "endChar": 8
+      },
+      "revId": "2c0101582e7af74ad3f2378d605e88ce068b4cff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c4ac383_22ef7876",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1604,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-06-24T20:34:12Z",
+      "side": 1,
+      "message": "Okay then. Thanks for clarification.",
+      "parentUuid": "e2b5e949_5d269083",
       "range": {
         "startLine": 1604,
         "startChar": 6,
