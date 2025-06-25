@@ -22,6 +22,30 @@
       },
       "revId": "45969631a0c3a3c9355a2490b8340aa2eff51108",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae33b407_5a4a4144",
+        "filename": "src/common/thread-local-storage.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-06-25T13:16:36Z",
+      "side": 0,
+      "message": "Hmm, I looked into this a bit more. I was under the impression that the shared object would be at least loaded at startup of the process through some manifest entry or so. But that doesn\u0027t seem to be the case on Android, they are always loaded through System.loadLibrary at runtime. So this doesn\u0027t actually help us and this whole CL doesn\u0027t make sense. Thanks!",
+      "parentUuid": "d3d8f9dd_6a578148",
+      "range": {
+        "startLine": 37,
+        "startChar": 28,
+        "endLine": 37,
+        "endChar": 35
+      },
+      "revId": "45969631a0c3a3c9355a2490b8340aa2eff51108",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
