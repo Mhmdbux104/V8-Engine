@@ -16,6 +16,29 @@
       "message": "It may be worth adding the regression test.",
       "revId": "f4fb53f3af96f101cbdc0dd9a16a0968a27a123b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7be99058_9b9e277f",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 816,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-06-25T15:00:37Z",
+      "side": 1,
+      "message": "This needs to be a CHECK.\n\nAnd since this is executed unconditionally independent of whether FastCCalls are used, we may as well get rid of the flag and require this?",
+      "range": {
+        "startLine": 816,
+        "startChar": 2,
+        "endLine": 816,
+        "endChar": 8
+      },
+      "revId": "f4fb53f3af96f101cbdc0dd9a16a0968a27a123b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
