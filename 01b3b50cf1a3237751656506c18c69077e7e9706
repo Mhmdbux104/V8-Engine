@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0c7a77e_703e180e",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 7313,
+      "author": {
+        "id": 1437399
+      },
+      "writtenOn": "2025-06-25T18:20:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ecd16a4c_8c53e443",
+      "range": {
+        "startLine": 7307,
+        "startChar": 2,
+        "endLine": 7313,
+        "endChar": 3
+      },
+      "revId": "01b3b50cf1a3237751656506c18c69077e7e9706",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "09e80b21_2bd3a421",
@@ -54,6 +78,30 @@
       "writtenOn": "2025-06-25T18:14:28Z",
       "side": 1,
       "message": "Let\u0027s skip if using_initial_limit()\n\n```\nif (using_initial_limit()) {\n  return;\n}\n```",
+      "range": {
+        "startLine": 2632,
+        "startChar": 0,
+        "endLine": 2632,
+        "endChar": 2
+      },
+      "revId": "01b3b50cf1a3237751656506c18c69077e7e9706",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95c2bbfe_845286c1",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2632,
+      "author": {
+        "id": 1437399
+      },
+      "writtenOn": "2025-06-25T18:20:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "09e80b21_2bd3a421",
       "range": {
         "startLine": 2632,
         "startChar": 0,
