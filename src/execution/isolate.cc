@@ -7287,6 +7287,12 @@ void Isolate::SetPriority(v8::Isolate::Priority priority) {
   heap()->tracer()->UpdateCurrentEventPriority(priority_);
   if (priority_ == v8::Isolate::Priority::kBestEffort) {
     heap()->ActivateMemoryReducerIfNeeded();
+    if (v8_flags.gc_on_background) {
+      heap()->StartIncrementalMarkingIfAllocationLimitIsReached(
+          heap()->main_thread_local_heap(),
+          heap()->GCFlagsForIncrementalMarking(),
+          kGCCallbackScheduleIdleGarbageCollection);
+    }
   }
 }
 
