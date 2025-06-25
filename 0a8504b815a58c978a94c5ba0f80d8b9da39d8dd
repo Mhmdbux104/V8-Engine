@@ -16,6 +16,74 @@
       "message": "just a side note. currently we have simd backend for risc-v coded for 128-bit only rvv vector. which makes it impossible to run in on h/w with 256-bit vector size ( e.g. milk-v jupiter). And the amount of such code is only increasing. making it very difficult to adapt the codebase to a variable vector size any time in the future. while it\u0027s not important for client systems running chromium. it might become very important for server systems running nodeJS",
       "revId": "0a8504b815a58c978a94c5ba0f80d8b9da39d8dd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be9566fc_391d1f2e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-06-25T20:37:59Z",
+      "side": 1,
+      "message": "Looks good to me with a few comments.",
+      "revId": "0a8504b815a58c978a94c5ba0f80d8b9da39d8dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82d83b9a_53d67c55",
+        "filename": "src/compiler/backend/riscv/code-generator-riscv.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3670,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-06-25T20:37:59Z",
+      "side": 1,
+      "message": "Should use snake_case. Same issue for the other compressed parts.",
+      "revId": "0a8504b815a58c978a94c5ba0f80d8b9da39d8dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b18fbac8_752b5f73",
+        "filename": "src/compiler/backend/riscv/instruction-selector-riscv.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1421,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-06-25T20:37:59Z",
+      "side": 1,
+      "message": "Couldn\u0027t help but notice this. I wonder why the same temp is passed three times in the list here?",
+      "revId": "0a8504b815a58c978a94c5ba0f80d8b9da39d8dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b96797a3_acebe8f4",
+        "filename": "src/compiler/backend/riscv/instruction-selector-riscv.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1444,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-06-25T20:37:59Z",
+      "side": 1,
+      "message": "So it\u0027s going to be okay to use these specific vector registers as temps as long as they are allocatable?",
+      "revId": "0a8504b815a58c978a94c5ba0f80d8b9da39d8dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
