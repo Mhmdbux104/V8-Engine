@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae646bb9_16a34ac4",
+        "filename": "src/codegen/riscv/assembler-riscv.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1543,
+      "author": {
+        "id": 1464828
+      },
+      "writtenOn": "2025-06-25T08:59:31Z",
+      "side": 1,
+      "message": "Should add USE(preamble_start) to abvoid build failed in Release.\n```suggestion\n      int preamble_start \u003d pc_offset();\n      USE(preamble_start);\n```",
+      "revId": "e3d735195e27933886a63cc8e2687ddb670f1590",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
