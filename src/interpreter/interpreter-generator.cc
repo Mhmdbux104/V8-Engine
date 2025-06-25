@@ -24,7 +24,9 @@
 #include "src/interpreter/interpreter-intrinsics-generator.h"
 #include "src/objects/cell.h"
 #include "src/objects/js-generator.h"
+#include "src/objects/js-objects.h"
 #include "src/objects/objects-inl.h"
+#include "src/objects/objects.h"
 #include "src/objects/oddball.h"
 #include "src/objects/shared-function-info.h"
 #include "src/objects/source-text-module.h"
@@ -3273,6 +3275,60 @@ IGNITION_HANDLER(ForInStep, InterpreterAssembler) {
   TNode<Smi> one = SmiConstant(1);
   TNode<Smi> result = SmiAdd(index, one);
   StoreRegisterAtOperandIndex(result, 0);
+  Dispatch();
+}
+
+// ForOfNext <iterator>
+//
+// Get the next value of the iterable.
+IGNITION_HANDLER(ForOfNext, InterpreterAssembler) {
+  TNode<Object> iterator = LoadRegisterAtOperandIndex(0);
+
+  Label if_not_array_iterator(this), done(this);
+
+  if (v8_flags.for_of_optimization) {
+    TNode<BoolT> is_array_iterator = IsJSArrayIterator(CAST(iterator));
+    GotoIfNot(is_array_iterator, &if_not_array_iterator);
+
+    TNode<JSArrayIterator> array_iterator =
+        UncheckedCast<JSArrayIterator>(iterator);
+    TNode<JSArray> underlying_array = LoadObjectField<JSArray>(
+        array_iterator, JSArrayIterator::kElementsOffset);
+    TNode<Number> current_index = LoadObjectField<Number>(
+        array_iterator, JSArrayIterator::kNextIndexOffset);
+
+    // value = underlying_array[i++]
+    TNode<Object> value =
+        LoadFixedArrayElement(underlying_array, current_index);
+
+    // maybe
+    // SetAccumulator
+    StoreRegisterAtOperandIndex(value, 0);
+    StoreRegisterAtOperandIndex(current_index, 1);
+
+    Goto(&done);
+  }
+
+  builder()->Bind(&not_js_array_iterator_path);
+  {
+    TNode<JSAny> next_result = Call(iterator.next, iterator.object);
+    // We should use LoadObjectField instead ofLoadNamedProperty here
+    builder()
+        ->LoadObjectField(next_result, JSIteratorResult::kDoneOffset)
+        .StoreAccumulatorInRegister(done);
+
+    // value = value.value
+    builder()->LoadObjectField(next_result, JSIteratorResult::kDoneOffset);
+    // done = false, before the assignment to each happens, so that done
+    // is false if the assignment throws.
+    builder()->StoreAccumulatorInRegister(value);
+
+    StoreRegisterAtOperandIndex(value, 0);
+    StoreRegisterAtOperandIndex(done, 1);
+  }
+  ////////////////////////////
+
+  BIND(&done);
   Dispatch();
 }
 
