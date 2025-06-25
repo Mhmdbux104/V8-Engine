@@ -2628,6 +2628,13 @@ Heap::LimitsCompuatationResult Heap::ComputeNewAllocationLimits(Heap* heap) {
   return {new_old_generation_allocation_limit, new_global_allocation_limit};
 }
 
+void Heap::ComputeAndSetNewAllocationLimits() {
+  auto new_limits = ComputeNewAllocationLimits(this);
+  SetOldGenerationAndGlobalAllocationLimit(
+      new_limits.old_generation_allocation_limit,
+      new_limits.global_allocation_limit);
+}
+
 void Heap::RecomputeLimits(GarbageCollector collector, base::TimeTicks time) {
   if (IsYoungGenerationCollector(collector) &&
       !HasLowYoungGenerationAllocationRate()) {
@@ -7588,10 +7595,7 @@ void Heap::EnsureSweepingCompleted(SweepingForcedFinalizationMode mode) {
 
   if (v8_flags.external_memory_accounted_in_global_limit) {
     if (!using_initial_limit()) {
-      auto new_limits = ComputeNewAllocationLimits(this);
-      SetOldGenerationAndGlobalAllocationLimit(
-          new_limits.old_generation_allocation_limit,
-          new_limits.global_allocation_limit);
+      ComputeAndSetNewAllocationLimits();
     }
   }
 }
