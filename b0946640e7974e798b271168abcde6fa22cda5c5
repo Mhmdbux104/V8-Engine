@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59958c59_e187cf39",
+        "filename": "src/compiler/backend/riscv/code-generator-riscv.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2428,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-06-25T08:05:51Z",
+      "side": 1,
+      "message": "Is it generally okay to modify input registers here?",
+      "revId": "b0946640e7974e798b271168abcde6fa22cda5c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19d8f478_26032b8b",
+        "filename": "src/wasm/baseline/riscv/liftoff-assembler-riscv64-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 925,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-06-25T08:05:51Z",
+      "side": 1,
+      "message": "There is no explicit zero extension of the result register here, so it smells like this is subtly different than the case in `code-generator-riscv.cc`.",
+      "revId": "b0946640e7974e798b271168abcde6fa22cda5c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
