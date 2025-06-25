@@ -46,6 +46,30 @@
       },
       "revId": "45969631a0c3a3c9355a2490b8340aa2eff51108",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b6b4127_b562c335",
+        "filename": "src/common/thread-local-storage.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-06-25T15:04:01Z",
+      "side": 0,
+      "message": "Thanks for checking the docs as well because this is exactly my understanding :/",
+      "parentUuid": "ae33b407_5a4a4144",
+      "range": {
+        "startLine": 37,
+        "startChar": 28,
+        "endLine": 37,
+        "endChar": 35
+      },
+      "revId": "45969631a0c3a3c9355a2490b8340aa2eff51108",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
