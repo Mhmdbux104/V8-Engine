@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4bb1d679_abd33ae4",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 7308,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2025-06-25T17:26:34Z",
+      "side": 1,
+      "message": "When in background, CurrentHeapGrowingMode() will return kConservative, which forces lower limits (this probably needs fine tuning but it\u0027s better than nothing), although limits are only updated when Heap::ComputeNewAllocationLimits() is called, at the end of a GC cycle.\n\nSo I think we should call Heap::ComputeNewAllocationLimits() here (it needs to be exposed in a way that mutates limits), and then call StartIncrementalMarkingIfAllocationLimitIsReached().",
+      "range": {
+        "startLine": 7308,
+        "startChar": 12,
+        "endLine": 7308,
+        "endChar": 61
+      },
+      "revId": "3ec693b12518801be8c8a2104e137b0d5d783c9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
