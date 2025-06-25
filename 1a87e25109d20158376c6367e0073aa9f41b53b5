@@ -63,6 +63,24 @@
       "message": "Thank you, Abdirahim, for the very detailed explanation!  \nI took the liberty of reporting this as a bug on your behalf.  \nThis will be useful for future tracking and for keeping the commit message short.",
       "revId": "1a87e25109d20158376c6367e0073aa9f41b53b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "370bfd79_b8da7d7a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1593042
+      },
+      "writtenOn": "2025-06-25T17:21:48Z",
+      "side": 1,
+      "message": "Thank you!",
+      "parentUuid": "b9f8a780_315b1d36",
+      "revId": "1a87e25109d20158376c6367e0073aa9f41b53b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
