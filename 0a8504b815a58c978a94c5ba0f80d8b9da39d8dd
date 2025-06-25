@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1551d016_947ff22d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3542690
+      },
+      "writtenOn": "2025-06-25T19:01:14Z",
+      "side": 1,
+      "message": "just a side note. currently we have simd backend for risc-v coded for 128-bit only rvv vector. which makes it impossible to run in on h/w with 256-bit vector size ( e.g. milk-v jupiter). And the amount of such code is only increasing. making it very difficult to adapt the codebase to a variable vector size any time in the future. while it\u0027s not important for client systems running chromium. it might become very important for server systems running nodeJS",
+      "revId": "0a8504b815a58c978a94c5ba0f80d8b9da39d8dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
