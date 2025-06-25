@@ -63,6 +63,30 @@
       },
       "revId": "3e59cf610abe89c8632f3bf90772ec123dc1c796",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ef14246_af8396c6",
+        "filename": "src/objects/map-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 929,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-06-25T16:10:28Z",
+      "side": 1,
+      "message": "Well, GC mole does complain about the other usages too. I\u0027ll fix GC mole and cleanup ClearedValue() first.",
+      "parentUuid": "f20be410_c2740b05",
+      "range": {
+        "startLine": 929,
+        "startChar": 16,
+        "endLine": 929,
+        "endChar": 26
+      },
+      "revId": "3e59cf610abe89c8632f3bf90772ec123dc1c796",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
