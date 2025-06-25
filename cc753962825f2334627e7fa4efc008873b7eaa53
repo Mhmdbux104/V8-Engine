@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96212912_1a9d18dd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-06-25T15:31:43Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "cc753962825f2334627e7fa4efc008873b7eaa53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96287979_049b06cd",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3487,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-06-25T15:31:43Z",
+      "side": 1,
+      "message": "Nice catch! ))",
+      "range": {
+        "startLine": 3487,
+        "startChar": 67,
+        "endLine": 3487,
+        "endChar": 69
+      },
+      "revId": "cc753962825f2334627e7fa4efc008873b7eaa53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
