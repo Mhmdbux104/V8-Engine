@@ -2058,6 +2058,7 @@ class Heap final {
     size_t global_allocation_limit;
   };
   static LimitsCompuatationResult ComputeNewAllocationLimits(Heap* heap);
+  V8_EXPORT_PRIVATE void ComputeAndSetNewAllocationLimits();
 
   // ===========================================================================
   // GC Tasks. =================================================================
