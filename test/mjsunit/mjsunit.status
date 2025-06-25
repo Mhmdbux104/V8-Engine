@@ -2360,6 +2360,7 @@
   'compiler/fast-api-annotations': [FAIL],
   'compiler/fast-api-calls': [FAIL],
   'compiler/fast-api-calls-8args': [FAIL],
+  'compiler/fast-api-calls-nested': [FAIL],
   'compiler/fast-api-calls-string': [FAIL],
   'compiler/fast-api-calls-pointer': [FAIL],
   'compiler/fast-api-calls-64-bit-integer-values': [FAIL],
@@ -2419,6 +2420,11 @@
 ['variant == stress_wasm_stack_switching and mode == debug', {
   # Very slow.
   'wasm/turboshaft/reduction-shuffle': [SKIP]
-}]
+}],
+
+##############################################################################
+['variant == code_serializer', {
+  'compiler/fast-api-calls-nested': [SKIP],
+}]  # variant == code_serializer
 
 ]
