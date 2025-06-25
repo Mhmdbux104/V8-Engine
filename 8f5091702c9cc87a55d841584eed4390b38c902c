@@ -191,6 +191,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c1f8a35c_ad51ea0b",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 10918,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2025-06-25T04:07:36Z",
+      "side": 1,
+      "message": "The first way of `CheckType` causes the same test failures. IIUC, The second way seems to require that I should implement GetNumber like GetInt32 right - Since EnsureInt32 uses GetInt32? [1]\n\nIf that\u0027s the case, it seems like this approach would require more changes. May I ask what the specific benefit is?\n\n[1] https://source.chromium.org/chromium/chromium/src/+/main:v8/src/maglev/maglev-graph-builder.cc;l\u003d1880;drc\u003d90cc7960773cb89fa2dd279e7258925f864964a4",
+      "parentUuid": "759ef59d_f9476bf0",
+      "range": {
+        "startLine": 10916,
+        "startChar": 0,
+        "endLine": 10918,
+        "endChar": 11
+      },
+      "revId": "8f5091702c9cc87a55d841584eed4390b38c902c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "33eb27ad_c7241fd8",
         "filename": "src/maglev/maglev-graph-builder.cc",
         "patchSetId": 7
@@ -250,6 +274,30 @@
       "side": 1,
       "message": "They are slightly different. Value representation indicates the encoding of the result of the node. If the encoding is untagged, then we know it is a number.\n\nThe CheckType tracks the type more precisely, ie, it can be tagged but we statically know it is a number (due to some other effect).\n\nI believe the unary one was implemented before CheckTypes existed.\n\n+1 to change it as well. Perhaps in a following up CL.",
       "parentUuid": "4676ba84_065ecfe6",
+      "range": {
+        "startLine": 10921,
+        "startChar": 0,
+        "endLine": 10932,
+        "endChar": 7
+      },
+      "revId": "8f5091702c9cc87a55d841584eed4390b38c902c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9605db48_f42ef73a",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 10932,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2025-06-25T04:07:36Z",
+      "side": 1,
+      "message": "Thanks! I\u0027ll open a simple following CL to change unary case. If you prefer that change in this CL, let me know!",
+      "parentUuid": "1c9fb27c_0044a277",
       "range": {
         "startLine": 10921,
         "startChar": 0,
