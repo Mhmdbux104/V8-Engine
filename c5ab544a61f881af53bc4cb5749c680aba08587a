@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb0fb38a_4c4e595b",
+        "filename": "test/mjsunit/compiler/fast-api-deopt.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-06-25T05:11:48Z",
+      "side": 1,
+      "message": "Sorry to be drive-by nitpicking here, but I think pretty much all the calls to `assertEquals` in this file are wrong in the sense that they list the expected value as the second argument. It should really be the first. As it is now, it leads to confusing error messages when the test fails, like it currently does on the RISC-V port:\n\n```\ntest/mjsunit/mjsunit.js:422: Failure: expected \u003c1\u003e found \u003cundefined\u003e\n```\n\nReally happy to see the thorough test and I\u0027ll get right back to making it work on RISC-V :)",
+      "revId": "c5ab544a61f881af53bc4cb5749c680aba08587a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
