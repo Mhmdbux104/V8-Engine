@@ -2105,10 +2105,17 @@ void VisitAtomicCompareExchange(InstructionSelector* selector, OpIndex node,
   OpIndex new_value = atomic_op.value();
 
   bool has_write_barrier = opcode == kAtomicCompareExchangeWithWriteBarrier;
+  InstructionOperand old_operand = (COMPRESS_POINTERS_BOOL && has_write_barrier)
+                                       ? g.TempRegister()
+                                       : g.UseUniqueRegister(old_value);
+  if (COMPRESS_POINTERS_BOOL && has_write_barrier) {
+    selector->Emit(kRiscvSignExtendWord, old_operand,
+                   g.UseUniqueRegister(old_value));
+  }
   InstructionOperand inputs[] = {
       has_write_barrier ? g.UseUniqueRegister(base) : g.UseRegister(base),
       has_write_barrier ? g.UseUniqueRegister(index) : g.UseRegister(index),
-      g.UseUniqueRegister(old_value), g.UseUniqueRegister(new_value)};
+      old_operand, g.UseUniqueRegister(new_value)};
 
   InstructionOperand outputs[1];
   outputs[0] = g.UseUniqueRegister(node);
