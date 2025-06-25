@@ -34,6 +34,24 @@
       "parentUuid": "fb0fb38a_4c4e595b",
       "revId": "c5ab544a61f881af53bc4cb5749c680aba08587a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "349f1f4e_db375779",
+        "filename": "test/mjsunit/compiler/fast-api-deopt.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2025-06-25T08:11:21Z",
+      "side": 1,
+      "message": "Thanks for noticing this issue. Please upload a fix, I\u0027m happy to review it.",
+      "parentUuid": "4f316a4f_48de1bd5",
+      "revId": "c5ab544a61f881af53bc4cb5749c680aba08587a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
