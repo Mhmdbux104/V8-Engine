@@ -2360,6 +2360,7 @@
   'compiler/fast-api-annotations': [FAIL],
   'compiler/fast-api-calls': [FAIL],
   'compiler/fast-api-calls-8args': [FAIL],
+  'compiler/fast-api-calls-nested': [FAIL],
   'compiler/fast-api-calls-string': [FAIL],
   'compiler/fast-api-calls-pointer': [FAIL],
   'compiler/fast-api-calls-64-bit-integer-values': [FAIL],
@@ -2419,6 +2420,117 @@
 ['variant == stress_wasm_stack_switching and mode == debug', {
   # Very slow.
   'wasm/turboshaft/reduction-shuffle': [SKIP]
+<<<<<<< HEAD   (c8049c42fb33defc3dc50b243f5057ea12b545aa Version 13.2.152.51)
+||||||| BASE
+}],
+
+##############################################################################
+['cet_shadow_stack', {
+  # It does not support multiple stacks yet.
+  'wasm/stack-switching*': [SKIP],
+  'wasm/growable-stacks': [SKIP],
+  'regress/wasm/regress-v8-14471': [SKIP],
+  'regress/wasm/regress-336852356': [SKIP],
+  'regress/wasm/regress-336358915': [SKIP],
+  'regress/wasm/regress-342522151': [SKIP],
+  'regress/wasm/regress-349640002': [SKIP],
+  'regress/wasm/regress-364667545': [SKIP],
+  'regress/wasm/regress-361123483': [SKIP],
+  'regress/wasm/regress-361717714': [SKIP]
+}],  # cet_shadow_stack
+
+##############################################################################
+['variant == conservative_stack_scanning', {
+  'regress/regress-12657': [SKIP],
+  'regress/regress-678917': [SKIP],
+  'maglev/regress-1407606': [SKIP],
+}],  # variant == conservative_stack_scanning
+
+##############################################################################
+['variant in [jit_fuzzing, jit_fuzzing_maglev]', {
+  # Extremely slow tests.
+  'regress/wasm/regress-808848': [SKIP],
+  'shared-memory/*': [SKIP],
+  'typedarray-growablesharedarraybuffer-atomics': [SKIP],
+
+  # Hangs.
+  'wasm/futex': [SKIP],
+
+  # Slow tests.
+  'wasm/max-params': [PASS, SLOW],
+
+  # Negative tests are not supported, because we pass --no-fail.
+  'bugs/*': [SKIP],
+  'es6/unicode-regexp-ignore-case-noi18n': [SKIP],
+}],  # variant in [jit_fuzzing, jit_fuzzing_maglev]
+
+##############################################################################
+['not disassembler', {
+  # Sets a flag which is read-only if the disassembler is disabled.
+  'regress/regress-392928803': [FAIL],
+}],  # not disassembler
+
+# https://issues.chromium.org/issues/404881599
+['(arch == arm64) and simulator_run', {
+'wasm/growable-stacks': [SKIP],
+=======
+}],
+
+##############################################################################
+['cet_shadow_stack', {
+  # It does not support multiple stacks yet.
+  'wasm/stack-switching*': [SKIP],
+  'wasm/growable-stacks': [SKIP],
+  'regress/wasm/regress-v8-14471': [SKIP],
+  'regress/wasm/regress-336852356': [SKIP],
+  'regress/wasm/regress-336358915': [SKIP],
+  'regress/wasm/regress-342522151': [SKIP],
+  'regress/wasm/regress-349640002': [SKIP],
+  'regress/wasm/regress-364667545': [SKIP],
+  'regress/wasm/regress-361123483': [SKIP],
+  'regress/wasm/regress-361717714': [SKIP]
+}],  # cet_shadow_stack
+
+##############################################################################
+['variant == conservative_stack_scanning', {
+  'regress/regress-12657': [SKIP],
+  'regress/regress-678917': [SKIP],
+  'maglev/regress-1407606': [SKIP],
+}],  # variant == conservative_stack_scanning
+
+##############################################################################
+['variant == code_serializer', {
+  'compiler/fast-api-calls-nested': [SKIP],
+}],  # variant == code_serializer
+
+##############################################################################
+['variant in [jit_fuzzing, jit_fuzzing_maglev]', {
+  # Extremely slow tests.
+  'regress/wasm/regress-808848': [SKIP],
+  'shared-memory/*': [SKIP],
+  'typedarray-growablesharedarraybuffer-atomics': [SKIP],
+
+  # Hangs.
+  'wasm/futex': [SKIP],
+
+  # Slow tests.
+  'wasm/max-params': [PASS, SLOW],
+
+  # Negative tests are not supported, because we pass --no-fail.
+  'bugs/*': [SKIP],
+  'es6/unicode-regexp-ignore-case-noi18n': [SKIP],
+}],  # variant in [jit_fuzzing, jit_fuzzing_maglev]
+
+##############################################################################
+['not disassembler', {
+  # Sets a flag which is read-only if the disassembler is disabled.
+  'regress/regress-392928803': [FAIL],
+}],  # not disassembler
+
+# https://issues.chromium.org/issues/404881599
+['(arch == arm64) and simulator_run', {
+'wasm/growable-stacks': [SKIP],
+>>>>>>> CHANGE (d4dbd1dc45b0b68184c8cbfd81a5ff95889dbbb6 [heap] Disable code compaction with stack)
 }]
 
 ]
