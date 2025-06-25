@@ -34,6 +34,24 @@
       "parentUuid": "a04223d3_b3bef77d",
       "revId": "3625569f39b5219b12440cb0f12092ad5f63e40f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b0d935f_d0ff1929",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2025-06-25T11:15:55Z",
+      "side": 1,
+      "message": "Thanks for the comments! I\u0027ve moved patching bytecode out.\n\nFor the binary op, do you means we can write the feedback information in bytecode instead of feedback vector slots? I\u0027m curious if there is any chance that bytecode array is cleared by GC while baseline code and feedback vector still exist.\n\nWe had a related experiment that extend the solution in this CL to the op `TestEqualStrict`: https://chromium-review.googlesource.com/c/v8/v8/+/6670619 In the experiment we try to hoist out the Smi comparison and it looks good to the performance in general.\nhttps://pinpoint-dot-chromeperf.appspot.com/job/146e7147110000 With profiling in Speedometer3 we also found that 99% of comparison will stay in Smi comparison when the feedback slot is firstly set to `Type::kSmi`.",
+      "parentUuid": "c56b7876_e15e77e4",
+      "revId": "3625569f39b5219b12440cb0f12092ad5f63e40f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
