@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffa169eb_6246c315",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-06-25T10:55:22Z",
+      "side": 1,
+      "message": "Looks good to me.",
+      "revId": "f1371c339897af471a95d0161ac33f9fc72af585",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "409189c6_7d5539df",
+        "filename": "src/wasm/baseline/riscv/liftoff-assembler-riscv64-inl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 918,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-06-25T10:55:22Z",
+      "side": 1,
+      "message": "It\u0027s not quite clear to me why you use the scope here and then just use kScratchReg in line 942. Still learning :)",
+      "revId": "f1371c339897af471a95d0161ac33f9fc72af585",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
