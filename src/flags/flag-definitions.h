@@ -2359,7 +2359,7 @@ DEFINE_BOOL(compact_on_every_full_gc, false,
 DEFINE_BOOL(compact_with_stack, true,
             "Perform compaction when finalizing a full GC with stack")
 DEFINE_BOOL(
-    compact_code_space_with_stack, true,
+    compact_code_space_with_stack, false,
     "Perform code space compaction when finalizing a full GC with stack")
 // Disabling compaction with stack implies also disabling code space compaction
 // with stack.
@@ -2910,6 +2910,8 @@ DEFINE_BOOL(experimental_flush_embedded_blob_icache, true,
             "Used in an experiment to evaluate icache flushing on certain CPUs")
 DEFINE_BOOL(allow_allocation_in_fast_api_call, true,
             "Allow allocations in fast API calls.")
+DEFINE_NEG_IMPLICATION(allow_allocation_in_fast_api_call,
+                       compact_code_space_with_stack)
 
 // Flags for short builtin calls feature
 #if V8_SHORT_BUILTIN_CALLS

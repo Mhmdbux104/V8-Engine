@@ -4966,14 +4966,16 @@ void MarkCompactCollector::EvacuatePagesInParallel() {
       for (PageMetadata* page : old_space_evacuation_pages_) {
         ReportAbortedEvacuationCandidateDueToFlags(page, page->Chunk());
       }
-    } else if (!v8_flags.compact_code_space_with_stack ||
-               heap_->isolate()->InFastCCall()) {
+    } else if (!v8_flags.compact_code_space_with_stack) {
       // For fast C calls we cannot patch the return address in the native stack
       // frame if we would relocate InstructionStream objects.
       for (PageMetadata* page : old_space_evacuation_pages_) {
         if (page->owner_identity() != CODE_SPACE) continue;
         ReportAbortedEvacuationCandidateDueToFlags(page, page->Chunk());
       }
+    } else {
+      // Fast c calls should disable compaction in the code space with stack.
+      DCHECK(!heap_->isolate()->InFastCCall());
     }
   } else {
     // There should always be a stack when we are in a fast c call.
