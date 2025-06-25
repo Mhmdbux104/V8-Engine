@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1d8f17b_b44f9edc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 4161775
+      },
+      "writtenOn": "2025-06-25T17:07:52Z",
+      "side": 1,
+      "message": "```suggestion\nWe use lr_w (loading a word and sign-extending it) to to implement AtomicCompareExchange in Pointer Compression mode. However, compressed pointers are zero-extended.\nSign-extend before doing the atomic operation to make the atomic comparison easier. Also zero-extend the value that was received.\n```\n\nIf you don\u0027t agree with the description, just change the type (AtomicCampredAndChange should be AtomicCompareExchange).",
+      "revId": "f1371c339897af471a95d0161ac33f9fc72af585",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "ffa169eb_6246c315",
@@ -20,6 +37,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "f259cc96_ae86acf8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4161775
+      },
+      "writtenOn": "2025-06-25T17:07:52Z",
+      "side": 1,
+      "message": "Still learning, so the comments might be way off.",
+      "revId": "f1371c339897af471a95d0161ac33f9fc72af585",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "409189c6_7d5539df",
         "filename": "src/wasm/baseline/riscv/liftoff-assembler-riscv64-inl.h",
         "patchSetId": 6
@@ -31,6 +65,23 @@
       "writtenOn": "2025-06-25T10:55:22Z",
       "side": 1,
       "message": "It\u0027s not quite clear to me why you use the scope here and then just use kScratchReg in line 942. Still learning :)",
+      "revId": "f1371c339897af471a95d0161ac33f9fc72af585",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5806713a_de6e8682",
+        "filename": "src/wasm/baseline/riscv/liftoff-assembler-riscv64-inl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 925,
+      "author": {
+        "id": 4161775
+      },
+      "writtenOn": "2025-06-25T17:07:52Z",
+      "side": 1,
+      "message": "Is the same needed in code-generator-riscv.cc (before the `__ AddWord(i.OutputRegister(), i.OutputRegister(), kPtrComprCageBaseRegister)` in the `kAtomicExchangeWithWriteBarrier` section)?",
       "revId": "f1371c339897af471a95d0161ac33f9fc72af585",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
