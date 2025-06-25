@@ -16,6 +16,24 @@
       "message": "Since most of this is about runtime usage, I\u0027ll defer to Jakob or whoever he thinks should also see this.",
       "revId": "21c3e6b6da5df1f944af8474042dd7498630f7eb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "061424c1_fadd4017",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1526357
+      },
+      "writtenOn": "2025-06-25T07:13:46Z",
+      "side": 1,
+      "message": "Works for me! This is just a cleanup I felt like doing since I was 100% of the time using these _VALUE macros with a `Nothing\u003cT\u003e()`, it wasn\u0027t suggested by a V8 team member, so I don\u0027t know who best to reach out to. Feel free to bop the review around.",
+      "parentUuid": "783dbc43_398a977a",
+      "revId": "21c3e6b6da5df1f944af8474042dd7498630f7eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
