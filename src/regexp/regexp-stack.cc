@@ -21,9 +21,35 @@ RegExpStackScope::~RegExpStackScope() {
   regexp_stack_->ResetIfEmpty();
 }
 
-RegExpStack::RegExpStack() : thread_local_(this) {}
+RegExpStack::RegExpStack() {
+#ifdef V8_ENABLE_SANDBOX_HARDWARE_SUPPORT
+  // Stack memory must be accessible to sandboxed code, so we must register it
+  // as sandbox extension memory. As such, we need to allocate full OS pages.
+  // TODO(426514762): determine if stack memory is always safe to be corrupted
+  // by an attacker. If so, consider moving it into the sandbox.
+  // TODO(426514762): if we're switching this to full OS pages, would there be
+  // a benefit from adding guard regions around the stack to catch overflows?
+  VirtualAddressSpace* vas = GetPlatformVirtualAddressSpace();
+  size_t allocation_size =
+      std::max(kStaticStackSize, vas->allocation_granularity());
+  static_stack_ = reinterpret_cast<uint8_t*>(vas->AllocatePages(
+      VirtualAddressSpace::kNoHint, allocation_size,
+      vas->allocation_granularity(), PagePermissions::kReadWrite));
+  SandboxHardwareSupport::RegisterUnsafeSandboxExtensionMemory(
+      reinterpret_cast<Address>(static_stack_), allocation_size);
+#endif  // V8_ENABLE_SANDBOX_HARDWARE_SUPPORT
+  thread_local_.ResetToStaticStack(this);
+}
 
-RegExpStack::~RegExpStack() { thread_local_.FreeAndInvalidate(); }
+RegExpStack::~RegExpStack() {
+#ifdef V8_ENABLE_SANDBOX_HARDWARE_SUPPORT
+  VirtualAddressSpace* vas = GetPlatformVirtualAddressSpace();
+  size_t allocation_size =
+      std::max(kStaticStackSize, vas->allocation_granularity());
+  vas->FreePages(reinterpret_cast<Address>(static_stack_), allocation_size);
+#endif
+  thread_local_.FreeAndInvalidate();
+}
 
 char* RegExpStack::ArchiveStack(char* to) {
   if (!thread_local_.owns_memory_) {
@@ -36,7 +62,7 @@ char* RegExpStack::ArchiveStack(char* to) {
   }
 
   MemCopy(reinterpret_cast<void*>(to), &thread_local_, kThreadLocalSize);
-  thread_local_ = ThreadLocal(this);
+  thread_local_.ResetToStaticStack(this);
   return to + kThreadLocalSize;
 }
 
@@ -47,7 +73,7 @@ char* RegExpStack::RestoreStack(char* from) {
 }
 
 void RegExpStack::ThreadLocal::ResetToStaticStack(RegExpStack* regexp_stack) {
-  if (owns_memory_) DeleteArray(memory_);
+  FreeMemoryIfOwned();
 
   memory_ = regexp_stack->static_stack_;
   memory_top_ = regexp_stack->static_stack_ + kStaticStackSize;
@@ -59,7 +85,7 @@ void RegExpStack::ThreadLocal::ResetToStaticStack(RegExpStack* regexp_stack) {
 }
 
 void RegExpStack::ThreadLocal::FreeAndInvalidate() {
-  if (owns_memory_) DeleteArray(memory_);
+  FreeMemoryIfOwned();
 
   // This stack may not be used after being freed. Just reset to invalid values
   // to ensure we don't accidentally use old memory areas.
@@ -70,16 +96,41 @@ void RegExpStack::ThreadLocal::FreeAndInvalidate() {
   limit_ = kMemoryTop;
 }
 
+void RegExpStack::ThreadLocal::FreeMemoryIfOwned() {
+  if (owns_memory_) {
+#ifdef V8_ENABLE_SANDBOX_HARDWARE_SUPPORT
+    VirtualAddressSpace* vas = GetPlatformVirtualAddressSpace();
+    vas->FreePages(reinterpret_cast<Address>(memory_), memory_size_);
+#else
+    DeleteArray(memory_);
+#endif
+  }
+}
+
 Address RegExpStack::EnsureCapacity(size_t size) {
   if (size > kMaximumStackSize) return kNullAddress;
   if (thread_local_.memory_size_ < size) {
     if (size < kMinimumDynamicStackSize) size = kMinimumDynamicStackSize;
+#ifdef V8_ENABLE_SANDBOX_HARDWARE_SUPPORT
+    // Stack memory must be accessible to sandboxed code, so we must register it
+    // as sandbox extension memory. As such, we need to allocate full OS pages.
+    // TODO(426514762): determine if stack memory is always safe to be
+    // corrupted by an attacker. If so, consider moving it into the sandbox.
+    VirtualAddressSpace* vas = GetPlatformVirtualAddressSpace();
+    DCHECK(IsAligned(size, vas->allocation_granularity()));
+    uint8_t* new_memory = reinterpret_cast<uint8_t*>(vas->AllocatePages(
+        VirtualAddressSpace::kNoHint, size, vas->allocation_granularity(),
+        PagePermissions::kReadWrite));
+    SandboxHardwareSupport::RegisterUnsafeSandboxExtensionMemory(
+        reinterpret_cast<Address>(new_memory), size);
+#else
     uint8_t* new_memory = NewArray<uint8_t>(size);
+#endif  // V8_ENABLE_SANDBOX_HARDWARE_SUPPORT
     if (thread_local_.memory_size_ > 0) {
       // Copy original memory into top of new memory.
       MemCopy(new_memory + size - thread_local_.memory_size_,
               thread_local_.memory_, thread_local_.memory_size_);
-      if (thread_local_.owns_memory_) DeleteArray(thread_local_.memory_);
+      thread_local_.FreeMemoryIfOwned();
     }
     ptrdiff_t delta = sp_top_delta();
     thread_local_.memory_ = new_memory;

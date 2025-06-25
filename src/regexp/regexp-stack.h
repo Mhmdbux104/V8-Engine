@@ -105,19 +105,21 @@ class RegExpStack final {
   // called.
   static_assert(kStaticStackSize >= 2 * kStackLimitSlackSize);
   static_assert(kStaticStackSize <= kMaximumStackSize);
+#ifdef V8_ENABLE_SANDBOX_HARDWARE_SUPPORT
+  // TODO(426514762): when hardware sandbox support is enabled, this needs to
+  // be on its own memory page and cannot be embedded into this class.
+  uint8_t* static_stack_ = nullptr;
+#else
   uint8_t static_stack_[kStaticStackSize] = {0};
+#endif  // V8_ENABLE_SANDBOX_HARDWARE_SUPPORT
 
   // Minimal size of dynamically-allocated stack area.
-  static constexpr size_t kMinimumDynamicStackSize = 2 * KB;
-  static_assert(kMinimumDynamicStackSize == 2 * kStaticStackSize);
+  static constexpr size_t kMinimumDynamicStackSize = 4 * KB;
+  static_assert(kMinimumDynamicStackSize >= 2 * kStaticStackSize);
 
   // Structure holding the allocated memory, size and limit. Thread switching
   // archives and restores this struct.
   struct ThreadLocal {
-    explicit ThreadLocal(RegExpStack* regexp_stack) {
-      ResetToStaticStack(regexp_stack);
-    }
-
     // If memory_size_ > 0 then
     //  - memory_, memory_top_, stack_pointer_ must be non-nullptr
     //  - memory_top_ = memory_ + memory_size_
@@ -134,6 +136,7 @@ class RegExpStack final {
       if (stack_pointer_ == memory_top_) ResetToStaticStack(regexp_stack);
     }
     void FreeAndInvalidate();
+    void FreeMemoryIfOwned();
   };
   static constexpr size_t kThreadLocalSize = sizeof(ThreadLocal);
 
