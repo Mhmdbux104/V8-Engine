@@ -33,6 +33,24 @@
       "message": "We should still collect evacuation candidates in code space even if incremental marking start has a start.",
       "revId": "fbca862d4cb5bf9038b104e2f9a94367e845d676",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85a6e57a_9463a1d5",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-06-25T16:35:01Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "987f1ef9_0ea48b3f",
+      "revId": "fbca862d4cb5bf9038b104e2f9a94367e845d676",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
