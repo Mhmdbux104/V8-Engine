@@ -106,6 +106,24 @@
       "parentUuid": "c451c816_621b30ae",
       "revId": "65b4beaa8c57380a2d2ae0ee59547da08ba05324",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "984e0628_58e6f9bc",
+        "filename": "src/compiler/backend/s390/code-generator-s390.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2641,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2025-06-26T16:43:55Z",
+      "side": 1,
+      "message": "I see, thank you for clarifying, and yes this also holds on s390x and ppc. On s390x we do a manuall zero-extension and on ppc `LoadReserve` takes care of zero-extending values smaller than 8 bytes.",
+      "parentUuid": "8911fd83_b034b396",
+      "revId": "65b4beaa8c57380a2d2ae0ee59547da08ba05324",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
