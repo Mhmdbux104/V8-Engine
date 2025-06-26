@@ -46,6 +46,30 @@
       },
       "revId": "1de29f339ffaf738500a4a747e207394a60390d2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17d8ad92_b8583ae8",
+        "filename": "src/json/json-parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 492,
+      "author": {
+        "id": 1537152
+      },
+      "writtenOn": "2025-06-26T18:43:38Z",
+      "side": 1,
+      "message": "We also crash if we try `script-\u003eset_name(*empty_direct_handle);`",
+      "parentUuid": "23c127cf_c29aab9d",
+      "range": {
+        "startLine": 490,
+        "startChar": 4,
+        "endLine": 492,
+        "endChar": 5
+      },
+      "revId": "1de29f339ffaf738500a4a747e207394a60390d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
