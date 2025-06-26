@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6383cae_979bfd8e",
+        "filename": "src/compiler/backend/arm64/code-generator-arm64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3767,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-06-26T14:24:35Z",
+      "side": 1,
+      "message": "OK, got it, thanks.",
+      "parentUuid": "a8f474c9_9c9e216d",
+      "range": {
+        "startLine": 3767,
+        "startChar": 5,
+        "endLine": 3767,
+        "endChar": 54
+      },
+      "revId": "9797cf46795c3ff6fc52949d85a9802a8b543f36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b5f86ea1_6245ceb1",
@@ -102,6 +126,30 @@
       "side": 1,
       "message": "That path can only be hit when `user.valid()`, which is a logic op we\u0027ve already discovered and are searching from.",
       "parentUuid": "b5f86ea1_6245ceb1",
+      "range": {
+        "startLine": 1824,
+        "startChar": 7,
+        "endLine": 1824,
+        "endChar": 26
+      },
+      "revId": "9797cf46795c3ff6fc52949d85a9802a8b543f36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "43ddc083_6a979ab4",
+        "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1824,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-06-26T14:24:35Z",
+      "side": 1,
+      "message": "Oh, I see, we call `FindCompareChain` with `user \u003d OpIndex::Invalid()`, so this part only ever happens on the recursive calls.",
+      "parentUuid": "78b1b5c7_a6f148d6",
       "range": {
         "startLine": 1824,
         "startChar": 7,
