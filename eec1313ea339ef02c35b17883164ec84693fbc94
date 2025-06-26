@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd6b85e4_6a01c9c5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-06-26T08:56:14Z",
+      "side": 1,
+      "message": "Isn\u0027t it a false positive if the check triggers even though it shouldn\u0027t?",
+      "range": {
+        "startLine": 13,
+        "startChar": 48,
+        "endLine": 13,
+        "endChar": 63
+      },
+      "revId": "eec1313ea339ef02c35b17883164ec84693fbc94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "ebd79aee_1fd7f3ab",
@@ -14,6 +37,40 @@
       "writtenOn": "2025-06-26T08:45:24Z",
       "side": 1,
       "message": "PTAL",
+      "revId": "eec1313ea339ef02c35b17883164ec84693fbc94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "998160b9_1e77b71e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-06-26T08:56:14Z",
+      "side": 1,
+      "message": "LGTM with nits.",
+      "revId": "eec1313ea339ef02c35b17883164ec84693fbc94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd62942b_89879938",
+        "filename": "src/wasm/stacks.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-06-26T08:56:14Z",
+      "side": 1,
+      "message": "If we write this as `if (!v8_flags...) return JSCentralStackLimitMarginKB();` we save indentation, remove duplicated code, and we can just remove that one line (or three if it does not fit in one) when we remove the flag.",
       "revId": "eec1313ea339ef02c35b17883164ec84693fbc94",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
