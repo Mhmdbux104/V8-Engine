@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e61fa695_a2434682",
+        "filename": "src/base/numerics/safe_math_shared_impl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2025-06-26T08:15:55Z",
+      "side": 0,
+      "message": "Build fix for bazel build. Seems we don\u0027t use this file elsewhere yet.",
+      "revId": "3451f4e81d9e9205b0986c19a3b8f269a1932f0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
