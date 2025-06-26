@@ -39,6 +39,30 @@
       },
       "revId": "258900fb56f40c5aa8467c00677606cda847cfb0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab5d4a2c_77181d4a",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 7305,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2025-06-26T17:59:57Z",
+      "side": 1,
+      "message": "Francois tried disconnecting the memory pressure signal sent to v8 (MemoryPurgeManager::PerformMemoryPurge is the only renderer call on desktop). This showed memory/OOM regressions as well as tab switch regressions. I think removing that signal has potential for gains (to avoid  doing GC when not necessary, and to avoid flushing code cache), but we need to do more memory mitigation here, since ActivateMemoryReducerIfNeeded is not sufficient.\n\n\u003e Why would this be not enough? \n\nOne would expect V8.GCIncrementalMarkingReason.kMemoryReducer to increase by the same amount that .kMemoryPressure decreased; that\u0027s not the case, kMemoryReducer only increases by 10% that amount.\nIf I had to guess, it\u0027s because of `ms_count_ \u003d\u003d 0` here:\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/src/heap/heap.cc;l\u003d3957;drc\u003d13075886efc851f658b6b14500272e62e5521614;bpv\u003d1;bpt\u003d1\n\n\u003e We should not do GC unconditionally here anyways.\n\nThat\u0027s the goal; we recompute the (lower) limits here and start GC only if above the limits (as opposed to always sending a memory pressure signal).",
+      "parentUuid": "a3acd6f3_342c3c6e",
+      "range": {
+        "startLine": 7305,
+        "startChar": 12,
+        "endLine": 7305,
+        "endChar": 41
+      },
+      "revId": "258900fb56f40c5aa8467c00677606cda847cfb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
