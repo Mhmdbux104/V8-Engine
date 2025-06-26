@@ -28,6 +28,21 @@ namespace compiler {
 
 #define TRACE(...) PrintF(__VA_ARGS__)
 
+static int SewToInt(VSew sew) {
+  switch (sew) {
+    case E8:
+      return 8;
+    case E16:
+      return 16;
+    case E32:
+      return 32;
+    case E64:
+      return 64;
+    default:
+      UNREACHABLE();
+  }
+}
+
 // Adds RISC-V-specific methods to convert InstructionOperands.
 class RiscvOperandConverter final : public InstructionOperandConverter {
  public:
@@ -519,6 +534,7 @@ void RecordTrapInfoIfNeeded(Zone* zone, CodeGenerator* codegen,
     __ bind(&compareExchange);                                                 \
     __ load_linked(i.OutputRegister(0), MemOperand(i.TempRegister(0), 0),      \
                    trapper);                                                   \
+    DCHECK_NE(i.InputRegister(2), i.OutputRegister(0));                        \
     __ BranchShort(&exit, ne, i.InputRegister(2),                              \
                    Operand(i.OutputRegister(0)));                              \
     __ Move(i.TempRegister(2), i.InputRegister(3));                            \
@@ -552,6 +568,7 @@ void RecordTrapInfoIfNeeded(Zone* zone, CodeGenerator* codegen,
                    size, sign_extend);                                         \
     __ ExtractBits(i.InputRegister(2), i.InputRegister(2), 0, size,            \
                    sign_extend);                                               \
+    DCHECK_NE(i.InputRegister(2), i.OutputRegister(0));                        \
     __ BranchShort(&exit, ne, i.InputRegister(2),                              \
                    Operand(i.OutputRegister(0)));                              \
     __ InsertBits(i.TempRegister(2), i.InputRegister(3), i.TempRegister(1),    \
@@ -2425,7 +2442,27 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
 #if V8_TARGET_ARCH_RISCV64
     case kAtomicCompareExchangeWithWriteBarrier: {
       if constexpr (COMPRESS_POINTERS_BOOL) {
-        ASSEMBLE_ATOMIC_COMPARE_EXCHANGE_INTEGER(Ll, Sc);
+        // We need sign extend the expected value(i.InputRegister(2))) to be
+        // compared, so we don't use ASSEMBLE_ATOMIC_COMPARE_EXCHANGE_INTEGER.
+        // Also we don't emit sign extend instr in instr selector, because
+        // There are have chance to use a same register for i.InputRegister(2)
+        // and i.OutputRegister(0).
+        Label compareExchange;
+        Label exit;
+        __ AddWord(i.TempRegister(0), i.InputRegister(0), i.InputRegister(1));
+        __ sync();
+        __ bind(&compareExchange);
+        __ SignExtendWord(i.TempRegister(1), i.InputRegister(2));
+        __ Ll(i.OutputRegister(0), MemOperand(i.TempRegister(0), 0), trapper);
+        DCHECK_NE(i.TempRegister(1), i.OutputRegister(0));
+        __ BranchShort(&exit, ne, i.TempRegister(1),
+                       Operand(i.OutputRegister(0)));
+        __ Move(i.TempRegister(2), i.InputRegister(3));
+        __ Sc(i.TempRegister(2), MemOperand(i.TempRegister(0), 0));
+        __ BranchShort(&compareExchange, ne, i.TempRegister(2),
+                       Operand(zero_reg));
+        __ bind(&exit);
+        __ sync();
         __ ZeroExtendWord(i.OutputRegister(), i.OutputRegister());
         __ AddWord(i.OutputRegister(), i.OutputRegister(),
                    kPtrComprCageBaseRegister);
@@ -2499,7 +2536,6 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
 #undef ATOMIC_BINOP_CASE
 #elif V8_TARGET_ARCH_RISCV32
     case kAtomicCompareExchangeWithWriteBarrier: {
-      __ AddWord(i.TempRegister(1), i.InputRegister(0), i.InputRegister(1));
       ASSEMBLE_ATOMIC_COMPARE_EXCHANGE_INTEGER(Ll, Sc);
       if (v8_flags.disable_write_barriers) break;
       // Emit the write barrier.
@@ -3276,7 +3312,8 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
         const int32_t kNaN = 0x7ff80000L, kNaNShift = 32;
         __ li(kScratchReg, kNaN);
         __ vmv_vx(result, kScratchReg);
-        __ vsll_vi(result, NaN, kNaNShift);
+        __ li(kScratchReg, kNaNShift);
+        __ vsll_vx(result, result, kScratchReg);
 #else
         __ li(kScratchReg, 0x7ff8000000000000L);
         __ vmv_vx(result, kScratchReg);
@@ -3313,7 +3350,8 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
         const int32_t kNaN = 0x7ff80000L, kNaNShift = 32;
         __ li(kScratchReg, kNaN);
         __ vmv_vx(result, kScratchReg);
-        __ vsll_vi(result, NaN, kNaNShift);
+        __ li(kScratchReg, kNaNShift);
+        __ vsll_vx(result, result, kScratchReg);
 #else
         __ li(kScratchReg, 0x7ff8000000000000L);
         __ vmv_vx(result, kScratchReg);
@@ -3859,6 +3897,46 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       __ vrgather_vv(src2, src, index_reg2);
       __ VU.set(kScratchReg, sew, mf2);
       __ vwaddu_vv(i.OutputSimd128Register(), src1, src2);
+      break;
+    }
+    case kRiscvExtMulLowS: {
+      __ VU.set(kScratchReg, i.InputInt8(2), mf2);
+      __ vwmul_vv(i.OutputSimd128Register(), i.InputSimd128Register(0),
+                  i.InputSimd128Register(1));
+      break;
+    }
+    case kRiscvExtMulHighS: {
+      VSew sew = VSew(i.InputInt8(2));
+      int sew_bits = SewToInt(static_cast<VSew>(sew));
+      int shift_amount = kRvvVLEN / sew_bits / 2;
+      DCHECK(sew == E8 || sew == E16 || sew == E32);
+      __ VU.set(kScratchReg, sew, m1);
+      Simd128Register t1 = i.TempSimd128Register(0);
+      __ vslidedown_vi(t1, i.InputSimd128Register(0), shift_amount);
+      Simd128Register t2 = i.TempSimd128Register(1);
+      __ vslidedown_vi(t2, i.InputSimd128Register(1), shift_amount);
+      __ VU.set(kScratchReg, sew, mf2);
+      __ vwmul_vv(i.OutputSimd128Register(), t1, t2);
+      break;
+    }
+    case kRiscvExtMulLowU: {
+      __ VU.set(kScratchReg, i.InputInt8(2), mf2);
+      __ vwmulu_vv(i.OutputSimd128Register(), i.InputSimd128Register(0),
+                   i.InputSimd128Register(1));
+      break;
+    }
+    case kRiscvExtMulHighU: {
+      VSew sew = VSew(i.InputInt8(2));
+      int sew_bits = SewToInt(static_cast<VSew>(sew));
+      int shift_amount = kRvvVLEN / sew_bits / 2;
+      DCHECK(sew == E8 || sew == E16 || sew == E32);
+      __ VU.set(kScratchReg, sew, m1);
+      Simd128Register t1 = i.TempSimd128Register(0);
+      __ vslidedown_vi(t1, i.InputSimd128Register(0), shift_amount);
+      Simd128Register t2 = i.TempSimd128Register(1);
+      __ vslidedown_vi(t2, i.InputSimd128Register(1), shift_amount);
+      __ VU.set(kScratchReg, sew, mf2);
+      __ vwmulu_vv(i.OutputSimd128Register(), t1, t2);
       break;
     }
 #if V8_TARGET_ARCH_RISCV32
