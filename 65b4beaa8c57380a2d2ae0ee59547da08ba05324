@@ -88,6 +88,24 @@
       "parentUuid": "a73b4e6b_345e1038",
       "revId": "65b4beaa8c57380a2d2ae0ee59547da08ba05324",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8911fd83_b034b396",
+        "filename": "src/compiler/backend/s390/code-generator-s390.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2641,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-06-26T13:06:37Z",
+      "side": 1,
+      "message": "Ah, sorry, I already did the same mistake on my explanation in a comment when discussing my x64 change: What I wanted to say is that if the comparison *passes* and the new value is written to the memory location, then the value that is the \"expected\" value just stays in that register on x64. As that is a decompressed full pointer, the value remains decompressed, so we can\u0027t just add the cage base (while we get the zero-extended 32 bit value loaded from memory if the comparison fails, that then needs to be decompressed).\n\nBut otherwise, yes, if `atomic-instructions.js` passes, it at least works correctly and I\u0027d assume that on s390 it will be the same as on x64 that we need to be careful with the decompression (e.g. by manual zero-extending) because the value could already be a decompressed full pointer. :)",
+      "parentUuid": "c451c816_621b30ae",
+      "revId": "65b4beaa8c57380a2d2ae0ee59547da08ba05324",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
