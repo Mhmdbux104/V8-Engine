@@ -215,6 +215,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c220e9c2_96e27454",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 10918,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-06-26T12:41:26Z",
+      "side": 1,
+      "message": "I don\u0027t understand why it didn\u0027t work. Can you check the type of arg[0] in your repro? Is it number?\n\nAlso I don\u0027t understand why it works in your case. Since I guess this wasm object will be a tagged value. And then you\u0027re suppressing a possible exception.\n\nForget about the second way for now. The idea is to ensure that the first argument is a number, ie, ToNumber will return itself, so we would never throw any exception.",
+      "parentUuid": "c1f8a35c_ad51ea0b",
+      "range": {
+        "startLine": 10916,
+        "startChar": 0,
+        "endLine": 10918,
+        "endChar": 11
+      },
+      "revId": "8f5091702c9cc87a55d841584eed4390b38c902c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "33eb27ad_c7241fd8",
         "filename": "src/maglev/maglev-graph-builder.cc",
         "patchSetId": 7
@@ -322,6 +346,30 @@
       "side": 1,
       "message": "Opps. I thought I uploaded change. PTAL",
       "parentUuid": "9605db48_f42ef73a",
+      "range": {
+        "startLine": 10921,
+        "startChar": 0,
+        "endLine": 10932,
+        "endChar": 7
+      },
+      "revId": "8f5091702c9cc87a55d841584eed4390b38c902c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c11aee98_7976b5cd",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 10932,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-06-26T12:41:26Z",
+      "side": 1,
+      "message": "Thanks!",
+      "parentUuid": "be9885b4_0aef9b41",
       "range": {
         "startLine": 10921,
         "startChar": 0,
