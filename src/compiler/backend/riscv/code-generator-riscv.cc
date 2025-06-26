@@ -519,6 +519,7 @@ void RecordTrapInfoIfNeeded(Zone* zone, CodeGenerator* codegen,
     __ bind(&compareExchange);                                                 \
     __ load_linked(i.OutputRegister(0), MemOperand(i.TempRegister(0), 0),      \
                    trapper);                                                   \
+    DCHECK_NE(i.InputRegister(2), i.OutputRegister(0));                        \
     __ BranchShort(&exit, ne, i.InputRegister(2),                              \
                    Operand(i.OutputRegister(0)));                              \
     __ Move(i.TempRegister(2), i.InputRegister(3));                            \
@@ -552,6 +553,7 @@ void RecordTrapInfoIfNeeded(Zone* zone, CodeGenerator* codegen,
                    size, sign_extend);                                         \
     __ ExtractBits(i.InputRegister(2), i.InputRegister(2), 0, size,            \
                    sign_extend);                                               \
+    DCHECK_NE(i.InputRegister(2), i.OutputRegister(0));                        \
     __ BranchShort(&exit, ne, i.InputRegister(2),                              \
                    Operand(i.OutputRegister(0)));                              \
     __ InsertBits(i.TempRegister(2), i.InputRegister(3), i.TempRegister(1),    \
@@ -2425,7 +2427,27 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
 #if V8_TARGET_ARCH_RISCV64
     case kAtomicCompareExchangeWithWriteBarrier: {
       if constexpr (COMPRESS_POINTERS_BOOL) {
-        ASSEMBLE_ATOMIC_COMPARE_EXCHANGE_INTEGER(Ll, Sc);
+        // We need sign extend the expected value(i.InputRegister(2))) to be
+        // compared, so we don't use ASSEMBLE_ATOMIC_COMPARE_EXCHANGE_INTEGER.
+        // Also we don't emit sign extend instr in instr selector, because
+        // There are have chance to use a same register for i.InputRegister(2)
+        // and i.OutputRegister(0).
+        Label compareExchange;
+        Label exit;
+        __ AddWord(i.TempRegister(0), i.InputRegister(0), i.InputRegister(1));
+        __ sync();
+        __ bind(&compareExchange);
+        __ SignExtendWord(i.TempRegister(1), i.InputRegister(2));
+        __ Ll(i.OutputRegister(0), MemOperand(i.TempRegister(0), 0), trapper);
+        DCHECK_NE(i.TempRegister(1), i.OutputRegister(0));
+        __ BranchShort(&exit, ne, i.TempRegister(1),
+                       Operand(i.OutputRegister(0)));
+        __ Move(i.TempRegister(2), i.InputRegister(3));
+        __ Sc(i.TempRegister(2), MemOperand(i.TempRegister(0), 0));
+        __ BranchShort(&compareExchange, ne, i.TempRegister(2),
+                       Operand(zero_reg));
+        __ bind(&exit);
+        __ sync();
         __ ZeroExtendWord(i.OutputRegister(), i.OutputRegister());
         __ AddWord(i.OutputRegister(), i.OutputRegister(),
                    kPtrComprCageBaseRegister);
@@ -2499,7 +2521,6 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
 #undef ATOMIC_BINOP_CASE
 #elif V8_TARGET_ARCH_RISCV32
     case kAtomicCompareExchangeWithWriteBarrier: {
-      __ AddWord(i.TempRegister(1), i.InputRegister(0), i.InputRegister(1));
       ASSEMBLE_ATOMIC_COMPARE_EXCHANGE_INTEGER(Ll, Sc);
       if (v8_flags.disable_write_barriers) break;
       // Emit the write barrier.
@@ -3276,7 +3297,8 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
         const int32_t kNaN = 0x7ff80000L, kNaNShift = 32;
         __ li(kScratchReg, kNaN);
         __ vmv_vx(result, kScratchReg);
-        __ vsll_vi(result, NaN, kNaNShift);
+        __ li(kScratchReg, kNaNShift);
+        __ vsll_vx(result, result, kScratchReg);
 #else
         __ li(kScratchReg, 0x7ff8000000000000L);
         __ vmv_vx(result, kScratchReg);
@@ -3313,7 +3335,8 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
         const int32_t kNaN = 0x7ff80000L, kNaNShift = 32;
         __ li(kScratchReg, kNaN);
         __ vmv_vx(result, kScratchReg);
-        __ vsll_vi(result, NaN, kNaNShift);
+        __ li(kScratchReg, kNaNShift);
+        __ vsll_vx(result, result, kScratchReg);
 #else
         __ li(kScratchReg, 0x7ff8000000000000L);
         __ vmv_vx(result, kScratchReg);
@@ -3793,12 +3816,14 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       __ vzext_vf2(i.OutputSimd128Register(), temp);
       break;
     }
-    case kRiscvI32x4ExtAddPairwiseI16x8S: {
+    case kRiscvExtAddPairwiseS: {
+      int8_t sew = i.InputInt8(1);
       Simd128Register src1 = i.TempSimd128Register(0);
       Simd128Register src2 = i.TempSimd128Register(1);
       Simd128Register src = i.InputSimd128Register(0);
-      uint64_t index1 = 0x0006000400020000;
-      uint64_t index2 = 0x0007000500030001;
+      DCHECK(sew == E8 || sew == E16);
+      uint64_t index1 = sew == E8 ? 0x0E0C0A0806040200 : 0x0006000400020000;
+      uint64_t index2 = sew == E8 ? 0x0F0D0B0907050301 : 0x0007000500030001;
       Simd128Register index_reg1 = kSimd128ScratchReg;
       Simd128Register index_reg2 = kSimd128ScratchReg3;
 #if V8_TARGET_ARCH_RISCV64
@@ -3818,19 +3843,21 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       __ li(kScratchReg, static_cast<uint32_t>(index2 & 0xFFFFFFFF));
       __ vmv_sx(index_reg2, kScratchReg);
 #endif
-      __ VU.set(kScratchReg, E16, m1);
+      __ VU.set(kScratchReg, sew, m1);
       __ vrgather_vv(src1, src, index_reg1);
       __ vrgather_vv(src2, src, index_reg2);
-      __ VU.set(kScratchReg, E16, mf2);
+      __ VU.set(kScratchReg, sew, mf2);
       __ vwadd_vv(i.OutputSimd128Register(), src1, src2);
       break;
     }
-    case kRiscvI32x4ExtAddPairwiseI16x8U: {
+    case kRiscvExtAddPairwiseU: {
+      int8_t sew = i.InputInt8(1);
       Simd128Register src1 = i.TempSimd128Register(0);
       Simd128Register src2 = i.TempSimd128Register(1);
       Simd128Register src = i.InputSimd128Register(0);
-      uint64_t index1 = 0x0006000400020000;
-      uint64_t index2 = 0x0007000500030001;
+      DCHECK(sew == E8 || sew == E16);
+      uint64_t index1 = sew == E8 ? 0x0E0C0A0806040200 : 0x0006000400020000;
+      uint64_t index2 = sew == E8 ? 0x0F0D0B0907050301 : 0x0007000500030001;
       Simd128Register index_reg1 = kSimd128ScratchReg;
       Simd128Register index_reg2 = kSimd128ScratchReg3;
 #if V8_TARGET_ARCH_RISCV64
@@ -3850,74 +3877,10 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       __ li(kScratchReg, static_cast<uint32_t>(index2 & 0xFFFFFFFF));
       __ vmv_sx(index_reg2, kScratchReg);
 #endif
-      __ VU.set(kScratchReg, E16, m1);
+      __ VU.set(kScratchReg, sew, m1);
       __ vrgather_vv(src1, src, index_reg1);
       __ vrgather_vv(src2, src, index_reg2);
-      __ VU.set(kScratchReg, E16, mf2);
-      __ vwaddu_vv(i.OutputSimd128Register(), src1, src2);
-      break;
-    }
-    case kRiscvI16x8ExtAddPairwiseI8x16S: {
-      Simd128Register src1 = i.TempSimd128Register(0);
-      Simd128Register src2 = i.TempSimd128Register(1);
-      Simd128Register src = i.InputSimd128Register(0);
-      uint64_t index1 = 0x0E0C0A0806040200;
-      uint64_t index2 = 0x0F0D0B0907050301;
-      Simd128Register index_reg1 = kSimd128ScratchReg;
-      Simd128Register index_reg2 = kSimd128ScratchReg3;
-#if V8_TARGET_ARCH_RISCV64
-      __ VU.set(kScratchReg, E64, m1);
-      __ li(kScratchReg, index1);
-      __ vmv_sx(index_reg1, kScratchReg);
-      __ li(kScratchReg, index2);
-      __ vmv_sx(index_reg2, kScratchReg);
-#elif V8_TARGET_ARCH_RISCV32
-      __ VU.set(kScratchReg, E32, m1);
-      __ li(kScratchReg, static_cast<uint32_t>(index1 >> 32));
-      __ vmv_vx(index_reg1, kScratchReg);
-      __ li(kScratchReg, static_cast<uint32_t>(index1 & 0xFFFFFFFF));
-      __ vmv_sx(index_reg1, kScratchReg);
-      __ li(kScratchReg, static_cast<uint32_t>(index2 >> 32));
-      __ vmv_vx(index_reg2, kScratchReg);
-      __ li(kScratchReg, static_cast<uint32_t>(index2 & 0xFFFFFFFF));
-      __ vmv_sx(index_reg2, kScratchReg);
-#endif
-      __ VU.set(kScratchReg, E8, m1);
-      __ vrgather_vv(src1, src, index_reg1);
-      __ vrgather_vv(src2, src, index_reg2);
-      __ VU.set(kScratchReg, E8, mf2);
-      __ vwadd_vv(i.OutputSimd128Register(), src1, src2);
-      break;
-    }
-    case kRiscvI16x8ExtAddPairwiseI8x16U: {
-      Simd128Register src1 = i.TempSimd128Register(0);
-      Simd128Register src2 = i.TempSimd128Register(1);
-      Simd128Register src = i.InputSimd128Register(0);
-      uint64_t index1 = 0x0E0C0A0806040200;
-      uint64_t index2 = 0x0F0D0B0907050301;
-      Simd128Register index_reg1 = kSimd128ScratchReg;
-      Simd128Register index_reg2 = kSimd128ScratchReg3;
-#if V8_TARGET_ARCH_RISCV64
-      __ VU.set(kScratchReg, E64, m1);
-      __ li(kScratchReg, index1);
-      __ vmv_sx(index_reg1, kScratchReg);
-      __ li(kScratchReg, index2);
-      __ vmv_sx(index_reg2, kScratchReg);
-#elif V8_TARGET_ARCH_RISCV32
-      __ VU.set(kScratchReg, E32, m1);
-      __ li(kScratchReg, static_cast<uint32_t>(index1 >> 32));
-      __ vmv_vx(index_reg1, kScratchReg);
-      __ li(kScratchReg, static_cast<uint32_t>(index1 & 0xFFFFFFFF));
-      __ vmv_sx(index_reg1, kScratchReg);
-      __ li(kScratchReg, static_cast<uint32_t>(index2 >> 32));
-      __ vmv_vx(index_reg2, kScratchReg);
-      __ li(kScratchReg, static_cast<uint32_t>(index2 & 0xFFFFFFFF));
-      __ vmv_sx(index_reg2, kScratchReg);
-#endif
-      __ VU.set(kScratchReg, E8, m1);
-      __ vrgather_vv(src1, src, index_reg1);
-      __ vrgather_vv(src2, src, index_reg2);
-      __ VU.set(kScratchReg, E8, mf2);
+      __ VU.set(kScratchReg, sew, mf2);
       __ vwaddu_vv(i.OutputSimd128Register(), src1, src2);
       break;
     }
