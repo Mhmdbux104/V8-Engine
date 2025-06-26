@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "03e38a6a_85af6dd9",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1526357
+      },
+      "writtenOn": "2025-06-26T12:51:05Z",
+      "side": 1,
+      "message": "So I considered this before; the main reason I was reluctant was that there are places where it is legitimate to use a _VALUE macro where I wasn\u0027t sure if we were okay with people having the return be the default ctor without acknowledging it. On the other hand, Maybe is primarily used for error handling; so \"it returns Nothing in an error state\" is completely normal.\n\nSo I\u0027m happy to make this change; it\u0027ll probably add more cases where this macro can be replaced; I just want to make sure you\u0027re okay with that behavior being what people get by default.\n\nRegarding internal types: Note that kNullMaybeHandle was already exposed as an internal thing in the public api header, it\u0027s just that this file didn\u0027t need it namespaced since that macro just happened to be called only from within internal.",
+      "parentUuid": "224654ea_d08783fc",
+      "range": {
+        "startLine": 237,
+        "startChar": 37,
+        "endLine": 237,
+        "endChar": 57
+      },
+      "revId": "6632c1ce98018aa93ebaa3705e2378000644e4d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fd96821d_f0032a40",
         "filename": "src/execution/isolate.h",
         "patchSetId": 4
