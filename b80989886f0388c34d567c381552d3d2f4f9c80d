@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "93fc9bbe_5fe83654",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-06-26T08:39:03Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "b80989886f0388c34d567c381552d3d2f4f9c80d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5a724650_4da8bde1",
@@ -55,6 +72,30 @@
       "side": 1,
       "message": "AFAICT this should select all pages in the space as evacuation candidates. We don\u0027t have a limit on \"live_bytes\" for --stress-compaction if you mean that. I could have overlooked something, why do you think we would never select anything at the end?",
       "parentUuid": "5a724650_4da8bde1",
+      "range": {
+        "startLine": 704,
+        "startChar": 6,
+        "endLine": 704,
+        "endChar": 21
+      },
+      "revId": "b80989886f0388c34d567c381552d3d2f4f9c80d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9914dada_3c4bf37b",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 704,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-06-26T08:39:03Z",
+      "side": 1,
+      "message": "Ah, right, I was imagining a bailout here somewhere base on live bytes but there\u0027s none.\n\nI wonder if selecting all is better. I guess GC timing already is unpredictable enough to ensure that interesting state gets built.",
+      "parentUuid": "570874d9_c1f67e0f",
       "range": {
         "startLine": 704,
         "startChar": 6,
