@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74bc1e61_6cf40353",
+        "filename": "src/heap/cppgc-js/cpp-heap.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1365,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-06-26T08:59:06Z",
+      "side": 0,
+      "message": "I suppose we don\u0027t need `isolate_ \u0026\u0026 ..` here, so we should be able to use the method directly from the base class.",
+      "revId": "d4dbd1dc45b0b68184c8cbfd81a5ff95889dbbb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
