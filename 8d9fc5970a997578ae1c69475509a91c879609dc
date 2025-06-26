@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dede0864_d3df9ad0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-06-26T08:31:48Z",
+      "side": 1,
+      "message": "Camillo, PTAL. Looks like the rubber stamper is not enough here...",
+      "revId": "8d9fc5970a997578ae1c69475509a91c879609dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
