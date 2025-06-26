@@ -16,6 +16,24 @@
       "message": "Not sure about the filename, but I guess it does make it pretty obvious what this file contains. Happy to go with another name though",
       "revId": "64544149794033c68b60bd0925570f773e3d00fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed839ce7_133573e8",
+        "filename": "BUILD.bazel",
+        "patchSetId": 4
+      },
+      "lineNbr": 2459,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-06-26T08:48:01Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "40919b35_e8c483cf",
+      "revId": "64544149794033c68b60bd0925570f773e3d00fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
