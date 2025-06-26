@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14b002ed_d828dbf7",
+        "filename": "src/compiler/backend/riscv/code-generator-riscv.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3279,
+      "author": {
+        "id": 1464828
+      },
+      "writtenOn": "2025-06-26T01:37:04Z",
+      "side": 1,
+      "message": "NaN  is no defined.",
+      "revId": "9f6db5cb82e7a8aa7f34659ea871b6ce1b8d5841",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
