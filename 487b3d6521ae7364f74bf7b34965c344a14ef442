@@ -16,6 +16,24 @@
       "message": "This is maybe a bit awkward. Might be worth renaming the class (and/or the thread-local variable) to make it more clear what it accomplishes, but I don\u0027t have any great naming ideas...",
       "revId": "487b3d6521ae7364f74bf7b34965c344a14ef442",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40e76a43_88b05951",
+        "filename": "src/trap-handler/handler-outside.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1000264
+      },
+      "writtenOn": "2025-06-26T18:44:46Z",
+      "side": 1,
+      "message": "Yeah, I find the \"avoid_deadlocks\" name more awkward than \"ThreadInTrapHandlerScope\".  See my other comment...",
+      "parentUuid": "7a2e7cf5_293b64ad",
+      "revId": "487b3d6521ae7364f74bf7b34965c344a14ef442",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

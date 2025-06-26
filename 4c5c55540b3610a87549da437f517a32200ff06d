@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "bdeb5aab_95f0789d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000264
+      },
+      "writtenOn": "2025-06-26T18:44:46Z",
+      "side": 1,
+      "message": "FWIW, the reason for the fast bailout was not performance (as you say here), it was security and robustness.\n\nFor robustness, part of the motivation was that if we get a crash that\u0027s caused by memory corruption that affects trap-handler\u0027s data structures (e.g. part of the malloc heap gets corrupted in some way), we would want to avoid the risk that we lose the crash report.\n\nThat said, if we have some corruption of those data structures that causes the trap handler to crash, we *should* get a nested fault that then generates a crash report.",
+      "revId": "4c5c55540b3610a87549da437f517a32200ff06d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "40a472cb_6bf90242",
