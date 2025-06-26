@@ -78,6 +78,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "34c0a5bd_0d19c644",
+        "filename": "src/codegen/arm64/instructions-arm64.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2025-06-26T11:33:20Z",
+      "side": 1,
+      "message": "I think I\u0027m done with these operations. There are some other variants that I will look into when I have hardware. Are you happy for me to tidy this at a later date, if it\u0027s required?",
+      "parentUuid": "6ad9441f_020064c3",
+      "range": {
+        "startLine": 406,
+        "startChar": 17,
+        "endLine": 406,
+        "endChar": 49
+      },
+      "revId": "a017b1da7e6c456ac6a71571f23aaad32c0a749a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4c705b07_debd0068",
         "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
         "patchSetId": 2
@@ -89,6 +113,30 @@
       "writtenOn": "2025-06-26T10:44:06Z",
       "side": 1,
       "message": "Nit: `memset_op`? Let\u0027s not shadow the C function, that might be a bit confusing.",
+      "range": {
+        "startLine": 1127,
+        "startChar": 14,
+        "endLine": 1127,
+        "endChar": 20
+      },
+      "revId": "a017b1da7e6c456ac6a71571f23aaad32c0a749a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee63627c_9f34f4c0",
+        "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1127,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2025-06-26T11:33:20Z",
+      "side": 1,
+      "message": "Indeed!",
+      "parentUuid": "4c705b07_debd0068",
       "range": {
         "startLine": 1127,
         "startChar": 14,
@@ -112,6 +160,30 @@
       "writtenOn": "2025-06-26T10:44:06Z",
       "side": 1,
       "message": "Nit: Should we use a different value here to ensure that it doesn\u0027t interfere with the previous set instructions?",
+      "range": {
+        "startLine": 16684,
+        "startChar": 18,
+        "endLine": 16684,
+        "endChar": 20
+      },
+      "revId": "a017b1da7e6c456ac6a71571f23aaad32c0a749a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5527097_8df90456",
+        "filename": "test/cctest/test-assembler-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 16684,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2025-06-26T11:33:20Z",
+      "side": 1,
+      "message": "Sure.",
+      "parentUuid": "bc1bd06c_03aa1f32",
       "range": {
         "startLine": 16684,
         "startChar": 18,
