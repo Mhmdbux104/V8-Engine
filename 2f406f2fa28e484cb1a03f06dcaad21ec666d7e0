@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f30a2db5_a74d0a10",
+        "filename": "src/regexp/regexp-stack.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2025-06-26T08:12:18Z",
+      "side": 0,
+      "message": "These are changes from the first version of this CL (PS 1), where I tried to only tag the static_stack_ and dynamic stack memory (and so static_stack_ needs to be allocated through the page allocator, and then only afterwards can we do ResetToStaticStack). However, that doesn\u0027t (yet) work because we also need write access to stack_pointer_.\nIn the future, we probably need to refactor things a bit so that we only grant write access to the stack memory (static_stack_ and dynamic stacks), for which we might need this refactoring. So I figured I\u0027d leave it in, but happy to revert these changes. Let me know what you prefer.",
+      "revId": "2f406f2fa28e484cb1a03f06dcaad21ec666d7e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
