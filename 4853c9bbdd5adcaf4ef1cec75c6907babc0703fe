@@ -16,6 +16,46 @@
       "message": "PTAL!",
       "revId": "4853c9bbdd5adcaf4ef1cec75c6907babc0703fe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c5a453d_0890be5f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-06-26T14:43:10Z",
+      "side": 1,
+      "message": "Thanks, LGTM!\nBut Jakob is the real expert in that area (and has \"recently\" worked on it), so I wouldn\u0027t mind if he would also take a look.",
+      "revId": "4853c9bbdd5adcaf4ef1cec75c6907babc0703fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96d33633_97ead28e",
+        "filename": "src/regexp/regexp-stack.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-06-26T14:43:10Z",
+      "side": 1,
+      "message": "```suggestion\nRegExpStack::RegExpStack() { FreeThreadResources(); }\n```",
+      "range": {
+        "startLine": 24,
+        "startChar": 29,
+        "endLine": 24,
+        "endChar": 69
+      },
+      "revId": "4853c9bbdd5adcaf4ef1cec75c6907babc0703fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
