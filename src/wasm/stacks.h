@@ -164,7 +164,9 @@ class StackMemory {
     stack_switch_info_.source_fp = kNullAddress;
   }
 
-  static int JSStackLimitMarginKB() {
+  static int JSCentralStackLimitMarginKB() { return DEBUG_BOOL ? 80 : 40; }
+
+  static int JSGrowableStackLimitMarginKB() {
     if (v8_flags.experimental_wasm_growable_stacks) {
       // The limiting factor for this margin is the stack space used by outgoing
       // stack parameters in wasm. They can take up to 16KB (1000 simd
