@@ -34,6 +34,24 @@
       "parentUuid": "4f297922_821b7e02",
       "revId": "57548c455e34edf7c76fbc0216bd758983200e14",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c620ebf_618dde84",
+        "filename": "src/handles/maybe-handles.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1526357
+      },
+      "writtenOn": "2025-06-26T12:52:34Z",
+      "side": 1,
+      "message": "Did you mean is_null? MaybeHandle has is_null and Maybe has IsNothing. Happy to change either or both, but just noting IsEmpty() needs both to be changed.",
+      "parentUuid": "baa9b4f1_18cb0933",
+      "revId": "57548c455e34edf7c76fbc0216bd758983200e14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
