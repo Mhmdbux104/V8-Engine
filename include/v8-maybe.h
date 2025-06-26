@@ -44,6 +44,8 @@ class Maybe : public cppgc::internal::ConditionalStackAllocatedBase<T> {
 
   V8_INLINE bool IsNothing() const { return !has_value_; }
   V8_INLINE bool IsJust() const { return has_value_; }
+  // Adapter method for error handling
+  V8_INLINE bool IsEmpty() const { return IsNothing(); }
 
   /**
    * An alias for |FromJust|. Will crash if the Maybe<> is nothing.
