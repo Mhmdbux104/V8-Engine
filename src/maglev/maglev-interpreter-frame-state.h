@@ -1248,6 +1248,7 @@ struct LoopEffects {
     keys_cleared.insert(other->keys_cleared.begin(), other->keys_cleared.end());
     allocations.insert(other->allocations.begin(), other->allocations.end());
   }
+  uint32_t delayed_interrupt_budget = 0;
 };
 
 void InterpreterFrameState::CopyFrom(const MaglevCompilationUnit& info,
