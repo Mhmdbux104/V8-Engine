@@ -16,6 +16,23 @@
       "message": "I\u0027ve added a test and lost the +1. PTALA",
       "revId": "a6ad9bd8cee2db3671410e299deb10bfab2a4f97",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "faabc4a3_7a3bca80",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-06-26T07:04:48Z",
+      "side": 1,
+      "message": "Thanks for the reviews!",
+      "revId": "a6ad9bd8cee2db3671410e299deb10bfab2a4f97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
