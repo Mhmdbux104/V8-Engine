@@ -1458,9 +1458,6 @@
 
   # wasm deopt don't support simd128
   'wasm/deopt/deopt-many-params-many-locals-s128': [SKIP],
-
-  # TODO(kasperl@rivosinc.com): These new tests currently fail on riscv32 and riscv64.
-  'compiler/fast-api-deopt': [FAIL],
 }],  # 'arch == riscv64 or arch == riscv32'
 
 ['variant == stress and (arch == riscv64 or arch == riscv32)', {
@@ -2676,6 +2673,7 @@
   'compiler/fast-api-attributes': [FAIL],
   'compiler/fast-api-calls': [FAIL],
   'compiler/fast-api-calls-8args': [FAIL],
+  'compiler/fast-api-calls-nested': [FAIL],
   'compiler/fast-api-calls-string': [FAIL],
   'compiler/fast-api-calls-pointer': [FAIL],
   'compiler/fast-api-calls-64-bit-integer-values': [FAIL],
@@ -2864,6 +2862,11 @@
   'regress/regress-678917': [SKIP],
   'maglev/regress-1407606': [SKIP],
 }],  # variant == conservative_stack_scanning
+
+##############################################################################
+['variant == code_serializer', {
+  'compiler/fast-api-calls-nested': [SKIP],
+}],  # variant == code_serializer
 
 ##############################################################################
 ['variant in [jit_fuzzing, jit_fuzzing_maglev]', {
