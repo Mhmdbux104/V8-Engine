@@ -52,6 +52,24 @@
       "parentUuid": "baa9b4f1_18cb0933",
       "revId": "57548c455e34edf7c76fbc0216bd758983200e14",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3440c1d3_e9789b6e",
+        "filename": "src/handles/maybe-handles.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-06-26T14:31:12Z",
+      "side": 1,
+      "message": "Ah, ok.\nNote that Api handles (`v8::Local` and friends) already have `IsEmpty()`... So if we add `IsEmpty()` to `v8::Maybe` and handle classes in this file we\u0027ll kind of unify things a little bit.",
+      "parentUuid": "5c620ebf_618dde84",
+      "revId": "57548c455e34edf7c76fbc0216bd758983200e14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
