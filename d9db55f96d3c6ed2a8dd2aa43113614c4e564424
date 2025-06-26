@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "35c614f6_98b6b077",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-06-26T22:58:17Z",
+      "side": 1,
+      "message": "IsEmpty",
+      "range": {
+        "startLine": 18,
+        "startChar": 42,
+        "endLine": 18,
+        "endChar": 51
+      },
+      "revId": "d9db55f96d3c6ed2a8dd2aa43113614c4e564424",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "f6ed6942_d44160b3",
@@ -14,6 +37,40 @@
       "writtenOn": "2025-06-26T15:35:13Z",
       "side": 1,
       "message": "Need a codeowner of Maybe if I\u0027m adding IsEmpty to it",
+      "revId": "d9db55f96d3c6ed2a8dd2aa43113614c4e564424",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "feaf1670_fc5c762c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-06-26T22:58:17Z",
+      "side": 1,
+      "message": "lgtm with nits, nice!",
+      "revId": "d9db55f96d3c6ed2a8dd2aa43113614c4e564424",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c735081f_0d188fd4",
+        "filename": "include/v8-maybe.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-06-26T22:58:17Z",
+      "side": 1,
+      "message": "Please add empty line and Api-style comment:\n```\n /**\n  * Same as IsNothing(). It\u0027s useful for unified handling of empty states\n  * with v8::MaybeLocal\u003cT\u003e.\n  */\n```",
       "revId": "d9db55f96d3c6ed2a8dd2aa43113614c4e564424",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
