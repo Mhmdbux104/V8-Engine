@@ -491,8 +491,8 @@ class MaglevGraphBuilder {
       MergePointInterpreterFrameState& merge_state,
       BasicBlockRef& jump_targets);
 
-  void RegisterPhisWithGraphLabeller(
-      MergePointInterpreterFrameState& merge_state);
+  void RegisterPhisWithGraphLabeller(MergePointInterpreterFrameState& merge_state);
+
 
   // Return true if the given offset is a merge point, i.e. there are jumps
   // targetting it.
