@@ -6,6 +6,7 @@
 
 #include <optional>
 
+#include "src/api/api-inl.h"
 #include "src/base/small-vector.h"
 #include "src/base/strings.h"
 #include "src/builtins/builtins.h"
@@ -301,12 +302,12 @@ bool JsonParseInternalizer::RecurseAndApply(Handle<JSReceiver> holder,
 
 template <typename Char>
 JsonParser<Char>::JsonParser(Isolate* isolate, Handle<String> source,
-                             std::optional<ScriptOriginOptions> origin_options)
+                             std::optional<ScriptOrigin> origin)
     : isolate_(isolate),
       hash_seed_(HashSeed(isolate)),
       object_constructor_(isolate_->object_function()),
       original_source_(source),
-      script_origin_options_(origin_options) {
+      script_origin_(origin) {
   size_t start = 0;
   size_t length = source->length();
   PtrComprCageBase cage_base(isolate);
@@ -483,8 +484,12 @@ void JsonParser<Char>::ReportUnexpectedToken(
 
   Handle<Script> script(factory->NewScript(original_source_));
   DCHECK_IMPLIES(isolate_->NeedsSourcePositions(), script->has_line_ends());
-  if (script_origin_options_.has_value()) {
-    script->set_origin_options(script_origin_options_.value());
+  if (script_origin_.has_value()) {
+    const ScriptOrigin& origin = script_origin_.value();
+    script->set_origin_options(origin.Options());
+    if (!origin.ResourceName().IsEmpty()) {
+      script->set_name(*Utils::OpenDirectHandle(*origin.ResourceName()));
+    }
   } else {
     DebuggableStackFrameIterator it(isolate_);
     if (!it.done() && it.is_javascript()) {
