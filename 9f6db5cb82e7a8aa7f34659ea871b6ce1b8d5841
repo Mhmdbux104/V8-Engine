@@ -16,6 +16,24 @@
       "message": "NaN  is no defined.",
       "revId": "9f6db5cb82e7a8aa7f34659ea871b6ce1b8d5841",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7f0a0fd_b40d017d",
+        "filename": "src/compiler/backend/riscv/code-generator-riscv.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3279,
+      "author": {
+        "id": 4161775
+      },
+      "writtenOn": "2025-06-26T05:30:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "14b002ed_d828dbf7",
+      "revId": "9f6db5cb82e7a8aa7f34659ea871b6ce1b8d5841",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
