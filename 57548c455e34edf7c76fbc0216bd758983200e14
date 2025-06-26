@@ -16,6 +16,24 @@
       "message": "Although it\u0027s less preferrable to modify V8 Api, I\u0027d rather add `IsEmpty()` to `v8::Maybe` instead of `IsNothing()` here.\nJakob, WDYT?",
       "revId": "57548c455e34edf7c76fbc0216bd758983200e14",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "baa9b4f1_18cb0933",
+        "filename": "src/handles/maybe-handles.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-06-26T12:19:52Z",
+      "side": 1,
+      "message": "SGTM",
+      "parentUuid": "4f297922_821b7e02",
+      "revId": "57548c455e34edf7c76fbc0216bd758983200e14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
