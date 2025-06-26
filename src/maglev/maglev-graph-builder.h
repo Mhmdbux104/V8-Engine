@@ -629,9 +629,8 @@ class MaglevGraphBuilder {
                                        BytecodeOffset(offset),
                                        current_source_position_);
         if (v8_flags.trace_maglev_graph_building) {
-          std::cout << "  " << phi << "  "
-                    << PrintNodeLabel(graph_labeller(), phi) << ": "
-                    << PrintNode(graph_labeller(), phi) << std::endl;
+          std::cout << "  " << phi << "  " << PrintNodeLabel(phi) << ": "
+                    << PrintNode(phi) << std::endl;
         }
       }
     }
@@ -708,9 +707,8 @@ class MaglevGraphBuilder {
     for (Phi* phi : *merge_state.phis()) {
       graph_labeller()->RegisterNode(phi);
       if (v8_flags.trace_maglev_graph_building) {
-        std::cout << "  " << phi << "  "
-                  << PrintNodeLabel(graph_labeller(), phi) << ": "
-                  << PrintNode(graph_labeller(), phi) << std::endl;
+        std::cout << "  " << phi << "  " << PrintNodeLabel(phi) << ": "
+                  << PrintNode(phi) << std::endl;
       }
     }
   }
@@ -990,9 +988,8 @@ class MaglevGraphBuilder {
                                      BytecodeOffset(iterator_.current_offset()),
                                      current_source_position_);
     if (v8_flags.trace_maglev_graph_building) {
-      std::cout << "  " << node << "  "
-                << PrintNodeLabel(graph_labeller(), node) << ": "
-                << PrintNode(graph_labeller(), node) << std::endl;
+      std::cout << "  " << node << "  " << PrintNodeLabel(node) << ": "
+                << PrintNode(node) << std::endl;
     }
 #ifdef DEBUG
     new_nodes_.insert(node);
@@ -1135,9 +1132,8 @@ class MaglevGraphBuilder {
     static_assert(!NodeT::kProperties.can_write());
     if (has_graph_labeller()) graph_labeller()->RegisterNode(node);
     if (v8_flags.trace_maglev_graph_building) {
-      std::cout << "  " << node << "  "
-                << PrintNodeLabel(graph_labeller(), node) << ": "
-                << PrintNode(graph_labeller(), node) << std::endl;
+      std::cout << "  " << node << "  " << PrintNodeLabel(node) << ": "
+                << PrintNode(node) << std::endl;
     }
     return node;
   }
@@ -2011,9 +2007,8 @@ class MaglevGraphBuilder {
       if (v8_flags.trace_maglev_graph_building) {
         bool kSkipTargets = true;
         std::cout << "  " << control_node << "  "
-                  << PrintNodeLabel(graph_labeller(), control_node) << ": "
-                  << PrintNode(graph_labeller(), control_node, kSkipTargets)
-                  << std::endl;
+                  << PrintNodeLabel(control_node) << ": "
+                  << PrintNode(control_node, kSkipTargets) << std::endl;
       }
     }
     return block;
@@ -2420,8 +2415,8 @@ class MaglevGraphBuilder {
       }
       if (v8_flags.trace_maglev_object_tracking) {
         std::cout << "  * Reusing value in virtual object "
-                  << PrintNodeLabel(graph_labeller(), vobject) << "[" << offset
-                  << "]: " << PrintNode(graph_labeller(), value) << std::endl;
+                  << PrintNodeLabel(vobject) << "[" << offset
+                  << "]: " << PrintNode(value) << std::endl;
       }
       return value;
     }
