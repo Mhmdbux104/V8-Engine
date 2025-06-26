@@ -19,6 +19,10 @@
     "label": "//test/benchmarks:v8_benchmarks",
     "type": "script",
   },
+  "bigint": {
+    "label": "//test/bigint:bigint_shell",
+    "type": "script",
+  },
   "bot_default": {
     "label": "//test:v8_bot_default",
     "type": "script",

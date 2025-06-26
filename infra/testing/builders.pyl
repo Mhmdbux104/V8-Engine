@@ -2782,6 +2782,7 @@
     },
     'tests': [
       {'name': 'd8testing_random_gc'},
+      {'name': 'bigint'},
       {
         'name': 'numfuzz',
         'suffix': 'allocation',
@@ -2996,6 +2997,7 @@
       'os': 'Ubuntu-22.04',
     },
     'tests': [
+      {'name': 'bigint'},
       {
         'name': 'numfuzz',
         'suffix': 'allocation',
