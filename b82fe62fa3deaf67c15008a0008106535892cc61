@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "67999481_287a0f9e",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 7295,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-06-26T12:26:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a2a6b6cc_c58ce157",
+      "range": {
+        "startLine": 7293,
+        "startChar": 0,
+        "endLine": 7295,
+        "endChar": 9
+      },
+      "revId": "b82fe62fa3deaf67c15008a0008106535892cc61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "39d21991_b1b68e22",
@@ -54,6 +78,30 @@
       "writtenOn": "2025-06-26T07:38:35Z",
       "side": 1,
       "message": "Not really stop iterating, it depends if we have a diamond and only one side is dead.",
+      "range": {
+        "startLine": 14410,
+        "startChar": 0,
+        "endLine": 14411,
+        "endChar": 67
+      },
+      "revId": "b82fe62fa3deaf67c15008a0008106535892cc61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef48f56b_310b5bb6",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 14411,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-06-26T12:26:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "39d21991_b1b68e22",
       "range": {
         "startLine": 14410,
         "startChar": 0,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac284f0f_9f7ed169",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 16169,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-06-26T12:26:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c6bffe1e_07089846",
+      "range": {
+        "startLine": 16166,
+        "startChar": 0,
+        "endLine": 16169,
+        "endChar": 13
+      },
+      "revId": "b82fe62fa3deaf67c15008a0008106535892cc61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eb6e43c7_f87f2e33",
@@ -100,6 +172,30 @@
       "writtenOn": "2025-06-26T07:38:35Z",
       "side": 1,
       "message": "No need. We can actually add an UNREACHABLE here, to protect against corrupted bytecode values.",
+      "range": {
+        "startLine": 16174,
+        "startChar": 0,
+        "endLine": 16174,
+        "endChar": 30
+      },
+      "revId": "b82fe62fa3deaf67c15008a0008106535892cc61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "efd66e1a_45527e8f",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 16174,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-06-26T12:26:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb6e43c7_f87f2e33",
       "range": {
         "startLine": 16174,
         "startChar": 0,
