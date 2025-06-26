@@ -70,6 +70,30 @@
       },
       "revId": "1de29f339ffaf738500a4a747e207394a60390d2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af8062c8_c8f4b1a0",
+        "filename": "src/json/json-parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 492,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2025-06-26T19:12:00Z",
+      "side": 1,
+      "message": "Ah right, `set_name` expects a `Tagged\u003cObject\u003e`, since you can pass the `allow_empty_handle` parameter to `OpenDirectHandle` I thought that maybe we could make it work with an empty `DirectHandle`, but no. Thanks for checking!",
+      "parentUuid": "17d8ad92_b8583ae8",
+      "range": {
+        "startLine": 490,
+        "startChar": 4,
+        "endLine": 492,
+        "endChar": 5
+      },
+      "revId": "1de29f339ffaf738500a4a747e207394a60390d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
