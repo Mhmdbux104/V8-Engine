@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db4d1487_0226ef74",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-06-26T13:23:30Z",
+      "side": 1,
+      "message": "LGTM with comments",
+      "revId": "9797cf46795c3ff6fc52949d85a9802a8b543f36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9251aec6_291a9ea5",
+        "filename": "src/compiler/backend/arm64/code-generator-arm64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3767,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-06-26T13:23:30Z",
+      "side": 1,
+      "message": "This comment doesn\u0027t seem very clear. Is this a performance note (because the code otherwise is the same as for `AssembleArchBranch` but only when `branch-\u003ehinted \u003d\u003d true`?\n\nNit: As you added the `hinted`: Could we rename this to something like `is_unlikely` or anything else that makes it obvious what `true` encodes?",
+      "range": {
+        "startLine": 3767,
+        "startChar": 5,
+        "endLine": 3767,
+        "endChar": 54
+      },
+      "revId": "9797cf46795c3ff6fc52949d85a9802a8b543f36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5f86ea1_6245ceb1",
+        "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1824,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-06-26T13:23:30Z",
+      "side": 1,
+      "message": "Looking at `FindCompareChain`, is it really guaranteed that the `logic_nodes` vector isn\u0027t empty? The case where it returns `return zone-\u003eNew\u003cCompareChainNode\u003e(node, user_condition.value());` it doesn\u0027t seem to explicitly insert anything into the `nodes` in-out parameter?",
+      "range": {
+        "startLine": 1824,
+        "startChar": 7,
+        "endLine": 1824,
+        "endChar": 26
+      },
+      "revId": "9797cf46795c3ff6fc52949d85a9802a8b543f36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e88180b_ccd99379",
+        "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1829,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-06-26T13:23:30Z",
+      "side": 1,
+      "message": "Nit: \n```suggestion\n  for (CompareChainNode* logic_node : logic_nodes) {\n```\n(or `const CompareChainNode*` if it isn\u0027t too difficult to change the callee to const.)",
+      "range": {
+        "startLine": 1829,
+        "startChar": 7,
+        "endLine": 1829,
+        "endChar": 11
+      },
+      "revId": "9797cf46795c3ff6fc52949d85a9802a8b543f36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f08b1c7c_0abbb620",
+        "filename": "test/unittests/compiler/arm64/turboshaft-instruction-selector-arm64-unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1703,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-06-26T13:23:30Z",
+      "side": 1,
+      "message": "Nit\n```suggestion\nTEST_F(TurboshaftInstructionSelectorTest, ConditionalTraps) {\n```",
+      "range": {
+        "startLine": 1703,
+        "startChar": 42,
+        "endLine": 1703,
+        "endChar": 61
+      },
+      "revId": "9797cf46795c3ff6fc52949d85a9802a8b543f36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8eff6abf_2c44cd09",
+        "filename": "test/unittests/compiler/arm64/turboshaft-instruction-selector-arm64-unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1785,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-06-26T13:23:30Z",
+      "side": 1,
+      "message": "Could we add a test case where we exceed `kMaxCompareChainSize` and check that we don\u0027t emit a conditional trap?",
+      "range": {
+        "startLine": 1785,
+        "startChar": 14,
+        "endLine": 1785,
+        "endChar": 37
+      },
+      "revId": "9797cf46795c3ff6fc52949d85a9802a8b543f36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

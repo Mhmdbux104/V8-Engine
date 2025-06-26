@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d5eda52_9877e89a",
+        "filename": "src/compiler/backend/arm/code-generator-arm.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-06-26T13:23:30Z",
+      "side": 0,
+      "message": "Have you checked which CL added this and what the motivation was behind it?\nMaybe it was some JS workload? Fine for me trying to replace it but we should be careful in case you get any regressions for the CL.",
+      "range": {
+        "startLine": 47,
+        "startChar": 11,
+        "endLine": 47,
+        "endChar": 33
+      },
+      "revId": "bf302462a6f909a4b1ca2574dd135958c3f17839",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
