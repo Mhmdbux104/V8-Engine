@@ -16,6 +16,29 @@
       "message": "LGTM",
       "revId": "258900fb56f40c5aa8467c00677606cda847cfb0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3acd6f3_342c3c6e",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 7305,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-06-26T07:28:07Z",
+      "side": 1,
+      "message": "This call here will post a task that activates the memory reducer when certain conditions are met. \n\nWhy would this be not enough? We should not do GC unconditionally here anyways.",
+      "range": {
+        "startLine": 7305,
+        "startChar": 12,
+        "endLine": 7305,
+        "endChar": 41
+      },
+      "revId": "258900fb56f40c5aa8467c00677606cda847cfb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
