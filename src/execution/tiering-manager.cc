@@ -184,11 +184,17 @@ int InterruptBudgetFor(Isolate* isolate, std::optional<CodeKind> code_kind,
   // Avoid interrupts while we're already tiering.
   if (function->tiering_in_progress()) return INT_MAX / 2;
 
+  auto GetMaglevInlinedBC = [&]() -> uint32_t {
+    auto code = function->code(isolate);
+    if (code->kind() != CodeKind::MAGLEV) return 0;
+    return code->inlined_bytecode_size();
+  };
   const std::optional<CodeKind> existing_request =
       function->GetRequestedOptimizationIfAny(isolate);
   if (existing_request == CodeKind::TURBOFAN_JS ||
       (code_kind.has_value() && code_kind.value() == CodeKind::TURBOFAN_JS)) {
-    return v8_flags.invocation_count_for_osr * bytecode_length;
+    return v8_flags.invocation_count_for_osr *
+           (bytecode_length + GetMaglevInlinedBC());
   }
   if (maglev::IsMaglevOsrEnabled() && existing_request == CodeKind::MAGLEV) {
     return v8_flags.invocation_count_for_maglev_osr * bytecode_length;
@@ -219,7 +225,8 @@ int InterruptBudgetFor(Isolate* isolate, std::optional<CodeKind> code_kind,
     }
     return v8_flags.invocation_count_for_maglev * bytecode_length;
   }
-  return v8_flags.invocation_count_for_turbofan * bytecode_length;
+  return v8_flags.invocation_count_for_turbofan *
+         (bytecode_length + GetMaglevInlinedBC());
 }
 
 }  // namespace
