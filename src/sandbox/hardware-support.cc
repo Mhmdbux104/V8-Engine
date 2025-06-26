@@ -46,25 +46,26 @@ bool SandboxHardwareSupport::IsStrict() {
 void SandboxHardwareSupport::EnableForCurrentThread() {
   if (!IsActive()) return;
 
-  // Per-thread setup is only required if the strict sandboxing mode is used.
-  if (!IsStrict()) return;
-
   // Signal handlers may run without access to any non-default pkeys (for
   // example on older Linux kernels). As such, they must all be registered with
   // SA_ONSTACK and we must have an alternative stack available. Otherwise,
-  // they will immediately segfault as they cannot access the stack (to which
-  // we assign a pkey below). Here we ensure that an alternative stack is
-  // available for the main thread (which is currently the only thread that
-  // uses a stack with a non-default pkey).
+  // they will immediately segfault as they cannot access stack memory.
   // Note: this should happen before we assign a pkey to the stack below in
   // case a signal is ever delivered between these two operations.
   base::OS::EnsureAlternativeSignalStackIsAvailableForCurrentThread();
 
+  // We only need to set a pkey on stack memory in strict sandboxing mode.
+  //
+  // Note: we need an alternative stack in any case as for example Wasm stacks
+  // always use the sandbox extension PKEY and so a signal handler would not
+  // have access to them.
+  if (!IsStrict()) return;
+
   // The current hardware sandboxing prototype still requires full write access
   // to the regular stack in sandboxed mode. To support that, we need to assign
-  // the extension_pkey_ to it here. For now, only the main thread should ever
-  // execute sandboxed code, but in the future we might have to do the same for
-  // other thread's stacks.
+  // the extension_pkey_ to it here.
+  // Note: this is unsafe and for any production use, we'd probably need to use
+  // untrusted stacks and switch to them during EnterSandbox().
   CHECK(
       base::MemoryProtectionKey::SetKeyForCurrentThreadsStack(extension_pkey_));
 }
