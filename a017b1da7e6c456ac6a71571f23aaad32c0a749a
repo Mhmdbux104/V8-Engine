@@ -34,6 +34,92 @@
       "parentUuid": "7b6fffb5_68807acf",
       "revId": "a017b1da7e6c456ac6a71571f23aaad32c0a749a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9604a6b1_d7fc7c49",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-06-26T10:44:06Z",
+      "side": 1,
+      "message": "LGTM with nits, note that I\u0027m not an owner of `src/codegen` and `src/execution`.",
+      "revId": "a017b1da7e6c456ac6a71571f23aaad32c0a749a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ad9441f_020064c3",
+        "filename": "src/codegen/arm64/instructions-arm64.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-06-26T10:44:06Z",
+      "side": 1,
+      "message": "Do we expect more `MemOp`s in the future? If yes, we should probably just put the value into the enum class and `static_cast` to int to extract the corresponding encoding (and add a comment to the enum class what the underlying value encodes).\n\nThis way, extending the `enum class` will be easier and requires less updates to the code. (Also we already have the magic values in multiple places, it\u0027s certainly nicer if they are only defined once.)",
+      "range": {
+        "startLine": 406,
+        "startChar": 17,
+        "endLine": 406,
+        "endChar": 49
+      },
+      "revId": "a017b1da7e6c456ac6a71571f23aaad32c0a749a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c705b07_debd0068",
+        "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1127,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-06-26T10:44:06Z",
+      "side": 1,
+      "message": "Nit: `memset_op`? Let\u0027s not shadow the C function, that might be a bit confusing.",
+      "range": {
+        "startLine": 1127,
+        "startChar": 14,
+        "endLine": 1127,
+        "endChar": 20
+      },
+      "revId": "a017b1da7e6c456ac6a71571f23aaad32c0a749a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc1bd06c_03aa1f32",
+        "filename": "test/cctest/test-assembler-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 16684,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-06-26T10:44:06Z",
+      "side": 1,
+      "message": "Nit: Should we use a different value here to ensure that it doesn\u0027t interfere with the previous set instructions?",
+      "range": {
+        "startLine": 16684,
+        "startChar": 18,
+        "endLine": 16684,
+        "endChar": 20
+      },
+      "revId": "a017b1da7e6c456ac6a71571f23aaad32c0a749a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
