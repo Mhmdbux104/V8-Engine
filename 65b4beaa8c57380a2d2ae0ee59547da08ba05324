@@ -70,6 +70,24 @@
       "parentUuid": "a2f26f14_4c003075",
       "revId": "65b4beaa8c57380a2d2ae0ee59547da08ba05324",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c451c816_621b30ae",
+        "filename": "src/compiler/backend/s390/code-generator-s390.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2641,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2025-06-26T12:28:36Z",
+      "side": 1,
+      "message": "On both ppc and s390 if CAS fails the output will be populated with the memory value that was loaded. If operation is 32 bits (i.e when pointers are compressed) ppc zero extends the output and we do a manual zero extension on s390 by `LoadU32`. Also `atomic-instructions.js` passes on both which shows it is working as expected.\n\nThank you so much for clarifying it.",
+      "parentUuid": "a73b4e6b_345e1038",
+      "revId": "65b4beaa8c57380a2d2ae0ee59547da08ba05324",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
