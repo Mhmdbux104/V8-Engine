@@ -39,6 +39,30 @@
       },
       "revId": "b80989886f0388c34d567c381552d3d2f4f9c80d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "570874d9_c1f67e0f",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 704,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-06-26T08:13:21Z",
+      "side": 1,
+      "message": "AFAICT this should select all pages in the space as evacuation candidates. We don\u0027t have a limit on \"live_bytes\" for --stress-compaction if you mean that. I could have overlooked something, why do you think we would never select anything at the end?",
+      "parentUuid": "5a724650_4da8bde1",
+      "range": {
+        "startLine": 704,
+        "startChar": 6,
+        "endLine": 704,
+        "endChar": 21
+      },
+      "revId": "b80989886f0388c34d567c381552d3d2f4f9c80d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
