@@ -4974,9 +4974,6 @@ void MarkCompactCollector::EvacuatePagesInParallel() {
         ReportAbortedEvacuationCandidateDueToFlags(page, page->Chunk());
       }
     }
-  } else {
-    // There should always be a stack when we are in a fast c call.
-    DCHECK(!heap_->isolate()->InFastCCall());
   }
 
   if (v8_flags.stress_compaction || v8_flags.stress_compaction_random) {
