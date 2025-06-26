@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f33a6a23_d919c15a",
+        "filename": "src/json/json-parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 492,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2025-06-26T18:07:47Z",
+      "side": 1,
+      "message": "Out of curiosity, what happens if instead of checking, you pass an empty handle tu `set_name`?",
+      "range": {
+        "startLine": 490,
+        "startChar": 4,
+        "endLine": 492,
+        "endChar": 5
+      },
+      "revId": "1de29f339ffaf738500a4a747e207394a60390d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
