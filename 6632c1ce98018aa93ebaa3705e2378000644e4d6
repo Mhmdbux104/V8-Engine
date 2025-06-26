@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd96821d_f0032a40",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 443,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-06-26T05:51:52Z",
+      "side": 1,
+      "message": "This is a nice usability improvement and we can land it as-is from my side. \n\nOne suggestion: maybe we can go even further and merge the `MAYBE_` macros entirely with the MaybeHandle-based macros by unifying MaybeHandle/Maybe interfaces. `is_null/IsNothing`, `To/ToHandle`\n\nAlso +ishell who may be interested.",
+      "revId": "6632c1ce98018aa93ebaa3705e2378000644e4d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
