@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22cac831_9a62fb48",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-06-26T06:26:04Z",
+      "side": 1,
+      "message": "Looks good to me.",
+      "revId": "b92e3b55e56e768c6891b026f54ade59612b9d0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34e1111c_430cec4b",
+        "filename": "src/compiler/backend/riscv/code-generator-riscv.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3521,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-06-26T06:26:04Z",
+      "side": 1,
+      "message": "Could you have an on-stack helper for this? Something like TempSimd128RegisterGroup and you can just use it in this file?",
+      "revId": "b92e3b55e56e768c6891b026f54ade59612b9d0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
