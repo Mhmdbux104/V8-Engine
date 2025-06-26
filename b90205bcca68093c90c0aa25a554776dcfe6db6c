@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3bb49122_b6fbdf32",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-06-26T06:40:01Z",
+      "side": 1,
+      "message": "Looks good to me.",
+      "revId": "b90205bcca68093c90c0aa25a554776dcfe6db6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e35ea922_009c22c4",
+        "filename": "src/compiler/backend/riscv/code-generator-riscv.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3292,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-06-26T06:40:01Z",
+      "side": 1,
+      "message": "Are these register aliases really beneficial when you try to look at the code that uses them? I find it really hard to reason about the overlap. I don\u0027t mind renaming registers locally, but I don\u0027t like using multiple names for the same register so much.",
+      "revId": "b90205bcca68093c90c0aa25a554776dcfe6db6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63d8f073_c8391ca4",
+        "filename": "src/compiler/backend/riscv/instruction-selector-riscv64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 462,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-06-26T06:40:01Z",
+      "side": 1,
+      "message": "Why not combine this with the previous line now that you\u0027re at it?",
+      "revId": "b90205bcca68093c90c0aa25a554776dcfe6db6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
