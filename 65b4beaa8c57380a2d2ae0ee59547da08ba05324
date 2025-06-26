@@ -52,6 +52,24 @@
       "parentUuid": "f7a549d7_b9bc46be",
       "revId": "65b4beaa8c57380a2d2ae0ee59547da08ba05324",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a73b4e6b_345e1038",
+        "filename": "src/compiler/backend/s390/code-generator-s390.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2641,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-06-26T08:50:54Z",
+      "side": 1,
+      "message": "The big question is how does `CmpAndSwap` work with respect to the `output` register in the case where the comparison fails and the swap isn\u0027t done.\nAs the output register is the same as the first input register, I assume that in that case the register remains completely unmodified containing the \"expected\" value in full 64 bits?\nThis value is already decompressed. So performing the `AddS64` unconditionally below wouldn\u0027t work, so zeroing out the register before makes sense.\n\nOn ppc the output register seems to be written to in both cases and I assume it\u0027s written with the same \"bitness\" as the memory load it performs, so it will probably always zero out the upper 32 bits? In that case the unconditional decompression (that you seem to be doing already there) is fine.\n\nThere are test cases for this in `test/mjsunit/wasm/shared-everything/atomic-instructions.js`, so this should be covered by tests and if you unconditional decompression works for these tests, it should be fine in all cases. :)",
+      "parentUuid": "a2f26f14_4c003075",
+      "revId": "65b4beaa8c57380a2d2ae0ee59547da08ba05324",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
