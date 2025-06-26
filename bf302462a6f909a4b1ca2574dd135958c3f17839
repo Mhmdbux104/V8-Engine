@@ -22,6 +22,30 @@
       },
       "revId": "bf302462a6f909a4b1ca2574dd135958c3f17839",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bdfe3171_ea26fb9c",
+        "filename": "src/compiler/backend/arm/code-generator-arm.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2025-06-26T14:19:52Z",
+      "side": 0,
+      "message": "I added a year or two ago... it comes up in the builtins ~10 times. I believe some of those are on the slow paths and another one I looked at wasn\u0027t written in a way that is friendly for pattern matching to use conditional_branch.",
+      "parentUuid": "4d5eda52_9877e89a",
+      "range": {
+        "startLine": 47,
+        "startChar": 11,
+        "endLine": 47,
+        "endChar": 33
+      },
+      "revId": "bf302462a6f909a4b1ca2574dd135958c3f17839",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
