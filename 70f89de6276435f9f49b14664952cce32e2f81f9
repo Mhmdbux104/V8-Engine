@@ -16,6 +16,24 @@
       "message": "cbruni@, ishell@, would it be better if we used ScriptOrigin instead? That way we could also correctly attribute the error to the json file instead of the importing html file in https://source.chromium.org/chromium/chromium/src/+/main:third_party/blink/web_tests/external/wpt/html/semantics/scripting-1/the-script-element/json-module/parse-error-location.tentative.html\n\nI have not landed the cr.src change which uses ScriptOriginOptions just yet. https://chromium-review.googlesource.com/c/chromium/src/+/6656128/7",
       "revId": "70f89de6276435f9f49b14664952cce32e2f81f9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6269392f_5415ac43",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1537152
+      },
+      "writtenOn": "2025-06-26T17:21:19Z",
+      "side": 1,
+      "message": "Marked as unresolved.",
+      "parentUuid": "a7a91c9d_80c58b09",
+      "revId": "70f89de6276435f9f49b14664952cce32e2f81f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
