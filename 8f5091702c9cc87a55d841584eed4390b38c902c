@@ -239,6 +239,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1b7a2d52_d924e92d",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 10918,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2025-06-26T13:03:17Z",
+      "side": 1,
+      "message": "Humm, strange. \nI guess it seems not a Number. when I use like this `CheckType(args[0], NodeType::kAnyHeapObject)`, it passes for that case🧐",
+      "parentUuid": "c220e9c2_96e27454",
+      "range": {
+        "startLine": 10916,
+        "startChar": 0,
+        "endLine": 10918,
+        "endChar": 11
+      },
+      "revId": "8f5091702c9cc87a55d841584eed4390b38c902c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "33eb27ad_c7241fd8",
         "filename": "src/maglev/maglev-graph-builder.cc",
         "patchSetId": 7
