@@ -533,8 +533,8 @@ void PrintBeforeMerge(MaglevGraphLabeller* labeller, ValueNode* current_value,
                       ValueNode* unmerged_value, interpreter::Register reg,
                       KnownNodeAspects* kna) {
   if (!v8_flags.trace_maglev_graph_building) return;
-  std::cout << "  " << reg.ToString() << ": "
-            << PrintNodeLabel(labeller, current_value) << "<";
+  std::cout << "  " << reg.ToString() << ": " << PrintNodeLabel(current_value)
+            << "<";
   if (kna) {
     if (auto cur_info = kna->TryGetInfoFor(current_value)) {
       std::cout << cur_info->type();
@@ -543,7 +543,7 @@ void PrintBeforeMerge(MaglevGraphLabeller* labeller, ValueNode* current_value,
       }
     }
   }
-  std::cout << "> <- " << PrintNodeLabel(labeller, unmerged_value) << "<";
+  std::cout << "> <- " << PrintNodeLabel(unmerged_value) << "<";
   if (kna) {
     if (auto in_info = kna->TryGetInfoFor(unmerged_value)) {
       std::cout << in_info->type();
@@ -557,8 +557,8 @@ void PrintBeforeMerge(MaglevGraphLabeller* labeller, ValueNode* current_value,
 void PrintAfterMerge(MaglevGraphLabeller* labeller, ValueNode* merged_value,
                      KnownNodeAspects* kna) {
   if (!v8_flags.trace_maglev_graph_building) return;
-  std::cout << " => " << PrintNodeLabel(labeller, merged_value) << ": "
-            << PrintNode(labeller, merged_value) << "<";
+  std::cout << " => " << PrintNodeLabel(merged_value) << ": "
+            << PrintNode(merged_value) << "<";
 
   if (kna) {
     if (auto out_info = kna->TryGetInfoFor(merged_value)) {
@@ -607,11 +607,8 @@ void MergePointInterpreterFrameState::MergeVirtualObject(
   DCHECK(unmerged->compatible_for_merge(merged));
 
   if (v8_flags.trace_maglev_graph_building) {
-    std::cout << " - Merging VOS: "
-              << PrintNodeLabel(builder->graph_labeller(), merged)
-              << "(merged) and "
-              << PrintNodeLabel(builder->graph_labeller(), unmerged)
-              << "(unmerged)" << std::endl;
+    std::cout << " - Merging VOS: " << PrintNodeLabel(merged) << "(merged) and "
+              << PrintNodeLabel(unmerged) << "(unmerged)" << std::endl;
   }
 
   auto maybe_result = merged->Merge(

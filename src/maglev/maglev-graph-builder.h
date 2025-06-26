@@ -484,7 +484,84 @@ class MaglevGraphBuilder {
 
   void ProcessMergePointAtExceptionHandlerStart(int offset);
 
+<<<<<<< PATCH SET (43facf Make MaglevGraphLabeler thread_local)
+    MergePointInterpreterFrameState& merge_state = *merge_states_[offset];
+    DCHECK_EQ(merge_state.predecessor_count(), 0);
+
+    // Copy state.
+    current_interpreter_frame_.CopyFrom(*compilation_unit_, merge_state);
+    // Expressions would have to be explicitly preserved across exceptions.
+    // However, at this point we do not know which ones might be used.
+    current_interpreter_frame_.known_node_aspects()
+        ->ClearAvailableExpressions();
+
+    // Merges aren't simple fallthroughs, so we should reset the checkpoint
+    // validity.
+    ResetBuilderCachedState();
+
+    // Register exception phis.
+    if (has_graph_labeller()) {
+      for (Phi* phi : *merge_states_[offset]->phis()) {
+        graph_labeller()->RegisterNode(phi, compilation_unit_,
+                                       BytecodeOffset(offset),
+                                       current_source_position_);
+        if (v8_flags.trace_maglev_graph_building) {
+          std::cout << "  " << phi << "  " << PrintNodeLabel(phi) << ": "
+                    << PrintNode(phi) << std::endl;
+        }
+      }
+    }
+  }
+
+  void ProcessMergePoint(int offset, bool preserve_known_node_aspects) {
+    // First copy the merge state to be the current state.
+    MergePointInterpreterFrameState& merge_state = *merge_states_[offset];
+    current_interpreter_frame_.CopyFrom(*compilation_unit_, merge_state,
+                                        preserve_known_node_aspects, zone());
+
+    ProcessMergePointPredecessors(merge_state, jump_targets_[offset]);
+  }
+||||||| BASE
+    MergePointInterpreterFrameState& merge_state = *merge_states_[offset];
+    DCHECK_EQ(merge_state.predecessor_count(), 0);
+
+    // Copy state.
+    current_interpreter_frame_.CopyFrom(*compilation_unit_, merge_state);
+    // Expressions would have to be explicitly preserved across exceptions.
+    // However, at this point we do not know which ones might be used.
+    current_interpreter_frame_.known_node_aspects()
+        ->ClearAvailableExpressions();
+
+    // Merges aren't simple fallthroughs, so we should reset the checkpoint
+    // validity.
+    ResetBuilderCachedState();
+
+    // Register exception phis.
+    if (has_graph_labeller()) {
+      for (Phi* phi : *merge_states_[offset]->phis()) {
+        graph_labeller()->RegisterNode(phi, compilation_unit_,
+                                       BytecodeOffset(offset),
+                                       current_source_position_);
+        if (v8_flags.trace_maglev_graph_building) {
+          std::cout << "  " << phi << "  "
+                    << PrintNodeLabel(graph_labeller(), phi) << ": "
+                    << PrintNode(graph_labeller(), phi) << std::endl;
+        }
+      }
+    }
+  }
+
+  void ProcessMergePoint(int offset, bool preserve_known_node_aspects) {
+    // First copy the merge state to be the current state.
+    MergePointInterpreterFrameState& merge_state = *merge_states_[offset];
+    current_interpreter_frame_.CopyFrom(*compilation_unit_, merge_state,
+                                        preserve_known_node_aspects, zone());
+
+    ProcessMergePointPredecessors(merge_state, jump_targets_[offset]);
+  }
+=======
   void ProcessMergePoint(int offset, bool preserve_known_node_aspects);
+>>>>>>> BASE      (608f1b [heap] Fix incremental marking scheduling)
 
   // Splits incoming critical edges and labels predecessors.
   void ProcessMergePointPredecessors(
@@ -492,7 +569,34 @@ class MaglevGraphBuilder {
       BasicBlockRef& jump_targets);
 
   void RegisterPhisWithGraphLabeller(
+<<<<<<< PATCH SET (43facf Make MaglevGraphLabeler thread_local)
+      MergePointInterpreterFrameState& merge_state) {
+    if (!has_graph_labeller()) return;
+
+    for (Phi* phi : *merge_state.phis()) {
+      graph_labeller()->RegisterNode(phi);
+      if (v8_flags.trace_maglev_graph_building) {
+        std::cout << "  " << phi << "  " << PrintNodeLabel(phi) << ": "
+                  << PrintNode(phi) << std::endl;
+      }
+    }
+  }
+||||||| BASE
+      MergePointInterpreterFrameState& merge_state) {
+    if (!has_graph_labeller()) return;
+
+    for (Phi* phi : *merge_state.phis()) {
+      graph_labeller()->RegisterNode(phi);
+      if (v8_flags.trace_maglev_graph_building) {
+        std::cout << "  " << phi << "  "
+                  << PrintNodeLabel(graph_labeller(), phi) << ": "
+                  << PrintNode(graph_labeller(), phi) << std::endl;
+      }
+    }
+  }
+=======
       MergePointInterpreterFrameState& merge_state);
+>>>>>>> BASE      (608f1b [heap] Fix incremental marking scheduling)
 
   // Return true if the given offset is a merge point, i.e. there are jumps
   // targetting it.
@@ -530,6 +634,47 @@ class MaglevGraphBuilder {
   INTRINSICS_LIST(DECLARE_VISITOR)
 #undef DECLARE_VISITOR
 
+<<<<<<< PATCH SET (43facf Make MaglevGraphLabeler thread_local)
+  void AddInitializedNodeToGraph(Node* node) {
+    // VirtualObjects should never be add to the Maglev graph.
+    DCHECK(!node->Is<VirtualObject>());
+    node_buffer().push_back(node);
+    node->set_owner(current_block_);
+    if (has_graph_labeller())
+      graph_labeller()->RegisterNode(node, compilation_unit_,
+                                     BytecodeOffset(iterator_.current_offset()),
+                                     current_source_position_);
+    if (v8_flags.trace_maglev_graph_building) {
+      std::cout << "  " << node << "  " << PrintNodeLabel(node) << ": "
+                << PrintNode(node) << std::endl;
+    }
+#ifdef DEBUG
+    new_nodes_.insert(node);
+#endif
+  }
+
+||||||| BASE
+  void AddInitializedNodeToGraph(Node* node) {
+    // VirtualObjects should never be add to the Maglev graph.
+    DCHECK(!node->Is<VirtualObject>());
+    node_buffer().push_back(node);
+    node->set_owner(current_block_);
+    if (has_graph_labeller())
+      graph_labeller()->RegisterNode(node, compilation_unit_,
+                                     BytecodeOffset(iterator_.current_offset()),
+                                     current_source_position_);
+    if (v8_flags.trace_maglev_graph_building) {
+      std::cout << "  " << node << "  "
+                << PrintNodeLabel(graph_labeller(), node) << ": "
+                << PrintNode(graph_labeller(), node) << std::endl;
+    }
+#ifdef DEBUG
+    new_nodes_.insert(node);
+#endif
+  }
+
+=======
+>>>>>>> BASE      (608f1b [heap] Fix incremental marking scheduling)
   // Add a new node with a dynamic set of inputs which are initialized by the
   // `post_create_input_initializer` function before the node is added to the
   // graph.
@@ -543,7 +688,42 @@ class MaglevGraphBuilder {
   template <typename NodeT, typename... Args>
   NodeT* AddNewNode(std::initializer_list<ValueNode*> inputs, Args&&... args);
   template <typename NodeT, typename... Args>
+<<<<<<< PATCH SET (43facf Make MaglevGraphLabeler thread_local)
+  NodeT* CreateNewConstantNode(Args&&... args) const {
+    static_assert(IsConstantNode(Node::opcode_of<NodeT>));
+    NodeT* node = NodeBase::New<NodeT>(zone(), std::forward<Args>(args)...);
+    static_assert(!NodeT::kProperties.can_eager_deopt());
+    static_assert(!NodeT::kProperties.can_lazy_deopt());
+    static_assert(!NodeT::kProperties.can_throw());
+    static_assert(!NodeT::kProperties.can_write());
+    if (has_graph_labeller()) graph_labeller()->RegisterNode(node);
+    if (v8_flags.trace_maglev_graph_building) {
+      std::cout << "  " << node << "  " << PrintNodeLabel(node) << ": "
+                << PrintNode(node) << std::endl;
+    }
+    return node;
+  }
+
+||||||| BASE
+  NodeT* CreateNewConstantNode(Args&&... args) const {
+    static_assert(IsConstantNode(Node::opcode_of<NodeT>));
+    NodeT* node = NodeBase::New<NodeT>(zone(), std::forward<Args>(args)...);
+    static_assert(!NodeT::kProperties.can_eager_deopt());
+    static_assert(!NodeT::kProperties.can_lazy_deopt());
+    static_assert(!NodeT::kProperties.can_throw());
+    static_assert(!NodeT::kProperties.can_write());
+    if (has_graph_labeller()) graph_labeller()->RegisterNode(node);
+    if (v8_flags.trace_maglev_graph_building) {
+      std::cout << "  " << node << "  "
+                << PrintNodeLabel(graph_labeller(), node) << ": "
+                << PrintNode(graph_labeller(), node) << std::endl;
+    }
+    return node;
+  }
+
+=======
   NodeT* CreateNewConstantNode(Args&&... args) const;
+>>>>>>> BASE      (608f1b [heap] Fix incremental marking scheduling)
   template <typename NodeT>
   NodeT* AttachExtraInfoAndAddToGraph(NodeT* node);
   template <typename NodeT>
@@ -989,6 +1169,179 @@ class MaglevGraphBuilder {
     }
   }
 
+<<<<<<< PATCH SET (43facf Make MaglevGraphLabeler thread_local)
+  template <typename NodeT>
+  void SetNodeInputs(NodeT* node, std::initializer_list<ValueNode*> inputs) {
+    // Nodes with zero input count don't have kInputTypes defined.
+    if constexpr (NodeT::kInputCount > 0) {
+      constexpr UseReprHintRecording hint = ShouldRecordUseReprHint<NodeT>();
+      int i = 0;
+      for (ValueNode* input : inputs) {
+        DCHECK_NOT_NULL(input);
+        node->set_input(i, ConvertInputTo<hint>(input, NodeT::kInputTypes[i]));
+        i++;
+      }
+    }
+  }
+
+  void FlushNodesToBlock() {
+    ZoneVector<Node*>& nodes = current_block_->nodes();
+    size_t old_size = nodes.size();
+    nodes.resize(old_size + node_buffer().size());
+    std::copy(node_buffer().begin(), node_buffer().end(),
+              nodes.begin() + old_size);
+    node_buffer().clear();
+  }
+
+  template <typename ControlNodeT, typename... Args>
+  BasicBlock* FinishBlock(std::initializer_list<ValueNode*> control_inputs,
+                          Args&&... args) {
+    ControlNodeT* control_node = NodeBase::New<ControlNodeT>(
+        zone(), control_inputs.size(), std::forward<Args>(args)...);
+    SetNodeInputs(control_node, control_inputs);
+    AttachEagerDeoptInfo(control_node);
+    AttachDeoptCheckpoint(control_node);
+    static_assert(!ControlNodeT::kProperties.can_lazy_deopt());
+    static_assert(!ControlNodeT::kProperties.can_throw());
+    static_assert(!ControlNodeT::kProperties.can_write());
+    control_node->set_owner(current_block_);
+    current_block_->set_control_node(control_node);
+    // Clear unobserved context slot stores when there is any controlflow.
+    // TODO(olivf): More precision could be achieved by tracking dominating
+    // stores within known_node_aspects. For this we could use a stack of
+    // stores, which we push on split and pop on merge.
+    unobserved_context_slot_stores_.clear();
+
+    // TODO(olivf): Support allocation folding across control flow.
+    ClearCurrentAllocationBlock();
+
+    BasicBlock* block = current_block_;
+    FlushNodesToBlock();
+    current_block_ = nullptr;
+
+    graph()->Add(block);
+    if (has_graph_labeller()) {
+      graph_labeller()->RegisterNode(control_node, compilation_unit_,
+                                     BytecodeOffset(iterator_.current_offset()),
+                                     current_source_position_);
+      if (v8_flags.trace_maglev_graph_building) {
+        bool kSkipTargets = true;
+        std::cout << "  " << control_node << "  "
+                  << PrintNodeLabel(control_node) << ": "
+                  << PrintNode(control_node, kSkipTargets) << std::endl;
+      }
+    }
+    return block;
+  }
+
+  void StartFallthroughBlock(int next_block_offset, BasicBlock* predecessor) {
+    // Start a new block for the fallthrough path, unless it's a merge point, in
+    // which case we merge our state into it. That merge-point could also be a
+    // loop header, in which case the merge state might not exist yet (if the
+    // only predecessors are this path and the JumpLoop).
+    DCHECK_NULL(current_block_);
+
+    if (predecessor_count(next_block_offset) == 1) {
+      if (v8_flags.trace_maglev_graph_building) {
+        std::cout << "== New block (single fallthrough) at "
+                  << *compilation_unit_->shared_function_info().object()
+                  << "==" << std::endl;
+        PrintVirtualObjects();
+      }
+      StartNewBlock(next_block_offset, predecessor);
+    } else {
+      MergeIntoFrameState(predecessor, next_block_offset);
+    }
+  }
+
+||||||| BASE
+  template <typename NodeT>
+  void SetNodeInputs(NodeT* node, std::initializer_list<ValueNode*> inputs) {
+    // Nodes with zero input count don't have kInputTypes defined.
+    if constexpr (NodeT::kInputCount > 0) {
+      constexpr UseReprHintRecording hint = ShouldRecordUseReprHint<NodeT>();
+      int i = 0;
+      for (ValueNode* input : inputs) {
+        DCHECK_NOT_NULL(input);
+        node->set_input(i, ConvertInputTo<hint>(input, NodeT::kInputTypes[i]));
+        i++;
+      }
+    }
+  }
+
+  void FlushNodesToBlock() {
+    ZoneVector<Node*>& nodes = current_block_->nodes();
+    size_t old_size = nodes.size();
+    nodes.resize(old_size + node_buffer().size());
+    std::copy(node_buffer().begin(), node_buffer().end(),
+              nodes.begin() + old_size);
+    node_buffer().clear();
+  }
+
+  template <typename ControlNodeT, typename... Args>
+  BasicBlock* FinishBlock(std::initializer_list<ValueNode*> control_inputs,
+                          Args&&... args) {
+    ControlNodeT* control_node = NodeBase::New<ControlNodeT>(
+        zone(), control_inputs.size(), std::forward<Args>(args)...);
+    SetNodeInputs(control_node, control_inputs);
+    AttachEagerDeoptInfo(control_node);
+    AttachDeoptCheckpoint(control_node);
+    static_assert(!ControlNodeT::kProperties.can_lazy_deopt());
+    static_assert(!ControlNodeT::kProperties.can_throw());
+    static_assert(!ControlNodeT::kProperties.can_write());
+    control_node->set_owner(current_block_);
+    current_block_->set_control_node(control_node);
+    // Clear unobserved context slot stores when there is any controlflow.
+    // TODO(olivf): More precision could be achieved by tracking dominating
+    // stores within known_node_aspects. For this we could use a stack of
+    // stores, which we push on split and pop on merge.
+    unobserved_context_slot_stores_.clear();
+
+    // TODO(olivf): Support allocation folding across control flow.
+    ClearCurrentAllocationBlock();
+
+    BasicBlock* block = current_block_;
+    FlushNodesToBlock();
+    current_block_ = nullptr;
+
+    graph()->Add(block);
+    if (has_graph_labeller()) {
+      graph_labeller()->RegisterNode(control_node, compilation_unit_,
+                                     BytecodeOffset(iterator_.current_offset()),
+                                     current_source_position_);
+      if (v8_flags.trace_maglev_graph_building) {
+        bool kSkipTargets = true;
+        std::cout << "  " << control_node << "  "
+                  << PrintNodeLabel(graph_labeller(), control_node) << ": "
+                  << PrintNode(graph_labeller(), control_node, kSkipTargets)
+                  << std::endl;
+      }
+    }
+    return block;
+  }
+
+  void StartFallthroughBlock(int next_block_offset, BasicBlock* predecessor) {
+    // Start a new block for the fallthrough path, unless it's a merge point, in
+    // which case we merge our state into it. That merge-point could also be a
+    // loop header, in which case the merge state might not exist yet (if the
+    // only predecessors are this path and the JumpLoop).
+    DCHECK_NULL(current_block_);
+
+    if (predecessor_count(next_block_offset) == 1) {
+      if (v8_flags.trace_maglev_graph_building) {
+        std::cout << "== New block (single fallthrough) at "
+                  << *compilation_unit_->shared_function_info().object()
+                  << "==" << std::endl;
+        PrintVirtualObjects();
+      }
+      StartNewBlock(next_block_offset, predecessor);
+    } else {
+      MergeIntoFrameState(predecessor, next_block_offset);
+    }
+  }
+
+=======
+>>>>>>> BASE      (608f1b [heap] Fix incremental marking scheduling)
   ValueNode* GetValueOrUndefined(ValueNode* maybe_value) {
     if (maybe_value == nullptr) {
       return GetRootConstant(RootIndex::kUndefinedValue);
@@ -1352,7 +1705,63 @@ class MaglevGraphBuilder {
                                             int offset);
   template <typename Instruction = LoadTaggedField, typename... Args>
   ValueNode* BuildLoadTaggedField(ValueNode* object, uint32_t offset,
+<<<<<<< PATCH SET (43facf Make MaglevGraphLabeler thread_local)
+                                  Args&&... args) {
+    if (offset != HeapObject::kMapOffset &&
+        CanTrackObjectChanges(object, TrackObjectMode::kLoad)) {
+      VirtualObject* vobject =
+          GetObjectFromAllocation(object->Cast<InlinedAllocation>());
+      ValueNode* value;
+      CHECK_NE(vobject->type(), VirtualObject::kHeapNumber);
+      if (vobject->type() == VirtualObject::kDefault) {
+        value = vobject->get(offset);
+      } else {
+        DCHECK_EQ(vobject->type(), VirtualObject::kFixedDoubleArray);
+        // The only offset we're allowed to read from the a FixedDoubleArray as
+        // tagged field is the length.
+        CHECK_EQ(offset, offsetof(FixedDoubleArray, length_));
+        value = GetInt32Constant(vobject->double_elements_length());
+      }
+      if (v8_flags.trace_maglev_object_tracking) {
+        std::cout << "  * Reusing value in virtual object "
+                  << PrintNodeLabel(vobject) << "[" << offset
+                  << "]: " << PrintNode(value) << std::endl;
+      }
+      return value;
+    }
+    return AddNewNode<Instruction>({object}, offset,
+                                   std::forward<Args>(args)...);
+  }
+||||||| BASE
+                                  Args&&... args) {
+    if (offset != HeapObject::kMapOffset &&
+        CanTrackObjectChanges(object, TrackObjectMode::kLoad)) {
+      VirtualObject* vobject =
+          GetObjectFromAllocation(object->Cast<InlinedAllocation>());
+      ValueNode* value;
+      CHECK_NE(vobject->type(), VirtualObject::kHeapNumber);
+      if (vobject->type() == VirtualObject::kDefault) {
+        value = vobject->get(offset);
+      } else {
+        DCHECK_EQ(vobject->type(), VirtualObject::kFixedDoubleArray);
+        // The only offset we're allowed to read from the a FixedDoubleArray as
+        // tagged field is the length.
+        CHECK_EQ(offset, offsetof(FixedDoubleArray, length_));
+        value = GetInt32Constant(vobject->double_elements_length());
+      }
+      if (v8_flags.trace_maglev_object_tracking) {
+        std::cout << "  * Reusing value in virtual object "
+                  << PrintNodeLabel(graph_labeller(), vobject) << "[" << offset
+                  << "]: " << PrintNode(graph_labeller(), value) << std::endl;
+      }
+      return value;
+    }
+    return AddNewNode<Instruction>({object}, offset,
+                                   std::forward<Args>(args)...);
+  }
+=======
                                   Args&&... args);
+>>>>>>> BASE      (608f1b [heap] Fix incremental marking scheduling)
 
   Node* BuildStoreTaggedField(ValueNode* object, ValueNode* value, int offset,
                               StoreTaggedMode store_mode);
