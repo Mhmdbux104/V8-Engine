@@ -70,6 +70,24 @@
       "parentUuid": "5c620ebf_618dde84",
       "revId": "57548c455e34edf7c76fbc0216bd758983200e14",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "737e200a_7d24ccec",
+        "filename": "src/handles/maybe-handles.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1526357
+      },
+      "writtenOn": "2025-06-26T15:16:34Z",
+      "side": 1,
+      "message": "Alright, I\u0027ll add IsEmpty to the three Maybe classes.",
+      "parentUuid": "3440c1d3_e9789b6e",
+      "revId": "57548c455e34edf7c76fbc0216bd758983200e14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
