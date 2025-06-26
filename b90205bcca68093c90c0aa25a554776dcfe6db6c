@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "31942667_3ae2586f",
+        "filename": "src/compiler/backend/riscv/code-generator-riscv.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3292,
+      "author": {
+        "id": 4161775
+      },
+      "writtenOn": "2025-06-26T07:38:14Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "d3944b29_907cfed2",
+      "revId": "b90205bcca68093c90c0aa25a554776dcfe6db6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "63d8f073_c8391ca4",
