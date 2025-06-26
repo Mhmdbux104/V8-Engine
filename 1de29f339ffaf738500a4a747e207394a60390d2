@@ -22,6 +22,30 @@
       },
       "revId": "1de29f339ffaf738500a4a747e207394a60390d2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23c127cf_c29aab9d",
+        "filename": "src/json/json-parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 492,
+      "author": {
+        "id": 1537152
+      },
+      "writtenOn": "2025-06-26T18:32:58Z",
+      "side": 1,
+      "message": "`set_name` expects a `Tagged\u003cObject\u003e value` so if we try to pass an empty handle to OpenDirectHandle then we will crash. Did i understand your question correctly?\n\n`Debug check failed: allow_empty_handle || !i::ValueHelper::IsEmpty(that).`",
+      "parentUuid": "f33a6a23_d919c15a",
+      "range": {
+        "startLine": 490,
+        "startChar": 4,
+        "endLine": 492,
+        "endChar": 5
+      },
+      "revId": "1de29f339ffaf738500a4a747e207394a60390d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
