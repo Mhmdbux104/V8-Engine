@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "224654ea_d08783fc",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-06-26T09:29:33Z",
+      "side": 1,
+      "message": "Can we use `{}` here to make it call a default constructor of an underlying thing? It would be great if we could avoid exposing internal things in the public Api headers.",
+      "range": {
+        "startLine": 237,
+        "startChar": 37,
+        "endLine": 237,
+        "endChar": 57
+      },
+      "revId": "6632c1ce98018aa93ebaa3705e2378000644e4d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fd96821d_f0032a40",
         "filename": "src/execution/isolate.h",
         "patchSetId": 4
