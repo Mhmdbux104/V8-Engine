@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac68a113_0ee200cf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4161775
+      },
+      "writtenOn": "2025-06-26T08:29:31Z",
+      "side": 1,
+      "message": "Thanks. I will try to fix that in the not so far future.",
+      "parentUuid": "1551d016_947ff22d",
+      "revId": "0a8504b815a58c978a94c5ba0f80d8b9da39d8dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "82d83b9a_53d67c55",
@@ -48,6 +66,24 @@
       "writtenOn": "2025-06-25T20:37:59Z",
       "side": 1,
       "message": "Should use snake_case. Same issue for the other compressed parts.",
+      "revId": "0a8504b815a58c978a94c5ba0f80d8b9da39d8dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a565d14_b6361549",
+        "filename": "src/compiler/backend/riscv/code-generator-riscv.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3670,
+      "author": {
+        "id": 4161775
+      },
+      "writtenOn": "2025-06-26T08:29:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "82d83b9a_53d67c55",
       "revId": "0a8504b815a58c978a94c5ba0f80d8b9da39d8dd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -69,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "784235eb_4a7071b9",
+        "filename": "src/compiler/backend/riscv/instruction-selector-riscv.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1421,
+      "author": {
+        "id": 4161775
+      },
+      "writtenOn": "2025-06-26T08:29:31Z",
+      "side": 1,
+      "message": "I wanted to make the move as direct as possible. Eventually all calls to `TempFpRegister` should go away anyway.",
+      "parentUuid": "b18fbac8_752b5f73",
+      "revId": "0a8504b815a58c978a94c5ba0f80d8b9da39d8dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b96797a3_acebe8f4",
@@ -82,6 +136,24 @@
       "writtenOn": "2025-06-25T20:37:59Z",
       "side": 1,
       "message": "So it\u0027s going to be okay to use these specific vector registers as temps as long as they are allocatable?",
+      "revId": "0a8504b815a58c978a94c5ba0f80d8b9da39d8dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50e350a6_a5cfc26e",
+        "filename": "src/compiler/backend/riscv/instruction-selector-riscv.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1444,
+      "author": {
+        "id": 4161775
+      },
+      "writtenOn": "2025-06-26T08:29:31Z",
+      "side": 1,
+      "message": "I believe so, but I want to clean this up anyway. For now I\u0027m moving without changes to make it easier to review.",
+      "parentUuid": "b96797a3_acebe8f4",
       "revId": "0a8504b815a58c978a94c5ba0f80d8b9da39d8dd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
