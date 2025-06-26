@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "ba9a9baf_61ccdae3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1464828
+      },
+      "writtenOn": "2025-06-26T01:15:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c1d8f17b_b44f9edc",
+      "revId": "f1371c339897af471a95d0161ac33f9fc72af585",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "ffa169eb_6246c315",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 6
@@ -82,6 +100,24 @@
       "writtenOn": "2025-06-25T17:07:52Z",
       "side": 1,
       "message": "Is the same needed in code-generator-riscv.cc (before the `__ AddWord(i.OutputRegister(), i.OutputRegister(), kPtrComprCageBaseRegister)` in the `kAtomicExchangeWithWriteBarrier` section)?",
+      "revId": "f1371c339897af471a95d0161ac33f9fc72af585",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "042ba40e_2aa7d792",
+        "filename": "src/wasm/baseline/riscv/liftoff-assembler-riscv64-inl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 925,
+      "author": {
+        "id": 1464828
+      },
+      "writtenOn": "2025-06-26T01:15:59Z",
+      "side": 1,
+      "message": "src/compiler/backend/riscv/code-generator-riscv.cc:2429 done the same.",
+      "parentUuid": "5806713a_de6e8682",
       "revId": "f1371c339897af471a95d0161ac33f9fc72af585",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
