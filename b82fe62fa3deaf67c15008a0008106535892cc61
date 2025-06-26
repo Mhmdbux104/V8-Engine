@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0deefd33_8e508a43",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-06-26T07:38:35Z",
+      "side": 1,
+      "message": "Nice! LGTM % some nits...",
+      "revId": "b82fe62fa3deaf67c15008a0008106535892cc61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2a6b6cc_c58ce157",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 7295,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-06-26T07:38:35Z",
+      "side": 1,
+      "message": "Le\u0027s remove the boolean and duplicate the `sub_graph.Goto(\u0026*done);`. It is much easier to read:\n\n```\nif (is_any_store) {\n  sub_graph.set(*ret_val, result.value());\n  sub_graph.Goto(\u0026*done);\n} else if (continuation) {\n  // polymorphic call\n  SetAccumulator(result.value());\n  if (!BuildContinuationForPolymorphicPropertyLoad(*continuation).IsDoneWithAbort()) {\n     sub_graph.set(*ret_val,\n            current_interpreter_frame_.get(\n            interpreter::Register::virtual_accumulator()));\n     sub_graph.Goto(\u0026*done);\n  }\n} else {\n  // Normal load\n  sub_graph.Goto(\u0026*done);\n}\n```",
+      "range": {
+        "startLine": 7293,
+        "startChar": 0,
+        "endLine": 7295,
+        "endChar": 9
+      },
+      "revId": "b82fe62fa3deaf67c15008a0008106535892cc61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39d21991_b1b68e22",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 14411,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-06-26T07:38:35Z",
+      "side": 1,
+      "message": "Not really stop iterating, it depends if we have a diamond and only one side is dead.",
+      "range": {
+        "startLine": 14410,
+        "startChar": 0,
+        "endLine": 14411,
+        "endChar": 67
+      },
+      "revId": "b82fe62fa3deaf67c15008a0008106535892cc61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6bffe1e_07089846",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 16169,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-06-26T07:38:35Z",
+      "side": 1,
+      "message": "Just return `Visit#Name()`",
+      "range": {
+        "startLine": 16166,
+        "startChar": 0,
+        "endLine": 16169,
+        "endChar": 13
+      },
+      "revId": "b82fe62fa3deaf67c15008a0008106535892cc61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb6e43c7_f87f2e33",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 16174,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-06-26T07:38:35Z",
+      "side": 1,
+      "message": "No need. We can actually add an UNREACHABLE here, to protect against corrupted bytecode values.",
+      "range": {
+        "startLine": 16174,
+        "startChar": 0,
+        "endLine": 16174,
+        "endChar": 30
+      },
+      "revId": "b82fe62fa3deaf67c15008a0008106535892cc61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
