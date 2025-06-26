@@ -9,6 +9,7 @@ group("gn_all") {
 
   data_deps = [
     "benchmarks:v8_benchmarks",
+    "bigint:bigint_shell",
     "filecheck:v8_filecheck",
     "fuzzer:v8_fuzzer",
     "intl:v8_intl",
@@ -20,7 +21,6 @@ group("gn_all") {
   ]
 
   deps = [
-    "bigint:bigint_shell",
     "inspector:inspector-test",
     "mkgrokdump:mkgrokdump",
   ]

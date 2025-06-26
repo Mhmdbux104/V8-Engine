@@ -4,6 +4,11 @@
 
 import("../../gni/v8.gni")
 
+group("bigint") {
+  testonly = true
+  data_deps = [ ":bigint_shell" ]
+}
+
 v8_executable("bigint_shell") {
   testonly = true
 
