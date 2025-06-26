@@ -253,7 +253,7 @@ Maybe<DurationRecord> ToPartialDuration(
   // 1. If Type(temporalDurationLike) is not Object, then
   if (!IsJSReceiver(*temporal_duration_like_obj)) {
     // a. Throw a TypeError exception.
-    THROW_NEW_ERROR(isolate, NEW_TEMPORAL_RANGE_ERROR(
+    THROW_NEW_ERROR(isolate, NEW_TEMPORAL_TYPE_ERROR(
                                  "Duration argument must be an object."));
   }
   DirectHandle<JSReceiver> temporal_duration_like =
