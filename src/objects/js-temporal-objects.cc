@@ -1039,7 +1039,7 @@ Maybe<temporal_rs::DifferenceSettings> GetDifferenceSettingsWithoutChecks(
   // "smallestUnit", unitGroup, fallbackSmallestUnit).
   std::optional<Unit> smallest_unit;
   MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
-      isolate, largest_unit,
+      isolate, smallest_unit,
       GetTemporalUnit(isolate, options,
                       isolate->factory()->smallestUnit_string(), unit_group,
                       fallback_smallest_unit,
@@ -1334,26 +1334,50 @@ temporal_rs::PartialDateTime GetDateTimeRecord(
 // Helper for ToTemporalPartialDurationRecord
 // Maybe<std::optional> since the Maybe handles errors and the optional handles
 // missing fields
-Maybe<std::optional<int64_t>> GetSingleDurationField(
+Maybe<std::optional<double>> GetSingleDurationField(
     Isolate* isolate, DirectHandle<JSReceiver> duration_like,
     DirectHandle<String> field_name) {
   DirectHandle<Object> val;
   //  Let val be ? Get(temporalDurationLike, fieldName).
-  ASSIGN_RETURN_ON_EXCEPTION_VALUE(
-      isolate, val, JSReceiver::GetProperty(isolate, duration_like, field_name),
-      Nothing<std::optional<int64_t>>());
+  ASSIGN_RETURN_ON_EXCEPTION(
+      isolate, val,
+      JSReceiver::GetProperty(isolate, duration_like, field_name));
   // c. If val is not undefined, then
   if (IsUndefined(*val)) {
-    return Just((std::optional<int64_t>)std::nullopt);
+    return Just((std::optional<double>)std::nullopt);
   } else {
     double field;
     // 5. If val is not undefined, set result.[[val]] to
     // ?ToIntegerIfIntegral(val).
-    MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
-        isolate, field, temporal::ToIntegerIfIntegral(isolate, val),
-        Nothing<std::optional<int64_t>>());
+    MAYBE_ASSIGN_RETURN_ON_EXCEPTION(
+        isolate, field, temporal::ToIntegerIfIntegral(isolate, val));
 
-    return Just(std::optional(static_cast<int64_t>(field)));
+    return Just(std::optional(field));
+  }
+}
+
+// GetSingleDurationField, but also casts into an integer, erroring if out of
+// range.
+//
+// Can be removed once https://github.com/boa-dev/temporal/issues/189 has been
+// fixed.
+Maybe<std::optional<int64_t>> GetSingleDurationFieldInteger(
+    Isolate* isolate, DirectHandle<JSReceiver> duration_like,
+    DirectHandle<String> field_name) {
+  std::optional<double> ret_opt;
+  ASSIGN_RETURN_ON_EXCEPTION(
+      isolate, ret_opt,
+      GetSingleDurationField(isolate, duration_like, field_name));
+  if (ret_opt.has_value()) {
+    double ret = ret_opt.value();
+    if (ret > static_cast<double>(std::numeric_limits<int64_t>::max()) ||
+        ret < static_cast<double>(std::numeric_limits<int64_t>::min())) {
+      THROW_NEW_ERROR(isolate,
+                      NEW_TEMPORAL_RANGE_ERROR("Duration field out of range."));
+    }
+    return Just(std::optional(static_cast<int64_t>(ret)));
+  } else {
+    return Just((std::optional<int64_t>)std::nullopt);
   }
 }
 
@@ -1465,64 +1489,69 @@ Maybe<temporal_rs::PartialDuration> ToTemporalPartialDurationRecord(
 
   MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
       isolate, result.days,
-      temporal::GetSingleDurationField(isolate, duration_like,
-                                       factory->days_string()),
+      temporal::GetSingleDurationFieldInteger(isolate, duration_like,
+                                              factory->days_string()),
       Nothing<temporal_rs::PartialDuration>());
   MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
       isolate, result.hours,
-      temporal::GetSingleDurationField(isolate, duration_like,
-                                       factory->hours_string()),
+      temporal::GetSingleDurationFieldInteger(isolate, duration_like,
+                                              factory->hours_string()),
       Nothing<temporal_rs::PartialDuration>());
-  std::optional<int64_t> us;
   MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
-      isolate, us,
+      isolate, result.microseconds,
       temporal::GetSingleDurationField(isolate, duration_like,
                                        factory->microseconds_string()),
       Nothing<temporal_rs::PartialDuration>());
-  if (us.has_value()) {
-    // This will improve after https://github.com/boa-dev/temporal/issues/189
-    result.microseconds = static_cast<double>(us.value());
-  }
   MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
       isolate, result.milliseconds,
-      temporal::GetSingleDurationField(isolate, duration_like,
-                                       factory->milliseconds_string()),
+      temporal::GetSingleDurationFieldInteger(isolate, duration_like,
+                                              factory->milliseconds_string()),
       Nothing<temporal_rs::PartialDuration>());
   MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
       isolate, result.minutes,
-      temporal::GetSingleDurationField(isolate, duration_like,
-                                       factory->minutes_string()),
+      temporal::GetSingleDurationFieldInteger(isolate, duration_like,
+                                              factory->minutes_string()),
       Nothing<temporal_rs::PartialDuration>());
   MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
       isolate, result.months,
-      temporal::GetSingleDurationField(isolate, duration_like,
-                                       factory->months_string()),
+      temporal::GetSingleDurationFieldInteger(isolate, duration_like,
+                                              factory->months_string()),
       Nothing<temporal_rs::PartialDuration>());
-  std::optional<int64_t> ns;
   MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
-      isolate, ns,
+      isolate, result.nanoseconds,
       temporal::GetSingleDurationField(isolate, duration_like,
                                        factory->nanoseconds_string()),
       Nothing<temporal_rs::PartialDuration>());
-  if (ns.has_value()) {
-    // This will improve after https://github.com/boa-dev/temporal/issues/189
-    result.microseconds = static_cast<double>(ns.value());
-  }
+
   MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
       isolate, result.seconds,
-      temporal::GetSingleDurationField(isolate, duration_like,
-                                       factory->seconds_string()),
+      temporal::GetSingleDurationFieldInteger(isolate, duration_like,
+                                              factory->seconds_string()),
       Nothing<temporal_rs::PartialDuration>());
   MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
       isolate, result.weeks,
-      temporal::GetSingleDurationField(isolate, duration_like,
-                                       factory->weeks_string()),
+      temporal::GetSingleDurationFieldInteger(isolate, duration_like,
+                                              factory->weeks_string()),
       Nothing<temporal_rs::PartialDuration>());
   MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
       isolate, result.years,
-      temporal::GetSingleDurationField(isolate, duration_like,
-                                       factory->years_string()),
+      temporal::GetSingleDurationFieldInteger(isolate, duration_like,
+                                              factory->years_string()),
       Nothing<temporal_rs::PartialDuration>());
+
+  // 24. If years is undefined, and months is undefined, and weeks is undefined,
+  // and days is undefined, and hours is undefined, and minutes is undefined,
+  // and seconds is undefined, and milliseconds is undefined, and microseconds
+  // is undefined, and nanoseconds is undefined, throw a TypeError exception.
+
+  if (!result.years.has_value() && !result.months.has_value() &&
+      !result.weeks.has_value() && !result.days.has_value() &&
+      !result.hours.has_value() && !result.minutes.has_value() &&
+      !result.seconds.has_value() && !result.milliseconds.has_value() &&
+      !result.microseconds.has_value() && !result.nanoseconds.has_value()) {
+    THROW_NEW_ERROR(isolate, NEW_TEMPORAL_TYPE_ERROR(
+                                 "Did not provide any valid Duration fields."));
+  }
 
   return Just(result);
 }
@@ -2198,6 +2227,13 @@ MaybeDirectHandle<JSTemporalInstant> ToTemporalInstant(
   if (IsJSTemporalInstant(*item)) {
     auto instant = Cast<JSTemporalInstant>(item);
     auto ns = instant->instant()->raw()->epoch_nanoseconds();
+    // i. Return !CreateTemporalInstant(item.[[EpochNanoseconds]]).
+    return ConstructRustWrappingType<JSTemporalInstant>(
+        isolate, temporal_rs::Instant::try_new(ns));
+    // ... or  [[InitializedTemporalZonedDateTime]] internal slot
+  } else if (IsJSTemporalZonedDateTime(*item)) {
+    auto zdt = Cast<JSTemporalZonedDateTime>(item);
+    auto ns = zdt->zoned_date_time()->raw()->epoch_nanoseconds();
     // i. Return !CreateTemporalInstant(item.[[EpochNanoseconds]]).
     return ConstructRustWrappingType<JSTemporalInstant>(
         isolate, temporal_rs::Instant::try_new(ns));
@@ -5849,16 +5885,20 @@ MaybeDirectHandle<JSTemporalZonedDateTime> JSTemporalZonedDateTime::Constructor(
 
   // 8. If calendar is undefined, set calendar to "iso8601".
   temporal_rs::AnyCalendarKind calendar = temporal_rs::AnyCalendarKind::Iso;
-  // 9. If calendar is not a String, throw a TypeError exception.
-  if (!IsString(*calendar_like)) {
-    THROW_NEW_ERROR(isolate, NEW_TEMPORAL_RANGE_ERROR(kCalendarMustBeString));
-  }
 
-  // 10. Set calendar to ? CanonicalizeCalendar(calendar).
-  MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
-      isolate, calendar,
-      temporal::CanonicalizeCalendar(isolate, Cast<String>(calendar_like)),
-      kNullMaybeHandle);
+  // We pre-parsed "iso8601" so we can do steps 9 and 10 in a branch
+  if (!IsUndefined(*calendar_like)) {
+    // 9. If calendar is not a String, throw a TypeError exception.
+    if (!IsString(*calendar_like)) {
+      THROW_NEW_ERROR(isolate, NEW_TEMPORAL_RANGE_ERROR(kCalendarMustBeString));
+    }
+
+    // 10. Set calendar to ? CanonicalizeCalendar(calendar).
+    MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
+        isolate, calendar,
+        temporal::CanonicalizeCalendar(isolate, Cast<String>(calendar_like)),
+        kNullMaybeHandle);
+  }
 
   // 11. Return ? CreateTemporalZonedDateTime(epochNanoseconds, timeZone,
   // calendar, NewTarget).
@@ -6534,19 +6574,26 @@ MaybeDirectHandle<JSTemporalInstant> JSTemporalInstant::FromEpochMilliseconds(
   double ms = Object::NumberValue(*number);
 
   // 2. Set epochMilliseconds to ?NumberToBigInt(epochMilliseconds).
-  // 3. Let epochNanoseconds be epochMilliseconds × ℤ(10**6).
-  // 4. If IsValidEpochNanoseconds(epochNanoseconds) is false, throw a
-  // RangeError exception.
   //
-  // These checks are handled by Rust, we just need to make sure we can safely
-  // convert to an int64_t NumberToBigInt also throws a RangeError.
+  // Instead of allocating a BigInt, we perform the necessary check from
+  // NumberToBigInt and cast:
+  //
+  // (NumberToBigInt) 1. If number is not an integral Number, throw a RangeError
+  // exception.
   if (!std::isfinite(ms) ||
       ms < static_cast<double>(std::numeric_limits<int64_t>::min()) ||
-      ms > static_cast<double>(std::numeric_limits<int64_t>::max())) {
+      ms > static_cast<double>(std::numeric_limits<int64_t>::max()) ||
+      nearbyint(ms) != ms) {
     THROW_NEW_ERROR(isolate,
                     NEW_TEMPORAL_RANGE_ERROR("Expected finite integer."));
   }
   auto ms_int = static_cast<int64_t>(ms);
+
+  // 3. Let epochNanoseconds be epochMilliseconds × ℤ(10**6).
+  // 4. If IsValidEpochNanoseconds(epochNanoseconds) is false, throw a
+  // RangeError exception.
+  //
+  // (Rest of the steps handled by Rust)
 
   return ConstructRustWrappingType<JSTemporalInstant>(
       isolate, temporal_rs::Instant::from_epoch_milliseconds(ms_int));
