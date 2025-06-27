@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "442f0144_3ea1811f",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1288,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-06-27T08:59:54Z",
+      "side": 0,
+      "message": "It was wrong to drop these checks. I added a better explanation to not forget about why they are needed.",
+      "range": {
+        "startLine": 1287,
+        "startChar": 0,
+        "endLine": 1288,
+        "endChar": 51
+      },
+      "revId": "074bb97050edcb45ca33b250ebcb865279e61dd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
