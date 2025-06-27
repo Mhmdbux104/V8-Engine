@@ -16,6 +16,40 @@
       "message": "PTAL",
       "revId": "b314769b3c95166a766f0e3e4b8d9b9b1f4fb45c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "306e89a4_d1f85f56",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2025-06-27T14:36:33Z",
+      "side": 1,
+      "message": "Great, thanks a lot! LGTM with a suggestion",
+      "revId": "b314769b3c95166a766f0e3e4b8d9b9b1f4fb45c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e21d8f5b_5f3992e9",
+        "filename": "tools/testrunner/base_runner.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 529,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2025-06-27T14:36:33Z",
+      "side": 1,
+      "message": "I just created a bug to document these requirements. Feel free to link to https://crbug.com/428179540 from here",
+      "revId": "b314769b3c95166a766f0e3e4b8d9b9b1f4fb45c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
