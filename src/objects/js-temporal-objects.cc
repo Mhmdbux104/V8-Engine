@@ -36,6 +36,101 @@
 
 namespace v8::internal {
 
+// ======= String building code ========
+// This code allows the Rust code to write to V8 Strings
+// temporal_rs/Diplomat's pluggable string writing support uses
+// a type called DiplomatWrite, which allows foreign code to tell Rust code how
+// to grow and manage a buffer. You do this by basically giving it pointers for
+// grow/flush, and keeping it up to date with information on the buffer.
+
+extern "C" inline void flushStringBuilder(diplomat::capi::DiplomatWrite* w);
+
+extern "C" bool growStringBuilder(diplomat::capi::DiplomatWrite* w,
+                                  uintptr_t requested);
+
+// Wrapper around SingleUTF8BufferStringBuilder that maintains a GC/access guard
+// and knows about DiplomatWrite
+//
+// To use this, just initialize a StringBuilderWrapper, pass it to any
+// `_write()` method as the last parameter, and then call `Finish()` on it to
+// get the underlying string.
+struct StringBuilderWrapper {
+  StringBuilderWrapper(Isolate* isolate)
+      : builder_(isolate), no_gc_(), access_guard_(isolate) {}
+
+  // Get a DiplomatWrite
+  diplomat::capi::DiplomatWrite AsWriteable() {
+    diplomat::capi::DiplomatWrite w;
+    w.context = this;
+    w.buf = (char*)builder_.Chars(no_gc_, access_guard_);
+    w.len = builder_.Length();
+    w.cap = builder_.Capacity();
+    w.grow_failed = false;
+    w.flush = flushStringBuilder;
+    w.grow = growStringBuilder;
+    return w;
+  }
+
+  bool GrowWithWriteable(diplomat::capi::DiplomatWrite* w,
+                         uintptr_t requested) {
+    if (requested > std::numeric_limits<uint32_t>::max()) {
+      return false;
+    }
+    bool success =
+        builder_.Grow(static_cast<uint32_t>(requested), no_gc_, access_guard_);
+
+    w->buf = (char*)builder_.Chars(no_gc_, access_guard_);
+    w->cap = builder_.Capacity();
+
+    w->grow_failed = w->grow_failed || !success;
+    return success;
+  }
+
+  void Flush(diplomat::capi::DiplomatWrite* w) {
+    // static_cast is fine: the length will only grow within capacity, which is
+    // bounded by uint32_t
+    builder_.SetLength(static_cast<uint32_t>(w->len));
+  }
+  MaybeDirectHandle<String> Finish() { return builder_.Finish(); }
+
+ private:
+  SingleUTF8BufferStringBuilder builder_;
+
+  DisallowGarbageCollection no_gc_;
+  SharedStringAccessGuardIfNeeded access_guard_;
+};
+
+extern "C" inline void flushStringBuilder(diplomat::capi::DiplomatWrite* w) {
+  StringBuilderWrapper* wrapper =
+      reinterpret_cast<StringBuilderWrapper*>(w->context);
+
+  wrapper->Flush(w);
+}
+extern "C" bool growStringBuilder(diplomat::capi::DiplomatWrite* w,
+                                  uintptr_t requested) {
+  StringBuilderWrapper* wrapper =
+      reinterpret_cast<StringBuilderWrapper*>(w->context);
+
+  return wrapper->GrowWithWriteable(w, requested);
+}
+
+}  // namespace v8::internal
+
+// We need to specialize WriteTrait, so we need to temporarily reopen this
+// namespace.
+namespace diplomat {
+template <>
+struct WriteTrait<v8::internal::StringBuilderWrapper> {
+  static inline capi::DiplomatWrite Construct(
+      v8::internal::StringBuilderWrapper& t) {
+    return t.AsWriteable();
+  }
+};
+
+}  // namespace diplomat
+
+namespace v8::internal {
+
 namespace {
 
 // Shorten enums with `using`
@@ -1179,33 +1274,40 @@ constexpr temporal_rs::ToStringRoundingOptions kToStringAuto =
 template <typename JSType, typename... Args, typename... Args2>
 MaybeDirectHandle<String> GenericTemporalToString(
     Isolate* isolate, DirectHandle<JSType> val,
-    std::string (JSType::RustType::*method)(Args2...) const, Args... args) {
-  // This is currently inefficient, can be improved after
-  // https://github.com/rust-diplomat/diplomat/issues/866 is fixed
-  auto output = (val->wrapped_rust().*method)(args...);
+    // This argument only exists to aid type detection of Args, C++ won't infer
+    // non-trailing parameter packs.
+    TemporalResult<std::string> (JSType::RustType::*method_nonwrite)(Args2...)
+        const,
+    TemporalResult<std::monostate> (JSType::RustType::*method)(
+        Args2..., StringBuilderWrapper& wrapper) const,
+    Args... args) {
+  StringBuilderWrapper output(isolate);
+  MAYBE_RETURN_ON_EXCEPTION(
+      isolate, ExtractRustResult(
+                   isolate, (val->wrapped_rust().*method)(args..., output)));
 
-  IncrementalStringBuilder builder(isolate);
-  builder.AppendString(output);
-  return builder.Finish().ToHandleChecked();
+  return output.Finish();
 }
 
-// Same as the above, but bubbles out Rust errors
 template <typename JSType, typename... Args, typename... Args2>
 MaybeDirectHandle<String> GenericTemporalToString(
     Isolate* isolate, DirectHandle<JSType> val,
-    TemporalResult<std::string> (JSType::RustType::*method)(Args2...) const,
+    // This argument only exists to aid type detection of Args, C++ won't infer
+    // non-trailing parameter packs.
+    std::string (JSType::RustType::*method_nonwrite)(Args2...) const,
+    void (JSType::RustType::*method)(Args2..., StringBuilderWrapper& wrapper)
+        const,
     Args... args) {
-  std::string output;
-  // This is currently inefficient, can be improved after
-  // https://github.com/rust-diplomat/diplomat/issues/866 is fixed
-  MAYBE_MOVE_RETURN_ON_EXCEPTION(
-      isolate, output,
-      ExtractRustResult(isolate, (val->wrapped_rust().*method)(args...)));
+  StringBuilderWrapper output(isolate);
+  (val->wrapped_rust().*method)(args..., output);
 
-  IncrementalStringBuilder builder(isolate);
-  builder.AppendString(output);
-  return builder.Finish().ToHandleChecked();
+  return output.Finish();
 }
+
+#define TO_STRING_IMPL(isolate, self, stringifier_name, args...) \
+  temporal::GenericTemporalToString(isolate, self,               \
+                                    &RustType::stringifier_name, \
+                                    &RustType::stringifier_name##_write, args)
 
 // ====== Record operations ======
 
@@ -3848,26 +3950,22 @@ MaybeDirectHandle<String> JSTemporalDuration::ToString(
       .rounding_mode = rounding_mode,
   };
 
-  return temporal::GenericTemporalToString(isolate, duration,
-                                           &temporal_rs::Duration::to_string,
-                                           std::move(rust_options));
+  return TO_STRING_IMPL(isolate, duration, to_string, std::move(rust_options));
 }
 
 // https://tc39.es/proposal-temporal/#sec-temporal.duration.prototype.tojson
 MaybeDirectHandle<String> JSTemporalDuration::ToJSON(
     Isolate* isolate, DirectHandle<JSTemporalDuration> duration) {
-  return temporal::GenericTemporalToString(isolate, duration,
-                                           &temporal_rs::Duration::to_string,
-                                           std::move(temporal::kToStringAuto));
+  return TO_STRING_IMPL(isolate, duration, to_string,
+                        std::move(temporal::kToStringAuto));
 }
 
 // https://tc39.es/proposal-temporal/#sec-temporal.duration.prototype.tolocalestring
 MaybeDirectHandle<String> JSTemporalDuration::ToLocaleString(
     Isolate* isolate, DirectHandle<JSTemporalDuration> duration,
     DirectHandle<Object> locales, DirectHandle<Object> options) {
-  return temporal::GenericTemporalToString(isolate, duration,
-                                           &temporal_rs::Duration::to_string,
-                                           std::move(temporal::kToStringAuto));
+  return TO_STRING_IMPL(isolate, duration, to_string,
+                        std::move(temporal::kToStringAuto));
 }
 
 MaybeDirectHandle<JSTemporalPlainDate> JSTemporalPlainDate::Constructor(
@@ -4195,26 +4293,22 @@ MaybeDirectHandle<String> JSTemporalPlainDate::ToString(
                                        isolate, options, method_name));
 
   // 5. Return TemporalDateToString(temporalDate, showCalendar).
-  return temporal::GenericTemporalToString(
-      isolate, temporal_date, &temporal_rs::PlainDate::to_ixdtf_string,
-      show_calendar);
+  return TO_STRING_IMPL(isolate, temporal_date, to_ixdtf_string, show_calendar);
 }
 
 // https://tc39.es/proposal-temporal/#sec-temporal.plaindate.prototype.tojson
 MaybeDirectHandle<String> JSTemporalPlainDate::ToJSON(
     Isolate* isolate, DirectHandle<JSTemporalPlainDate> temporal_date) {
-  return temporal::GenericTemporalToString(
-      isolate, temporal_date, &temporal_rs::PlainDate::to_ixdtf_string,
-      temporal_rs::DisplayCalendar::Auto);
+  return TO_STRING_IMPL(isolate, temporal_date, to_ixdtf_string,
+                        temporal_rs::DisplayCalendar::Auto);
 }
 
 // https://tc39.es/proposal-temporal/#sup-temporal.plaindate.prototype.tolocalestring
 MaybeDirectHandle<String> JSTemporalPlainDate::ToLocaleString(
     Isolate* isolate, DirectHandle<JSTemporalPlainDate> temporal_date,
     DirectHandle<Object> locales, DirectHandle<Object> options) {
-  return temporal::GenericTemporalToString(
-      isolate, temporal_date, &temporal_rs::PlainDate::to_ixdtf_string,
-      temporal_rs::DisplayCalendar::Auto);
+  return TO_STRING_IMPL(isolate, temporal_date, to_ixdtf_string,
+                        temporal_rs::DisplayCalendar::Auto);
 }
 
 Maybe<int64_t> JSTemporalPlainDate::GetEpochMillisecondsFor(
@@ -4527,26 +4621,26 @@ MaybeDirectHandle<String> JSTemporalPlainDateTime::ToString(
       .smallest_unit = smallest_unit,
       .rounding_mode = rounding_mode,
   };
-  return temporal::GenericTemporalToString(
-      isolate, date_time, &temporal_rs::PlainDateTime::to_ixdtf_string,
-      std::move(rust_options), show_calendar);
+
+  return TO_STRING_IMPL(isolate, date_time, to_ixdtf_string,
+                        std::move(rust_options), show_calendar);
 }
 
 // https://tc39.es/proposal-temporal/#sec-temporal.plaindatetime.prototype.tojson
 MaybeDirectHandle<String> JSTemporalPlainDateTime::ToJSON(
     Isolate* isolate, DirectHandle<JSTemporalPlainDateTime> date_time) {
-  return temporal::GenericTemporalToString(
-      isolate, date_time, &temporal_rs::PlainDateTime::to_ixdtf_string,
-      std::move(temporal::kToStringAuto), temporal_rs::DisplayCalendar::Auto);
+  return TO_STRING_IMPL(isolate, date_time, to_ixdtf_string,
+                        std::move(temporal::kToStringAuto),
+                        temporal_rs::DisplayCalendar::Auto);
 }
 
 // https://tc39.es/proposal-temporal/#sec-temporal.plaindatetime.prototype.tolocalestring
 MaybeDirectHandle<String> JSTemporalPlainDateTime::ToLocaleString(
     Isolate* isolate, DirectHandle<JSTemporalPlainDateTime> date_time,
     DirectHandle<Object> locales, DirectHandle<Object> options) {
-  return temporal::GenericTemporalToString(
-      isolate, date_time, &temporal_rs::PlainDateTime::to_ixdtf_string,
-      std::move(temporal::kToStringAuto), temporal_rs::DisplayCalendar::Auto);
+  return TO_STRING_IMPL(isolate, date_time, to_ixdtf_string,
+                        std::move(temporal::kToStringAuto),
+                        temporal_rs::DisplayCalendar::Auto);
 }
 
 // https://tc39.es/proposal-temporal/#sec-temporal.now.plaindatetimeiso
@@ -4885,26 +4979,22 @@ MaybeDirectHandle<String> JSTemporalPlainMonthDay::ToString(
                                        isolate, options, method_name));
 
   // 5. Return TemporalYearMonthToString(monthDay, showCalendar).
-  return temporal::GenericTemporalToString(
-      isolate, month_day, &temporal_rs::PlainMonthDay::to_ixdtf_string,
-      show_calendar);
+  return TO_STRING_IMPL(isolate, month_day, to_ixdtf_string, show_calendar);
 }
 
 // https://tc39.es/proposal-temporal/#sec-temporal.plainmonthday.prototype.tojson
 MaybeDirectHandle<String> JSTemporalPlainMonthDay::ToJSON(
     Isolate* isolate, DirectHandle<JSTemporalPlainMonthDay> month_day) {
-  return temporal::GenericTemporalToString(
-      isolate, month_day, &temporal_rs::PlainMonthDay::to_ixdtf_string,
-      temporal_rs::DisplayCalendar::Auto);
+  return TO_STRING_IMPL(isolate, month_day, to_ixdtf_string,
+                        temporal_rs::DisplayCalendar::Auto);
 }
 
 // https://tc39.es/proposal-temporal/#sec-temporal.plainmonthday.prototype.tolocalestring
 MaybeDirectHandle<String> JSTemporalPlainMonthDay::ToLocaleString(
     Isolate* isolate, DirectHandle<JSTemporalPlainMonthDay> month_day,
     DirectHandle<Object> locales, DirectHandle<Object> options) {
-  return temporal::GenericTemporalToString(
-      isolate, month_day, &temporal_rs::PlainMonthDay::to_ixdtf_string,
-      temporal_rs::DisplayCalendar::Auto);
+  return TO_STRING_IMPL(isolate, month_day, to_ixdtf_string,
+                        temporal_rs::DisplayCalendar::Auto);
 }
 
 // https://tc39.es/proposal-temporal/#sec-temporal-handledatetimetemporalmonthday
@@ -5164,18 +5254,16 @@ MaybeDirectHandle<String> JSTemporalPlainYearMonth::ToString(
                                        isolate, options, method_name));
 
   // 5. Return TemporalYearMonthToString(yearMonth, showCalendar).
-  return temporal::GenericTemporalToString(
-      isolate, year_month, &temporal_rs::PlainYearMonth::to_ixdtf_string,
-      show_calendar);
+
+  return TO_STRING_IMPL(isolate, year_month, to_ixdtf_string, show_calendar);
 }
 
 // https://tc39.es/proposal-temporal/#sec-temporal.plainyearmonth.prototype.tolocalestring
 MaybeDirectHandle<String> JSTemporalPlainYearMonth::ToLocaleString(
     Isolate* isolate, DirectHandle<JSTemporalPlainYearMonth> year_month,
     DirectHandle<Object> locales, DirectHandle<Object> options) {
-  return temporal::GenericTemporalToString(
-      isolate, year_month, &temporal_rs::PlainYearMonth::to_ixdtf_string,
-      temporal_rs::DisplayCalendar::Auto);
+  return TO_STRING_IMPL(isolate, year_month, to_ixdtf_string,
+                        temporal_rs::DisplayCalendar::Auto);
 }
 
 // https://tc39.es/proposal-temporal/#sec-temporal-handledatetimetemporalyearmonth
@@ -5192,9 +5280,8 @@ Maybe<int64_t> JSTemporalPlainYearMonth::GetEpochMillisecondsFor(
 // https://tc39.es/proposal-temporal/#sec-temporal.plainyearmonth.prototype.tojson
 MaybeDirectHandle<String> JSTemporalPlainYearMonth::ToJSON(
     Isolate* isolate, DirectHandle<JSTemporalPlainYearMonth> year_month) {
-  return temporal::GenericTemporalToString(
-      isolate, year_month, &temporal_rs::PlainYearMonth::to_ixdtf_string,
-      temporal_rs::DisplayCalendar::Auto);
+  return TO_STRING_IMPL(isolate, year_month, to_ixdtf_string,
+                        temporal_rs::DisplayCalendar::Auto);
 }
 
 // https://tc39.es/proposal-temporal/#sec-temporal-plaintime-constructor
@@ -5573,26 +5660,23 @@ MaybeDirectHandle<String> JSTemporalPlainTime::ToString(
       .rounding_mode = rounding_mode,
   };
 
-  return temporal::GenericTemporalToString(
-      isolate, temporal_time, &temporal_rs::PlainTime::to_ixdtf_string,
-      std::move(rust_options));
+  return TO_STRING_IMPL(isolate, temporal_time, to_ixdtf_string,
+                        std::move(rust_options));
 }
 
 // https://tc39.es/proposal-temporal/#sec-temporal.plaintime.prototype.tojson
 MaybeDirectHandle<String> JSTemporalPlainTime::ToJSON(
     Isolate* isolate, DirectHandle<JSTemporalPlainTime> temporal_time) {
-  return temporal::GenericTemporalToString(
-      isolate, temporal_time, &temporal_rs::PlainTime::to_ixdtf_string,
-      std::move(temporal::kToStringAuto));
+  return TO_STRING_IMPL(isolate, temporal_time, to_ixdtf_string,
+                        std::move(temporal::kToStringAuto));
 }
 
 // https://tc39.es/proposal-temporal/#sup-temporal.plaintime.prototype.tolocalestring
 MaybeDirectHandle<String> JSTemporalPlainTime::ToLocaleString(
     Isolate* isolate, DirectHandle<JSTemporalPlainTime> temporal_time,
     DirectHandle<Object> locales, DirectHandle<Object> options) {
-  return temporal::GenericTemporalToString(
-      isolate, temporal_time, &temporal_rs::PlainTime::to_ixdtf_string,
-      std::move(temporal::kToStringAuto));
+  return TO_STRING_IMPL(isolate, temporal_time, to_ixdtf_string,
+                        std::move(temporal::kToStringAuto));
 }
 
 // https://tc39.es/proposal-temporal/#sec-temporal-handledatetimetemporaldate
@@ -5958,16 +6042,16 @@ MaybeDirectHandle<String> JSTemporalZonedDateTime::ToString(
       .smallest_unit = smallest_unit,
       .rounding_mode = rounding_mode,
   };
-  return temporal::GenericTemporalToString(
-      isolate, zoned_date_time, &temporal_rs::ZonedDateTime::to_ixdtf_string,
-      show_offset, show_tz, show_calendar, std::move(rust_options));
+
+  return TO_STRING_IMPL(isolate, zoned_date_time, to_ixdtf_string, show_offset,
+                        show_tz, show_calendar, std::move(rust_options));
 }
 
 // https://tc39.es/proposal-temporal/#sec-temporal.zoneddatetime.prototype.tojson
 MaybeDirectHandle<String> JSTemporalZonedDateTime::ToJSON(
     Isolate* isolate, DirectHandle<JSTemporalZonedDateTime> zoned_date_time) {
-  return temporal::GenericTemporalToString(
-      isolate, zoned_date_time, &temporal_rs::ZonedDateTime::to_ixdtf_string,
+  return TO_STRING_IMPL(
+      isolate, zoned_date_time, to_ixdtf_string,
       temporal_rs::DisplayOffset::Auto, temporal_rs::DisplayTimeZone::Auto,
       temporal_rs::DisplayCalendar::Auto, std::move(temporal::kToStringAuto));
 }
@@ -5976,8 +6060,8 @@ MaybeDirectHandle<String> JSTemporalZonedDateTime::ToJSON(
 MaybeDirectHandle<String> JSTemporalZonedDateTime::ToLocaleString(
     Isolate* isolate, DirectHandle<JSTemporalZonedDateTime> zoned_date_time,
     DirectHandle<Object> locales, DirectHandle<Object> options) {
-  return temporal::GenericTemporalToString(
-      isolate, zoned_date_time, &temporal_rs::ZonedDateTime::to_ixdtf_string,
+  return TO_STRING_IMPL(
+      isolate, zoned_date_time, to_ixdtf_string,
       temporal_rs::DisplayOffset::Auto, temporal_rs::DisplayTimeZone::Auto,
       temporal_rs::DisplayCalendar::Auto, std::move(temporal::kToStringAuto));
 }
@@ -6570,31 +6654,23 @@ MaybeDirectHandle<String> JSTemporalInstant::ToString(
       .rounding_mode = rounding_mode,
   };
 
-  return temporal::GenericTemporalToString(
-      isolate, instant,
-      &temporal_rs::Instant::to_ixdtf_string_with_compiled_data,
-      rust_time_zone.get(), std::move(rust_options));
+  return TO_STRING_IMPL(isolate, instant, to_ixdtf_string_with_compiled_data,
+                        rust_time_zone.get(), std::move(rust_options));
 }
 
 // https://tc39.es/proposal-temporal/#sec-temporal.instant.prototype.tojson
 MaybeDirectHandle<String> JSTemporalInstant::ToJSON(
     Isolate* isolate, DirectHandle<JSTemporalInstant> instant) {
-
-  return temporal::GenericTemporalToString(
-      isolate, instant,
-      &temporal_rs::Instant::to_ixdtf_string_with_compiled_data, nullptr,
-      std::move(temporal::kToStringAuto));
+  return TO_STRING_IMPL(isolate, instant, to_ixdtf_string_with_compiled_data,
+                        nullptr, std::move(temporal::kToStringAuto));
 }
 
 // https://tc39.es/proposal-temporal/#sec-temporal.instant.prototype.tolocalestring
 MaybeDirectHandle<String> JSTemporalInstant::ToLocaleString(
     Isolate* isolate, DirectHandle<JSTemporalInstant> instant,
     DirectHandle<Object> locales, DirectHandle<Object> options) {
-
-  return temporal::GenericTemporalToString(
-      isolate, instant,
-      &temporal_rs::Instant::to_ixdtf_string_with_compiled_data, nullptr,
-      std::move(temporal::kToStringAuto));
+  return TO_STRING_IMPL(isolate, instant, to_ixdtf_string_with_compiled_data,
+                        nullptr, std::move(temporal::kToStringAuto));
 }
 
 // https://tc39.es/proposal-temporal/#sec-temporal.instant.prototype.add

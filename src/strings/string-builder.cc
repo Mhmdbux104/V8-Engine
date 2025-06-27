@@ -356,5 +356,54 @@ void IncrementalStringBuilder::AppendString(DirectHandle<String> string) {
   Accumulate(string);
 }
 
+SingleUTF8BufferStringBuilder::SingleUTF8BufferStringBuilder(Isolate* isolate)
+    : isolate_(isolate), overflowed_(false), current_length_(0) {
+  buffer_ = isolate->factory()
+                ->NewRawOneByteString(kInitialCapacity)
+                .ToHandleChecked();
+}
+
+bool SingleUTF8BufferStringBuilder::Grow(
+    uint32_t requested_capacity, const DisallowGarbageCollection& no_gc,
+    const SharedStringAccessGuardIfNeeded& access_guard) {
+  auto current_capacity = Capacity();
+  if (requested_capacity >= current_capacity) {
+    return true;
+  }
+
+  auto capacity_candidate = current_capacity;
+  // Try to grow the buffer by some factor
+  if (capacity_candidate <= kMaxCapacity / kCapacityGrowthFactor) {
+    capacity_candidate *= kCapacityGrowthFactor;
+  }
+
+  if (capacity_candidate < requested_capacity) {
+    // If even more capacity was requested, set it
+    capacity_candidate = requested_capacity;
+  }
+
+  if (capacity_candidate > String::kMaxLength) {
+    overflowed_ = true;
+    return false;
+  }
+
+  auto new_buffer = isolate_->factory()
+                        ->NewRawOneByteString(capacity_candidate)
+                        .ToHandleChecked();
+  auto current_chars = Chars(no_gc, access_guard);
+  auto new_chars = new_buffer->GetChars(no_gc, access_guard);
+  CopyChars(new_chars, current_chars, Length());
+
+  buffer_ = new_buffer;
+  return true;
+}
+
+MaybeDirectHandle<String> SingleUTF8BufferStringBuilder::Finish() {
+  auto len = Length();
+  DCHECK(len <= Capacity());
+  buffer_->set_length(len);
+  return buffer_;
+}
+
 }  // namespace internal
 }  // namespace v8
