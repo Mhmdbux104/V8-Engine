@@ -56,6 +56,30 @@
       },
       "revId": "6b7761a081623a031972151805cdc5d40c4fdeef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95ddbed4_3b749cea",
+        "filename": "test/BUILD.gn",
+        "patchSetId": 8
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-06-27T11:36:03Z",
+      "side": 1,
+      "message": "It matters there where a target\u0027s data is isolated for execution on swarming. In all other places it has no effect. Maybe here in this spot it doesn\u0027t even matter, but below it does, because we want to isolate the bot_default target and then need all the data of all the subtargets.\n\nThis place here might just give it a tad more test coverage (test in the sense of testing all the infrastructure paths).",
+      "parentUuid": "ff4f45ea_31f809f4",
+      "range": {
+        "startLine": 12,
+        "startChar": 12,
+        "endLine": 12,
+        "endChar": 24
+      },
+      "revId": "6b7761a081623a031972151805cdc5d40c4fdeef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
