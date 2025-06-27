@@ -52,6 +52,24 @@
       "parentUuid": "c56b7876_e15e77e4",
       "revId": "3625569f39b5219b12440cb0f12092ad5f63e40f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac35ab70_7df368e9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2025-06-27T16:28:26Z",
+      "side": 1,
+      "message": "What I mean is that the code stubs themselves can encode their state; e.g. smi+smi could only handle smi inputs (eg. or the inputs and check if the result is still smi tagged). double+double could convert inputs to double; and basically only support smi+heapnumber inputs. That way we don\u0027t need to load the feedback vector state to see what it is at all; and only update it whenever we patch the code.\n\nAdditionally we don\u0027t even necessarily need to patch the feedback vector if we patch the bytecode instead; and consume that during optimization.\n\nBytecode isn\u0027t flushed if baseline exists.\n\nBut anyway, the main win would be not to check the feedback vector in custom stubs; which is probably ~half the instructions that we currently execute. Plus memory accessing ones so probably not very cheap ones. The second bit (moving feedback-based tracking to bytecode-based tracking) is mostly a memory win and perhaps a bit of a cross-native-context-feedback / cross-runs tracking win.",
+      "parentUuid": "1b0d935f_d0ff1929",
+      "revId": "3625569f39b5219b12440cb0f12092ad5f63e40f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
