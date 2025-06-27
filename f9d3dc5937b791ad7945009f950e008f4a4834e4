@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a80a6a1_55bd9990",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-06-27T13:13:59Z",
+      "side": 1,
+      "message": "Nit: delayed",
+      "revId": "f9d3dc5937b791ad7945009f950e008f4a4834e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "4a485f50_2d6e864d",
@@ -14,6 +31,91 @@
       "writtenOn": "2025-06-18T16:08:24Z",
       "side": 1,
       "message": "ptal",
+      "revId": "f9d3dc5937b791ad7945009f950e008f4a4834e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95c079c3_3c4ccb92",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-06-27T13:13:59Z",
+      "side": 1,
+      "message": "Thanks, LGTM",
+      "revId": "f9d3dc5937b791ad7945009f950e008f4a4834e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bcc81873_310742b6",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 913,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-06-27T13:13:59Z",
+      "side": 1,
+      "message": "Nit: thatthe",
+      "revId": "f9d3dc5937b791ad7945009f950e008f4a4834e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e2d848e_1ce77d13",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 6119,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-06-27T13:13:59Z",
+      "side": 1,
+      "message": "Nit: What about using \"delay\" here instead of \"postpone\" to be more uniform with the MemoryAllocator naming?",
+      "revId": "f9d3dc5937b791ad7945009f950e008f4a4834e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "187ee488_c998bcdb",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 6123,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-06-27T13:13:59Z",
+      "side": 1,
+      "message": "Nit: Nesting of ?: is a bit hard to read imho, I would prefer a regular if/else if/else here for readability even if it is slightly more verbose.",
+      "revId": "f9d3dc5937b791ad7945009f950e008f4a4834e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f923229a_8359615c",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 6123,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-06-27T13:13:59Z",
+      "side": 1,
+      "message": "The DCHECK_IMPLIES the line before should mean that we can use kPool here without delaying. We only ever pool when we don\u0027t need need to delay afaiu. I suspect we use kDelayThenPool here because we don\u0027t support kPool with large pages, we should probably add a comment here. Otherwise I might be confused in the future why we need to delay new space pages here. We also hold on to new large objects until the end of the GC (after evacuation) - not sure whether this is an issue.",
       "revId": "f9d3dc5937b791ad7945009f950e008f4a4834e4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
