@@ -16,6 +16,46 @@
       "message": "PTAL",
       "revId": "6b7761a081623a031972151805cdc5d40c4fdeef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e10b628f_219da26d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-06-27T10:13:20Z",
+      "side": 1,
+      "message": "LGTM with a question.",
+      "revId": "6b7761a081623a031972151805cdc5d40c4fdeef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff4f45ea_31f809f4",
+        "filename": "test/BUILD.gn",
+        "patchSetId": 8
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-06-27T10:13:20Z",
+      "side": 1,
+      "message": "Does the distinction between \"deps\" and \"data_deps\" matter? `bigint_shell` is a compiled binary, like `cctest`. Confusingly, `cctest` is sometimes listed in \"deps\" (line 44) and sometimes in \"data_deps\" (line 95).",
+      "range": {
+        "startLine": 12,
+        "startChar": 12,
+        "endLine": 12,
+        "endChar": 24
+      },
+      "revId": "6b7761a081623a031972151805cdc5d40c4fdeef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
