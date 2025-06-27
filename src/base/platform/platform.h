@@ -664,6 +664,7 @@ class V8_BASE_EXPORT Stack {
 
   // Gets the start of the stack of the current thread.
   static StackSlot GetStackStart();
+  static StackSlot GetStackLimit();
 
   // Returns the current stack top. Works correctly with ASAN and SafeStack.
   //
@@ -710,7 +711,9 @@ class V8_BASE_EXPORT Stack {
  private:
   // Return the current thread stack start pointer.
   static StackSlot GetStackStartUnchecked();
+  static StackSlot GetStackLimitUnchecked();
   static Stack::StackSlot ObtainCurrentThreadStackStart();
+  static Stack::StackSlot ObtainCurrentThreadStackLimit();
 
   friend class heap::base::Stack;
 };

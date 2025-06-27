@@ -3915,10 +3915,15 @@ void Isolate::IterateRegistersAndStackOfSimulator(
 
 #if V8_ENABLE_WEBASSEMBLY
 bool Isolate::IsOnCentralStack(Address addr) {
-  auto stack = SimulatorStack::GetCentralStackView(this);
-  Address stack_top = reinterpret_cast<Address>(stack.begin());
-  Address stack_base = reinterpret_cast<Address>(stack.end());
-  return stack_top < addr && addr <= stack_base;
+#if USE_SIMULATOR
+  base::Vector<uint8_t> stack = SimulatorStack::GetCentralStackView(this);
+  Address lower_bound = reinterpret_cast<Address>(stack.begin());
+  Address upper_bound = reinterpret_cast<Address>(stack.end());
+#else
+  uintptr_t lower_bound = base::Stack::GetStackLimit();
+  uintptr_t upper_bound = base::Stack::GetStackStart();
+#endif
+  return lower_bound < addr && addr <= upper_bound;
 }
 
 bool Isolate::IsOnCentralStack() {

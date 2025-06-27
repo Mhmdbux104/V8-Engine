@@ -11,6 +11,7 @@ namespace {
 
 // A pointer to current thread's stack beginning.
 thread_local void* thread_stack_start = nullptr;
+thread_local void* thread_stack_limit = nullptr;
 
 }  // namespace
 
@@ -22,8 +23,16 @@ Stack::StackSlot Stack::GetStackStartUnchecked() {
   return thread_stack_start;
 }
 
+Stack::StackSlot Stack::GetStackLimitUnchecked() {
+  if (!thread_stack_limit) {
+    thread_stack_limit = ObtainCurrentThreadStackLimit();
+  }
+  return thread_stack_limit;
+}
+
 // static
 Stack::StackSlot Stack::GetStackStart() { return GetStackStartUnchecked(); }
+Stack::StackSlot Stack::GetStackLimit() { return GetStackLimitUnchecked(); }
 
 // static
 int OS::GetCurrentThreadId() {

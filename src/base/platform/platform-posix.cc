@@ -1459,6 +1459,26 @@ Stack::StackSlot Stack::GetCurrentStackPosition() {
   return __builtin_frame_address(0);
 }
 
+Stack::StackSlot Stack::ObtainCurrentThreadStackLimit() {
+  pthread_attr_t attr;
+  int error = pthread_getattr_np(pthread_self(), &attr);
+  if (error) {
+    DCHECK(MainThreadIsCurrentThread());
+#if defined(V8_LIBC_GLIBC)
+    // pthread_getattr_np can fail for the main thread.
+    return __libc_stack_end;
+#else
+    return nullptr;
+#endif  // !defined(V8_LIBC_GLIBC)
+  }
+  void* base;
+  size_t size;
+  error = pthread_attr_getstack(&attr, &base, &size);
+  CHECK(!error);
+  pthread_attr_destroy(&attr);
+  return base;
+}
+
 #undef LOG_TAG
 #undef MAP_ANONYMOUS
 #undef MADV_FREE
