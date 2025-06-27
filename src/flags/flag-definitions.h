@@ -2226,7 +2226,7 @@ DEFINE_INT(incremental_marking_soft_trigger, 0,
 DEFINE_INT(incremental_marking_hard_trigger, 0,
            "threshold for starting incremental marking immediately in percent "
            "of available space: limit - size")
-DEFINE_BOOL(incremental_marking_unified_schedule, false,
+DEFINE_BOOL(incremental_marking_unified_schedule, true,
             "Use a single schedule for determining a marking schedule between "
             "JS and C++ objects.")
 DEFINE_BOOL(trace_unmapper, false, "Trace the unmapping")
