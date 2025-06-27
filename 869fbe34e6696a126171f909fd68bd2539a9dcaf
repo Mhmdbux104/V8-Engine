@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "750753f6_b07b1d5b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4022376
+      },
+      "writtenOn": "2025-06-27T09:31:07Z",
+      "side": 1,
+      "message": "Hi. This change is the first of a few to come which enables better instruction selection for 8x8 shuffles. The next should be changes to code gen.",
+      "revId": "869fbe34e6696a126171f909fd68bd2539a9dcaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
