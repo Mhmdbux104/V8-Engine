@@ -1171,6 +1171,8 @@ bool CompileTurbofan_Concurrent(Isolate* isolate,
   if (V8_LIKELY(!compilation_info->discard_result_for_testing())) {
     function->SetTieringInProgress(isolate, true,
                                    compilation_info->osr_offset());
+    function->SetInterruptBudget(isolate, BudgetModification::kRaise,
+                                 CodeKind::TURBOFAN_JS);
   }
 
   // The background recompile will own this job.
