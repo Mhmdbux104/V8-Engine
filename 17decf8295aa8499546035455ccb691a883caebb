@@ -52,6 +52,24 @@
       "parentUuid": "e9b26325_2744e78a",
       "revId": "17decf8295aa8499546035455ccb691a883caebb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5a4efe3_01be1b18",
+        "filename": "src/objects/js-date-time-format.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2766,
+      "author": {
+        "id": 1526357
+      },
+      "writtenOn": "2025-06-27T15:23:06Z",
+      "side": 1,
+      "message": "Should I just go back to the kNullMaybe design? That worked well and didn\u0027t have this problem.\n\nI can also rename kNullMaybeHandle to kNullMaybe, this limits the API increase and I don\u0027t see a reason to have a distinction anyway.\n\nI think to be fully compliant with how V8 likes to do error handling, those return types ought to be `Maybe\u003cstd::optional\u003c...\u003e` anyway. But I don\u0027t like how brittle this is.",
+      "parentUuid": "b1f7f03d_4aeeedea",
+      "revId": "17decf8295aa8499546035455ccb691a883caebb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
