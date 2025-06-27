@@ -71,6 +71,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0256a0c4_92152f12",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 15720,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-06-27T08:10:20Z",
+      "side": 1,
+      "message": "We cannot clear after adding every node, otherwise we need to keep updating the bytecode position. We can think of better API later, this does not seems to be urgent, imho.",
+      "parentUuid": "2e8aeceb_beb5c2db",
+      "revId": "98718e0454dd5165dae98f3991d35ee6784ae472",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f8cc9261_243733ed",
@@ -84,6 +102,24 @@
       "writtenOn": "2025-06-24T14:44:09Z",
       "side": 1,
       "message": "?",
+      "revId": "98718e0454dd5165dae98f3991d35ee6784ae472",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1c3282c_b03cedd2",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 16160,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-06-27T08:10:20Z",
+      "side": 1,
+      "message": "Forgot about this! Done now.",
+      "parentUuid": "f8cc9261_243733ed",
       "revId": "98718e0454dd5165dae98f3991d35ee6784ae472",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -123,6 +159,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "76013148_9077295f",
+        "filename": "src/maglev/maglev-graph-builder.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 553,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-06-27T08:10:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cc615480_5efbb50d",
+      "revId": "98718e0454dd5165dae98f3991d35ee6784ae472",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e8a8f927_633b7ea5",
@@ -158,6 +212,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "73968ca2_09467d40",
+        "filename": "src/maglev/maglev-reducer-inl.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-06-27T08:10:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a16cc1b3_2a85ff37",
+      "revId": "98718e0454dd5165dae98f3991d35ee6784ae472",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "40d5db0b_78d5428b",
@@ -171,6 +243,24 @@
       "writtenOn": "2025-06-24T14:44:09Z",
       "side": 1,
       "message": "Wdyt about *WithKNA. (and similar below *WithEagerDeopt, *WithEffectTracking)",
+      "revId": "98718e0454dd5165dae98f3991d35ee6784ae472",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "efd7f076_38de8aca",
+        "filename": "src/maglev/maglev-reducer.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-06-27T08:10:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "40d5db0b_78d5428b",
       "revId": "98718e0454dd5165dae98f3991d35ee6784ae472",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -192,6 +282,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b5f5182_4a5259d7",
+        "filename": "src/maglev/maglev-reducer.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-06-27T08:10:20Z",
+      "side": 1,
+      "message": "I disagree, let\u0027s keep BaseT for now. I would like to try the mixin we discussed about. We can always rename it.",
+      "parentUuid": "e3ebc4b8_a9efa5f3",
+      "revId": "98718e0454dd5165dae98f3991d35ee6784ae472",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "08021e9c_18b278a9",
@@ -205,6 +313,24 @@
       "writtenOn": "2025-06-24T14:44:09Z",
       "side": 1,
       "message": "Please add assertions to the destructor and whenever we change the basic block, that the node buffers are empty.",
+      "revId": "98718e0454dd5165dae98f3991d35ee6784ae472",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01fdd2ec_49cf81be",
+        "filename": "src/maglev/maglev-reducer.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-06-27T08:10:20Z",
+      "side": 1,
+      "message": "Good idea for the destructors (Done). Regarding changing basic blocks, we already had it. See MaglevReducer::set_current_block",
+      "parentUuid": "08021e9c_18b278a9",
       "revId": "98718e0454dd5165dae98f3991d35ee6784ae472",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
