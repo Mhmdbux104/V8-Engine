@@ -1640,6 +1640,10 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase {
   // Branch target identification.
   void bti(BranchTargetIdentifier id);
 
+  // Yield. (Indicate the thread is doing something of low-importance, e.g. a
+  // spin-lock.)
+  void yield() { hint(YIELD); }
+
   // No-op.
   void nop() { hint(NOP); }
 
