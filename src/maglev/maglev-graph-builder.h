@@ -2197,6 +2197,8 @@ class MaglevGraphBuilder {
 
   ZoneUnorderedMap<KnownNodeAspects::LoadedContextSlotsKey, Node*>
       unobserved_context_slot_stores_;
+
+  uint32_t inlined_interrupt_budget_ = 0;
 };
 
 }  // namespace maglev
