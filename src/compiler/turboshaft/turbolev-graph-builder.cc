@@ -6332,9 +6332,12 @@ void PrintBytecode(PipelineData& data,
 
 void PrintMaglevGraph(PipelineData& data,
                       maglev::Graph* maglev_graph, const char* msg) {
+  maglev::CurrentMaglevGraphLabellerScope current_thread_graph_labeller(
+      new maglev::MaglevGraphLabeller());
   CodeTracer* code_tracer = data.GetCodeTracer();
   CodeTracer::StreamScope tracing_scope(code_tracer);
   tracing_scope.stream() << "\n----- " << msg << " -----" << std::endl;
+
   maglev::PrintGraph(tracing_scope.stream(), maglev_graph);
 }
 
