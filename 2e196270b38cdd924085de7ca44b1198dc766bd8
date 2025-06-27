@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12d2c69a_27cc4102",
+        "filename": "src/objects/js-date-time-format.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 918,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-06-27T08:12:25Z",
+      "side": 1,
+      "message": "there\u0027s no better way of doing this than string comparison? do we have a way of guarding against new calendar types getting introduced (I wouldn\u0027t know how likely that is to happen though)?",
+      "range": {
+        "startLine": 918,
+        "startChar": 7,
+        "endLine": 918,
+        "endChar": 18
+      },
+      "revId": "2e196270b38cdd924085de7ca44b1198dc766bd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90c1f5d8_02bc4955",
+        "filename": "src/objects/js-date-time-format.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 959,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-06-27T08:12:25Z",
+      "side": 1,
+      "message": "should this be `UNREACHABLE()` instead of false? Or is the switch above not exhaustive? If it isn\u0027t, could it be?",
+      "range": {
+        "startLine": 959,
+        "startChar": 2,
+        "endLine": 959,
+        "endChar": 15
+      },
+      "revId": "2e196270b38cdd924085de7ca44b1198dc766bd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
