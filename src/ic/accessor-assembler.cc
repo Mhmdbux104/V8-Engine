@@ -993,6 +993,7 @@ void AccessorAssembler::HandleLoadICSmiHandlerLoadNamedCase(
 
   BIND(rebox_double);
   {
+#if 0
 #ifdef V8_ENABLE_EXPERIMENTAL_UNDEFINED_DOUBLE
     Label if_not_undefined(this);
     GotoIfNot(IsDoubleUndefined(var_double_value->value()), &if_not_undefined);
@@ -1001,6 +1002,7 @@ void AccessorAssembler::HandleLoadICSmiHandlerLoadNamedCase(
 
     BIND(&if_not_undefined);
 #endif  // V8_ENABLE_EXPERIMENTAL_UNDEFINED_DOUBLE
+#endif
     exit_point->Return(AllocateHeapNumberWithValue(var_double_value->value()));
   }
 }
