@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "883e2de5_00548b13",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-06-27T16:14:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5a80a6a1_55bd9990",
+      "revId": "f9d3dc5937b791ad7945009f950e008f4a4834e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "4a485f50_2d6e864d",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 6
@@ -69,6 +87,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d3a2531_826dad30",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 913,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-06-27T16:14:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bcc81873_310742b6",
+      "revId": "f9d3dc5937b791ad7945009f950e008f4a4834e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6e2d848e_1ce77d13",
@@ -82,6 +118,24 @@
       "writtenOn": "2025-06-27T13:13:59Z",
       "side": 1,
       "message": "Nit: What about using \"delay\" here instead of \"postpone\" to be more uniform with the MemoryAllocator naming?",
+      "revId": "f9d3dc5937b791ad7945009f950e008f4a4834e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d11600f_5f3cd1f0",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 6119,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-06-27T16:14:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6e2d848e_1ce77d13",
       "revId": "f9d3dc5937b791ad7945009f950e008f4a4834e4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -116,6 +170,42 @@
       "writtenOn": "2025-06-27T13:13:59Z",
       "side": 1,
       "message": "The DCHECK_IMPLIES the line before should mean that we can use kPool here without delaying. We only ever pool when we don\u0027t need need to delay afaiu. I suspect we use kDelayThenPool here because we don\u0027t support kPool with large pages, we should probably add a comment here. Otherwise I might be confused in the future why we need to delay new space pages here. We also hold on to new large objects until the end of the GC (after evacuation) - not sure whether this is an issue.",
+      "revId": "f9d3dc5937b791ad7945009f950e008f4a4834e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "270aa6b1_73a64754",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 6123,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-06-27T16:14:24Z",
+      "side": 1,
+      "message": "I had something verbose before where I picked a conservative default and only overwrote the value in explicit branches\n```\n  MemoryAllocator::FreeMode free_mode \u003d\n      MemoryAllocator::FreeMode::kDelayThenRelease;\n  if (add_to_pool) {\n    free_mode \u003d MemoryAllocator::FreeMode::kDelayThenPool;\n  } else if (!delay_freeing) {\n    free_mode \u003d MemoryAllocator::FreeMode::kImmediately;\n  }\n```\n\nI didn\u0027t really like the default value setup here. I also didn\u0027t like the default C++ (which is `0`) as that can be wrong if the branching is off. In the end I felt it\u0027s best to use the exhaustive ternary here.",
+      "parentUuid": "187ee488_c998bcdb",
+      "revId": "f9d3dc5937b791ad7945009f950e008f4a4834e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e418aa81_30fa774f",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 6123,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-06-27T16:14:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f923229a_8359615c",
       "revId": "f9d3dc5937b791ad7945009f950e008f4a4834e4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
