@@ -16,6 +16,23 @@
       "message": "PTAL!",
       "revId": "b13f2a683cde4d0be8aa5e6ea0c23c7aa3b18d45",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "985a771d_2ea6dc17",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-06-27T12:11:22Z",
+      "side": 1,
+      "message": "Leszek, PTAL as src/compiler owner",
+      "revId": "b13f2a683cde4d0be8aa5e6ea0c23c7aa3b18d45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
