@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "5418db27_37d05c86",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2025-06-27T11:58:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1770089e_b0821d15",
+      "range": {
+        "startLine": 7,
+        "startChar": 5,
+        "endLine": 7,
+        "endChar": 8
+      },
+      "revId": "6168ebcf8d163808a38234d28be061ca57665b00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "f571ffc1_d779af61",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 8
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ded4939_5a24d250",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 5942,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2025-06-27T11:58:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a0929e09_0835a45f",
+      "range": {
+        "startLine": 5939,
+        "startChar": 0,
+        "endLine": 5942,
+        "endChar": 66
+      },
+      "revId": "6168ebcf8d163808a38234d28be061ca57665b00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "98dd657f_32cb5023",
@@ -77,6 +125,30 @@
       "writtenOn": "2025-06-27T11:04:11Z",
       "side": 1,
       "message": "this is just a drive-by, right? Can you include it in the commit message?",
+      "range": {
+        "startLine": 1955,
+        "startChar": 2,
+        "endLine": 1955,
+        "endChar": 10
+      },
+      "revId": "6168ebcf8d163808a38234d28be061ca57665b00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "902eba8a_d303d8b5",
+        "filename": "src/codegen/code-stub-assembler.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 1955,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2025-06-27T11:58:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "98dd657f_32cb5023",
       "range": {
         "startLine": 1955,
         "startChar": 2,
