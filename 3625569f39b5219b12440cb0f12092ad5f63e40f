@@ -70,6 +70,24 @@
       "parentUuid": "1b0d935f_d0ff1929",
       "revId": "3625569f39b5219b12440cb0f12092ad5f63e40f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae866313_6376fbba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2025-06-27T16:36:54Z",
+      "side": 1,
+      "message": "For property access, perhaps we should also precompile a bunch of stubs that load various combinations of inobject and out-of-object / tagged and double properties rather than decoding the data-driven handler. Compiling them for up to like 10 properties is probably few enough to not blow up the binary too much, while speeding up the most common property accesses. That way we only need to load the map from the feedback vector to check if the feedback is still valid.",
+      "parentUuid": "ac35ab70_7df368e9",
+      "revId": "3625569f39b5219b12440cb0f12092ad5f63e40f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
