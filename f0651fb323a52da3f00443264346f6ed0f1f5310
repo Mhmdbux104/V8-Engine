@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63412275_0314986c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-06-27T08:43:05Z",
+      "side": 1,
+      "message": "PTAL. This makes it at least run on one x64 debug bot. Do other configurations are needed?",
+      "revId": "f0651fb323a52da3f00443264346f6ed0f1f5310",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9c1e689_8856f123",
+        "filename": "test/bigint/BUILD.gn",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-06-27T08:43:05Z",
+      "side": 1,
+      "message": "There\u0027s some hidden assumption somewhere in MB that the suite key and the target name must be the same. Hence I add this dummy target. I think it\u0027s still fine to call the actual executable differently.",
+      "revId": "f0651fb323a52da3f00443264346f6ed0f1f5310",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
