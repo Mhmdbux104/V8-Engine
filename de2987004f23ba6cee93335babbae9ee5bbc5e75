@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4370a744_dcd2f8ab",
+        "filename": "src/compiler/access-info.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-06-27T14:03:08Z",
+      "side": 1,
+      "message": "The summary is in lines 445/446. I\u0027ve expanded that comment.",
+      "parentUuid": "1a8fcfda_03f2bb1e",
+      "range": {
+        "startLine": 451,
+        "startChar": 15,
+        "endLine": 451,
+        "endChar": 55
+      },
+      "revId": "de2987004f23ba6cee93335babbae9ee5bbc5e75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "01fdc8ec_a62d4e7c",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "40d55091_a891e659",
+        "filename": "src/compiler/access-info.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 477,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-06-27T14:03:08Z",
+      "side": 1,
+      "message": "Turns out I was probably being more conservative than necessary here, and the target\u0027s prototype doesn\u0027t actually matter.\n\n(That said, loosening the requirements also doesn\u0027t really matter: the goal here isn\u0027t to support as much existing code as possible, because without `--experimental-wasm-custom-descriptors` there can be no existing code at all that would hit this path. So the goal is to enable future toolchains to emit the right code that we can optimize, and perhaps a secondary goal is to lay reasonable groundwork for potential future expansion of our support -- for the latter it\u0027s not obvious whether being more permissive or more restrictive is the better short-term strategy: restrictions without strong reasons could cause confusion, permissions that end up being difficult to support could cause headaches.)",
+      "parentUuid": "01fdc8ec_a62d4e7c",
+      "range": {
+        "startLine": 477,
+        "startChar": 25,
+        "endLine": 477,
+        "endChar": 57
+      },
+      "revId": "de2987004f23ba6cee93335babbae9ee5bbc5e75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "09dd4233_7f51e50a",
@@ -77,6 +125,30 @@
       "writtenOn": "2025-06-27T08:58:42Z",
       "side": 1,
       "message": "I think you might have answered this before, but I can never remember the exact Proxy trapping semantics -- why is this necessary? The proxy should trap before we get to the target\u0027s properties anyway, no?",
+      "range": {
+        "startLine": 478,
+        "startChar": 6,
+        "endLine": 478,
+        "endChar": 39
+      },
+      "revId": "de2987004f23ba6cee93335babbae9ee5bbc5e75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cddbdba5_c33214f8",
+        "filename": "src/compiler/access-info.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 478,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-06-27T14:03:08Z",
+      "side": 1,
+      "message": "Yes, the key point is that we don\u0027t want to spend time checking the trap result for validity.",
+      "parentUuid": "09dd4233_7f51e50a",
       "range": {
         "startLine": 478,
         "startChar": 6,
