@@ -4,6 +4,7 @@
 
 #include "src/maglev/maglev-compilation-info.h"
 
+#include <cstddef>
 #include <optional>
 
 #include "src/codegen/compiler.h"
@@ -39,6 +40,7 @@ class V8_NODISCARD MaglevCompilationHandleScope final {
 
   ~MaglevCompilationHandleScope() {
     info_->set_persistent_handles(persistent_.Detach());
+    thread_graph_labeller = nullptr;
   }
 
  private:
@@ -126,6 +128,7 @@ MaglevCompilationInfo::~MaglevCompilationInfo() {
 void MaglevCompilationInfo::set_graph_labeller(
     MaglevGraphLabeller* graph_labeller) {
   graph_labeller_.reset(graph_labeller);
+  thread_graph_labeller = graph_labeller_.get();
 }
 
 #ifdef V8_ENABLE_MAGLEV
