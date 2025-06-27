@@ -139,6 +139,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "eb48a250_270dd198",
+        "filename": "third_party/googletest/README.chromium",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-06-27T06:19:44Z",
+      "side": 1,
+      "message": "I think you can leave as manual but depending on how the folks in Chromium decide we could probably easily adjust this one.",
+      "parentUuid": "84cde669_f2c45e3d",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 4
+      },
+      "revId": "dec0abce4e486fccf213019fc2778299bde6381a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2ca17047_45b8e2e2",
         "filename": "third_party/highway/README.chromium",
         "patchSetId": 3
