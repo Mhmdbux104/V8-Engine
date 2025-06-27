@@ -161,6 +161,45 @@ class IncrementalStringBuilder {
   DirectHandle<String> current_part_;
 };
 
+// This class is a string builder for when you want std::string-esque behavior,
+// for operating on a single contiguous growable buffer.
+//
+// It is used for interop with temporal_rs' DiplomatWrite writers (but may find
+// use in other contexts)
+class SingleUTF8BufferStringBuilder {
+ public:
+  explicit SingleUTF8BufferStringBuilder(Isolate* isolate);
+
+  // Get the underlying buffer. It is valid for writes in the range
+  // [0, Capacity())
+  V8_INLINE uint8_t* Chars(const DisallowGarbageCollection& no_gc,
+                           const SharedStringAccessGuardIfNeeded& access_guard);
+
+  // Grows the buffer so it can hold *at least* `capacity`. May grow
+  // to be larger.
+  //
+  // Returns false on failure
+  bool Grow(uint32_t capacity, const DisallowGarbageCollection& no_gc,
+            const SharedStringAccessGuardIfNeeded& access_guard);
+
+  V8_INLINE uint32_t Capacity() const;
+  V8_INLINE uint32_t Length() const;
+  V8_INLINE void SetLength(uint32_t length);
+
+  MaybeDirectHandle<String> Finish();
+
+ private:
+  // Same as IncrementalStringBuilder for now
+  static const int kInitialCapacity = 32;
+  static const int kMaxCapacity = 16 * 1024;
+  static const int kCapacityGrowthFactor = 2;
+
+  Isolate* isolate_;
+  bool overflowed_;
+  uint32_t current_length_;
+  DirectHandle<SeqOneByteString> buffer_;
+};
+
 }  // namespace internal
 }  // namespace v8
 
