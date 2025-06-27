@@ -88,6 +88,24 @@
       "parentUuid": "a5a4efe3_01be1b18",
       "revId": "17decf8295aa8499546035455ccb691a883caebb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c115bc82_9d99d387",
+        "filename": "src/objects/js-date-time-format.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2766,
+      "author": {
+        "id": 1526357
+      },
+      "writtenOn": "2025-06-27T16:54:49Z",
+      "side": 1,
+      "message": "If there\u0027s general agreement that these macros *should* be simplified in that direction, we also have the option of landing that CL (so that the followup refactors can land, they\u0027re bitrotty) and separately working on seeing if we can expand the error to support all defaultables.",
+      "parentUuid": "e9e91aff_cc4c37de",
+      "revId": "17decf8295aa8499546035455ccb691a883caebb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
