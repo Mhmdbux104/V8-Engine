@@ -34,6 +34,24 @@
       "parentUuid": "d8ecfff3_1f253cce",
       "revId": "6616a05a4378dee713ebdb458bb9dc39159e4760",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4cad238_1ac5a47e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2025-06-27T08:23:59Z",
+      "side": 1,
+      "message": "No, in general once you get the required +1 votes, you\u0027re free to submit the CL.\nIn the future, if/when there\u0027s a better fix for this issue, make sure to refer to the `Bug: 427600174` and eventually to resolve it as fixed. It\u0027s still assigned to you:\nhttps://issues.chromium.org/issues/427600174\nThank you once again!",
+      "parentUuid": "dcd3fef1_9229a34e",
+      "revId": "6616a05a4378dee713ebdb458bb9dc39159e4760",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
