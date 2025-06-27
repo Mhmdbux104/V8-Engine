@@ -4223,8 +4223,8 @@ void CodeStubAssembler::TryStoreArrayElement(ElementsKind kind, Label* bailout,
 
     BIND(&undefined);
     {
-      StoreFixedDoubleArrayUndefined(
-          TNode<FixedDoubleArray>::UncheckedCast(elements), index);
+      StoreFixedDoubleArrayUndefined(UncheckedCast<FixedDoubleArray>(elements),
+                                     index);
       Goto(&done);
     }
     BIND(&done);
