@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "43fd09e2_c92b840e",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1526357
+      },
+      "writtenOn": "2025-06-27T03:32:45Z",
+      "side": 1,
+      "message": "I went ahead and made the change; but still want confirmation that the defaulting behavior is indeed what we want.",
+      "parentUuid": "03e38a6a_85af6dd9",
+      "range": {
+        "startLine": 237,
+        "startChar": 37,
+        "endLine": 237,
+        "endChar": 57
+      },
+      "revId": "6632c1ce98018aa93ebaa3705e2378000644e4d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fd96821d_f0032a40",
         "filename": "src/execution/isolate.h",
         "patchSetId": 4

@@ -52,6 +52,24 @@
       "parentUuid": "bc56a1a0_31668e98",
       "revId": "d131e4b97a070e171a70ec0a6726dd01da98276a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c75ed40_8ed5b98e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1526357
+      },
+      "writtenOn": "2025-06-27T03:32:45Z",
+      "side": 1,
+      "message": "Unnecessary now that NullMaybeHandle is gone. We still consider removing kNullMaybeHandle, though",
+      "parentUuid": "9f9b873d_90f09ec4",
+      "revId": "d131e4b97a070e171a70ec0a6726dd01da98276a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
