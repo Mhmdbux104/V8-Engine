@@ -39,6 +39,30 @@
       },
       "revId": "483ba184450b89eee004e88c8f9779d8341aa856",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e72cb7c1_99a7ca81",
+        "filename": "src/strings/string-builder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1526357
+      },
+      "writtenOn": "2025-06-27T15:20:02Z",
+      "side": 1,
+      "message": "Oh. Yeah, that could be a problem.\n\nIt\u0027s not going to be a problem with Temporal: Temporal happens to only produce ASCII strings. If we ever switch ECMA402/Intl over to ICU4X, though, it will be a problem. I could rename this to SingleLatin1BufferBuilder and have it still be useful *for now* though. It just won\u0027t be extensible to other stringifiers, which makes this abstraction less useful overall.\n\nIt\u0027s also a problem with IncrementalStringBuilder: we might want to add an AppendUTF8String method that handles upgrading it when it is two-byte.",
+      "parentUuid": "217386cd_1939fae2",
+      "range": {
+        "startLine": 200,
+        "startChar": 15,
+        "endLine": 200,
+        "endChar": 31
+      },
+      "revId": "483ba184450b89eee004e88c8f9779d8341aa856",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
