@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "59df155c_cd935638",
+        "filename": "src/objects/js-date-time-format.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 918,
+      "author": {
+        "id": 1526357
+      },
+      "writtenOn": "2025-06-27T08:18:39Z",
+      "side": 1,
+      "message": "Yeah unfortunately icu::Calendar doesn\u0027t have any \"kind\" enum the way ICU4X/temporal_rs do.\n\nI\u0027m *considering* adding an API to temporal_rs that allows for checking against a string, there are some challenges there.\n\nI initially was just going to parse other_kind into an AnyCalendarKind, but there are some subtleties in how ICU4C interprets some of the calendar codes. This is all an area of active spec change, unfortunately. We can come up with something better when this settles down.\n\nCalendars getting introduced is rare but possible, most likely new calendars will end up only in ICU4X/temporal_rs and not ICU4C, so the list of string matches won\u0027t grow.",
+      "parentUuid": "12d2c69a_27cc4102",
+      "range": {
+        "startLine": 918,
+        "startChar": 7,
+        "endLine": 918,
+        "endChar": 18
+      },
+      "revId": "2e196270b38cdd924085de7ca44b1198dc766bd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "90c1f5d8_02bc4955",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-06-27T08:12:25Z",
       "side": 1,
       "message": "should this be `UNREACHABLE()` instead of false? Or is the switch above not exhaustive? If it isn\u0027t, could it be?",
+      "range": {
+        "startLine": 959,
+        "startChar": 2,
+        "endLine": 959,
+        "endChar": 15
+      },
+      "revId": "2e196270b38cdd924085de7ca44b1198dc766bd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e54d6f90_7369bada",
+        "filename": "src/objects/js-date-time-format.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 959,
+      "author": {
+        "id": 1526357
+      },
+      "writtenOn": "2025-06-27T08:18:39Z",
+      "side": 1,
+      "message": "It\u0027s not exhaustive, it cannot be. There may be times when temporal_rs supports more or fewer calendars than ICU4C.\n\nIn the long run we hope to use ICU4X for implementing Intl and then this problem will go away.",
+      "parentUuid": "90c1f5d8_02bc4955",
       "range": {
         "startLine": 959,
         "startChar": 2,
