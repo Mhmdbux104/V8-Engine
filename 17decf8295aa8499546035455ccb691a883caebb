@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9b26325_2744e78a",
+        "filename": "src/objects/js-date-time-format.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2766,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-06-27T09:17:32Z",
+      "side": 1,
+      "message": "Ouch. This is really confusing with `std::optional\u003cMaybeDirectHandle\u003cT\u003e\u003e` return types, clearly returning `{}` doesn\u0027t work well here and it\u0027s also easy to pick the wrong macro and get unexpected results.\n\nI don\u0027t have other ideas yet but let\u0027s think.",
+      "revId": "17decf8295aa8499546035455ccb691a883caebb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
