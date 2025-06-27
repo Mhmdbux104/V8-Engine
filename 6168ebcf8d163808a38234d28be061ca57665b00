@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "1770089e_b0821d15",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-06-27T11:04:11Z",
+      "side": 1,
+      "message": "can you expand slightly on the fix, for future documentation? It\u0027s that ICs were unnecessarily boxing undefined NaNs into undefined, right?",
+      "range": {
+        "startLine": 7,
+        "startChar": 5,
+        "endLine": 7,
+        "endChar": 8
+      },
+      "revId": "6168ebcf8d163808a38234d28be061ca57665b00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "f571ffc1_d779af61",
@@ -14,6 +37,52 @@
       "writtenOn": "2025-06-27T09:54:21Z",
       "side": 1,
       "message": "PTAL, thanks",
+      "revId": "6168ebcf8d163808a38234d28be061ca57665b00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0929e09_0835a45f",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 5942,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-06-27T11:04:11Z",
+      "side": 1,
+      "message": "I guess this could be a `requires` clause? static_assert is also fine though, your call.",
+      "range": {
+        "startLine": 5939,
+        "startChar": 0,
+        "endLine": 5942,
+        "endChar": 66
+      },
+      "revId": "6168ebcf8d163808a38234d28be061ca57665b00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98dd657f_32cb5023",
+        "filename": "src/codegen/code-stub-assembler.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 1955,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-06-27T11:04:11Z",
+      "side": 1,
+      "message": "this is just a drive-by, right? Can you include it in the commit message?",
+      "range": {
+        "startLine": 1955,
+        "startChar": 2,
+        "endLine": 1955,
+        "endChar": 10
+      },
       "revId": "6168ebcf8d163808a38234d28be061ca57665b00",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
