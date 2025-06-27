@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae2aaaa3_4debf10b",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1526357
+      },
+      "writtenOn": "2025-06-27T05:22:52Z",
+      "side": 1,
+      "message": "Yes! It\u0027s just temporary;\n\nI\u0027ll add a comment.",
+      "parentUuid": "b82f052b_b8724f18",
+      "revId": "50a48a4c5e87457bb0ce73a03bfcf2182cb505fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7b8c0cf2_e654090f",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-06-27T05:19:27Z",
       "side": 1,
       "message": "nit: end with a \u0027.\u0027, and consider adding a specific name of such a macro. Same below.",
+      "revId": "50a48a4c5e87457bb0ce73a03bfcf2182cb505fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ab22eeb_e11f5562",
+        "filename": "src/handles/maybe-handles.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1526357
+      },
+      "writtenOn": "2025-06-27T05:22:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7b8c0cf2_e654090f",
       "revId": "50a48a4c5e87457bb0ce73a03bfcf2182cb505fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
