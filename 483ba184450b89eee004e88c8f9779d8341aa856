@@ -16,6 +16,29 @@
       "message": "Asking a couple people for review so I can get feedback on whether this is necessary, and whether the approach is the right one, before I continue to make this nice. Don\u0027t worry about in-depth review for now.\n\nHappy to answer any questions, this is somewhat complicated. I could probably do a pass to add comments, but I didn\u0027t want to spend too much time on polish before I got some feedback.",
       "revId": "483ba184450b89eee004e88c8f9779d8341aa856",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "217386cd_1939fae2",
+        "filename": "src/strings/string-builder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-06-27T08:42:31Z",
+      "side": 1,
+      "message": "high level feedback, I think possibly without understanding this CL fully --- SeqOneByteString is for Latin1 strings, V8 strings are never UTF8. Is this part of the design?",
+      "range": {
+        "startLine": 200,
+        "startChar": 15,
+        "endLine": 200,
+        "endChar": 31
+      },
+      "revId": "483ba184450b89eee004e88c8f9779d8341aa856",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
