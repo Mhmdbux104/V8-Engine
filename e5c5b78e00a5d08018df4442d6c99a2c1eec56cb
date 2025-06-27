@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "e5c5b78e00a5d08018df4442d6c99a2c1eec56cb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3909132_9a9b7717",
+        "filename": "src/objects/js-regexp.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-06-27T05:28:49Z",
+      "side": 1,
+      "message": "I stumbled a bit while reading this since it\u0027s not clear that you mean\n\n`!(signed_length \u003e\u003d 0 \u0026\u0026 signed_length \u003c original_length)`\n\nMaybe \"never be both: positive and ...\"?\n\nAlso, why did you remove the DCHECK? I\u0027d suggest keeping it, and also dchecking the conditions you describe in the text:\n\n- `\u003c\u003d 5*kMaxLength`\n- `signed_length \u003c 0 || signed_length \u003c original_length`",
+      "revId": "e5c5b78e00a5d08018df4442d6c99a2c1eec56cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
