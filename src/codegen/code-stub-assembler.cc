@@ -4223,8 +4223,8 @@ void CodeStubAssembler::TryStoreArrayElement(ElementsKind kind, Label* bailout,
 
     BIND(&undefined);
     {
-      StoreFixedDoubleArrayUndefined(
-          TNode<FixedDoubleArray>::UncheckedCast(elements), index);
+      StoreFixedDoubleArrayUndefined(UncheckedCast<FixedDoubleArray>(elements),
+                                     index);
       Goto(&done);
     }
     BIND(&done);
@@ -5933,8 +5933,13 @@ void CodeStubAssembler::StoreFixedDoubleArrayHole(TNode<FixedDoubleArray> array,
 }
 
 #ifdef V8_ENABLE_EXPERIMENTAL_UNDEFINED_DOUBLE
+template <typename TIndex>
 void CodeStubAssembler::StoreFixedDoubleArrayUndefined(
-    TNode<FixedDoubleArray> array, TNode<IntPtrT> index) {
+    TNode<FixedDoubleArray> array, TNode<TIndex> index) {
+  static_assert(std::is_same_v<TIndex, Smi> ||
+                    std::is_same_v<TIndex, UintPtrT> ||
+                    std::is_same_v<TIndex, IntPtrT>,
+                "Only Smi, UintPtrT or IntPtrT index is allowed");
   TNode<IntPtrT> offset =
       ElementOffsetFromIndex(index, PACKED_DOUBLE_ELEMENTS,
                              OFFSET_OF_DATA_START(FixedArray) - kHeapObjectTag);
