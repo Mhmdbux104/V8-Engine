@@ -16,6 +16,23 @@
       "message": "Thanks",
       "revId": "6eb63f6c6924d7d94dfda77476278bf10a052a7e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3cd00028_4c97a57d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-06-27T08:34:17Z",
+      "side": 1,
+      "message": "TY, still lgtm",
+      "revId": "6eb63f6c6924d7d94dfda77476278bf10a052a7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
