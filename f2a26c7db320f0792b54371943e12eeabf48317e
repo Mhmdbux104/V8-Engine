@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bdb3bcdb_ab4dbc5c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-06-27T05:01:56Z",
+      "side": 1,
+      "message": "Looks good to me.",
+      "revId": "f2a26c7db320f0792b54371943e12eeabf48317e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04046ac7_16f5bf9a",
+        "filename": "src/compiler/backend/riscv/code-generator-riscv.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3825,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-06-27T05:01:56Z",
+      "side": 1,
+      "message": "```suggestion\n      uint64_t index1 \u003d (sew \u003d\u003d E8) ? 0x0E0C0A0806040200 : 0x0006000400020000;\n```",
+      "revId": "f2a26c7db320f0792b54371943e12eeabf48317e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8ffcc4e_3d70b9e1",
+        "filename": "src/compiler/backend/riscv/code-generator-riscv.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3826,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-06-27T05:01:56Z",
+      "side": 1,
+      "message": "```suggestion\n      uint64_t index2 \u003d (sew \u003d\u003d E8) ? 0x0F0D0B0907050301 : 0x0007000500030001;\n```",
+      "revId": "f2a26c7db320f0792b54371943e12eeabf48317e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ffd89b46_adf7cf5c",
+        "filename": "src/compiler/backend/riscv/code-generator-riscv.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3859,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-06-27T05:01:56Z",
+      "side": 1,
+      "message": "```suggestion\n      uint64_t index1 \u003d (sew \u003d\u003d E8) ? 0x0E0C0A0806040200 : 0x0006000400020000;\n```",
+      "revId": "f2a26c7db320f0792b54371943e12eeabf48317e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f795c5f1_85efca15",
+        "filename": "src/compiler/backend/riscv/code-generator-riscv.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3860,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-06-27T05:01:56Z",
+      "side": 1,
+      "message": "```suggestion\n      uint64_t index2 \u003d (sew \u003d\u003d E8) ? 0x0F0D0B0907050301 : 0x0007000500030001;\n```",
+      "revId": "f2a26c7db320f0792b54371943e12eeabf48317e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
