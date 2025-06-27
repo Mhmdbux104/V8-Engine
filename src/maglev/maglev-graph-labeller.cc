@@ -1,0 +1,24 @@
+// Copyright 2024 the V8 project authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+#include "src/maglev/maglev-graph-labeller.h"
+
+namespace v8 {
+namespace internal {
+namespace maglev {
+
+thread_local MaglevGraphLabeller* thread_graph_labeller;
+
+CurrentMaglevGraphLabellerScope::CurrentMaglevGraphLabellerScope(
+    MaglevGraphLabeller* graph_labeller) {
+  DCHECK_NOT_NULL(current_broker);
+  thread_graph_labeller = graph_labeller;
+}
+CurrentMaglevGraphLabellerScope::~CurrentMaglevGraphLabellerScope() {
+  thread_graph_labeller = nullptr;
+}
+
+}  // namespace maglev
+}  // namespace internal
+}  // namespace v8
