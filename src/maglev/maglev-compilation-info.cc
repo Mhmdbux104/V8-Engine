@@ -126,6 +126,7 @@ MaglevCompilationInfo::~MaglevCompilationInfo() {
 void MaglevCompilationInfo::set_graph_labeller(
     MaglevGraphLabeller* graph_labeller) {
   graph_labeller_.reset(graph_labeller);
+  thread_graph_labeller = graph_labeller_.get();
 }
 
 #ifdef V8_ENABLE_MAGLEV
