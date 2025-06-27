@@ -166,6 +166,24 @@ V8_INLINE void IncrementalStringBuilder::ShrinkCurrentPart() {
       current_index_));
 }
 
+V8_INLINE uint8_t* SingleUTF8BufferStringBuilder::Chars(
+    const DisallowGarbageCollection& no_gc,
+    const SharedStringAccessGuardIfNeeded& access_guard) {
+  return buffer_->GetChars(no_gc, access_guard);
+}
+
+V8_INLINE uint32_t SingleUTF8BufferStringBuilder::Capacity() const {
+  return buffer_->length();
+}
+V8_INLINE uint32_t SingleUTF8BufferStringBuilder::Length() const {
+  return current_length_;
+}
+
+V8_INLINE void SingleUTF8BufferStringBuilder::SetLength(uint32_t len) {
+  DCHECK(len <= Capacity());
+  current_length_ = len;
+}
+
 }  // namespace internal
 }  // namespace v8
 
