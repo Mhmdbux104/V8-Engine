@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54438f1b_82f90edd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-06-27T17:13:04Z",
+      "side": 1,
+      "message": "PTAL.\n\nWe have many occurrences of the pattern \"determine result length, allocate BigInt of that length, write result into it\", so I considered refactoring them all to harden them against immediate concurrent modification, but ended up concluding that `FromString` really is the only case where such a mutation would cause trouble; so I think this very targeted fix is appropriate.",
+      "revId": "4fd2d35a7e1bbeb8357882c09451e791f239c795",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
