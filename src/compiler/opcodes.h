@@ -235,6 +235,8 @@
   V(JSForInNext)                       \
   V(JSForInPrepare)                    \
   V(JSGetIterator)                     \
+  V(JSForOfNext)                       \
+  V(JSForOfStep)                       \
   V(JSLoadMessage)                     \
   V(JSStoreMessage)                    \
   V(JSLoadModule)                      \
@@ -1477,6 +1479,8 @@ class V8_EXPORT_PRIVATE IrOpcode {
       case kJSForInNext:
       case kJSForInPrepare:
       case kJSGetIterator:
+      case kJSForOfNext:
+      case kJSForOfStep:
       case kJSGetTemplateObject:
       case kJSHasProperty:
       case kJSInstanceOf:

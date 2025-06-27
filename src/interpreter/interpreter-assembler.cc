@@ -1063,6 +1063,31 @@ InterpreterAssembler::CallRuntimeN(TNode<Uint32T> function_id,
                                    const RegListNodePair& args,
                                    int return_count);
 
+std::pair<TNode<Object>, TNode<Object>>
+InterpreterAssembler::CallIteratorNextAndUnpack(TNode<Object> iterator,
+                                                TNode<Object> next_method,
+                                                TNode<Context> context) {
+  TNode<JSAny> result =
+      Call(context, next_method, UncheckedCast<JSAny>(iterator));
+
+  Label if_js_receiver(this), if_not_js_receiver(this, Label::kDeferred);
+  Branch(IsJSReceiver(CAST(result)), &if_js_receiver, &if_not_js_receiver);
+
+  BIND(&if_not_js_receiver);
+  {
+    CallRuntime(Runtime::kThrowIteratorResultNotAnObject, context, result);
+    Unreachable();
+  }
+
+  BIND(&if_js_receiver);
+  TNode<JSReceiver> result_receiver = CAST(result);
+  TNode<Object> done =
+      LoadObjectField(result_receiver, JSIteratorResult::kDoneOffset);
+  TNode<Object> value =
+      LoadObjectField(result_receiver, JSIteratorResult::kValueOffset);
+  return {value, done};
+}
+
 TNode<Int32T> InterpreterAssembler::UpdateInterruptBudget(
     TNode<Int32T> weight) {
   TNode<JSFunction> function = LoadFunctionClosure();
