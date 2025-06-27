@@ -1655,6 +1655,11 @@ void LiftoffAssembler::AtomicCompareExchangeTaggedPointer(
 
 void LiftoffAssembler::AtomicFence() { dmb(ISH); }
 
+void LiftoffAssembler::Pause() {
+  // TODO(mliedtke): Can we also emit a yield instruction like on arm64?
+  nop();
+}
+
 void LiftoffAssembler::LoadCallerFrameSlot(LiftoffRegister dst,
                                            uint32_t caller_slot_idx,
                                            ValueKind kind) {
