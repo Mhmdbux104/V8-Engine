@@ -63,6 +63,23 @@
       "message": "This was found when we tried to use index\u003d5 as the v8::Context slot for our own embedder data (to avoid a clash with Chromium which uses the various gin embedder values).  In doing so, when we set our index\u003d5 slot to some pointer on a v8::Context that had not had a ScriptState set, the embedder data array was resized to have 6 slots, and the index\u003d2 slot (which ScriptState uses) was initialized to the undefined value (EmbedderDataArray::EnsureCapacity -\u003e Factory::NewEmbedderDataArray).  When this context then ended up in ScriptState::MaybeFrom, it ended up returning a non-null pointer that was not pointing to a valid ScriptState, and then we got a crash upon access.\n\nWe can do a more isolated change by simply updating Factory::NewEmbedderDataArray to initialize the values to Smi::zero(), but the CL presented here includes the other locations with a similar TODO comment.  Happy to change as necessary.",
       "revId": "2657c86de4106323fb7959f4483509f894c19b82",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20524d29_dc5b6666",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1296743
+      },
+      "writtenOn": "2025-06-27T20:41:13Z",
+      "side": 1,
+      "message": "What\u0027s the plan here?  Did you want changes, or is this good to land?  For reference we\u0027ve been running with this patch internally since March, to no ill effects.",
+      "revId": "2657c86de4106323fb7959f4483509f894c19b82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
