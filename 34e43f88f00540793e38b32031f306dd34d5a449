@@ -3,6 +3,40 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "2b466cce_3e52e988",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-06-28T05:30:39Z",
+      "side": 1,
+      "message": "I think the changes are correct, but I don\u0027t like that the `pc_offset` is grabbed so far away from the builtin calls. This was already a problem before correctly changing to `pc_offset_for_safepoint`.",
+      "revId": "34e43f88f00540793e38b32031f306dd34d5a449",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5571093f_11d3bf6d",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1190,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-06-28T05:30:39Z",
+      "side": 1,
+      "message": "I would grab `pc_offset_for_safepoint` right after `CallBuiltin(ool-\u003ebuiltin)`.",
+      "revId": "34e43f88f00540793e38b32031f306dd34d5a449",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "fad42e31_e0d6a3b6",
         "filename": "src/wasm/baseline/liftoff-compiler.cc",
         "patchSetId": 1
@@ -14,6 +48,40 @@
       "writtenOn": "2025-06-27T14:12:52Z",
       "side": 1,
       "message": "This line fixed the test.",
+      "revId": "34e43f88f00540793e38b32031f306dd34d5a449",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d17aa0a_b379faba",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5704,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-06-28T05:30:39Z",
+      "side": 1,
+      "message": "I\u0027d feel a bit better about grabbing the `pc_offset` right after `CallBuiltin` and passing it to `RegisterDebugSideTableEntry`.",
+      "revId": "34e43f88f00540793e38b32031f306dd34d5a449",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ef3f9bb_75448a4a",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 10209,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-06-28T05:30:39Z",
+      "side": 1,
+      "message": "Is this `pc_offset` supposed to go with the builtin call or some other call? It feels like pretty shaky code. Maybe the `pc_offset` should be passed to `FinishCode`?",
       "revId": "34e43f88f00540793e38b32031f306dd34d5a449",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
