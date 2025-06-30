@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1fe6e62_dc1b2ee2",
+        "filename": "src/heap/memory-chunk.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-06-30T12:15:13Z",
+      "side": 1,
+      "message": "I didn\u0027t think it was worth refactoring so I left it like that.",
+      "parentUuid": "bfac070e_c294efa3",
+      "range": {
+        "startLine": 66,
+        "startChar": 2,
+        "endLine": 66,
+        "endChar": 4
+      },
+      "revId": "78803fcff0c0d923b8945685ac3a7a7266ade6cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aff92626_15ffe2dd",
@@ -81,6 +105,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "81536722_4801c97c",
+        "filename": "src/heap/memory-chunk.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-06-30T12:15:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aff92626_15ffe2dd",
+      "range": {
+        "startLine": 69,
+        "startChar": 2,
+        "endLine": 69,
+        "endChar": 11
+      },
+      "revId": "78803fcff0c0d923b8945685ac3a7a7266ade6cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2f13c6aa_ded5c72d",
@@ -94,6 +142,30 @@
       "writtenOn": "2025-06-30T12:10:40Z",
       "side": 1,
       "message": "`CHECK_NULL`",
+      "range": {
+        "startLine": 78,
+        "startChar": 2,
+        "endLine": 78,
+        "endChar": 13
+      },
+      "revId": "78803fcff0c0d923b8945685ac3a7a7266ade6cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d43d3179_b1316c50",
+        "filename": "src/heap/memory-chunk.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-06-30T12:15:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2f13c6aa_ded5c72d",
       "range": {
         "startLine": 78,
         "startChar": 2,
