@@ -258,8 +258,8 @@ class TypeCanonicalizer {
         // different index space (note that collisions in hashing are OK
         // though).
         static_assert(kMaxCanonicalTypes <= kMaxUInt32 / 2);
-        // TODO(403372470): Add the 'exact' bit.
-        hasher.Add((value_type.is_exact() << 1) | value_type.is_nullable());
+        hasher.Add((value_type.is_shared() << 2) |
+                   (value_type.is_exact() << 1) | value_type.is_nullable());
         hasher.Add((value_type.ref_index().index - recgroup.first.index) +
                    kMaxCanonicalTypes);
       } else {
