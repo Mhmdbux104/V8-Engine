@@ -257,6 +257,24 @@
       "parentUuid": "169827a8_bedc9f00",
       "revId": "869fbe34e6696a126171f909fd68bd2539a9dcaf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4aaee4c4_fddb732d",
+        "filename": "test/unittests/wasm/simd-shuffle-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 794,
+      "author": {
+        "id": 4022376
+      },
+      "writtenOn": "2025-06-30T10:08:25Z",
+      "side": 1,
+      "message": "Yep, this doesn\u0027t do anything yet. This CL is just changes to the canonical matching infrastructure which enables isel + codegen next, which is why the tests here only verify shuffle patterns vs canonical. But I can certainly add some tests for it now - or would it be better to include these with the isel and codegen changes?",
+      "parentUuid": "94a2aef0_ffaeffab",
+      "revId": "869fbe34e6696a126171f909fd68bd2539a9dcaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
