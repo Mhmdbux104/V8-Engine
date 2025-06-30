@@ -16,6 +16,92 @@
       "message": "ptal",
       "revId": "78803fcff0c0d923b8945685ac3a7a7266ade6cb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71e21519_5cb1f449",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-06-30T12:10:40Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "78803fcff0c0d923b8945685ac3a7a7266ade6cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bfac070e_c294efa3",
+        "filename": "src/heap/memory-chunk.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-06-30T12:10:40Z",
+      "side": 1,
+      "message": "I guess that\u0027s okay. The alternative is refactoring the delete calls to not call this method multiple times. \n\nI couldn\u0027t convince myself that it\u0027s worth it right now.",
+      "range": {
+        "startLine": 66,
+        "startChar": 2,
+        "endLine": 66,
+        "endChar": 4
+      },
+      "revId": "78803fcff0c0d923b8945685ac3a7a7266ade6cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aff92626_15ffe2dd",
+        "filename": "src/heap/memory-chunk.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-06-30T12:10:40Z",
+      "side": 1,
+      "message": "Let\u0027s make this a `CHECK_EQ`",
+      "range": {
+        "startLine": 69,
+        "startChar": 2,
+        "endLine": 69,
+        "endChar": 11
+      },
+      "revId": "78803fcff0c0d923b8945685ac3a7a7266ade6cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f13c6aa_ded5c72d",
+        "filename": "src/heap/memory-chunk.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-06-30T12:10:40Z",
+      "side": 1,
+      "message": "`CHECK_NULL`",
+      "range": {
+        "startLine": 78,
+        "startChar": 2,
+        "endLine": 78,
+        "endChar": 13
+      },
+      "revId": "78803fcff0c0d923b8945685ac3a7a7266ade6cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
