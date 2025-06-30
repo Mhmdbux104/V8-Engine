@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1a5cd77_5dc6a7d2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3397972
+      },
+      "writtenOn": "2025-06-30T12:02:51Z",
+      "side": 1,
+      "message": "Hi Camillo, would you mind taking a look at this? This helps suppressing compilation warnings in Node.js where invokes `v8::Global\u003cT\u003e::SetWeak`. Thank you!",
+      "revId": "37957d2da37bef4d92b724f907356f83b657255b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
