@@ -7,6 +7,7 @@
 #include <algorithm>
 
 #include "src/base/platform/mutex.h"
+#include "src/common/ptr-compr-inl.h"
 #include "src/execution/isolate.h"
 #include "src/heap/large-page-metadata.h"
 #include "src/heap/memory-allocator.h"
@@ -283,7 +284,10 @@ class PagePool::ReleasePooledChunksTask final : public CancelableTask {
   ReleasePooledChunksTask& operator=(const ReleasePooledChunksTask&) = delete;
 
  private:
-  void RunInternal() override { pool_->ReleaseUpTo(isolate_, release_time_); }
+  void RunInternal() override {
+    PtrComprCageAccessScope scope(isolate_);
+    pool_->ReleaseUpTo(isolate_, release_time_);
+  }
 
   Isolate* const isolate_;
   PagePool* const pool_;
@@ -389,7 +393,7 @@ class PagePool::ReleasePooledLargeChunksTask final : public CancelableTask {
  public:
   ReleasePooledLargeChunksTask(Isolate* isolate, PagePool* pool,
                                InternalTime time)
-      : CancelableTask(isolate), pool_(pool), time_(time) {}
+      : CancelableTask(isolate), isolate_(isolate), pool_(pool), time_(time) {}
 
   ~ReleasePooledLargeChunksTask() override = default;
   ReleasePooledLargeChunksTask(const ReleasePooledLargeChunksTask&) = delete;
@@ -398,8 +402,12 @@ class PagePool::ReleasePooledLargeChunksTask final : public CancelableTask {
 
  private:
   // v8::internal::CancelableTask overrides.
-  void RunInternal() override { pool_->large_pool_.ReleaseUpTo(time_); }
+  void RunInternal() override {
+    PtrComprCageAccessScope scope(isolate_);
+    pool_->large_pool_.ReleaseUpTo(time_);
+  }
 
+  Isolate* const isolate_;
   PagePool* pool_;
   InternalTime time_;
 };
