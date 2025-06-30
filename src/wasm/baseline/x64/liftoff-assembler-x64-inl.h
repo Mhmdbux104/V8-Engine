@@ -540,11 +540,11 @@ void LiftoffAssembler::EmitWriteBarrier(Register target_object,
   Label exit;
   CheckPageFlag(target_object, kScratchRegister,
                 MemoryChunk::kPointersFromHereAreInterestingMask, zero, &exit,
-                Label::kNear);
-  JumpIfSmi(stored_value, &exit, Label::kNear);
+                Label::kFar);
+  JumpIfSmi(stored_value, &exit, Label::kFar);
   CheckPageFlag(stored_value, kScratchRegister,
                 MemoryChunk::kPointersToHereAreInterestingMask, zero, &exit,
-                Label::kNear);
+                Label::kFar);
   leaq(kScratchRegister, store_location);
 
   CallRecordWriteStubSaveRegisters(target_object, kScratchRegister,
