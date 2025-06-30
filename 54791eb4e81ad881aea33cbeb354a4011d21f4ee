@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7cab246_989c5f45",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-06-30T15:41:18Z",
+      "side": 1,
+      "message": "It\u0027s probably a lost battle, but I didn\u0027t stop telling people yet that it\u0027s \"Wasm\" and not \"WASM\" :)",
+      "range": {
+        "startLine": 9,
+        "startChar": 51,
+        "endLine": 9,
+        "endChar": 55
+      },
+      "revId": "54791eb4e81ad881aea33cbeb354a4011d21f4ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
