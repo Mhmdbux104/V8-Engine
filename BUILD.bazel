@@ -137,8 +137,6 @@ v8_flag(name = "v8_enable_snapshot_code_comments")
 
 v8_flag(name = "v8_enable_snapshot_native_code_counters")
 
-v8_flag(name = "v8_enable_static_roots")
-
 v8_flag(name = "v8_enable_trace_maps")
 
 v8_flag(name = "v8_enable_v8_checks")
@@ -339,6 +337,17 @@ selects.config_setting_group(
     ],
 )
 
+# v8_enable_pointer_compression is valid whenever it is explicitly defined
+# or we have the default settings for targets x64 and arm64.
+selects.config_setting_group(
+    name = "is_v8_enable_static_roots",
+    match_all = [
+        ":is_v8_enable_pointer_compression",
+        ":v8_enable_external_code_space",
+        ":is_v8_enable_webassembly",
+    ],
+)
+
 # Pointer cage, true by default if v8_enable_pointer_compression.
 v8_flag(
     name = "v8_enable_pointer_compression_shared_cage",
@@ -473,7 +482,6 @@ v8_config(
         "v8_enable_slow_dchecks": "ENABLE_SLOW_DCHECKS",
         "v8_enable_runtime_call_stats": "V8_RUNTIME_CALL_STATS",
         "v8_enable_snapshot_native_code_counters": "V8_SNAPSHOT_NATIVE_CODE_COUNTERS",
-        "v8_enable_static_roots": "V8_STATIC_ROOTS",
         "v8_enable_trace_maps": "V8_TRACE_MAPS",
         "v8_enable_turbofan": "V8_ENABLE_TURBOFAN",
         "v8_enable_v8_checks": "V8_ENABLE_CHECKS",
@@ -4456,6 +4464,12 @@ v8_library(
         "@abseil-cpp//absl/functional:overload",
         "@highway//:hwy",
     ],
+    icu_defines = [] + select({
+        ":is_v8_enable_static_roots": [
+            "V8_STATIC_ROOTS",
+        ],
+        "//conditions:default": [],
+    }),
 )
 
 v8_library(
@@ -4475,6 +4489,12 @@ v8_library(
     icu_srcs = [":icu/snapshot_files"],
     noicu_deps = [":noicu/v8_libshared"],
     noicu_srcs = [":noicu/snapshot_files"],
+    icu_defines = [] + select({
+        ":is_v8_enable_static_roots": [
+            "V8_STATIC_ROOTS",
+        ],
+        "//conditions:default": [],
+    }),
     visibility = ["//visibility:public"],
 )
 
