@@ -51,6 +51,24 @@
       "parentUuid": "04285d42_d3338c1e",
       "revId": "270fe2815c82f1b1a6217734c3926e5ed41efeca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bed6fb0b_a4c0b488",
+        "filename": "test/mjsunit/mjsunit.status",
+        "patchSetId": 1
+      },
+      "lineNbr": 649,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-06-30T14:45:02Z",
+      "side": 1,
+      "message": "Thanks, makes sense. Optional suggestion: Could you add a comment to the status file mentioning that reason, something like `// Uses multiple memories, which the interpreter doesn\u0027t support (yet).`, ideally linking a bug, in case you plan on implementing that?",
+      "parentUuid": "aa7e3853_1b1310b3",
+      "revId": "270fe2815c82f1b1a6217734c3926e5ed41efeca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
