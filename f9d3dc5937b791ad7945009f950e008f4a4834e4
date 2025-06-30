@@ -208,6 +208,24 @@
       "parentUuid": "f923229a_8359615c",
       "revId": "f9d3dc5937b791ad7945009f950e008f4a4834e4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ecc577a_d5bc91d6",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 6123,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-06-30T07:38:14Z",
+      "side": 1,
+      "message": "And simply leaving the local variable uninitialized? Then the compiler should report a warning/error if the variable wasn\u0027t assigned to in a branch?",
+      "parentUuid": "270aa6b1_73a64754",
+      "revId": "f9d3dc5937b791ad7945009f950e008f4a4834e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
