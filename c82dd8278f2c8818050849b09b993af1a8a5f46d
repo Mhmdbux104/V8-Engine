@@ -99,6 +99,24 @@
       "parentUuid": "be7d180e_855467d4",
       "revId": "c82dd8278f2c8818050849b09b993af1a8a5f46d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03e7745d_cd9cf4d1",
+        "filename": "test/mjsunit/wasm/deopt/deopt-signal-handler.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-06-30T16:28:36Z",
+      "side": 0,
+      "message": "That was probably the `DCHECK` that the thread-in-wasm flag is not set when registering new data with the trap handler (via `WasmCode::RegisterTrapHandlerData()` -\u003e `RegisterHandlerData`).\n\nSo while that `DCHECK` is not relevant any more, keeping a test case which executes that path sounds good.",
+      "parentUuid": "ce7f2dd3_f6594280",
+      "revId": "c82dd8278f2c8818050849b09b993af1a8a5f46d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
