@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf0ff520_ab4852c1",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4762,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-06-30T07:14:28Z",
+      "side": 1,
+      "message": "Wdyt about extracting this and below to `RegExpStack::New` and `Delete` static functions? Similar code is already there for freeing the internal array.",
+      "revId": "c9dd093b9ba917dc5a6a0513e28b93384bc81466",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c68b1644_1e5e734b",
+        "filename": "src/regexp/regexp-stack.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-06-30T07:14:28Z",
+      "side": 1,
+      "message": "Why did you pull this pattern out of the constructor? If possible, I\u0027d prefer keeping it there since a new ThreadLocal always has to reset to the static stack. Also above.",
+      "revId": "c9dd093b9ba917dc5a6a0513e28b93384bc81466",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ac61017_df3ee9e9",
+        "filename": "src/regexp/regexp-stack.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-06-30T07:14:28Z",
+      "side": 1,
+      "message": "Suggestion: extract this to `ThreadLocal::NewDynamicStack` and put it next to `ThreadLocal::DeleteDynamicStack` (now called `FreeMemoryIfOwned`) so related code is clearly next to each other.",
+      "revId": "c9dd093b9ba917dc5a6a0513e28b93384bc81466",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
