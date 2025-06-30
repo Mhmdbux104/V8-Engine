@@ -117,17 +117,10 @@ extern char probe_memory_continuation[]
 #endif  // V8_TRAP_HANDLER_VIA_SIMULATOR
 
 bool TryHandleSignal(int signum, siginfo_t* info, void* context) {
-  // Ensure the faulting thread was actually running Wasm code. This should be
-  // the first check in the trap handler to guarantee that the
-  // g_thread_in_wasm_code flag is only set in wasm code. Otherwise a later
-  // signal handler is executed with the flag set.
-  if (!g_thread_in_wasm_code) return false;
+  ThreadInTrapHandlerScope trap_handler_scope;
 
-  // Clear g_thread_in_wasm_code, primarily to protect against nested faults.
-  // The only path that resets the flag to true is if we find a landing pad (in
-  // which case this function returns true). Otherwise we leave the flag unset
-  // since we do not return to wasm code.
-  g_thread_in_wasm_code = false;
+  // Check for nested faults and bail out early in that case.
+  if (trap_handler_scope.IsNestedFault()) return false;
 
   // Bail out early in case we got called for the wrong kind of signal.
   if (signum != kOobSignal) return false;
@@ -147,7 +140,7 @@ bool TryHandleSignal(int signum, siginfo_t* info, void* context) {
   // with the crash going unreported. The scope object makes sure to restore the
   // signal mask on return from this function. We put the scope object in a
   // separate block to ensure that we restore the signal mask before we restore
-  // the g_thread_in_wasm_code flag.
+  // the g_thread_in_trap_handler flag (via the ThreadInTrapHandlerScope).
   {
     UnmaskOobSignalScope unmask_oob_signal;
 
@@ -214,11 +207,6 @@ bool TryHandleSignal(int signum, siginfo_t* info, void* context) {
     *fault_address_reg = fault_addr;
 #endif
   }
-  // We will return to wasm code, so restore the g_thread_in_wasm_code flag.
-  // This should only be done once the signal is blocked again (outside the
-  // {UnmaskOobSignalScope}) to ensure that we do not catch a signal we raise
-  // inside of the handler.
-  g_thread_in_wasm_code = true;
   return true;
 }
 
