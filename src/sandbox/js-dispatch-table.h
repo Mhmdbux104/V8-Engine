@@ -246,10 +246,12 @@ class V8_EXPORT_PRIVATE JSDispatchTable
 
   // The following methods are used to pre allocate entries and then initialize
   // them later.
-  JSDispatchHandle PreAllocateEntries(Space* space, int num,
-                                      bool ensure_static_handles);
-  bool PreAllocatedEntryNeedsInitialization(Space* space,
-                                            JSDispatchHandle handle);
+  void PreAllocateEntries(Space* space, int num, bool ensure_static_handles);
+  JSDispatchHandle first_preallocated_entry() const {
+    DCHECK_NE(first_preallocated_entry_, kNullJSDispatchHandle);
+    return first_preallocated_entry_;
+  }
+  bool PreAllocatedEntriesNeedInitialization(Space* space);
   void InitializePreAllocatedEntry(Space* space, JSDispatchHandle handle,
                                    Tagged<Code> code, uint16_t parameter_count);
 
@@ -310,7 +312,14 @@ class V8_EXPORT_PRIVATE JSDispatchTable
 
   static constexpr bool kWriteBarrierSetsEntryMarkBit = true;
 
+  static inline JSDispatchHandle NextDispatchHandle(JSDispatchHandle handle) {
+    return static_cast<JSDispatchHandle>(static_cast<uint32_t>(handle) +
+                                         (1 << kJSDispatchHandleShift));
+  }
+
  private:
+  JSDispatchHandle first_preallocated_entry_ = kNullJSDispatchHandle;
+
   static inline bool IsCompatibleCode(Tagged<Code> code,
                                       uint16_t parameter_count);
 

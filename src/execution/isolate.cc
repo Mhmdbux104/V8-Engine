@@ -7791,43 +7791,50 @@ void Isolate::InitializeBuiltinJSDispatchTable() {
   base::MutexGuard guard(read_only_dispatch_entries_mutex_.Pointer());
   JSDispatchTable* jdt = IsolateGroup::current()->js_dispatch_table();
 
-  bool needs_initialization =
-      !V8_STATIC_DISPATCH_HANDLES_BOOL ||
-      jdt->PreAllocatedEntryNeedsInitialization(
-          read_only_heap_->js_dispatch_table_space(),
-          builtin_dispatch_handle(JSBuiltinDispatchHandleRoot::Idx::kFirst));
+  static_assert(Builtins::kAllBuiltinsAreIsolateIndependent);
 
-  if (needs_initialization) {
+  if (jdt->PreAllocatedEntriesNeedInitialization(
+          read_only_heap_->js_dispatch_table_space())) {
     std::optional<JSDispatchTable::UnsealReadOnlySegmentScope> unseal_scope;
     if (V8_STATIC_DISPATCH_HANDLES_BOOL) {
       unseal_scope.emplace(jdt);
     }
+    JSDispatchHandle cur = jdt->first_preallocated_entry();
     for (JSBuiltinDispatchHandleRoot::Idx idx =
              JSBuiltinDispatchHandleRoot::kFirst;
          idx < JSBuiltinDispatchHandleRoot::kCount;
          idx = static_cast<JSBuiltinDispatchHandleRoot::Idx>(
              static_cast<int>(idx) + 1)) {
       Builtin builtin = JSBuiltinDispatchHandleRoot::to_builtin(idx);
+#if V8_STATIC_DISPATCH_HANDLES_BOOL
+      CHECK_EQ(builtin_dispatch_handle(builtin), cur);
+#endif
       DCHECK(Builtins::IsIsolateIndependent(builtin));
       Tagged<Code> code = builtins_.code(builtin);
       DCHECK(code->entrypoint_tag() == CodeEntrypointTag::kJSEntrypointTag);
       // TODO(olivf, 40931165): It might be more robust to get the static
       // parameter count of this builtin.
       int parameter_count = code->parameter_count();
-#if V8_STATIC_DISPATCH_HANDLES_BOOL
-      JSDispatchHandle handle = builtin_dispatch_handle(builtin);
       jdt->InitializePreAllocatedEntry(
-          read_only_heap_->js_dispatch_table_space(), handle, code,
+          read_only_heap_->js_dispatch_table_space(), cur, code,
           parameter_count);
-#else
-      CHECK_LT(idx, JSBuiltinDispatchHandleRoot::kTableSize);
-      JSDispatchHandle handle = jdt->AllocateAndInitializeEntry(
-          read_only_heap_->js_dispatch_table_space(), parameter_count, code);
-      isolate_data_.builtin_dispatch_table()[idx] = handle;
-#endif  // V8_STATIC_DISPATCH_HANDLES_BOOL
+      cur = JSDispatchTable::NextDispatchHandle(cur);
     }
   }
-#endif
+#if !V8_STATIC_DISPATCH_HANDLES_BOOL
+  {
+    JSDispatchHandle cur = jdt->first_preallocated_entry();
+    for (JSBuiltinDispatchHandleRoot::Idx idx =
+             JSBuiltinDispatchHandleRoot::kFirst;
+         idx < JSBuiltinDispatchHandleRoot::kCount;
+         idx = static_cast<JSBuiltinDispatchHandleRoot::Idx>(
+             static_cast<int>(idx) + 1)) {
+      isolate_data_.builtin_dispatch_table()[idx] = cur;
+      cur = JSDispatchTable::NextDispatchHandle(cur);
+    }
+  }
+#endif  // V8_STATIC_DISPATCH_HANDLES_BOOL
+#endif  // V8_ENABLE_LEAPTIERING
 }
 
 void Isolate::PrintNumberStringCacheStats(const char* comment,
