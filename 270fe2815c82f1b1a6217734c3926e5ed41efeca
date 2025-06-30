@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14c5a6fb_ec1d5e64",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-06-30T13:47:42Z",
+      "side": 1,
+      "message": "LGTM with question",
+      "revId": "270fe2815c82f1b1a6217734c3926e5ed41efeca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04285d42_d3338c1e",
+        "filename": "test/mjsunit/mjsunit.status",
+        "patchSetId": 1
+      },
+      "lineNbr": 649,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-06-30T13:47:42Z",
+      "side": 1,
+      "message": "Just out of interest: what specifically about these is not supported? The whole bulk memory ops proposal?",
+      "revId": "270fe2815c82f1b1a6217734c3926e5ed41efeca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
