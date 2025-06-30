@@ -96,8 +96,8 @@ TNode<Object> BinaryOpAssembler::Generate_AddWithFeedback(
       // Not overflowed.
       {
         var_type_feedback = SmiConstant(BinaryOperationFeedback::kSignedSmall);
-        UpdateFeedback(var_type_feedback.value(), maybe_feedback_vector(),
-                       slot_id, update_feedback_mode);
+        // UpdateFeedback(var_type_feedback.value(), maybe_feedback_vector(),
+        //                slot_id, update_feedback_mode);
         var_result = smi_result;
         Goto(&end);
       }
@@ -179,8 +179,9 @@ TNode<Object> BinaryOpAssembler::Generate_AddWithFeedback(
     }
     BIND(&AdditiveSafeInteger_overflow_check_done);
 
-    UpdateFeedback(var_type_feedback.value(), maybe_feedback_vector(), slot_id,
-                   update_feedback_mode);
+    // UpdateFeedback(var_type_feedback.value(), maybe_feedback_vector(),
+    // slot_id,
+    //                update_feedback_mode);
     Goto(&end);
   }
 
@@ -238,8 +239,8 @@ TNode<Object> BinaryOpAssembler::Generate_AddWithFeedback(
                   &lhs_is_string_rhs_is_not_string);
 
         var_type_feedback = SmiConstant(BinaryOperationFeedback::kString);
-        UpdateFeedback(var_type_feedback.value(), maybe_feedback_vector(),
-                       slot_id, update_feedback_mode);
+        // UpdateFeedback(var_type_feedback.value(), maybe_feedback_vector(),
+        //                slot_id, update_feedback_mode);
         var_result =
             CallBuiltin(Builtin::kStringAdd_CheckNone, context(), lhs, rhs);
 
@@ -260,8 +261,8 @@ TNode<Object> BinaryOpAssembler::Generate_AddWithFeedback(
 
         var_type_feedback =
             SmiConstant(BinaryOperationFeedback::kStringOrStringWrapper);
-        UpdateFeedback(var_type_feedback.value(), maybe_feedback_vector(),
-                       slot_id, update_feedback_mode);
+        // UpdateFeedback(var_type_feedback.value(), maybe_feedback_vector(),
+        //                slot_id, update_feedback_mode);
         TNode<String> rhs_string =
             CAST(LoadJSPrimitiveWrapperValue(CAST(rhs_heap_object)));
         var_result = CallBuiltin(Builtin::kStringAdd_CheckNone, context(), lhs,
@@ -298,8 +299,8 @@ TNode<Object> BinaryOpAssembler::Generate_AddWithFeedback(
                        UncheckedCast<IntPtrT>(rhs_raw.value()), &if_overflow));
 
       var_type_feedback = SmiConstant(BinaryOperationFeedback::kBigInt64);
-      UpdateFeedback(var_type_feedback.value(), maybe_feedback_vector(),
-                     slot_id, update_feedback_mode);
+      // UpdateFeedback(var_type_feedback.value(), maybe_feedback_vector(),
+      //                slot_id, update_feedback_mode);
       Goto(&end);
 
       BIND(&if_overflow);
@@ -316,15 +317,16 @@ TNode<Object> BinaryOpAssembler::Generate_AddWithFeedback(
     GotoIf(TaggedIsSmi(var_result.value()), &bigint_too_big);
 
     var_type_feedback = SmiConstant(BinaryOperationFeedback::kBigInt);
-    UpdateFeedback(var_type_feedback.value(), maybe_feedback_vector(), slot_id,
-                   update_feedback_mode);
+    // UpdateFeedback(var_type_feedback.value(), maybe_feedback_vector(),
+    // slot_id,
+    //                update_feedback_mode);
     Goto(&end);
 
     BIND(&bigint_too_big);
     {
       // Update feedback to prevent deopt loop.
-      UpdateFeedback(SmiConstant(BinaryOperationFeedback::kAny),
-                     maybe_feedback_vector(), slot_id, update_feedback_mode);
+      // UpdateFeedback(SmiConstant(BinaryOperationFeedback::kAny),
+      //                maybe_feedback_vector(), slot_id, update_feedback_mode);
       ThrowRangeError(context(), MessageTemplate::kBigIntTooBig);
     }
   }
@@ -343,8 +345,9 @@ TNode<Object> BinaryOpAssembler::Generate_AddWithFeedback(
 
   BIND(&call_add_stub);
   {
-    UpdateFeedback(var_type_feedback.value(), maybe_feedback_vector(), slot_id,
-                   update_feedback_mode);
+    // UpdateFeedback(var_type_feedback.value(), maybe_feedback_vector(),
+    // slot_id,
+    //                update_feedback_mode);
     var_result = CallBuiltin(Builtin::kAdd, context(), lhs, rhs);
     Goto(&end);
   }
@@ -426,16 +429,18 @@ BinaryOpAssembler::Generate_AddStringConstantInternalizeWithFeedback(
     TNode<Uint16T> itype = LoadInstanceType(CAST(other_operand));
     GotoIfNot(IsStringInstanceType(itype), &set_feedback_to_any_then_slow);
 
-    var_type_feedback = SmiConstant(BinaryOperationFeedback::kString);
-    UpdateFeedback(var_type_feedback.value(), maybe_feedback_vector(), slot_id,
-                   update_feedback_mode);
+    // var_type_feedback = SmiConstant(BinaryOperationFeedback::kString);
+    // UpdateFeedback(var_type_feedback.value(), maybe_feedback_vector(),
+    // slot_id,
+    //                update_feedback_mode);
     GotoIfNot(IsInternalizedStringInstanceType(itype), &slow);
     Goto(&next);
 
     BIND(&set_feedback_to_any_then_slow);
-    var_type_feedback = SmiConstant(BinaryOperationFeedback::kAny);
-    UpdateFeedback(var_type_feedback.value(), maybe_feedback_vector(), slot_id,
-                   update_feedback_mode);
+    // var_type_feedback = SmiConstant(BinaryOperationFeedback::kAny);
+    // UpdateFeedback(var_type_feedback.value(), maybe_feedback_vector(),
+    // slot_id,
+    //                update_feedback_mode);
     Goto(&slow);
 
     BIND(&next);
@@ -539,8 +544,8 @@ TNode<Object> BinaryOpAssembler::Generate_BinaryOperationWithFeedback(
     {
       Comment("perform smi operation");
       var_result = smiOperation(lhs_smi, CAST(rhs), &var_type_feedback);
-      UpdateFeedback(var_type_feedback.value(), maybe_feedback_vector(),
-                     slot_id, update_feedback_mode);
+      // UpdateFeedback(var_type_feedback.value(), maybe_feedback_vector(),
+      //                slot_id, update_feedback_mode);
       Goto(&end);
     }
   }
@@ -583,8 +588,9 @@ TNode<Object> BinaryOpAssembler::Generate_BinaryOperationWithFeedback(
   BIND(&do_float_operation);
   {
     var_type_feedback = SmiConstant(BinaryOperationFeedback::kNumber);
-    UpdateFeedback(var_type_feedback.value(), maybe_feedback_vector(), slot_id,
-                   update_feedback_mode);
+    // UpdateFeedback(var_type_feedback.value(), maybe_feedback_vector(),
+    // slot_id,
+    //                update_feedback_mode);
     TNode<Float64T> lhs_value = var_float_lhs.value();
     TNode<Float64T> rhs_value = var_float_rhs.value();
     TNode<Float64T> value = floatOperation(lhs_value, rhs_value);
@@ -655,8 +661,9 @@ TNode<Object> BinaryOpAssembler::Generate_BinaryOperationWithFeedback(
   if (IsBigInt64OpSupported(this, op)) {
     BIND(&if_both_bigint64);
     var_type_feedback = SmiConstant(BinaryOperationFeedback::kBigInt64);
-    UpdateFeedback(var_type_feedback.value(), maybe_feedback_vector(), slot_id,
-                   update_feedback_mode);
+    // UpdateFeedback(var_type_feedback.value(), maybe_feedback_vector(),
+    // slot_id,
+    //                update_feedback_mode);
 
     TVARIABLE(UintPtrT, lhs_raw);
     TVARIABLE(UintPtrT, rhs_raw);
@@ -690,9 +697,9 @@ TNode<Object> BinaryOpAssembler::Generate_BinaryOperationWithFeedback(
         BIND(&if_div_zero);
         {
           // Update feedback to prevent deopt loop.
-          UpdateFeedback(SmiConstant(BinaryOperationFeedback::kAny),
-                         maybe_feedback_vector(), slot_id,
-                         update_feedback_mode);
+          // UpdateFeedback(SmiConstant(BinaryOperationFeedback::kAny),
+          //                maybe_feedback_vector(), slot_id,
+          //                update_feedback_mode);
           ThrowRangeError(context(), MessageTemplate::kBigIntDivZero);
         }
         break;
@@ -707,9 +714,9 @@ TNode<Object> BinaryOpAssembler::Generate_BinaryOperationWithFeedback(
         BIND(&if_div_zero);
         {
           // Update feedback to prevent deopt loop.
-          UpdateFeedback(SmiConstant(BinaryOperationFeedback::kAny),
-                         maybe_feedback_vector(), slot_id,
-                         update_feedback_mode);
+          // UpdateFeedback(SmiConstant(BinaryOperationFeedback::kAny),
+          //                maybe_feedback_vector(), slot_id,
+          //                update_feedback_mode);
           ThrowRangeError(context(), MessageTemplate::kBigIntDivZero);
         }
         break;
@@ -722,8 +729,9 @@ TNode<Object> BinaryOpAssembler::Generate_BinaryOperationWithFeedback(
   BIND(&if_both_bigint);
   {
     var_type_feedback = SmiConstant(BinaryOperationFeedback::kBigInt);
-    UpdateFeedback(var_type_feedback.value(), maybe_feedback_vector(), slot_id,
-                   update_feedback_mode);
+    // UpdateFeedback(var_type_feedback.value(), maybe_feedback_vector(),
+    // slot_id,
+    //                update_feedback_mode);
     switch (op) {
       case Operation::kSubtract: {
         var_result =
@@ -733,8 +741,9 @@ TNode<Object> BinaryOpAssembler::Generate_BinaryOperationWithFeedback(
         GotoIfNot(TaggedIsSmi(var_result.value()), &end);
 
         // Update feedback to prevent deopt loop.
-        UpdateFeedback(SmiConstant(BinaryOperationFeedback::kAny),
-                       maybe_feedback_vector(), slot_id, update_feedback_mode);
+        // UpdateFeedback(SmiConstant(BinaryOperationFeedback::kAny),
+        //                maybe_feedback_vector(), slot_id,
+        //                update_feedback_mode);
         ThrowRangeError(context(), MessageTemplate::kBigIntTooBig);
         break;
       }
@@ -751,8 +760,9 @@ TNode<Object> BinaryOpAssembler::Generate_BinaryOperationWithFeedback(
 
         // Handles BigIntTooBig exception.
         // Update feedback to prevent deopt loop.
-        UpdateFeedback(SmiConstant(BinaryOperationFeedback::kAny),
-                       maybe_feedback_vector(), slot_id, update_feedback_mode);
+        // UpdateFeedback(SmiConstant(BinaryOperationFeedback::kAny),
+        //                maybe_feedback_vector(), slot_id,
+        //                update_feedback_mode);
         ThrowRangeError(context(), MessageTemplate::kBigIntTooBig);
 
         BIND(&termination_requested);
@@ -772,8 +782,9 @@ TNode<Object> BinaryOpAssembler::Generate_BinaryOperationWithFeedback(
 
         // Handles BigIntDivZero exception.
         // Update feedback to prevent deopt loop.
-        UpdateFeedback(SmiConstant(BinaryOperationFeedback::kAny),
-                       maybe_feedback_vector(), slot_id, update_feedback_mode);
+        // UpdateFeedback(SmiConstant(BinaryOperationFeedback::kAny),
+        //                maybe_feedback_vector(), slot_id,
+        //                update_feedback_mode);
         ThrowRangeError(context(), MessageTemplate::kBigIntDivZero);
 
         BIND(&termination_requested);
@@ -793,8 +804,9 @@ TNode<Object> BinaryOpAssembler::Generate_BinaryOperationWithFeedback(
 
         // Handles BigIntDivZero exception.
         // Update feedback to prevent deopt loop.
-        UpdateFeedback(SmiConstant(BinaryOperationFeedback::kAny),
-                       maybe_feedback_vector(), slot_id, update_feedback_mode);
+        // UpdateFeedback(SmiConstant(BinaryOperationFeedback::kAny),
+        //                maybe_feedback_vector(), slot_id,
+        //                update_feedback_mode);
         ThrowRangeError(context(), MessageTemplate::kBigIntDivZero);
 
         BIND(&termination_requested);
@@ -821,8 +833,9 @@ TNode<Object> BinaryOpAssembler::Generate_BinaryOperationWithFeedback(
 
   BIND(&call_stub);
   {
-    UpdateFeedback(var_type_feedback.value(), maybe_feedback_vector(), slot_id,
-                   update_feedback_mode);
+    // UpdateFeedback(var_type_feedback.value(), maybe_feedback_vector(),
+    // slot_id,
+    //                update_feedback_mode);
     TNode<Object> result;
     switch (op) {
       case Operation::kSubtract:
@@ -1022,8 +1035,9 @@ TNode<Object> BinaryOpAssembler::Generate_BitwiseBinaryOpWithOptionalFeedback(
   {
     if (slot) {
       // Ensure that the feedback is updated before we throw.
-      UpdateFeedback(SmiConstant(BinaryOperationFeedback::kAny),
-                     (*maybe_feedback_vector)(), *slot, update_feedback_mode);
+      // UpdateFeedback(SmiConstant(BinaryOperationFeedback::kAny),
+      //                (*maybe_feedback_vector)(), *slot,
+      //                update_feedback_mode);
     }
     ThrowTypeError(context(), MessageTemplate::kBigIntMixedTypes);
   }
@@ -1034,14 +1048,14 @@ TNode<Object> BinaryOpAssembler::Generate_BitwiseBinaryOpWithOptionalFeedback(
                        bitwise_op);
 
     if (slot) {
-      TNode<Smi> result_type = SelectSmiConstant(
-          TaggedIsSmi(result.value()), BinaryOperationFeedback::kSignedSmall,
-          BinaryOperationFeedback::kNumber);
-      TNode<Smi> input_feedback =
-          SmiOr(var_left_feedback.value(), var_right_feedback.value());
-      TNode<Smi> feedback = SmiOr(result_type, input_feedback);
-      UpdateFeedback(feedback, (*maybe_feedback_vector)(), *slot,
-                     update_feedback_mode);
+      // TNode<Smi> result_type = SelectSmiConstant(
+      //     TaggedIsSmi(result.value()), BinaryOperationFeedback::kSignedSmall,
+      //     BinaryOperationFeedback::kNumber);
+      // TNode<Smi> input_feedback =
+      //     SmiOr(var_left_feedback.value(), var_right_feedback.value());
+      // TNode<Smi> feedback = SmiOr(result_type, input_feedback);
+      // UpdateFeedback(feedback, (*maybe_feedback_vector)(), *slot,
+      //                update_feedback_mode);
     }
     Goto(&done);
   }
@@ -1065,10 +1079,10 @@ TNode<Object> BinaryOpAssembler::Generate_BitwiseBinaryOpWithOptionalFeedback(
       BIND(&if_both_bigint64);
       if (slot) {
         // {feedback} is Any if {left} or {right} is non-number.
-        TNode<Smi> feedback =
-            SmiOr(var_left_feedback.value(), var_right_feedback.value());
-        UpdateFeedback(feedback, (*maybe_feedback_vector)(), *slot,
-                       update_feedback_mode);
+        // TNode<Smi> feedback =
+        //     SmiOr(var_left_feedback.value(), var_right_feedback.value());
+        // UpdateFeedback(feedback, (*maybe_feedback_vector)(), *slot,
+        //                update_feedback_mode);
       }
 
       TVARIABLE(UintPtrT, left_raw);
@@ -1105,10 +1119,10 @@ TNode<Object> BinaryOpAssembler::Generate_BitwiseBinaryOpWithOptionalFeedback(
       if (slot) {
         // Ensure that the feedback is updated even if the runtime call below
         // would throw.
-        TNode<Smi> feedback =
-            SmiOr(var_left_feedback.value(), var_right_feedback.value());
-        UpdateFeedback(feedback, (*maybe_feedback_vector)(), *slot,
-                       update_feedback_mode);
+        // TNode<Smi> feedback =
+        //     SmiOr(var_left_feedback.value(), var_right_feedback.value());
+        // UpdateFeedback(feedback, (*maybe_feedback_vector)(), *slot,
+        //                update_feedback_mode);
       }
 
       switch (bitwise_op) {
@@ -1121,9 +1135,9 @@ TNode<Object> BinaryOpAssembler::Generate_BitwiseBinaryOpWithOptionalFeedback(
 
           if (slot) {
             // Update feedback to prevent deopt loop.
-            UpdateFeedback(SmiConstant(BinaryOperationFeedback::kAny),
-                           (*maybe_feedback_vector)(), *slot,
-                           update_feedback_mode);
+            // UpdateFeedback(SmiConstant(BinaryOperationFeedback::kAny),
+            //                (*maybe_feedback_vector)(), *slot,
+            //                update_feedback_mode);
           }
           ThrowRangeError(context(), MessageTemplate::kBigIntTooBig);
           break;
@@ -1137,9 +1151,9 @@ TNode<Object> BinaryOpAssembler::Generate_BitwiseBinaryOpWithOptionalFeedback(
 
           if (slot) {
             // Update feedback to prevent deopt loop.
-            UpdateFeedback(SmiConstant(BinaryOperationFeedback::kAny),
-                           (*maybe_feedback_vector)(), *slot,
-                           update_feedback_mode);
+            // UpdateFeedback(SmiConstant(BinaryOperationFeedback::kAny),
+            //                (*maybe_feedback_vector)(), *slot,
+            //                update_feedback_mode);
           }
           ThrowRangeError(context(), MessageTemplate::kBigIntTooBig);
           break;
@@ -1153,9 +1167,9 @@ TNode<Object> BinaryOpAssembler::Generate_BitwiseBinaryOpWithOptionalFeedback(
 
           if (slot) {
             // Update feedback to prevent deopt loop.
-            UpdateFeedback(SmiConstant(BinaryOperationFeedback::kAny),
-                           (*maybe_feedback_vector)(), *slot,
-                           update_feedback_mode);
+            // UpdateFeedback(SmiConstant(BinaryOperationFeedback::kAny),
+            //                (*maybe_feedback_vector)(), *slot,
+            //                update_feedback_mode);
           }
           ThrowRangeError(context(), MessageTemplate::kBigIntTooBig);
           break;
@@ -1169,9 +1183,9 @@ TNode<Object> BinaryOpAssembler::Generate_BitwiseBinaryOpWithOptionalFeedback(
 
           if (slot) {
             // Update feedback to prevent deopt loop.
-            UpdateFeedback(SmiConstant(BinaryOperationFeedback::kAny),
-                           (*maybe_feedback_vector)(), *slot,
-                           update_feedback_mode);
+            // UpdateFeedback(SmiConstant(BinaryOperationFeedback::kAny),
+            //                (*maybe_feedback_vector)(), *slot,
+            //                update_feedback_mode);
           }
           ThrowRangeError(context(), MessageTemplate::kBigIntTooBig);
           break;
@@ -1185,9 +1199,9 @@ TNode<Object> BinaryOpAssembler::Generate_BitwiseBinaryOpWithOptionalFeedback(
 
           if (slot) {
             // Update feedback to prevent deopt loop.
-            UpdateFeedback(SmiConstant(BinaryOperationFeedback::kAny),
-                           (*maybe_feedback_vector)(), *slot,
-                           update_feedback_mode);
+            // UpdateFeedback(SmiConstant(BinaryOperationFeedback::kAny),
+            //                (*maybe_feedback_vector)(), *slot,
+            //                update_feedback_mode);
           }
           ThrowRangeError(context(), MessageTemplate::kBigIntTooBig);
           break;
@@ -1195,9 +1209,9 @@ TNode<Object> BinaryOpAssembler::Generate_BitwiseBinaryOpWithOptionalFeedback(
         case Operation::kShiftRightLogical: {
           if (slot) {
             // Ensure that the feedback is updated before we throw.
-            UpdateFeedback(SmiConstant(BinaryOperationFeedback::kAny),
-                           (*maybe_feedback_vector)(), *slot,
-                           update_feedback_mode);
+            // UpdateFeedback(SmiConstant(BinaryOperationFeedback::kAny),
+            //                (*maybe_feedback_vector)(), *slot,
+            //                update_feedback_mode);
           }
           // BigInt does not support logical right shift.
           ThrowTypeError(context(), MessageTemplate::kBigIntShr);
@@ -1212,8 +1226,9 @@ TNode<Object> BinaryOpAssembler::Generate_BitwiseBinaryOpWithOptionalFeedback(
     {
       if (slot) {
         // Ensure that the feedback is updated before we throw.
-        UpdateFeedback(SmiConstant(BinaryOperationFeedback::kAny),
-                       (*maybe_feedback_vector)(), *slot, update_feedback_mode);
+        // UpdateFeedback(SmiConstant(BinaryOperationFeedback::kAny),
+        //                (*maybe_feedback_vector)(), *slot,
+        //                update_feedback_mode);
       }
       ThrowTypeError(context(), MessageTemplate::kBigIntMixedTypes);
     }
@@ -1270,10 +1285,11 @@ BinaryOpAssembler::Generate_BitwiseBinaryOpWithSmiOperandAndOptionalFeedback(
       result =
           BitwiseOp(var_left_word32.value(), SmiToInt32(right_smi), bitwise_op);
       if (slot) {
-        TNode<Smi> result_type = SelectSmiConstant(
-            TaggedIsSmi(result.value()), BinaryOperationFeedback::kSignedSmall,
-            BinaryOperationFeedback::kNumber);
-        feedback = SmiOr(result_type, var_left_feedback.value());
+        // TNode<Smi> result_type = SelectSmiConstant(
+        //     TaggedIsSmi(result.value()),
+        //     BinaryOperationFeedback::kSignedSmall,
+        //     BinaryOperationFeedback::kNumber);
+        // feedback = SmiOr(result_type, var_left_feedback.value());
       }
       Goto(&done);
     }
@@ -1282,8 +1298,9 @@ BinaryOpAssembler::Generate_BitwiseBinaryOpWithSmiOperandAndOptionalFeedback(
     {
       if (slot) {
         // Ensure that the feedback is updated before we throw.
-        UpdateFeedback(SmiConstant(BinaryOperationFeedback::kAny),
-                       (*maybe_feedback_vector)(), *slot, update_feedback_mode);
+        // UpdateFeedback(SmiConstant(BinaryOperationFeedback::kAny),
+        //                (*maybe_feedback_vector)(), *slot,
+        //                update_feedback_mode);
       }
       ThrowTypeError(context(), MessageTemplate::kBigIntMixedTypes);
     }
@@ -1291,8 +1308,8 @@ BinaryOpAssembler::Generate_BitwiseBinaryOpWithSmiOperandAndOptionalFeedback(
 
   BIND(&done);
   if (slot) {
-    UpdateFeedback(feedback.value(), (*maybe_feedback_vector)(), *slot,
-                   update_feedback_mode);
+    // UpdateFeedback(feedback.value(), (*maybe_feedback_vector)(), *slot,
+    //                update_feedback_mode);
   }
   return result.value();
 }

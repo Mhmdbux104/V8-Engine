@@ -194,8 +194,6 @@ DEF_COMPARE(GreaterThanOrEqual)
   TF_BUILTIN(Name##_Baseline, CodeStubAssembler) {                          \
     auto lhs = Parameter<Object>(Descriptor::kLeft);                        \
     auto rhs = Parameter<Object>(Descriptor::kRight);                       \
-    auto slot = UncheckedParameter<UintPtrT>(Descriptor::kSlot);            \
-                                                                            \
     TVARIABLE(Smi, var_type_feedback);                                      \
     TVARIABLE(Object, var_exception);                                       \
     Label if_exception(this, Label::kDeferred);                             \
@@ -206,14 +204,10 @@ DEF_COMPARE(GreaterThanOrEqual)
           Operation::k##Name, lhs, rhs,                                     \
           [&]() { return LoadContextFromBaseline(); }, &var_type_feedback); \
     }                                                                       \
-    auto feedback_vector = LoadFeedbackVectorFromBaseline();                \
-    UpdateFeedback(var_type_feedback.value(), feedback_vector, slot);       \
                                                                             \
     Return(result);                                                         \
     BIND(&if_exception);                                                    \
     {                                                                       \
-      feedback_vector = LoadFeedbackVectorFromBaseline();                   \
-      UpdateFeedback(var_type_feedback.value(), feedback_vector, slot);     \
       CallRuntime(Runtime::kReThrow, LoadContextFromBaseline(),             \
                   var_exception.value());                                   \
       Unreachable();                                                        \
@@ -324,7 +318,7 @@ TF_BUILTIN(StrictEqual_WithFeedback, CodeStubAssembler) {
 TF_BUILTIN(Equal_Baseline, CodeStubAssembler) {
   auto lhs = Parameter<Object>(Descriptor::kLeft);
   auto rhs = Parameter<Object>(Descriptor::kRight);
-  auto slot = UncheckedParameter<UintPtrT>(Descriptor::kSlot);
+  // auto slot = UncheckedParameter<UintPtrT>(Descriptor::kSlot);
 
   TVARIABLE(Smi, var_type_feedback);
   TVARIABLE(Object, var_exception);
@@ -337,13 +331,13 @@ TF_BUILTIN(Equal_Baseline, CodeStubAssembler) {
         &var_type_feedback);
   }
   auto feedback_vector = LoadFeedbackVectorFromBaseline();
-  UpdateFeedback(var_type_feedback.value(), feedback_vector, slot);
+  // UpdateFeedback(var_type_feedback.value(), feedback_vector, slot);
   Return(result);
 
   BIND(&if_exception);
   {
     feedback_vector = LoadFeedbackVectorFromBaseline();
-    UpdateFeedback(var_type_feedback.value(), feedback_vector, slot);
+    // UpdateFeedback(var_type_feedback.value(), feedback_vector, slot);
     CallRuntime(Runtime::kReThrow, LoadContextFromBaseline(),
                 var_exception.value());
     Unreachable();
@@ -353,12 +347,12 @@ TF_BUILTIN(Equal_Baseline, CodeStubAssembler) {
 TF_BUILTIN(StrictEqual_Baseline, CodeStubAssembler) {
   auto lhs = Parameter<Object>(Descriptor::kLeft);
   auto rhs = Parameter<Object>(Descriptor::kRight);
-  auto slot = UncheckedParameter<UintPtrT>(Descriptor::kSlot);
+  // auto slot = UncheckedParameter<UintPtrT>(Descriptor::kSlot);
 
   TVARIABLE(Smi, var_type_feedback);
   TNode<Boolean> result = StrictEqual(lhs, rhs, &var_type_feedback);
-  auto feedback_vector = LoadFeedbackVectorFromBaseline();
-  UpdateFeedback(var_type_feedback.value(), feedback_vector, slot);
+  // auto feedback_vector = LoadFeedbackVectorFromBaseline();
+  // UpdateFeedback(var_type_feedback.value(), feedback_vector, slot);
 
   Return(result);
 }
