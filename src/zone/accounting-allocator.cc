@@ -11,7 +11,7 @@
 #include "src/base/macros.h"
 #include "src/execution/isolate.h"
 #include "src/flags/flags.h"
-#include "src/heap/page-pool.h"
+#include "src/heap/memory-pool.h"
 #include "src/utils/allocation.h"
 #include "src/zone/zone-segment.h"
 
