@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "f24b6f76_f09c290a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-06-30T08:11:52Z",
+      "side": 1,
+      "message": "nit: \"Wasm\".",
+      "range": {
+        "startLine": 15,
+        "startChar": 19,
+        "endLine": 15,
+        "endChar": 23
+      },
+      "revId": "34e43f88f00540793e38b32031f306dd34d5a449",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "2b466cce_3e52e988",
@@ -31,6 +54,23 @@
       "writtenOn": "2025-06-28T05:36:19Z",
       "side": 1,
       "message": "Clemens, would you be the right reviewer for this?",
+      "revId": "34e43f88f00540793e38b32031f306dd34d5a449",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b12dfc94_6140b7a8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-06-30T08:11:52Z",
+      "side": 1,
+      "message": "This change looks pretty intrusive. The only calls to `pc_offset_for_safepoint` so far was for safepoints. Now we use it for many more things. The name of that method is a bit misleading anyway, since it returns a stored value and not something \"live\" like `pc_offset()`.\nWDYT about renaming this method to reflect that better, and to make it more clear at call sites what this actually is? I think `pc_offset_after_last_call` would fit.",
       "revId": "34e43f88f00540793e38b32031f306dd34d5a449",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
