@@ -244,6 +244,24 @@
       "parentUuid": "4ecc577a_d5bc91d6",
       "revId": "f9d3dc5937b791ad7945009f950e008f4a4834e4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c40df392_f0d58cc3",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 6123,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-06-30T07:57:18Z",
+      "side": 1,
+      "message": "AFAIU only it would only be zero-initialized if we also use e.g. `{}`. But `FreeMode mode;` alone would still be an uninitialized local variable. See [0].\n\n0: https://gcc.godbolt.org/z/e5n3KneGj",
+      "parentUuid": "cdc1a348_8b860fe2",
+      "revId": "f9d3dc5937b791ad7945009f950e008f4a4834e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
