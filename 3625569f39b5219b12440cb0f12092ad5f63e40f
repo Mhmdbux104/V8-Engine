@@ -124,6 +124,24 @@
       "parentUuid": "45a5deac_c98371ff",
       "revId": "3625569f39b5219b12440cb0f12092ad5f63e40f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ac9ce27_82820c3c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2025-06-30T09:43:58Z",
+      "side": 1,
+      "message": "Re property access: yes, that\u0027s indeed what I meant.\nRe binop impact: that looks awesome!",
+      "parentUuid": "3837f888_55f9fb08",
+      "revId": "3625569f39b5219b12440cb0f12092ad5f63e40f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
