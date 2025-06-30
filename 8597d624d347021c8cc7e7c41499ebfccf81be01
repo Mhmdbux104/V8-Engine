@@ -34,6 +34,24 @@
       "parentUuid": "dca4ef7c_0108d4be",
       "revId": "8597d624d347021c8cc7e7c41499ebfccf81be01",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ecda1e1c_2324ea88",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-06-30T17:27:25Z",
+      "side": 1,
+      "message": "Before you spend too much time on it, consider https://groups.google.com/g/v8-dev/c/QPMoJM0gra4.",
+      "parentUuid": "e4201943_581a2e00",
+      "revId": "8597d624d347021c8cc7e7c41499ebfccf81be01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
