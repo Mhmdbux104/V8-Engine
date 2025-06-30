@@ -29,9 +29,21 @@
       MessageTemplate::kInvalidArgumentForTemporal, \
       isolate->factory()->NewStringFromStaticChars(TEMPORAL_DEBUG_INFO))
 
-#define NEW_TEMPORAL_INVALID_ARG_RANGE_ERROR()       \
-  NewRangeError(                                     \
-      MessageTemplate::kInvalidTimeValueForTemporal, \
+#define NEW_TEMPORAL_TYPE_ERROR(str)                     \
+  NewTypeError(                                          \
+      MessageTemplate::kTemporalError,                   \
+      isolate->factory()->NewStringFromStaticChars(str), \
+      isolate->factory()->NewStringFromStaticChars(TEMPORAL_DEBUG_INFO))
+#define NEW_TEMPORAL_RANGE_ERROR(str)                    \
+  NewRangeError(                                         \
+      MessageTemplate::kTemporalError,                   \
+      isolate->factory()->NewStringFromStaticChars(str), \
+      isolate->factory()->NewStringFromStaticChars(TEMPORAL_DEBUG_INFO))
+
+#define NEW_TEMPORAL_RANGE_ERROR_WITH_ARG(str, arg)           \
+  NewRangeError(                                              \
+      MessageTemplate::kTemporalErrorWithArg,                 \
+      isolate->factory()->NewStringFromStaticChars(str), arg, \
       isolate->factory()->NewStringFromStaticChars(TEMPORAL_DEBUG_INFO))
 
 namespace v8 {
