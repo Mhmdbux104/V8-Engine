@@ -16,6 +16,24 @@
       "message": "Hi Shahana,\n\nthanks for this contribution. It feels pretty insignificant, and is only fixing a single place. If I search for \"fallthru\" throughout the code base there\u0027s a lot more appearances. Can you fix them as well?\n\nAlso, please add yourself to the AUTHORS file.",
       "revId": "8597d624d347021c8cc7e7c41499ebfccf81be01",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4201943_581a2e00",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4189994
+      },
+      "writtenOn": "2025-06-30T14:26:51Z",
+      "side": 1,
+      "message": "Hi Clemens,\nThanks for the feedback! I updated only the merge_description string since it’s user-facing.\n\nI noticed fallthru is used in many internal places, just wanted to check if that’s intentional (legacy/style reasons), or should I update those too for consistency?\n\nI’ll also add myself to the AUTHORS file.\n\nThanks,\nShahana",
+      "parentUuid": "dca4ef7c_0108d4be",
+      "revId": "8597d624d347021c8cc7e7c41499ebfccf81be01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
