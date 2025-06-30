@@ -239,6 +239,24 @@
       "parentUuid": "819a4c94_1bc5ff48",
       "revId": "869fbe34e6696a126171f909fd68bd2539a9dcaf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94a2aef0_ffaeffab",
+        "filename": "test/unittests/wasm/simd-shuffle-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 794,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-06-30T09:58:16Z",
+      "side": 1,
+      "message": "Ah, hm, so how does this work right now without the missing parts of ISel and code gen? Is this dead code right now?\n\nI don\u0027t mind if it\u0027s an mjsunit test case or a cctest (e.g. in `test-run-wasm-simd.cc`) but yes, I\u0027d like to have something that ensures that at least for one input we can verify that the optimization still behaves correctly. :)",
+      "parentUuid": "169827a8_bedc9f00",
+      "revId": "869fbe34e6696a126171f909fd68bd2539a9dcaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
