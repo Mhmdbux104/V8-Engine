@@ -46,6 +46,30 @@
       },
       "revId": "7c458719e6ac40a1e7fb326c542fb68aa2407756",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5819aaf2_d2b4f646",
+        "filename": "src/heap/memory-pool.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1118894
+      },
+      "writtenOn": "2025-06-30T13:13:58Z",
+      "side": 1,
+      "message": "The bottom of the stack trace shows we are on a thread without the isolate lock:\n\n#15 v8::internal::PagePool::LargePagePoolImpl::ReleaseUpTo (this\u003d\u003coptimized out\u003e, release_time\u003d\u003coptimized out\u003e)\n    at ../../src/heap/page-pool.cc:256\n#16 0x00007ec57699b0cc in v8::platform::DefaultWorkerThreadsTaskRunner::WorkerThread::Run (this\u003d0x643702b81fd0)\n    at ../../src/libplatform/default-worker-threads-task-runner.cc:95\n#17 0x00007ec5769ece0f in v8::base::Thread::NotifyStartedAndRun (this\u003d0x643702b81fd0) at ../../src/base/platform/platform.h:632\n--Type \u003cRET\u003e for more, q to quit, c to continue without paging--a\n#18 v8::base::ThreadEntry (arg\u003d0x643702b81fd0) at ../../src/base/platform/platform-posix.cc:1273\n#19 0x00007ec57629caa4 in start_thread (arg\u003d\u003coptimized out\u003e) at ./nptl/pthread_create.c:447\n#20 0x00007ec576329c3c in clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78",
+      "parentUuid": "c9a1df4e_141f3f96",
+      "range": {
+        "startLine": 290,
+        "startChar": 11,
+        "endLine": 290,
+        "endChar": 22
+      },
+      "revId": "7c458719e6ac40a1e7fb326c542fb68aa2407756",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
