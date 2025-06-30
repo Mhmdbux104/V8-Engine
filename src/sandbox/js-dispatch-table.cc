@@ -44,10 +44,11 @@ void JSDispatchEntry::CheckFieldOffsets() {
 #endif
 }
 
-JSDispatchHandle JSDispatchTable::PreAllocateEntries(
-    Space* space, int count, bool ensure_static_handles) {
+void JSDispatchTable::PreAllocateEntries(Space* space, int count,
+                                         bool ensure_static_handles) {
   DCHECK(space->BelongsTo(this));
   DCHECK_IMPLIES(ensure_static_handles, space->is_internal_read_only_space());
+  DCHECK_EQ(first_preallocated_entry_, kNullJSDispatchHandle);
   JSDispatchHandle first;
   for (int i = 0; i < count; ++i) {
     uint32_t idx = AllocateEntry(space);
@@ -65,13 +66,12 @@ JSDispatchHandle JSDispatchTable::PreAllocateEntries(
     CHECK(!ensure_static_handles);
 #endif
   }
-  return first;
+  first_preallocated_entry_ = first;
 }
 
-bool JSDispatchTable::PreAllocatedEntryNeedsInitialization(
-    Space* space, JSDispatchHandle handle) {
+bool JSDispatchTable::PreAllocatedEntriesNeedInitialization(Space* space) {
   DCHECK(space->BelongsTo(this));
-  uint32_t index = HandleToIndex(handle);
+  uint32_t index = HandleToIndex(first_preallocated_entry());
   return at(index).IsFreelistEntry();
 }
 
