@@ -16,6 +16,23 @@
       "message": "Hi Matthias and Thibaud, PTAL, Thanks!",
       "revId": "7aaf40a7e1a2199e4efe2960ba29b8e84df2fe28",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1818ab95_a8c651ba",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-06-30T08:47:30Z",
+      "side": 1,
+      "message": "Why do we have `reorder_inputs_` both in the `SLPTree` and in the analyzer?",
+      "revId": "7aaf40a7e1a2199e4efe2960ba29b8e84df2fe28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
