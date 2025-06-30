@@ -33,6 +33,9 @@ class V8_NODISCARD RegExpStackScope final {
   const ptrdiff_t old_sp_top_delta_;
 };
 
+// TODO(426514762): Currently this entire object is sandbox-accessible as some
+// fields of it are being written to. This is unsafe though and we'll need to
+// fix this. See the addition TODOs related to https://crbug.com/426514762.
 class RegExpStack final {
  public:
   RegExpStack();
@@ -105,6 +108,9 @@ class RegExpStack final {
   // called.
   static_assert(kStaticStackSize >= 2 * kStackLimitSlackSize);
   static_assert(kStaticStackSize <= kMaximumStackSize);
+  // TODO(426514762): this buffer is being written to from generated code.
+  // We could probably just allocate dedicated OS pages for it like we do for
+  // dynamically-sized stack buffers though (see EnsureCapacity).
   uint8_t static_stack_[kStaticStackSize] = {0};
 
   // Minimal size of dynamically-allocated stack area.
@@ -114,10 +120,6 @@ class RegExpStack final {
   // Structure holding the allocated memory, size and limit. Thread switching
   // archives and restores this struct.
   struct ThreadLocal {
-    explicit ThreadLocal(RegExpStack* regexp_stack) {
-      ResetToStaticStack(regexp_stack);
-    }
-
     // If memory_size_ > 0 then
     //  - memory_, memory_top_, stack_pointer_ must be non-nullptr
     //  - memory_top_ = memory_ + memory_size_
@@ -125,6 +127,9 @@ class RegExpStack final {
     uint8_t* memory_ = nullptr;
     uint8_t* memory_top_ = nullptr;
     size_t memory_size_ = 0;
+    // TODO(426514762): this field is currently written to from generated code.
+    // Either we find a way to avoid that, or we have to move this field to
+    // it's own sandbox-accessible memory page.
     uint8_t* stack_pointer_ = nullptr;
     Address limit_ = kNullAddress;
     bool owns_memory_ = false;  // Whether memory_ is owned and must be freed.
@@ -134,6 +139,7 @@ class RegExpStack final {
       if (stack_pointer_ == memory_top_) ResetToStaticStack(regexp_stack);
     }
     void FreeAndInvalidate();
+    void FreeMemoryIfOwned();
   };
   static constexpr size_t kThreadLocalSize = sizeof(ThreadLocal);
 
