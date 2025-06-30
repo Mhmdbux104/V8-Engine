@@ -16,6 +16,115 @@
       "message": "Hi. This change is the first of a few to come which enables better instruction selection for 8x8 shuffles. The next should be changes to code gen.",
       "revId": "869fbe34e6696a126171f909fd68bd2539a9dcaf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "633eb19c_ec880480",
+        "filename": "src/wasm/simd-shuffle.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-06-30T09:09:59Z",
+      "side": 1,
+      "message": "`const auto\u0026`?",
+      "range": {
+        "startLine": 88,
+        "startChar": 7,
+        "endLine": 88,
+        "endChar": 11
+      },
+      "revId": "869fbe34e6696a126171f909fd68bd2539a9dcaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99448019_006d6402",
+        "filename": "src/wasm/simd-shuffle.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-06-30T09:09:59Z",
+      "side": 1,
+      "message": "Why is this only 32 bits while all other \"half\" shuffles are 64 bits?",
+      "range": {
+        "startLine": 114,
+        "startChar": 54,
+        "endLine": 114,
+        "endChar": 67
+      },
+      "revId": "869fbe34e6696a126171f909fd68bd2539a9dcaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "302ac1aa_e82af355",
+        "filename": "src/wasm/simd-shuffle.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-06-30T09:09:59Z",
+      "side": 1,
+      "message": "Same as above.",
+      "range": {
+        "startLine": 124,
+        "startChar": 0,
+        "endLine": 126,
+        "endChar": 0
+      },
+      "revId": "869fbe34e6696a126171f909fd68bd2539a9dcaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3df6b2b_7f31f63d",
+        "filename": "src/wasm/simd-shuffle.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-06-30T09:09:59Z",
+      "side": 1,
+      "message": "Nit: Same as above",
+      "range": {
+        "startLine": 127,
+        "startChar": 7,
+        "endLine": 127,
+        "endChar": 11
+      },
+      "revId": "869fbe34e6696a126171f909fd68bd2539a9dcaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "819a4c94_1bc5ff48",
+        "filename": "test/unittests/wasm/simd-shuffle-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 794,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-06-30T09:09:59Z",
+      "side": 1,
+      "message": "I think we need one test case for each of the shuffles that matches and asserts a specific result, so that at least for one combination we can be sure that the result in liftoff and in Turbofan (with this optimization) are the same.\n\nAny small typo in the indices in simd-shuffle.cc would lead to a bug.",
+      "revId": "869fbe34e6696a126171f909fd68bd2539a9dcaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
