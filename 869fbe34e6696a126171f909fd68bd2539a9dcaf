@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3898d35_d4096fa1",
+        "filename": "src/wasm/simd-shuffle.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 4022376
+      },
+      "writtenOn": "2025-06-30T09:46:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "633eb19c_ec880480",
+      "range": {
+        "startLine": 88,
+        "startChar": 7,
+        "endLine": 88,
+        "endChar": 11
+      },
+      "revId": "869fbe34e6696a126171f909fd68bd2539a9dcaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "99448019_006d6402",
@@ -54,6 +78,30 @@
       "writtenOn": "2025-06-30T09:09:59Z",
       "side": 1,
       "message": "Why is this only 32 bits while all other \"half\" shuffles are 64 bits?",
+      "range": {
+        "startLine": 114,
+        "startChar": 54,
+        "endLine": 114,
+        "endChar": 67
+      },
+      "revId": "869fbe34e6696a126171f909fd68bd2539a9dcaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f3d8c60_8d1bc771",
+        "filename": "src/wasm/simd-shuffle.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 4022376
+      },
+      "writtenOn": "2025-06-30T09:46:43Z",
+      "side": 1,
+      "message": "The naming convention mirrors that of the full-width S128 canonical reverses. These still fill the full 64-bits, but reverse elements in different sized chunks. So S16 refers to the size, while x2 refers to the \u0027width\u0027 of the chunks being reversed (so in pairs here).",
+      "parentUuid": "99448019_006d6402",
       "range": {
         "startLine": 114,
         "startChar": 54,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "681cf604_f3da8c19",
+        "filename": "src/wasm/simd-shuffle.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 4022376
+      },
+      "writtenOn": "2025-06-30T09:46:43Z",
+      "side": 1,
+      "message": "As above. S8x4 and S8x2 reverse still fill the full 64-bits, but x4 reverses in 4 elem chunks while x2 reverses in 2 elem chunks.",
+      "parentUuid": "302ac1aa_e82af355",
+      "range": {
+        "startLine": 124,
+        "startChar": 0,
+        "endLine": 126,
+        "endChar": 0
+      },
+      "revId": "869fbe34e6696a126171f909fd68bd2539a9dcaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f3df6b2b_7f31f63d",
@@ -110,6 +182,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbef5ed7_41d94077",
+        "filename": "src/wasm/simd-shuffle.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 4022376
+      },
+      "writtenOn": "2025-06-30T09:46:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f3df6b2b_7f31f63d",
+      "range": {
+        "startLine": 127,
+        "startChar": 7,
+        "endLine": 127,
+        "endChar": 11
+      },
+      "revId": "869fbe34e6696a126171f909fd68bd2539a9dcaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "819a4c94_1bc5ff48",
@@ -123,6 +219,24 @@
       "writtenOn": "2025-06-30T09:09:59Z",
       "side": 1,
       "message": "I think we need one test case for each of the shuffles that matches and asserts a specific result, so that at least for one combination we can be sure that the result in liftoff and in Turbofan (with this optimization) are the same.\n\nAny small typo in the indices in simd-shuffle.cc would lead to a bug.",
+      "revId": "869fbe34e6696a126171f909fd68bd2539a9dcaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "169827a8_bedc9f00",
+        "filename": "test/unittests/wasm/simd-shuffle-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 794,
+      "author": {
+        "id": 4022376
+      },
+      "writtenOn": "2025-06-30T09:46:43Z",
+      "side": 1,
+      "message": "Sorry, just to make sure I understand: do you mean mjsunit tests that cover each new shuffle (which will then cover the isel+codegen patch which will come after this)?",
+      "parentUuid": "819a4c94_1bc5ff48",
       "revId": "869fbe34e6696a126171f909fd68bd2539a9dcaf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
