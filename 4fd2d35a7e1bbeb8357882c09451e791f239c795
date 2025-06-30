@@ -16,6 +16,40 @@
       "message": "PTAL.\n\nWe have many occurrences of the pattern \"determine result length, allocate BigInt of that length, write result into it\", so I considered refactoring them all to harden them against immediate concurrent modification, but ended up concluding that `FromString` really is the only case where such a mutation would cause trouble; so I think this very targeted fix is appropriate.",
       "revId": "4fd2d35a7e1bbeb8357882c09451e791f239c795",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34c18c3c_91f69ede",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2025-06-30T09:37:12Z",
+      "side": 1,
+      "message": "Thanks! LGTM with a comment, but feel free to land as is",
+      "revId": "4fd2d35a7e1bbeb8357882c09451e791f239c795",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5855875_c822a992",
+        "filename": "src/bigint/fromstring.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2025-06-30T09:37:12Z",
+      "side": 1,
+      "message": "Nit: if you file a follow-up issue to investigate moving the buffer (I guess that\u0027d be `Storage`) into the sandbox, you could link to that here as an additional/alternative fix",
+      "revId": "4fd2d35a7e1bbeb8357882c09451e791f239c795",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
