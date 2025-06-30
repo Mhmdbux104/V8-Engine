@@ -33,6 +33,24 @@
       "message": "Just out of interest: what specifically about these is not supported? The whole bulk memory ops proposal?",
       "revId": "270fe2815c82f1b1a6217734c3926e5ed41efeca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa7e3853_1b1310b3",
+        "filename": "test/mjsunit/mjsunit.status",
+        "patchSetId": 1
+      },
+      "lineNbr": 649,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-06-30T14:19:17Z",
+      "side": 1,
+      "message": "Some of the tests use multiple memories, which are not supported yet.",
+      "parentUuid": "04285d42_d3338c1e",
+      "revId": "270fe2815c82f1b1a6217734c3926e5ed41efeca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
