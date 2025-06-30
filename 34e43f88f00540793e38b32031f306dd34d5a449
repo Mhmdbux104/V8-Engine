@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "0963ec2a_994ead54",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 4161775
+      },
+      "writtenOn": "2025-06-30T15:41:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f24b6f76_f09c290a",
+      "range": {
+        "startLine": 15,
+        "startChar": 19,
+        "endLine": 15,
+        "endChar": 23
+      },
+      "revId": "34e43f88f00540793e38b32031f306dd34d5a449",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "2b466cce_3e52e988",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -95,6 +119,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cd2cee13_c6b13c3b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4161775
+      },
+      "writtenOn": "2025-06-30T15:41:51Z",
+      "side": 1,
+      "message": "Looking more at it: I much prefer `pc_offset_after_last_call` over `pc_offset_for_safepoint` but it has the problem that it isn\u0027t correct for architectures that don\u0027t keep track of call-pcs. For x64, and ARM the `pc_offset_for_safepoint` is currently mapped to just returning `pc_offset()`. Whenever the function is called this is indeed the pc-offset after the last call, but renaming the function would be misleading.\n\nI think there are 3 options:\n- 1. implement pc_offset_for_last_call` also for x64/ARM...\n- 2. keep using `pc_offset_for_safepoint` or find a slightly better name than `pc_offset_for_safepoint`.\n- 3. change the assemblers to return the pc-offset.\n\nI think (3) is the cleanest, but would require the most work, and typically, these functions don\u0027t return any value.\n(1) is probably not wanted by the V8 authors.\nThat leaves (2). Any suggestions?",
+      "parentUuid": "481c8a0e_12abb12e",
+      "revId": "34e43f88f00540793e38b32031f306dd34d5a449",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5571093f_11d3bf6d",
         "filename": "src/wasm/baseline/liftoff-compiler.cc",
         "patchSetId": 1
@@ -106,6 +148,24 @@
       "writtenOn": "2025-06-28T05:30:39Z",
       "side": 1,
       "message": "I would grab `pc_offset_for_safepoint` right after `CallBuiltin(ool-\u003ebuiltin)`.",
+      "revId": "34e43f88f00540793e38b32031f306dd34d5a449",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f313a33_3778afb9",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1190,
+      "author": {
+        "id": 4161775
+      },
+      "writtenOn": "2025-06-30T15:41:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5571093f_11d3bf6d",
       "revId": "34e43f88f00540793e38b32031f306dd34d5a449",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -144,6 +204,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2b59469_e795fc26",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5704,
+      "author": {
+        "id": 4161775
+      },
+      "writtenOn": "2025-06-30T15:41:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4d17aa0a_b379faba",
+      "revId": "34e43f88f00540793e38b32031f306dd34d5a449",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7ef3f9bb_75448a4a",
@@ -157,6 +235,24 @@
       "writtenOn": "2025-06-28T05:30:39Z",
       "side": 1,
       "message": "Is this `pc_offset` supposed to go with the builtin call or some other call? It feels like pretty shaky code. Maybe the `pc_offset` should be passed to `FinishCode`?",
+      "revId": "34e43f88f00540793e38b32031f306dd34d5a449",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1925a6b_b44efe8e",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 10209,
+      "author": {
+        "id": 4161775
+      },
+      "writtenOn": "2025-06-30T15:41:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7ef3f9bb_75448a4a",
       "revId": "34e43f88f00540793e38b32031f306dd34d5a449",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
