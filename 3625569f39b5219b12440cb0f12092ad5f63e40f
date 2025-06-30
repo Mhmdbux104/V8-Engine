@@ -142,6 +142,24 @@
       "parentUuid": "3837f888_55f9fb08",
       "revId": "3625569f39b5219b12440cb0f12092ad5f63e40f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6103ad5e_baf44fa0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2025-06-30T09:54:25Z",
+      "side": 1,
+      "message": "Btw let me know once you actually want a proper review. I\u0027m currently still treating all of this experimental :) The general direction seems right.\n\nI can imagine other improvements on top, like patching in specific handlers for polymorphic feedback as well. That way we don\u0027t need to loop up to a certain number of maps, but could mapcheck if we have a struct with N entries and if so straightline handle them. That requires 3 different precompiled polymoprphic handlers if we support 2,3,4 polymorphism.\n\nCould you write and send out a proper design doc for the feature too so we can have a discussion, including security and portability? Thanks!",
+      "parentUuid": "1ac9ce27_82820c3c",
+      "revId": "3625569f39b5219b12440cb0f12092ad5f63e40f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
