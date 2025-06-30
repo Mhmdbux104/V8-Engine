@@ -77,6 +77,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "481c8a0e_12abb12e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4161775
+      },
+      "writtenOn": "2025-06-30T12:57:17Z",
+      "side": 1,
+      "message": "Agreed.\nI was thinking among similar lines, like `pc_of_return_address`. I was also going to investigate if the call-functions can just return the pc_offset. Not sure yet if that\u0027s even possible, or preferred.",
+      "parentUuid": "b12dfc94_6140b7a8",
+      "revId": "34e43f88f00540793e38b32031f306dd34d5a449",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5571093f_11d3bf6d",
         "filename": "src/wasm/baseline/liftoff-compiler.cc",
         "patchSetId": 1
