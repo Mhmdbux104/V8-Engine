@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99616c2c_1acd44f1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1572588
+      },
+      "writtenOn": "2025-06-30T01:44:28Z",
+      "side": 1,
+      "message": "Exactly, this should be removed.\nLGTM",
+      "revId": "c132806a2c891fcbfd3e0f1c8eb92d94184d8a8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
