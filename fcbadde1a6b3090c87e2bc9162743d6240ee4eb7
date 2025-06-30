@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "abc37553_37153e1e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2025-06-30T15:56:06Z",
+      "side": 1,
+      "message": "PTAL! Split out from https://crrev.com/c/6689111",
+      "revId": "fcbadde1a6b3090c87e2bc9162743d6240ee4eb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
