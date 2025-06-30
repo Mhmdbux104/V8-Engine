@@ -87,6 +87,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9362267_399627fc",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 5466,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2025-06-30T14:24:05Z",
+      "side": 1,
+      "message": "Ok thanks! Yeah for now this will be a d8-only feature, so that\u0027s ok. Eventually we\u0027ll have to find a way around that, but the way we handle stacks in hardware sandbox mode might change until then and this setup may no longer be required.",
+      "parentUuid": "f57aa5f2_95e04843",
+      "revId": "b8ff32c4840fdded85fbadaeeb91c3b86d88c370",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "71a84977_79ae866e",
@@ -100,6 +118,24 @@
       "writtenOn": "2025-06-24T11:24:14Z",
       "side": 1,
       "message": "We might need to make it robust against multi-enabling, see the other comment.",
+      "revId": "b8ff32c4840fdded85fbadaeeb91c3b86d88c370",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "776ca073_3e5bf792",
+        "filename": "src/sandbox/hardware-support.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2025-06-30T14:24:05Z",
+      "side": 1,
+      "message": "I think that\u0027s ok. If an alternative stack is already registered, we won\u0027t register a new one, and it\u0027s fine to set the pkey multiple times. I\u0027ve now added a TODO for catching double-init though.",
+      "parentUuid": "71a84977_79ae866e",
       "revId": "b8ff32c4840fdded85fbadaeeb91c3b86d88c370",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
