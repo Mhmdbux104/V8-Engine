@@ -226,6 +226,24 @@
       "parentUuid": "270aa6b1_73a64754",
       "revId": "f9d3dc5937b791ad7945009f950e008f4a4834e4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cdc1a348_8b860fe2",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 6123,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-06-30T07:46:05Z",
+      "side": 1,
+      "message": "IIUC leaving an enum uninitialized means basically 0-ing it which means writing the first entry implicitly. At least that\u0027s what I remember. Will look this up later.",
+      "parentUuid": "4ecc577a_d5bc91d6",
+      "revId": "f9d3dc5937b791ad7945009f950e008f4a4834e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
