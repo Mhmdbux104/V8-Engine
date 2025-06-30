@@ -16,6 +16,24 @@
       "message": "Same q as in https://chromium-review.googlesource.com/c/v8/v8/+/6669357, can `THROW_NEW_ERROR_RETURN_VALUE` now be removed?",
       "revId": "4e1171e966a0d4181454763590470f6676835ca4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c507ea92_4309436c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1526357
+      },
+      "writtenOn": "2025-06-30T08:38:08Z",
+      "side": 1,
+      "message": "No, api.cc has a case with a boolean, and keys.cc has something strange with ExceptionStatus.",
+      "parentUuid": "1dcfaab5_dd35725b",
+      "revId": "4e1171e966a0d4181454763590470f6676835ca4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
