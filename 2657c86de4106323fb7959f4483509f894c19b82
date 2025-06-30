@@ -80,6 +80,24 @@
       "message": "What\u0027s the plan here?  Did you want changes, or is this good to land?  For reference we\u0027ve been running with this patch internally since March, to no ill effects.",
       "revId": "2657c86de4106323fb7959f4483509f894c19b82",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d759cd6_b61a09d5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-06-30T07:26:46Z",
+      "side": 1,
+      "message": "Well, this is changing our API as it changes undefined to Smi::0. You can obviously float this patch for yourself but in order for us to accept it we need a story for the API. The argument that it\u0027s \"proibably not used this way by anyone else\" doens\u0027t work with lots of 3P clients of V8.\n\nThe technical change on its own sounds good as it\u0027s really just a different sentinel.",
+      "parentUuid": "20524d29_dc5b6666",
+      "revId": "2657c86de4106323fb7959f4483509f894c19b82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
