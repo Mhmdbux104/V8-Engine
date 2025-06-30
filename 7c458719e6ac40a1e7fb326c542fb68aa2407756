@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35e3494a_19c24607",
+        "filename": "src/heap/memory-pool.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-06-30T13:04:03Z",
+      "side": 1,
+      "message": "Can you add to the CL description what\u0027s not working here?\n\nI couldn\u0027t see why this would fail as we have an Isolate and get to the group via accessor.",
+      "range": {
+        "startLine": 290,
+        "startChar": 11,
+        "endLine": 290,
+        "endChar": 22
+      },
+      "revId": "7c458719e6ac40a1e7fb326c542fb68aa2407756",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
