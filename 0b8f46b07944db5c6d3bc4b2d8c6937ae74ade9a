@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "417dc591_6494d453",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1526357
+      },
+      "writtenOn": "2025-06-30T18:40:43Z",
+      "side": 1,
+      "message": "Future work: that\u0027s what I mean by \"medium term\". I might choose to rename the second one to MatchStringOption in a future CL, but I don\u0027t want to do too many things at once.",
+      "parentUuid": "e5a1707c_4df69301",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 17
+      },
+      "revId": "0b8f46b07944db5c6d3bc4b2d8c6937ae74ade9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "303e154d_d7618753",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fef3c1ba_804ce54d",
+        "filename": "src/objects/option-utils.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1526357
+      },
+      "writtenOn": "2025-06-30T18:40:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "303e154d_d7618753",
+      "range": {
+        "startLine": 65,
+        "startChar": 5,
+        "endLine": 65,
+        "endChar": 59
+      },
+      "revId": "0b8f46b07944db5c6d3bc4b2d8c6937ae74ade9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "53a9bb39_dc5dda9e",
@@ -60,6 +108,30 @@
       "writtenOn": "2025-06-30T18:32:50Z",
       "side": 1,
       "message": "Where is the other overload? I expect to see that in this CL. Am I missing something here?",
+      "range": {
+        "startLine": 29,
+        "startChar": 3,
+        "endLine": 29,
+        "endChar": 25
+      },
+      "revId": "0b8f46b07944db5c6d3bc4b2d8c6937ae74ade9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cdf2bc11_4cbf520f",
+        "filename": "src/objects/option-utils.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1526357
+      },
+      "writtenOn": "2025-06-30T18:40:43Z",
+      "side": 1,
+      "message": "The templated \"helper\" below is an overload of this function.\n\nI\u0027m going to add more comments to it.",
+      "parentUuid": "53a9bb39_dc5dda9e",
       "range": {
         "startLine": 29,
         "startChar": 3,
