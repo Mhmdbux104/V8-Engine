@@ -16,6 +16,23 @@
       "message": "Sampled a few files, lgtm.",
       "revId": "9dd821ea2169e424fb246fe3a5e50e9c3773244d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "543d3475_3c5256a1",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-06-30T08:33:09Z",
+      "side": 1,
+      "message": "q: Are there remaining uses? Can we remove this macro?",
+      "revId": "9dd821ea2169e424fb246fe3a5e50e9c3773244d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
