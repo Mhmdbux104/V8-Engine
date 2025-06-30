@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "91c28666_4e89fabe",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1260,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-06-30T19:24:29Z",
+      "side": 0,
+      "message": "Avoiding this access (here and a handful more times below) is the key fix that this CL provides.",
+      "range": {
+        "startLine": 1260,
+        "startChar": 8,
+        "endLine": 1260,
+        "endChar": 39
+      },
+      "revId": "0bb3c104eae3f9c0f78b1652361cb27f8878da11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0146e6b0_1452c11e",
+        "filename": "src/wasm/wasm-objects-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-06-30T19:24:29Z",
+      "side": 0,
+      "message": "Bonus cleanup: this wasn\u0027t pulling its weight. And while probably usually not security-critical, it was another copy of the \"dangerous\" pattern we prefer to avoid (helper functions hiding repeated untrusted-\u003etrusted transitions).",
+      "range": {
+        "startLine": 99,
+        "startChar": 23,
+        "endLine": 99,
+        "endChar": 32
+      },
+      "revId": "0bb3c104eae3f9c0f78b1652361cb27f8878da11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4fdf05a0_6612742f",
+        "filename": "src/wasm/wasm-objects.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-06-30T19:24:29Z",
+      "side": 0,
+      "message": "Bonus cleanup: there\u0027s no reason to pass an untrusted `WasmModuleObject` here. We already had the safer overload (right below), we should use it consistently!",
+      "range": {
+        "startLine": 204,
+        "startChar": 16,
+        "endLine": 204,
+        "endChar": 46
+      },
+      "revId": "0bb3c104eae3f9c0f78b1652361cb27f8878da11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
