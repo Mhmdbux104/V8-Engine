@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f321d2b_ecfa2ab3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1310973
+      },
+      "writtenOn": "2025-06-30T08:56:10Z",
+      "side": 1,
+      "message": "Thanks for the review!",
+      "revId": "7aaf40a7e1a2199e4efe2960ba29b8e84df2fe28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1818ab95_a8c651ba",
@@ -31,6 +48,24 @@
       "writtenOn": "2025-06-30T08:47:30Z",
       "side": 1,
       "message": "Why do we have `reorder_inputs_` both in the `SLPTree` and in the analyzer?",
+      "revId": "7aaf40a7e1a2199e4efe2960ba29b8e84df2fe28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b0163b4_69f7c564",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1310973
+      },
+      "writtenOn": "2025-06-30T08:56:10Z",
+      "side": 1,
+      "message": "Because the crrent tree may still fail to build and then these reorder_inputs_ need to be discarded, and wont be merged to the inputs in the analyzer.",
+      "parentUuid": "1818ab95_a8c651ba",
       "revId": "7aaf40a7e1a2199e4efe2960ba29b8e84df2fe28",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
