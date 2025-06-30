@@ -33,6 +33,23 @@
       "message": "@giovax@google.com The bug was approved to merge the CL to M132. PTAL.",
       "revId": "daf0b6271d433977408c95f024b5abbceb3cc79c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4e2e7ce_2f4154ce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3562289
+      },
+      "writtenOn": "2025-06-30T07:18:22Z",
+      "side": 1,
+      "message": "@Michael Ershov: The bug was approved to merge to M132. PTAL.",
+      "revId": "daf0b6271d433977408c95f024b5abbceb3cc79c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
