@@ -10,7 +10,6 @@
 #include "src/execution/isolate.h"
 #include "src/objects/property-descriptor.h"
 #include "src/wasm/compilation-environment-inl.h"
-#include "src/wasm/fuzzing/random-module-generation.h"
 #include "src/wasm/wasm-engine.h"
 #include "src/wasm/wasm-feature-flags.h"
 #include "src/wasm/wasm-module.h"
