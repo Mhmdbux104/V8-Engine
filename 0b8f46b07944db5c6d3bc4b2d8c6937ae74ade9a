@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5a1707c_4df69301",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-06-30T18:32:50Z",
+      "side": 1,
+      "message": "Where does this defined? Is it in a separate CL? Or it is a future work?",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 17
+      },
+      "revId": "0b8f46b07944db5c6d3bc4b2d8c6937ae74ade9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "303e154d_d7618753",
+        "filename": "src/objects/option-utils.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-06-30T18:32:50Z",
+      "side": 1,
+      "message": "This command has conflict with 2.d. Shouldn\u0027t it be:\n`this overload is only for when values is *not* defined` ?",
+      "range": {
+        "startLine": 65,
+        "startChar": 5,
+        "endLine": 65,
+        "endChar": 59
+      },
+      "revId": "0b8f46b07944db5c6d3bc4b2d8c6937ae74ade9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53a9bb39_dc5dda9e",
+        "filename": "src/objects/option-utils.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-06-30T18:32:50Z",
+      "side": 1,
+      "message": "Where is the other overload? I expect to see that in this CL. Am I missing something here?",
+      "range": {
+        "startLine": 29,
+        "startChar": 3,
+        "endLine": 29,
+        "endChar": 25
+      },
+      "revId": "0b8f46b07944db5c6d3bc4b2d8c6937ae74ade9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
