@@ -34,6 +34,24 @@
       "parentUuid": "432c80b0_09d9c407",
       "revId": "12a08e2f656485fc32a84752fa6daa603a84e7ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3fa39f27_7cf98e11",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-06-30T16:37:59Z",
+      "side": 1,
+      "message": "Yes, it should always work to not emitting anything as there still needs to be some atomic operation in a spinlock and the only issue is that the CPU might be a bit more aggressive in \"executing\" the spinlock potentially leading to higher energy consumption vs. having some pause instruction?",
+      "parentUuid": "b74da502_aaa50c90",
+      "revId": "12a08e2f656485fc32a84752fa6daa603a84e7ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
