@@ -106,6 +106,24 @@
       "parentUuid": "ae866313_6376fbba",
       "revId": "3625569f39b5219b12440cb0f12092ad5f63e40f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3837f888_55f9fb08",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2025-06-30T06:56:14Z",
+      "side": 1,
+      "message": "For binary ops, it looks like not checking feedback vector is indeed a win. We did a hack that simply removes any feedback check/update in the binary ops, and tested the performance with `--max-opt\u003d1`, then we observed a +2% improvement to Speedometer3: https://pinpoint-dot-chromeperf.appspot.com/job/12112f8f110000",
+      "parentUuid": "45a5deac_c98371ff",
+      "revId": "3625569f39b5219b12440cb0f12092ad5f63e40f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
