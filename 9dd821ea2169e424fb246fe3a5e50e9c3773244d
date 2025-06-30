@@ -33,6 +33,24 @@
       "message": "q: Are there remaining uses? Can we remove this macro?",
       "revId": "9dd821ea2169e424fb246fe3a5e50e9c3773244d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "040de1dd_b291946e",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1526357
+      },
+      "writtenOn": "2025-06-30T08:36:39Z",
+      "side": 1,
+      "message": "Yes, there are, though they are very few\n\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/src/builtins/builtins-sharedarraybuffer.cc;l\u003d312?q\u003dbuiltins-sharedarraybuffer\u0026ss\u003dchromium.\n\nThey\u0027re all cases where it\u0027s not a Maybe but something more custom. We could potentially move to something else there but I\u0027d rather look into that in a separate CL since this is more bulk/automated.",
+      "parentUuid": "543d3475_3c5256a1",
+      "revId": "9dd821ea2169e424fb246fe3a5e50e9c3773244d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
