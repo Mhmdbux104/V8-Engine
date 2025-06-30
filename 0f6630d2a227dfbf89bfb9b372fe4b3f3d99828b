@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b542efc_755cb414",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-06-30T16:17:20Z",
+      "side": 1,
+      "message": "Generally LGTM, thanks a lot for working on this!\n\n+1 for trying to improve naming; a few comments below. Please ping when you upload a new patchset with changed naming.\n\n+Matthias for question about the deopt test.",
+      "revId": "0f6630d2a227dfbf89bfb9b372fe4b3f3d99828b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ac1c660_b084d960",
+        "filename": "src/trap-handler/handler-shared.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-06-30T16:17:20Z",
+      "side": 1,
+      "message": "Just wondering: Can\u0027t we use `TH_CHECK` here (and below)? That would document better that this is checking an internal invariant.",
+      "range": {
+        "startLine": 69,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 3
+      },
+      "revId": "0f6630d2a227dfbf89bfb9b372fe4b3f3d99828b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

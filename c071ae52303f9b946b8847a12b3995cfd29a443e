@@ -66,6 +66,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "35fd9797_47e7403e",
+        "filename": "src/trap-handler/handler-inside-posix.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-06-30T16:17:20Z",
+      "side": 1,
+      "message": "+1; it\u0027s also more explicit so easier to understand.",
+      "parentUuid": "74ed7199_0720772d",
+      "range": {
+        "startLine": 120,
+        "startChar": 0,
+        "endLine": 123,
+        "endChar": 55
+      },
+      "revId": "c071ae52303f9b946b8847a12b3995cfd29a443e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "00cfedaa_f5d52efc",
         "filename": "src/trap-handler/handler-shared.cc",
         "patchSetId": 8
@@ -77,6 +101,24 @@
       "writtenOn": "2025-06-26T18:44:46Z",
       "side": 1,
       "message": "The name of this variable is a bit misleading because the variable can be set to true when the thread isn\u0027t in the trap handler itself.  It is set to true when the thread is in certain subsets of code from src/trap-handler/, some of which run outside the trap handler.\n\nHow about \"g_thread_claiming_trap_hander_lock\" instead?  That captures the current meaning.\n\nThen maybe \"ThreadInTrapHandlerScope avoid_deadlocks\" could be changed to something like \"TrapHandlerLockingScope trap_handler_locking_scope\".",
+      "revId": "c071ae52303f9b946b8847a12b3995cfd29a443e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5397d24d_69ff3519",
+        "filename": "src/trap-handler/handler-shared.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-06-30T16:17:20Z",
+      "side": 1,
+      "message": "Ack, naming is a bit confusing currently, but it\u0027s also hard to come with a significantly better scheme.\nI support switching to something more generic like `TrapHandlerLockingScope`. Can we maybe also move the thread-local global into that class as a static member? We could then have a static `TrapHandlerLockingScope::IsLocked()` or `IsHeld()` method that we use in checks and to protect against nested trap handling.",
+      "parentUuid": "00cfedaa_f5d52efc",
       "revId": "c071ae52303f9b946b8847a12b3995cfd29a443e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

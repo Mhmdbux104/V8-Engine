@@ -63,6 +63,24 @@
       "message": "I just removed this comment as it was referencing the `g_thread_in_wasm_code` flag, but I\u0027m not sure if this entire test even still makes sense now.",
       "revId": "c82dd8278f2c8818050849b09b993af1a8a5f46d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be7d180e_855467d4",
+        "filename": "test/mjsunit/wasm/deopt/deopt-signal-handler.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-06-30T16:17:20Z",
+      "side": 0,
+      "message": "Matthias, looks like this is basically a regression test for a specific problem with the thread-in-wasm flag, see https://crrev.com/c/5573725.\nShould we just remove this test?",
+      "parentUuid": "862d58d3_a82673e2",
+      "revId": "c82dd8278f2c8818050849b09b993af1a8a5f46d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
