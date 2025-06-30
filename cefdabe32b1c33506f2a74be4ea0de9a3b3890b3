@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d836add_bc0329c2",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 6121,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-06-30T09:27:36Z",
+      "side": 1,
+      "message": "Changed this part now as well.",
+      "range": {
+        "startLine": 6121,
+        "startChar": 2,
+        "endLine": 6121,
+        "endChar": 17
+      },
+      "revId": "cefdabe32b1c33506f2a74be4ea0de9a3b3890b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
