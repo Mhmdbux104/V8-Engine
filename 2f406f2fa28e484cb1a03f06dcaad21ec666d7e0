@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "95e16ddd_b6262dc2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2025-06-30T15:42:30Z",
+      "side": 1,
+      "message": "Sounds good! Note though that this isn\u0027t PA even in a chromium build since that is only available if you have an Isolate (from what I understand). This here will always be an instance of our internal allocator (https://source.chromium.org/chromium/chromium/src/+/main:v8/src/init/isolate-group.h;l\u003d68;drc\u003dfbacbd84e23524dcb0fb2b5f7b870ae6e370a90b)",
+      "parentUuid": "42ca512b_9671fde4",
+      "revId": "2f406f2fa28e484cb1a03f06dcaad21ec666d7e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2b3fbb88_66fa4bf2",
@@ -67,6 +85,30 @@
       "writtenOn": "2025-06-26T08:48:01Z",
       "side": 1,
       "message": "I like this concept and starting with just reusing the AB allocator. We can always improve this further when we see performance issues.",
+      "range": {
+        "startLine": 14,
+        "startChar": 3,
+        "endLine": 14,
+        "endChar": 10
+      },
+      "revId": "2f406f2fa28e484cb1a03f06dcaad21ec666d7e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b4599cc_779c99c9",
+        "filename": "src/sandbox/sandbox-malloc.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2025-06-30T15:42:30Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "2b3fbb88_66fa4bf2",
       "range": {
         "startLine": 14,
         "startChar": 3,
@@ -126,6 +168,24 @@
       "side": 1,
       "message": "Yes, sounds good. Similar to the Zone allocation methods we have.",
       "parentUuid": "27574c1a_dd083a7b",
+      "revId": "2f406f2fa28e484cb1a03f06dcaad21ec666d7e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6d07a66_d40f7133",
+        "filename": "src/sandbox/sandbox-malloc.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2025-06-30T15:42:30Z",
+      "side": 1,
+      "message": "Cool, I\u0027ve done that now and used `is_trivial`. I think that\u0027s the best we can do here. It should catch most cases except for raw pointer fields (but I\u0027m not sure we can do much about that. Fuzzers should quickly find such cases though). Let me know what you think!",
+      "parentUuid": "45f3cabd_c3187e20",
       "revId": "2f406f2fa28e484cb1a03f06dcaad21ec666d7e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
