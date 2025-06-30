@@ -88,6 +88,24 @@
       "parentUuid": "ac35ab70_7df368e9",
       "revId": "3625569f39b5219b12440cb0f12092ad5f63e40f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45a5deac_c98371ff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2025-06-30T06:07:57Z",
+      "side": 1,
+      "message": "For binary ops, I get your point, thanks for the explanation! I think there might be another win to reduce branch misses. The branches in a function to check inputs types are often hard for branch prediction if that function deals with all types of inputs. We will do some experiment to evaluate how much benefit we can get.\n\nFor property access, do you means we can add something like `Builtin_LoadFirstInObjectField` to load field by constant offset to avoid decoding the smi handler?\n```\nif (obj.map \u003d\u003d feedback_slot.map) {\n  return obj[constant_offset];\n} else {\n  call IC_Miss; // Patch the stub call.\n}\n```",
+      "parentUuid": "ae866313_6376fbba",
+      "revId": "3625569f39b5219b12440cb0f12092ad5f63e40f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
