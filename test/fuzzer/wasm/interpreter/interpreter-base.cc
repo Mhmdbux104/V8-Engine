@@ -2,7 +2,6 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#include "src/wasm/fuzzing/random-module-generation.h"
 #include "src/wasm/wasm-module-builder.h"
 #include "src/zone/zone.h"
 #include "test/fuzzer/wasm/interpreter/interpreter-fuzzer-common.h"
