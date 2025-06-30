@@ -50,6 +50,24 @@
       "message": "Nit: I feel like this could be written nicer by starting with `if (backing_store-\u003ebuffer_start()) {` and then pushing the start pointer into the then case.",
       "revId": "31ede99d36517eb07d7e3a93a987af26fd2c6bcb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0be530d6_f6eecda6",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 547,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-06-30T08:42:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb0f22b5_81a6fa02",
+      "revId": "31ede99d36517eb07d7e3a93a987af26fd2c6bcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
