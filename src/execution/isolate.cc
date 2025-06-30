@@ -7791,6 +7791,8 @@ void Isolate::InitializeBuiltinJSDispatchTable() {
   base::MutexGuard guard(read_only_dispatch_entries_mutex_.Pointer());
   JSDispatchTable* jdt = IsolateGroup::current()->js_dispatch_table();
 
+  static_assert(Builtins::kAllBuiltinsAreIsolateIndependent ==
+                V8_STATIC_DISPATCH_HANDLES_BOOL);
   bool needs_initialization =
       !V8_STATIC_DISPATCH_HANDLES_BOOL ||
       jdt->PreAllocatedEntryNeedsInitialization(
@@ -7826,6 +7828,11 @@ void Isolate::InitializeBuiltinJSDispatchTable() {
       isolate_data_.builtin_dispatch_table()[idx] = handle;
 #endif  // V8_STATIC_DISPATCH_HANDLES_BOOL
     }
+  } else {
+    DCHECK_EQ(jdt->GetCode(builtin_dispatch_handle(
+                  JSBuiltinDispatchHandleRoot::Idx::kFirst)),
+              builtins_.code(JSBuiltinDispatchHandleRoot::to_builtin(
+                  JSBuiltinDispatchHandleRoot::Idx::kFirst)));
   }
 #endif
 }
