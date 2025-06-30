@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "877f5907_c2ae4df7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2025-06-30T08:25:00Z",
+      "side": 1,
+      "message": "PTAL! Also see https://crbug.com/428189821#comment2",
+      "revId": "1b1c59f7f4caa355d7164ee76783abcbe3974260",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
