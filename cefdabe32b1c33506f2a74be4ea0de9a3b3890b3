@@ -80,6 +80,24 @@
       "message": "Nit: Do we want to rename this field as well with its accessor? (If so, doesn\u0027t have to be this CL)",
       "revId": "cefdabe32b1c33506f2a74be4ea0de9a3b3890b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc880f51_a56848da",
+        "filename": "src/init/isolate-group.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-06-30T09:52:28Z",
+      "side": 1,
+      "message": "Yes, definitely wanted to do that and forgot. Should be fixed now",
+      "parentUuid": "8bac2815_20d8e700",
+      "revId": "cefdabe32b1c33506f2a74be4ea0de9a3b3890b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
