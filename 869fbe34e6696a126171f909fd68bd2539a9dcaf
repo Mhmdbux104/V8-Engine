@@ -275,6 +275,24 @@
       "parentUuid": "94a2aef0_ffaeffab",
       "revId": "869fbe34e6696a126171f909fd68bd2539a9dcaf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54215b0a_e32cb771",
+        "filename": "test/unittests/wasm/simd-shuffle-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 794,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-06-30T10:32:15Z",
+      "side": 1,
+      "message": "Ah, got it, then let\u0027s add them in the ISel + CodeGen change.",
+      "parentUuid": "4aaee4c4_fddb732d",
+      "revId": "869fbe34e6696a126171f909fd68bd2539a9dcaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
