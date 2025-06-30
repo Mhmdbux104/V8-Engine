@@ -81,6 +81,24 @@
       "parentUuid": "862d58d3_a82673e2",
       "revId": "c82dd8278f2c8818050849b09b993af1a8a5f46d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce7f2dd3_f6594280",
+        "filename": "test/mjsunit/wasm/deopt/deopt-signal-handler.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-06-30T16:21:47Z",
+      "side": 0,
+      "message": "The issue was that this only mattered if the function contained any instruction that uses the signal handler because (iirc) the liftoff compiler / module instantiation has a `DCHECK` that is only executed if there is any protected instruction in the function.\nSo while this doesn\u0027t matter any more, having a test case where we deopt a function that has some signal handling, sounds like something that could increase coverage independently of the thread-in-wasm-flag, so I\u0027d say, let\u0027s just keep it. :)",
+      "parentUuid": "be7d180e_855467d4",
+      "revId": "c82dd8278f2c8818050849b09b993af1a8a5f46d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
