@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "415813b7_e8775746",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-06-30T14:30:12Z",
+      "side": 1,
+      "message": "PTAL. If you see good opportunity to add more comments, let me know.\nAlso happy to discuss the design tomorrow in person.",
+      "revId": "a68f4ccbea0e1827cd4f4056d210616366fd5612",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
