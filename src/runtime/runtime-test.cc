@@ -2253,6 +2253,7 @@ RUNTIME_FUNCTION(Runtime_IsWasmTieringPredictable) {
 }
 
 RUNTIME_FUNCTION(Runtime_GetFeedback) {
+  fprintf(stderr, "Runtime_GetFeedback\n");
   HandleScope scope(isolate);
   if (args.length() != 1) {
     return CrashUnlessFuzzing(isolate);
@@ -2278,7 +2279,7 @@ RUNTIME_FUNCTION(Runtime_GetFeedback) {
       isolate->factory()->NewFixedArray(feedback_vector->length());
   int result_ix = 0;
 
-  FeedbackMetadataIterator iter(feedback_vector->metadata());
+  FeedbackMetadataIterator iter(handle(feedback_vector->metadata(), isolate));
   while (iter.HasNext()) {
     FeedbackSlot slot = iter.Next();
     FeedbackSlotKind kind = iter.kind();
