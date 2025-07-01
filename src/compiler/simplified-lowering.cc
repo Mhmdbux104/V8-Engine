@@ -1834,10 +1834,24 @@ class RepresentationSelector {
 
     if (CanSpeculateAdditiveSafeInteger(node)) {
       if (truncation.IsUnused()) {
-        if (lower<T>() && TypeOf(node).IsNone()) {
-          DeferReplacement(
-              node, InsertUnconditionalDeopt(
-                        node, DeoptimizeReason::kNotAdditiveSafeInteger));
+        if (lower<T>()) {
+          // If truncation is unused, then we never used this value.
+          if (TypeOf(node).IsNone()) {
+            // If the type of the node is None, we will emit an unreachable
+            // afterwards, so we should deopt.
+            DeferReplacement(
+                node, InsertUnconditionalDeopt(
+                          node, DeoptimizeReason::kNotAdditiveSafeInteger));
+          } else {
+            // Normally we can elide this operation. But one of the inputs might
+            // not convert to a number. We should check that.
+            for (int i = 0; i < 2; i++) {
+              Node* input = node->InputAt(i);
+              if (!TypeOf(input).Is(Type::NumberOrOddball())) {
+                DeferReplacement(node, InsertNumberOrOddballCheck(node, input));
+              }
+            }
+          }
         }
         return VisitUnused<T>(node);
       }
@@ -5067,6 +5081,17 @@ class RepresentationSelector {
         jsgraph_->common()->Unreachable(), effect, control);
     NodeProperties::ReplaceEffectInput(node, effect);
     return unreachable;
+  }
+
+  Node* InsertNumberOrOddballCheck(Node* node, Node* input) {
+    Node* effect = NodeProperties::GetEffectInput(node);
+    Node* control = NodeProperties::GetControlInput(node);
+    Node* check = effect = jsgraph_->graph()->NewNode(
+        simplified()->CheckedTaggedToFloat64(
+            CheckTaggedInputMode::kNumberOrOddball, FeedbackSource()),
+        input, effect, control);
+    NodeProperties::ReplaceEffectInput(node, effect);
+    return check;
   }
 
   Node* InsertSemanticsHintForVerifier(const Operator* semantics, Node* node) {
