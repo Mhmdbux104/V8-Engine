@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "06869d37_d4be0b90",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-07-01T11:46:31Z",
+      "side": 1,
+      "message": "Cool, LGTM",
+      "revId": "9990814f36a8ac9c0ec06d0c9ee86f2bea52beea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2ddbdb09_b03248bf",
@@ -31,6 +48,30 @@
       "writtenOn": "2025-07-01T06:17:48Z",
       "side": 1,
       "message": "Will disable before landing.",
+      "range": {
+        "startLine": 2392,
+        "startChar": 25,
+        "endLine": 2392,
+        "endChar": 30
+      },
+      "revId": "9990814f36a8ac9c0ec06d0c9ee86f2bea52beea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ddcc8c2_87b1282f",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 2392,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-07-01T11:46:31Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "2ddbdb09_b03248bf",
       "range": {
         "startLine": 2392,
         "startChar": 25,
