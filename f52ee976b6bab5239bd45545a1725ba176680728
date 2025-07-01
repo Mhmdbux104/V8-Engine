@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5eaa062d_eba28c02",
+        "filename": "src/trap-handler/handler-inside-posix.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2025-07-01T10:44:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ef2ac662_972d72a0",
+      "revId": "f52ee976b6bab5239bd45545a1725ba176680728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "95e5a6b9_c003eecc",
@@ -75,6 +93,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3114e54_6a19cbfd",
+        "filename": "src/trap-handler/handler-inside.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2025-07-01T10:44:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "95e5a6b9_c003eecc",
+      "range": {
+        "startLine": 43,
+        "startChar": 49,
+        "endLine": 43,
+        "endChar": 73
+      },
+      "revId": "f52ee976b6bab5239bd45545a1725ba176680728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b62d1a6a_47a5f2f2",
@@ -88,6 +130,30 @@
       "writtenOn": "2025-07-01T10:30:27Z",
       "side": 1,
       "message": "Nit: Can you please fix the indentation? :)\n(That\u0027s an issue with the whole \"only reformat modified lines\" setting, that it doesn\u0027t always fully apply...)",
+      "range": {
+        "startLine": 340,
+        "startChar": 0,
+        "endLine": 347,
+        "endChar": 0
+      },
+      "revId": "f52ee976b6bab5239bd45545a1725ba176680728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "513f0224_7f8471c4",
+        "filename": "src/wasm/wrappers.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2025-07-01T10:44:57Z",
+      "side": 1,
+      "message": "Oh good catch!",
+      "parentUuid": "b62d1a6a_47a5f2f2",
       "range": {
         "startLine": 340,
         "startChar": 0,
