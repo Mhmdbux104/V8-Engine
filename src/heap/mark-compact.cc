@@ -3010,6 +3010,18 @@ void MarkCompactCollector::ClearNonLiveReferences() {
   {
     TRACE_GC(heap_->tracer(), GCTracer::Scope::MC_SWEEP_JS_DISPATCH_TABLE);
     JSDispatchTable* jdt = IsolateGroup::current()->js_dispatch_table();
+#if !V8_STATIC_DISPATCH_HANDLES_BOOL
+    // Builtin dispatch handles are custom roots which are handled here.
+    // TODO(olivf): Once dispatch handles are supported by the GC this should be
+    // done by Heap::IterateBuiltins.
+    for (JSBuiltinDispatchHandleRoot::Idx idx =
+             JSBuiltinDispatchHandleRoot::kFirst;
+         idx < JSBuiltinDispatchHandleRoot::kCount;
+         idx = static_cast<JSBuiltinDispatchHandleRoot::Idx>(
+             static_cast<int>(idx) + 1)) {
+      jdt->Mark(heap_->isolate_->builtin_dispatch_handle(idx));
+    }
+#endif
     Tagged<Code> compile_lazy =
         heap_->isolate()->builtins()->code(Builtin::kCompileLazy);
     jdt->Sweep(heap_->js_dispatch_table_space(), isolate->counters(),
