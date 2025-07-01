@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5757dfe5_96cbc5aa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2025-07-01T13:27:52Z",
+      "side": 1,
+      "message": "Lgtm, but note that even better than manual inlining is to use pgo/lto.",
+      "revId": "f9b55931892cd259b1634ee3320bd4dc773963b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
