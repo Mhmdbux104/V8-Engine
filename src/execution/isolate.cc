@@ -4762,7 +4762,16 @@ Isolate::~Isolate() {
   delete date_cache_;
   date_cache_ = nullptr;
 
+#ifdef V8_ENABLE_SANDBOX_HARDWARE_SUPPORT
+  // TODO(426514762): Currently we need to allocate RegExpStack objects on full
+  // OS pages.
+  regexp_stack_->~RegExpStack();
+  VirtualAddressSpace* vas = GetPlatformVirtualAddressSpace();
+  vas->FreePages(reinterpret_cast<Address>(regexp_stack_),
+                 vas->allocation_granularity());
+#else
   delete regexp_stack_;
+#endif
   regexp_stack_ = nullptr;
 
   delete descriptor_lookup_cache_;
@@ -5570,7 +5579,22 @@ bool Isolate::Init(SnapshotData* startup_snapshot_data,
   store_stub_cache_ = new StubCache(this);
   define_own_stub_cache_ = new StubCache(this);
   materialized_object_store_ = new MaterializedObjectStore(this);
+#ifdef V8_ENABLE_SANDBOX_HARDWARE_SUPPORT
+  // TODO(426514762): RegExpStack objects must currently be accessible to
+  // sandboxed code (which is unsafe). As such we need to register them as
+  // sandbox extension memory, which requires allocating them on full OS pages.
+  VirtualAddressSpace* vas = GetPlatformVirtualAddressSpace();
+  CHECK_LT(sizeof(RegExpStack), vas->allocation_granularity());
+  Address regexp_stack_memory = vas->AllocatePages(
+      VirtualAddressSpace::kNoHint, vas->allocation_granularity(),
+      vas->allocation_granularity(), PagePermissions::kReadWrite);
+  SandboxHardwareSupport::RegisterUnsafeSandboxExtensionMemory(
+      regexp_stack_memory, vas->allocation_granularity());
+  regexp_stack_ =
+      new (reinterpret_cast<void*>(regexp_stack_memory)) RegExpStack();
+#else
   regexp_stack_ = new RegExpStack();
+#endif  // V8_ENABLE_SANDBOX_HARDWARE_SUPPORT
   isolate_data()->set_regexp_static_result_offsets_vector(
       jsregexp_static_offsets_vector());
   date_cache_ = new DateCache();
