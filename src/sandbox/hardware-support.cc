@@ -4,6 +4,9 @@
 
 #include "src/sandbox/hardware-support.h"
 
+#include <dlfcn.h>
+#include <gnu/libc-version.h>
+
 #include "src/base/platform/memory-protection-key.h"
 #include "src/base/platform/platform.h"
 #include "src/flags/flags.h"
@@ -199,7 +202,12 @@ bool SandboxHardwareSupport::TryActivate() {
 
   CHECK(IsActive());
   CHECK_EQ(v8_flags.strict_pkey_sandbox, IsStrict());
-  return true;
+
+  int* __rseq_flags = reinterpret_cast<int*>(dlsym(nullptr, "__rseq_flags"));
+  int* __rseq_size = reinterpret_cast<int*>(dlsym(nullptr, "__rseq_size"));
+  CHECK_EQ(*__rseq_flags, 0);
+  CHECK_EQ(*__rseq_size, 0);
+  FATAL("glibc v%s", gnu_get_libc_version());
 }
 
 #ifdef DEBUG
