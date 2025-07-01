@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3df24cf5_46a81eb5",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1117,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-07-01T13:12:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eec71b6f_77bf4e55",
+      "range": {
+        "startLine": 1117,
+        "startChar": 30,
+        "endLine": 1117,
+        "endChar": 60
+      },
+      "revId": "86c09f21b1c793a6e8555710be87a84b519a33c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "20799bc4_e192c14c",
@@ -54,6 +78,30 @@
       "writtenOn": "2025-07-01T12:25:05Z",
       "side": 1,
       "message": "Do we still need this? I think in an ideal world the below UseInfo would lead to the RepresentationChanger inserting an unconditional deopt when the input is statically known to not pass the type check and then the node would be removed anyway. Can you take a look at that please. Thanks",
+      "range": {
+        "startLine": 1837,
+        "startChar": 10,
+        "endLine": 1840,
+        "endChar": 74
+      },
+      "revId": "86c09f21b1c793a6e8555710be87a84b519a33c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1998bd97_c333d2a9",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1840,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-07-01T13:12:36Z",
+      "side": 1,
+      "message": "Yes, we still need that. This is the case where we know statically (usually due to inlining) that the speculation that the result fits in a safe int is false. The inputs could be both still valid. If we remove that, 2 of the mjsunit tests fail.",
+      "parentUuid": "20799bc4_e192c14c",
       "range": {
         "startLine": 1837,
         "startChar": 10,
