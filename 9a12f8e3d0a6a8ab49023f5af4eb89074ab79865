@@ -16,6 +16,29 @@
       "message": "Minor fix; PTAL.",
       "revId": "9a12f8e3d0a6a8ab49023f5af4eb89074ab79865",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35ab2758_ec846da3",
+        "filename": "src/wasm/canonical-types.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-07-01T08:34:33Z",
+      "side": 1,
+      "message": "I agree that the old `TODO` was bogus/outdated; however adding the \u0027shared\u0027 bit isn\u0027t necessary: the type referenced by a given index is either always shared or always not-shared, so this bit adds no entropy to  the hash.\n\nIt doesn\u0027t hurt to have it, so we could just land the CL as is.\nWe could also drop the comment without changing the code.\nOr, as discussed offline, we could introduce a `ValueType::get_hash_bits()` (or similar) accessor and move the selection of bits there.",
+      "range": {
+        "startLine": 261,
+        "startChar": 19,
+        "endLine": 261,
+        "endChar": 48
+      },
+      "revId": "9a12f8e3d0a6a8ab49023f5af4eb89074ab79865",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
