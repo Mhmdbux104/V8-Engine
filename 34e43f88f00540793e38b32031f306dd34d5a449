@@ -135,6 +135,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "809744fa_0ac83c72",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-07-01T08:41:19Z",
+      "side": 1,
+      "message": "Agreed; (3) would be the cleanest because it\u0027s most explicit.\nThe PS2 looks good as well though, reusing `pc_offset_for_safepoint` but assigning to a `pc_offset_after_call` variable.",
+      "parentUuid": "cd2cee13_c6b13c3b",
+      "revId": "34e43f88f00540793e38b32031f306dd34d5a449",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5571093f_11d3bf6d",
