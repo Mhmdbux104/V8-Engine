@@ -188,6 +188,24 @@
       "parentUuid": "45f3cabd_c3187e20",
       "revId": "2f406f2fa28e484cb1a03f06dcaad21ec666d7e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3d32a5c_19917262",
+        "filename": "src/sandbox/sandbox-malloc.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2025-07-01T07:19:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e6d07a66_d40f7133",
+      "revId": "2f406f2fa28e484cb1a03f06dcaad21ec666d7e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
