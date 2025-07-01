@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f9781be_7f637b93",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-07-01T12:17:23Z",
+      "side": 1,
+      "message": "Please add a GC reviewer when changing GC logic. The layering here seems wrong.",
+      "revId": "c591a0f3fda98e4c678c5d7a11f246076e2dcfcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e6a5e93_bf0ba2f6",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 3022,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-07-01T12:17:23Z",
+      "side": 1,
+      "message": "This seems to be in the wrong function. We specifically clear weakness in this method and do not generally mark anything in here.\n\nIf these are custom roots that are always marked then that should go into MarkRoots().",
+      "range": {
+        "startLine": 3022,
+        "startChar": 11,
+        "endLine": 3022,
+        "endChar": 15
+      },
+      "revId": "c591a0f3fda98e4c678c5d7a11f246076e2dcfcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
