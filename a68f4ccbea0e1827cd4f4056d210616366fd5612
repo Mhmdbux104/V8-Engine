@@ -16,6 +16,115 @@
       "message": "PTAL. If you see good opportunity to add more comments, let me know.\nAlso happy to discuss the design tomorrow in person.",
       "revId": "a68f4ccbea0e1827cd4f4056d210616366fd5612",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81a0b168_6839b75a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-07-01T10:41:28Z",
+      "side": 1,
+      "message": "LGTM with nits.",
+      "revId": "a68f4ccbea0e1827cd4f4056d210616366fd5612",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "776f4130_0b272892",
+        "filename": "test/unittests/wasm/type-canonicalization-fuzztest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-07-01T10:41:28Z",
+      "side": 1,
+      "message": "Why not simply `index %\u003d ...`, and drop line 53?",
+      "range": {
+        "startLine": 51,
+        "startChar": 4,
+        "endLine": 51,
+        "endChar": 27
+      },
+      "revId": "a68f4ccbea0e1827cd4f4056d210616366fd5612",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d05fa0ab_dd4f8903",
+        "filename": "test/unittests/wasm/type-canonicalization-fuzztest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-07-01T10:41:28Z",
+      "side": 1,
+      "message": "nit: `structtype`",
+      "range": {
+        "startLine": 145,
+        "startChar": 4,
+        "endLine": 145,
+        "endChar": 13
+      },
+      "revId": "a68f4ccbea0e1827cd4f4056d210616366fd5612",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c71a398_ba69c589",
+        "filename": "test/unittests/wasm/type-canonicalization-fuzztest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 409,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-07-01T10:41:28Z",
+      "side": 1,
+      "message": "`structtype`",
+      "range": {
+        "startLine": 409,
+        "startChar": 5,
+        "endLine": 409,
+        "endChar": 14
+      },
+      "revId": "a68f4ccbea0e1827cd4f4056d210616366fd5612",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3cd84a75_8bdf7621",
+        "filename": "test/unittests/wasm/type-canonicalization-fuzztest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 461,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-07-01T10:41:28Z",
+      "side": 1,
+      "message": "superfluous word? Or missing `or ...` part?",
+      "range": {
+        "startLine": 461,
+        "startChar": 16,
+        "endLine": 461,
+        "endChar": 22
+      },
+      "revId": "a68f4ccbea0e1827cd4f4056d210616366fd5612",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
