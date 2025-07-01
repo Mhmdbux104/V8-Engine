@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "52b7eda8_f81b927a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2025-07-01T09:14:17Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "29b01570_538a3551",
+      "revId": "c071ae52303f9b946b8847a12b3995cfd29a443e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "21678fa8_7a63c0a4",
@@ -31,6 +49,30 @@
       "writtenOn": "2025-06-26T18:44:46Z",
       "side": 1,
       "message": "Nit: lose",
+      "range": {
+        "startLine": 20,
+        "startChar": 36,
+        "endLine": 20,
+        "endChar": 41
+      },
+      "revId": "c071ae52303f9b946b8847a12b3995cfd29a443e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e03dda6_18bab01f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2025-07-01T09:14:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "21678fa8_7a63c0a4",
       "range": {
         "startLine": 20,
         "startChar": 36,
@@ -88,6 +130,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "26ec21ed_581c4569",
+        "filename": "src/trap-handler/handler-inside-posix.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2025-07-01T09:14:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "35fd9797_47e7403e",
+      "range": {
+        "startLine": 120,
+        "startChar": 0,
+        "endLine": 123,
+        "endChar": 55
+      },
+      "revId": "c071ae52303f9b946b8847a12b3995cfd29a443e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "00cfedaa_f5d52efc",
@@ -119,6 +185,24 @@
       "side": 1,
       "message": "Ack, naming is a bit confusing currently, but it\u0027s also hard to come with a significantly better scheme.\nI support switching to something more generic like `TrapHandlerLockingScope`. Can we maybe also move the thread-local global into that class as a static member? We could then have a static `TrapHandlerLockingScope::IsLocked()` or `IsHeld()` method that we use in checks and to protect against nested trap handling.",
       "parentUuid": "00cfedaa_f5d52efc",
+      "revId": "c071ae52303f9b946b8847a12b3995cfd29a443e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e24accd4_7172d513",
+        "filename": "src/trap-handler/handler-shared.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2025-07-01T09:14:17Z",
+      "side": 1,
+      "message": "WDYT about something even more generic like `TrapHandlerGuard`? I tried that now in the current patchset and so far I like this the most.",
+      "parentUuid": "5397d24d_69ff3519",
       "revId": "c071ae52303f9b946b8847a12b3995cfd29a443e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

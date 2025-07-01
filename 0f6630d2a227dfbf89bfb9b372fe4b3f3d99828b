@@ -39,6 +39,30 @@
       },
       "revId": "0f6630d2a227dfbf89bfb9b372fe4b3f3d99828b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a779926_e2a3d69d",
+        "filename": "src/trap-handler/handler-shared.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2025-07-01T09:14:17Z",
+      "side": 1,
+      "message": "Good idea!",
+      "parentUuid": "0ac1c660_b084d960",
+      "range": {
+        "startLine": 69,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 3
+      },
+      "revId": "0f6630d2a227dfbf89bfb9b372fe4b3f3d99828b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

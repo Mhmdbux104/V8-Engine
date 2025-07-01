@@ -34,6 +34,24 @@
       "parentUuid": "7a2e7cf5_293b64ad",
       "revId": "487b3d6521ae7364f74bf7b34965c344a14ef442",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23ab92a0_a89f2a56",
+        "filename": "src/trap-handler/handler-outside.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2025-07-01T09:14:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "40e76a43_88b05951",
+      "revId": "487b3d6521ae7364f74bf7b34965c344a14ef442",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
