@@ -16,6 +16,24 @@
       "message": "The bug is going to be approved for M132. But, it looks like most of the original reviewers are OoO now. So I add leszeks@ to this CL as a reviewer though I\u0027m not sure if they can review this CL.\n\n@miersh@google.com PTAL as the sheriff.",
       "revId": "4f7b6a58bad66a4ac3260c5cc00676db689e189e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50b1e638_b84689fc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357438
+      },
+      "writtenOn": "2025-07-01T14:49:25Z",
+      "side": 1,
+      "message": "Overall looks fine, I\u0027ll formally approve it after the bug is approved. Also I am not a commiter for v8, so we indeed will need someone who can LGTM it in Gerrit.",
+      "parentUuid": "b40a4640_a61b7c3e",
+      "revId": "4f7b6a58bad66a4ac3260c5cc00676db689e189e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
