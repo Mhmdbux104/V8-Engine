@@ -16,6 +16,52 @@
       "message": "PTAL again!",
       "revId": "86c09f21b1c793a6e8555710be87a84b519a33c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eec71b6f_77bf4e55",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1117,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2025-07-01T12:25:05Z",
+      "side": 1,
+      "message": "Can you please put a comment what this is for (aka that in case the operation is unused but still need to guarantee certain type checks are performed, then a use info can be passed here).",
+      "range": {
+        "startLine": 1117,
+        "startChar": 30,
+        "endLine": 1117,
+        "endChar": 60
+      },
+      "revId": "86c09f21b1c793a6e8555710be87a84b519a33c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20799bc4_e192c14c",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1840,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2025-07-01T12:25:05Z",
+      "side": 1,
+      "message": "Do we still need this? I think in an ideal world the below UseInfo would lead to the RepresentationChanger inserting an unconditional deopt when the input is statically known to not pass the type check and then the node would be removed anyway. Can you take a look at that please. Thanks",
+      "range": {
+        "startLine": 1837,
+        "startChar": 10,
+        "endLine": 1840,
+        "endChar": 74
+      },
+      "revId": "86c09f21b1c793a6e8555710be87a84b519a33c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
