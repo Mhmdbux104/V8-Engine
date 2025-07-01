@@ -17,8 +17,8 @@
 // Disabling Wasm or Intl invalidates the contents of static-roots.h.
 // TODO(olivf): To support static roots for multiple build configurations we
 //              will need to generate target specific versions of this file.
-static_assert(V8_ENABLE_WEBASSEMBLY);
-static_assert(V8_INTL_SUPPORT);
+static_assert(V8_ENABLE_WEBASSEMBLY,
+              "To disable webassembly also disable v8_enable_static_roots");
 
 namespace v8 {
 namespace internal {
