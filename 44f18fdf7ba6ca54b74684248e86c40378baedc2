@@ -22,6 +22,30 @@
       },
       "revId": "44f18fdf7ba6ca54b74684248e86c40378baedc2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc0eaa31_389c7273",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 10188,
+      "author": {
+        "id": 4161775
+      },
+      "writtenOn": "2025-07-01T08:49:38Z",
+      "side": 1,
+      "message": "I like that.\nDone.",
+      "parentUuid": "6d4f3f07_b27cb96e",
+      "range": {
+        "startLine": 10188,
+        "startChar": 65,
+        "endLine": 10188,
+        "endChar": 74
+      },
+      "revId": "44f18fdf7ba6ca54b74684248e86c40378baedc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -16,6 +16,24 @@
       "message": "This change looks good to me, but I wonder why this worked before. We did store the PC offset after (potentially) emitting the deopt stuff. Did this only work because the deopt code is used exactly once, and in that execution we never execute this specific exception handler?\n\nAdding Matthias to look at this change specifically.",
       "revId": "3e621970025dda5ff7f58a06913148a5d98f6072",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc223470_469b1b31",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 10208,
+      "author": {
+        "id": 4161775
+      },
+      "writtenOn": "2025-07-01T08:49:38Z",
+      "side": 0,
+      "message": "Thanks. I was wondering the same and had it on my TODO list to investigate.",
+      "parentUuid": "f2df9eb4_b38ff226",
+      "revId": "3e621970025dda5ff7f58a06913148a5d98f6072",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
