@@ -139,6 +139,7 @@ int RegisterHandlerData(
     abort();
   }
 
+  TrapHandlerGuard active_guard;
   MetadataLock lock;
 
   if (kEnableSlowChecks) {
@@ -214,6 +215,7 @@ void ReleaseHandlerData(int index) {
   // Remove the data from the global list if it's there.
   CodeProtectionInfo* data = nullptr;
   {
+    TrapHandlerGuard active_guard;
     MetadataLock lock;
 
     data = gCodeObjects[index].code_info;
@@ -233,6 +235,7 @@ void ReleaseHandlerData(int index) {
 }
 
 bool RegisterV8Sandbox(uintptr_t base, size_t size) {
+  TrapHandlerGuard active_guard;
   SandboxRecordsLock lock;
 
 #ifdef DEBUG
@@ -256,6 +259,7 @@ bool RegisterV8Sandbox(uintptr_t base, size_t size) {
 }
 
 void UnregisterV8Sandbox(uintptr_t base, size_t size) {
+  TrapHandlerGuard active_guard;
   SandboxRecordsLock lock;
 
   SandboxRecord* current = gSandboxRecordsHead;
@@ -277,8 +281,6 @@ void UnregisterV8Sandbox(uintptr_t base, size_t size) {
   }
   free(current);
 }
-
-int* GetThreadInWasmThreadLocalAddress() { return &g_thread_in_wasm_code; }
 
 size_t GetRecoveredTrapCount() {
   return gRecoveredTrapCount.load(std::memory_order_relaxed);
@@ -317,11 +319,5 @@ bool EnableTrapHandler(bool use_v8_handler) {
 }
 
 void SetLandingPad(uintptr_t landing_pad) { gLandingPad.store(landing_pad); }
-
-#if defined(BUILDING_V8_SHARED_PRIVATE) || defined(USING_V8_SHARED_PRIVATE)
-void AssertThreadNotInWasm() {
-  TH_DCHECK(!g_is_trap_handler_enabled || !g_thread_in_wasm_code);
-}
-#endif
 
 }  // namespace v8::internal::trap_handler
