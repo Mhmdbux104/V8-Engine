@@ -16,6 +16,69 @@
       "message": "PTAL, this is what happened when I pulled on that deopt scope skipping thread.",
       "revId": "b8b98a464e579d4d2ec3a61ce221aaa8178346a7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d76ee76_9de5e2b4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-07-01T11:41:26Z",
+      "side": 1,
+      "message": "I like it! Much neater now. LGTM!",
+      "revId": "b8b98a464e579d4d2ec3a61ce221aaa8178346a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69c53564_c6ba8789",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-07-01T11:41:26Z",
+      "side": 1,
+      "message": "Nit: Should we merge this with src/compiler/frame-states.cc? Maybe add to a common header?\n\nNote that having or not the unreachable in kLazyAfterFastCall is not very useful, since we only use to check if it is kEager or kLazy.",
+      "range": {
+        "startLine": 456,
+        "startChar": 0,
+        "endLine": 475,
+        "endChar": 0
+      },
+      "revId": "b8b98a464e579d4d2ec3a61ce221aaa8178346a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "092a0a55_9d82dcd5",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 493,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-07-01T11:41:26Z",
+      "side": 1,
+      "message": "Nit: would be easier to add #ifdef DEBUG inside the function implemenation.",
+      "range": {
+        "startLine": 478,
+        "startChar": 0,
+        "endLine": 493,
+        "endChar": 5
+      },
+      "revId": "b8b98a464e579d4d2ec3a61ce221aaa8178346a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
