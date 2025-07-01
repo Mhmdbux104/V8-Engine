@@ -308,7 +308,9 @@ void LiftoffAssembler::AtomicStoreTaggedPointer(
     LiftoffRegList pinned, AtomicMemoryOrder memory_order,
     uint32_t* protected_store_pc) {
   AtomicStore(dst_addr, offset_reg, offset_imm, LiftoffRegister(src),
-              StoreType::kI32Store, pinned, false);
+              StoreType::kI32Store, protected_store_pc, pinned, false);
+  DCHECK_IMPLIES(protected_store_pc != nullptr,
+                 InstructionAt(*protected_store_pc)->IsStore());
 }
 
 void LiftoffAssembler::Load(LiftoffRegister dst, Register src_addr,
@@ -390,9 +392,8 @@ void LiftoffAssembler::Load(LiftoffRegister dst, Register src_addr,
     default:
       UNREACHABLE();
   }
-  if (protected_load_pc) {
-    DCHECK(InstructionAt(*protected_load_pc)->IsLoad());
-  }
+  DCHECK_IMPLIES(protected_load_pc != nullptr,
+                 InstructionAt(*protected_load_pc)->IsLoad());
 }
 
 void LiftoffAssembler::Store(Register dst_addr, Register offset_reg,
@@ -483,7 +484,8 @@ enum class Binop { kAdd, kSub, kAnd, kOr, kXor, kExchange };
 inline void AtomicBinop64(LiftoffAssembler* lasm, Register dst_addr,
                           Register offset_reg, uintptr_t offset_imm,
                           LiftoffRegister value, LiftoffRegister result,
-                          StoreType type, Binop op) {
+                          StoreType type, uint32_t* protected_load_pc,
+                          Binop op) {
   ASM_CODE_COMMENT(lasm);
   FrameScope scope(lasm, StackFrame::MANUAL);
   RegList c_params = {kCArgRegs[0], kCArgRegs[1], kCArgRegs[2]};
@@ -497,6 +499,7 @@ inline void AtomicBinop64(LiftoffAssembler* lasm, Register dst_addr,
   __ Mv(kCArgRegs[2], value.high_gp());
   __ Mv(kCArgRegs[0], kScratchReg);
   __ MultiPush(kJSCallerSaved - c_params - result_list);
+  // TODO(floitsch): how to set the protected_load_pc?
   __ PrepareCallCFunction(3, 0, kScratchReg);
   ExternalReference extern_func_ref;
   switch (op) {
@@ -532,7 +535,7 @@ inline void AtomicBinop64(LiftoffAssembler* lasm, Register dst_addr,
 inline void AtomicBinop(LiftoffAssembler* lasm, Register dst_addr,
                         Register offset_reg, uintptr_t offset_imm,
                         LiftoffRegister value, LiftoffRegister result,
-                        StoreType type, Binop op) {
+                        StoreType type, uint32_t* protected_load_pc, Binop op) {
   LiftoffRegList pinned{dst_addr, value, result};
   if (offset_reg != no_reg) pinned.set(offset_reg);
   Register store_result = pinned.set(__ GetUnusedRegister(kGpReg, pinned)).gp();
@@ -573,6 +576,7 @@ inline void AtomicBinop(LiftoffAssembler* lasm, Register dst_addr,
 
   Label retry;
   __ bind(&retry);
+  if (protected_load_pc) *protected_load_pc = lasm->pc_offset();
   switch (type.value()) {
     case StoreType::kI64Store8:
     case StoreType::kI32Store8:
@@ -659,8 +663,9 @@ inline void AtomicBinop(LiftoffAssembler* lasm, Register dst_addr,
 
 void LiftoffAssembler::AtomicLoad(LiftoffRegister dst, Register src_addr,
                                   Register offset_reg, uintptr_t offset_imm,
-                                  LoadType type, LiftoffRegList pinned,
-                                  bool i64_offset,
+                                  LoadType type, uint32_t* protected_load_pc,
+                                  LiftoffRegList /* pinned */,
+                                  bool /* i64_offset */,
                                   Endianness /* endianness */) {
   UseScratchRegisterScope temps(this);
   Register src_reg = liftoff::CalculateActualAddress(this, temps, src_addr,
@@ -683,50 +688,49 @@ void LiftoffAssembler::AtomicLoad(LiftoffRegister dst, Register src_addr,
     default:
       break;
   }
+  fence(PSR | PSW, PSR | PSW);
+  if (protected_load_pc) *protected_load_pc = pc_offset();
   switch (type.value()) {
     case LoadType::kI32Load8U:
     case LoadType::kI64Load8U:
-      fence(PSR | PSW, PSR | PSW);
       lbu(dst_reg, src_reg, 0);
       fence(PSR, PSR | PSW);
-      return;
+      break;
     case LoadType::kI32Load16U:
     case LoadType::kI64Load16U:
-      fence(PSR | PSW, PSR | PSW);
       lhu(dst_reg, src_reg, 0);
       fence(PSR, PSR | PSW);
-      return;
+      break;
     case LoadType::kI32Load8S:
-      fence(PSR | PSW, PSR | PSW);
       lb(dst_reg, src_reg, 0);
       fence(PSR | PSW, PSR | PSW);
-      return;
+      break;
     case LoadType::kI32Load16S:
-      fence(PSR | PSW, PSR | PSW);
       lh(dst_reg, src_reg, 0);
       fence(PSR | PSW, PSR | PSW);
-      return;
+      break;
     case LoadType::kI32Load:
     case LoadType::kI64Load32U:
-      fence(PSR | PSW, PSR | PSW);
       lw(dst_reg, src_reg, 0);
       fence(PSR, PSR | PSW);
-      return;
+      break;
     case LoadType::kI64Load:
-      fence(PSR | PSW, PSR | PSW);
       lw(dst.low_gp(), src_reg, liftoff::kLowWordOffset);
       lw(dst.high_gp(), src_reg, liftoff::kHighWordOffset);
       fence(PSR, PSR | PSW);
-      return;
+      break;
     default:
       UNREACHABLE();
   }
+  DCHECK_IMPLIES(protected_load_pc != nullptr,
+                 InstructionAt(*protected_load_pc)->IsLoad());
 }
 
 void LiftoffAssembler::AtomicStore(Register dst_addr, Register offset_reg,
                                    uintptr_t offset_imm, LiftoffRegister src,
-                                   StoreType type, LiftoffRegList pinned,
-                                   bool i64_offset,
+                                   StoreType type, uint32_t* protected_store_pc,
+                                   LiftoffRegList /* pinned */,
+                                   bool /* i64_offset*/,
                                    Endianness /* endianness */) {
   UseScratchRegisterScope temps(this);
   Register dst_reg = liftoff::CalculateActualAddress(this, temps, dst_addr,
@@ -746,39 +750,45 @@ void LiftoffAssembler::AtomicStore(Register dst_addr, Register offset_reg,
     default:
       break;
   }
+
+  fence(PSR | PSW, PSW);
+  if (protected_store_pc) *protected_store_pc = pc_offset();
   switch (type.value()) {
     case StoreType::kI64Store8:
     case StoreType::kI32Store8:
-      fence(PSR | PSW, PSW);
       sb(src_reg, dst_reg, 0);
-      return;
+      break;
     case StoreType::kI64Store16:
     case StoreType::kI32Store16:
-      fence(PSR | PSW, PSW);
       sh(src_reg, dst_reg, 0);
-      return;
+      break;
     case StoreType::kI64Store32:
     case StoreType::kI32Store:
       fence(PSR | PSW, PSW);
       sw(src_reg, dst_reg, 0);
-      return;
+      break;
     case StoreType::kI64Store:
       fence(PSR | PSW, PSW);
       sw(src.low_gp(), dst_reg, liftoff::kLowWordOffset);
       sw(src.high_gp(), dst_reg, liftoff::kHighWordOffset);
-      return;
+      break;
     default:
       UNREACHABLE();
   }
+  DCHECK_IMPLIES(protected_store_pc != nullptr,
+                 InstructionAt(*protected_store_pc)->IsStore());
 }
 
 void LiftoffAssembler::AtomicAdd(Register dst_addr, Register offset_reg,
                                  uint32_t offset_imm, LiftoffRegister value,
                                  LiftoffRegister result, StoreType type,
-                                 bool i64_offset, Endianness /* endianness */) {
+                                 uint32_t* protected_load_pc,
+                                 bool /* i64_offset*/,
+                                 Endianness /* endianness */) {
   if (type.value() == StoreType::kI64Store) {
     liftoff::AtomicBinop64(this, dst_addr, offset_reg, offset_imm, value,
-                           result, type, liftoff::Binop::kAdd);
+                           result, type, protected_load_pc,
+                           liftoff::Binop::kAdd);
     return;
   }
   if (type.value() == StoreType::kI32Store ||
@@ -791,21 +801,29 @@ void LiftoffAssembler::AtomicAdd(Register dst_addr, Register offset_reg,
       result = result.low();
       value = value.low();
     }
+    if (protected_load_pc) *protected_load_pc = pc_offset();
     amoadd_w(true, true, result.gp(), actual_addr, value.gp());
+    DCHECK_IMPLIES(protected_load_pc != nullptr,
+                   InstructionAt(*protected_load_pc)->IsLoad());
     return;
   }
 
   liftoff::AtomicBinop(this, dst_addr, offset_reg, offset_imm, value, result,
-                       type, liftoff::Binop::kAdd);
+                       type, protected_load_pc, liftoff::Binop::kAdd);
+  DCHECK_IMPLIES(protected_load_pc != nullptr,
+                 InstructionAt(*protected_load_pc)->IsLoad());
 }
 
 void LiftoffAssembler::AtomicSub(Register dst_addr, Register offset_reg,
                                  uint32_t offset_imm, LiftoffRegister value,
                                  LiftoffRegister result, StoreType type,
-                                 bool i64_offset, Endianness /* endianness */) {
+                                 uint32_t* protected_load_pc,
+                                 bool /* i64_offset*/,
+                                 Endianness /* endianness */) {
   if (type.value() == StoreType::kI64Store) {
     liftoff::AtomicBinop64(this, dst_addr, offset_reg, offset_imm, value,
-                           result, type, liftoff::Binop::kSub);
+                           result, type, protected_load_pc,
+                           liftoff::Binop::kSub);
     return;
   }
   if (type.value() == StoreType::kI32Store ||
@@ -819,20 +837,28 @@ void LiftoffAssembler::AtomicSub(Register dst_addr, Register offset_reg,
       value = value.low();
     }
     sub(kScratchReg, zero_reg, value.gp());
+    if (protected_load_pc) *protected_load_pc = pc_offset();
     amoadd_w(true, true, result.gp(), actual_addr, kScratchReg);
+    DCHECK_IMPLIES(protected_load_pc != nullptr,
+                   InstructionAt(*protected_load_pc)->IsLoad());
     return;
   }
   liftoff::AtomicBinop(this, dst_addr, offset_reg, offset_imm, value, result,
-                       type, liftoff::Binop::kSub);
+                       type, protected_load_pc, liftoff::Binop::kSub);
+  DCHECK_IMPLIES(protected_load_pc != nullptr,
+                 InstructionAt(*protected_load_pc)->IsLoad());
 }
 
 void LiftoffAssembler::AtomicAnd(Register dst_addr, Register offset_reg,
                                  uint32_t offset_imm, LiftoffRegister value,
                                  LiftoffRegister result, StoreType type,
-                                 bool i64_offset, Endianness /* endianness */) {
+                                 uint32_t* protected_load_pc,
+                                 bool /* i64_offset*/,
+                                 Endianness /* endianness */) {
   if (type.value() == StoreType::kI64Store) {
     liftoff::AtomicBinop64(this, dst_addr, offset_reg, offset_imm, value,
-                           result, type, liftoff::Binop::kAnd);
+                           result, type, protected_load_pc,
+                           liftoff::Binop::kAnd);
     return;
   }
   if (type.value() == StoreType::kI32Store ||
@@ -845,20 +871,28 @@ void LiftoffAssembler::AtomicAnd(Register dst_addr, Register offset_reg,
       result = result.low();
       value = value.low();
     }
+    if (protected_load_pc) *protected_load_pc = pc_offset();
     amoand_w(true, true, result.gp(), actual_addr, value.gp());
+    DCHECK_IMPLIES(protected_load_pc != nullptr,
+                   InstructionAt(*protected_load_pc)->IsLoad());
     return;
   }
   liftoff::AtomicBinop(this, dst_addr, offset_reg, offset_imm, value, result,
-                       type, liftoff::Binop::kAnd);
+                       type, protected_load_pc, liftoff::Binop::kAnd);
+  DCHECK_IMPLIES(protected_load_pc != nullptr,
+                 InstructionAt(*protected_load_pc)->IsLoad());
 }
 
 void LiftoffAssembler::AtomicOr(Register dst_addr, Register offset_reg,
                                 uint32_t offset_imm, LiftoffRegister value,
                                 LiftoffRegister result, StoreType type,
-                                bool i64_offset, Endianness /* endianness */) {
+                                uint32_t* protected_load_pc,
+                                bool /* i64_offset*/,
+                                Endianness /* endianness */) {
   if (type.value() == StoreType::kI64Store) {
     liftoff::AtomicBinop64(this, dst_addr, offset_reg, offset_imm, value,
-                           result, type, liftoff::Binop::kOr);
+                           result, type, protected_load_pc,
+                           liftoff::Binop::kOr);
     return;
   }
   if (type.value() == StoreType::kI32Store ||
@@ -871,20 +905,28 @@ void LiftoffAssembler::AtomicOr(Register dst_addr, Register offset_reg,
       result = result.low();
       value = value.low();
     }
+    if (protected_load_pc) *protected_load_pc = pc_offset();
     amoor_w(true, true, result.gp(), actual_addr, value.gp());
+    DCHECK_IMPLIES(protected_load_pc != nullptr,
+                   InstructionAt(*protected_load_pc)->IsLoad());
     return;
   }
   liftoff::AtomicBinop(this, dst_addr, offset_reg, offset_imm, value, result,
-                       type, liftoff::Binop::kOr);
+                       type, protected_load_pc, liftoff::Binop::kOr);
+  DCHECK_IMPLIES(protected_load_pc != nullptr,
+                 InstructionAt(*protected_load_pc)->IsLoad());
 }
 
 void LiftoffAssembler::AtomicXor(Register dst_addr, Register offset_reg,
                                  uint32_t offset_imm, LiftoffRegister value,
                                  LiftoffRegister result, StoreType type,
-                                 bool i64_offset, Endianness /* endianness */) {
+                                 uint32_t* protected_load_pc,
+                                 bool /* i64_offset*/,
+                                 Endianness /* endianness */) {
   if (type.value() == StoreType::kI64Store) {
     liftoff::AtomicBinop64(this, dst_addr, offset_reg, offset_imm, value,
-                           result, type, liftoff::Binop::kXor);
+                           result, type, protected_load_pc,
+                           liftoff::Binop::kXor);
     return;
   }
   if (type.value() == StoreType::kI32Store ||
@@ -897,22 +939,29 @@ void LiftoffAssembler::AtomicXor(Register dst_addr, Register offset_reg,
       result = result.low();
       value = value.low();
     }
+    if (protected_load_pc) *protected_load_pc = pc_offset();
     amoxor_w(true, true, result.gp(), actual_addr, value.gp());
+    DCHECK_IMPLIES(protected_load_pc != nullptr,
+                   InstructionAt(*protected_load_pc)->IsLoad());
     return;
   }
   liftoff::AtomicBinop(this, dst_addr, offset_reg, offset_imm, value, result,
-                       type, liftoff::Binop::kXor);
+                       type, protected_load_pc, liftoff::Binop::kXor);
+  DCHECK_IMPLIES(protected_load_pc != nullptr,
+                 InstructionAt(*protected_load_pc)->IsLoad());
 }
 
 void LiftoffAssembler::AtomicExchange(Register dst_addr, Register offset_reg,
                                       uint32_t offset_imm,
                                       LiftoffRegister value,
                                       LiftoffRegister result, StoreType type,
-                                      bool i64_offset,
+                                      uint32_t* protected_load_pc,
+                                      bool /* i64_offset */,
                                       Endianness /* endianness */) {
   if (type.value() == StoreType::kI64Store) {
     liftoff::AtomicBinop64(this, dst_addr, offset_reg, offset_imm, value,
-                           result, type, liftoff::Binop::kExchange);
+                           result, type, protected_load_pc,
+                           liftoff::Binop::kExchange);
     return;
   }
   if (type.value() == StoreType::kI32Store ||
@@ -925,21 +974,31 @@ void LiftoffAssembler::AtomicExchange(Register dst_addr, Register offset_reg,
       result = result.low();
       value = value.low();
     }
+    if (protected_load_pc) *protected_load_pc = pc_offset();
     amoswap_w(true, true, result.gp(), actual_addr, value.gp());
+    DCHECK_IMPLIES(protected_load_pc != nullptr,
+                   InstructionAt(*protected_load_pc)->IsLoad());
     return;
   }
   liftoff::AtomicBinop(this, dst_addr, offset_reg, offset_imm, value, result,
-                       type, liftoff::Binop::kExchange);
+                       type, protected_load_pc, liftoff::Binop::kExchange);
+  DCHECK_IMPLIES(protected_load_pc != nullptr,
+                 InstructionAt(*protected_load_pc)->IsLoad());
 }
 
 void LiftoffAssembler::AtomicExchangeTaggedPointer(
     Register dst_addr, Register offset_reg, uintptr_t offset_imm,
-    LiftoffRegister value, LiftoffRegister result, LiftoffRegList pinned) {
+    LiftoffRegister value, LiftoffRegister result, uint32_t* protected_load_pc,
+    LiftoffRegList /* pinned */) {
   {
     UseScratchRegisterScope temps(this);
     Register actual_addr = liftoff::CalculateActualAddress(
         this, temps, dst_addr, offset_reg, offset_imm);
+
+    if (protected_load_pc) *protected_load_pc = pc_offset();
     amoswap_w(true, true, result.gp(), actual_addr, value.gp());
+    DCHECK_IMPLIES(protected_load_pc != nullptr,
+                   InstructionAt(*protected_load_pc)->IsLoad());
   }
   if (v8_flags.disable_write_barriers) return;
   // Emit the write barrier.
@@ -974,7 +1033,8 @@ void LiftoffAssembler::AtomicExchangeTaggedPointer(
 void LiftoffAssembler::AtomicCompareExchange(
     Register dst_addr, Register offset_reg, uintptr_t offset_imm,
     LiftoffRegister expected, LiftoffRegister new_value, LiftoffRegister result,
-    StoreType type, bool i64_offset, Endianness /* endianness */) {
+    StoreType type, uint32_t* protected_load_pc, bool /* i64_offset */,
+    Endianness /* endianness */) {
   ASM_CODE_COMMENT(this);
   LiftoffRegList pinned{dst_addr, expected, new_value, result};
   if (offset_reg != no_reg) pinned.set(offset_reg);
@@ -1000,6 +1060,7 @@ void LiftoffAssembler::AtomicCompareExchange(
 
     MultiPush(kJSCallerSaved - c_params - result_list);
     PrepareCallCFunction(5, 0, kScratchReg);
+    // TODO(floitsch): how to set the protected_load_pc?
     CallCFunction(ExternalReference::atomic_pair_compare_exchange_function(), 5,
                   0);
     MultiPop(kJSCallerSaved - c_params - result_list);
@@ -1079,7 +1140,7 @@ void LiftoffAssembler::AtomicCompareExchange(
 void LiftoffAssembler::AtomicCompareExchangeTaggedPointer(
     Register dst_addr, Register offset_reg, uintptr_t offset_imm,
     LiftoffRegister expected, LiftoffRegister new_value, LiftoffRegister result,
-    LiftoffRegList pinned) {
+    uint32_t* protected_load_pc, LiftoffRegList pinned) {
   {
     Register store_result = pinned.set(GetUnusedRegister(kGpReg, pinned).gp());
     UseScratchRegisterScope temps{this};
@@ -1088,7 +1149,10 @@ void LiftoffAssembler::AtomicCompareExchangeTaggedPointer(
     Label retry;
     Label done;
     bind(&retry);
+    if (protected_load_pc) *protected_load_pc = pc_offset();
     lr_w(true, true, result.gp(), actual_addr);
+    DCHECK_IMPLIES(protected_load_pc != nullptr,
+                   InstructionAt(*protected_load_pc)->IsLoad());
     Branch(&done, ne, result.gp(), Operand(expected.gp()));
     sc_w(true, true, store_result, actual_addr, new_value.gp());
     bnez(store_result, &retry);
