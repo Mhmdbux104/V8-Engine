@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed91a590_61771d44",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-07-01T12:06:48Z",
+      "side": 1,
+      "message": "PTAL\n\nI will also ping the owners of --maglev_inline_api_calls and --cet_compatible whether this mode works for them as well (those flags had an implication to --no-compact-code-with-stack).",
+      "revId": "c687f78b602fa0abaf3242e44c911646dc190585",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
