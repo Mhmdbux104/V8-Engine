@@ -3363,6 +3363,8 @@ filegroup(
         "src/compiler/state-values-utils.h",
         "src/compiler/string-builder-optimizer.cc",
         "src/compiler/string-builder-optimizer.h",
+        "src/compiler/string-concat-helper.cc",
+        "src/compiler/string-concat-helper.h",
         "src/compiler/turbofan.h",
         "src/compiler/turbofan-enabled.cc",
         "src/compiler/turbofan-graph.cc",
