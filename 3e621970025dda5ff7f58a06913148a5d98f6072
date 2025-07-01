@@ -52,6 +52,24 @@
       "parentUuid": "fc223470_469b1b31",
       "revId": "3e621970025dda5ff7f58a06913148a5d98f6072",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a98c43c_5536e362",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 10208,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-07-01T11:39:34Z",
+      "side": 0,
+      "message": "What it\u0027s used for: Exception handler; see the comments on the `HandlerTable`:\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/src/codegen/handler-table.h;l\u003d25;drc\u003d40a900106cc8a285deb73834095efd401fc4491e",
+      "parentUuid": "7c05ecf5_f2edd05d",
+      "revId": "3e621970025dda5ff7f58a06913148a5d98f6072",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
