@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ecfe0928_13fc8fdf",
+        "filename": "src/wasm/baseline/riscv/liftoff-assembler-riscv32-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 502,
+      "author": {
+        "id": 4161775
+      },
+      "writtenOn": "2025-07-01T14:08:26Z",
+      "side": 1,
+      "message": "I have reached out to Matthias and asked him how we should implement this.",
+      "revId": "ed294c0e37e970993432a090b81e8863d24f4abc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d834a63b_f675c4de",
+        "filename": "src/wasm/baseline/riscv/liftoff-assembler-riscv32-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1063,
+      "author": {
+        "id": 4161775
+      },
+      "writtenOn": "2025-07-01T14:08:26Z",
+      "side": 1,
+      "message": "I have reached out to Matthias and asked him how we should implement this.",
+      "revId": "ed294c0e37e970993432a090b81e8863d24f4abc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
