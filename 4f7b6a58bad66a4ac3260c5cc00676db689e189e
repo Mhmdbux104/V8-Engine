@@ -34,6 +34,24 @@
       "parentUuid": "b40a4640_a61b7c3e",
       "revId": "4f7b6a58bad66a4ac3260c5cc00676db689e189e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18f0e454_2ccf0a02",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357438
+      },
+      "writtenOn": "2025-07-01T15:02:45Z",
+      "side": 1,
+      "message": "Also looks like we\u0027ll need two reviewers, the second one doesn\u0027t have to be an owner, but at least a v8 commiter.",
+      "parentUuid": "50b1e638_b84689fc",
+      "revId": "4f7b6a58bad66a4ac3260c5cc00676db689e189e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
