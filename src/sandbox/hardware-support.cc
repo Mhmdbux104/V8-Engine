@@ -7,6 +7,7 @@
 #include "src/base/platform/memory-protection-key.h"
 #include "src/base/platform/platform.h"
 #include "src/flags/flags.h"
+#include <gnu/libc-version.h>
 
 namespace v8 {
 namespace internal {
@@ -199,7 +200,7 @@ bool SandboxHardwareSupport::TryActivate() {
 
   CHECK(IsActive());
   CHECK_EQ(v8_flags.strict_pkey_sandbox, IsStrict());
-  return true;
+  FATAL("glibc v%s", gnu_get_libc_version());
 }
 
 #ifdef DEBUG
