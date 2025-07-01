@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "60f6f216_f1ad159d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-07-01T12:30:36Z",
+      "side": 1,
+      "message": "ptal again",
+      "revId": "c591a0f3fda98e4c678c5d7a11f246076e2dcfcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9e6a5e93_bf0ba2f6",
@@ -31,6 +48,30 @@
       "writtenOn": "2025-07-01T12:17:23Z",
       "side": 1,
       "message": "This seems to be in the wrong function. We specifically clear weakness in this method and do not generally mark anything in here.\n\nIf these are custom roots that are always marked then that should go into MarkRoots().",
+      "range": {
+        "startLine": 3022,
+        "startChar": 11,
+        "endLine": 3022,
+        "endChar": 15
+      },
+      "revId": "c591a0f3fda98e4c678c5d7a11f246076e2dcfcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd706102_731b34d5",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 3022,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-07-01T12:30:36Z",
+      "side": 1,
+      "message": "uhm, yeah, sorry, didn\u0027t read the method\u0027s name...",
+      "parentUuid": "9e6a5e93_bf0ba2f6",
       "range": {
         "startLine": 3022,
         "startChar": 11,
