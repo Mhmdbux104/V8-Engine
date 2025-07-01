@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cdb763a6_5434a168",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-07-01T13:24:43Z",
+      "side": 1,
+      "message": "ptal,\n+jakob overall\n+ahaas BUILD.bazel",
+      "revId": "1346b4e3da673e4b0ea1a5979b474bfe196c7737",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
