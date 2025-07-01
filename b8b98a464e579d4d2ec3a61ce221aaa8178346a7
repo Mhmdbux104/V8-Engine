@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b178ac7_98fa52f8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-07-01T11:13:24Z",
+      "side": 1,
+      "message": "PTAL, this is what happened when I pulled on that deopt scope skipping thread.",
+      "revId": "b8b98a464e579d4d2ec3a61ce221aaa8178346a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
