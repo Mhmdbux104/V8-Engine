@@ -49,6 +49,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "2c1830f1_9a0e99bd",
+        "filename": "src/wasm/wasm-objects.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-07-01T09:55:57Z",
+      "side": 0,
+      "message": "Yes, thanks for removing this accessor!",
+      "revId": "0bb3c104eae3f9c0f78b1652361cb27f8878da11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "4fdf05a0_6612742f",
         "filename": "src/wasm/wasm-objects.h",
         "patchSetId": 1
@@ -60,6 +77,30 @@
       "writtenOn": "2025-06-30T19:24:29Z",
       "side": 0,
       "message": "Bonus cleanup: there\u0027s no reason to pass an untrusted `WasmModuleObject` here. We already had the safer overload (right below), we should use it consistently!",
+      "range": {
+        "startLine": 204,
+        "startChar": 16,
+        "endLine": 204,
+        "endChar": 46
+      },
+      "revId": "0bb3c104eae3f9c0f78b1652361cb27f8878da11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f73a0ca8_e489437a",
+        "filename": "src/wasm/wasm-objects.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-07-01T09:55:57Z",
+      "side": 0,
+      "message": "Ack!",
+      "parentUuid": "4fdf05a0_6612742f",
       "range": {
         "startLine": 204,
         "startChar": 16,

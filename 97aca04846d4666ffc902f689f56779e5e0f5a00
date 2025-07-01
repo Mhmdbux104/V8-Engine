@@ -20,6 +20,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "8159e014_a7dec563",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-07-01T09:55:57Z",
+      "side": 1,
+      "message": "This is great, LGTM, and I think there\u0027s even more we should clean up.",
+      "revId": "97aca04846d4666ffc902f689f56779e5e0f5a00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "49758798_174191dd",
         "filename": "src/wasm/module-instantiate.cc",
         "patchSetId": 1
@@ -37,6 +54,57 @@
         "endLine": 1233,
         "endChar": 57
       },
+      "revId": "97aca04846d4666ffc902f689f56779e5e0f5a00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4bf1b37e_5a30db8f",
+        "filename": "src/wasm/wasm-module.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 426,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-07-01T09:55:57Z",
+      "side": 1,
+      "message": "This is only used to read the `NativeModule*`, right? We should pass that directly instead.",
+      "revId": "97aca04846d4666ffc902f689f56779e5e0f5a00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd50bd13_7824624c",
+        "filename": "src/wasm/wasm-module.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 554,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-07-01T09:55:57Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "97aca04846d4666ffc902f689f56779e5e0f5a00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18aaf276_631713fd",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-07-01T09:55:57Z",
+      "side": 1,
+      "message": "More potential cleanup here and below; those methods probably shouldn\u0027t even be on the `WasmModuleObject`.",
       "revId": "97aca04846d4666ffc902f689f56779e5e0f5a00",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
