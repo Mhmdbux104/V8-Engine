@@ -56,6 +56,30 @@
       },
       "revId": "4a2ccbc6413c36fc29d7096468d0112ae9fd7a79",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5480780e_268e297e",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2025-07-01T12:35:34Z",
+      "side": 1,
+      "message": "Yes. I think when this feature is eventually shipped, we might want to unify all names and either define `Hole` to mean both `TheHole` and `Undefined` or have a name that means both (e.g. `HoleLike` or so), but for now I think having this rather descriptive name is best to avoid more confusion on my end :D",
+      "parentUuid": "9040e04f_c36bf5b2",
+      "range": {
+        "startLine": 230,
+        "startChar": 11,
+        "endLine": 230,
+        "endChar": 68
+      },
+      "revId": "4a2ccbc6413c36fc29d7096468d0112ae9fd7a79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
