@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "631930cf_908c745c",
+        "filename": "src/wasm/baseline/riscv/liftoff-assembler-riscv32-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 502,
+      "author": {
+        "id": 4161775
+      },
+      "writtenOn": "2025-07-01T21:58:49Z",
+      "side": 1,
+      "message": "Turns out, that it\u0027s not needed for 32-bit platforms.",
+      "parentUuid": "ecfe0928_13fc8fdf",
+      "revId": "ed294c0e37e970993432a090b81e8863d24f4abc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d834a63b_f675c4de",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-07-01T14:08:26Z",
       "side": 1,
       "message": "I have reached out to Matthias and asked him how we should implement this.",
+      "revId": "ed294c0e37e970993432a090b81e8863d24f4abc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "157530fc_5a4abe79",
+        "filename": "src/wasm/baseline/riscv/liftoff-assembler-riscv32-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1063,
+      "author": {
+        "id": 4161775
+      },
+      "writtenOn": "2025-07-01T21:58:49Z",
+      "side": 1,
+      "message": "Turns out, that it\u0027s not needed for 32-bit platforms.",
+      "parentUuid": "d834a63b_f675c4de",
       "revId": "ed294c0e37e970993432a090b81e8863d24f4abc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
