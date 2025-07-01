@@ -995,6 +995,8 @@ namespace internal {
   TFC(ForInPrepare, ForInPrepare)                                              \
   TFS(ForInFilter, NeedsContext::kYes, kKey, kObject)                          \
                                                                                \
+  /* for-of */                                                                 \
+  TFS(ForOfNext, NeedsContext::kYes, kReceiver)                                \
   /* Reflect */                                                                \
   ASM(ReflectApply, JSTrampoline)                                              \
   ASM(ReflectConstruct, JSTrampoline)                                          \

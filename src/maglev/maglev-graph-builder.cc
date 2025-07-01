@@ -15387,6 +15387,36 @@ ReduceResult MaglevGraphBuilder::VisitGetIterator() {
   return ReduceResult::Done();
 }
 
+ReduceResult MaglevGraphBuilder::VisitForOfNext() {
+  // ForOfArrayIterator <object>
+  ValueNode* receiver = LoadRegister(0);
+  USE(receiver);
+  // int load_slot = iterator_.GetIndexOperand(1);
+  // int call_slot = iterator_.GetIndexOperand(2);
+  // PROCESS_AND_RETURN_IF_DONE(
+  //     TryReduceGetIterator(receiver, load_slot, call_slot), SetAccumulator);
+  // // Fallback to the builtin.
+  // ValueNode* context = GetContext();
+  // SetAccumulator(AddNewNode<GetIterator>({context, receiver}, load_slot,
+  //                                        call_slot, feedback()));
+  return ReduceResult::Done();
+}
+
+// ReduceResult MaglevGraphBuilder::VisitForOfStep() {
+//   // ForOfArrayIterator <object>
+//   ValueNode* receiver = LoadRegister(0);
+//   // int load_slot = iterator_.GetIndexOperand(1);
+//   // int call_slot = iterator_.GetIndexOperand(2);
+//   // PROCESS_AND_RETURN_IF_DONE(
+//   //     TryReduceGetIterator(receiver, load_slot, call_slot),
+//   SetAccumulator);
+//   // // Fallback to the builtin.
+//   // ValueNode* context = GetContext();
+//   // SetAccumulator(AddNewNode<GetIterator>({context, receiver}, load_slot,
+//   //                                        call_slot, feedback()));
+//   return ReduceResult::Done();
+// }
+
 ReduceResult MaglevGraphBuilder::VisitDebugger() {
   return BuildCallRuntime(Runtime::kHandleDebuggerStatement, {});
 }

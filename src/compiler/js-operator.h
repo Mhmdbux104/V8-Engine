@@ -814,6 +814,23 @@ std::ostream& operator<<(std::ostream&, GetIteratorParameters const&);
 
 const GetIteratorParameters& GetIteratorParametersOf(const Operator* op);
 
+class ForOfArrayIteratorParameters final {
+ public:
+  ForOfArrayIteratorParameters(const FeedbackSource& load_feedback,
+                               const FeedbackSource& call_feedback)
+      : load_feedback_(load_feedback), call_feedback_(call_feedback) {}
+
+  FeedbackSource const& loadFeedback() const { return load_feedback_; }
+  FeedbackSource const& callFeedback() const { return call_feedback_; }
+
+ private:
+  FeedbackSource const load_feedback_;
+  FeedbackSource const call_feedback_;
+};
+
+const ForOfArrayIteratorParameters& ForOfArrayIteratorParametersOf(
+    const Operator* op);
+
 enum class ForInMode : uint8_t {
   kUseEnumCacheKeysAndIndices,
   kUseEnumCacheKeys,
@@ -840,6 +857,23 @@ bool operator!=(ForInParameters const&, ForInParameters const&);
 size_t hash_value(ForInParameters const&);
 std::ostream& operator<<(std::ostream&, ForInParameters const&);
 const ForInParameters& ForInParametersOf(const Operator* op);
+
+class ForOfParameters final {
+ public:
+  ForOfParameters(const FeedbackSource& feedback) : feedback_(feedback) {}
+
+  const FeedbackSource& feedback() const { return feedback_; }
+
+ private:
+  const FeedbackSource feedback_;
+};
+
+bool operator==(ForOfParameters const&, ForOfParameters const&);
+bool operator!=(ForOfParameters const&, ForOfParameters const&);
+size_t hash_value(ForOfParameters const&);
+std::ostream& operator<<(std::ostream&, ForOfParameters const&);
+const ForOfParameters& ForOfParametersOf(const Operator* op)
+    V8_WARN_UNUSED_RESULT;
 
 #if V8_ENABLE_WEBASSEMBLY
 class JSWasmCallParameters {
@@ -1079,6 +1113,9 @@ class V8_EXPORT_PRIVATE JSOperatorBuilder final
   const Operator* ForInEnumerate();
   const Operator* ForInNext(ForInMode mode, const FeedbackSource& feedback);
   const Operator* ForInPrepare(ForInMode mode, const FeedbackSource& feedback);
+
+  const Operator* ForOfNext(const FeedbackSource& feedback);
+  const Operator* ForOfStep(const FeedbackSource& feedback);
 
   const Operator* LoadMessage();
   const Operator* StoreMessage();
