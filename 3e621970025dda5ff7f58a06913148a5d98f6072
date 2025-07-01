@@ -34,6 +34,24 @@
       "parentUuid": "f2df9eb4_b38ff226",
       "revId": "3e621970025dda5ff7f58a06913148a5d98f6072",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c05ecf5_f2edd05d",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 10208,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-07-01T10:03:54Z",
+      "side": 0,
+      "message": "\u003e We did store the PC offset after (potentially) emitting the deopt stuff.\n\nWhat is the pc offset and the landing pad being used for exactly?\n\nPlease note that the code above doesn\u0027t emit any Liftoff code (i.e. doesn\u0027t affect any pc offsets) as long as we don\u0027t enable shadow stacks. I don\u0027t think we have much coverage for shadow stack code, yet, do we?\n(The shadow stack support was added by Choongwoo from Microsoft, I don\u0027t know a lot about the state of shadow stack support other than that it isn\u0027t finished yet?)",
+      "parentUuid": "fc223470_469b1b31",
+      "revId": "3e621970025dda5ff7f58a06913148a5d98f6072",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
