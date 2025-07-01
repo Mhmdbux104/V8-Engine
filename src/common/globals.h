@@ -146,14 +146,15 @@ namespace internal {
 #ifdef V8_ENABLE_LEAPTIERING
 #define V8_ENABLE_LEAPTIERING_BOOL true
 
-// If we have predictable and shared builtin objects, then dispatch handles of
-// builtins are stored in the read only segment of the JSDispatchTable.
-// Otherwise, we need a table of per-isolate dispatch handles of builtins.
-#ifdef V8_STATIC_ROOTS
+// If the dispatch table is not using kContiguousMemory, then we don't
+// have a proper read only segment. Thus, the dispatch handles are not
+// predictable. This is the case on 32bit architectures where we don't have
+// enough virtual memory for the normal segmented tables.
+#ifdef V8_TARGET_ARCH_64_BIT
 #define V8_STATIC_DISPATCH_HANDLES_BOOL true
 #else
 #define V8_STATIC_DISPATCH_HANDLES_BOOL false
-#endif  // !V8_STATIC_ROOTS
+#endif  // !V8_TARGET_ARCH_64_BIT
 
 #else
 #define V8_ENABLE_LEAPTIERING_BOOL false
