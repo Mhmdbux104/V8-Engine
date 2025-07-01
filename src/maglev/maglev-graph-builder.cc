@@ -33,6 +33,7 @@
 #include "src/compiler/js-heap-broker-inl.h"
 #include "src/compiler/js-heap-broker.h"
 #include "src/compiler/processed-feedback.h"
+#include "src/compiler/string-concat-helper.h"
 #include "src/deoptimizer/deoptimize-reason.h"
 #include "src/execution/protectors.h"
 #include "src/flags/flags.h"
@@ -2749,8 +2750,36 @@ ReduceResult MaglevGraphBuilder::BuildStringConcat(ValueNode* left,
       return ReduceResult::Done();
     }
   }
-  RETURN_IF_ABORT(BuildCheckString(left));
-  RETURN_IF_ABORT(BuildCheckString(right));
+  Handle<String> left_const_string;
+  if (Constant* left_constant = left->TryCast<Constant>()) {
+    if (!left_constant->object().IsString()) {
+      return EmitUnconditionalDeopt(DeoptimizeReason::kNotAString);
+    }
+    left_const_string = handle(Cast<String>(*left_constant->object().object()),
+                               local_isolate());
+  } else {
+    RETURN_IF_ABORT(BuildCheckString(left));
+  }
+  Handle<String> right_const_string;
+  if (Constant* right_constant = right->TryCast<Constant>()) {
+    if (!right_constant->object().IsString()) {
+      return EmitUnconditionalDeopt(DeoptimizeReason::kNotAString);
+    }
+    right_const_string = handle(
+        Cast<String>(*right_constant->object().object()), local_isolate());
+  } else {
+    RETURN_IF_ABORT(BuildCheckString(right));
+  }
+
+  if (!left_const_string.is_null() && !right_const_string.is_null()) {
+    Handle<String> concatenated = compiler::StringConcatHelper::Concatenate(
+        left_const_string, right_const_string, broker());
+    ValueNode* string_node = graph()->GetConstant(MakeRefAssumeMemoryFence(
+        broker(), broker()->CanonicalPersistentHandle(concatenated)));
+    SetAccumulator(string_node);
+    return ReduceResult::Done();
+  }
+
   PROCESS_AND_RETURN_IF_DONE(TryBuildNewConsString(left, right),
                              SetAccumulator);
   SetAccumulator(AddNewNode<StringConcat>({left, right}));
