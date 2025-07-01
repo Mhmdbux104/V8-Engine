@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "adcb8d23_a8a418f0",
+        "filename": "include/v8-json.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2025-07-01T09:17:08Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "cf435252_ced8e64e",
+      "revId": "1de29f339ffaf738500a4a747e207394a60390d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f33a6a23_d919c15a",
@@ -141,6 +159,29 @@
       "range": {
         "startLine": 490,
         "startChar": 4,
+        "endLine": 492,
+        "endChar": 5
+      },
+      "revId": "1de29f339ffaf738500a4a747e207394a60390d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "010e8f51_1ec80359",
+        "filename": "src/json/json-parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 492,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2025-07-01T09:17:08Z",
+      "side": 1,
+      "message": "I\u0027ve now realized that this is somehwat a parallel world to what we do in the Js-compiler. Maybe we should only use the ScriptOrigin at the API boundary, and convert it internally to a `ScriptDetails` object and use the existing `SetScriptFieldsFromDetails` method [1].\n\n[1] https://source.chromium.org/chromium/chromium/src/+/main:v8/src/codegen/script-details.h",
+      "range": {
+        "startLine": 487,
+        "startChar": 0,
         "endLine": 492,
         "endChar": 5
       },
