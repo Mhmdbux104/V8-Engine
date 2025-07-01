@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1169546_72579233",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 2028,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-07-01T10:30:27Z",
+      "side": 0,
+      "message": "How many fuzzer reports will we not get any more because someone forgot to add this to any given built-in? :)\nGreat to see this gone and all the overhead for figuring out how to handle this correctly in all cases of wrappers, deoptimizations, runtime functions, cross-language inlining, ...",
+      "revId": "e9da968ce90548cc16706fb213b8211e001b8746",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aa067785_75479d37",
