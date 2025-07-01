@@ -181,9 +181,10 @@ ReadOnlyHeap::ReadOnlyHeap(ReadOnlySpace* ro_space)
   js_dispatch_table_space_.set_allocate_black(true);
 #if V8_STATIC_DISPATCH_HANDLES_BOOL
   jdt->AttachSpaceToReadOnlySegments(&js_dispatch_table_space_);
-  jdt->PreAllocateEntries(&js_dispatch_table_space_,
-                          JSBuiltinDispatchHandleRoot::kCount, true);
 #endif  // V8_STATIC_DISPATCH_HANDLES_BOOL
+  jdt->PreAllocateEntries(
+      &js_dispatch_table_space_, JSBuiltinDispatchHandleRoot::kCount,
+      V8_STATIC_DISPATCH_HANDLES_BOOL /* ensure_static_handles */);
 #endif  // V8_ENABLE_LEAPTIERING
 }
 
