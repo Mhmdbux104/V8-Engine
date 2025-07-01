@@ -18,16 +18,14 @@ from pathlib import Path
 # List of all supported build configurations for static roots
 
 STATIC_ROOT_CONFIGURATIONS = {
-    "ptr-cmpr-wasm-intl": {
+    "ptr-cmpr-wasm": {
         "target": "src/roots/static-roots.h",
         "gn_args": {
             "v8_enable_static_roots": "false",
             "v8_enable_static_roots_generation": "true",
             "v8_enable_pointer_compression": "true",
-            "v8_enable_shared_ro_heap": "true",
             "v8_enable_pointer_compression_shared_cage": "true",
             "v8_enable_webassembly": "true",
-            "v8_enable_i18n_support": "true",
             "dcheck_always_on": "false"
         }
     },
@@ -40,7 +38,7 @@ parser.add_argument(
     '--configuration',
     choices=STATIC_ROOT_CONFIGURATIONS.keys(),
     action='extend',
-    default='ptr-cmpr-wasm-intl',
+    default='ptr-cmpr-wasm',
     nargs='*',
     help="""Build configuration. Refers to a set of configurations with
 identical static-roots.h. Currently there is only one supported configuration.
