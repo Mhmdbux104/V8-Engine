@@ -683,20 +683,21 @@ if (v8_enable_sandbox == "") {
 if (v8_enable_static_roots == "") {
   # Static roots are only valid for builds with pointer compression and a
   # shared read-only heap.
-  # TODO(olivf, v8:13466) Some configurations could be supported if we
-  # introduce different static root files for different build configurations:
-  # Non-wasm and non-i18n builds have fewer read only roots. Configurations
-  # without external code space allocate read only roots at a further
-  # location relative to the cage base.
   v8_enable_static_roots =
-      v8_enable_pointer_compression && v8_enable_external_code_space &&
-      v8_enable_webassembly && v8_enable_i18n_support
+      v8_enable_pointer_compression && v8_enable_external_code_space
 }
 
 assert(!v8_enable_static_roots ||
-           (v8_enable_pointer_compression && v8_enable_external_code_space &&
-                v8_enable_webassembly && v8_enable_i18n_support),
+           (v8_enable_pointer_compression && v8_enable_external_code_space),
        "Trying to enable static roots in a configuration that is not supported")
+
+# TODO(olivf, v8:13466) This configuration could be supported if we
+# introduce different static root files for different build configurations:
+# Non-wasm builds have fewer read only roots.
+assert(!v8_enable_static_roots || v8_enable_webassembly,
+       "To disable webassembly also disable v8_enable_static_roots")
+assert(!v8_enable_static_roots || v8_enable_i18n_support,
+       "To disable i18n also disable v8_enable_static_roots")
 
 assert(
     !(v8_enable_static_roots && v8_enable_static_roots_generation),
