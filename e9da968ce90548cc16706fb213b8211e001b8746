@@ -33,6 +33,24 @@
       "message": "I removed this now since the referenced bug was fixed over 10 years ago. Let me know if you think we should keep it.",
       "revId": "e9da968ce90548cc16706fb213b8211e001b8746",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a00ed4b_ddb55f6e",
+        "filename": "src/trap-handler/handler-shared.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-07-01T13:59:03Z",
+      "side": 0,
+      "message": "Acknowledged",
+      "parentUuid": "aa067785_75479d37",
+      "revId": "e9da968ce90548cc16706fb213b8211e001b8746",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
