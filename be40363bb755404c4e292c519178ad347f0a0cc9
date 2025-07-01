@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "32558c4a_f7f33a42",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 698,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2025-07-01T15:00:34Z",
+      "side": 1,
+      "message": "Yeah so `ExitSandbox` (and `EnterSandbox`) always assert that we\u0027re in the expected mode (i.e. the other mode): https://source.chromium.org/chromium/chromium/src/+/main:v8/src/codegen/x64/macro-assembler-x64.cc;l\u003d544;drc\u003dc58cc9d7cce70b7f52b985e48aa126a4ba705cf6\nSo if we\u0027re not in that mode, we\u0027ll immediately crash with such an abort in a debug build :)",
+      "parentUuid": "0bd87f66_2bab212a",
+      "range": {
+        "startLine": 698,
+        "startChar": 5,
+        "endLine": 698,
+        "endChar": 16
+      },
+      "revId": "be40363bb755404c4e292c519178ad347f0a0cc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "62765b60_0ed126b6",
@@ -72,6 +96,24 @@
       "side": 1,
       "message": "if it doesn\u0027t crash then lgtm.",
       "parentUuid": "62765b60_0ed126b6",
+      "revId": "be40363bb755404c4e292c519178ad347f0a0cc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d543d644_769b33f0",
+        "filename": "src/objects/code.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2025-07-01T15:00:34Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "7a141fb9_2f35edd9",
       "revId": "be40363bb755404c4e292c519178ad347f0a0cc9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
