@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "91e7f9d3_d7fb54d0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-07-01T10:51:18Z",
+      "side": 1,
+      "message": "I\u0027ll give a +1 because in Drumbrake-specific code you can do what you like.\n\nThat said, my opinion is that relying more on transitive includes is a step in the wrong direction. Making sure that `interpreter-fuzzer-common.h` is self-contained by making it see the definition of `ExportData` makes sense; dropping the `#include` from the other files does not. All dependencies should be documented as direct, explicit #includes (\"IWYU\").",
+      "revId": "3fb0b10fb63c549de051f075d9322ec7dec8ef61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
