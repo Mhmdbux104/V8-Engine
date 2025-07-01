@@ -16,6 +16,23 @@
       "message": "New Patchset is uploaded, Thanks!",
       "revId": "4bc6b1bd0564a149fa887a02edb22464c1091ddf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a08c36f7_08406201",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-07-01T09:45:20Z",
+      "side": 1,
+      "message": "LGTM, thanks!",
+      "revId": "4bc6b1bd0564a149fa887a02edb22464c1091ddf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
