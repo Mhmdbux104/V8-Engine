@@ -160,6 +160,24 @@
       "parentUuid": "1ac9ce27_82820c3c",
       "revId": "3625569f39b5219b12440cb0f12092ad5f63e40f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "946f6cc1_af28ddb9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2025-07-01T07:36:58Z",
+      "side": 1,
+      "message": "No problem, I will prepare a design doc for discussion. We can use the doc to discuss about the implementation details and the plan for submitting CLs :)",
+      "parentUuid": "6103ad5e_baf44fa0",
+      "revId": "3625569f39b5219b12440cb0f12092ad5f63e40f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
