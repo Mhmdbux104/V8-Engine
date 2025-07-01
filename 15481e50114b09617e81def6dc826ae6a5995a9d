@@ -16,6 +16,52 @@
       "message": "PTAL!",
       "revId": "15481e50114b09617e81def6dc826ae6a5995a9d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0a95e26_9536a200",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1847,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2025-07-01T10:00:50Z",
+      "side": 1,
+      "message": "Why?",
+      "range": {
+        "startLine": 1847,
+        "startChar": 40,
+        "endLine": 1847,
+        "endChar": 60
+      },
+      "revId": "15481e50114b09617e81def6dc826ae6a5995a9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d9d4328_dcf74cdd",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1851,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2025-07-01T10:00:50Z",
+      "side": 1,
+      "message": "We should have `RepresenstationChanger` introduce checks and conversions, this is yet another one of this nasty workarounds that will cause new issues, I\u0027m afraid. Doesn\u0027t this break already if both inputs are not `NumberOrOddball`? I\u0027m not sure we can schedule two different replacements for the same node.",
+      "range": {
+        "startLine": 1851,
+        "startChar": 16,
+        "endLine": 1851,
+        "endChar": 80
+      },
+      "revId": "15481e50114b09617e81def6dc826ae6a5995a9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
