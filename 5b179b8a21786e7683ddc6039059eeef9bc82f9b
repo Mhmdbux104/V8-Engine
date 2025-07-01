@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d69921d7_10a0fcbe",
+        "filename": "test/cctest/wasm/test-run-wasm-simd.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 7543,
+      "author": {
+        "id": 1263743
+      },
+      "writtenOn": "2025-07-01T02:24:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "810f7861_de9dc2fd",
+      "range": {
+        "startLine": 7543,
+        "startChar": 32,
+        "endLine": 7543,
+        "endChar": 36
+      },
+      "revId": "5b179b8a21786e7683ddc6039059eeef9bc82f9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "96f0a569_5810d1fb",
@@ -54,6 +78,30 @@
       "writtenOn": "2025-06-26T10:10:19Z",
       "side": 1,
       "message": "Could you add a one-liner on each of the `kFail` test cases here why revectorization doesn\u0027t apply here?",
+      "range": {
+        "startLine": 8655,
+        "startChar": 56,
+        "endLine": 8655,
+        "endChar": 77
+      },
+      "revId": "5b179b8a21786e7683ddc6039059eeef9bc82f9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62e11757_36fd1573",
+        "filename": "test/cctest/wasm/test-run-wasm-simd.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 8655,
+      "author": {
+        "id": 1263743
+      },
+      "writtenOn": "2025-07-01T02:24:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "96f0a569_5810d1fb",
       "range": {
         "startLine": 8655,
         "startChar": 56,
