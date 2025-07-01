@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ecca3de5_e9c12df8",
+        "filename": "test/unittests/wasm/simd-shuffle-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 756,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2025-07-01T14:23:53Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be a vector or a fixed array of `std::pair` rather than a map? Especially considering that there are duplicate \"keys\" in the list below.",
+      "range": {
+        "startLine": 756,
+        "startChar": 0,
+        "endLine": 756,
+        "endChar": 14
+      },
+      "revId": "b261cebfc361bc90b4c8645de49f831372f0962d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
