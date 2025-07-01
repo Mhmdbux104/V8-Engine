@@ -2120,14 +2120,21 @@ MaybeReduceResult MaglevGraphBuilder::TryFoldInt32BinaryOperation(
   if (auto cst_left = TryGetInt32Constant(left)) {
     return TryFoldInt32BinaryOperation<kOperation>(cst_left.value(), cst_right);
   }
-  if (std::optional<int>(cst_right) == Int32Identity<kOperation>()) {
-    // Deopt if {left} is not an Int32.
-    EnsureInt32(left);
-    if (left->properties().is_conversion()) {
-      return left->input(0).node();
+  // TODO(victorgomes): Identity for kBitwiseAnd sinks JS2/async-fs in
+  // Maglev-only, since the current truncation pass only accept nodes with a
+  // single use. Re-enable identity for kBitwsiseAnd when we have a better
+  // truncation pass.
+  if constexpr (kOperation != Operation::kBitwiseAnd) {
+    if (std::optional<int>(cst_right) == Int32Identity<kOperation>()) {
+      // Deopt if {left} is not an Int32.
+      EnsureInt32(left);
+      if (left->properties().is_conversion()) {
+        return left->input(0).node();
+      }
+      return left;
     }
-    return left;
   }
+
   // TODO(v8:7700): Add more peephole cases.
   switch (kOperation) {
     case Operation::kAdd:
