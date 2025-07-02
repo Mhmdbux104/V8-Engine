@@ -5380,8 +5380,11 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
   compiler::ExactOrSubtype GetExactness(FullDecoder* decoder, HeapType target) {
     // For exact target types, an exact match is needed for correctness;
     // for final target types, it's a performance optimization.
+    // When custom descriptors are enabled, then the canonical RTT for a final
+    // type could still be a super-RTT of a custom descriptor for the same type.
     if (target.is_exact() ||
-        decoder->module_->type(target.ref_index()).is_final) {
+        (!decoder->enabled_.has_custom_descriptors() &&
+         decoder->module_->type(target.ref_index()).is_final)) {
       return compiler::kExactMatchOnly;
     }
     return compiler::kMayBeSubtype;
@@ -5414,7 +5417,10 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
       Forward(decoder, object, result);
       return;
     }
-    ValueType target = result->type;
+    // We need {kAnySubtype} here because a cast to (ref exact $s0) is an
+    // "inexact"/supertype cast for an object that has a custom descriptor
+    // for $s0.
+    ValueType target = result->type.AsExact(Exactness::kAnySubtype);
     V<Map> rtt = __ RttCanon(managed_object_maps(target.is_shared()),
                              target.ref_index());
     compiler::WasmTypeCheckConfig config{

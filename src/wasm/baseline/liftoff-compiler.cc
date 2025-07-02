@@ -7851,11 +7851,12 @@ class LiftoffCompiler {
 
   // Falls through on match (=successful type check).
   // Returns the register containing the object.
-  void SubtypeCheck(const WasmModule* module, Register obj_reg,
-                    ValueType obj_type, Register rtt_reg, HeapType target_type,
+  void SubtypeCheck(FullDecoder* decoder, Register obj_reg, ValueType obj_type,
+                    Register rtt_reg, HeapType target_type,
                     Register scratch_null, Register scratch2, Label* no_match,
                     NullSucceeds null_succeeds,
                     const FreezeCacheState& frozen) {
+    const WasmModule* module = decoder->module_;
     Label match;
     bool is_cast_from_any = obj_type.is_reference_to(HeapType::kAny);
 
@@ -7877,9 +7878,20 @@ class LiftoffCompiler {
     __ LoadMap(tmp1, obj_reg);
     // {tmp1} now holds the object's map.
 
-    if (module->type(target_type.ref_index()).is_final ||
-        target_type.is_exact()) {
-      // In this case, simply check for map equality.
+    // If the target type is exact, checking map equality is enough.
+    // Note: when checking an object with custom descriptor for its canonical
+    // type, then even if the target type is exact, the canonical RTT is in
+    // its supertypes list.
+    // When custom descriptors are unavailable, casts to final types are
+    // effectively always exact casts. (With custom descriptors however, the
+    // same caveat as above applies: a canonical final RTT is still in the
+    // supertypes list for any custom descriptors for the same final type).
+    bool only_check_map_equality =
+        target_type.is_exact() ||
+        (!decoder->enabled_.has_custom_descriptors() &&
+         module->type(target_type.ref_index()).is_final);
+
+    if (only_check_map_equality) {
       __ emit_cond_jump(kNotEqual, no_match, ValueKind::kRef, tmp1, rtt_reg,
                         frozen);
     } else {
@@ -7943,8 +7955,8 @@ class LiftoffCompiler {
 
     {
       FREEZE_STATE(frozen);
-      SubtypeCheck(decoder->module_, obj_reg.gp(), obj.type, rtt_reg.gp(),
-                   target_type, scratch_null, result.gp(), &return_false,
+      SubtypeCheck(decoder, obj_reg.gp(), obj.type, rtt_reg.gp(), target_type,
+                   scratch_null, result.gp(), &return_false,
                    null_succeeds ? kNullSucceeds : kNullFails, frozen);
 
       __ LoadConstant(result, WasmValue(1));
@@ -8034,7 +8046,11 @@ class LiftoffCompiler {
   void RefCast(FullDecoder* decoder, const Value& obj, Value* result) {
     if (v8_flags.experimental_wasm_assume_ref_cast_succeeds) return;
     LiftoffRegister rtt = RttCanon(decoder, result->type.ref_index(), {});
-    return RefCastImpl(decoder, result->type, obj, rtt);
+    // We need {kAnySubtype} here because a cast to (ref exact $s0) is an
+    // "inexact"/supertype cast for an object that has a custom descriptor
+    // for $s0.
+    ValueType target_type = result->type.AsExact(Exactness::kAnySubtype);
+    return RefCastImpl(decoder, target_type, obj, rtt);
   }
 
   void RefCastDesc(FullDecoder* decoder, const Value& obj, const Value& desc,
@@ -8064,7 +8080,7 @@ class LiftoffCompiler {
           target_type.is_nullable() ? kNullSucceeds : kNullFails;
       OolTrapLabel trap =
           AddOutOfLineTrap(decoder, Builtin::kThrowWasmTrapIllegalCast);
-      SubtypeCheck(decoder->module_, obj_reg.gp(), obj.type, rtt.gp(),
+      SubtypeCheck(decoder, obj_reg.gp(), obj.type, rtt.gp(),
                    target_type.heap_type(), scratch_null, scratch2,
                    trap.label(), on_null, trap.frozen());
     }
@@ -8181,9 +8197,8 @@ class LiftoffCompiler {
     FREEZE_STATE(frozen);
 
     NullSucceeds null_handling = null_succeeds ? kNullSucceeds : kNullFails;
-    SubtypeCheck(decoder->module_, obj_reg.gp(), obj.type, rtt.gp(),
-                 target_type, scratch_null, scratch2, &cont_false,
-                 null_handling, frozen);
+    SubtypeCheck(decoder, obj_reg.gp(), obj.type, rtt.gp(), target_type,
+                 scratch_null, scratch2, &cont_false, null_handling, frozen);
 
     BrOrRet(decoder, depth);
 
@@ -8230,9 +8245,8 @@ class LiftoffCompiler {
     FREEZE_STATE(frozen);
 
     NullSucceeds null_handling = null_succeeds ? kNullSucceeds : kNullFails;
-    SubtypeCheck(decoder->module_, obj_reg.gp(), obj.type, rtt.gp(),
-                 target_type, scratch_null, scratch2, &cont_branch,
-                 null_handling, frozen);
+    SubtypeCheck(decoder, obj_reg.gp(), obj.type, rtt.gp(), target_type,
+                 scratch_null, scratch2, &cont_branch, null_handling, frozen);
     __ emit_jump(&fallthrough);
 
     __ bind(&cont_branch);

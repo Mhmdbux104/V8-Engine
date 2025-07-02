@@ -6171,8 +6171,13 @@ class WasmFullDecoder : public WasmDecoder<ValidationTag, decoding_mode> {
             CALL_INTERFACE(Drop);
             CALL_INTERFACE(I32Const, result, 0);
           } else {
-            if (imm.type.is_index()) {
-              CALL_INTERFACE(RefTest, imm.type, obj, result, null_succeeds);
+            if (target_type.is_index()) {
+              // We need {kAnySubtype} here because a test for (ref exact $s0)
+              // is an "inexact"/supertype test for an object that has a custom
+              // descriptor for $s0.
+              CALL_INTERFACE(RefTest,
+                             target_type.AsExact(Exactness::kAnySubtype), obj,
+                             result, null_succeeds);
             } else {
               CALL_INTERFACE(RefTestAbstract, obj, target_type, result,
                              null_succeeds);
@@ -6365,8 +6370,13 @@ class WasmFullDecoder : public WasmDecoder<ValidationTag, decoding_mode> {
             CALL_INTERFACE(BrOnCastDesc, target_imm.type, obj, descriptor,
                            value_on_branch, branch_depth.depth, null_succeeds);
           } else if (target_imm.type.is_index()) {
-            CALL_INTERFACE(BrOnCast, target_imm.type, obj, value_on_branch,
-                           branch_depth.depth, null_succeeds);
+            // We need {kAnySubtype} here because a cast to (ref exact $s0)
+            // is an "inexact"/supertype cast for an object that has a custom
+            // descriptor for $s0.
+            CALL_INTERFACE(
+                BrOnCast,
+                target_type.heap_type().AsExact(Exactness::kAnySubtype), obj,
+                value_on_branch, branch_depth.depth, null_succeeds);
           } else {
             CALL_INTERFACE(BrOnCastAbstract, obj, target_type.heap_type(),
                            value_on_branch, branch_depth.depth, null_succeeds);
@@ -6435,9 +6445,12 @@ class WasmFullDecoder : public WasmDecoder<ValidationTag, decoding_mode> {
                            &result_on_fallthrough, branch_depth.depth,
                            null_succeeds);
           } else if (target_imm.type.is_index()) {
-            CALL_INTERFACE(BrOnCastFail, target_imm.type, obj,
-                           &result_on_fallthrough, branch_depth.depth,
-                           null_succeeds);
+            // We need {kAnySubtype} here because a cast to (ref exact $s0)
+            // is an "inexact"/supertype cast for an object that has a custom
+            // descriptor for $s0.
+            CALL_INTERFACE(
+                BrOnCastFail, target_imm.type.AsExact(Exactness::kAnySubtype),
+                obj, &result_on_fallthrough, branch_depth.depth, null_succeeds);
           } else {
             CALL_INTERFACE(BrOnCastFailAbstract, obj, target_type.heap_type(),
                            &result_on_fallthrough, branch_depth.depth,
