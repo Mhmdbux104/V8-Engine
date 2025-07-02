@@ -16,6 +16,23 @@
       "message": "thanks, ptal again since editing new files nixed the approval",
       "revId": "29cc16bbf770cb73f015113daa39f45bdcd5b75f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4dd4a45_b0f2d64c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-07-02T11:34:32Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "29cc16bbf770cb73f015113daa39f45bdcd5b75f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
