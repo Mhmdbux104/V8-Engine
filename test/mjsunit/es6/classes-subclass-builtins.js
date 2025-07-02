@@ -202,6 +202,8 @@ function TestErrorSubclassing(error) {
   TestErrorSubclassing(SyntaxError);
   TestErrorSubclassing(TypeError);
   TestErrorSubclassing(URIError);
+  TestErrorSubclassing(AggregateError);
+  TestErrorSubclassing(SuppressedError);
 })();
 
 

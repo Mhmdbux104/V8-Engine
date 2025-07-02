@@ -66,6 +66,8 @@ var errorFunctions = [
   SyntaxError,
   TypeError,
   URIError,
+  AggregateError,
+  SuppressedError,
 ];
 
 for (var f of errorFunctions) {

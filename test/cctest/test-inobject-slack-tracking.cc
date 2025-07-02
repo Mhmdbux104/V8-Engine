@@ -1039,6 +1039,10 @@ TEST(SubclassErrorBuiltin) {
   TestSubclassBuiltin("A5", JS_ERROR_TYPE, "SyntaxError", "'err'", first_field);
   TestSubclassBuiltin("A6", JS_ERROR_TYPE, "TypeError", "'err'", first_field);
   TestSubclassBuiltin("A7", JS_ERROR_TYPE, "URIError", "'err'", first_field);
+  TestSubclassBuiltin("A8", JS_ERROR_TYPE, "AggregateError", "'err'",
+                      first_field);
+  TestSubclassBuiltin("A9", JS_ERROR_TYPE, "SuppressedError", "'err'",
+                      first_field);
 }
 
 

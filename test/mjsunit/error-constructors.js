@@ -74,7 +74,7 @@ assertTrue(e.hasOwnProperty('stack'));
 // in a browser setting. Use Realm.eval as a proxy for loading scripts. We
 // ignore the exception thrown from it since that would not be catchable from
 // user-land code.
-var errors = [SyntaxError, ReferenceError, TypeError, RangeError, URIError];
+var errors = [SyntaxError, ReferenceError, TypeError, RangeError, URIError, AggregateError, SuppressedError];
 var error_triggers = ["syntax error",
                       "var error = reference",
                       "undefined()",
@@ -93,7 +93,7 @@ for (var i in errors) {
 function MyError() {}
 MyError.prototype = new Error;
 var errors = [Error, RangeError, EvalError, URIError,
-              SyntaxError, ReferenceError, TypeError, MyError];
+              SyntaxError, ReferenceError, TypeError, MyError, AggregateError, SuppressedError];
 for (var i in errors) {
   errors[i].prototype.__defineGetter__("name", function() { return "my"; });
   errors[i].prototype.__defineGetter__("message", function() { return "moo"; });

@@ -274,6 +274,10 @@ enum class ErrorTag : uint8_t {
   kTypeErrorPrototype = 'T',
   // The error is a URIError. No accompanying data.
   kUriErrorPrototype = 'U',
+  // The error is an AggregateError. No accompanying data.
+  kAggregateErrorPrototype = 'A',
+  // The error is a SuppressedError. No accompanying data.
+  kSuppressedErrorPrototype = 'P',
   // Followed by message: string.
   kMessage = 'm',
   // Followed by a JS object: cause.
@@ -1142,6 +1146,10 @@ Maybe<bool> ValueSerializer::WriteJSError(DirectHandle<JSObject> error) {
     WriteVarint(static_cast<uint8_t>(ErrorTag::kTypeErrorPrototype));
   } else if (name->IsOneByteEqualTo(base::CStrVector("URIError"))) {
     WriteVarint(static_cast<uint8_t>(ErrorTag::kUriErrorPrototype));
+  } else if (name->IsOneByteEqualTo(base::CStrVector("SuppressedError"))) {
+    WriteVarint(static_cast<uint8_t>(ErrorTag::kSuppressedErrorPrototype));
+  } else if (name->IsOneByteEqualTo(base::CStrVector("AggregateError"))) {
+    WriteVarint(static_cast<uint8_t>(ErrorTag::kAggregateErrorPrototype));
   } else {
     // The default prototype in the deserialization side is Error.prototype, so
     // we don't have to do anything here.
@@ -2351,6 +2359,14 @@ MaybeDirectHandle<Object> ValueDeserializer::ReadJSError() {
       break;
     case ErrorTag::kUriErrorPrototype:
       constructor = isolate_->uri_error_function();
+      READ_NEXT_ERROR_TAG();
+      break;
+    case ErrorTag::kSuppressedErrorPrototype:
+      constructor = isolate_->suppressed_error_function();
+      READ_NEXT_ERROR_TAG();
+      break;
+    case ErrorTag::kAggregateErrorPrototype:
+      constructor = isolate_->aggregate_error_function();
       READ_NEXT_ERROR_TAG();
       break;
     default:

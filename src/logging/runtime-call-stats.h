@@ -34,6 +34,7 @@ namespace v8::internal {
 
 #define FOR_EACH_API_COUNTER(V)                            \
   V(AccessorPair_New)                                      \
+  V(AggregateError_New)                                    \
   V(ArrayBuffer_Cast)                                      \
   V(ArrayBuffer_Detach)                                    \
   V(ArrayBuffer_MaybeNew)                                  \
@@ -61,6 +62,7 @@ namespace v8::internal {
   V(DictionaryTemplate_New)                                \
   V(DictionaryTemplate_NewInstance)                        \
   V(Error_New)                                             \
+  V(EvalError_New)                                         \
   V(Exception_CaptureStackTrace)                           \
   V(External_New)                                          \
   V(Float16Array_New)                                      \
@@ -182,6 +184,7 @@ namespace v8::internal {
   V(StringObject_StringValue)                              \
   V(String_Write)                                          \
   V(String_WriteUtf8)                                      \
+  V(SuppressedError_New)                                   \
   V(Symbol_New)                                            \
   V(SymbolObject_New)                                      \
   V(SymbolObject_SymbolValue)                              \
@@ -193,6 +196,7 @@ namespace v8::internal {
   V(Uint32Array_New)                                       \
   V(Uint8Array_New)                                        \
   V(Uint8ClampedArray_New)                                 \
+  V(URIError_New)                                          \
   V(UnboundModuleScript_GetSourceMappingURL)               \
   V(UnboundModuleScript_GetSourceURL)                      \
   V(UnboundScript_GetColumnNumber)                         \

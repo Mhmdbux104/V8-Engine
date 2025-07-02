@@ -14,7 +14,7 @@ var funs = {
   Date:     [ Date ],
   RegExp:   [ RegExp ],
   Error:    [ Error, TypeError, RangeError, SyntaxError, ReferenceError,
-              EvalError, URIError ]
+              EvalError, URIError, AggregateError, SuppressedError ]
 };
 for (var f in funs) {
   for (var i in funs[f]) {
