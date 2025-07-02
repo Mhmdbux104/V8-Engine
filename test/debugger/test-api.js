@@ -488,6 +488,8 @@ class DebugWrapper {
               case "SyntaxError": throw new SyntaxError(desc);
               case "TypeError": throw new TypeError(desc);
               case "URIError": throw new URIError(desc);
+              case "SuppressedError": throw new SuppressedError(desc);
+              case "AggregateError": throw new AggregateError(desc);
               default: throw new Error(desc);
             }
             break;
