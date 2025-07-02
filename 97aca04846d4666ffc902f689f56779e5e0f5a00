@@ -37,6 +37,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "62c1cf01_a2010f37",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-07-02T09:17:15Z",
+      "side": 1,
+      "message": "Thanks for the review! I\u0027ll land this as-is, but I agree that there\u0027s more to clean up in followups.",
+      "revId": "97aca04846d4666ffc902f689f56779e5e0f5a00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "49758798_174191dd",
         "filename": "src/wasm/module-instantiate.cc",
         "patchSetId": 1
@@ -75,6 +92,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "025c5cfb_cf88029e",
+        "filename": "src/wasm/wasm-module.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 426,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-07-02T09:17:15Z",
+      "side": 1,
+      "message": "I agree that there\u0027s more cleanup/untangling we should do, especially regarding how `WasmModuleObject` and `NativeModule` (and/or perhaps a new organizational class or namespace) split their responsibilities. Let\u0027s postpone that to one or more separate CLs though, as it\u0027s a fairly open-ended project.",
+      "parentUuid": "4bf1b37e_5a30db8f",
+      "revId": "97aca04846d4666ffc902f689f56779e5e0f5a00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cd50bd13_7824624c",
@@ -92,6 +127,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff8587cc_67efe8fe",
+        "filename": "src/wasm/wasm-module.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 554,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-07-02T09:17:15Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "cd50bd13_7824624c",
+      "revId": "97aca04846d4666ffc902f689f56779e5e0f5a00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "18aaf276_631713fd",
@@ -105,6 +158,24 @@
       "writtenOn": "2025-07-01T09:55:57Z",
       "side": 1,
       "message": "More potential cleanup here and below; those methods probably shouldn\u0027t even be on the `WasmModuleObject`.",
+      "revId": "97aca04846d4666ffc902f689f56779e5e0f5a00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5db2d2b6_6add79b7",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-07-02T09:17:15Z",
+      "side": 1,
+      "message": "Agreed; postponed.",
+      "parentUuid": "18aaf276_631713fd",
       "revId": "97aca04846d4666ffc902f689f56779e5e0f5a00",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
