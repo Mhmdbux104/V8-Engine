@@ -75,6 +75,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "87ad45fa_cf7f4325",
+        "filename": "test/cctest/wasm/test-run-wasm-simd.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 8299,
+      "author": {
+        "id": 1263743
+      },
+      "writtenOn": "2025-07-02T02:04:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d1bb3fba_cca62093",
+      "range": {
+        "startLine": 8299,
+        "startChar": 47,
+        "endLine": 8299,
+        "endChar": 54
+      },
+      "revId": "4bc6b1bd0564a149fa887a02edb22464c1091ddf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a9c7faad_a8b499ed",
@@ -88,6 +112,30 @@
       "writtenOn": "2025-07-01T09:51:21Z",
       "side": 1,
       "message": "```suggestion\n// but sign extract i8x16 lane to i32 and sign convert i32 to float.\n```",
+      "range": {
+        "startLine": 8512,
+        "startChar": 47,
+        "endLine": 8512,
+        "endChar": 54
+      },
+      "revId": "4bc6b1bd0564a149fa887a02edb22464c1091ddf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "adcc4bad_031f8c7a",
+        "filename": "test/cctest/wasm/test-run-wasm-simd.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 8512,
+      "author": {
+        "id": 1263743
+      },
+      "writtenOn": "2025-07-02T02:04:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a9c7faad_a8b499ed",
       "range": {
         "startLine": 8512,
         "startChar": 47,

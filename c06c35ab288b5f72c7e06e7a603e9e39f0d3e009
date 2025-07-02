@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b59b6819_fb81c73b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1263743
+      },
+      "writtenOn": "2025-07-02T02:04:11Z",
+      "side": 1,
+      "message": "Thanks! New patch is uploaded.",
+      "revId": "c06c35ab288b5f72c7e06e7a603e9e39f0d3e009",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
