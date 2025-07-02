@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23d03e56_3b3ef08d",
+        "filename": "src/wasm/baseline/arm64/liftoff-assembler-arm64-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 897,
+      "author": {
+        "id": 1378037
+      },
+      "writtenOn": "2025-07-02T07:40:51Z",
+      "side": 1,
+      "message": "Hi Matthias, I\u0027m porting this CL to loong64 platform, but have some questions about it, could you give some help? Thanks!\n\n1. Why `protected_load_pc` is null here when store type is 8 or 16 bits.\n2. The tests can pass even the `protected_load_pc` is not set below on loong64, is it alright?",
+      "revId": "067dad6e1e7bddbbceedf12b63ee44c5d995a9bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
