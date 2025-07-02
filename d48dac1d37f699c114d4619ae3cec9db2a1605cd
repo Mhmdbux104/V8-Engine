@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df0b0281_fe64d143",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-07-02T16:00:57Z",
+      "side": 1,
+      "message": "@nicohartmann@chromium.org: Could you please take a look? I\u0027m not familiar with any of these concepts. LGTM for doing the runtime vs. code size trade-off here but I don\u0027t know what any of the `RpoNumber` stuff does. :)",
+      "revId": "d48dac1d37f699c114d4619ae3cec9db2a1605cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
