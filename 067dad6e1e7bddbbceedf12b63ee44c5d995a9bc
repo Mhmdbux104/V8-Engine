@@ -52,6 +52,24 @@
       "parentUuid": "285461f7_fbaebc34",
       "revId": "067dad6e1e7bddbbceedf12b63ee44c5d995a9bc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "179639fe_5bfaf22f",
+        "filename": "src/wasm/baseline/arm64/liftoff-assembler-arm64-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 897,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-07-02T10:30:03Z",
+      "side": 1,
+      "message": "Hm, I think that\u0027s a mistake I made. Probably at some point I did have a SIMD instruction there or something. So I\u0027ll clean that up, then you folks should get better test coverage there (if you want it or not :D)\nhttps://chromium-review.googlesource.com/c/v8/v8/+/6696572",
+      "parentUuid": "f3f26199_25b3cfb2",
+      "revId": "067dad6e1e7bddbbceedf12b63ee44c5d995a9bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
