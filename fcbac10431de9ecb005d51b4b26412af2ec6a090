@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2bcf2607_955efced",
+        "filename": "src/compiler/access-info.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 470,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-07-02T10:30:37Z",
+      "side": 1,
+      "message": "I agree that it\u0027s a bit weird. It was an early idea for a case we could easily and reliably support. But the \"stable empty map\" case below is probably much more useful, so I\u0027ve turned this one into a comment for now; we can revive it if we ever need it.",
+      "parentUuid": "1a0dfb38_2e7ca117",
+      "range": {
+        "startLine": 469,
+        "startChar": 0,
+        "endLine": 470,
+        "endChar": 57
+      },
+      "revId": "fcbac10431de9ecb005d51b4b26412af2ec6a090",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5d89262d_1a39d2f3",
@@ -54,6 +78,30 @@
       "writtenOn": "2025-07-01T13:10:39Z",
       "side": 1,
       "message": "can you add a TODO that we could allow maps where all fields are configurable? I think I was a bit confused in my original review as to why elements are treated differently from properties and afaiu it\u0027s just for simplicity of the predicate.",
+      "range": {
+        "startLine": 485,
+        "startChar": 25,
+        "endLine": 485,
+        "endChar": 58
+      },
+      "revId": "fcbac10431de9ecb005d51b4b26412af2ec6a090",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f1055cd_2743a2f3",
+        "filename": "src/compiler/access-info.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 485,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-07-02T10:30:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5d89262d_1a39d2f3",
       "range": {
         "startLine": 485,
         "startChar": 25,
