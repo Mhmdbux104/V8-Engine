@@ -33,6 +33,24 @@
       "message": "This could also mean we are currently tiering to maglev, not?",
       "revId": "d5a899167ac0b696e1d50c868bf9690424660320",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a73f86c4_d0cb8fd7",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1480,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2025-07-02T01:04:37Z",
+      "side": 1,
+      "message": "Thanks for your help to review this CL.\nNo, please have a look at line 1479, because the deoptimized code is maglevved, this only means we are currently tiering to turbofan.",
+      "parentUuid": "a4886d47_dbf2c6d7",
+      "revId": "d5a899167ac0b696e1d50c868bf9690424660320",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
