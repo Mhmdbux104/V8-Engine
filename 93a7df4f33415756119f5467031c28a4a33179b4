@@ -73,6 +73,30 @@
       },
       "revId": "93a7df4f33415756119f5467031c28a4a33179b4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23f512c0_56b4385b",
+        "filename": "src/trap-handler/trap-handler-internal.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2025-07-02T09:09:55Z",
+      "side": 1,
+      "message": "That\u0027s a good point though. I\u0027ve now added some code to \"warmup\" the guard to ensure that if any initialization is required, it is definitely not done inside the trap handler itself. I looked at the code generated for thread-local variable accesses on 64-bit, and there it always seems to be direct memory accesses. On 32-bit things look different, but there we don\u0027t use the trap handler.",
+      "parentUuid": "f6e6ff5c_ec44043b",
+      "range": {
+        "startLine": 46,
+        "startChar": 9,
+        "endLine": 46,
+        "endChar": 21
+      },
+      "revId": "93a7df4f33415756119f5467031c28a4a33179b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
