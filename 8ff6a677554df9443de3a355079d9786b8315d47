@@ -16,6 +16,40 @@
       "message": "As discussed, PTAL. Thanks for your help with debugging this!",
       "revId": "8ff6a677554df9443de3a355079d9786b8315d47",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f52fdc9e_34b79de4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-07-02T11:39:54Z",
+      "side": 1,
+      "message": "LGTM with one suggestion.",
+      "revId": "8ff6a677554df9443de3a355079d9786b8315d47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24838c45_d4cb1d16",
+        "filename": "src/wasm/wasm-import-wrapper-cache.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-07-02T11:39:54Z",
+      "side": 1,
+      "message": "This is UB if `code_` holds `nullptr`. Can we first load, then `DCHECK_NOT_NULL`, then dereference and return?",
+      "revId": "8ff6a677554df9443de3a355079d9786b8315d47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
