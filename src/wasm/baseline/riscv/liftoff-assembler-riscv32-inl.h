@@ -699,6 +699,7 @@ void LiftoffAssembler::AtomicLoad(LiftoffRegister dst, Register src_addr,
     case LoadType::kI32Load8S:
       fence(PSR | PSW, PSR | PSW);
       lb(dst_reg, src_reg, 0);
+<<<<<<< Updated upstream
       fence(PSR | PSW, PSR | PSW);
       return;
     case LoadType::kI32Load16S:
@@ -706,6 +707,15 @@ void LiftoffAssembler::AtomicLoad(LiftoffRegister dst, Register src_addr,
       lh(dst_reg, src_reg, 0);
       fence(PSR | PSW, PSR | PSW);
       return;
+=======
+      fence(PSR, PSR | PSW);
+      break;
+    case LoadType::kI32Load16S:
+      fence(PSR | PSW, PSR | PSW);
+      lh(dst_reg, src_reg, 0);
+      fence(PSR, PSR | PSW);
+      break;
+>>>>>>> Stashed changes
     case LoadType::kI32Load:
     case LoadType::kI64Load32U:
       fence(PSR | PSW, PSR | PSW);
