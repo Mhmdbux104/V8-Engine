@@ -27,6 +27,7 @@
 #include "src/trap-handler/handler-inside-posix.h"
 
 #include <signal.h>
+#include <unistd.h>
 
 #if defined(V8_OS_LINUX) || defined(V8_OS_FREEBSD)
 #include <ucontext.h>
@@ -117,6 +118,9 @@ extern char probe_memory_continuation[]
 #endif  // V8_TRAP_HANDLER_VIA_SIMULATOR
 
 bool TryHandleSignal(int signum, siginfo_t* info, void* context) {
+  const char* msg = "In trap handler\n";
+  write(1, msg, strlen(msg));
+
   // Check if it is safe to handle the signal.
   if (TrapHandlerGuard::IsActiveOnCurrentThread()) return false;
 
