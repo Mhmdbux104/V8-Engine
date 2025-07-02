@@ -734,6 +734,10 @@ PipelineCompilationJob::Status PipelineCompilationJob::PrepareJobImpl(
       !compilation_info()->is_osr()) {
     compilation_info()->set_function_context_specializing();
     data_.ChooseSpecializationContext();
+  } else {
+    compilation_info()
+        ->shared_info()
+        ->set_function_context_independent_compiled(true);
   }
 
   if (compilation_info()->source_positions()) {

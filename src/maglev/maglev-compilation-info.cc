@@ -115,6 +115,9 @@ MaglevCompilationInfo::MaglevCompilationInfo(
   }
 
   collect_source_positions_ = isolate->NeedsDetailedOptimizedCodeLineInfo();
+  if (!specialize_to_function_context_) {
+    function->shared()->set_function_context_independent_compiled(true);
+  }
 }
 
 MaglevCompilationInfo::~MaglevCompilationInfo() {
