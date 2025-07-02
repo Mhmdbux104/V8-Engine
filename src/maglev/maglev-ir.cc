@@ -751,6 +751,7 @@ NodeType ValueNode::GetStaticType(compiler::JSHeapBroker* broker) {
     case Opcode::kSetPendingMessage:
     case Opcode::kStringLength:
     case Opcode::kAllocateElementsArray:
+    case Opcode::kArrayAt:
     case Opcode::kUpdateJSArrayLength:
     case Opcode::kVirtualObject:
     case Opcode::kGetContinuationPreservedEmbedderData:
@@ -5409,6 +5410,38 @@ void StoreTaggedFieldNoWriteBarrier::GenerateCode(
   __ StoreTaggedFieldNoWriteBarrier(object, offset(), value);
   __ AssertElidedWriteBarrier(object, value, register_snapshot());
 }
+
+void ArrayAt::SetValueLocationConstraints() {
+  UseRegister(array_input());
+  UseRegister(index_input());
+  UseRegister(length_input());
+  DefineAsRegister(this);
+}
+
+void ArrayAt::GenerateCode(MaglevAssembler* masm,
+                           const ProcessingState& state) {
+  Register array = ToRegister(array_input());
+  Register index = ToRegister(index_input());
+  Register length = ToRegister(length_input());
+  Label if_not_equal, done;
+  // Return empty fixed array if length equal zero.
+  __ CompareInt32AndJumpIf(index, length, kGreaterThanEqual, &if_not_equal,
+                           Label::Distance::kNear);
+  __ CompareInt32AndJumpIf(index, 0, kLessThan, &if_not_equal,
+                           Label::Distance::kNear);
+
+  __ LoadFixedArrayElement(ToRegister(result()), array, index);
+
+  __ Jump(&done);
+
+  __ bind(&if_not_equal);
+  __ LoadRoot(ToRegister(result()), RootIndex::kUndefinedValue);
+  __ Jump(&done);
+
+  __ bind(&done);
+}
+
+int ArrayAt::MaxCallStackArgs() const { return 3; }
 
 int StringAt::MaxCallStackArgs() const {
   DCHECK_EQ(Runtime::FunctionForId(Runtime::kStringCharCodeAt)->nargs, 2);

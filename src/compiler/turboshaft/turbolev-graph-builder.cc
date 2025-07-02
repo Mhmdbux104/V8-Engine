@@ -2808,6 +2808,24 @@ class GraphBuildingNodeProcessor {
     SetMap(node, __ StringLength(Map(node->object_input())));
     return maglev::ProcessResult::kContinue;
   }
+
+  maglev::ProcessResult Process(maglev::ArrayAt* node,
+                                const maglev::ProcessingState& state) {
+    ScopedVar<Object, AssemblerT> result(this, undefined_value_);
+    auto index = Map(node->index_input());
+    V<Word32> length = Map(node->length_input());
+
+    IF (__ Int32LessThanOrEqual(__ Word32Constant(0), index)) {
+      IF (__ Int32LessThan(index, length)) {
+        result = __ LoadFixedArrayElement(Map(node->array_input()),
+                                          __ ChangeInt32ToIntPtr(index));
+      }
+    }
+
+    SetMap(node, result);
+    return maglev::ProcessResult::kContinue;
+  }
+
   maglev::ProcessResult Process(maglev::StringAt* node,
                                 const maglev::ProcessingState& state) {
     V<Word32> char_code =

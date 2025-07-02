@@ -178,6 +178,7 @@ class ExceptionHandlerInfo;
   V(AllocationBlock)                                                  \
   V(ArgumentsElements)                                                \
   V(ArgumentsLength)                                                  \
+  V(ArrayAt)                                                          \
   V(RestLength)                                                       \
   V(Call)                                                             \
   V(CallBuiltin)                                                      \
@@ -3166,6 +3167,32 @@ class Identity : public FixedInputValueNodeT<1, Identity> {
 #endif
   void SetValueLocationConstraints() {}
   void GenerateCode(MaglevAssembler*, const ProcessingState&) {}
+  void PrintParams(std::ostream&) const {}
+};
+
+class ArrayAt : public FixedInputValueNodeT<3, ArrayAt> {
+  using Base = FixedInputValueNodeT<3, ArrayAt>;
+
+ public:
+  explicit ArrayAt(uint64_t bitfield) : Base(bitfield) {}
+
+  static constexpr OpProperties kProperties = OpProperties::CanRead() |
+                                              OpProperties::CanAllocate() |
+                                              OpProperties::DeferredCall();
+  static constexpr typename Base::InputTypes kInputTypes{
+      ValueRepresentation::kTagged, ValueRepresentation::kInt32,
+      ValueRepresentation::kInt32};
+
+  static constexpr int kArrayIndex = 0;
+  static constexpr int kIndexIndex = 1;
+  static constexpr int kLengthIndex = 2;
+  Input& array_input() { return Node::input(kArrayIndex); }
+  Input& index_input() { return Node::input(kIndexIndex); }
+  Input& length_input() { return Node::input(kLengthIndex); }
+
+  int MaxCallStackArgs() const;
+  void SetValueLocationConstraints();
+  void GenerateCode(MaglevAssembler*, const ProcessingState&);
   void PrintParams(std::ostream&) const {}
 };
 
