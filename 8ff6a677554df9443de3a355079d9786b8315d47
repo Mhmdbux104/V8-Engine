@@ -50,6 +50,24 @@
       "message": "This is UB if `code_` holds `nullptr`. Can we first load, then `DCHECK_NOT_NULL`, then dereference and return?",
       "revId": "8ff6a677554df9443de3a355079d9786b8315d47",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "faee0c50_78b44579",
+        "filename": "src/wasm/wasm-import-wrapper-cache.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-07-02T14:55:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "24838c45_d4cb1d16",
+      "revId": "8ff6a677554df9443de3a355079d9786b8315d47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
