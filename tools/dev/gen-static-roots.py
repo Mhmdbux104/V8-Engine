@@ -18,16 +18,47 @@ from pathlib import Path
 # List of all supported build configurations for static roots
 
 STATIC_ROOT_CONFIGURATIONS = {
-    "ptr-cmpr-wasm-intl": {
-        "target": "src/roots/static-roots.h",
+    "default": {
         "gn_args": {
             "v8_enable_static_roots": "false",
             "v8_enable_static_roots_generation": "true",
             "v8_enable_pointer_compression": "true",
-            "v8_enable_shared_ro_heap": "true",
             "v8_enable_pointer_compression_shared_cage": "true",
             "v8_enable_webassembly": "true",
             "v8_enable_i18n_support": "true",
+            "dcheck_always_on": "false"
+        }
+    },
+    "nowasm": {
+        "gn_args": {
+            "v8_enable_static_roots": "false",
+            "v8_enable_static_roots_generation": "true",
+            "v8_enable_pointer_compression": "true",
+            "v8_enable_pointer_compression_shared_cage": "true",
+            "v8_enable_webassembly": "false",
+            "v8_enable_i18n_support": "true",
+            "dcheck_always_on": "false"
+        }
+    },
+    "nointl": {
+        "gn_args": {
+            "v8_enable_static_roots": "false",
+            "v8_enable_static_roots_generation": "true",
+            "v8_enable_pointer_compression": "true",
+            "v8_enable_pointer_compression_shared_cage": "true",
+            "v8_enable_webassembly": "true",
+            "v8_enable_i18n_support": "false",
+            "dcheck_always_on": "false"
+        }
+    },
+    "nowasm-nointl": {
+        "gn_args": {
+            "v8_enable_static_roots": "false",
+            "v8_enable_static_roots_generation": "true",
+            "v8_enable_pointer_compression": "true",
+            "v8_enable_pointer_compression_shared_cage": "true",
+            "v8_enable_webassembly": "false",
+            "v8_enable_i18n_support": "false",
             "dcheck_always_on": "false"
         }
     },
@@ -40,7 +71,7 @@ parser.add_argument(
     '--configuration',
     choices=STATIC_ROOT_CONFIGURATIONS.keys(),
     action='extend',
-    default='ptr-cmpr-wasm-intl',
+    default=None,
     nargs='*',
     help="""Build configuration. Refers to a set of configurations with
 identical static-roots.h. Currently there is only one supported configuration.
@@ -74,7 +105,9 @@ V8_PATH = Path(__file__).parents[2]
 GM = V8_PATH / 'tools' / 'dev' / 'gm.py'
 
 changed = False
-for target in [args.configuration]:
+for target in (args.configuration
+               if args.configuration else STATIC_ROOT_CONFIGURATIONS.keys()):
+  print(f"-> Building: {target}")
   out_dir = args.out / f"{target}"
   if not out_dir.exists():
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -88,30 +121,43 @@ for target in [args.configuration]:
       env=e)
 
   # Patch the default config according to our needs
-  print("# Updating gn args")
   gn_args_template = config["gn_args"].copy()
   gn_args = (build_dir / "args.gn").open("r").read().splitlines()
-  with (build_dir / "args.gn").open("w") as f:
-    for line in filter(bool, gn_args):
-      result = re.search(r"^([^ ]+) = (.+)$", line)
-      if not result or len(result.groups()) != 2:
-        print(f"Error parsing {build_dir / 'args.gn'} at line '{line}'")
-        exit(255)
+
+  needs_updating = False
+  found = 0
+  for line in filter(bool, gn_args):
+    result = re.search(r"^([^ ]+) = (.+)$", line)
+    if not result or len(result.groups()) != 2:
+      print(f"Error parsing {build_dir / 'args.gn'} at line '{line}'")
+      exit(255)
+    if result.group(1) in gn_args_template:
       if result.group(1) in gn_args_template:
-        line = f"{result.group(1)} = {gn_args_template[result.group(1)]}"
-        gn_args_template.pop(result.group(1))
-      f.write(f"{line}\n")
-    for extra, val in gn_args_template.items():
-      f.write(f"{extra} = {val}\n")
+        found += 1
+        if result.group(2) != f"{gn_args_template[result.group(1)]}":
+          needs_updating = True
+
+  if needs_updating or found < len(gn_args_template):
+    print("# Updating gn args")
+    with (build_dir / "args.gn").open("w") as f:
+      for line in filter(bool, gn_args):
+        result = re.search(r"^([^ ]+) = (.+)$", line)
+        if result.group(1) in gn_args_template:
+          line = f"{result.group(1)} = {gn_args_template[result.group(1)]}"
+          gn_args_template.pop(result.group(1))
+        f.write(f"{line}\n")
+      for extra, val in gn_args_template.items():
+        f.write(f"{extra} = {val}\n")
 
   # Build mksnapshot
   run([f"{sys.executable}", f"{GM}", f"{machine_target()}.release.mksnapshot"],
       env=e)
 
   # Generate static roots file and check if it changed
-  out_file = Path(tempfile.gettempdir()) / f"static-roots-{target}.h"
+  filename = f"static-roots-{target}.h"
+  out_file = Path(tempfile.gettempdir()) / filename
   run([f"{build_dir / 'mksnapshot'}", "--static-roots-src", f"{out_file}"])
-  target_file = V8_PATH / config["target"]
+  target_file = V8_PATH / 'src' / 'roots' / filename
   if not filecmp.cmp(out_file, target_file):
     shutil.move(out_file, target_file)
     changed = True
