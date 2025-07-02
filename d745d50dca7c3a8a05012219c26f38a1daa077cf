@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49c006c0_caffec5b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-07-02T07:27:28Z",
+      "side": 1,
+      "message": "Nice! LGTM!",
+      "revId": "d745d50dca7c3a8a05012219c26f38a1daa077cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f7207d3_53fe16cf",
+        "filename": "src/compiler/string-concat-helper.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-07-02T07:27:28Z",
+      "side": 1,
+      "message": "Nit: This is a bit overblown to be a file on itself... Maybe we want some src/compiler/common-utils.h or something like that? That we can add more common code.\n\nOr maybe not... Since we will kill TF.",
+      "range": {
+        "startLine": 15,
+        "startChar": 6,
+        "endLine": 15,
+        "endChar": 24
+      },
+      "revId": "d745d50dca7c3a8a05012219c26f38a1daa077cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bcfea8c3_613a224e",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2762,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-07-02T07:27:28Z",
+      "side": 1,
+      "message": "What about having a TryGetStringConstant? Similar to TryGetInt32Constant.\nThen we could do:\n\n```\nauto left_cst \u003d TryGetStringConstant(left);\nauto right_cst \u003d TryGetStringConstant(right);\nif (left_cst \u0026\u0026 right_cst) {\n  // String concat logic\n} else {\n  RETURN_IF_ABORT(BuildCheckString(left));\n  RETURN_IF_ABORT(BuildCheckString(right));\n}\n```\n\nThat\u0027s easier to read! :)\nEven if one is already a constant, calling BuildCheckString is a no-op.",
+      "range": {
+        "startLine": 2754,
+        "startChar": 0,
+        "endLine": 2762,
+        "endChar": 3
+      },
+      "revId": "d745d50dca7c3a8a05012219c26f38a1daa077cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
