@@ -16,6 +16,24 @@
       "message": "Hi @emromero@microsoft.com,\n\nIt seems that this CL caused the build break with `v8_enable_drumbrake`.\nCould you take a look at https://ci.chromium.org/ui/p/v8/builders/ci/V8%20Win64%20-%20drumbrake%20-%20debug%20builder/6570/overview?",
       "revId": "631e0a0fa5048eeda960e03684dafb0a9127afc7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a7c834b_62be52e2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3225133
+      },
+      "writtenOn": "2025-07-02T22:19:06Z",
+      "side": 1,
+      "message": "Done. Thanks! I will keep an eye on this pipeline",
+      "parentUuid": "0b59363a_fbc99449",
+      "revId": "631e0a0fa5048eeda960e03684dafb0a9127afc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
