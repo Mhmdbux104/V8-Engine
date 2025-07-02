@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4eff0262_6d085366",
+        "filename": "src/compiler/string-concat-helper.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-07-02T11:13:41Z",
+      "side": 1,
+      "message": "Can rename to common-utils.h, why not.",
+      "parentUuid": "5f7207d3_53fe16cf",
+      "range": {
+        "startLine": 15,
+        "startChar": 6,
+        "endLine": 15,
+        "endChar": 24
+      },
+      "revId": "d745d50dca7c3a8a05012219c26f38a1daa077cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bcfea8c3_613a224e",
@@ -54,6 +78,30 @@
       "writtenOn": "2025-07-02T07:27:28Z",
       "side": 1,
       "message": "What about having a TryGetStringConstant? Similar to TryGetInt32Constant.\nThen we could do:\n\n```\nauto left_cst \u003d TryGetStringConstant(left);\nauto right_cst \u003d TryGetStringConstant(right);\nif (left_cst \u0026\u0026 right_cst) {\n  // String concat logic\n} else {\n  RETURN_IF_ABORT(BuildCheckString(left));\n  RETURN_IF_ABORT(BuildCheckString(right));\n}\n```\n\nThat\u0027s easier to read! :)\nEven if one is already a constant, calling BuildCheckString is a no-op.",
+      "range": {
+        "startLine": 2754,
+        "startChar": 0,
+        "endLine": 2762,
+        "endChar": 3
+      },
+      "revId": "d745d50dca7c3a8a05012219c26f38a1daa077cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d66de4f_376e8ddd",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2762,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-07-02T11:13:41Z",
+      "side": 1,
+      "message": "Done; I put it inside MaglevGraphBuilder, not -Reducer, because here we have local_isolate().",
+      "parentUuid": "bcfea8c3_613a224e",
       "range": {
         "startLine": 2754,
         "startChar": 0,
