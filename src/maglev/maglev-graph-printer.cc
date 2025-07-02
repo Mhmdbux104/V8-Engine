@@ -487,8 +487,20 @@ void PrintSingleDeoptFrame(
       if (!v8_flags.print_maglev_deopt_verbose) return;
       os << " : {";
       int arg_index = 0;
-      for (ValueNode* node : frame.as_builtin_continuation().parameters()) {
-        os << "a" << arg_index << ":" << PrintNodeLabel(node) << ":";
+      const int register_parameter_count =
+          Builtins::CallInterfaceDescriptorFor(
+              frame.as_builtin_continuation().builtin_id())
+              .GetRegisterParameterCount();
+      const base::Vector<ValueNode*>& params =
+          frame.as_builtin_continuation().parameters();
+      for (ValueNode* node : params.SubVector(0, register_parameter_count)) {
+        os << "reg:a" << arg_index << ":" << PrintNodeLabel(node) << ":";
+        PrintInputLocationAndAdvance(os, node, current_input_location);
+        arg_index++;
+        os << ", ";
+      }
+      for (ValueNode* node : params.SubVectorFrom(register_parameter_count)) {
+        os << "stack:a" << arg_index << ":" << PrintNodeLabel(node) << ":";
         PrintInputLocationAndAdvance(os, node, current_input_location);
         arg_index++;
         os << ", ";

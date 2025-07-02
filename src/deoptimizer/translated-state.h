@@ -219,6 +219,12 @@ class TranslatedFrame {
     kInvalid
   };
 
+  // The frame iteration assumes that for JavaScript frames (unoptimized
+  // functions and JS builtins continuations), the receiver is the first
+  // parameter. Optimizing compilers have to make sure to preserve this
+  // encoding.
+  static constexpr int kReceiverIsFirstParameterInJSFrames = true;
+
   int GetValueCount() const;
 
   Kind kind() const { return kind_; }
