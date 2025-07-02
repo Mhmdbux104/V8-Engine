@@ -1069,7 +1069,6 @@ class OptimizedCodeCache : public AllStatic {
       return;
     }
 
-    function->shared()->set_function_context_independent_compiled(true);
     feedback_vector->SetOptimizedCode(isolate, code);
 #endif  // V8_ENABLE_LEAPTIERING
   }
@@ -1128,6 +1127,9 @@ bool CompileTurbofan_NotConcurrent(Isolate* isolate,
         isolate, *compilation_info->closure(), compilation_info->osr_offset(),
         *compilation_info->code(),
         compilation_info->function_context_specializing());
+  } else if (!compilation_info->function_context_specializing()) {
+    compilation_info->shared_info()->set_function_context_independent_compiled(
+        true);
   }
   job->RecordFunctionCompilation(LogEventListener::CodeTag::kFunction, isolate);
   return true;
@@ -4472,6 +4474,9 @@ void Compiler::FinalizeTurbofanCompilationJob(TurbofanCompilationJob* job,
               isolate, *compilation_info->closure(),
               compilation_info->osr_offset(), *compilation_info->code(),
               compilation_info->function_context_specializing());
+        } else if (!compilation_info->function_context_specializing()) {
+          compilation_info->shared_info()
+              ->set_function_context_independent_compiled(true);
         }
         CompilerTracer::TraceCompletedJob(isolate, compilation_info);
         if (IsOSR(osr_offset)) {
@@ -4551,6 +4556,8 @@ void Compiler::FinalizeMaglevCompilationJob(maglev::MaglevCompilationJob* job,
     if (!V8_ENABLE_LEAPTIERING_BOOL || IsOSR(osr_offset)) {
       OptimizedCodeCache::Insert(isolate, *function, osr_offset, *code,
                                  job->specialize_to_function_context());
+    } else if (!job->specialize_to_function_context()) {
+      function->shared()->set_function_context_independent_compiled(true);
     }
 
     RecordMaglevFunctionCompilation(isolate, function,
