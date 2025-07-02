@@ -36,7 +36,7 @@ var funs = {
   Number:   [ Number ],
   Date:     [ Date ],
   RegExp:   [ RegExp ],
-  Error:    [ Error, TypeError, RangeError, SyntaxError, ReferenceError, EvalError, URIError ]
+  Error:    [ Error, TypeError, RangeError, SyntaxError, ReferenceError, EvalError, URIError, AggregateError, SuppressedError ]
 }
 for (f in funs) {
   for (i in funs[f]) {
