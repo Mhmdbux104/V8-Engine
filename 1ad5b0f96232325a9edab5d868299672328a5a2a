@@ -80,6 +80,30 @@
       },
       "revId": "1ad5b0f96232325a9edab5d868299672328a5a2a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2613c060_20e27378",
+        "filename": "tools/clusterfuzz/foozzie/v8_fuzz_flags.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-07-02T16:36:17Z",
+      "side": 1,
+      "message": "We should have everything in there that can alter the internal state in a way that could be reached in production. I think all these things like --stress-marking and similar do something like that.\n\nWe should not have things that depend on debug mode (because it\u0027s release only) or that add extra crashing assertions. E.g. verify-heap and similar would be useless here.\n\nWe should maybe reduce stress flags that typically downgrade performance, so that we don\u0027t run into timeouts so often?",
+      "parentUuid": "5bcec822_1fdac3fe",
+      "range": {
+        "startLine": 52,
+        "startChar": 2,
+        "endLine": 52,
+        "endChar": 27
+      },
+      "revId": "1ad5b0f96232325a9edab5d868299672328a5a2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
