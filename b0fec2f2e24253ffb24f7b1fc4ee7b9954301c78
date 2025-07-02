@@ -16,6 +16,23 @@
       "message": "PTAL!",
       "revId": "b0fec2f2e24253ffb24f7b1fc4ee7b9954301c78",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "67242b64_3625cf21",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-07-02T10:03:11Z",
+      "side": 1,
+      "message": "forgot to `git add`?",
+      "revId": "b0fec2f2e24253ffb24f7b1fc4ee7b9954301c78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
