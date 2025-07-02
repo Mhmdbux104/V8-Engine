@@ -11266,6 +11266,10 @@ DEFINE_ERROR(WasmCompileError, wasm_compile_error)
 DEFINE_ERROR(WasmLinkError, wasm_link_error)
 DEFINE_ERROR(WasmRuntimeError, wasm_runtime_error)
 DEFINE_ERROR(WasmSuspendError, wasm_suspend_error)
+DEFINE_ERROR(EvalError, eval_error)
+DEFINE_ERROR(URIError, uri_error)
+DEFINE_ERROR(AggregateError, aggregate_error)
+DEFINE_ERROR(SuppressedError, suppressed_error)
 DEFINE_ERROR(Error, error)
 
 #undef DEFINE_ERROR
