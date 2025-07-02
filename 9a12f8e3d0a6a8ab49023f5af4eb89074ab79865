@@ -39,6 +39,30 @@
       },
       "revId": "9a12f8e3d0a6a8ab49023f5af4eb89074ab79865",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77e2a98c_87b67a6d",
+        "filename": "src/wasm/canonical-types.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-07-02T11:41:15Z",
+      "side": 1,
+      "message": "I introduced `ValueType::all_bits_without_index()` now, and use this also in `is_equal_except_index`. This makes hashing and equality checking pretty similar again.\nPTAL.",
+      "parentUuid": "35ab2758_ec846da3",
+      "range": {
+        "startLine": 261,
+        "startChar": 19,
+        "endLine": 261,
+        "endChar": 48
+      },
+      "revId": "9a12f8e3d0a6a8ab49023f5af4eb89074ab79865",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
