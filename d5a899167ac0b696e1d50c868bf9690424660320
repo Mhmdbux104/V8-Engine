@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "72f59f1c_6aa157bc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-07-02T08:19:20Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "d5a899167ac0b696e1d50c868bf9690424660320",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a4886d47_dbf2c6d7",
@@ -49,6 +66,24 @@
       "side": 1,
       "message": "Thanks for your help to review this CL.\nNo, please have a look at line 1479, because the deoptimized code is maglevved, this only means we are currently tiering to turbofan.",
       "parentUuid": "a4886d47_dbf2c6d7",
+      "revId": "d5a899167ac0b696e1d50c868bf9690424660320",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70f39c18_5b235590",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1480,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-07-02T08:19:20Z",
+      "side": 1,
+      "message": "Oh I see. Makes sense.",
+      "parentUuid": "a73f86c4_d0cb8fd7",
       "revId": "d5a899167ac0b696e1d50c868bf9690424660320",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
