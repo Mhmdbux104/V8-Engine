@@ -27,6 +27,7 @@
 #include "src/trap-handler/handler-inside-posix.h"
 
 #include <signal.h>
+#include <unistd.h>
 
 #if defined(V8_OS_LINUX) || defined(V8_OS_FREEBSD)
 #include <ucontext.h>

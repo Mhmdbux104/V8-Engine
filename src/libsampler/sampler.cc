@@ -347,6 +347,7 @@ class SignalHandler {
 
  private:
   static void Install() {
+    CHECK(!V8_ENABLE_SANDBOX_HARDWARE_SUPPORT);
     struct sigaction sa;
     sa.sa_sigaction = &HandleProfilerSignal;
     sigemptyset(&sa.sa_mask);
