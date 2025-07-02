@@ -16,6 +16,24 @@
       "message": "Hi Matthias, I\u0027m porting this CL to loong64 platform, but have some questions about it, could you give some help? Thanks!\n\n1. Why `protected_load_pc` is null here when store type is 8 or 16 bits.\n2. The tests can pass even the `protected_load_pc` is not set below on loong64, is it alright?",
       "revId": "067dad6e1e7bddbbceedf12b63ee44c5d995a9bc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "285461f7_fbaebc34",
+        "filename": "src/wasm/baseline/arm64/liftoff-assembler-arm64-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 897,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-07-02T08:02:05Z",
+      "side": 1,
+      "message": "Hi Zhao, sure, I\u0027m happy to provide some context: \n\n1) It is null because we only use protected loads for the new atomics added by the shared-everything-threads Wasm proposal. In this proposal there aren\u0027t atomic operations for 8 and 16 bits loads / stores. (The proposal\u0027s instructions are listed here: https://github.com/WebAssembly/shared-everything-threads/blob/main/proposals/shared-everything-threads/Overview.md#instructions)\nSo this `DCHECK` is a \"we haven\u0027t implemented this yet because there isn\u0027t a user for it but it should be straight-forward to just mark the `ldclralb` as protected if we ever need this, so the DCHECK only makes sure that we don\u0027t forge that and hopefully have proper test coverage for it.\n2) You will need to set it on `kI32Store` because there it is used right now by the tests (`mjsunit/wasm/shared-everything/atomic-instructions`) should have all the needed test coverage for that. For `kI64Store` we currently always use explicit null checks because we hit alignment issues on some platforms (arm32 and arm64) otherwise as `WasmNull` is not 8-byte-aligned.",
+      "parentUuid": "23d03e56_3b3ef08d",
+      "revId": "067dad6e1e7bddbbceedf12b63ee44c5d995a9bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
