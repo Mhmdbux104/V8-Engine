@@ -497,6 +497,9 @@ ValueNode* MaglevReducer<BaseT>::GetInt32(ValueNode* value,
 template <typename BaseT>
 std::optional<int32_t> MaglevReducer<BaseT>::TryGetInt32Constant(
     ValueNode* value) {
+  while (value->Is<Identity>()) {
+    value = value->input(0).node();
+  }
   switch (value->opcode()) {
     case Opcode::kInt32Constant:
       return value->Cast<Int32Constant>()->value();
