@@ -58,10 +58,8 @@ namespace internal {
 // avoids costly CAS operations on MutablePageMetadata::live_byte_count_ for
 // each traced object.
 //
-// Page live bytes are cached in a fixed-size hash map. In the case of
-// collisions the existing entry is simply written back to
-// MutablePageMetadata::live_byte_count_ with a CAS. Afterwards it can be
-// replaced with the new entry.
+// Page live bytes are cached in a fixed-size hash map. Collisions are resolved
+// using linear probing.
 class MemoryChunkLiveBytesMap {
  public:
   MemoryChunkLiveBytesMap() = default;
@@ -71,7 +69,6 @@ class MemoryChunkLiveBytesMap {
 
   void Increment(MutablePageMetadata* page, intptr_t live);
   void FlushAndClear();
-  void Erase(MutablePageMetadata* page);
 
 #if DEBUG
   void AssertEmpty();
@@ -79,54 +76,53 @@ class MemoryChunkLiveBytesMap {
 
  private:
   struct Entry {
-    MutablePageMetadata* page;
-    intptr_t live_bytes;
+    MutablePageMetadata* page = nullptr;
+    intptr_t live_bytes = 0;
   };
 
-  static constexpr size_t kTableSize = 32;
+  // Double the size to keep the load factor low and reduce collisions.
+  static constexpr size_t kTableSize = 64;
 
-  Entry& lookup_entry(MutablePageMetadata* page) {
-    size_t hash = std::hash<MutablePageMetadata*>{}(page);
-    static_assert(base::bits::IsPowerOfTwo(kTableSize));
-    return map_[hash % kTableSize];
-  }
+  size_t FindOrInsert(MutablePageMetadata* page);
 
   std::array<Entry, kTableSize> map_ = {};
 };
 
-void MemoryChunkLiveBytesMap::Increment(MutablePageMetadata* page,
-                                        intptr_t bytes) {
-  Entry& entry = lookup_entry(page);
-  if (entry.page == page) {
-    entry.live_bytes += bytes;
-  } else if (entry.page == nullptr) {
-    entry.page = page;
-    entry.live_bytes = bytes;
-  } else {
-    // Write back the existing entry.
-    entry.page->IncrementLiveBytesAtomically(entry.live_bytes);
-    // Now just replace it with the new entry.
-    entry.page = page;
-    entry.live_bytes = bytes;
+size_t MemoryChunkLiveBytesMap::FindOrInsert(MutablePageMetadata* page) {
+  size_t index = std::hash<MutablePageMetadata*>{}(page) % kTableSize;
+  const size_t start_index = index;
+  USE(start_index);
+  while (true) {
+    Entry& entry = map_[index];
+    if (entry.page == nullptr) {
+      // Found an empty slot, claim it.
+      entry.page = page;
+      return index;
+    }
+    if (entry.page == page) {
+      // Found existing entry.
+      return index;
+    }
+    // Collision, try next slot.
+    index = (index + 1) % kTableSize;
+    // The map should not be full.
+    DCHECK_NE(index, start_index);
   }
 }
 
-void MemoryChunkLiveBytesMap::Erase(MutablePageMetadata* page) {
-  Entry& entry = lookup_entry(page);
-  if (entry.page == page) {
-    entry.page = nullptr;
-    entry.live_bytes = 0;
-  }
+void MemoryChunkLiveBytesMap::Increment(MutablePageMetadata* page,
+                                        intptr_t bytes) {
+  size_t index = FindOrInsert(page);
+  map_[index].live_bytes += bytes;
 }
 
 void MemoryChunkLiveBytesMap::FlushAndClear() {
   for (auto& entry : map_) {
     if (entry.page) {
       entry.page->IncrementLiveBytesAtomically(entry.live_bytes);
-      entry.page = nullptr;
-      entry.live_bytes = 0;
     }
   }
+  map_.fill({});
 }
 
 #if DEBUG
