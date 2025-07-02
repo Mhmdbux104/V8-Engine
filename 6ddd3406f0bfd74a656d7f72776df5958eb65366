@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06ddf264_e3508c61",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-07-02T12:08:10Z",
+      "side": 1,
+      "message": "Ok, I went back and forth on this one... This version now supports non-wasm and non-intl builds. This would allow us to enable the flab by default on bazel builds as well. But it quadruples the time for updating the static roots. wdyt?",
+      "revId": "6ddd3406f0bfd74a656d7f72776df5958eb65366",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
