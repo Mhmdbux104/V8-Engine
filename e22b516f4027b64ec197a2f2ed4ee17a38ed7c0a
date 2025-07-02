@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b531bcb2_b8ec0738",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-07-02T10:30:27Z",
+      "side": 1,
+      "message": "PTAL, it doesn\u0027t need any SIMD support, so we shouldn\u0027t skip the test case.",
+      "revId": "e22b516f4027b64ec197a2f2ed4ee17a38ed7c0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
