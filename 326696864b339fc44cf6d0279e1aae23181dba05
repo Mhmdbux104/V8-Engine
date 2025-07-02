@@ -16,6 +16,23 @@
       "message": "Lost the +1 now. The question remains.",
       "revId": "326696864b339fc44cf6d0279e1aae23181dba05",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba59a7ce_b27ba10d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-07-02T19:08:49Z",
+      "side": 1,
+      "message": "Thanks a lot",
+      "revId": "326696864b339fc44cf6d0279e1aae23181dba05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
