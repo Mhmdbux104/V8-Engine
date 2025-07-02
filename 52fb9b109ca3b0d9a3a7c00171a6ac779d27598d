@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9893992_f59b55bd",
+        "filename": "BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 3637,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-07-02T18:05:56Z",
+      "side": 0,
+      "message": "https://crrev.com/c/6701767",
+      "parentUuid": "b21a7c41_104b4212",
+      "revId": "52fb9b109ca3b0d9a3a7c00171a6ac779d27598d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2477ffc7_0ebcbbe1",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-07-02T17:06:33Z",
       "side": 0,
       "message": "`third_party/rapidhash-v8/rapidhash.h` does exist and neeeds to be listed\n\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/src/strings/string-hasher-inl.h;l\u003d27;drc\u003d8cd6e524522115f99f8666df71d98609325b0269",
+      "revId": "52fb9b109ca3b0d9a3a7c00171a6ac779d27598d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81dfc0db_45fc264c",
+        "filename": "BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 4371,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-07-02T18:05:56Z",
+      "side": 0,
+      "message": "https://crrev.com/c/6701767",
+      "parentUuid": "2477ffc7_0ebcbbe1",
       "revId": "52fb9b109ca3b0d9a3a7c00171a6ac779d27598d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
