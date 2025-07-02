@@ -66,6 +66,7 @@ var errorFunctions = [
   SyntaxError,
   TypeError,
   URIError,
+  SuppressedError,
 ];
 
 for (var f of errorFunctions) {
@@ -73,6 +74,8 @@ for (var f of errorFunctions) {
   assertPrototypeOf(new f(), f.prototype);
 }
 
+assertPrototypeOf(AggregateError, Error);
+assertPrototypeOf(new AggregateError([]), AggregateError.prototype);
 
 // Builtin constructors.
 var functions = [
