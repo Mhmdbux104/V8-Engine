@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b21a7c41_104b4212",
+        "filename": "BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 3637,
+      "author": {
+        "id": 1170715
+      },
+      "writtenOn": "2025-07-02T17:06:33Z",
+      "side": 0,
+      "message": "the real header is `csa-effects-computation.h` and it *does* need to be listed since it\u0027s included:\n\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/src/compiler/turboshaft/csa-effects-computation.cc;l\u003d5;drc\u003d16644cbd67642fe10edf579648b9f0dae2d3ef24",
+      "revId": "52fb9b109ca3b0d9a3a7c00171a6ac779d27598d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2477ffc7_0ebcbbe1",
+        "filename": "BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 4371,
+      "author": {
+        "id": 1170715
+      },
+      "writtenOn": "2025-07-02T17:06:33Z",
+      "side": 0,
+      "message": "`third_party/rapidhash-v8/rapidhash.h` does exist and neeeds to be listed\n\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/src/strings/string-hasher-inl.h;l\u003d27;drc\u003d8cd6e524522115f99f8666df71d98609325b0269",
+      "revId": "52fb9b109ca3b0d9a3a7c00171a6ac779d27598d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
