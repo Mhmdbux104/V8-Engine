@@ -4,7 +4,7 @@
 
 [
   EvalError, RangeError, ReferenceError,
-  SyntaxError, TypeError, URIError,
+  SyntaxError, TypeError, URIError, AggregateError, SuppressedError
 ].forEach((NativeError) => {
   assertFalse(NativeError.prototype.hasOwnProperty('toString'));
   assertEquals(NativeError.prototype.toString, Error.prototype.toString);
