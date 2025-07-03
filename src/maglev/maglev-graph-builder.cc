@@ -8857,6 +8857,37 @@ MaybeReduceResult MaglevGraphBuilder::TryReduceArrayIteratorPrototypeNext(
   return allocation;
 }
 
+MaybeReduceResult MaglevGraphBuilder::TryReduceArrayPrototypeAt(
+    compiler::JSFunctionRef target, CallArguments& args) {
+  if (!CanSpeculateCall()) return {};
+  ValueNode* receiver = GetValueOrUndefined(args.receiver());
+  ValueNode* length = BuildLoadJSArrayLength(receiver);
+  ValueNode* index = nullptr;
+  if (args.count() == 0) {
+    // Index is the undefined object. ToIntegerOrInfinity(undefined) = 0.
+    index = GetInt32Constant(0);
+  } else {
+    index = Select(
+        [&](auto& builder) {
+          return BuildBranchIfInt32Compare(builder, Operation::kLessThan,
+                                           args[0], GetInt32Constant(0));
+        },
+        [&]() {
+          return GetInt32ElementIndex(AddNewNode<Int32Add>({args[0], length}));
+        },
+        [&]() { return GetInt32ElementIndex(args[0]); });
+  }
+
+  ValueNode* elements = BuildLoadElements(receiver);
+  auto possible_maps = known_node_aspects().TryGetPossibleMaps(receiver);
+  ElementsKind elements_kind = NO_ELEMENTS;
+  if (possible_maps) {
+    CanInlineArrayIteratingBuiltin(broker(), *possible_maps, &elements_kind);
+  }
+
+  return AddNewNode<ArrayAt>({elements, index, length}, elements_kind);
+}
+
 MaybeReduceResult MaglevGraphBuilder::TryReduceArrayPrototypeEntries(
     compiler::JSFunctionRef target, CallArguments& args) {
   if (!CanSpeculateCall()) return {};
