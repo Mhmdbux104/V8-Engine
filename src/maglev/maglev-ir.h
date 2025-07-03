@@ -690,6 +690,15 @@ inline constexpr bool IsZeroExtendedRepresentation(ValueRepresentation repr) {
 #endif
 }
 
+inline bool ValueRepresentationIs(ValueRepresentation a,
+                                  ValueRepresentation b) {
+  if (a == ValueRepresentation::kFloat64 &&
+      b == ValueRepresentation::kHoleyFloat64) {
+    return true;
+  }
+  return a == b;
+}
+
 // ValueRepresentation doesn't distinguish between Int32 and TruncatedInt32:
 // both are Int32. For Phi untagging however, it's interesting to have a
 // difference between the 2, as a TruncatedInt32 would allow untagging to
