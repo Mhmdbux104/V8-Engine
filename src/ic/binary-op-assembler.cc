@@ -380,6 +380,37 @@ BinaryOpAssembler::Generate_AddStringConstantInternalizeWithFeedback(
     TNode<UintPtrT> slot_id, const LazyNode<HeapObject>& maybe_feedback_vector,
     UpdateFeedbackMode update_feedback_mode, bool rhs_known_smi,
     AddStringConstantAndInternalizeVariant as_variant) {
+  TVARIABLE(Object, var_result);
+  Label end(this);
+
+  // We need the cache slot for our optimization. Without it, delegate to the
+  // generic Add logic.
+  {
+    Label next(this);
+    GotoIfNot(IsUndefined(maybe_feedback_vector()), &next);
+    // TODO(jgruber): This could be a builtin call. Add a builtin that expects
+    // a possibly-undefined feedback vector.
+    var_result = Generate_AddWithFeedback(context, lhs, rhs, slot_id,
+                                          maybe_feedback_vector,
+                                          update_feedback_mode, rhs_known_smi);
+    Goto(&end);
+    BIND(&next);
+  }
+
+  var_result = Generate_AddStringConstantInternalize(
+      context, lhs, rhs, slot_id, CAST(maybe_feedback_vector()),
+      update_feedback_mode, rhs_known_smi, as_variant);
+  Goto(&end);
+
+  BIND(&end);
+  return var_result.value();
+}
+
+TNode<Object> BinaryOpAssembler::Generate_AddStringConstantInternalize(
+    const LazyNode<Context>& context, TNode<Object> lhs, TNode<Object> rhs,
+    TNode<UintPtrT> slot_id, TNode<FeedbackVector> feedback_vector,
+    UpdateFeedbackMode update_feedback_mode, bool rhs_known_smi,
+    AddStringConstantAndInternalizeVariant as_variant) {
   using ASVariant = AddStringConstantAndInternalizeVariant;
   Label call_with_any_feedback(this), call_add_stub(this),
       slow(this, Label::kDeferred), end(this);
@@ -403,21 +434,6 @@ BinaryOpAssembler::Generate_AddStringConstantInternalizeWithFeedback(
   CSA_DCHECK(this, IsInternalizedStringInstanceType(
                        LoadInstanceType(CAST(const_str_operand))));
 
-  // We need the cache slot for our optimization. Without it, delegate to the
-  // generic Add logic.
-  {
-    Label next(this);
-    GotoIfNot(IsUndefined(maybe_feedback_vector()), &next);
-    // TODO(jgruber): This could be a builtin call. Add a builtin that expects
-    // a possibly-undefined feedback vector.
-    var_result = Generate_AddWithFeedback(context, lhs, rhs, slot_id,
-                                          maybe_feedback_vector,
-                                          update_feedback_mode, rhs_known_smi);
-    Goto(&end);
-    BIND(&next);
-  }
-  TNode<FeedbackVector> fv = CAST(maybe_feedback_vector());
-
   // Ensure other_operand is internalized so we can query the cache.
   // TODO(jgruber): We could TryInternalize in CSA.
   {
@@ -427,14 +443,14 @@ BinaryOpAssembler::Generate_AddStringConstantInternalizeWithFeedback(
     GotoIfNot(IsStringInstanceType(itype), &set_feedback_to_any_then_slow);
 
     var_type_feedback = SmiConstant(BinaryOperationFeedback::kString);
-    UpdateFeedback(var_type_feedback.value(), maybe_feedback_vector(), slot_id,
+    UpdateFeedback(var_type_feedback.value(), feedback_vector, slot_id,
                    update_feedback_mode);
     GotoIfNot(IsInternalizedStringInstanceType(itype), &slow);
     Goto(&next);
 
     BIND(&set_feedback_to_any_then_slow);
     var_type_feedback = SmiConstant(BinaryOperationFeedback::kAny);
-    UpdateFeedback(var_type_feedback.value(), maybe_feedback_vector(), slot_id,
+    UpdateFeedback(var_type_feedback.value(), feedback_vector, slot_id,
                    update_feedback_mode);
     Goto(&slow);
 
@@ -450,7 +466,7 @@ BinaryOpAssembler::Generate_AddStringConstantInternalizeWithFeedback(
         kAdd_StringConstant_Internalize_CacheSlotOffset;
     TVARIABLE(Object, var_maybe_cache);
     var_maybe_cache = CAST(LoadFeedbackVectorSlot(
-        fv, UintPtrAdd(slot_id, UintPtrConstant(kSlotOffset))));
+        feedback_vector, UintPtrAdd(slot_id, UintPtrConstant(kSlotOffset))));
     GotoIf(
         TaggedNotEqual(var_maybe_cache.value(), UninitializedSymbolConstant()),
         &next);
@@ -478,9 +494,8 @@ BinaryOpAssembler::Generate_AddStringConstantInternalizeWithFeedback(
     auto target = as_variant == ASVariant::kLhsIsStringConstant
                       ? Runtime::kStringAdd_LhsIsStringConstant_Internalize
                       : Runtime::kStringAdd_RhsIsStringConstant_Internalize;
-    var_result =
-        CallRuntime(target, context(), lhs, rhs, maybe_feedback_vector(),
-                    IntPtrToTaggedIndex(Signed(slot_id)));
+    var_result = CallRuntime(target, context(), lhs, rhs, feedback_vector,
+                             IntPtrToTaggedIndex(Signed(slot_id)));
     Goto(&end);
   }
 
