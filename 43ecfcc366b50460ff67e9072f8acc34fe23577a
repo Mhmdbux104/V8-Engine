@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d1f270d_48cafdb0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-07-03T14:30:37Z",
+      "side": 1,
+      "message": "@machenbach@chromium.org: PTAL, fixing the \"lite\" bots and adding a bit more \"coverage\" for the `filecheck` test runner.",
+      "revId": "43ecfcc366b50460ff67e9072f8acc34fe23577a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce551ccc_fc070431",
+        "filename": "test/filecheck/fail/d8-fails.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-07-03T14:30:37Z",
+      "side": 1,
+      "message": "This is the one case that wasn\u0027t covered, yet (see the change in `filecheck.py`). In most cases it shouldn\u0027t matter because the `CHECK: ` lines won\u0027t find the right stuff if we throw an exception, but it is still better to be safe here. :)",
+      "revId": "43ecfcc366b50460ff67e9072f8acc34fe23577a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2fc457cc_12acf1ee",
+        "filename": "test/filecheck/fail/mismatch.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-07-03T14:30:37Z",
+      "side": 1,
+      "message": "I was worried that something is wrong with the mechanism because all the `wasm-*` test cases weren\u0027t reported as errors on the non-webassembly bot excluding the `wasm-pause`. The reason: They set some wasm-specific flags that the test framework then handles as expected failures while `--experimental-wasm-shared` doesn\u0027t seem to trigger that in the same way. :)",
+      "revId": "43ecfcc366b50460ff67e9072f8acc34fe23577a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
