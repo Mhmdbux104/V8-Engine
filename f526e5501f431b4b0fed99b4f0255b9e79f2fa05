@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a89ddfd3_b8c2b064",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-07-03T16:24:39Z",
+      "side": 1,
+      "message": "Great work! :)\nIf you\u0027d like to, you can try out the two options below. No need to do so, though.",
+      "revId": "f526e5501f431b4b0fed99b4f0255b9e79f2fa05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c3d0a76_e7785e7c",
+        "filename": "test/mjsunit/wasm/bubble-sort.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-07-03T16:24:39Z",
+      "side": 1,
+      "message": "Nit: We have this sequence 3 times, so it would probably reduce binary size (and unoptimized code size) to store `j+1` in a local after calculating it the first time and reusing that local. You could then even use `kExprLocalTee` to save it into the local without popping it from the value stack.",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 69,
+        "endChar": 0
+      },
+      "revId": "f526e5501f431b4b0fed99b4f0255b9e79f2fa05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "200831ed_0d956779",
+        "filename": "test/mjsunit/wasm/bubble-sort.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-07-03T16:24:39Z",
+      "side": 1,
+      "message": "Similarly to above, IIUC this could be optimized to\n```suggestion\n          kExprLocalTee, 4,\n          kExprLocalGet, 3,\n          kExprI32LeS,\n```\n?",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 22
+      },
+      "revId": "f526e5501f431b4b0fed99b4f0255b9e79f2fa05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
