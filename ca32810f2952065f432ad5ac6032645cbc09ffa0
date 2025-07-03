@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4ec099c_bc1956b4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-07-03T16:32:05Z",
+      "side": 1,
+      "message": "Adding Emmanuel, who is more familiar with the Drumbrake fuzzer.",
+      "revId": "ca32810f2952065f432ad5ac6032645cbc09ffa0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f5cbcb44_fc41d9be",
