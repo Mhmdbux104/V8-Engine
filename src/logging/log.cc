@@ -1125,6 +1125,17 @@ class Ticker : public sampler::Sampler {
     if (IsActive()) Stop();
   }
 
+  void Start() {
+#ifdef V8_ENABLE_SANDBOX_HARDWARE_SUPPORT
+    // Check whether the sampler can be used. If this fails on test bots, the
+    // corresponding test probably needs to be disabled in the sandbox +
+    // hardware support configuration until crbug.com/429173713 is resolved.
+    CHECK(!SandboxHardwareSupport::IsActive() ||
+          SandboxHardwareSupport::KernelSupportsSignalDeliveryInSandbox());
+#endif  // V8_ENABLE_SANDBOX_HARDWARE_SUPPORT
+    Sampler::Start();
+  }
+
   void SetProfiler(Profiler* profiler) {
     DCHECK_NULL(profiler_);
     profiler_ = profiler;
