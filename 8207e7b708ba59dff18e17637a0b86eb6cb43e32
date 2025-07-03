@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d1caf14_bae10262",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-07-03T11:28:39Z",
+      "side": 1,
+      "message": "you do this check in a lot of places, maybe worth hoisting out to something like `IsInNumericRange\u003cIntegerType\u003e(ValueType d)`",
+      "range": {
+        "startLine": 271,
+        "startChar": 2,
+        "endLine": 272,
+        "endChar": 71
+      },
+      "revId": "8207e7b708ba59dff18e17637a0b86eb6cb43e32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
