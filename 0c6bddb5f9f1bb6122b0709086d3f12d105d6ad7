@@ -16,6 +16,46 @@
       "message": "PTAL! A bit of an unfortunate workaround required for our infrastructure bots. It looks like not even ubuntu 24.04 (latest LTS) has a new enough kernel (6.11 vs 6.12), so there\u0027s not that much we can do on the infrastructure side just yet.",
       "revId": "0c6bddb5f9f1bb6122b0709086d3f12d105d6ad7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69737c75_ce7e789d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-07-03T11:52:06Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "0c6bddb5f9f1bb6122b0709086d3f12d105d6ad7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6124235_c3648054",
+        "filename": "src/profiler/cpu-profiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-07-03T11:52:06Z",
+      "side": 1,
+      "message": "We have the header file for HW sandbox even when disabled, right?\n\nI think we should add a global functon there and have\n```\nCHECK(HardwareSandboxDisabledOrEnabledWithSupport()); \n```\nto replace all these blocks.\n\n(Or even put the CHECK in the function itself.)",
+      "range": {
+        "startLine": 134,
+        "startChar": 7,
+        "endLine": 134,
+        "endChar": 41
+      },
+      "revId": "0c6bddb5f9f1bb6122b0709086d3f12d105d6ad7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
