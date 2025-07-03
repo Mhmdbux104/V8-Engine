@@ -1027,8 +1027,7 @@ IGNITION_HANDLER(Add_StringConstant_Internalize, InterpreterBinaryOpAssembler) {
   BIND(&if_lhs_is_string_constant);
   CSA_DCHECK(this, Word32Equal(as_variant, lhs_is_sc));
   BinaryOpWithFeedback_WithoutDispatch(
-      &BinaryOpAssembler::
-          Generate_AddLhsIsStringConstantInternalizeWithFeedback);
+      &BinaryOpAssembler::Generate_AddLhsIsStringConstantInternalize);
   Goto(&done);
 
   BIND(&if_rhs_is_string_constant);
@@ -1038,8 +1037,7 @@ IGNITION_HANDLER(Add_StringConstant_Internalize, InterpreterBinaryOpAssembler) {
   CSA_DCHECK(this, Word32Equal(as_variant, rhs_is_sc));
 #endif  // DEBUG
   BinaryOpWithFeedback_WithoutDispatch(
-      &BinaryOpAssembler::
-          Generate_AddRhsIsStringConstantInternalizeWithFeedback);
+      &BinaryOpAssembler::Generate_AddRhsIsStringConstantInternalize);
   Goto(&done);
 
   BIND(&done);

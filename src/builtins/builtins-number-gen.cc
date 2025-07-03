@@ -47,9 +47,9 @@ DEF_BINOP(ShiftRight_WithFeedback, Generate_ShiftRightWithFeedback)
 DEF_BINOP(ShiftRightLogical_WithFeedback,
           Generate_ShiftRightLogicalWithFeedback)
 DEF_BINOP(Add_LhsIsStringConstant_Internalize_WithFeedback,
-          Generate_AddLhsIsStringConstantInternalizeWithFeedback)
+          Generate_AddLhsIsStringConstantInternalize)
 DEF_BINOP(Add_RhsIsStringConstant_Internalize_WithFeedback,
-          Generate_AddRhsIsStringConstantInternalizeWithFeedback)
+          Generate_AddRhsIsStringConstantInternalize)
 #undef DEF_BINOP
 
 #define DEF_BINOP(Name, Generator)                                   \
@@ -79,9 +79,9 @@ DEF_BINOP(ShiftLeft_Baseline, Generate_ShiftLeftWithFeedback)
 DEF_BINOP(ShiftRight_Baseline, Generate_ShiftRightWithFeedback)
 DEF_BINOP(ShiftRightLogical_Baseline, Generate_ShiftRightLogicalWithFeedback)
 DEF_BINOP(Add_LhsIsStringConstant_Internalize_Baseline,
-          Generate_AddLhsIsStringConstantInternalizeWithFeedback)
+          Generate_AddLhsIsStringConstantInternalize)
 DEF_BINOP(Add_RhsIsStringConstant_Internalize_Baseline,
-          Generate_AddRhsIsStringConstantInternalizeWithFeedback)
+          Generate_AddRhsIsStringConstantInternalize)
 #undef DEF_BINOP
 
 #define DEF_BINOP_RHS_SMI(Name, Generator)                           \
@@ -229,14 +229,14 @@ TF_BUILTIN(AddLhsIsStringConstantInternalizeWithVector, CodeStubAssembler) {
   auto left = Parameter<String>(Descriptor::kLeft);
   auto right = Parameter<Object>(Descriptor::kRight);
   auto slot = Parameter<Smi>(Descriptor::kSlot);
-  auto vector = Parameter<HeapObject>(Descriptor::kVector);
+  auto vector = Parameter<FeedbackVector>(Descriptor::kVector);
   TNode<Context> context = Parameter<Context>(Descriptor::kContext);
   BinaryOpAssembler binop_asm(state());
   TNode<Object> result =
-      binop_asm.Generate_AddLhsIsStringConstantInternalizeWithFeedback(
+      binop_asm.Generate_AddStringConstantInternalizeWithFeedback(
           [&]() { return context; }, left, right, Unsigned(SmiUntag(slot)),
-          [&]() { return vector; }, UpdateFeedbackMode::kGuaranteedFeedback,
-          false);
+          vector, UpdateFeedbackMode::kGuaranteedFeedback, false,
+          AddStringConstantAndInternalizeVariant::kLhsIsStringConstant);
   Return(result);
 }
 
@@ -247,10 +247,10 @@ TF_BUILTIN(AddLhsIsStringConstantInternalizeTrampoline, CodeStubAssembler) {
   TNode<Context> context = Parameter<Context>(Descriptor::kContext);
   BinaryOpAssembler binop_asm(state());
   TNode<Object> result =
-      binop_asm.Generate_AddLhsIsStringConstantInternalizeWithFeedback(
+      binop_asm.Generate_AddStringConstantInternalizeWithFeedback(
           [&]() { return context; }, left, right, Unsigned(SmiUntag(slot)),
-          [&]() { return LoadFeedbackVectorForStub(); },
-          UpdateFeedbackMode::kGuaranteedFeedback, false);
+          LoadFeedbackVectorForStub(), UpdateFeedbackMode::kGuaranteedFeedback,
+          false, AddStringConstantAndInternalizeVariant::kLhsIsStringConstant);
   Return(result);
 }
 
@@ -258,14 +258,14 @@ TF_BUILTIN(AddRhsIsStringConstantInternalizeWithVector, CodeStubAssembler) {
   auto left = Parameter<Object>(Descriptor::kLeft);
   auto right = Parameter<String>(Descriptor::kRight);
   auto slot = Parameter<Smi>(Descriptor::kSlot);
-  auto vector = Parameter<HeapObject>(Descriptor::kVector);
+  auto vector = Parameter<FeedbackVector>(Descriptor::kVector);
   TNode<Context> context = Parameter<Context>(Descriptor::kContext);
   BinaryOpAssembler binop_asm(state());
   TNode<Object> result =
-      binop_asm.Generate_AddRhsIsStringConstantInternalizeWithFeedback(
+      binop_asm.Generate_AddStringConstantInternalizeWithFeedback(
           [&]() { return context; }, left, right, Unsigned(SmiUntag(slot)),
-          [&]() { return vector; }, UpdateFeedbackMode::kGuaranteedFeedback,
-          false);
+          vector, UpdateFeedbackMode::kGuaranteedFeedback, false,
+          AddStringConstantAndInternalizeVariant::kRhsIsStringConstant);
   Return(result);
 }
 
@@ -276,10 +276,10 @@ TF_BUILTIN(AddRhsIsStringConstantInternalizeTrampoline, CodeStubAssembler) {
   TNode<Context> context = Parameter<Context>(Descriptor::kContext);
   BinaryOpAssembler binop_asm(state());
   TNode<Object> result =
-      binop_asm.Generate_AddRhsIsStringConstantInternalizeWithFeedback(
+      binop_asm.Generate_AddStringConstantInternalizeWithFeedback(
           [&]() { return context; }, left, right, Unsigned(SmiUntag(slot)),
-          [&]() { return LoadFeedbackVectorForStub(); },
-          UpdateFeedbackMode::kGuaranteedFeedback, false);
+          LoadFeedbackVectorForStub(), UpdateFeedbackMode::kGuaranteedFeedback,
+          false, AddStringConstantAndInternalizeVariant::kRhsIsStringConstant);
   Return(result);
 }
 

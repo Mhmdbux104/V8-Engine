@@ -26,15 +26,20 @@ class BinaryOpAssembler : public CodeStubAssembler {
       TNode<UintPtrT> slot, const LazyNode<HeapObject>& maybe_feedback_vector,
       UpdateFeedbackMode update_feedback_mode, bool rhs_known_smi);
 
-  TNode<Object> Generate_AddLhsIsStringConstantInternalizeWithFeedback(
-      const LazyNode<Context>& context, TNode<Object> left, TNode<Object> right,
-      TNode<UintPtrT> slot, const LazyNode<HeapObject>& maybe_feedback_vector,
-      UpdateFeedbackMode update_feedback_mode, bool rhs_known_smi);
-  TNode<Object> Generate_AddRhsIsStringConstantInternalizeWithFeedback(
+  TNode<Object> Generate_AddLhsIsStringConstantInternalize(
       const LazyNode<Context>& context, TNode<Object> left, TNode<Object> right,
       TNode<UintPtrT> slot, const LazyNode<HeapObject>& maybe_feedback_vector,
       UpdateFeedbackMode update_feedback_mode, bool rhs_known_smi);
   TNode<Object> Generate_AddStringConstantInternalizeWithFeedback(
+      const LazyNode<Context>& context, TNode<Object> left, TNode<Object> right,
+      TNode<UintPtrT> slot, TNode<FeedbackVector> feedback_vector,
+      UpdateFeedbackMode update_feedback_mode, bool rhs_known_smi,
+      AddStringConstantAndInternalizeVariant as_variant);
+  TNode<Object> Generate_AddRhsIsStringConstantInternalize(
+      const LazyNode<Context>& context, TNode<Object> left, TNode<Object> right,
+      TNode<UintPtrT> slot, const LazyNode<HeapObject>& maybe_feedback_vector,
+      UpdateFeedbackMode update_feedback_mode, bool rhs_known_smi);
+  TNode<Object> Generate_AddStringConstantInternalize(
       const LazyNode<Context>& context, TNode<Object> left, TNode<Object> right,
       TNode<UintPtrT> slot, const LazyNode<HeapObject>& maybe_feedback_vector,
       UpdateFeedbackMode update_feedback_mode, bool rhs_known_smi,
