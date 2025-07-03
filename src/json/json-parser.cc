@@ -323,6 +323,16 @@ JsonParser<Char>::JsonParser(Isolate* isolate, Handle<String> source)
     chars_ =
         static_cast<const Char*>(Cast<SeqExternalString>(*source_)->GetChars());
     chars_may_relocate_ = false;
+#if V8_STRING_BUILDER_BUFFER_BOOL
+  } else if (StringShape(*source_).IsStringBuilderBuffer()) {
+    DisallowGarbageCollection no_gc;
+    isolate->main_thread_local_heap()->AddGCEpilogueCallback(
+        UpdatePointersCallback, this);
+    static_assert(!StringBuilderBuffer::kSupportsTwoByte);
+    chars_ = reinterpret_cast<const Char*>(
+        Cast<StringBuilderBuffer>(*source_)->GetChars(no_gc));
+    chars_may_relocate_ = true;
+#endif  // V8_STRING_BUILDER_BUFFER_BOOL
   } else {
     DisallowGarbageCollection no_gc;
     isolate->main_thread_local_heap()->AddGCEpilogueCallback(
@@ -519,6 +529,14 @@ JsonParser<Char>::~JsonParser() {
     // Check that the string shape hasn't changed. Otherwise our GC hooks are
     // broken.
     Cast<SeqExternalString>(*source_);
+#if V8_STRING_BUILDER_BUFFER_BOOL
+  } else if (StringShape(*source_).IsStringBuilderBuffer()) {
+    // Check that the string shape hasn't changed. Otherwise our GC hooks are
+    // broken.
+    Cast<StringBuilderBuffer>(*source_);
+    isolate()->main_thread_local_heap()->RemoveGCEpilogueCallback(
+        UpdatePointersCallback, this);
+#endif  // V8_STRING_BUILDER_BUFFER_BOOL
   } else {
     // Check that the string shape hasn't changed. Otherwise our GC hooks are
     // broken.

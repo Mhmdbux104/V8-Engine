@@ -593,6 +593,16 @@ FUNCTION_REFERENCE(new_deoptimizer_function, Deoptimizer::New)
 FUNCTION_REFERENCE(compute_output_frames_function,
                    Deoptimizer::ComputeOutputFrames)
 
+namespace {
+
+void CopyChars_OneOne(uint8_t* dst, uint8_t* src, size_t count) {
+  CopyChars(dst, src, count);
+}
+
+}  // namespace
+
+FUNCTION_REFERENCE(copy_chars_one_one_function, CopyChars_OneOne)
+
 #ifdef V8_ENABLE_CET_SHADOW_STACK
 FUNCTION_REFERENCE(ensure_valid_return_address,
                    Deoptimizer::EnsureValidReturnAddress)
@@ -870,13 +880,18 @@ ExternalReference::address_of_mock_arraybuffer_allocator_flag() {
 }
 
 // TODO(jgruber): Update the other extrefs pointing at v8_flags. addresses to be
-// called address_of_FLAG_foo (easier grep-ability).
+// called address_of_v8_flags_foo (easier grep-ability).
 ExternalReference ExternalReference::address_of_log_or_trace_osr() {
   return ExternalReference(&v8_flags.log_or_trace_osr);
 }
 
 ExternalReference ExternalReference::address_of_builtin_subclassing_flag() {
   return ExternalReference(&v8_flags.builtin_subclassing);
+}
+
+ExternalReference
+ExternalReference::address_of_v8_flags_trace_string_builder() {
+  return ExternalReference(&v8_flags.trace_string_builder);
 }
 
 ExternalReference ExternalReference::address_of_runtime_stats_flag() {

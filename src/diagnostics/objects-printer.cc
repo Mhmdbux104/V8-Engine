@@ -30,6 +30,8 @@
 #include "src/objects/js-function-inl.h"
 #include "src/objects/js-objects.h"
 #include "src/objects/shared-function-info-inl.h"
+#include "src/objects/string-builder-buffer-inl.h"
+#include "src/objects/string-builder-nary-inl.h"
 #include "src/objects/struct.h"
 #include "src/regexp/regexp.h"
 #include "src/sandbox/isolate.h"
@@ -419,11 +421,17 @@ void HeapObject::HeapObjectPrint(std::ostream& os) {
     case EXTERNAL_TWO_BYTE_STRING_TYPE:
     case SLICED_TWO_BYTE_STRING_TYPE:
     case THIN_TWO_BYTE_STRING_TYPE:
+    case STRING_BUILDER_NARY_TWO_BYTE_TYPE:
+    case STRING_BUILDER_BUFFER_DIRECT_TWO_BYTE_TYPE:
+    case STRING_BUILDER_BUFFER_INDIRECT_TWO_BYTE_TYPE:
     case SEQ_ONE_BYTE_STRING_TYPE:
     case CONS_ONE_BYTE_STRING_TYPE:
     case EXTERNAL_ONE_BYTE_STRING_TYPE:
     case SLICED_ONE_BYTE_STRING_TYPE:
     case THIN_ONE_BYTE_STRING_TYPE:
+    case STRING_BUILDER_NARY_ONE_BYTE_TYPE:
+    case STRING_BUILDER_BUFFER_DIRECT_ONE_BYTE_TYPE:
+    case STRING_BUILDER_BUFFER_INDIRECT_ONE_BYTE_TYPE:
     case UNCACHED_EXTERNAL_TWO_BYTE_STRING_TYPE:
     case UNCACHED_EXTERNAL_ONE_BYTE_STRING_TYPE:
     case SHARED_SEQ_TWO_BYTE_STRING_TYPE:
@@ -2056,7 +2064,40 @@ void JSMessageObject::JSMessageObjectPrint(std::ostream& os) {
   JSObjectPrintBody(os, *this);
 }
 
+void StringBuilderNary::StringBuilderNaryPrint(std::ostream& os) {
+#if V8_STRING_BUILDER_NARY_BOOL
+  PrintHeapObjectHeaderWithoutMap(this, os, "StringBuilderNary");
+  os << "\n - length: " << length();
+  os << "\n - start_index: " << start_index();
+  os << "\n - end_index: " << end_index();
+  os << "\n - buffer: \n";
+  Print(buffer_or_string(), os);
+#endif
+}
+
+void StringBuilderBuffer::StringBuilderBufferPrint(std::ostream& os) {
+#if V8_STRING_BUILDER_BUFFER_BOOL
+  PrintHeapObjectHeaderWithoutMap(this, os, "StringBuilderBuffer");
+  os << "\n - length: " << length();
+  os << "\n - start_index: " << start_index();
+  os << "\n - end_index: " << end_index();
+  os << "\n - buffer: \n";
+  Cast<ByteArray>(buffer())->ByteArrayPrint(os);
+#endif
+}
+
 void String::StringPrint(std::ostream& os) {
+#if V8_STRING_BUILDER_NARY_BOOL
+  if (IsStringBuilderNary(this)) {
+    Cast<StringBuilderNary>(this)->StringBuilderNaryPrint(os);
+    return;
+  }
+#elif V8_STRING_BUILDER_BUFFER_BOOL
+  if (IsStringBuilderBuffer(this)) {
+    Cast<StringBuilderBuffer>(this)->StringBuilderBufferPrint(os);
+    return;
+  }
+#endif
   PrintHeapObjectHeaderWithoutMap(this, os, "String");
   os << ": ";
   os << PrefixForDebugPrint();

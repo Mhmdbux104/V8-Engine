@@ -229,6 +229,7 @@ V8_OBJECT class Name : public PrimitiveHeapObject {
   friend class V8HeapExplorer;
   friend class CodeStubAssembler;
   friend class StringBuiltinsAssembler;
+  friend class StringBuilderBufferAssembler;
   friend class SandboxTesting;
   friend class maglev::MaglevGraphBuilder;
   friend class maglev::MaglevAssembler;

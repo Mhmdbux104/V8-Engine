@@ -41,6 +41,8 @@
 #include "src/objects/js-function-inl.h"
 #include "src/objects/js-regexp-inl.h"
 #include "src/objects/smi.h"
+#include "src/objects/string-builder-buffer.h"
+#include "src/objects/string-builder-nary.h"
 #include "src/profiler/heap-snapshot-generator.h"
 #include "src/regexp/regexp.h"
 #include "src/snapshot/snapshot.h"
@@ -55,6 +57,779 @@
 
 namespace v8 {
 namespace internal {
+
+namespace {
+
+static const char* sample_one_byte =
+    "When Mr. Bilbo Baggins of Bag End announced that he would shortly be"
+    "celebrating his eleventy-first birthday with a party of special"
+    "magnificence, there was much talk and excitement in Hobbiton."
+    "Bilbo was very rich and very peculiar, and had been the"
+    "wonder of the Shire for sixty years, ever since his remarkable"
+    "disappearance and unexpected return. The riches he had brought back"
+    "from his travels had now become a local legend, and it was popularly"
+    "believed, whatever the old folk might say, that the Hill at Bag End"
+    "was full of tunnels stuffed with treasure. And if that was not enough"
+    "for fame, there was also his prolonged vigour to marvel at. Time wore"
+    "on, but it seemed to have little effect on Mr. Baggins. At ninety he"
+    "was much the same as at fifty. At ninety-nine they began to call him"
+    "well-preserved; but unchanged would have been nearer the mark. There"
+    "were some that shook their heads and thought this was too much of a"
+    "good thing; it seemed unfair that anyone should possess (apparently)"
+    "perpetual youth as well as (reputedly) inexhaustible wealth."
+    "\"It will have to be paid for,\" they said. \"It isn\"t natural,"
+    "and trouble will come of it!";
+
+int total_bytes_to_append(int result_length) { return 1000000 * 1; }
+
+}  // namespace
+
+RUNTIME_FUNCTION(Runtime_NAry_Prepend_OneByte_RealisticLengths) {
+#if V8_STRING_BUILDER_NARY_BOOL
+  HandleScope scope(isolate);
+  DCHECK_EQ(args.length(), 2);
+  int part_length = args.smi_value_at(0);
+  int result_length = args.smi_value_at(1);
+
+  printf("NAry_Prepend_%02d_OneByte_RealisticLengths_%d:    ", part_length,
+         result_length);
+
+  isolate->heap()->PreciseCollectAllGarbage(GCFlag::kNoFlags,
+                                            GarbageCollectionReason::kRuntime);
+  auto c00 = isolate->factory()
+                 ->NewStringFromOneByte(base::VectorOf(
+                     reinterpret_cast<const uint8_t*>(sample_one_byte) +
+                         part_length * 0,
+                     part_length))
+                 .ToHandleChecked();
+  auto c01 = isolate->factory()
+                 ->NewStringFromOneByte(base::VectorOf(
+                     reinterpret_cast<const uint8_t*>(sample_one_byte) +
+                         part_length * 1,
+                     part_length))
+                 .ToHandleChecked();
+  auto c02 = isolate->factory()
+                 ->NewStringFromOneByte(base::VectorOf(
+                     reinterpret_cast<const uint8_t*>(sample_one_byte) +
+                         part_length * 2,
+                     part_length))
+                 .ToHandleChecked();
+  auto c03 = isolate->factory()
+                 ->NewStringFromOneByte(base::VectorOf(
+                     reinterpret_cast<const uint8_t*>(sample_one_byte) +
+                         part_length * 3,
+                     part_length))
+                 .ToHandleChecked();
+  auto c04 = isolate->factory()
+                 ->NewStringFromOneByte(base::VectorOf(
+                     reinterpret_cast<const uint8_t*>(sample_one_byte) +
+                         part_length * 4,
+                     part_length))
+                 .ToHandleChecked();
+
+  const int bytes_per_append = part_length;
+  const int appends_per_iter = 5;
+  const int bytes_to_append = result_length;
+  const int iters = bytes_to_append / (bytes_per_append * appends_per_iter);
+  const int repeats = total_bytes_to_append(result_length) / bytes_to_append;
+
+  double add_ms = 0.;
+  double flatten_ms = 0.;
+  int appended_bytes = 0;
+  for (int j = 0; j < repeats; j++) {
+    isolate->heap()->PreciseCollectAllGarbage(
+        GCFlag::kNoFlags, GarbageCollectionReason::kRuntime);
+    HandleScope scope1(isolate);
+    Handle<StringBuilderNary> result =
+        handle(NAry::StringAdd(isolate, isolate->factory()->empty_string(),
+                               isolate->factory()->empty_string(),
+                               AllocationType::kYoung),
+               isolate);
+    {
+      base::ElapsedTimer timer;
+      timer.Start();
+      for (int i = 0; i < iters; i++) {
+        HandleScope scope2(isolate);
+        result = handle(
+            NAry::StringAdd(isolate, c00, result, AllocationType::kYoung),
+            isolate);
+        result = handle(
+            NAry::StringAdd(isolate, c01, result, AllocationType::kYoung),
+            isolate);
+        result = handle(
+            NAry::StringAdd(isolate, c02, result, AllocationType::kYoung),
+            isolate);
+        result = handle(
+            NAry::StringAdd(isolate, c03, result, AllocationType::kYoung),
+            isolate);
+        result = handle(
+            NAry::StringAdd(isolate, c04, result, AllocationType::kYoung),
+            isolate);
+        result = scope2.CloseAndEscape(result);
+      }
+      add_ms += timer.Elapsed().InMillisecondsF();
+      appended_bytes += result->length();
+    }
+
+    isolate->heap()->PreciseCollectAllGarbage(
+        GCFlag::kNoFlags, GarbageCollectionReason::kRuntime);
+    {
+      base::ElapsedTimer timer;
+      timer.Start();
+      Tagged<String> flat =
+          NAry::Flatten(isolate, result, AllocationType::kYoung);
+      flatten_ms += timer.Elapsed().InMillisecondsF();
+
+      CHECK_EQ(flat->length(), bytes_per_append * appends_per_iter * iters);
+    }
+  }
+
+  static const int MS_PER_SECOND = 1000;
+  static const int BYTES_PER_MB = 1024 * 1024;
+
+  printf("%9.2f mbps %7.2f ms, ",
+         (static_cast<double>(appended_bytes) * MS_PER_SECOND) /
+             (add_ms * BYTES_PER_MB),
+         add_ms);
+  printf("%9.2f mbps %7.2f ms, ",
+         (static_cast<double>(appended_bytes) * MS_PER_SECOND) /
+             (flatten_ms * BYTES_PER_MB),
+         flatten_ms);
+  printf("%9.2f mbps %7.2f ms\n",
+         (static_cast<double>(appended_bytes) * MS_PER_SECOND) /
+             ((add_ms + flatten_ms) * BYTES_PER_MB),
+         add_ms + flatten_ms);
+
+#endif
+  return ReadOnlyRoots(isolate).undefined_value();
+}
+
+RUNTIME_FUNCTION(Runtime_SBuffer_Prepend_OneByte_RealisticLengths) {
+#if V8_STRING_BUILDER_BUFFER_BOOL
+  HandleScope scope(isolate);
+  DCHECK_EQ(args.length(), 2);
+  int part_length = args.smi_value_at(0);
+  int result_length = args.smi_value_at(1);
+
+  printf("SBuffer_Prepend_%02d_OneByte_RealisticLengths_%d: ", part_length,
+         result_length);
+
+  isolate->heap()->PreciseCollectAllGarbage(GCFlag::kNoFlags,
+                                            GarbageCollectionReason::kRuntime);
+  auto c00 = isolate->factory()
+                 ->NewStringFromOneByte(base::VectorOf(
+                     reinterpret_cast<const uint8_t*>(sample_one_byte) +
+                         part_length * 0,
+                     part_length))
+                 .ToHandleChecked();
+  auto c01 = isolate->factory()
+                 ->NewStringFromOneByte(base::VectorOf(
+                     reinterpret_cast<const uint8_t*>(sample_one_byte) +
+                         part_length * 1,
+                     part_length))
+                 .ToHandleChecked();
+  auto c02 = isolate->factory()
+                 ->NewStringFromOneByte(base::VectorOf(
+                     reinterpret_cast<const uint8_t*>(sample_one_byte) +
+                         part_length * 2,
+                     part_length))
+                 .ToHandleChecked();
+  auto c03 = isolate->factory()
+                 ->NewStringFromOneByte(base::VectorOf(
+                     reinterpret_cast<const uint8_t*>(sample_one_byte) +
+                         part_length * 3,
+                     part_length))
+                 .ToHandleChecked();
+  auto c04 = isolate->factory()
+                 ->NewStringFromOneByte(base::VectorOf(
+                     reinterpret_cast<const uint8_t*>(sample_one_byte) +
+                         part_length * 4,
+                     part_length))
+                 .ToHandleChecked();
+
+  const int bytes_per_append = part_length;
+  const int appends_per_iter = 5;
+  const int bytes_to_append = result_length;
+  const int iters = bytes_to_append / (bytes_per_append * appends_per_iter);
+  const int repeats = total_bytes_to_append(result_length) / bytes_to_append;
+
+  double add_ms = 0.;
+  double flatten_ms = 0.;
+  int appended_bytes = 0;
+  for (int j = 0; j < repeats; j++) {
+    isolate->heap()->PreciseCollectAllGarbage(
+        GCFlag::kNoFlags, GarbageCollectionReason::kRuntime);
+    HandleScope scope1(isolate);
+    Handle<StringBuilderBuffer> result =
+        handle(SB::StringAdd(isolate, isolate->factory()->empty_string(),
+                             isolate->factory()->empty_string(),
+                             AllocationType::kYoung),
+               isolate);
+    {
+      base::ElapsedTimer timer;
+      timer.Start();
+      for (int i = 0; i < iters; i++) {
+        HandleScope scope2(isolate);
+        result =
+            handle(SB::StringAdd(isolate, c00, result, AllocationType::kYoung),
+                   isolate);
+        result =
+            handle(SB::StringAdd(isolate, c01, result, AllocationType::kYoung),
+                   isolate);
+        result =
+            handle(SB::StringAdd(isolate, c02, result, AllocationType::kYoung),
+                   isolate);
+        result =
+            handle(SB::StringAdd(isolate, c03, result, AllocationType::kYoung),
+                   isolate);
+        result =
+            handle(SB::StringAdd(isolate, c04, result, AllocationType::kYoung),
+                   isolate);
+        result = scope2.CloseAndEscape(result);
+      }
+      add_ms += timer.Elapsed().InMillisecondsF();
+      appended_bytes += result->length();
+    }
+
+    isolate->heap()->PreciseCollectAllGarbage(
+        GCFlag::kNoFlags, GarbageCollectionReason::kRuntime);
+    {
+      base::ElapsedTimer timer;
+      timer.Start();
+      Tagged<String> flat =
+          SB::Flatten(isolate, result, AllocationType::kYoung);
+      flatten_ms += timer.Elapsed().InMillisecondsF();
+
+      CHECK_EQ(flat->length(), bytes_per_append * appends_per_iter * iters);
+    }
+  }
+
+  static const int MS_PER_SECOND = 1000;
+  static const int BYTES_PER_MB = 1024 * 1024;
+
+  printf("%9.2f mbps %7.2f ms, ",
+         (static_cast<double>(appended_bytes) * MS_PER_SECOND) /
+             (add_ms * BYTES_PER_MB),
+         add_ms);
+  printf("%9.2f mbps %7.2f ms, ",
+         (static_cast<double>(appended_bytes) * MS_PER_SECOND) /
+             (flatten_ms * BYTES_PER_MB),
+         flatten_ms);
+  printf("%9.2f mbps %7.2f ms\n",
+         (static_cast<double>(appended_bytes) * MS_PER_SECOND) /
+             ((add_ms + flatten_ms) * BYTES_PER_MB),
+         add_ms + flatten_ms);
+
+#endif
+  return ReadOnlyRoots(isolate).undefined_value();
+}
+
+RUNTIME_FUNCTION(Runtime_String_Prepend_OneByte_RealisticLengths) {
+  HandleScope scope(isolate);
+  DCHECK_EQ(args.length(), 2);
+  int part_length = args.smi_value_at(0);
+  int result_length = args.smi_value_at(1);
+
+  printf("String_Prepend_%02d_OneByte_RealisticLengths_%d:   ", part_length,
+         result_length);
+
+  isolate->heap()->PreciseCollectAllGarbage(GCFlag::kNoFlags,
+                                            GarbageCollectionReason::kRuntime);
+  auto c00 = isolate->factory()
+                 ->NewStringFromOneByte(base::VectorOf(
+                     reinterpret_cast<const uint8_t*>(sample_one_byte) +
+                         part_length * 0,
+                     part_length))
+                 .ToHandleChecked();
+  auto c01 = isolate->factory()
+                 ->NewStringFromOneByte(base::VectorOf(
+                     reinterpret_cast<const uint8_t*>(sample_one_byte) +
+                         part_length * 1,
+                     part_length))
+                 .ToHandleChecked();
+  auto c02 = isolate->factory()
+                 ->NewStringFromOneByte(base::VectorOf(
+                     reinterpret_cast<const uint8_t*>(sample_one_byte) +
+                         part_length * 2,
+                     part_length))
+                 .ToHandleChecked();
+  auto c03 = isolate->factory()
+                 ->NewStringFromOneByte(base::VectorOf(
+                     reinterpret_cast<const uint8_t*>(sample_one_byte) +
+                         part_length * 3,
+                     part_length))
+                 .ToHandleChecked();
+  auto c04 = isolate->factory()
+                 ->NewStringFromOneByte(base::VectorOf(
+                     reinterpret_cast<const uint8_t*>(sample_one_byte) +
+                         part_length * 4,
+                     part_length))
+                 .ToHandleChecked();
+
+  const int bytes_per_append = part_length;
+  const int appends_per_iter = 5;
+  const int bytes_to_append = result_length;
+  const int iters = bytes_to_append / (bytes_per_append * appends_per_iter);
+  const int repeats = total_bytes_to_append(result_length) / bytes_to_append;
+
+  double add_ms = 0.;
+  double flatten_ms = 0.;
+  int appended_bytes = 0;
+  for (int j = 0; j < repeats; j++) {
+    isolate->heap()->PreciseCollectAllGarbage(
+        GCFlag::kNoFlags, GarbageCollectionReason::kRuntime);
+    HandleScope scope1(isolate);
+    Handle<String> result = isolate->factory()->empty_string();
+    {
+      base::ElapsedTimer timer;
+      timer.Start();
+      for (int i = 0; i < iters; i++) {
+        HandleScope scope2(isolate);
+        result = isolate->factory()
+                     ->NewConsString(c00, result, AllocationType::kYoung)
+                     .ToHandleChecked();
+        result = isolate->factory()
+                     ->NewConsString(c01, result, AllocationType::kYoung)
+                     .ToHandleChecked();
+        result = isolate->factory()
+                     ->NewConsString(c02, result, AllocationType::kYoung)
+                     .ToHandleChecked();
+        result = isolate->factory()
+                     ->NewConsString(c03, result, AllocationType::kYoung)
+                     .ToHandleChecked();
+        result = isolate->factory()
+                     ->NewConsString(c04, result, AllocationType::kYoung)
+                     .ToHandleChecked();
+        result = scope2.CloseAndEscape(result);
+      }
+      add_ms += timer.Elapsed().InMillisecondsF();
+      appended_bytes += result->length();
+    }
+
+    isolate->heap()->PreciseCollectAllGarbage(
+        GCFlag::kNoFlags, GarbageCollectionReason::kRuntime);
+    {
+      base::ElapsedTimer timer;
+      timer.Start();
+      Handle<String> flat =
+          String::Flatten(isolate, result, AllocationType::kYoung);
+      flatten_ms += timer.Elapsed().InMillisecondsF();
+
+      CHECK_EQ(flat->length(), bytes_per_append * appends_per_iter * iters);
+    }
+  }
+
+  static const int MS_PER_SECOND = 1000;
+  static const int BYTES_PER_MB = 1024 * 1024;
+
+  printf("%9.2f mbps %7.2f ms, ",
+         (static_cast<double>(appended_bytes) * MS_PER_SECOND) /
+             (add_ms * BYTES_PER_MB),
+         add_ms);
+  printf("%9.2f mbps %7.2f ms, ",
+         (static_cast<double>(appended_bytes) * MS_PER_SECOND) /
+             (flatten_ms * BYTES_PER_MB),
+         flatten_ms);
+  printf("%9.2f mbps %7.2f ms\n",
+         (static_cast<double>(appended_bytes) * MS_PER_SECOND) /
+             ((add_ms + flatten_ms) * BYTES_PER_MB),
+         add_ms + flatten_ms);
+
+  return ReadOnlyRoots(isolate).undefined_value();
+}
+
+RUNTIME_FUNCTION(Runtime_NAry_Append_OneByte_RealisticLengths) {
+#if V8_STRING_BUILDER_NARY_BOOL
+  HandleScope scope(isolate);
+  DCHECK_EQ(args.length(), 2);
+  int part_length = args.smi_value_at(0);
+  int result_length = args.smi_value_at(1);
+
+  printf("NAry_Append_%02d_OneByte_RealisticLengths_%d:    ", part_length,
+         result_length);
+
+  isolate->heap()->PreciseCollectAllGarbage(GCFlag::kNoFlags,
+                                            GarbageCollectionReason::kRuntime);
+  auto c00 = isolate->factory()
+                 ->NewStringFromOneByte(base::VectorOf(
+                     reinterpret_cast<const uint8_t*>(sample_one_byte) +
+                         part_length * 0,
+                     part_length))
+                 .ToHandleChecked();
+  auto c01 = isolate->factory()
+                 ->NewStringFromOneByte(base::VectorOf(
+                     reinterpret_cast<const uint8_t*>(sample_one_byte) +
+                         part_length * 1,
+                     part_length))
+                 .ToHandleChecked();
+  auto c02 = isolate->factory()
+                 ->NewStringFromOneByte(base::VectorOf(
+                     reinterpret_cast<const uint8_t*>(sample_one_byte) +
+                         part_length * 2,
+                     part_length))
+                 .ToHandleChecked();
+  auto c03 = isolate->factory()
+                 ->NewStringFromOneByte(base::VectorOf(
+                     reinterpret_cast<const uint8_t*>(sample_one_byte) +
+                         part_length * 3,
+                     part_length))
+                 .ToHandleChecked();
+  auto c04 = isolate->factory()
+                 ->NewStringFromOneByte(base::VectorOf(
+                     reinterpret_cast<const uint8_t*>(sample_one_byte) +
+                         part_length * 4,
+                     part_length))
+                 .ToHandleChecked();
+
+  const int bytes_per_append = part_length;
+  const int appends_per_iter = 5;
+  const int bytes_to_append = result_length;
+  const int iters = bytes_to_append / (bytes_per_append * appends_per_iter);
+  const int repeats = total_bytes_to_append(result_length) / bytes_to_append;
+
+  double add_ms = 0.;
+  double flatten_ms = 0.;
+  int appended_bytes = 0;
+  for (int j = 0; j < repeats; j++) {
+    isolate->heap()->PreciseCollectAllGarbage(
+        GCFlag::kNoFlags, GarbageCollectionReason::kRuntime);
+    HandleScope scope1(isolate);
+    Handle<StringBuilderNary> result =
+        handle(NAry::StringAdd(isolate, isolate->factory()->empty_string(),
+                               isolate->factory()->empty_string(),
+                               AllocationType::kYoung),
+               isolate);
+    {
+      base::ElapsedTimer timer;
+      timer.Start();
+      for (int i = 0; i < iters; i++) {
+        HandleScope scope2(isolate);
+        result = handle(
+            NAry::StringAdd(isolate, result, c00, AllocationType::kYoung),
+            isolate);
+        result = handle(
+            NAry::StringAdd(isolate, result, c01, AllocationType::kYoung),
+            isolate);
+        result = handle(
+            NAry::StringAdd(isolate, result, c02, AllocationType::kYoung),
+            isolate);
+        result = handle(
+            NAry::StringAdd(isolate, result, c03, AllocationType::kYoung),
+            isolate);
+        result = handle(
+            NAry::StringAdd(isolate, result, c04, AllocationType::kYoung),
+            isolate);
+        result = scope2.CloseAndEscape(result);
+      }
+      add_ms += timer.Elapsed().InMillisecondsF();
+      appended_bytes += result->length();
+    }
+
+    isolate->heap()->PreciseCollectAllGarbage(
+        GCFlag::kNoFlags, GarbageCollectionReason::kRuntime);
+    {
+      base::ElapsedTimer timer;
+      timer.Start();
+      Tagged<String> flat =
+          NAry::Flatten(isolate, result, AllocationType::kYoung);
+      flatten_ms += timer.Elapsed().InMillisecondsF();
+
+      CHECK_EQ(flat->length(), bytes_per_append * appends_per_iter * iters);
+    }
+  }
+
+  static const int MS_PER_SECOND = 1000;
+  static const int BYTES_PER_MB = 1024 * 1024;
+
+  printf("%9.2f mbps %7.2f ms, ",
+         (static_cast<double>(appended_bytes) * MS_PER_SECOND) /
+             (add_ms * BYTES_PER_MB),
+         add_ms);
+  printf("%9.2f mbps %7.2f ms, ",
+         (static_cast<double>(appended_bytes) * MS_PER_SECOND) /
+             (flatten_ms * BYTES_PER_MB),
+         flatten_ms);
+  printf("%9.2f mbps %7.2f ms\n",
+         (static_cast<double>(appended_bytes) * MS_PER_SECOND) /
+             ((add_ms + flatten_ms) * BYTES_PER_MB),
+         add_ms + flatten_ms);
+  /*
+  printf("Add: %.2f mbps %.2f ms %d b\n",
+         (static_cast<double>(appended_bytes) * MS_PER_SECOND) /
+             (add_ms * BYTES_PER_MB),
+         add_ms, appended_bytes);
+  printf("Flatten: %.2f mbps %.2f ms %d b\n",
+         (static_cast<double>(appended_bytes) * MS_PER_SECOND) /
+             (flatten_ms * BYTES_PER_MB),
+         flatten_ms, appended_bytes);
+  printf("Total: %.2f mbps\n",
+         (static_cast<double>(appended_bytes) * MS_PER_SECOND) /
+             ((add_ms + flatten_ms) * BYTES_PER_MB));
+  */
+
+#endif
+  return ReadOnlyRoots(isolate).undefined_value();
+}
+
+RUNTIME_FUNCTION(Runtime_SBuffer_Append_OneByte_RealisticLengths) {
+#if V8_STRING_BUILDER_BUFFER_BOOL
+  HandleScope scope(isolate);
+  DCHECK_EQ(args.length(), 2);
+  int part_length = args.smi_value_at(0);
+  int result_length = args.smi_value_at(1);
+
+  printf("SBuffer_Append_%02d_OneByte_RealisticLengths_%d: ", part_length,
+         result_length);
+
+  isolate->heap()->PreciseCollectAllGarbage(GCFlag::kNoFlags,
+                                            GarbageCollectionReason::kRuntime);
+  auto c00 = isolate->factory()
+                 ->NewStringFromOneByte(base::VectorOf(
+                     reinterpret_cast<const uint8_t*>(sample_one_byte) +
+                         part_length * 0,
+                     part_length))
+                 .ToHandleChecked();
+  auto c01 = isolate->factory()
+                 ->NewStringFromOneByte(base::VectorOf(
+                     reinterpret_cast<const uint8_t*>(sample_one_byte) +
+                         part_length * 1,
+                     part_length))
+                 .ToHandleChecked();
+  auto c02 = isolate->factory()
+                 ->NewStringFromOneByte(base::VectorOf(
+                     reinterpret_cast<const uint8_t*>(sample_one_byte) +
+                         part_length * 2,
+                     part_length))
+                 .ToHandleChecked();
+  auto c03 = isolate->factory()
+                 ->NewStringFromOneByte(base::VectorOf(
+                     reinterpret_cast<const uint8_t*>(sample_one_byte) +
+                         part_length * 3,
+                     part_length))
+                 .ToHandleChecked();
+  auto c04 = isolate->factory()
+                 ->NewStringFromOneByte(base::VectorOf(
+                     reinterpret_cast<const uint8_t*>(sample_one_byte) +
+                         part_length * 4,
+                     part_length))
+                 .ToHandleChecked();
+
+  const int bytes_per_append = part_length;
+  const int appends_per_iter = 5;
+  const int bytes_to_append = result_length;
+  const int iters = bytes_to_append / (bytes_per_append * appends_per_iter);
+  const int repeats = total_bytes_to_append(result_length) / bytes_to_append;
+
+  double add_ms = 0.;
+  double flatten_ms = 0.;
+  int appended_bytes = 0;
+  for (int j = 0; j < repeats; j++) {
+    isolate->heap()->PreciseCollectAllGarbage(
+        GCFlag::kNoFlags, GarbageCollectionReason::kRuntime);
+    HandleScope scope1(isolate);
+    Handle<StringBuilderBuffer> result =
+        handle(SB::StringAdd(isolate, isolate->factory()->empty_string(),
+                             isolate->factory()->empty_string(),
+                             AllocationType::kYoung),
+               isolate);
+    {
+      base::ElapsedTimer timer;
+      timer.Start();
+      for (int i = 0; i < iters; i++) {
+        HandleScope scope2(isolate);
+        result =
+            handle(SB::StringAdd(isolate, result, c00, AllocationType::kYoung),
+                   isolate);
+        result =
+            handle(SB::StringAdd(isolate, result, c01, AllocationType::kYoung),
+                   isolate);
+        result =
+            handle(SB::StringAdd(isolate, result, c02, AllocationType::kYoung),
+                   isolate);
+        result =
+            handle(SB::StringAdd(isolate, result, c03, AllocationType::kYoung),
+                   isolate);
+        result =
+            handle(SB::StringAdd(isolate, result, c04, AllocationType::kYoung),
+                   isolate);
+        result = scope2.CloseAndEscape(result);
+      }
+      add_ms += timer.Elapsed().InMillisecondsF();
+      appended_bytes += result->length();
+    }
+
+    isolate->heap()->PreciseCollectAllGarbage(
+        GCFlag::kNoFlags, GarbageCollectionReason::kRuntime);
+    {
+      base::ElapsedTimer timer;
+      timer.Start();
+      Tagged<String> flat =
+          SB::Flatten(isolate, result, AllocationType::kYoung);
+      flatten_ms += timer.Elapsed().InMillisecondsF();
+
+      CHECK_EQ(flat->length(), bytes_per_append * appends_per_iter * iters);
+    }
+  }
+
+  static const int MS_PER_SECOND = 1000;
+  static const int BYTES_PER_MB = 1024 * 1024;
+
+  printf("%9.2f mbps %7.2f ms, ",
+         (static_cast<double>(appended_bytes) * MS_PER_SECOND) /
+             (add_ms * BYTES_PER_MB),
+         add_ms);
+  printf("%9.2f mbps %7.2f ms, ",
+         (static_cast<double>(appended_bytes) * MS_PER_SECOND) /
+             (flatten_ms * BYTES_PER_MB),
+         flatten_ms);
+  printf("%9.2f mbps %7.2f ms\n",
+         (static_cast<double>(appended_bytes) * MS_PER_SECOND) /
+             ((add_ms + flatten_ms) * BYTES_PER_MB),
+         add_ms + flatten_ms);
+  /*
+  printf("Add: %.2f mbps %.2f ms %d b\n",
+         (static_cast<double>(appended_bytes) * MS_PER_SECOND) /
+             (add_ms * BYTES_PER_MB),
+         add_ms, appended_bytes);
+  printf("Flatten: %.2f mbps %.2f ms %d b\n",
+         (static_cast<double>(appended_bytes) * MS_PER_SECOND) /
+             (flatten_ms * BYTES_PER_MB),
+         flatten_ms, appended_bytes);
+  printf("Total: %.2f mbps\n",
+         (static_cast<double>(appended_bytes) * MS_PER_SECOND) /
+             ((add_ms + flatten_ms) * BYTES_PER_MB));
+  */
+
+#endif
+  return ReadOnlyRoots(isolate).undefined_value();
+}
+
+RUNTIME_FUNCTION(Runtime_String_Append_OneByte_RealisticLengths) {
+  HandleScope scope(isolate);
+  DCHECK_EQ(args.length(), 2);
+  int part_length = args.smi_value_at(0);
+  int result_length = args.smi_value_at(1);
+
+  printf("String_Append_%02d_OneByte_RealisticLengths_%d:   ", part_length,
+         result_length);
+
+  isolate->heap()->PreciseCollectAllGarbage(GCFlag::kNoFlags,
+                                            GarbageCollectionReason::kRuntime);
+  auto c00 = isolate->factory()
+                 ->NewStringFromOneByte(base::VectorOf(
+                     reinterpret_cast<const uint8_t*>(sample_one_byte) +
+                         part_length * 0,
+                     part_length))
+                 .ToHandleChecked();
+  auto c01 = isolate->factory()
+                 ->NewStringFromOneByte(base::VectorOf(
+                     reinterpret_cast<const uint8_t*>(sample_one_byte) +
+                         part_length * 1,
+                     part_length))
+                 .ToHandleChecked();
+  auto c02 = isolate->factory()
+                 ->NewStringFromOneByte(base::VectorOf(
+                     reinterpret_cast<const uint8_t*>(sample_one_byte) +
+                         part_length * 2,
+                     part_length))
+                 .ToHandleChecked();
+  auto c03 = isolate->factory()
+                 ->NewStringFromOneByte(base::VectorOf(
+                     reinterpret_cast<const uint8_t*>(sample_one_byte) +
+                         part_length * 3,
+                     part_length))
+                 .ToHandleChecked();
+  auto c04 = isolate->factory()
+                 ->NewStringFromOneByte(base::VectorOf(
+                     reinterpret_cast<const uint8_t*>(sample_one_byte) +
+                         part_length * 4,
+                     part_length))
+                 .ToHandleChecked();
+
+  const int bytes_per_append = part_length;
+  const int appends_per_iter = 5;
+  const int bytes_to_append = result_length;
+  const int iters = bytes_to_append / (bytes_per_append * appends_per_iter);
+  const int repeats = total_bytes_to_append(result_length) / bytes_to_append;
+
+  double add_ms = 0.;
+  double flatten_ms = 0.;
+  int appended_bytes = 0;
+  for (int j = 0; j < repeats; j++) {
+    isolate->heap()->PreciseCollectAllGarbage(
+        GCFlag::kNoFlags, GarbageCollectionReason::kRuntime);
+    HandleScope scope1(isolate);
+    Handle<String> result = isolate->factory()->empty_string();
+    {
+      base::ElapsedTimer timer;
+      timer.Start();
+      for (int i = 0; i < iters; i++) {
+        HandleScope scope2(isolate);
+        result = isolate->factory()
+                     ->NewConsString(result, c00, AllocationType::kYoung)
+                     .ToHandleChecked();
+        result = isolate->factory()
+                     ->NewConsString(result, c01, AllocationType::kYoung)
+                     .ToHandleChecked();
+        result = isolate->factory()
+                     ->NewConsString(result, c02, AllocationType::kYoung)
+                     .ToHandleChecked();
+        result = isolate->factory()
+                     ->NewConsString(result, c03, AllocationType::kYoung)
+                     .ToHandleChecked();
+        result = isolate->factory()
+                     ->NewConsString(result, c04, AllocationType::kYoung)
+                     .ToHandleChecked();
+        result = scope2.CloseAndEscape(result);
+      }
+      add_ms += timer.Elapsed().InMillisecondsF();
+      appended_bytes += result->length();
+    }
+
+    isolate->heap()->PreciseCollectAllGarbage(
+        GCFlag::kNoFlags, GarbageCollectionReason::kRuntime);
+    {
+      base::ElapsedTimer timer;
+      timer.Start();
+      Handle<String> flat =
+          String::Flatten(isolate, result, AllocationType::kYoung);
+      flatten_ms += timer.Elapsed().InMillisecondsF();
+
+      CHECK_EQ(flat->length(), bytes_per_append * appends_per_iter * iters);
+    }
+  }
+
+  static const int MS_PER_SECOND = 1000;
+  static const int BYTES_PER_MB = 1024 * 1024;
+
+  printf("%9.2f mbps %7.2f ms, ",
+         (static_cast<double>(appended_bytes) * MS_PER_SECOND) /
+             (add_ms * BYTES_PER_MB),
+         add_ms);
+  printf("%9.2f mbps %7.2f ms, ",
+         (static_cast<double>(appended_bytes) * MS_PER_SECOND) /
+             (flatten_ms * BYTES_PER_MB),
+         flatten_ms);
+  printf("%9.2f mbps %7.2f ms\n",
+         (static_cast<double>(appended_bytes) * MS_PER_SECOND) /
+             ((add_ms + flatten_ms) * BYTES_PER_MB),
+         add_ms + flatten_ms);
+  /*
+  printf("Add: %.2f mbps %.2f ms %d b\n",
+         (static_cast<double>(appended_bytes) * MS_PER_SECOND) /
+             (add_ms * BYTES_PER_MB),
+         add_ms, appended_bytes);
+  printf("Flatten: %.2f mbps %.2f ms %d b\n",
+         (static_cast<double>(appended_bytes) * MS_PER_SECOND) /
+             (flatten_ms * BYTES_PER_MB),
+         flatten_ms, appended_bytes);
+  printf("Total: %.2f mbps\n",
+         (static_cast<double>(appended_bytes) * MS_PER_SECOND) /
+             ((add_ms + flatten_ms) * BYTES_PER_MB));
+  */
+
+  return ReadOnlyRoots(isolate).undefined_value();
+}
 
 namespace {
 // This function is mostly used instead of (D)CHECKs for functions exposed to
@@ -156,10 +931,18 @@ RUNTIME_FUNCTION(Runtime_ConstructConsString) {
   DirectHandle<String> left = args.at<String>(0);
   DirectHandle<String> right = args.at<String>(1);
 
+#if V8_STRING_BUILDER_NARY_BOOL
+  return NAry::StringAdd(isolate, handle(*left, isolate),
+                         handle(*right, isolate), AllocationType::kYoung);
+#elif V8_STRING_BUILDER_BUFFER_BOOL
+  return SB::StringAdd(isolate, handle(*left, isolate), handle(*right, isolate),
+                       AllocationType::kYoung);
+#else
   const bool is_one_byte =
       left->IsOneByteRepresentation() && right->IsOneByteRepresentation();
   const int length = left->length() + right->length();
   return *isolate->factory()->NewConsString(left, right, length, is_one_byte);
+#endif
 }
 
 RUNTIME_FUNCTION(Runtime_ConstructSlicedString) {
@@ -194,6 +977,25 @@ RUNTIME_FUNCTION(Runtime_ConstructThinString) {
   // This isn't exposed to fuzzers so doesn't need to handle invalid arguments.
   DCHECK_EQ(args.length(), 1);
   Handle<String> string = args.at<String>(0);
+#if V8_STRING_BUILDER_NARY_BOOL
+  if (!IsStringBuilderNary(*string)) {
+    string = handle(
+        NAry::StringAdd(isolate, isolate->factory()->empty_string(), string,
+                        // Pretenure to ensure it stays thin.
+                        AllocationType::kOld),
+        isolate);
+  }
+  CHECK(IsStringBuilderNary(*string));
+#elif V8_STRING_BUILDER_BUFFER_BOOL
+  if (!IsStringBuilderBuffer(*string)) {
+    string = handle(
+        SB::StringAdd(isolate, isolate->factory()->empty_string(), string,
+                      // Pretenure to ensure it stays thin.
+                      AllocationType::kOld),
+        isolate);
+  }
+  CHECK(IsStringBuilderBuffer(*string));
+#else
   if (!IsConsString(*string)) {
     string = isolate->factory()->NewConsString(
         isolate->factory()->empty_string(), string, string->length(),
@@ -202,6 +1004,7 @@ RUNTIME_FUNCTION(Runtime_ConstructThinString) {
         AllocationType::kOld);
   }
   CHECK(IsConsString(*string));
+#endif
   DirectHandle<String> internalized =
       isolate->factory()->InternalizeString(string);
   CHECK_NE(*internalized, *string);

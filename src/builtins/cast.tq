@@ -745,6 +745,24 @@ Cast<ThinString>(o: String): ThinString labels CastError {
   return %RawDownCast<ThinString>(o);
 }
 
+Cast<StringBuilderBuffer>(o: String): StringBuilderBuffer labels CastError {
+  const instanceType = o.StringInstanceType();
+  if ((instanceType & kIsStringBuilderBufferMask) !=
+      kIsStringBuilderBufferTag) {
+    goto CastError;
+  }
+  return %RawDownCast<StringBuilderBuffer>(o);
+}
+
+Cast<StringBuilderNary>(o: String): StringBuilderNary labels CastError {
+  const instanceType = o.StringInstanceType();
+  if (instanceType.representation !=
+      StringRepresentationTag::kStringBuilderNaryTag) {
+    goto CastError;
+  }
+  return %RawDownCast<StringBuilderNary>(o);
+}
+
 Cast<ConsString>(o: HeapObject): ConsString labels CastError {
   return Cast<ConsString>(Cast<String>(o) otherwise CastError)
       otherwise CastError;

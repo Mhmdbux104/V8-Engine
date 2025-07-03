@@ -1000,7 +1000,7 @@ class Internals {
   V(TrueValue, 0x71)                      \
   V(FalseValue, 0x55)                     \
   V(EmptyString, 0x49)                    \
-  V(TheHoleValue, 0x7d9)
+  V(TheHoleValue, 0x8c9)
 
   using Tagged_t = uint32_t;
   struct StaticReadOnlyRoot {
@@ -1010,7 +1010,7 @@ class Internals {
 
     // Use 0 for kStringMapLowerBound since string maps are the first maps.
     static constexpr Tagged_t kStringMapLowerBound = 0;
-    static constexpr Tagged_t kStringMapUpperBound = 0x425;
+    static constexpr Tagged_t kStringMapUpperBound = 0x515;
 
 #define PLUSONE(...) +1
     static constexpr size_t kNumberOfExportedStaticRoots =

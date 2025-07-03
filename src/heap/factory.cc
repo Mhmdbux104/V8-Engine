@@ -1134,7 +1134,9 @@ Handle<String> Factory::NewProperSubString(DirectHandle<String> str,
     str = direct_handle(thin->actual(), isolate());
   }
 
-  DCHECK(IsSeqString(*str) || IsExternalString(*str));
+  DCHECK(StringShape{*str}.IsDirect());
+  DCHECK(IsSeqString(*str) || IsExternalString(*str) ||
+         IsStringBuilderBuffer(*str));
   DirectHandle<Map> map = str->IsOneByteRepresentation()
                               ? sliced_one_byte_string_map()
                               : sliced_two_byte_string_map();

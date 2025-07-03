@@ -509,6 +509,7 @@ constexpr bool CanTriggerGC(T... properties) {
   F(GetSubstitution, 5, 1)                           \
   F(InternalizeString, 1, 1)                         \
   F(StringAdd, 2, 1)                                 \
+  F(StringAdd_MutateInputStringBuilder, 2, 1)        \
   F(StringAdd_LhsIsStringConstant_Internalize, 4, 1) \
   F(StringAdd_RhsIsStringConstant_Internalize, 4, 1) \
   F(StringBuilderConcat, 3, 1)                       \
@@ -671,6 +672,12 @@ constexpr bool CanTriggerGC(T... properties) {
   F(TurbofanStaticAssert, 1, 1)                                          \
   F(TypedArraySpeciesProtector, 0, 1)                                    \
   F(WaitForBackgroundOptimization, 0, 1)                                 \
+  F(SBuffer_Prepend_OneByte_RealisticLengths, 2, 1)                      \
+  F(NAry_Prepend_OneByte_RealisticLengths, 2, 1)                         \
+  F(String_Prepend_OneByte_RealisticLengths, 2, 1)                       \
+  F(SBuffer_Append_OneByte_RealisticLengths, 2, 1)                       \
+  F(NAry_Append_OneByte_RealisticLengths, 2, 1)                          \
+  F(String_Append_OneByte_RealisticLengths, 2, 1)                        \
   I(DeoptimizeNow, 0, 1)                                                 \
   F(LeakHole, 0, 1)
 

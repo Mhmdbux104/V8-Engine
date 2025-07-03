@@ -1445,6 +1445,8 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
   // Load value field of a JSPrimitiveWrapper object.
   TNode<Object> LoadJSPrimitiveWrapperValue(TNode<JSPrimitiveWrapper> object);
 
+  TNode<String> StringSlowFlatten(TNode<StringBuilderBuffer> builder);
+
   // Figures out whether the value of maybe_object is:
   // - a SMI (jump to "if_smi", "extracted" will be the SMI value)
   // - a cleared weak reference (jump to "if_cleared", "extracted" will be
@@ -2773,7 +2775,25 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
   TNode<BoolT> TaggedIsCallable(TNode<Object> object);
   TNode<BoolT> IsCode(TNode<HeapObject> object);
   TNode<BoolT> TaggedIsCode(TNode<Object> object);
+  TNode<BoolT> IsThinStringInstanceType(TNode<Int32T> instance_type);
   TNode<BoolT> IsConsStringInstanceType(TNode<Int32T> instance_type);
+
+  TNode<BoolT> IsStringBuilderBufferMap(TNode<Map> map);
+  TNode<BoolT> IsStringBuilderBufferDirectMap(TNode<Map> map);
+  TNode<BoolT> IsStringBuilderBufferDirectOneByteMap(TNode<Map> map);
+  TNode<BoolT> IsStringBuilderBufferDirectTwoByteMap(TNode<Map> map);
+  TNode<BoolT> IsStringBuilderBufferIndirectMap(TNode<Map> map);
+  TNode<BoolT> IsStringBuilderBufferInstanceType(TNode<Int32T> instance_type);
+  TNode<BoolT> IsStringBuilderBufferDirectInstanceType(
+      TNode<Int32T> instance_type);
+  TNode<BoolT> IsStringBuilderBufferDirectOneByteInstanceType(
+      TNode<Int32T> instance_type);
+  TNode<BoolT> IsStringBuilderBufferDirectTwoByteInstanceType(
+      TNode<Int32T> instance_type);
+  TNode<BoolT> IsStringBuilderBufferIndirectInstanceType(
+      TNode<Int32T> instance_type);
+
+  TNode<BoolT> IsStringBuilderNaryInstanceType(TNode<Int32T> instance_type);
   TNode<BoolT> IsConstructorMap(TNode<Map> map);
   TNode<BoolT> IsConstructor(TNode<HeapObject> object);
   TNode<BoolT> IsDeprecatedMap(TNode<Map> map);
@@ -3044,6 +3064,18 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
   TNode<String> StringFromSingleCharCode(TNode<Int32T> code);
   // Return the one byte single character string with only {code}.
   TNode<String> StringFromSingleOneByteCharCode(TNode<Uint8T> code);
+
+  template <class To, class From>
+  TNode<To> Convert(TNode<From> from);
+
+  template <>
+  TNode<Uint32T> Convert(TNode<IntPtrT> from) {
+    return Unsigned(TruncateIntPtrToInt32(from));
+  }
+  template <>
+  TNode<Smi> Convert(TNode<Uint32T> from) {
+    return SmiFromUint32(from);
+  }
 
   // Type conversion helpers.
   enum class BigIntHandling { kConvertToNumber, kThrow };
@@ -4347,6 +4379,19 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
   void PrintToStream(const char* prefix, TNode<Uint32T> value, int stream);
   void PrintToStream(const char* prefix, TNode<UintPtrT> value, int stream);
   void PrintToStream(const char* prefix, TNode<Float64T> value, int stream);
+
+  template <class... TArgs>
+  void PrintIfFlag(ExternalReference address_of_flag, TArgs... args) {
+    // The flag check has real costs, so only do something in debug mode.
+#ifdef DEBUG
+    Label out(this);
+    auto flag_value = LoadRuntimeFlag(address_of_flag);
+    GotoIfNot(flag_value, &out);
+    Print(args...);
+    Goto(&out);
+    BIND(&out);
+#endif  // DEBUG
+  }
 
   template <class... TArgs>
   TNode<HeapObject> MakeTypeError(MessageTemplate message,

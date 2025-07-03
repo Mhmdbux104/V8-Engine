@@ -27,6 +27,8 @@
 #include "src/objects/shared-function-info-inl.h"
 #include "src/objects/shared-function-info.h"
 #include "src/objects/source-text-module.h"
+#include "src/objects/string-builder-buffer.h"
+#include "src/objects/string-builder-nary.h"
 #include "src/objects/string-inl.h"
 #include "src/objects/string.h"
 #include "src/objects/swiss-name-dictionary-inl.h"
@@ -874,16 +876,16 @@ template <template <typename> typename HandleType>
 HandleType<String>::MaybeType FactoryBase<Impl>::NewConsString(
     HandleType<String> left, HandleType<String> right,
     AllocationType allocation) {
-  if (IsThinString(*left)) {
+  if (V8_UNLIKELY(IsThinString(*left))) {
     left = HandleType<String>(Cast<ThinString>(*left)->actual(), isolate());
   }
-  if (IsThinString(*right)) {
+  if (V8_UNLIKELY(IsThinString(*right))) {
     right = HandleType<String>(Cast<ThinString>(*right)->actual(), isolate());
   }
   uint32_t left_length = left->length();
-  if (left_length == 0) return right;
+  if (V8_UNLIKELY(left_length == 0)) return right;
   uint32_t right_length = right->length();
-  if (right_length == 0) return left;
+  if (V8_UNLIKELY(right_length == 0)) return left;
 
   uint32_t length = left_length + right_length;
 
@@ -895,7 +897,7 @@ HandleType<String>::MaybeType FactoryBase<Impl>::NewConsString(
 
   // Make sure that an out of memory exception is thrown if the length
   // of the new cons string is too large.
-  if (length > String::kMaxLength || length < 0) {
+  if (V8_UNLIKELY(length > String::kMaxLength || length < 0)) {
     THROW_NEW_ERROR(isolate(), NewInvalidStringLengthError());
   }
 
@@ -944,7 +946,130 @@ HandleType<String>::MaybeType FactoryBase<Impl>::NewConsString(
     return result;
   }
 
+#if V8_STRING_BUILDER_NARY
+  auto encoding =
+      is_one_byte ? StringBuilderNary::kOneByte : StringBuilderNary::kTwoByte;
+  HandleType<String> result(
+      StringBuilderNary::Concat(isolate(), handle(*left, isolate()),
+                                handle(*right, isolate()), length, encoding,
+                                allocation),
+      isolate());
+  return result;
+#elif V8_STRING_BUILDER_BUFFER
+  auto i = isolate();
+  auto encoding = is_one_byte ? StringBuilderBuffer::kOneByte
+                              : StringBuilderBuffer::kTwoByte;
+  auto l = handle(*left, i);
+  auto r = handle(*right, i);
+  auto result =
+      StringBuilderBuffer::Concat(i, l, r, length, encoding, allocation);
+  return HandleType<String>{result, i};
+#else
   return NewConsString(left, right, length, is_one_byte, allocation);
+#endif
+}
+
+template <typename Impl>
+template <template <typename> typename HandleType>
+  requires(std::is_convertible_v<HandleType<String>, DirectHandle<String>>)
+HandleType<String>::MaybeType
+FactoryBase<Impl>::NewConsString_MutateInputStringBuilder(
+    HandleType<String> left, HandleType<String> right,
+    AllocationType allocation) {
+  if (V8_UNLIKELY(IsThinString(*left))) {
+    left = HandleType<String>(Cast<ThinString>(*left)->actual(), isolate());
+  }
+  if (V8_UNLIKELY(IsThinString(*right))) {
+    right = HandleType<String>(Cast<ThinString>(*right)->actual(), isolate());
+  }
+  uint32_t left_length = left->length();
+  if (V8_UNLIKELY(left_length == 0)) return right;
+  uint32_t right_length = right->length();
+  if (V8_UNLIKELY(right_length == 0)) return left;
+
+  uint32_t length = left_length + right_length;
+
+  if (length == 2) {
+    uint16_t c1 = left->Get(0, isolate());
+    uint16_t c2 = right->Get(0, isolate());
+    return MakeOrFindTwoCharacterString(c1, c2);
+  }
+
+  // Make sure that an out of memory exception is thrown if the length
+  // of the new cons string is too large.
+  if (V8_UNLIKELY(length > String::kMaxLength || length < 0)) {
+    THROW_NEW_ERROR(isolate(), NewInvalidStringLengthError());
+  }
+
+  bool left_is_one_byte = left->IsOneByteRepresentation();
+  bool right_is_one_byte = right->IsOneByteRepresentation();
+  bool is_one_byte = left_is_one_byte && right_is_one_byte;
+
+  // If the resulting string is small make a flat string.
+  if (length < ConsString::kMinLength) {
+    // Note that neither of the two inputs can be a slice because:
+    static_assert(ConsString::kMinLength <= SlicedString::kMinLength);
+    DCHECK(left->IsFlat());
+    DCHECK(right->IsFlat());
+
+    static_assert(ConsString::kMinLength <= String::kMaxLength);
+    if (is_one_byte) {
+      HandleType<SeqOneByteString> result =
+          NewRawOneByteString(length, allocation).ToHandleChecked();
+      DisallowGarbageCollection no_gc;
+      SharedStringAccessGuardIfNeeded access_guard(isolate());
+      uint8_t* dest = result->GetChars(no_gc, access_guard);
+      // Copy left part.
+      {
+        const uint8_t* src =
+            left->template GetDirectStringChars<uint8_t>(no_gc, access_guard);
+        CopyChars(dest, src, left_length);
+      }
+      // Copy right part.
+      {
+        const uint8_t* src =
+            right->template GetDirectStringChars<uint8_t>(no_gc, access_guard);
+        CopyChars(dest + left_length, src, right_length);
+      }
+      return result;
+    }
+
+    HandleType<SeqTwoByteString> result =
+        NewRawTwoByteString(length, allocation).ToHandleChecked();
+
+    DisallowGarbageCollection no_gc;
+    SharedStringAccessGuardIfNeeded access_guard(isolate());
+    base::uc16* sink = result->GetChars(no_gc, access_guard);
+    String::WriteToFlat(*left, sink, 0, left->length(), access_guard);
+    String::WriteToFlat(*right, sink + left->length(), 0, right->length(),
+                        access_guard);
+    return result;
+  }
+
+#if V8_STRING_BUILDER_NARY
+  auto encoding =
+      is_one_byte ? StringBuilderNary::kOneByte : StringBuilderNary::kTwoByte;
+  HandleType<String> result(
+      StringBuilderNary::Concat(isolate(), handle(*left, isolate()),
+                                handle(*right, isolate()), length, encoding,
+                                allocation,
+                                StringBuilderNary::kMutateInputStringBuilder),
+      isolate());
+  return result;
+#elif V8_STRING_BUILDER_BUFFER
+  // TODO: LocalIsolate*
+  auto* i = reinterpret_cast<Isolate*>(isolate());
+  auto encoding = is_one_byte ? StringBuilderBuffer::kOneByte
+                              : StringBuilderBuffer::kTwoByte;
+  HandleType<String> result(
+      StringBuilderBuffer::Concat(i, handle(*left, isolate()),
+                                  handle(*right, isolate()), length, encoding,
+                                  allocation),
+      isolate());
+  return result;
+#else
+  return NewConsString(left, right, length, is_one_byte, allocation);
+#endif
 }
 
 template <typename Impl>
@@ -952,6 +1077,11 @@ Handle<String> FactoryBase<Impl>::NewConsString(DirectHandle<String> left,
                                                 DirectHandle<String> right,
                                                 int length, bool one_byte,
                                                 AllocationType allocation) {
+#if V8_STRING_BUILDER_NARY
+  UNREACHABLE();
+#elif V8_STRING_BUILDER_BUFFER
+  UNREACHABLE();
+#else
   DCHECK(!IsThinString(*left));
   DCHECK(!IsThinString(*right));
   DCHECK_GE(length, ConsString::kMinLength);
@@ -970,6 +1100,7 @@ Handle<String> FactoryBase<Impl>::NewConsString(DirectHandle<String> left,
   result->set_first(*left, mode);
   result->set_second(*right, mode);
   return handle(result, isolate());
+#endif
 }
 
 template <typename Impl>
@@ -1473,6 +1604,23 @@ template V8_EXPORT_PRIVATE MaybeDirectHandle<String>
 FactoryBase<LocalFactory>::NewConsString(DirectHandle<String> left,
                                          DirectHandle<String> right,
                                          AllocationType allocation);
+
+template V8_EXPORT_PRIVATE MaybeIndirectHandle<String>
+FactoryBase<Factory>::NewConsString_MutateInputStringBuilder(
+    IndirectHandle<String> left, IndirectHandle<String> right,
+    AllocationType allocation);
+template V8_EXPORT_PRIVATE MaybeDirectHandle<String>
+FactoryBase<Factory>::NewConsString_MutateInputStringBuilder(
+    DirectHandle<String> left, DirectHandle<String> right,
+    AllocationType allocation);
+template V8_EXPORT_PRIVATE MaybeIndirectHandle<String>
+FactoryBase<LocalFactory>::NewConsString_MutateInputStringBuilder(
+    IndirectHandle<String> left, IndirectHandle<String> right,
+    AllocationType allocation);
+template V8_EXPORT_PRIVATE MaybeDirectHandle<String>
+FactoryBase<LocalFactory>::NewConsString_MutateInputStringBuilder(
+    DirectHandle<String> left, DirectHandle<String> right,
+    AllocationType allocation);
 
 }  // namespace internal
 }  // namespace v8

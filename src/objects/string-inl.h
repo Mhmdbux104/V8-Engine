@@ -27,6 +27,8 @@
 #include "src/objects/name-inl.h"
 #include "src/objects/objects-body-descriptors.h"
 #include "src/objects/smi-inl.h"
+#include "src/objects/string-builder-buffer-inl.h"
+#include "src/objects/string-builder-nary-inl.h"
 #include "src/objects/string-table-inl.h"
 #include "src/roots/roots.h"
 #include "src/roots/static-roots.h"
@@ -190,6 +192,22 @@ bool StringShape::IsThin() const {
   return InstanceTypeChecker::IsThinString(map_or_type());
 }
 
+bool StringShape::IsStringBuilderNary() const {
+  return InstanceTypeChecker::IsStringBuilderNary(map_or_type());
+}
+
+bool StringShape::IsStringBuilderBuffer() const {
+  return InstanceTypeChecker::IsStringBuilderBuffer(map_or_type());
+}
+
+bool StringShape::IsStringBuilderBufferDirect() const {
+  return InstanceTypeChecker::IsStringBuilderBufferDirect(map_or_type());
+}
+
+bool StringShape::IsStringBuilderBufferIndirect() const {
+  return InstanceTypeChecker::IsStringBuilderBufferIndirect(map_or_type());
+}
+
 bool StringShape::IsSliced() const {
   return InstanceTypeChecker::IsSlicedString(map_or_type());
 }
@@ -332,7 +350,15 @@ auto StringShape::DispatchToSpecificType(Tagged<String> string,
       decltype(dispatcher(Tagged<ExternalTwoByteString>{})),
       decltype(dispatcher(Tagged<ThinString>{})),
       decltype(dispatcher(Tagged<ConsString>{})),
+#if V8_STRING_BUILDER_NARY_BOOL
+      decltype(dispatcher(Tagged<SlicedString>{})),
+      decltype(dispatcher(Tagged<StringBuilderNary>{}))>::type;
+#elif V8_STRING_BUILDER_BUFFER_BOOL
+      decltype(dispatcher(Tagged<SlicedString>{})),
+      decltype(dispatcher(Tagged<StringBuilderBuffer>{}))>::type;
+#else
       decltype(dispatcher(Tagged<SlicedString>{}))>::type;
+#endif
 
   // The following code inlines the dispatcher calls with V8_INLINE_STATEMENT.
   // This is so that this behaves, as far as the caller is concerned, like an
@@ -370,8 +396,23 @@ auto StringShape::DispatchToSpecificType(Tagged<String> string,
           dispatcher(UncheckedCast<ExternalTwoByteString>(string)));
     }
   }
+
+#if V8_STRING_BUILDER_BUFFER_BOOL
   static_assert(StringTypeRange::kExternalString.second + Map::kSize ==
+                StringTypeRange::kStringBuilderBuffer.first);
+  if (map <= StringTypeRange::kStringBuilderBuffer.second) {
+    V8_INLINE_STATEMENT return static_cast<TReturn>(
+        dispatcher(UncheckedCast<StringBuilderBuffer>(string)));
+  }
+
+  static_assert(StringTypeRange::kStringBuilderBuffer.second + Map::kSize ==
                 StringTypeRange::kConsString.first);
+#else
+  static_assert(StringTypeRange::kExternalString.second + Map::kSize ==
+                StringTypeRange::kStringBuilderBuffer.first);
+  static_assert(StringTypeRange::kStringBuilderBuffer.second + Map::kSize ==
+                StringTypeRange::kConsString.first);
+#endif
   if (map <= StringTypeRange::kConsString.second) {
     V8_INLINE_STATEMENT return static_cast<TReturn>(
         dispatcher(UncheckedCast<ConsString>(string)));
@@ -390,6 +431,17 @@ auto StringShape::DispatchToSpecificType(Tagged<String> string,
     V8_INLINE_STATEMENT return static_cast<TReturn>(
         dispatcher(UncheckedCast<ThinString>(string)));
   }
+
+  static_assert(StringTypeRange::kThinString.second + Map::kSize ==
+                StringTypeRange::kStringBuilderNary.first);
+  static_assert(StringTypeRange::kStringBuilderNary.second ==
+                InstanceTypeChecker::kStringMapUpperBound);
+#if V8_STRING_BUILDER_NARY_BOOL
+  if (map <= StringTypeRange::kStringBuilderNary.second) {
+    V8_INLINE_STATEMENT return static_cast<TReturn>(
+        dispatcher(UncheckedCast<StringBuilderNary>(string)));
+  }
+#endif
 
   [[unlikely]] if (!TryReportUnreachable(string, map_)) {
     return static_cast<TReturn>(dispatcher(
@@ -422,6 +474,20 @@ auto StringShape::DispatchToSpecificType(Tagged<String> string,
     case kThinStringTag | kTwoByteStringTag:
       V8_INLINE_STATEMENT return static_cast<TReturn>(
           dispatcher(UncheckedCast<ThinString>(string)));
+#if V8_STRING_BUILDER_NARY_BOOL
+    case kStringBuilderNaryTag | kOneByteStringTag:
+    case kStringBuilderNaryTag | kTwoByteStringTag:
+      V8_INLINE_STATEMENT return static_cast<TReturn>(
+          dispatcher(UncheckedCast<StringBuilderNary>(string)));
+#elif V8_STRING_BUILDER_BUFFER_BOOL
+    case kStringBuilderBufferDirectTag | kOneByteStringTag:
+    case kStringBuilderBufferDirectTag | kTwoByteStringTag:
+    case kStringBuilderBufferIndirectTag | kOneByteStringTag:
+    case kStringBuilderBufferIndirectTag | kTwoByteStringTag:
+      // TODO: Consider two cases for direct/indirect here as well.
+      V8_INLINE_STATEMENT return static_cast<TReturn>(
+          dispatcher(UncheckedCast<StringBuilderBuffer>(string)));
+#endif
     default:
       UNREACHABLE();
   }
@@ -521,7 +587,8 @@ bool String::IsTwoByteRepresentation() const {
 // static
 bool String::IsOneByteRepresentationUnderneath(Tagged<String> string) {
   while (true) {
-    uint32_t type = string->map()->instance_type();
+    auto map = string->map();
+    uint32_t type = map->instance_type();
     static_assert(kIsIndirectStringTag != 0);
     static_assert((kIsIndirectStringMask & kStringEncodingMask) == 0);
     DCHECK(string->IsFlat());
@@ -531,6 +598,12 @@ bool String::IsOneByteRepresentationUnderneath(Tagged<String> string) {
       case kTwoByteStringTag:
         return false;
       default:  // Cons, sliced, thin, strings need to go deeper.
+#if V8_STRING_BUILDER_BUFFER_BOOL
+        StringShape shape(map);
+        if (shape.IsStringBuilderBuffer()) {
+          return shape.IsOneByte();
+        }
+#endif  // V8_STRING_BUILDER_BUFFER_BOOL
         string = string->GetUnderlying();
     }
   }
@@ -769,6 +842,19 @@ bool String::IsEqualToImpl(
           string = s->parent();
           return std::nullopt;
         },
+#if V8_STRING_BUILDER_NARY_BOOL
+        [&](Tagged<StringBuilderNary> s) {
+          DCHECK_EQ(slice_offset, 0);
+          UNREACHABLE();  // TODO
+          return std::nullopt;
+        },
+#elif V8_STRING_BUILDER_BUFFER_BOOL
+        [&](Tagged<StringBuilderBuffer> s) {
+          DCHECK_EQ(slice_offset, 0);
+          UNREACHABLE();  // TODO
+          return std::nullopt;
+        },
+#endif
         [&](Tagged<ConsString> s) {
           // The ConsString path is more complex and rare, so call out to an
           // out-of-line handler.
@@ -827,9 +913,20 @@ const Char* String::GetDirectStringChars(
     const DisallowGarbageCollection& no_gc) const {
   DCHECK(!SharedStringAccessGuardIfNeeded::IsNeeded(this));
   DCHECK(StringShape(this).IsDirect());
-  return StringShape(this).IsExternal()
-             ? Cast<typename CharTraits<Char>::ExternalString>(this).GetChars()
-             : Cast<typename CharTraits<Char>::String>(this).GetChars(no_gc);
+  StringShape shape{this};
+  if (shape.IsExternal()) {
+    return Cast<typename CharTraits<Char>::ExternalString>(this).GetChars();
+  }
+  if (shape.IsSequential()) {
+    return Cast<typename CharTraits<Char>::String>(this).GetChars(no_gc);
+  }
+#if V8_STRING_BUILDER_BUFFER_BOOL
+  if constexpr (std::is_same_v<Char, uint8_t>) {
+    DCHECK(shape.IsStringBuilderBuffer());
+    return Cast<StringBuilderBuffer>(this)->GetChars(no_gc);
+  }
+#endif
+  UNREACHABLE();
 }
 
 template <typename Char>
@@ -837,10 +934,22 @@ const Char* String::GetDirectStringChars(
     const DisallowGarbageCollection& no_gc,
     const SharedStringAccessGuardIfNeeded& access_guard) const {
   DCHECK(StringShape(this).IsDirect());
-  return StringShape(this).IsExternal()
-             ? Cast<typename CharTraits<Char>::ExternalString>(this)->GetChars()
-             : Cast<typename CharTraits<Char>::String>(this)->GetChars(
-                   no_gc, access_guard);
+  StringShape shape{this};
+  if (shape.IsExternal()) {
+    return Cast<typename CharTraits<Char>::ExternalString>(this)->GetChars();
+  }
+  if (shape.IsSequential()) {
+    return Cast<typename CharTraits<Char>::String>(this)->GetChars(
+        no_gc, access_guard);
+  }
+#if V8_STRING_BUILDER_BUFFER_BOOL
+  if constexpr (std::is_same_v<Char, uint8_t>) {
+    DCHECK(shape.IsStringBuilderBuffer());
+    // TODO: Add access_guard.
+    return Cast<StringBuilderBuffer>(this)->GetChars(no_gc);
+  }
+#endif
+  UNREACHABLE();
 }
 
 // Note this function is reimplemented by StringSlowFlatten in string.tq.
@@ -955,6 +1064,26 @@ HandleType<String> String::Flatten(Isolate* isolate, HandleType<T> string,
   // Shortcut already-flat strings.
   if (V8_LIKELY(shape.IsDirect())) return string;
 
+#if V8_STRING_BUILDER_NARY_BOOL
+  if (shape.IsStringBuilderNary()) {
+    auto nary = Cast<StringBuilderNary>(handle(s, isolate));
+    auto maybe_flat = nary->TryGetFlat();
+    if (!maybe_flat.has_value()) {
+      AllowGarbageCollection yes_gc;
+      return handle(NAry::Flatten(isolate, nary, allocation), isolate);
+    }
+    s = maybe_flat.value();
+    shape = StringShape(s);
+  }
+#elif V8_STRING_BUILDER_BUFFER_BOOL
+  if (shape.IsStringBuilderBufferIndirect()) {
+    AllowGarbageCollection yes_gc;
+    return handle(
+        SB::Flatten(isolate, Cast<StringBuilderBuffer>(handle(s, isolate)),
+                    allocation),
+        isolate);
+  }
+#else
   if (shape.IsCons()) {
     DCHECK(!HeapLayout::InAnySharedSpace(s));
     Tagged<ConsString> cons = Cast<ConsString>(s);
@@ -970,6 +1099,7 @@ HandleType<String> String::Flatten(Isolate* isolate, HandleType<T> string,
     s = cons->first();
     shape = StringShape(s);
   }
+#endif
 
   if (shape.IsThin()) {
     s = Cast<ThinString>(s)->actual();
@@ -997,6 +1127,9 @@ std::optional<String::FlatContent> String::TryGetFlatContentFromDirectString(
     uint32_t offset, uint32_t length,
     const SharedStringAccessGuardIfNeeded& access_guard) {
   DCHECK_LE(offset + length, string->length());
+#if V8_STRING_BUILDER_BUFFER_BOOL
+  using ReturnT = std::optional<String::FlatContent>;
+#endif
 
   return string->DispatchToSpecificType(base::overloaded{
       [&](Tagged<SeqOneByteString> s) {
@@ -1013,6 +1146,13 @@ std::optional<String::FlatContent> String::TryGetFlatContentFromDirectString(
       [&](Tagged<ExternalTwoByteString> s) {
         return FlatContent(s->GetChars() + offset, length, no_gc);
       },
+#if V8_STRING_BUILDER_BUFFER_BOOL
+      [&](Tagged<StringBuilderBuffer> s) -> ReturnT {
+        if (!s->IsFlat()) return std::nullopt;
+        // TODO TwoByte
+        return FlatContent(s->GetChars(no_gc) + offset, length, no_gc);
+      },
+#endif
       [&](Tagged<String> s) { return std::nullopt; }});
 }
 
@@ -1133,8 +1273,15 @@ void String::Set(uint32_t index, uint16_t value) {
 }
 
 bool String::IsFlat() const {
+#if V8_STRING_BUILDER_NARY_BOOL
+  if (!StringShape(this).IsStringBuilderNary()) return true;
+  return Cast<StringBuilderNary>(this)->IsFlat();
+#elif V8_STRING_BUILDER_BUFFER_BOOL
+  return !StringShape(this).IsStringBuilderBufferIndirect();
+#else
   if (!StringShape(this).IsCons()) return true;
   return Cast<ConsString>(this)->IsFlat();
+#endif
 }
 
 bool String::IsShared() const {
@@ -1148,23 +1295,34 @@ Tagged<String> String::GetUnderlying() const {
   // wrapping string is already flattened.
   DCHECK(IsFlat());
   DCHECK(StringShape(this).IsIndirect());
+#if V8_STRING_BUILDER_NARY_BOOL
+  if (IsStringBuilderNary(this)) {
+    return Cast<StringBuilderNary>(this)->GetFlatChecked();
+  }
+  return static_cast<const SlicedString*>(this)->parent();
+#elif V8_STRING_BUILDER_BUFFER_BOOL
+  DCHECK(IsSlicedString(this) || IsThinString(this));
+  return static_cast<const SlicedString*>(this)->parent();
+#else
   static_assert(offsetof(ConsString, first_) ==
                 offsetof(SlicedString, parent_));
   static_assert(offsetof(ConsString, first_) == offsetof(ThinString, actual_));
 
   return static_cast<const SlicedString*>(this)->parent();
+#endif
 }
 
 template <class Visitor>
-Tagged<ConsString> String::VisitFlat(Visitor* visitor, Tagged<String> string,
-                                     const int offset) {
+Tagged<String::VisitFlatReturnType> String::VisitFlat(Visitor* visitor,
+                                                      Tagged<String> string,
+                                                      const int offset) {
   DCHECK(!SharedStringAccessGuardIfNeeded::IsNeeded(string));
   return VisitFlat(visitor, string, offset,
                    SharedStringAccessGuardIfNeeded::NotNeeded());
 }
 
 template <class Visitor>
-Tagged<ConsString> String::VisitFlat(
+Tagged<String::VisitFlatReturnType> String::VisitFlat(
     Visitor* visitor, Tagged<String> string, const int offset,
     const SharedStringAccessGuardIfNeeded& access_guard) {
   DisallowGarbageCollection no_gc;
@@ -1172,29 +1330,29 @@ Tagged<ConsString> String::VisitFlat(
   const uint32_t length = string->length();
   DCHECK_LE(offset, length);
   while (true) {
-    std::optional<Tagged<ConsString>> ret =
+    std::optional<Tagged<String::VisitFlatReturnType>> ret =
         string->DispatchToSpecificType(base::overloaded{
             [&](Tagged<SeqOneByteString> s) {
               visitor->VisitOneByteString(
                   s->GetChars(no_gc, access_guard) + slice_offset,
                   length - offset);
-              return Tagged<ConsString>();
+              return Tagged<String::VisitFlatReturnType>{};
             },
             [&](Tagged<SeqTwoByteString> s) {
               visitor->VisitTwoByteString(
                   s->GetChars(no_gc, access_guard) + slice_offset,
                   length - offset);
-              return Tagged<ConsString>();
+              return Tagged<String::VisitFlatReturnType>{};
             },
             [&](Tagged<ExternalOneByteString> s) {
               visitor->VisitOneByteString(s->GetChars() + slice_offset,
                                           length - offset);
-              return Tagged<ConsString>();
+              return Tagged<String::VisitFlatReturnType>{};
             },
             [&](Tagged<ExternalTwoByteString> s) {
               visitor->VisitTwoByteString(s->GetChars() + slice_offset,
                                           length - offset);
-              return Tagged<ConsString>();
+              return Tagged<String::VisitFlatReturnType>{};
             },
             [&](Tagged<SlicedString> s) {
               slice_offset += s->offset();
@@ -1205,7 +1363,27 @@ Tagged<ConsString> String::VisitFlat(
               string = s->actual();
               return std::nullopt;
             },
-            [&](Tagged<ConsString> s) { return s; }});
+            [&](Tagged<ConsString> s) {
+#if V8_STRING_BUILDER_NARY_BOOL || V8_STRING_BUILDER_BUFFER_BOOL
+              UNREACHABLE();
+              return std::nullopt;
+#else
+              return s;
+#endif
+            },
+#if V8_STRING_BUILDER_NARY_BOOL
+            [&](Tagged<StringBuilderNary> s) { return s; }
+#elif V8_STRING_BUILDER_BUFFER_BOOL
+            [&](Tagged<StringBuilderBuffer> s) {
+              if (!s->IsFlat()) return s;
+              // TODO
+              CHECK(StringShape{s}.IsOneByte());
+              visitor->VisitOneByteString(s->GetChars(no_gc) + slice_offset,
+                                          length - offset);
+              return Tagged<String::VisitFlatReturnType>{};
+            }
+#endif
+        });
     if (ret) return ret.value();
   }
 }
@@ -1389,7 +1567,8 @@ bool SeqTwoByteString::IsCompatibleMap(Tagged<Map> map, ReadOnlyRoots roots) {
 inline Tagged<String> SlicedString::parent() const { return parent_.load(); }
 
 void SlicedString::set_parent(Tagged<String> parent, WriteBarrierMode mode) {
-  DCHECK(IsSeqString(parent) || IsExternalString(parent));
+  DCHECK(IsSeqString(parent) || IsExternalString(parent) ||
+         StringShape{parent}.IsStringBuilderBufferDirect());
   parent_.store(this, parent, mode);
 }
 
@@ -1648,7 +1827,13 @@ class StringCharacterStream {
   inline void VisitTwoByteString(const uint16_t* chars, int length);
 
  private:
+#if V8_STRING_BUILDER_NARY_BOOL
+  StringBuilderNaryIterator iter_;
+#elif V8_STRING_BUILDER_BUFFER_BOOL
+  Tagged<StringBuilderBuffer> builder_;
+#else
   ConsStringIterator iter_;
+#endif
   bool is_one_byte_;
   union {
     const uint8_t* buffer8_;
@@ -1678,18 +1863,62 @@ void StringCharacterStream::Reset(Tagged<String> string, int offset) {
   buffer8_ = nullptr;
   end_ = nullptr;
 
+#if V8_STRING_BUILDER_NARY_BOOL
+  Tagged<StringBuilderNary> composite_string =
+      String::VisitFlat(this, string, offset, access_guard_);
+  iter_.Reset(composite_string);
+  if (!composite_string.is_null()) {
+    while (true) {
+      string = iter_.Next();
+      int length = static_cast<int>(string->length());
+      if (offset < length) break;
+      offset -= length;
+    }
+    if (!string.is_null()) {
+      String::VisitFlat(this, string, offset, access_guard_);
+    }
+  }
+#elif V8_STRING_BUILDER_BUFFER_BOOL
+  Tagged<StringBuilderBuffer> composite_string =
+      String::VisitFlat(this, string, 0, access_guard_);
+  if (!composite_string.is_null()) {
+    DCHECK(!composite_string->IsFlat());
+    // TODO
+    builder_ = composite_string;
+    CHECK(StringShape{builder_}.IsOneByte());
+    auto first_part = builder_->first_part();
+    VisitOneByteString(first_part.begin(), first_part.length());
+  }
+#else
   Tagged<ConsString> cons_string =
       String::VisitFlat(this, string, offset, access_guard_);
   iter_.Reset(cons_string, offset);
   if (!cons_string.is_null()) {
     string = iter_.Next(&offset);
-    if (!string.is_null())
+    if (!string.is_null()) {
       String::VisitFlat(this, string, offset, access_guard_);
+    }
   }
+#endif
 }
 
 bool StringCharacterStream::HasMore() {
   if (buffer8_ != end_) return true;
+#if V8_STRING_BUILDER_NARY_BOOL
+  Tagged<String> string = iter_.Next();
+  if (string.is_null()) return false;
+  String::VisitFlat(this, string, 0, access_guard_);
+  DCHECK(buffer8_ != end_);
+  return true;
+#elif V8_STRING_BUILDER_BUFFER_BOOL
+  if (builder_.is_null()) return false;
+  // TODO
+  CHECK(StringShape{builder_}.IsOneByte());
+  auto second_part = builder_->second_part();
+  VisitOneByteString(second_part.begin(), second_part.length());
+  builder_ = {};  // Set to null to signal end.
+  return true;
+#else
   int offset;
   Tagged<String> string = iter_.Next(&offset);
   DCHECK_EQ(offset, 0);
@@ -1697,6 +1926,7 @@ bool StringCharacterStream::HasMore() {
   String::VisitFlat(this, string, 0, access_guard_);
   DCHECK(buffer8_ != end_);
   return true;
+#endif
 }
 
 void StringCharacterStream::VisitOneByteString(const uint8_t* chars,

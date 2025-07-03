@@ -242,6 +242,8 @@ namespace internal {
   V(String)                                     \
   V(StringSet)                                  \
   V(RegisteredSymbolTable)                      \
+  V(StringBuilderBuffer)                        \
+  V(StringBuilderNary)                          \
   V(Struct)                                     \
   V(SwissNameDictionary)                        \
   V(Symbol)                                     \

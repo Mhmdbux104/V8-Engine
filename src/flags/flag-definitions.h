@@ -2984,6 +2984,12 @@ DEFINE_BOOL(trace_read_only_promotion_verbose, false,
 DEFINE_WEAK_IMPLICATION(trace_read_only_promotion_verbose,
                         trace_read_only_promotion)
 
+DEFINE_BOOL(trace_string_builder, false, "trace_string_builder")
+DEFINE_BOOL(trace_string_builder_verbose, false, "trace_string_builder_verbose")
+DEFINE_WEAK_IMPLICATION(trace_string_builder_verbose, trace_string_builder)
+DEFINE_BOOL(string_builder_always_mutate_lhs, false,
+            "string_builder_always_mutate_lhs")
+
 // Testing flags test/cctest/test-{flags,api,serialization}.cc
 DEFINE_BOOL(testing_bool_flag, true, "testing_bool_flag")
 DEFINE_MAYBE_BOOL(testing_maybe_bool_flag, "testing_maybe_bool_flag")

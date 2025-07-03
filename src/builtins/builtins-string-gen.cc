@@ -8,6 +8,7 @@
 #include "src/builtins/builtins-regexp-gen.h"
 #include "src/builtins/builtins-utils-gen.h"
 #include "src/builtins/builtins.h"
+#include "src/builtins/string-builder-buffer-gen.h"
 #include "src/codegen/code-stub-assembler-inl.h"
 #include "src/execution/protectors.h"
 #include "src/heap/factory-inl.h"
@@ -22,29 +23,69 @@ namespace internal {
 
 #include "src/codegen/define-code-stub-assembler-macros.inc"
 
+TNode<RawPtrT> StringBuiltinsAssembler::DataPointerFromSeqString(
+    TNode<String> string) {
+  CSA_DCHECK(this, IsSequentialStringInstanceType(LoadInstanceType(string)));
+  static_assert(OFFSET_OF_DATA_START(SeqOneByteString) ==
+                OFFSET_OF_DATA_START(SeqTwoByteString));
+  return RawPtrAdd(
+      ReinterpretCast<RawPtrT>(BitcastTaggedToWord(string)),
+      IntPtrConstant(OFFSET_OF_DATA_START(SeqOneByteString) - kHeapObjectTag));
+}
+
+TNode<RawPtrT> StringBuiltinsAssembler::DataPointerFromExternalString(
+    TNode<String> string) {
+  CSA_DCHECK(this, IsExternalStringInstanceType(LoadInstanceType(string)));
+  return LoadExternalStringResourceDataPtr(CAST(string));
+}
+
+TNode<RawPtrT> StringBuiltinsAssembler::DataPointerFromStringBuilderBuffer(
+    TNode<String> string) {
+  CSA_DCHECK(this, IsStringBuilderBufferInstanceType(LoadInstanceType(string)));
+  StringBuilderBufferAssembler basm(state());
+  auto start = basm.LoadStartIndex(CAST(string));
+  return basm.PointerToCharsAt(CAST(string), start);
+}
+
 TNode<RawPtrT> StringBuiltinsAssembler::DirectStringData(
     TNode<String> string, TNode<Word32T> string_instance_type) {
   // Compute the effective offset of the first character.
   TVARIABLE(RawPtrT, var_data);
+#if V8_STRING_BUILDER_BUFFER_BOOL
+  Label if_sequential(this), if_builder(this), if_external(this), if_join(this);
+#else
   Label if_sequential(this), if_external(this), if_join(this);
-  Branch(Word32Equal(Word32And(string_instance_type,
-                               Int32Constant(kStringRepresentationMask)),
-                     Int32Constant(kSeqStringTag)),
+#endif
+  TNode<Word32T> representation =
+      Word32And(string_instance_type, Int32Constant(kStringRepresentationMask));
+#if V8_STRING_BUILDER_BUFFER_BOOL
+  GotoIf(Word32Equal(representation, Int32Constant(kSeqStringTag)),
+         &if_sequential);
+  Branch(
+      Word32Equal(representation, Int32Constant(kStringBuilderBufferDirectTag)),
+      &if_builder, &if_external);
+#else
+  Branch(Word32Equal(representation, Int32Constant(kSeqStringTag)),
          &if_sequential, &if_external);
+#endif
 
   BIND(&if_sequential);
   {
-    static_assert(OFFSET_OF_DATA_START(SeqOneByteString) ==
-                  OFFSET_OF_DATA_START(SeqTwoByteString));
-    var_data = RawPtrAdd(ReinterpretCast<RawPtrT>(BitcastTaggedToWord(string)),
-                         IntPtrConstant(OFFSET_OF_DATA_START(SeqOneByteString) -
-                                        kHeapObjectTag));
+    var_data = DataPointerFromSeqString(string);
     Goto(&if_join);
   }
 
+#if V8_STRING_BUILDER_BUFFER_BOOL
+  BIND(&if_builder);
+  {
+    var_data = DataPointerFromStringBuilderBuffer(string);
+    Goto(&if_join);
+  }
+#endif
+
   BIND(&if_external);
   {
-    var_data = LoadExternalStringResourceDataPtr(CAST(string));
+    var_data = DataPointerFromExternalString(string);
     Goto(&if_join);
   }
 
@@ -433,16 +474,154 @@ TNode<String> StringBuiltinsAssembler::StringFromSingleUTF16EncodedCodePoint(
   return var_result.value();
 }
 
+class NaryAssembler : public CodeStubAssembler {
+ public:
+  explicit NaryAssembler(compiler::CodeAssemblerState* state)
+      : CodeStubAssembler(state) {}
+
+  TNode<StringBuilderNary> AllocateUninitialized(TNode<Uint32T> encoding,
+                                                 TNode<Uint32T> length,
+                                                 TNode<Uint16T> start_index,
+                                                 TNode<Uint16T> end_index,
+                                                 TNode<BufferT> buffer);
+
+  /*
+Tagged<Map> map = encoding == kOneByte
+                    ? roots.string_builder_nary_one_byte_map()
+                    : roots.string_builder_nary_two_byte_map();
+// TODO: Figure out Cast / CastTraits, also below.
+Tagged<StringBuilderNary> result = UncheckedCast<StringBuilderNary>(
+  isolate->factory()->NewWithImmortalMap_ForStringBuilder(map, allocation));
+
+DisallowGarbageCollection no_gc;
+WriteBarrierMode write_barrier_mode = result->GetWriteBarrierMode(no_gc);
+result->set_raw_hash_field(String::kEmptyHashField);
+result->set_length(length);
+result->start_index_ = start_index;
+result->end_index_ = end_index;
+result->set_buffer(*buffer, write_barrier_mode);
+   */
+
+  TNode<BoolT> IsAppendableAt(TNode<BufferT> buffer, TNode<Uint16T> index,
+                              TNode<Uint16T> current_start_index,
+                              TNode<Uint16T> current_end_index) {
+    return Int32TrueConstant();
+  }
+
+  /*
+  DCHECK_EQ(current_start_index, start_index(buffer));
+  DCHECK_EQ(current_end_index, end_index(buffer));
+  // SList is never empty. To make iteration easier, ensure there's always one
+  // empty slot between end and start.
+  return index == current_end_index &&
+         ((index + 1) & index_mask(buffer)) != current_start_index;
+         */
+  TNode<Uint16T> LoadEndIndex(TNode<StringBuilderNary> sbn) {
+    return LoadObjectField<Uint16T>(sbn,
+                                    offsetof(StringBuilderNary, end_index_));
+  }
+
+  TNode<BufferT> LoadBuffer(TNode<StringBuilderNary> sbn) {
+    return LoadObjectField<BufferT>(sbn, offsetof(StringBuilderNary, buffer_));
+  }
+
+  TNode<Uint16T> LoadBufferEndIndex(TNode<StringList> b) {
+    TNode<Smi> v = CAST(LoadFixedArrayElement(b, SList::kEndIndexIndex));
+    return UncheckedCast<Uint16T>(SmiToInt32(v));
+  }
+
+  TNode<Uint16T> LoadBufferStartIndex(TNode<StringList> b) {
+    TNode<Smi> v = CAST(LoadFixedArrayElement(b, SList::kStartIndexIndex));
+    return UncheckedCast<Uint16T>(SmiToInt32(v));
+  }
+};
+
 TNode<String> StringBuiltinsAssembler::AllocateConsString(TNode<Uint32T> length,
                                                           TNode<String> left,
                                                           TNode<String> right) {
+#if V8_STRING_BUILDER_NARY_BOOL
+  CSA_DCHECK(this,
+             Word32NotEqual(LoadStringLengthAsWord32(left), Uint32Constant(0)));
+  CSA_DCHECK(
+      this, Word32NotEqual(LoadStringLengthAsWord32(right), Uint32Constant(0)));
+  CSA_DCHECK(this,
+             Uint32LessThanOrEqual(length, Uint32Constant(String::kMaxLength)));
+  CSA_DCHECK(this, Uint32GreaterThanOrEqual(
+                       length, Uint32Constant(StringBuilderNary::kMinLength)));
+
+  NaryAssembler nasm(state());
+
+  Label if_lhs_is_nary(this), if_rhs_is_nary(this), if_neither_are_nary(this);
+  GotoIf(IsStringBuilderNaryInstanceType(LoadInstanceType(left)),
+         &if_lhs_is_nary);
+  GotoIf(IsStringBuilderNaryInstanceType(LoadInstanceType(right)),
+         &if_rhs_is_nary);
+  Goto(&if_neither_are_nary);
+
+  BIND(&if_lhs_is_nary);
+  {
+    /*
+  // Append-to-l.
+  auto lhs = *l;
+  const uint32_t lhs_length = lhs->length();
+  Tagged<StringList> b = lhs->buffer();
+  uint16_t start_index = lhs->start_index();
+  uint16_t end_index = lhs->end_index();
+  WriteBarrierMode mode = UPDATE_WRITE_BARRIER;
+  if (V8_UNLIKELY(!SList::IsAppendableAt(b, end_index))) {
+    if (V8_LIKELY(allocation == AllocationType::kYoung)) {
+      mode = SKIP_WRITE_BARRIER;
+    }
+    b = SList::New(isolate, l, SList::GrowthStrategy(b), allocation);
+    start_index = 0;
+    end_index = 1;
+  }
+  auto rhs = *r;
+  SList::Append(b, rhs, end_index, mode);
+  uint32_t length = lhs_length + rhs->length();
+  return StringBuilderNary::New(isolate, handle(b, isolate), length,
+                                start_index, end_index + 1, encoding,
+                                allocation);
+                                */
+
+    /* TODO
+    Label if_is_appendable(this);
+    TNode<StringBuilderNary> lhs = CAST(left);
+    TNode<Uint16T> end_index = nasm.LoadEndIndex(lhs);
+    TVARIABLE(BufferT, var_buffer, nasm.LoadBuffer(lhs));
+    TNode<Uint16T> buffer_end_index =
+        nasm.LoadBufferEndIndex(var_buffer.value());
+    TNode<Uint16T> buffer_start_index =
+        nasm.LoadBufferStartIndex(var_buffer.value());
+
+    GotoIf(nasm.IsAppendableAt(var_buffer.value(), end_index,
+                               buffer_start_index, buffer_end_index),
+           &if_is_appendable);
+           */
+
+    // Not? Allocate new buffer, then append
+    Unreachable();
+  }
+
+  BIND(&if_rhs_is_nary);
+  Unreachable();
+  // Fits? If so, just prepend.
+  // Not? Allocate new buffer, then prepend
+  BIND(&if_neither_are_nary);
+  // Allocate a new buffer and set both sides.
+
+  Unreachable();
+  return EmptyStringConstant();
+#elif V8_STRING_BUILDER_BUFFER_BOOL
+  Unreachable();
+  return EmptyStringConstant();
+#else
   // Added string can be a cons string.
   Comment("Allocating ConsString");
   TVARIABLE(String, first, left);
   TNode<Int32T> left_instance_type = LoadInstanceType(left);
   Label handle_right(this);
-  static_assert(base::bits::CountPopulation(kThinStringTagBit) == 1);
-  GotoIfNot(IsSetWord32(left_instance_type, kThinStringTagBit), &handle_right);
+  GotoIfNot(IsThinStringInstanceType(left_instance_type), &handle_right);
   {
     first = LoadObjectField<String>(left, offsetof(ThinString, actual_));
     Goto(&handle_right);
@@ -452,7 +631,7 @@ TNode<String> StringBuiltinsAssembler::AllocateConsString(TNode<Uint32T> length,
   TVARIABLE(String, second, right);
   TNode<Int32T> right_instance_type = LoadInstanceType(right);
   Label allocate(this);
-  GotoIfNot(IsSetWord32(right_instance_type, kThinStringTagBit), &allocate);
+  GotoIfNot(IsThinStringInstanceType(right_instance_type), &allocate);
   {
     second = LoadObjectField<String>(right, offsetof(ThinString, actual_));
     Goto(&allocate);
@@ -479,11 +658,12 @@ TNode<String> StringBuiltinsAssembler::AllocateConsString(TNode<Uint32T> length,
   StoreObjectFieldNoWriteBarrier(result, offsetof(ConsString, second_),
                                  second.value());
   return CAST(result);
+#endif
 }
 
 TNode<String> StringBuiltinsAssembler::StringAdd(
     TNode<ContextOrEmptyContext> context, TNode<String> left,
-    TNode<String> right) {
+    TNode<String> right, bool mutate_input_string_builder) {
   CSA_DCHECK(this, IsZeroOrContext(context));
 
   TVARIABLE(String, result);
@@ -503,6 +683,23 @@ TNode<String> StringBuiltinsAssembler::StringAdd(
 
   BIND(&cons);
   {
+#if V8_STRING_BUILDER_NARY_BOOL
+    // TODO
+    Goto(&runtime);
+#elif V8_STRING_BUILDER_BUFFER_BOOL
+    TNode<Uint32T> new_length = Uint32Add(left_length, right_length);
+
+    // If new length is greater than String::kMaxLength, goto runtime to
+    // throw. Note: we also need to invalidate the string length protector, so
+    // can't just throw here directly.
+    GotoIf(Uint32GreaterThan(new_length, Uint32Constant(String::kMaxLength)),
+           &runtime);
+
+    StringBuilderBufferAssembler basm(state());
+    result =
+        basm.Concat(left, right, new_length, StringBuilderBuffer::kOneByte);
+    Goto(&done);
+#else
     TNode<Uint32T> new_length = Uint32Add(left_length, right_length);
 
     // If new length is greater than String::kMaxLength, goto runtime to
@@ -578,10 +775,14 @@ TNode<String> StringBuiltinsAssembler::StringAdd(
                                 right_instance_type, &non_cons);
       Goto(&runtime);
     }
+#endif
   }
   BIND(&runtime);
   {
-    result = CAST(CallRuntime(Runtime::kStringAdd, context, left, right));
+    auto target = mutate_input_string_builder
+                      ? Runtime::kStringAdd_MutateInputStringBuilder
+                      : Runtime::kStringAdd;
+    result = CAST(CallRuntime(target, context, left, right));
     Goto(&done);
   }
 
@@ -592,9 +793,24 @@ TNode<String> StringBuiltinsAssembler::StringAdd(
 void StringBuiltinsAssembler::BranchIfCanDerefIndirectString(
     TNode<String> string, TNode<Int32T> instance_type, Label* can_deref,
     Label* cannot_deref) {
+  // TODO: Add support for sliced strings as well.
   TNode<Int32T> representation =
       Word32And(instance_type, Int32Constant(kStringRepresentationMask));
   GotoIf(Word32Equal(representation, Int32Constant(kThinStringTag)), can_deref);
+#if V8_STRING_BUILDER_NARY_BOOL
+  GotoIf(Word32NotEqual(representation, Int32Constant(kStringBuilderNaryTag)),
+         cannot_deref);
+  // See also ToDirectStringAssembler::TryToDirect.
+  TNode<BufferT> b =
+      LoadObjectField<BufferT>(string, offsetof(StringBuilderNary, buffer_));
+  Branch(IsString(b), can_deref, cannot_deref);
+#elif V8_STRING_BUILDER_BUFFER_BOOL
+  // Subtle: For the direct variant, the result must be 'cannot_deref'. The
+  // string is not indirect, and no deref action can happen.
+  Branch(Word32Equal(representation,
+                     Int32Constant(kStringBuilderBufferIndirectTag)),
+         can_deref, cannot_deref);
+#else
   GotoIf(Word32NotEqual(representation, Int32Constant(kConsStringTag)),
          cannot_deref);
   // Cons string.
@@ -602,6 +818,7 @@ void StringBuiltinsAssembler::BranchIfCanDerefIndirectString(
       LoadObjectField<String>(string, offsetof(ConsString, second_));
   GotoIf(IsEmptyString(rhs), can_deref);
   Goto(cannot_deref);
+#endif
 }
 
 void StringBuiltinsAssembler::DerefIndirectString(TVariable<String>* var_string,
@@ -616,10 +833,45 @@ void StringBuiltinsAssembler::DerefIndirectString(TVariable<String>* var_string,
   BIND(&can_deref);
 #endif  // DEBUG
 
+#if V8_STRING_BUILDER_NARY_BOOL
+  Label if_isthin(this), out(this);
+  GotoIf(IsThinStringInstanceType(instance_type), &if_isthin);
+
+  CSA_DCHECK(this, IsStringBuilderNaryInstanceType(instance_type));
+  // See also ToDirectStringAssembler::TryToDirect.
+  *var_string = CAST(LoadObjectField<BufferT>(
+      var_string->value(), offsetof(StringBuilderNary, buffer_)));
+  Goto(&out);
+
+  BIND(&if_isthin);
+  *var_string = LoadObjectField<String>(var_string->value(),
+                                        offsetof(ThinString, actual_));
+  Goto(&out);
+
+  BIND(&out);
+#elif V8_STRING_BUILDER_BUFFER_BOOL
+  Label if_isthin(this), out(this);
+  GotoIf(IsThinStringInstanceType(instance_type), &if_isthin);
+
+  CSA_DCHECK(this, IsStringBuilderBufferIndirectInstanceType(instance_type));
+  StringBuilderBufferAssembler basm(state());
+  *var_string = basm.Flatten(CAST(var_string->value()));
+  Goto(&out);
+
+  BIND(&if_isthin);
+  {
+    *var_string = LoadObjectField<String>(var_string->value(),
+                                          offsetof(ThinString, actual_));
+    Goto(&out);
+  }
+
+  BIND(&out);
+#else
   static_assert(static_cast<int>(offsetof(ThinString, actual_)) ==
                 static_cast<int>(offsetof(ConsString, first_)));
   *var_string = LoadObjectField<String>(var_string->value(),
                                         offsetof(ThinString, actual_));
+#endif
 }
 
 void StringBuiltinsAssembler::MaybeDerefIndirectString(
@@ -666,6 +918,7 @@ TNode<String> StringBuiltinsAssembler::DerefIndirectString(
   Label deref(this);
   BranchIfCanDerefIndirectString(string, instance_type, &deref, cannot_deref);
   BIND(&deref);
+  // TODO
   static_assert(static_cast<int>(offsetof(ThinString, actual_)) ==
                 static_cast<int>(offsetof(ConsString, first_)));
   return LoadObjectField<String>(string, offsetof(ThinString, actual_));
@@ -678,6 +931,15 @@ TF_BUILTIN(StringAdd_CheckNone, StringBuiltinsAssembler) {
       UncheckedParameter<ContextOrEmptyContext>(Descriptor::kContext);
   CSA_DCHECK(this, IsZeroOrContext(context));
   Return(StringAdd(context, left, right));
+}
+
+TF_BUILTIN(StringAdd_MutateInputStringBuilder, StringBuiltinsAssembler) {
+  auto left = Parameter<String>(Descriptor::kLeft);
+  auto right = Parameter<String>(Descriptor::kRight);
+  TNode<ContextOrEmptyContext> context =
+      UncheckedParameter<ContextOrEmptyContext>(Descriptor::kContext);
+  CSA_DCHECK(this, IsZeroOrContext(context));
+  Return(StringAdd(context, left, right, true));
 }
 
 TF_BUILTIN(SubString, StringBuiltinsAssembler) {
@@ -786,6 +1048,98 @@ void StringBuiltinsAssembler::GenerateSeqStringRelationalComparison(
   }
 }
 
+template <typename CharT>
+void StringBuiltinsAssembler::GenerateDirectStringRelationalComparison(
+    TNode<RawPtrT> lhs, TNode<IntPtrT> lhs_length, TNode<RawPtrT> rhs,
+    TNode<IntPtrT> rhs_length, Label* if_less, Label* if_equal,
+    Label* if_greater) {
+  TNode<IntPtrT> length = IntPtrMin(lhs_length, rhs_length);
+
+  // Loop over the {lhs} and {rhs} strings to see if they are equal.
+  TNode<IntPtrT> begin = IntPtrConstant(0);
+  TNode<IntPtrT> end;
+  TVARIABLE(IntPtrT, var_offset, begin);
+  Label chunk_loop(this, &var_offset), char_loop(this, &var_offset);
+  Label if_done(this);
+
+  int char_size;
+  if constexpr (std::is_same_v<CharT, Uint8T>) {
+    char_size = 1;
+    end = IntPtrAdd(begin, length);
+  } else {
+    static_assert(std::is_same_v<CharT, Uint16T>);
+    char_size = 2;
+    end = IntPtrAdd(begin, IntPtrAdd(length, length));
+  }
+
+  // Unrolled first iteration.
+  GotoIf(IntPtrEqual(length, IntPtrConstant(0)), &if_done);
+
+  constexpr int kChunkSize = kTaggedSize;
+  static_assert(
+      kChunkSize == ElementSizeInBytes(MachineRepresentation::kWord64) ||
+      kChunkSize == ElementSizeInBytes(MachineRepresentation::kWord32));
+  if (kChunkSize == ElementSizeInBytes(MachineRepresentation::kWord32)) {
+    TNode<Uint32T> lhs_chunk = Load<Uint32T>(lhs, begin);
+    TNode<Uint32T> rhs_chunk = Load<Uint32T>(rhs, begin);
+    GotoIf(Word32NotEqual(lhs_chunk, rhs_chunk), &char_loop);
+  } else {
+    TNode<Uint64T> lhs_chunk = Load<Uint64T>(lhs, begin);
+    TNode<Uint64T> rhs_chunk = Load<Uint64T>(rhs, begin);
+    GotoIf(Word64NotEqual(lhs_chunk, rhs_chunk), &char_loop);
+  }
+
+  var_offset = IntPtrConstant(kChunkSize);
+
+  Goto(&chunk_loop);
+
+  // Try skipping over chunks of kChunkSize identical characters.
+  // This depends on padding (between strings' lengths and the actual end
+  // of the heap object) being zeroed out.
+  BIND(&chunk_loop);
+  {
+    GotoIf(IntPtrGreaterThanOrEqual(var_offset.value(), end), &if_done);
+
+    if (kChunkSize == ElementSizeInBytes(MachineRepresentation::kWord32)) {
+      TNode<Uint32T> lhs_chunk = Load<Uint32T>(lhs, var_offset.value());
+      TNode<Uint32T> rhs_chunk = Load<Uint32T>(rhs, var_offset.value());
+      GotoIf(Word32NotEqual(lhs_chunk, rhs_chunk), &char_loop);
+    } else {
+      TNode<Uint64T> lhs_chunk = Load<Uint64T>(lhs, var_offset.value());
+      TNode<Uint64T> rhs_chunk = Load<Uint64T>(rhs, var_offset.value());
+      GotoIf(Word64NotEqual(lhs_chunk, rhs_chunk), &char_loop);
+    }
+
+    var_offset = IntPtrAdd(var_offset.value(), IntPtrConstant(kChunkSize));
+    Goto(&chunk_loop);
+  }
+
+  BIND(&char_loop);
+  {
+    GotoIf(WordEqual(var_offset.value(), end), &if_done);
+
+    TNode<CharT> lhs_char = Load<CharT>(lhs, var_offset.value());
+    TNode<CharT> rhs_char = Load<CharT>(rhs, var_offset.value());
+
+    Label if_charsdiffer(this);
+    GotoIf(Word32NotEqual(lhs_char, rhs_char), &if_charsdiffer);
+
+    var_offset = IntPtrAdd(var_offset.value(), IntPtrConstant(char_size));
+    Goto(&char_loop);
+
+    BIND(&if_charsdiffer);
+    Branch(Uint32LessThan(lhs_char, rhs_char), if_less, if_greater);
+  }
+
+  BIND(&if_done);
+  {
+    // All characters up to the min length are equal, decide based on
+    // string length.
+    GotoIf(IntPtrEqual(lhs_length, rhs_length), if_equal);
+    Branch(IntPtrLessThan(lhs_length, rhs_length), if_less, if_greater);
+  }
+}
+
 void StringBuiltinsAssembler::GenerateStringRelationalComparison(
     TNode<String> left, TNode<String> right, StringComparison op) {
   TVARIABLE(String, var_left, left);
@@ -819,28 +1173,81 @@ void StringBuiltinsAssembler::GenerateStringRelationalComparison(
   int const kBothSeqTwoByteStringTag =
       kSeqTwoByteStringTag | (kSeqTwoByteStringTag << 8);
   Label if_bothonebyteseqstrings(this), if_bothtwobytesseqstrings(this),
-      if_notbothseqstrings(this);
+      if_notbothdirectstrings(this);
   TNode<Int32T> both_string_tags =
       Word32And(both_instance_types,
                 Int32Constant(kBothStringRepresentationAndEncodingMask));
   GotoIf(Word32Equal(both_string_tags, Int32Constant(kBothSeqOneByteStringTag)),
          &if_bothonebyteseqstrings);
+#if V8_STRING_BUILDER_BUFFER_BOOL
+  Label if_bothonebytebuilders(this), if_bothtwobytebuilders(this);
+  int const kStringBuilderBufferOneByteStringTag =
+      kStringBuilderBufferTag | kOneByteStringTag;
+  int const kStringBuilderBufferTwoByteStringTag =
+      kStringBuilderBufferTag | kTwoByteStringTag;
+  int const kBothBuilderOneByteStringTag =
+      kStringBuilderBufferOneByteStringTag |
+      (kStringBuilderBufferOneByteStringTag << 8);
+  int const kBothBuilderTwoByteStringTag =
+      kStringBuilderBufferTwoByteStringTag |
+      (kStringBuilderBufferTwoByteStringTag << 8);
+  GotoIf(Word32Equal(both_string_tags,
+                     Int32Constant(kBothBuilderOneByteStringTag)),
+         &if_bothonebytebuilders);
+  GotoIf(Word32Equal(both_string_tags,
+                     Int32Constant(kBothBuilderTwoByteStringTag)),
+         &if_bothtwobytebuilders);
+#endif  // V8_STRING_BUILDER_BUFFER_BOOL
   Branch(Word32Equal(both_string_tags, Int32Constant(kBothSeqTwoByteStringTag)),
-         &if_bothtwobytesseqstrings, &if_notbothseqstrings);
+         &if_bothtwobytesseqstrings, &if_notbothdirectstrings);
+
+#if V8_STRING_BUILDER_BUFFER_BOOL
+  BIND(&if_bothonebytebuilders);
+  {
+    auto lhs_rawptr = DataPointerFromStringBuilderBuffer(lhs);
+    auto lhs_length = LoadStringLengthAsWord(lhs);
+    auto rhs_rawptr = DataPointerFromStringBuilderBuffer(rhs);
+    auto rhs_length = LoadStringLengthAsWord(rhs);
+    GenerateDirectStringRelationalComparison<Uint8T>(
+        lhs_rawptr, lhs_length, rhs_rawptr, rhs_length, &if_less, &if_equal,
+        &if_greater);
+  }
+
+  BIND(&if_bothtwobytebuilders);
+  {
+    auto lhs_rawptr = DataPointerFromStringBuilderBuffer(lhs);
+    auto lhs_length = LoadStringLengthAsWord(lhs);
+    auto rhs_rawptr = DataPointerFromStringBuilderBuffer(rhs);
+    auto rhs_length = LoadStringLengthAsWord(rhs);
+    GenerateDirectStringRelationalComparison<Uint16T>(
+        lhs_rawptr, lhs_length, rhs_rawptr, rhs_length, &if_less, &if_equal,
+        &if_greater);
+  }
+#endif  // V8_STRING_BUILDER_BUFFER_BOOL
 
   BIND(&if_bothonebyteseqstrings);
   {
-    GenerateSeqStringRelationalComparison<SeqOneByteString, Uint8T>(
-        lhs, rhs, &if_less, &if_equal, &if_greater);
+    auto lhs_rawptr = DataPointerFromSeqString(lhs);
+    auto lhs_length = LoadStringLengthAsWord(lhs);
+    auto rhs_rawptr = DataPointerFromSeqString(rhs);
+    auto rhs_length = LoadStringLengthAsWord(rhs);
+    GenerateDirectStringRelationalComparison<Uint8T>(
+        lhs_rawptr, lhs_length, rhs_rawptr, rhs_length, &if_less, &if_equal,
+        &if_greater);
   }
 
   BIND(&if_bothtwobytesseqstrings);
   {
-    GenerateSeqStringRelationalComparison<SeqTwoByteString, Uint16T>(
-        lhs, rhs, &if_less, &if_equal, &if_greater);
+    auto lhs_rawptr = DataPointerFromSeqString(lhs);
+    auto lhs_length = LoadStringLengthAsWord(lhs);
+    auto rhs_rawptr = DataPointerFromSeqString(rhs);
+    auto rhs_length = LoadStringLengthAsWord(rhs);
+    GenerateDirectStringRelationalComparison<Uint16T>(
+        lhs_rawptr, lhs_length, rhs_rawptr, rhs_length, &if_less, &if_equal,
+        &if_greater);
   }
 
-  BIND(&if_notbothseqstrings);
+  BIND(&if_notbothdirectstrings);
   {
     // Try to unwrap indirect strings, restart the above attempt on success.
     MaybeDerefIndirectStrings(&var_left, lhs_instance_type, &var_right,
@@ -1294,6 +1701,12 @@ TF_BUILTIN(StringPrototypeReplace, StringBuiltinsAssembler) {
   const TNode<IntPtrT> subject_length = LoadStringLengthAsWord(subject_string);
   const TNode<IntPtrT> search_length = LoadStringLengthAsWord(search_string);
 
+#if V8_STRING_BUILDER_NARY_BOOL
+  // TODO: Could do similar things.
+#elif V8_STRING_BUILDER_BUFFER_BOOL
+  // TODO: We could at least avoid the repeated buffer growths etc. I.e.
+  // call runtime for a quick char search and build the result.
+#else
   // Fast-path single-char {search}, long cons {receiver}, and simple string
   // {replace}.
   {
@@ -1322,6 +1735,7 @@ TF_BUILTIN(StringPrototypeReplace, StringBuiltinsAssembler) {
 
     BIND(&next);
   }
+#endif
 
   // TODO(jgruber): Extend StringIndexOf to handle two-byte strings and
   // longer substrings - we can handle up to 8 chars (one-byte) / 4 chars
@@ -1358,6 +1772,68 @@ TF_BUILTIN(StringPrototypeReplace, StringBuiltinsAssembler) {
   const TNode<Smi> match_end_index =
       SmiAdd(match_start_index, SmiFromIntPtr(search_length));
 
+#if V8_STRING_BUILDER_BUFFER_BOOL
+  auto s = state();
+  auto fst_length = F(s, Unsigned(SmiToInt32(match_start_index)));
+  auto subject_length1 = F(s, Unsigned(TruncateIntPtrToInt32(subject_length)));
+  auto match_end_index1 = F(s, Unsigned(SmiToInt32(match_end_index)));
+  auto thd_length = subject_length1 - match_end_index1;
+  auto new_length = fst_length + thd_length;
+  InternalStringBuilderAssembler builder(state(), new_length);
+
+  // Compute the prefix.
+  {
+    Label next(this);
+
+    GotoIf(SmiEqual(match_start_index, smi_zero), &next);
+    const TNode<String> prefix =
+        CAST(CallBuiltin(Builtin::kStringSubstring, context, subject_string,
+                         IntPtrConstant(0), SmiUntag(match_start_index)));
+    builder.Append(F(s, prefix), fst_length);
+
+    Goto(&next);
+    BIND(&next);
+  }
+
+  // Compute the string to replace with.
+
+  Label if_iscallablereplace(this), if_notcallablereplace(this);
+  GotoIf(TaggedIsSmi(replace), &if_notcallablereplace);
+  Branch(IsCallableMap(LoadMap(CAST(replace))), &if_iscallablereplace,
+         &if_notcallablereplace);
+
+  BIND(&if_iscallablereplace);
+  {
+    const TNode<Object> replacement =
+        Call(context, replace, UndefinedConstant(), search_string,
+             match_start_index, subject_string);
+    const TNode<String> replacement_string =
+        ToString_Inline(context, replacement);
+    builder.Append(F(s, replacement_string),
+                   F(s, LoadStringLengthAsWord32(replacement_string)));
+    Goto(&out);
+  }
+
+  BIND(&if_notcallablereplace);
+  {
+    const TNode<String> replace_string = ToString_Inline(context, replace);
+    const TNode<String> replacement =
+        GetSubstitution(context, subject_string, match_start_index,
+                        match_end_index, replace_string);
+    builder.Append(F(s, replacement),
+                   F(s, LoadStringLengthAsWord32(replacement)));
+    Goto(&out);
+  }
+
+  BIND(&out);
+  {
+    const TNode<String> suffix =
+        CAST(CallBuiltin(Builtin::kStringSubstring, context, subject_string,
+                         SmiUntag(match_end_index), subject_length));
+    builder.Append(F(s, suffix), thd_length);
+    Return(builder.ToString());
+  }
+#else   // V8_STRING_BUILDER_BUFFER_BOOL
   TVARIABLE(String, var_result, EmptyStringConstant());
 
   // Compute the prefix.
@@ -1413,6 +1889,7 @@ TF_BUILTIN(StringPrototypeReplace, StringBuiltinsAssembler) {
         Builtin::kStringAdd_CheckNone, context, var_result.value(), suffix);
     Return(result);
   }
+#endif  // V8_STRING_BUILDER_BUFFER_BOOL
 }
 
 // ES #sec-string.prototype.matchAll
@@ -1535,7 +2012,11 @@ TNode<JSArray> StringBuiltinsAssembler::StringToArray(
     TNode<IntPtrT> length = SmiToIntPtr(length_smi);
 
     ToDirectStringAssembler to_direct(state(), subject_string);
+#if V8_STRING_BUILDER_BUFFER_BOOL
+    to_direct.ToDirect();
+#else
     to_direct.TryToDirect(&call_runtime);
+#endif
 
     // The extracted direct string may be two-byte even though the wrapping
     // string is one-byte.
@@ -1865,6 +2346,11 @@ void StringBuiltinsAssembler::CopyStringCharacters(
           from_one_byte ? "ONE_BYTE_ENCODING" : "TWO_BYTE_ENCODING", " -> ",
           to_one_byte ? "ONE_BYTE_ENCODING" : "TWO_BYTE_ENCODING");
 
+  if constexpr (std::is_same_v<T, String>) {
+    CSA_DCHECK(this,
+               IsSequentialStringInstanceType(LoadInstanceType(from_string)));
+  }
+
   ElementsKind from_kind = from_one_byte ? UINT8_ELEMENTS : UINT16_ELEMENTS;
   ElementsKind to_kind = to_one_byte ? UINT8_ELEMENTS : UINT16_ELEMENTS;
   static_assert(OFFSET_OF_DATA_START(SeqOneByteString) ==
@@ -1916,6 +2402,62 @@ void StringBuiltinsAssembler::CopyStringCharacters(
       from_increment, LoopUnrollingMode::kYes, IndexAdvanceMode::kPost);
 }
 
+void StringBuiltinsAssembler::CopyStringCharacters2(
+    TNode<RawPtrT> from_ptr, TNode<RawPtrT> to_ptr, TNode<IntPtrT> from_index,
+    TNode<IntPtrT> to_index, TNode<IntPtrT> character_count,
+    String::Encoding from_encoding, String::Encoding to_encoding) {
+  bool from_one_byte = from_encoding == String::ONE_BYTE_ENCODING;
+  bool to_one_byte = to_encoding == String::ONE_BYTE_ENCODING;
+  Comment("CopyStringCharacters2 ",
+          from_one_byte ? "ONE_BYTE_ENCODING" : "TWO_BYTE_ENCODING", " -> ",
+          to_one_byte ? "ONE_BYTE_ENCODING" : "TWO_BYTE_ENCODING");
+
+  ElementsKind from_kind = from_one_byte ? UINT8_ELEMENTS : UINT16_ELEMENTS;
+  ElementsKind to_kind = to_one_byte ? UINT8_ELEMENTS : UINT16_ELEMENTS;
+  TNode<IntPtrT> from_offset = ElementOffsetFromIndex(from_index, from_kind);
+  TNode<IntPtrT> to_offset = ElementOffsetFromIndex(to_index, to_kind);
+  TNode<IntPtrT> byte_count =
+      ElementOffsetFromIndex(character_count, from_kind);
+  TNode<IntPtrT> limit_offset = IntPtrAdd(from_offset, byte_count);
+
+  // Prepare the fast loop.
+  MachineType type =
+      from_one_byte ? MachineType::Uint8() : MachineType::Uint16();
+  MachineRepresentation rep = to_one_byte ? MachineRepresentation::kWord8
+                                          : MachineRepresentation::kWord16;
+  int from_increment = 1 << ElementsKindToShiftSize(from_kind);
+  int to_increment = 1 << ElementsKindToShiftSize(to_kind);
+
+  TVARIABLE(IntPtrT, current_to_offset, to_offset);
+  VariableList vars({&current_to_offset}, zone());
+  int to_index_constant = 0, from_index_constant = 0;
+  bool index_same = (from_encoding == to_encoding) &&
+                    (from_index == to_index ||
+                     (TryToInt32Constant(from_index, &from_index_constant) &&
+                      TryToInt32Constant(to_index, &to_index_constant) &&
+                      from_index_constant == to_index_constant));
+  BuildFastLoop<IntPtrT>(
+      vars, from_offset, limit_offset,
+      [&](TNode<IntPtrT> offset) {
+        compiler::Node* value = Load(type, from_ptr, offset);
+#if DEBUG
+        // Copying two-byte characters to one-byte is okay if callers have
+        // checked that this loses no information.
+        if (v8_flags.debug_code && !from_one_byte && to_one_byte) {
+          CSA_DCHECK(this, Uint32LessThanOrEqual(UncheckedCast<Uint32T>(value),
+                                                 Uint32Constant(0xFF)));
+        }
+#endif
+        StoreNoWriteBarrier(rep, to_ptr,
+                            index_same ? offset : current_to_offset.value(),
+                            value);
+        if (!index_same) {
+          Increment(&current_to_offset, to_increment);
+        }
+      },
+      from_increment, LoopUnrollingMode::kYes, IndexAdvanceMode::kPost);
+}
+
 // A wrapper around CopyStringCharacters which determines the correct string
 // encoding, allocates a corresponding sequential string, and then copies the
 // given character range using CopyStringCharacters.
@@ -1927,6 +2469,10 @@ TNode<String> StringBuiltinsAssembler::AllocAndCopyStringCharacters(
     TNode<T> from, TNode<BoolT> from_is_one_byte, TNode<IntPtrT> from_index,
     TNode<IntPtrT> character_count) {
   CSA_DCHECK(this, IntPtrGreaterThan(character_count, IntPtrConstant(0)));
+
+  if constexpr (std::is_same_v<T, String>) {
+    CSA_DCHECK(this, IsSequentialStringInstanceType(LoadInstanceType(from)));
+  }
 
   Label end(this), one_byte_sequential(this), two_byte_sequential(this);
   TVARIABLE(String, var_result);
@@ -2035,6 +2581,121 @@ TNode<String> StringBuiltinsAssembler::AllocAndCopyStringCharacters(
   return var_result.value();
 }
 
+TNode<String> StringBuiltinsAssembler::AllocAndCopyStringCharacters2(
+    ToDirectStringAssembler& tasm, TNode<BoolT> from_is_one_byte,
+    TNode<IntPtrT> from_index, TNode<IntPtrT> character_count) {
+  CSA_DCHECK(this, IntPtrGreaterThan(character_count, IntPtrConstant(0)));
+
+  Label end(this), one_byte_sequential(this), two_byte_sequential(this),
+      unreachable(this, Label::kDeferred);
+  TVARIABLE(String, var_result);
+
+  Branch(from_is_one_byte, &one_byte_sequential, &two_byte_sequential);
+
+  // The subject string is a sequential one-byte string.
+  BIND(&one_byte_sequential);
+  {
+    TNode<String> result = AllocateNonEmptySeqOneByteString(
+        Unsigned(TruncateIntPtrToInt32(character_count)));
+    CopyStringCharacters2(tasm.PointerToData(&unreachable),
+                          DirectStringData(result, LoadInstanceType(result)),
+                          from_index, IntPtrConstant(0), character_count,
+                          String::ONE_BYTE_ENCODING, String::ONE_BYTE_ENCODING);
+    var_result = result;
+    Goto(&end);
+  }
+
+  // The subject string is a sequential two-byte string.
+  BIND(&two_byte_sequential);
+  {
+    // Check if the to-be-copied range happens to contain only one-byte
+    // characters, and copy it to a one-byte string if so.
+    // If the range is long enough, we check 8 characters at a time, to reduce
+    // the amount of branching.
+    // For a more readable version of this logic, see {StringFromTwoByteSlice}
+    // in wasm.tq.
+    TNode<IntPtrT> start_offset =
+        ElementOffsetFromIndex(from_index, UINT16_ELEMENTS);
+    TNode<IntPtrT> end_offset = IntPtrAdd(
+        start_offset, ElementOffsetFromIndex(character_count, UINT16_ELEMENTS));
+    TNode<IntPtrT> eight_char_loop_end = IntPtrSub(
+        end_offset, ElementOffsetFromIndex(IntPtrConstant(8), UINT16_ELEMENTS));
+
+    TVARIABLE(IntPtrT, var_cursor, start_offset);
+    TNode<RawPtrT> raw_from = tasm.PointerToData(&unreachable);
+    Label first_loop(this, &var_cursor), second_loop(this, &var_cursor);
+    Label twobyte(this);
+    Branch(IntPtrLessThanOrEqual(start_offset, eight_char_loop_end),
+           &first_loop, &second_loop);
+    BIND(&first_loop);
+    {
+      TNode<RawPtrT> chunk = RawPtrAdd(raw_from, var_cursor.value());
+      TNode<Uint32T> c1 = Load<Uint16T>(chunk);
+      TNode<Uint32T> c2 = Load<Uint16T>(chunk, IntPtrConstant(2));
+      TNode<Uint32T> bits = Word32Or(c1, c2);
+      TNode<Uint32T> c3 = Load<Uint16T>(chunk, IntPtrConstant(4));
+      bits = Word32Or(bits, c3);
+      TNode<Uint32T> c4 = Load<Uint16T>(chunk, IntPtrConstant(6));
+      bits = Word32Or(bits, c4);
+      TNode<Uint32T> c5 = Load<Uint16T>(chunk, IntPtrConstant(8));
+      bits = Word32Or(bits, c5);
+      TNode<Uint32T> c6 = Load<Uint16T>(chunk, IntPtrConstant(10));
+      bits = Word32Or(bits, c6);
+      TNode<Uint32T> c7 = Load<Uint16T>(chunk, IntPtrConstant(12));
+      bits = Word32Or(bits, c7);
+      TNode<Uint32T> c8 = Load<Uint16T>(chunk, IntPtrConstant(14));
+      bits = Word32Or(bits, c8);
+      GotoIf(Uint32GreaterThan(bits, Uint32Constant(0xFF)), &twobyte);
+      Increment(&var_cursor, 8 * sizeof(uint16_t));
+      Branch(IntPtrLessThanOrEqual(var_cursor.value(), eight_char_loop_end),
+             &first_loop, &second_loop);
+    }
+
+    BIND(&second_loop);
+    TVARIABLE(Uint32T, var_bits, Uint32Constant(0));
+    VariableList vars({&var_bits}, zone());
+    FastLoopBody<IntPtrT> one_char_loop = [&](TNode<IntPtrT> offset) {
+      TNode<Uint32T> c = Load<Uint16T>(raw_from, offset);
+      var_bits = Word32Or(var_bits.value(), c);
+    };
+    BuildFastLoop<IntPtrT>(vars, var_cursor, var_cursor.value(), end_offset,
+                           one_char_loop, sizeof(uint16_t),
+                           LoopUnrollingMode::kNo, IndexAdvanceMode::kPost);
+    GotoIf(Uint32GreaterThan(var_bits.value(), Uint32Constant(0xFF)), &twobyte);
+    // Fallthrough: only one-byte characters in the to-be-copied range.
+    {
+      TNode<String> result = AllocateNonEmptySeqOneByteString(
+          Unsigned(TruncateIntPtrToInt32(character_count)));
+      CopyStringCharacters2(tasm.PointerToData(&unreachable),
+                            DirectStringData(result, LoadInstanceType(result)),
+                            from_index, IntPtrConstant(0), character_count,
+                            String::TWO_BYTE_ENCODING,
+                            String::ONE_BYTE_ENCODING);
+      var_result = result;
+      Goto(&end);
+    }
+
+    BIND(&twobyte);
+    {
+      TNode<String> result = AllocateNonEmptySeqTwoByteString(
+          Unsigned(TruncateIntPtrToInt32(character_count)));
+      CopyStringCharacters2(tasm.PointerToData(&unreachable),
+                            DirectStringData(result, LoadInstanceType(result)),
+                            from_index, IntPtrConstant(0), character_count,
+                            String::TWO_BYTE_ENCODING,
+                            String::TWO_BYTE_ENCODING);
+      var_result = result;
+      Goto(&end);
+    }
+  }
+
+  BIND(&unreachable);
+  Unreachable();
+
+  BIND(&end);
+  return var_result.value();
+}
+
 // TODO(v8:9880): Use UintPtrT here.
 TNode<String> StringBuiltinsAssembler::SubString(TNode<String> string,
                                                  TNode<IntPtrT> from,
@@ -2062,13 +2723,27 @@ TNode<String> StringBuiltinsAssembler::SubString(TNode<String> string,
   // Deal with different string types: update the index if necessary
   // and extract the underlying string.
 
+#if V8_STRING_BUILDER_BUFFER_BOOL
+  TNode<String> direct_string;
+  Label if_builder(this);
+  {
+    Label next(this), if_indirect(this);
+    direct_string = to_direct.TryToDirect(&if_indirect);
+    Goto(&next);
+
+    BIND(&if_indirect);
+    Branch(to_direct.is_external(), &runtime, &if_builder);
+
+    BIND(&next);
+  }
+#else
   TNode<String> direct_string = to_direct.TryToDirect(&runtime);
+#endif
   TNode<IntPtrT> offset = IntPtrAdd(from, to_direct.offset());
   const TNode<BoolT> is_one_byte = to_direct.IsOneByte();
 
-  // The subject string can only be external or sequential string of either
-  // encoding at this point.
-  Label external_string(this);
+  // The subject string can only be a direct string of either encoding at this
+  // point.
   {
     if (v8_flags.string_slices) {
       Label next(this);
@@ -2101,26 +2776,45 @@ TNode<String> StringBuiltinsAssembler::SubString(TNode<String> string,
       BIND(&next);
     }
 
-    // The subject string can only be external or sequential string of either
-    // encoding at this point.
-    GotoIf(to_direct.is_external(), &external_string);
-
-    var_result = AllocAndCopyStringCharacters(direct_string, is_one_byte,
-                                              offset, substr_length);
+    var_result = AllocAndCopyStringCharacters2(to_direct, is_one_byte, offset,
+                                               substr_length);
     Goto(&end);
   }
 
-  // Handle external string.
-  BIND(&external_string);
+#if V8_STRING_BUILDER_BUFFER_BOOL
+  BIND(&if_builder);
   {
-    const TNode<RawPtrT> fake_sequential_string =
-        to_direct.PointerToString(&runtime);
+    // TODO: Rename direct_string.
+    auto s = state();
+    StringBuilderBufferAssembler basm(state());
+    TNode<StringBuilderBuffer> builder = CAST(to_direct.string());
+    auto buffer = basm.LoadBuffer(builder);
+    auto index_mask = basm.sbasm()->LoadIndexMask(buffer);
+    auto old_start_index = basm.LoadStartIndex(builder);
+    auto f_from = F(s, Unsigned(TruncateIntPtrToInt32(from)));
+    auto f_offset = F(s, Unsigned(TruncateIntPtrToInt32(to_direct.offset())));
+    auto f_substr_length = F(s, Unsigned(TruncateIntPtrToInt32(substr_length)));
+    auto new_start_index = (old_start_index + f_from + f_offset) & index_mask;
+    auto new_end_index = (new_start_index + f_substr_length) & index_mask;
 
-    var_result = AllocAndCopyStringCharacters(
-        fake_sequential_string, is_one_byte, offset, substr_length);
+    static_assert(!StringBuilderBuffer::kSupportsTwoByte);
+    Label if_iscontiguous(this), if_notcontiguous(this);
+    Branch(basm.RegionIsContiguous(new_start_index, new_end_index),
+           &if_iscontiguous, &if_notcontiguous);
 
+    BIND(&if_iscontiguous);
+    var_result = basm.New(buffer, f_substr_length, new_start_index,
+                          new_end_index, StringBuilderBuffer::kOneByte,
+                          StringBuilderBuffer::kContiguous);
+    Goto(&end);
+
+    BIND(&if_notcontiguous);
+    var_result = basm.New(buffer, f_substr_length, new_start_index,
+                          new_end_index, StringBuilderBuffer::kOneByte,
+                          StringBuilderBuffer::kNoncontiguous);
     Goto(&end);
   }
+#endif  // V8_STRING_BUILDER_BUFFER_BOOL
 
   BIND(&empty);
   {

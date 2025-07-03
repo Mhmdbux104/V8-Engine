@@ -56,8 +56,16 @@ extern enum StringRepresentationTag extends uint32 {
   kConsStringTag,
   kExternalStringTag,
   kSlicedStringTag,
-  kThinStringTag
+  kThinStringTag,
+  kStringBuilderNaryTag,
+  kStringBuilderBufferDirectTag,
+  kStringBuilderBufferIndirectTag
 }
+
+const kIsStringBuilderBufferMask:
+    constexpr uint16 generates 'kIsStringBuilderBufferMask';
+const kIsStringBuilderBufferTag:
+    constexpr uint16 generates 'kIsStringBuilderBufferTag';
 
 bitfield struct StringInstanceType extends uint16 {
   representation: StringRepresentationTag: 3 bit;
@@ -228,8 +236,15 @@ extern macro StringWriteToFlatTwoByte(
     String, RawPtr<char16>, int32, int32): void;
 extern macro IsSequentialString(String): bool;
 
+namespace runtime {
+extern runtime FlattenString(NoContext, String): String;
+}
+
 // Corresponds to String::SlowFlatten in the C++ runtime.
 builtin StringSlowFlatten(cons: ConsString): String {
+  // TODO re-enable once we have an impl for nary strings below.
+  return runtime::FlattenString(kNoContext, cons);
+  /*
   // TurboFan can create cons strings with empty first parts. Make sure the
   // cons shape is canonicalized by the end of this function (either here, if
   // returning early, or below). Note this case is very rare in practice.
@@ -258,13 +273,28 @@ builtin StringSlowFlatten(cons: ConsString): String {
   cons.first = flat;
   cons.second = kEmptyString;
   return flat;
+  */
 }
+
+// TODO: Back to builtin?
+macro StringSlowFlatten(nary: StringBuilderNary): String {
+  // TODO a CSA impl.
+  return runtime::FlattenString(kNoContext, nary);
+}
+
+extern macro StringSlowFlatten(StringBuilderBuffer): String;
 
 // Corresponds to String::Flatten in the C++ runtime.
 macro Flatten(string: String): String {
   typeswitch (string) {
     case (cons: ConsString): {
       return Flatten(cons);
+    }
+    case (builder: StringBuilderBuffer): {
+      return Flatten(builder);
+    }
+    case (nary: StringBuilderNary): {
+      return Flatten(nary);
     }
     case (thin: ThinString): {
       dcheck(!Is<ConsString>(thin.actual));
@@ -279,6 +309,30 @@ macro Flatten(cons: ConsString): String {
   if (cons.IsFlat()) return cons.first;
   return StringSlowFlatten(cons);
 }
+
+macro Flatten(nary: StringBuilderNary): String {
+  const b = nary.buffer;
+  if (Is<String>(b)) return UnsafeCast<String>(b);
+  return StringSlowFlatten(nary);
+}
+
+macro Flatten(builder: StringBuilderBuffer): String {
+  @if(V8_STRING_BUILDER_BUFFER_BOOL) {
+    const repr = builder.StringInstanceType().representation;
+    if (repr == StringRepresentationTag::kStringBuilderBufferDirectTag) {
+      return builder;
+    }
+    return StringSlowFlatten(builder);
+  }
+  @ifnot(V8_STRING_BUILDER_BUFFER_BOOL) {
+    return builder;
+  }
+}
+
+const kSBufferFirstCharIndex:
+    constexpr intptr generates 'SBuffer::kFirstCharIndex';
+const kByteArrayValuesOffset:
+    constexpr int32 generates 'OFFSET_OF_DATA_START(ByteArray)';
 
 // Get a slice to the string data, flatten only if unavoidable for this.
 macro StringToSlice(string: String): never labels OneByte(ConstSlice<char8>),
@@ -296,6 +350,28 @@ macro StringToSlice(string: String): never labels OneByte(ConstSlice<char8>),
       }
       case (s: ThinString): {
         string = s.actual;
+      }
+      case (s: StringBuilderNary): {
+        string = Flatten(s);
+      }
+      case (s: StringBuilderBuffer): {
+        @if(V8_STRING_BUILDER_BUFFER_BOOL) {
+          if (s.StringInstanceType().representation ==
+              StringRepresentationTag::kStringBuilderBufferDirectTag) {
+            dcheck(s.StringInstanceType().is_one_byte);
+            const startIndex: intptr = Convert<intptr>(s.start_index);
+            let slice = torque_internal::unsafe::NewConstSlice<char8>(
+                s.buffer,
+                kByteArrayValuesOffset + kSBufferFirstCharIndex + startIndex +
+                    offset,
+                length);
+            goto OneByte(slice);
+          }
+          string = Flatten(s);
+        }
+        @ifnot(V8_STRING_BUILDER_BUFFER_BOOL) {
+          string = s;
+        }
       }
       case (s: ConsString): {
         string = Flatten(s);

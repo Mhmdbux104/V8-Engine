@@ -15,6 +15,7 @@
 #include "src/handles/handles.h"
 #include "src/logging/runtime-call-stats-scope.h"
 #include "src/objects/objects-inl.h"
+#include "src/objects/string-builder-buffer.h"
 #include "src/parsing/scanner.h"
 #include "src/strings/unicode-inl.h"
 
@@ -73,6 +74,38 @@ class OnHeapStream {
       : string_(string), start_offset_(start_offset), length_(end) {}
 
   OnHeapStream(const OnHeapStream&) V8_NOEXCEPT : start_offset_(0), length_(0) {
+    UNREACHABLE();
+  }
+
+  // The no_gc argument is only here because of the templated way this class
+  // is used along with other implementations that require V8 heap access.
+  Range<Char> GetDataAt(size_t pos, RuntimeCallStats* stats,
+                        DisallowGarbageCollection* no_gc) {
+    return {&string_->GetChars(*no_gc)[start_offset_ + std::min(length_, pos)],
+            &string_->GetChars(*no_gc)[start_offset_ + length_]};
+  }
+
+  static const bool kCanBeCloned = false;
+  static const bool kCanAccessHeap = true;
+
+ private:
+  Handle<String> string_;
+  const size_t start_offset_;
+  const size_t length_;
+};
+
+template <typename Char>
+class StringBuilderBufferStream {
+ public:
+  using String = StringBuilderBuffer;
+
+  StringBuilderBufferStream(Handle<String> string, size_t start_offset,
+                            size_t end)
+      : string_(string), start_offset_(start_offset), length_(end) {}
+
+  StringBuilderBufferStream(const StringBuilderBufferStream&) V8_NOEXCEPT
+      : start_offset_(0),
+        length_(0) {
     UNREACHABLE();
   }
 
@@ -880,6 +913,17 @@ Utf16CharacterStream* ScannerStream::For(Isolate* isolate, Handle<String> data,
     Tagged<String> parent = string->parent();
     if (IsThinString(parent)) parent = Cast<ThinString>(parent)->actual();
     data = handle(parent, isolate);
+#if V8_STRING_BUILDER_BUFFER_BOOL
+  } else if (IsStringBuilderBuffer(*data)) {
+    Handle<StringBuilderBuffer> builder(Cast<StringBuilderBuffer>(*data),
+                                        isolate);
+    if (!builder->IsFlat()) {
+      SB::Flatten(isolate, builder, AllocationType::kYoung);
+    }
+    return new BufferedCharacterStream<StringBuilderBufferStream>(
+        static_cast<size_t>(start_pos), builder, start_offset,
+        static_cast<size_t>(end_pos));
+#endif
   } else {
     data = String::Flatten(isolate, data);
   }

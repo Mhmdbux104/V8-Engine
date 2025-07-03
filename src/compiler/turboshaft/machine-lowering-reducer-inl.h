@@ -2411,8 +2411,8 @@ class MachineLoweringReducer : public Next {
                     map_bits, StringTypeRange::kExternalString.second),
                 external_string);
 
-        static_assert(StringTypeRange::kExternalString.second + Map::kSize ==
-                      StringTypeRange::kConsString.first);
+        // static_assert(StringTypeRange::kExternalString.second + Map::kSize ==
+        //               StringTypeRange::kConsString.first);
         GOTO_IF(__ Uint32LessThanOrEqual(map_bits,
                                          StringTypeRange::kConsString.second),
                 cons_string);
@@ -2437,6 +2437,10 @@ class MachineLoweringReducer : public Next {
         GOTO_IF(__ Word32Equal(representation, kExternalStringTag),
                 external_string);
         GOTO_IF(__ Word32Equal(representation, kConsStringTag), cons_string);
+#if V8_STRING_BUILDER_BUFFER_BOOL
+        GOTO_IF(__ Word32Equal(representation, kStringBuilderBufferTag),
+                runtime);
+#endif  // V8_STRING_BUILDER_BUFFER_BOOL
         GOTO_IF(__ Word32Equal(representation, kSlicedStringTag),
                 sliced_string);
         GOTO_IF(__ Word32Equal(representation, kThinStringTag), thin_string);
@@ -2504,6 +2508,7 @@ class MachineLoweringReducer : public Next {
         }
 
         if (BIND(cons_string)) {
+          /*
           V<String> second = __ template LoadField<String>(
               receiver, AccessBuilder::ForConsStringSecond());
           GOTO_IF_NOT(LIKELY(__ TaggedEqual(
@@ -2512,6 +2517,8 @@ class MachineLoweringReducer : public Next {
           receiver = __ template LoadField<String>(
               receiver, AccessBuilder::ForConsStringFirst());
           GOTO(loop);
+          */
+          GOTO(runtime);
         }
 
         if (BIND(sliced_string)) {

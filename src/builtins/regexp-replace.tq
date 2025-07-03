@@ -22,9 +22,14 @@ extern transitioning macro
         implicit context: Context)(JSRegExp, String, RegExpData, String):
         String;
 
+extern transitioning macro
+    RegExpBuiltinsAssembler::RegExpReplaceCallableNoExplicitCaptures(
+        implicit context: Context)(FixedArray, intptr, String, Callable):
+        String;
+
 // matchesCapacity is the length of the matchesElements FixedArray, and
 // matchesElements is allowed to contain holes at the end.
-transitioning macro RegExpReplaceCallableNoExplicitCaptures(
+transitioning macro RegExpReplaceCallableNoExplicitCaptures2(
     implicit context: Context)(matchesElements: FixedArray,
     matchesCapacity: intptr, string: String, replaceFn: Callable): intptr {
   let matchStart: Smi = 0;
@@ -123,9 +128,19 @@ transitioning macro RegExpReplaceFastGlobalCallable(
   // this case we can simplify quite a bit and end up with something faster.
   let matchesLength: intptr;
   if (nofCaptures == 2) {
-    matchesLength = RegExpReplaceCallableNoExplicitCaptures(
-        matches, matchesCapacityInt, string, replaceFn);
+    @if(V8_STRING_BUILDER_BUFFER_BOOL) {
+      return RegExpReplaceCallableNoExplicitCaptures(
+          matches, matchesCapacityInt, string, replaceFn);
+    }
+    @ifnot(V8_STRING_BUILDER_BUFFER_BOOL) {
+      matchesLength = RegExpReplaceCallableNoExplicitCaptures2(
+          matches, matchesCapacityInt, string, replaceFn);
+    }
   } else {
+    if (false) {
+      matchesLength = RegExpReplaceCallableNoExplicitCaptures2(
+          matches, matchesCapacityInt, string, replaceFn);
+    }
     matchesLength = RegExpReplaceCallableWithExplicitCaptures(
         matches, matchesCapacityInt, replaceFn);
   }

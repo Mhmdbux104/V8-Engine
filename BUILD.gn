@@ -29,6 +29,9 @@ if (is_ios) {
 emit_builtins_as_inline_asm = is_win && is_clang
 
 declare_args() {
+  # {default,nary,buffer}
+  v8_string_builder = "default"
+
   # Print to stdout on Android.
   v8_android_log_stdout = false
 
@@ -1182,6 +1185,12 @@ config("features") {
     ":cppgc_header_features",
   ]
 
+  if (v8_string_builder == "nary") {
+    defines += [ "V8_STRING_BUILDER_NARY" ]
+  } else if (v8_string_builder == "buffer") {
+    defines += [ "V8_STRING_BUILDER_BUFFER" ]
+  }
+
   if (cppgc_enable_verify_heap) {
     defines += [ "CPPGC_VERIFY_HEAP" ]
   }
@@ -1924,6 +1933,12 @@ if (v8_postmortem_support) {
       "src/objects/string-comparator.h",
       "src/objects/string.h",
       "src/objects/string-inl.h",
+      "src/objects/string-builder-nary.cc",
+      "src/objects/string-builder-nary.h",
+      "src/objects/string-builder-nary-inl.h",
+      "src/objects/string-builder-buffer.cc",
+      "src/objects/string-builder-buffer.h",
+      "src/objects/string-builder-buffer-inl.h",
       "src/objects/struct.h",
       "src/objects/struct-inl.h",
       "src/objects/tagged.h",
@@ -2153,6 +2168,8 @@ torque_files = [
   "src/objects/shared-function-info.tq",
   "src/objects/source-text-module.tq",
   "src/objects/string.tq",
+  "src/objects/string-builder-nary.tq",
+  "src/objects/string-builder-buffer.tq",
   "src/objects/struct.tq",
   "src/objects/swiss-hash-table-helpers.tq",
   "src/objects/swiss-name-dictionary.tq",
@@ -3073,6 +3090,8 @@ v8_source_set("v8_initializers") {
     "src/builtins/profile-data-reader.cc",
     "src/builtins/profile-data-reader.h",
     "src/builtins/setup-builtins-internal.cc",
+    "src/builtins/string-builder-buffer-gen.cc",
+    "src/builtins/string-builder-buffer-gen.h",
     "src/builtins/torque-csa-header-includes.h",
     "src/codegen/code-stub-assembler-inl.h",
     "src/codegen/code-stub-assembler.cc",
@@ -4167,6 +4186,10 @@ v8_header_set("v8_internal_headers") {
     "src/objects/smi.h",
     "src/objects/source-text-module-inl.h",
     "src/objects/source-text-module.h",
+    "src/objects/string-builder-buffer-inl.h",
+    "src/objects/string-builder-buffer.h",
+    "src/objects/string-builder-nary-inl.h",
+    "src/objects/string-builder-nary.h",
     "src/objects/string-comparator.h",
     "src/objects/string-forwarding-table-inl.h",
     "src/objects/string-forwarding-table.h",
@@ -5752,6 +5775,8 @@ v8_source_set("v8_base_without_compiler") {
     "src/objects/shared-function-info.cc",
     "src/objects/simd.cc",
     "src/objects/source-text-module.cc",
+    "src/objects/string-builder-buffer.cc",
+    "src/objects/string-builder-nary.cc",
     "src/objects/string-comparator.cc",
     "src/objects/string-forwarding-table.cc",
     "src/objects/string-table.cc",

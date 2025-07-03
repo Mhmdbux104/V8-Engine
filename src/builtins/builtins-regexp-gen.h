@@ -15,6 +15,8 @@
 namespace v8 {
 namespace internal {
 
+class InternalStringBuilderAssembler;
+
 class RegExpBuiltinsAssembler : public CodeStubAssembler {
  public:
   explicit RegExpBuiltinsAssembler(compiler::CodeAssemblerState* state)
@@ -230,15 +232,28 @@ class RegExpBuiltinsAssembler : public CodeStubAssembler {
                                                 TNode<JSRegExp> regexp,
                                                 TNode<String> subject,
                                                 TNode<RegExpData> data);
+#if V8_STRING_BUILDER_BUFFER_BOOL
+  void AppendStringSlice(TNode<Context> context,
+                         InternalStringBuilderAssembler& builder,
+                         TNode<String> from_string, TNode<Smi> slice_start,
+                         TNode<Smi> slice_end);
+#else
   TNode<String> AppendStringSlice(TNode<Context> context,
                                   TNode<String> to_string,
                                   TNode<String> from_string,
-                                  TNode<Smi> slice_start, TNode<Smi> slice_end);
+                                  TNode<Smi> slice_start, TNode<Smi> slice_end,
+                                  TVariable<BoolT>* var_is_first_slice);
+#endif
   TNode<String> RegExpReplaceGlobalSimpleString(TNode<Context> context,
                                                 TNode<JSRegExp> regexp,
                                                 TNode<String> subject,
                                                 TNode<RegExpData> data,
                                                 TNode<String> replace_string);
+
+  TNode<String> RegExpReplaceCallableNoExplicitCaptures(
+      TNode<Context> context, TNode<FixedArray> matches_elements,
+      TNode<IntPtrT> matches_capacity, TNode<String> subject_string,
+      TNode<Object> replace_function);
 };
 
 class RegExpMatchAllAssembler : public RegExpBuiltinsAssembler {

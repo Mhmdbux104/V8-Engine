@@ -141,6 +141,18 @@
   V(string_to_string, string_to_string, StringToString)                      \
   V(suppressed_string, suppressed_string, SuppressedString)                  \
   V(SeqTwoByteStringMap, seq_two_byte_string_map, SeqTwoByteStringMap)       \
+  V(StringBuilderBufferDirectOneByteMap,                                     \
+    string_builder_buffer_direct_one_byte_map,                               \
+    StringBuilderBufferDirectOneByteMap)                                     \
+  V(StringBuilderBufferDirectTwoByteMap,                                     \
+    string_builder_buffer_direct_two_byte_map,                               \
+    StringBuilderBufferDirectTwoByteMap)                                     \
+  V(StringBuilderBufferIndirectOneByteMap,                                   \
+    string_builder_buffer_indirect_one_byte_map,                             \
+    StringBuilderBufferIndirectOneByteMap)                                   \
+  V(StringBuilderBufferIndirectTwoByteMap,                                   \
+    string_builder_buffer_indirect_two_byte_map,                             \
+    StringBuilderBufferIndirectTwoByteMap)                                   \
   V(TheHoleValue, the_hole_value, TheHole)                                   \
   V(PropertyCellHoleValue, property_cell_hole_value, PropertyCellHole)       \
   V(HashTableHoleValue, hash_table_hole_value, HashTableHole)                \

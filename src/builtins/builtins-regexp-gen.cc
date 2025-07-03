@@ -11,6 +11,7 @@
 #include "src/builtins/builtins-utils-gen.h"
 #include "src/builtins/builtins.h"
 #include "src/builtins/growable-fixed-array-gen.h"
+#include "src/builtins/string-builder-buffer-gen.h"
 #include "src/codegen/code-stub-assembler-inl.h"
 #include "src/codegen/macro-assembler.h"
 #include "src/common/globals.h"
@@ -21,6 +22,7 @@
 #include "src/objects/js-regexp.h"
 #include "src/objects/regexp-match-info.h"
 #include "src/regexp/regexp-flags.h"
+#include "src/strings/string-builder-inl.h"
 
 namespace v8 {
 namespace internal {
@@ -2091,16 +2093,59 @@ TNode<Union<Null, JSArray>> RegExpBuiltinsAssembler::RegExpMatchGlobal(
   return var_result.value();
 }
 
-TNode<String> RegExpBuiltinsAssembler::AppendStringSlice(
-    TNode<Context> context, TNode<String> to_string, TNode<String> from_string,
-    TNode<Smi> slice_start, TNode<Smi> slice_end) {
-  // TODO(jgruber): Consider inlining this.
+#if V8_STRING_BUILDER_BUFFER_BOOL
+void RegExpBuiltinsAssembler::AppendStringSlice(
+    TNode<Context> context, InternalStringBuilderAssembler& builder,
+    TNode<String> from_string, TNode<Smi> slice_start, TNode<Smi> slice_end) {
+  // TODO(jgruber): Consider inlining parts of this function.
   CSA_DCHECK(this, SmiLessThanOrEqual(slice_start, slice_end));
+
+  Label out(this);
+  GotoIf(SmiEqual(slice_start, slice_end), &out);
+
   TNode<String> slice = CAST(CallBuiltin(Builtin::kSubString, context,
                                          from_string, slice_start, slice_end));
-  return CAST(
-      CallBuiltin(Builtin::kStringAdd_CheckNone, context, to_string, slice));
+
+  auto s = state();
+  builder.Append(F(s, slice),
+                 F(s, Unsigned(SmiToInt32(SmiSub(slice_end, slice_start)))));
+  Goto(&out);
+
+  BIND(&out);
 }
+#else   // V8_STRING_BUILDER_BUFFER_BOOL
+TNode<String> RegExpBuiltinsAssembler::AppendStringSlice(
+    TNode<Context> context, TNode<String> to_string, TNode<String> from_string,
+    TNode<Smi> slice_start, TNode<Smi> slice_end,
+    TVariable<BoolT>* var_is_first_slice) {
+  // TODO(jgruber): Consider inlining parts of this function.
+  CSA_DCHECK(this, SmiLessThanOrEqual(slice_start, slice_end));
+
+  TVARIABLE(String, var_result, to_string);
+  Label if_is_first_slice(this), out(this);
+
+  GotoIf(SmiEqual(slice_start, slice_end), &out);
+
+  TNode<String> slice = CAST(CallBuiltin(Builtin::kSubString, context,
+                                         from_string, slice_start, slice_end));
+  GotoIf(var_is_first_slice->value(), &if_is_first_slice,
+         GotoHint::kFallthrough);
+
+  // Not the first slice.
+  var_result = CAST(CallBuiltin(Builtin::kStringAdd_MutateInputStringBuilder,
+                                context, to_string, slice));
+  Goto(&out);
+
+  BIND(&if_is_first_slice);
+  var_result = CAST(
+      CallBuiltin(Builtin::kStringAdd_CheckNone, context, to_string, slice));
+  *var_is_first_slice = Int32FalseConstant();
+  Goto(&out);
+
+  BIND(&out);
+  return var_result.value();
+}
+#endif  // V8_STRING_BUILDER_BUFFER_BOOL
 
 TNode<String> RegExpBuiltinsAssembler::RegExpReplaceGlobalSimpleString(
     TNode<Context> context, TNode<JSRegExp> regexp, TNode<String> subject,
@@ -2116,10 +2161,29 @@ TNode<String> RegExpBuiltinsAssembler::RegExpReplaceGlobalSimpleString(
 
   TNode<Smi> replace_string_length = LoadStringLengthAsSmi(replace_string);
 
-  TVARIABLE(String, var_result, EmptyStringConstant());
   TVARIABLE(Smi, var_last_match_end, SmiConstant(0));
 
-  VariableList merge_vars({&var_result, &var_last_match_end}, zone());
+#if V8_STRING_BUILDER_BUFFER_BOOL
+  auto s = state();
+  auto replace_string_length_u = F(s, LoadStringLengthAsWord32(replace_string));
+  InternalStringBuilderAssembler builder(
+      state(), F(s, LoadStringLengthAsWord32(subject)));
+  VariableList merge_vars(
+      {
+          &var_last_match_end,
+          builder.v0(),
+          builder.v1(),
+          builder.v2(),
+          builder.v3(),
+      },
+      zone());
+#else   // V8_STRING_BUILDER_BUFFER_BOOL
+  TVARIABLE(String, var_result, EmptyStringConstant());
+  TVARIABLE(BoolT, var_is_first_slice, Int32TrueConstant());
+  VariableList merge_vars(
+      {&var_result, &var_last_match_end, &var_is_first_slice}, zone());
+#endif  // V8_STRING_BUILDER_BUFFER_BOOL
+
   RegExpExecInternal_Batched(
       context, regexp, subject, data, merge_vars,
       [&](TNode<IntPtrT> num_matches_in_batch) {},
@@ -2128,18 +2192,41 @@ TNode<String> RegExpBuiltinsAssembler::RegExpReplaceGlobalSimpleString(
         TNode<Smi> start = SmiFromInt32(match_start);
         TNode<Smi> end = SmiFromInt32(match_end);
 
+#if V8_STRING_BUILDER_BUFFER_BOOL
+        AppendStringSlice(context, builder, subject, var_last_match_end.value(),
+                          start);
+#else   // V8_STRING_BUILDER_BUFFER_BOOL
+        // TODO: var_is_first_slice is broken wrt empty_string.
+
         // Append the slice between this and the previous match.
         var_result = AppendStringSlice(context, var_result.value(), subject,
-                                       var_last_match_end.value(), start);
+                                       var_last_match_end.value(), start,
+                                       &var_is_first_slice);
+#endif  // V8_STRING_BUILDER_BUFFER_BOOL
 
         // Append the replace_string.
         {
           Label next(this);
           GotoIf(SmiEqual(replace_string_length, SmiConstant(0)), &next);
+#if V8_STRING_BUILDER_BUFFER_BOOL
+          builder.Append(F(s, replace_string), replace_string_length_u);
+          Goto(&next);
+#else   // V8_STRING_BUILDER_BUFFER_BOOL
+          Label if_is_first_slice(this);
+          GotoIf(var_is_first_slice.value(), &if_is_first_slice,
+                 GotoHint::kFallthrough);
 
+          var_result =
+              CAST(CallBuiltin(Builtin::kStringAdd_MutateInputStringBuilder,
+                               context, var_result.value(), replace_string));
+          Goto(&next);
+
+          BIND(&if_is_first_slice);
           var_result = CAST(CallBuiltin(Builtin::kStringAdd_CheckNone, context,
                                         var_result.value(), replace_string));
+          var_is_first_slice = Int32FalseConstant();
           Goto(&next);
+#endif  // V8_STRING_BUILDER_BUFFER_BOOL
 
           BIND(&next);
         }
@@ -2147,10 +2234,110 @@ TNode<String> RegExpBuiltinsAssembler::RegExpReplaceGlobalSimpleString(
         var_last_match_end = end;
       });
 
-  var_result = AppendStringSlice(context, var_result.value(), subject,
-                                 var_last_match_end.value(),
-                                 LoadStringLengthAsSmi(subject));
+#if V8_STRING_BUILDER_BUFFER_BOOL
+  AppendStringSlice(context, builder, subject, var_last_match_end.value(),
+                    LoadStringLengthAsSmi(subject));
+  return builder.ToString();
+#else   // V8_STRING_BUILDER_BUFFER_BOOL
+  var_result = AppendStringSlice(
+      context, var_result.value(), subject, var_last_match_end.value(),
+      LoadStringLengthAsSmi(subject), &var_is_first_slice);
   return var_result.value();
+#endif  // V8_STRING_BUILDER_BUFFER_BOOL
+}
+
+TNode<String> RegExpBuiltinsAssembler::RegExpReplaceCallableNoExplicitCaptures(
+    TNode<Context> context, TNode<FixedArray> matches_elements,
+    TNode<IntPtrT> matches_capacity, TNode<String> subject_string,
+    TNode<Object> replace_function) {
+  auto s = state();
+  auto f_subject_string = F(s, subject_string);
+  InternalStringBuilderAssembler builder(
+      s, F(s, LoadStringLengthAsWord32(subject_string)));
+  TVARIABLE(IntPtrT, var_i, IntPtrConstant(0));
+  TVARIABLE(Uint32T, var_match_start, Uint32Constant(0));
+  VariableList merge_vars(
+      {
+          &var_i,
+          &var_match_start,
+          builder.v0(),
+          builder.v1(),
+          builder.v2(),
+          builder.v3(),
+      },
+      zone());
+  Label out(this), loop_header(this, merge_vars);
+
+  Goto(&loop_header);
+  BIND(&loop_header);
+
+  // Loop condition:
+  GotoIf(IntPtrEqual(var_i.value(), matches_capacity), &out);
+  {
+    Label if_x_is_smi(this), if_x_is_string(this), next(this);
+
+    auto x = LoadFixedArrayElement(matches_elements, var_i.value());
+    GotoIf(IsTheHole(x), &out, GotoHint::kFallthrough);
+    Branch(TaggedIsSmi(x), &if_x_is_smi, &if_x_is_string);
+
+    BIND(&if_x_is_smi);
+    {
+      Label if_x_is_positive(this), if_x_is_zero_or_negative(this);
+      TNode<IntPtrT> x_intptr = SmiUntag(CAST(x));
+      Branch(IntPtrGreaterThan(x_intptr, IntPtrConstant(0)), &if_x_is_positive,
+             &if_x_is_zero_or_negative);
+
+      BIND(&if_x_is_positive);
+      {
+        // Position and length encoded in one smi.
+        auto slice_start_index =
+            F(s, Convert<Uint32T>(WordShr(
+                     x_intptr, StringBuilderSubstringPosition::kShift)));
+        auto slice_length =
+            F(s, Convert<Uint32T>(WordAnd(
+                     x_intptr,
+                     IntPtrConstant(StringBuilderSubstringLength::kMask))));
+        builder.Append(f_subject_string, slice_start_index, slice_length);
+        var_match_start = slice_start_index + slice_length;
+        Increment(&var_i);
+        Goto(&loop_header);
+      }
+
+      BIND(&if_x_is_zero_or_negative);
+      {
+        // Position and length encoded in two smis.
+        Increment(&var_i);
+        TNode<IntPtrT> y_intptr = SmiUntag(
+            CAST(LoadFixedArrayElement(matches_elements, var_i.value())));
+        auto slice_start_index = F(s, Convert<Uint32T>(y_intptr));
+        auto slice_length =
+            F(s, Convert<Uint32T>(IntPtrSub(IntPtrConstant(0), x_intptr)));
+        var_match_start = slice_start_index + slice_length;
+        builder.Append(f_subject_string, slice_start_index, slice_length);
+        Increment(&var_i);
+        Goto(&loop_header);
+      }
+    }
+
+    BIND(&if_x_is_string);
+    {
+      TNode<Object> replacement_object =
+          Call(context, replace_function, ConvertReceiverMode::kNullOrUndefined,
+               UndefinedConstant(), x, Convert<Smi>(var_match_start.value()),
+               subject_string);
+      auto replacement = F(s, ToString_Inline(context, replacement_object));
+      auto slice_start_index = F(s, Uint32Constant(0));
+      auto slice_length = F(s, LoadStringLengthAsWord32(replacement));
+      var_match_start =
+          Uint32Add(var_match_start.value(), LoadStringLengthAsWord32(CAST(x)));
+      builder.Append(replacement, slice_start_index, slice_length);
+      Increment(&var_i);
+      Goto(&loop_header);
+    }
+  }
+
+  BIND(&out);
+  return builder.ToString();
 }
 
 #include "src/codegen/undef-code-stub-assembler-macros.inc"

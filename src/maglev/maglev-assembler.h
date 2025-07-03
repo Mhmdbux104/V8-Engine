@@ -296,6 +296,9 @@ class V8_EXPORT_PRIVATE MaglevAssembler : public MacroAssembler {
       Label* result_fits_one_byte);
   void SeqOneByteStringCharCodeAt(Register result, Register string,
                                   Register index);
+  void StringBuilderBufferCharCodeAt(Register result, Register string,
+                                     Register index, Register scratch1,
+                                     Register scratch2);
   // Warning: Input {char_code} will be scratched.
   void StringFromCharCode(RegisterSnapshot register_snapshot,
                           Label* char_code_fits_one_byte, Register result,

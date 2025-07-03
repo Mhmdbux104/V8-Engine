@@ -12,6 +12,7 @@
 #include "include/v8-internal.h"
 #include "src/base/macros.h"
 #include "src/builtins/builtins-inl.h"
+#include "src/builtins/string-builder-buffer-gen.h"
 #include "src/codegen/code-stub-assembler-inl.h"
 #include "src/codegen/tnode.h"
 #include "src/common/globals.h"
@@ -2663,6 +2664,17 @@ TNode<Uint32T> CodeStubAssembler::LoadStringLengthAsWord32(
 TNode<Object> CodeStubAssembler::LoadJSPrimitiveWrapperValue(
     TNode<JSPrimitiveWrapper> object) {
   return LoadObjectField(object, JSPrimitiveWrapper::kValueOffset);
+}
+
+TNode<String> CodeStubAssembler::StringSlowFlatten(
+    TNode<StringBuilderBuffer> builder) {
+#if V8_STRING_BUILDER_BUFFER_BOOL
+  StringBuilderBufferAssembler basm(state());
+  return basm.Flatten(builder);
+#else   // V8_STRING_BUILDER_BUFFER_BOOL
+  Unreachable();
+  return EmptyStringConstant();
+#endif  // V8_STRING_BUILDER_BUFFER_BOOL
 }
 
 void CodeStubAssembler::DispatchMaybeObject(TNode<MaybeObject> maybe_object,
@@ -7971,12 +7983,138 @@ TNode<BoolT> CodeStubAssembler::IsSeqOneByteStringInstanceType(
       Int32Constant(kSeqOneByteStringTag));
 }
 
+TNode<BoolT> CodeStubAssembler::IsThinStringInstanceType(
+    TNode<Int32T> instance_type) {
+  CSA_DCHECK(this, IsStringInstanceType(instance_type));
+  return Word32Equal(
+      Word32And(instance_type, Int32Constant(kStringRepresentationMask)),
+      Int32Constant(kThinStringTag));
+}
+
 TNode<BoolT> CodeStubAssembler::IsConsStringInstanceType(
     TNode<Int32T> instance_type) {
   CSA_DCHECK(this, IsStringInstanceType(instance_type));
   return Word32Equal(
       Word32And(instance_type, Int32Constant(kStringRepresentationMask)),
       Int32Constant(kConsStringTag));
+}
+
+TNode<BoolT> CodeStubAssembler::IsStringBuilderBufferMap(TNode<Map> map) {
+#if V8_STATIC_ROOTS_BOOL
+  TNode<Int32T> map_bits = TruncateIntPtrToInt32(BitcastTaggedToWord(map));
+  static constexpr auto r =
+      InstanceTypeChecker::kUniqueMapRangeOfStringType::kStringBuilderBuffer;
+  static_assert(r.first < r.second);
+  map_bits = Int32Sub(map_bits, Int32Constant(r.first));
+  return Uint32LessThanOrEqual(map_bits, Int32Constant(r.second - r.first));
+#else
+  return IsStringBuilderBufferInstanceType(LoadMapInstanceType(map));
+#endif
+}
+
+TNode<BoolT> CodeStubAssembler::IsStringBuilderBufferDirectMap(TNode<Map> map) {
+#if V8_STATIC_ROOTS_BOOL
+  TNode<Int32T> map_bits = TruncateIntPtrToInt32(BitcastTaggedToWord(map));
+  static constexpr auto lower =
+      StaticReadOnlyRoot::kStringBuilderBufferDirectTwoByteMap;
+  static constexpr auto upper =
+      StaticReadOnlyRoot::kStringBuilderBufferDirectOneByteMap;
+  static_assert(lower < upper);
+  map_bits = Int32Sub(map_bits, Int32Constant(lower));
+  return Uint32LessThanOrEqual(map_bits, Int32Constant(upper - lower));
+#else
+  return IsStringBuilderBufferDirectInstanceType(LoadMapInstanceType(map));
+#endif
+}
+
+TNode<BoolT> CodeStubAssembler::IsStringBuilderBufferDirectOneByteMap(
+    TNode<Map> map) {
+#if V8_STATIC_ROOTS_BOOL
+  TNode<Int32T> map_bits = TruncateIntPtrToInt32(BitcastTaggedToWord(map));
+  return Word32Equal(map_bits,
+                     StaticReadOnlyRoot::kStringBuilderBufferDirectOneByteMap);
+#else
+  return IsStringBuilderBufferDirectOneByteInstanceType(
+      LoadMapInstanceType(map));
+#endif
+}
+
+TNode<BoolT> CodeStubAssembler::IsStringBuilderBufferDirectTwoByteMap(
+    TNode<Map> map) {
+#if V8_STATIC_ROOTS_BOOL
+  TNode<Int32T> map_bits = TruncateIntPtrToInt32(BitcastTaggedToWord(map));
+  return Word32Equal(map_bits,
+                     StaticReadOnlyRoot::kStringBuilderBufferDirectTwoByteMap);
+#else
+  return IsStringBuilderBufferDirectTwoByteInstanceType(
+      LoadMapInstanceType(map));
+#endif
+}
+
+TNode<BoolT> CodeStubAssembler::IsStringBuilderBufferIndirectMap(
+    TNode<Map> map) {
+#if V8_STATIC_ROOTS_BOOL
+  TNode<Int32T> map_bits = TruncateIntPtrToInt32(BitcastTaggedToWord(map));
+  static constexpr auto lower =
+      StaticReadOnlyRoot::kStringBuilderBufferIndirectTwoByteMap;
+  static constexpr auto upper =
+      StaticReadOnlyRoot::kStringBuilderBufferIndirectOneByteMap;
+  static_assert(lower < upper);
+  map_bits = Int32Sub(map_bits, Int32Constant(lower));
+  return Uint32LessThanOrEqual(map_bits, Int32Constant(upper - lower));
+#else
+  return IsStringBuilderBufferIndirectInstanceType(LoadMapInstanceType(map));
+#endif
+}
+
+TNode<BoolT> CodeStubAssembler::IsStringBuilderBufferInstanceType(
+    TNode<Int32T> instance_type) {
+  CSA_DCHECK(this, IsStringInstanceType(instance_type));
+  return Word32Equal(
+      Word32And(instance_type, Int32Constant(kIsStringBuilderBufferMask)),
+      Int32Constant(kIsStringBuilderBufferTag));
+}
+
+TNode<BoolT> CodeStubAssembler::IsStringBuilderBufferDirectInstanceType(
+    TNode<Int32T> instance_type) {
+  CSA_DCHECK(this, IsStringInstanceType(instance_type));
+  return Word32Equal(
+      Word32And(instance_type, Int32Constant(kStringRepresentationMask)),
+      Int32Constant(kStringBuilderBufferDirectTag));
+}
+
+TNode<BoolT> CodeStubAssembler::IsStringBuilderBufferDirectOneByteInstanceType(
+    TNode<Int32T> instance_type) {
+  CSA_DCHECK(this, IsStringInstanceType(instance_type));
+  return Word32Equal(
+      Word32And(instance_type,
+                Int32Constant(kStringRepresentationMask | kStringEncodingMask)),
+      Int32Constant(kStringBuilderBufferDirectTag | kOneByteStringTag));
+}
+
+TNode<BoolT> CodeStubAssembler::IsStringBuilderBufferDirectTwoByteInstanceType(
+    TNode<Int32T> instance_type) {
+  CSA_DCHECK(this, IsStringInstanceType(instance_type));
+  return Word32Equal(
+      Word32And(instance_type,
+                Int32Constant(kStringRepresentationMask | kStringEncodingMask)),
+      Int32Constant(kStringBuilderBufferDirectTag | kTwoByteStringTag));
+}
+
+TNode<BoolT> CodeStubAssembler::IsStringBuilderBufferIndirectInstanceType(
+    TNode<Int32T> instance_type) {
+  CSA_DCHECK(this, IsStringInstanceType(instance_type));
+  return Word32Equal(
+      Word32And(instance_type, Int32Constant(kStringRepresentationMask)),
+      Int32Constant(kStringBuilderBufferIndirectTag));
+}
+
+TNode<BoolT> CodeStubAssembler::IsStringBuilderNaryInstanceType(
+    TNode<Int32T> instance_type) {
+  CSA_DCHECK(this, IsStringInstanceType(instance_type));
+  return Word32Equal(
+      Word32And(instance_type, Int32Constant(kStringRepresentationMask)),
+      Int32Constant(kStringBuilderNaryTag));
 }
 
 TNode<BoolT> CodeStubAssembler::IsIndirectStringInstanceType(
@@ -8807,11 +8945,48 @@ TNode<Uint16T> CodeStubAssembler::StringCharCodeAt(TNode<String> string,
       if_stringistwobyte(this), if_stringisonebyte(this);
 
   ToDirectStringAssembler to_direct(state(), string);
+#if V8_STRING_BUILDER_BUFFER_BOOL
+  TVARIABLE(UintPtrT, var_data_offset);
+  TVARIABLE(RawPtrT, var_data_ptr);
+  {
+    Label maybe_indirect_builder(this), next(this);
+    to_direct.TryToDirect(&maybe_indirect_builder);
+    var_data_offset = UintPtrAdd(index, Unsigned(to_direct.offset()));
+    var_data_ptr = to_direct.PointerToData(&if_runtime);
+    Goto(&next);
+
+    BIND(&maybe_indirect_builder);
+    GotoIf(to_direct.is_external(), &if_runtime);
+
+    // Grab the correct offset into the non-contiguous builder. Together with
+    // sliced string extraction this is:
+    //
+    //   (index + to_direct.offset + builder.start_index) & index_mask
+    //
+    StringBuilderBufferAssembler basm(state());
+    TNode<Uint32T> data_offset = Unsigned(TruncateIntPtrToInt32(
+        Signed(UintPtrAdd(index, Unsigned(to_direct.offset())))));
+    TNode<StringBuilderBuffer> builder = CAST(to_direct.string());
+    auto b = basm.LoadBuffer(builder);
+    auto start_index = basm.LoadStartIndex(builder);
+    auto index_mask = basm.sbasm()->LoadIndexMask(b);
+    data_offset = Word32And(Uint32Add(data_offset, start_index), index_mask);
+    var_data_offset = Unsigned(ChangeUint32ToWord(data_offset));
+    var_data_ptr = basm.sbasm()->PointerToChars(b);
+    Goto(&next);
+
+    BIND(&next);
+  }
+  const TNode<UintPtrT> offset = var_data_offset.value();
+  const TNode<BoolT> is_one_byte = to_direct.IsOneByte();
+  const TNode<RawPtrT> string_data = var_data_ptr.value();
+#else
   to_direct.TryToDirect(&if_runtime);
   const TNode<UintPtrT> offset =
       UintPtrAdd(index, Unsigned(to_direct.offset()));
   const TNode<BoolT> is_one_byte = to_direct.IsOneByte();
   const TNode<RawPtrT> string_data = to_direct.PointerToData(&if_runtime);
+#endif
 
   // Check if the {string} is a TwoByteSeqString or a OneByteSeqString.
   Branch(is_one_byte, &if_stringisonebyte, &if_stringistwobyte);
@@ -8918,6 +9093,7 @@ TNode<String> ToDirectStringAssembler::TryToDirect(Label* if_bailout) {
   Label if_isexternal(this);
   Label if_issliced(this);
   Label if_isthin(this);
+  Label if_isbuilder(this);
   Label out(this);
 
 #if V8_STATIC_ROOTS_BOOL
@@ -8951,11 +9127,62 @@ TNode<String> ToDirectStringAssembler::TryToDirect(Label* if_bailout) {
             map_bits, Int32Constant(StringTypeRange::kExternalString.second)),
         &if_isexternal);
 
+#if V8_STRING_BUILDER_NARY_BOOL
+    GotoIf(
+        Word32Equal(map_bits,
+                    Int32Constant(StringTypeRange::kStringBuilderNary.first)),
+        &if_isbuilder);
+    GotoIf(
+        Word32Equal(map_bits,
+                    Int32Constant(StringTypeRange::kStringBuilderNary.second)),
+        &if_isbuilder);
     static_assert(StringTypeRange::kExternalString.second + Map::kSize ==
+                  StringTypeRange::kStringBuilderBuffer.first);
+    static_assert(StringTypeRange::kStringBuilderBuffer.second + Map::kSize ==
                   StringTypeRange::kConsString.first);
     GotoIf(Uint32LessThanOrEqual(
                map_bits, Int32Constant(StringTypeRange::kConsString.second)),
            &if_iscons);
+#elif V8_STRING_BUILDER_BUFFER_BOOL
+    static_assert(StringTypeRange::kExternalString.second + Map::kSize ==
+                  StringTypeRange::kStringBuilderBufferDirect.first);
+    GotoIf(
+        Uint32LessThanOrEqual(
+            map_bits,
+            Int32Constant(StringTypeRange::kStringBuilderBufferDirect.second)),
+        &out, GotoHint::kLabel);
+
+    static_assert(StringTypeRange::kStringBuilderBufferDirect.second +
+                      Map::kSize ==
+                  StringTypeRange::kStringBuilderBufferIndirect.first);
+    GotoIf(
+        Uint32LessThanOrEqual(
+            map_bits,
+            Int32Constant(StringTypeRange::kStringBuilderBufferDirect.second)),
+        &if_isbuilder);
+
+    static_assert(StringTypeRange::kStringBuilderBuffer.second + Map::kSize ==
+                  StringTypeRange::kConsString.first);
+    GotoIf(Uint32LessThanOrEqual(
+               map_bits, Int32Constant(StringTypeRange::kConsString.second)),
+           &if_iscons);
+#else
+    static_assert(StringTypeRange::kExternalString.second + Map::kSize ==
+                  StringTypeRange::kStringBuilderBuffer.first);
+    static_assert(StringTypeRange::kStringBuilderBuffer.second + Map::kSize ==
+                  StringTypeRange::kConsString.first);
+    GotoIf(Uint32LessThanOrEqual(
+               map_bits, Int32Constant(StringTypeRange::kConsString.second)),
+           &if_iscons);
+    GotoIf(
+        Word32Equal(map_bits,
+                    Int32Constant(StringTypeRange::kStringBuilderNary.first)),
+        &if_isbuilder);
+    GotoIf(
+        Word32Equal(map_bits,
+                    Int32Constant(StringTypeRange::kStringBuilderNary.second)),
+        &if_isbuilder);
+#endif
 
     static_assert(StringTypeRange::kConsString.second + Map::kSize ==
                   StringTypeRange::kSlicedString.first);
@@ -8963,19 +9190,39 @@ TNode<String> ToDirectStringAssembler::TryToDirect(Label* if_bailout) {
                map_bits, Int32Constant(StringTypeRange::kSlicedString.second)),
            &if_issliced);
 
+    /*
+    // TODO: Reenable this.
     static_assert(StringTypeRange::kSlicedString.second + Map::kSize ==
                   StringTypeRange::kThinString.first);
     // No need to check for thin strings, they're the last string map.
     static_assert(StringTypeRange::kThinString.second ==
                   InstanceTypeChecker::kStringMapUpperBound);
     Goto(&if_isthin);
+    */
+
+    static_assert(StringTypeRange::kSlicedString.second + Map::kSize ==
+                  StringTypeRange::kThinString.first);
+    GotoIf(Uint32LessThanOrEqual(
+               map_bits, Int32Constant(StringTypeRange::kThinString.second)),
+           &if_isthin);
+
+    // String builder types have already been checked above.
+    Unreachable();
+
 #else
     int32_t values[] = {
-        kSeqStringTag,    kConsStringTag, kExternalStringTag,
-        kSlicedStringTag, kThinStringTag,
+        kSeqStringTag,
+        kConsStringTag,
+        kExternalStringTag,
+        kSlicedStringTag,
+        kThinStringTag,
+        kStringBuilderNaryTag,
+        kStringBuilderBufferDirectTag,
+        kStringBuilderBufferIndirectTag,
     };
     Label* labels[] = {
-        &out, &if_iscons, &if_isexternal, &if_issliced, &if_isthin,
+        &out,       &if_iscons,    &if_isexternal, &if_issliced,
+        &if_isthin, &if_isbuilder, &out,           &if_isbuilder,
     };
     static_assert(arraysize(values) == arraysize(labels));
 
@@ -9004,6 +9251,30 @@ TNode<String> ToDirectStringAssembler::TryToDirect(Label* if_bailout) {
 #endif
 
     Goto(&dispatch);
+  }
+
+  // A builder variant.
+  BIND(&if_isbuilder);
+  {
+#if V8_STRING_BUILDER_NARY_BOOL
+    TNode<String> string = var_string_.value();
+    TNode<BufferT> b =
+        LoadObjectField<BufferT>(string, offsetof(StringBuilderNary, buffer_));
+    GotoIfNot(IsString(b), if_bailout);
+    var_string_ = CAST(b);
+
+#if V8_STATIC_ROOTS_BOOL
+    var_map_ = LoadMap(var_string_.value());
+#else
+    var_instance_type_ = LoadInstanceType(var_string_.value());
+#endif
+
+    Goto(&dispatch);
+#elif V8_STRING_BUILDER_BUFFER_BOOL
+    Goto(if_bailout);
+#else
+    Unreachable();
+#endif
   }
 
   // Sliced string. Fetch parent and correct start index by offset.
@@ -9064,8 +9335,13 @@ TNode<String> ToDirectStringAssembler::ToDirect() {
   Goto(&out);
 
   BIND(&flatten_in_runtime);
+#if V8_STRING_BUILDER_BUFFER_BOOL
+  StringBuilderBufferAssembler basm(state());
+  var_string_ = basm.Flatten(CAST(var_string_.value()));
+#else   // V8_STRING_BUILDER_BUFFER_BOOL
   var_string_ = CAST(CallRuntime(Runtime::kFlattenString, NoContextConstant(),
                                  var_string_.value()));
+#endif  // V8_STRING_BUILDER_BUFFER_BOOL
 #if V8_STATIC_ROOTS_BOOL
   var_map_ = LoadMap(var_string_.value());
 #else
@@ -9100,6 +9376,54 @@ TNode<RawPtrT> ToDirectStringAssembler::TryToSequential(
 
   BIND(&if_issequential);
   {
+#if V8_STRING_BUILDER_BUFFER_BOOL
+    {
+      // Flat builders have to be handled specially.
+      Label next(this);
+#if V8_STATIC_ROOTS_BOOL
+      Label if_isbuilder(this);
+      TNode<Int32T> map_bits =
+          TruncateIntPtrToInt32(BitcastTaggedToWord(var_map_.value()));
+      using StringTypeRange = InstanceTypeChecker::kUniqueMapRangeOfStringType;
+      GotoIf(
+          Word32Equal(
+              map_bits,
+              Int32Constant(StringTypeRange::kStringBuilderBufferDirect.first)),
+          &if_isbuilder);
+      Branch(
+          Word32Equal(map_bits,
+                      Int32Constant(
+                          StringTypeRange::kStringBuilderBufferDirect.second)),
+          &if_isbuilder, &next);
+      BIND(&if_isbuilder);
+#else
+      GotoIfNot(
+          IsStringBuilderBufferDirectInstanceType(var_instance_type_.value()),
+          &next);
+#endif
+
+      TNode<StringBuilderBuffer> builder = CAST(var_string_.value());
+      StringBuilderBufferAssembler basm(state());
+      auto start = basm.LoadStartIndex(builder);
+
+      TNode<RawPtrT> result;
+      if (ptr_kind == PTR_TO_DATA) {
+        result = basm.PointerToCharsAt(builder, start);
+      } else {
+        // The result pointer should have the same offset to character data as
+        // sequential strings.
+        // TODO: This is a bit messy, consider changing this.
+        static constexpr int kFakeStringOffset =
+            OFFSET_OF_DATA_START(SeqOneByteString) - kHeapObjectTag;
+        result = basm.PointerToCharsAt(builder, start);
+        result = RawPtrSub(result, IntPtrConstant(kFakeStringOffset));
+      }
+      var_result = result;
+      Goto(&out);
+
+      BIND(&next);
+    }
+#endif  // V8_STRING_BUILDER_BUFFER_BOOL
     static_assert(OFFSET_OF_DATA_START(SeqOneByteString) ==
                   OFFSET_OF_DATA_START(SeqTwoByteString));
     TNode<RawPtrT> result =
@@ -10165,8 +10489,7 @@ void CodeStubAssembler::TryToName(TNode<Object> key, Label* if_keyisindex,
                    raw_hash_field, Name::HashFieldType::kIntegerIndex),
                if_bailout);
 
-        static_assert(base::bits::CountPopulation(kThinStringTagBit) == 1);
-        GotoIf(IsSetWord32(var_instance_type.value(), kThinStringTagBit),
+        GotoIf(IsThinStringInstanceType(var_instance_type.value()),
                &if_thinstring);
 
         // Check if the hash field encodes a forwarding index.
@@ -18454,9 +18777,15 @@ TNode<Smi> CodeStubAssembler::RefillMathRandom(
 
 TNode<String> CodeStubAssembler::TaggedToDirectString(TNode<Object> value,
                                                       Label* fail) {
-  ToDirectStringAssembler to_direct(state(), CAST(value));
+  ToDirectStringAssembler to_direct(
+      state(), CAST(value), ToDirectStringAssembler::kDontUnpackSlicedStrings);
+#if V8_STRING_BUILDER_BUFFER_BOOL
+  to_direct.ToDirect();
+  to_direct.PointerToData(fail);
+#else
   to_direct.TryToDirect(fail);
   to_direct.PointerToData(fail);
+#endif
   return CAST(value);
 }
 

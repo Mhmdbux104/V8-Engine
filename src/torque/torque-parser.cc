@@ -91,6 +91,16 @@ class BuildFlags : public base::ContextualClass<BuildFlags> {
 #else
     build_flags_["V8_ENABLE_DRUMBRAKE"] = false;
 #endif
+#if V8_STRING_BUILDER_BUFFER_BOOL
+    build_flags_["V8_STRING_BUILDER_BUFFER_BOOL"] = true;
+#else
+    build_flags_["V8_STRING_BUILDER_BUFFER_BOOL"] = false;
+#endif
+#if V8_STRING_BUILDER_NARY_BOOL
+    build_flags_["V8_STRING_BUILDER_NARY_BOOL"] = true;
+#else
+    build_flags_["V8_STRING_BUILDER_NARY_BOOL"] = false;
+#endif
   }
   static bool GetFlag(const std::string& name, const char* production) {
     auto it = Get().build_flags_.find(name);

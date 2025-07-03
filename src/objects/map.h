@@ -94,6 +94,8 @@ enum InstanceType : uint16_t;
   V(SmallOrderedHashSet)              \
   V(SmallOrderedNameDictionary)       \
   V(SourceTextModule)                 \
+  V(StringBuilderNary)                \
+  V(StringBuilderBuffer)              \
   V(Struct)                           \
   V(SwissNameDictionary)              \
   V(Symbol)                           \

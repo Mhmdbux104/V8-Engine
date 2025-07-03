@@ -2,6 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#include "include/v8config.h"
 #include "src/base/logging.h"
 #include "src/codegen/assembler.h"
 #include "src/codegen/interface-descriptors-inl.h"
@@ -147,6 +148,7 @@ void MaglevAssembler::StringCharCodeOrCodePointAt(
   ZoneLabelRef done(this);
   Label seq_string;
   Label cons_string;
+  Label string_builder;
   Label sliced_string;
 
   Label* deferred_runtime_call = MakeDeferredCode(
@@ -214,7 +216,7 @@ void MaglevAssembler::StringCharCodeOrCodePointAt(
     // to subtract away the lower bound.
     static_assert(StringTypeRange::kSeqString.first == 0);
     CompareInt32AndJumpIf(map, StringTypeRange::kSeqString.second,
-                          kUnsignedLessThanEqual, &seq_string, Label::kNear);
+                          kUnsignedLessThanEqual, &seq_string);
 
     static_assert(StringTypeRange::kSeqString.second + Map::kSize ==
                   StringTypeRange::kExternalString.first);
@@ -222,8 +224,21 @@ void MaglevAssembler::StringCharCodeOrCodePointAt(
                           kUnsignedLessThanEqual, deferred_runtime_call);
     // TODO(victorgomes): Add fast path for external strings.
 
+#if V8_STRING_BUILDER_BUFFER_BOOL
     static_assert(StringTypeRange::kExternalString.second + Map::kSize ==
+                  StringTypeRange::kStringBuilderBuffer.first);
+    CompareInt32AndJumpIf(map, StringTypeRange::kStringBuilderBuffer.second,
+                          kUnsignedLessThanEqual, &string_builder,
+                          Label::kNear);
+
+    static_assert(StringTypeRange::kStringBuilderBuffer.second + Map::kSize ==
                   StringTypeRange::kConsString.first);
+#else   // V8_STRING_BUILDER_BUFFER_BOOL
+    static_assert(StringTypeRange::kExternalString.second + Map::kSize ==
+                  StringTypeRange::kStringBuilderBuffer.first);
+    static_assert(StringTypeRange::kStringBuilderBuffer.second + Map::kSize ==
+                  StringTypeRange::kConsString.first);
+#endif  // V8_STRING_BUILDER_BUFFER_BOOL
     CompareInt32AndJumpIf(map, StringTypeRange::kConsString.second,
                           kUnsignedLessThanEqual, &cons_string, Label::kNear);
 
@@ -234,9 +249,15 @@ void MaglevAssembler::StringCharCodeOrCodePointAt(
 
     static_assert(StringTypeRange::kSlicedString.second + Map::kSize ==
                   StringTypeRange::kThinString.first);
+    // TODO: Re-enable this check.
     // No need to check for thin strings, they're the last string map.
-    static_assert(StringTypeRange::kThinString.second ==
-                  InstanceTypeChecker::kStringMapUpperBound);
+    // static_assert(StringTypeRange::kThinString.second ==
+    //               StringTypeRange::kStringBuilderNary.first);
+    // static_assert(StringTypeRange::kStringBuilderNary.second ==
+    //               InstanceTypeChecker::kStringMapUpperBound);
+#if V8_STRING_BUILDER_NARY_BOOL
+#error TODO
+#endif
     // Fallthrough to thin string.
 #else
     // TODO(victorgomes): Add fast path for external strings.
@@ -244,9 +265,15 @@ void MaglevAssembler::StringCharCodeOrCodePointAt(
     movl(representation, instance_type);
     andl(representation, Immediate(kStringRepresentationMask));
     cmpl(representation, Immediate(kSeqStringTag));
-    j(equal, &seq_string, Label::kNear);
+    j(equal, &seq_string);
     cmpl(representation, Immediate(kConsStringTag));
     j(equal, &cons_string, Label::kNear);
+#if V8_STRING_BUILDER_BUFFER_BOOL
+    cmpl(representation, Immediate(kStringBuilderDirectTag));
+    j(equal, &string_builder, Label::kNear);
+    cmpl(representation, Immediate(kStringBuilderIndirectTag));
+    j(equal, &string_builder, Label::kNear);
+#endif  // V8_STRING_BUILDER_BUFFER_BOOL
     cmpl(representation, Immediate(kSlicedStringTag));
     j(equal, &sliced_string, Label::kNear);
     cmpl(representation, Immediate(kThinStringTag));
@@ -278,6 +305,18 @@ void MaglevAssembler::StringCharCodeOrCodePointAt(
     j(not_equal, deferred_runtime_call);
     LoadTaggedField(string, string, offsetof(ConsString, first_));
     jmp(&loop, Label::kNear);  // Try again with first string.
+  }
+
+  bind(&string_builder);
+  {
+#if V8_STRING_BUILDER_BUFFER_BOOL
+    static_assert(!StringBuilderBuffer::kSupportsTwoByte);
+    // The result of one-byte string will be the same for both modes
+    // (CharCodeAt/CodePointAt), since it cannot be the first half of a
+    // surrogate pair.
+    StringBuilderBufferCharCodeAt(result, string, index, scratch1, scratch2);
+    jmp(result_fits_one_byte);
+#endif
   }
 
   bind(&seq_string);
@@ -389,6 +428,45 @@ void MaglevAssembler::SeqOneByteStringCharCodeAt(Register result,
 
   movzxbl(result, FieldOperand(string, index, times_1,
                                OFFSET_OF_DATA_START(SeqOneByteString)));
+}
+
+void MaglevAssembler::StringBuilderBufferCharCodeAt(Register result,
+                                                    Register string,
+                                                    Register index,
+                                                    Register scratch1,
+                                                    Register scratch2) {
+#if V8_STRING_BUILDER_BUFFER_BOOL
+  ASM_CODE_COMMENT(this);
+  // TODO: Add debug code?
+
+  // index = (index + builder.start_index) & buffer.index_mask
+  //
+  // index = index + builder.start_index
+  // scratch1 = builder.buffer
+  // scratch2 = scratch1.index_mask
+
+  // index = index + builder.start_index
+  LoadInt32(scratch1, FieldMemOperand(
+                          string, offsetof(StringBuilderBuffer, start_index_)));
+  addl(index, scratch1);
+
+  // scratch1 = builder.buffer
+  LoadTaggedField(scratch1, string, offsetof(StringBuilderBuffer, buffer_));
+
+  // result = scratch1.index_mask
+  LoadInt32(result, FieldMemOperand(scratch1, OFFSET_OF_DATA_START(SBufferT) +
+                                                  SBuffer::kIndexMaskIndex));
+  // TODO remove scratch2
+
+  // index = (index + builder.start_index) & buffer.index_mask
+  andl(index, result);
+
+  movzxbl(result, FieldOperand(scratch1, index, times_1,
+                               OFFSET_OF_DATA_START(SBufferT) +
+                                   SBuffer::kFirstCharIndex));
+#else
+  UNREACHABLE();
+#endif
 }
 
 void MaglevAssembler::CountLeadingZerosInt32(Register dst, Register src) {

@@ -45,6 +45,8 @@
 #include "src/objects/shared-function-info.h"
 #include "src/objects/smi.h"
 #include "src/objects/source-text-module.h"
+#include "src/objects/string-builder-buffer.h"
+#include "src/objects/string-builder-nary.h"
 #include "src/objects/string.h"
 #include "src/objects/synthetic-module.h"
 #include "src/objects/template-objects-inl.h"
@@ -976,6 +978,32 @@ bool Heap::CreateImportantReadOnlyObjects() {
   }
 
   {
+    if (!AllocateRaw(FixedArray::SizeFor(0), AllocationType::kReadOnly)
+             .To(&obj)) {
+      return false;
+    }
+    obj->set_map_after_allocation(isolate(), roots.property_array_map(),
+                                  SKIP_WRITE_BARRIER);
+    Cast<PropertyArray>(obj)->initialize_length(0);
+    set_empty_property_array(Cast<PropertyArray>(obj));
+  }
+
+  // Heap Numbers
+  // The -0 value must be set before NewNumber works.
+  set_minus_zero_value(
+      *factory->NewHeapNumber<AllocationType::kReadOnly>(-0.0));
+  DCHECK(std::signbit(Object::NumberValue(roots.minus_zero_value())));
+
+  return true;
+}
+
+bool Heap::CreateReadOnlyObjects() {
+  HandleScope initial_objects_handle_scope(isolate());
+  Factory* factory = isolate()->factory();
+  ReadOnlyRoots roots(this);
+  Tagged<HeapObject> obj;
+
+  {
     AllocationResult alloc =
         AllocateRaw(ScopeInfo::SizeFor(ScopeInfo::kVariablePartIndex),
                     AllocationType::kReadOnly);
@@ -995,23 +1023,6 @@ bool Heap::CreateImportantReadOnlyObjects() {
     Cast<ScopeInfo>(obj)->set_position_info_end(0);
   }
   set_empty_scope_info(Cast<ScopeInfo>(obj));
-
-  {
-    if (!AllocateRaw(FixedArray::SizeFor(0), AllocationType::kReadOnly)
-             .To(&obj)) {
-      return false;
-    }
-    obj->set_map_after_allocation(isolate(), roots.property_array_map(),
-                                  SKIP_WRITE_BARRIER);
-    Cast<PropertyArray>(obj)->initialize_length(0);
-    set_empty_property_array(Cast<PropertyArray>(obj));
-  }
-
-  // Heap Numbers
-  // The -0 value must be set before NewNumber works.
-  set_minus_zero_value(
-      *factory->NewHeapNumber<AllocationType::kReadOnly>(-0.0));
-  DCHECK(std::signbit(Object::NumberValue(roots.minus_zero_value())));
 
   set_nan_value(*factory->NewHeapNumber<AllocationType::kReadOnly>(
       std::numeric_limits<double>::quiet_NaN()));
@@ -1037,15 +1048,6 @@ bool Heap::CreateImportantReadOnlyObjects() {
       *factory->NewHeapNumber<AllocationType::kReadOnly>(kSmiMinValue));
   set_smi_max_value_plus_one(
       *factory->NewHeapNumber<AllocationType::kReadOnly>(0.0 - kSmiMinValue));
-
-  return true;
-}
-
-bool Heap::CreateReadOnlyObjects() {
-  HandleScope initial_objects_handle_scope(isolate());
-  Factory* factory = isolate()->factory();
-  ReadOnlyRoots roots(this);
-  Tagged<HeapObject> obj;
 
   {
     AllocationResult alloc =

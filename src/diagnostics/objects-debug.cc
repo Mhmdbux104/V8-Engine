@@ -40,6 +40,8 @@
 #include "src/objects/js-disposable-stack.h"
 #include "src/objects/objects-inl.h"
 #include "src/objects/objects.h"
+#include "src/objects/string-builder-buffer.h"
+#include "src/objects/string-builder-nary.h"
 #include "src/objects/trusted-object.h"
 #include "src/objects/turbofan-types-inl.h"
 #include "src/objects/turboshaft-types-inl.h"
@@ -1237,6 +1239,14 @@ void JSDate::JSDateVerify(Isolate* isolate) {
     CHECK_LE(Smi::ToInt(cache_stamp()),
              Smi::ToInt(isolate->date_cache_stamp()));
   }
+}
+
+void StringBuilderNary::StringBuilderNaryVerify(Isolate* isolate) {
+  // TODO
+}
+
+void StringBuilderBuffer::StringBuilderBufferVerify(Isolate* isolate) {
+  // TODO
 }
 
 void String::StringVerify(Isolate* isolate) {

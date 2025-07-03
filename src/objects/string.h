@@ -66,6 +66,10 @@ class StringShape {
   V8_INLINE bool IsCons() const;
   V8_INLINE bool IsSliced() const;
   V8_INLINE bool IsThin() const;
+  V8_INLINE bool IsStringBuilderNary() const;
+  V8_INLINE bool IsStringBuilderBuffer() const;
+  V8_INLINE bool IsStringBuilderBufferDirect() const;
+  V8_INLINE bool IsStringBuilderBufferIndirect() const;
   V8_INLINE bool IsDirect() const;
   V8_INLINE bool IsIndirect() const;
   V8_INLINE bool IsUncachedExternal() const;
@@ -644,13 +648,20 @@ V8_OBJECT class String : public Name {
 
   // May only be called when a SharedStringAccessGuard is not needed (i.e. on
   // the main thread or on read-only strings).
+#if V8_STRING_BUILDER_NARY_BOOL
+  using VisitFlatReturnType = StringBuilderNary;
+#elif V8_STRING_BUILDER_BUFFER_BOOL
+  using VisitFlatReturnType = StringBuilderBuffer;
+#else
+  using VisitFlatReturnType = ConsString;
+#endif
   template <class Visitor>
-  static inline Tagged<ConsString> VisitFlat(Visitor* visitor,
-                                             Tagged<String> string,
-                                             int offset = 0);
+  static inline Tagged<VisitFlatReturnType> VisitFlat(Visitor* visitor,
+                                                      Tagged<String> string,
+                                                      int offset = 0);
 
   template <class Visitor>
-  static inline Tagged<ConsString> VisitFlat(
+  static inline Tagged<VisitFlatReturnType> VisitFlat(
       Visitor* visitor, Tagged<String> string, int offset,
       const SharedStringAccessGuardIfNeeded& access_guard);
 

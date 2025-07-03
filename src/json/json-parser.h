@@ -15,6 +15,7 @@
 #include "src/heap/factory.h"
 #include "src/objects/descriptor-array.h"
 #include "src/objects/objects.h"
+#include "src/objects/string-builder-buffer.h"
 #include "src/objects/string.h"
 #include "src/roots/roots.h"
 
@@ -388,6 +389,21 @@ class JsonParser final {
 
   void UpdatePointers() {
     DisallowGarbageCollection no_gc;
+#if V8_STRING_BUILDER_BUFFER_BOOL
+    if (StringShape(*source_).IsStringBuilderBuffer()) {
+      static_assert(!StringBuilderBuffer::kSupportsTwoByte);
+      const Char* chars = reinterpret_cast<const Char*>(
+          Cast<StringBuilderBuffer>(*source_)->GetChars(no_gc));
+      if (chars_ != chars) {
+        size_t position = cursor_ - chars_;
+        size_t length = end_ - chars_;
+        chars_ = chars;
+        cursor_ = chars_ + position;
+        end_ = chars_ + length;
+      }
+      return;
+    }
+#endif  // V8_STRING_BUILDER_BUFFER_BOOL
     const Char* chars = Cast<SeqString>(source_)->GetChars(no_gc);
     if (chars_ != chars) {
       size_t position = cursor_ - chars_;

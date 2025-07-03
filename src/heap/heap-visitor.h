@@ -86,6 +86,8 @@ class MaybeObjectSize final {
   V(SmallOrderedHashSet)              \
   V(SmallOrderedNameDictionary)       \
   V(SourceTextModule)                 \
+  V(StringBuilderNary)                \
+  V(StringBuilderBuffer)              \
   V(SwissNameDictionary)              \
   V(Symbol)                           \
   V(SyntheticModule)                  \

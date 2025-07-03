@@ -156,6 +156,10 @@ class JSBinopReduction final {
   // i.e. if the combined length of the resulting string exceeds the ConsString
   // minimum length.
   bool ShouldCreateConsString() {
+#if V8_STRING_BUILDER_BUFFER_BOOL
+    // TODO. We could create a new buffer but that may be expensive.
+    return false;
+#else   // V8_STRING_BUILDER_BUFFER_BOOL
     DCHECK_EQ(IrOpcode::kJSAdd, node_->opcode());
     DCHECK(OneInputIs(Type::String()));
     if (node_->InputAt(1)->opcode() == IrOpcode::kNewConsString) {
@@ -187,6 +191,7 @@ class JSBinopReduction final {
       }
     }
     return false;
+#endif  // V8_STRING_BUILDER_BUFFER_BOOL
   }
 
   // Inserts a CheckReceiver for the left input.
@@ -683,9 +688,13 @@ Reduction JSTypedLowering::GenerateStringAddition(
   // TODO(bmeurer): Ideally this should always use StringConcat and decide to
   // optimize to NewConsString later during SimplifiedLowering, but for that
   // to work we need to know that it's safe to create a ConsString.
+#if false
   Operator const* const op = should_create_cons_string
                                  ? simplified()->NewConsString()
                                  : simplified()->StringConcat();
+#else
+  Operator const* const op = simplified()->StringConcat();
+#endif
   Node* value = graph()->NewNode(op, length, left, right);
   ReplaceWithValue(node, value, *effect, *control);
   return Replace(value);

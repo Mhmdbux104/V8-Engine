@@ -118,6 +118,7 @@ enum class IsolateFieldId : uint8_t;
   V(address_of_shared_string_table_flag, "v8_flags.shared_string_table")       \
   V(address_of_the_hole_nan, "the_hole_nan")                                   \
   V(address_of_uint32_bias, "uint32_bias")                                     \
+  V(address_of_v8_flags_trace_string_builder, "v8_flags.trace_string_builder") \
   V(allocate_and_initialize_young_external_pointer_table_entry,                \
     "AllocateAndInitializeYoungExternalPointerTableEntry")                     \
   V(baseline_pc_for_bytecode_offset, "BaselinePCForBytecodeOffset")            \
@@ -127,6 +128,7 @@ enum class IsolateFieldId : uint8_t;
   V(check_object_type, "check_object_type")                                    \
   V(compute_integer_hash, "ComputeSeededHash")                                 \
   V(compute_output_frames_function, "Deoptimizer::ComputeOutputFrames()")      \
+  V(copy_chars_one_one_function, "copy_chars_one_one_function")                \
   V(copy_fast_number_jsarray_elements_to_typed_array,                          \
     "copy_fast_number_jsarray_elements_to_typed_array")                        \
   V(copy_typed_array_elements_slice, "copy_typed_array_elements_slice")        \

@@ -395,13 +395,14 @@ int NativeRegExpMacroAssembler::Match(DirectHandle<IrRegExpData> regexp_data,
     subject_ptr = slice->parent();
     slice_offset = slice->offset();
   }
+  DCHECK(!StringShape(subject_ptr).IsStringBuilderNary());
   if (StringShape(subject_ptr).IsThin()) {
     subject_ptr = Cast<ThinString>(subject_ptr)->actual();
   }
   // Ensure that an underlying string has the same representation.
   bool is_one_byte = subject_ptr->IsOneByteRepresentation();
-  DCHECK(IsExternalString(subject_ptr) || IsSeqString(subject_ptr));
-  // String is now either Sequential or External
+  DCHECK(IsExternalString(subject_ptr) || IsSeqString(subject_ptr) ||
+         IsStringBuilderBuffer(subject_ptr));
   int char_size_shift = is_one_byte ? 0 : 1;
 
   DisallowGarbageCollection no_gc;

@@ -112,6 +112,8 @@
 #include "src/objects/shared-function-info.h"
 #include "src/objects/slots.h"
 #include "src/objects/smi.h"
+#include "src/objects/string-builder-buffer.h"
+#include "src/objects/string-builder-nary.h"
 #include "src/objects/string.h"
 #include "src/objects/synthetic-module-inl.h"
 #include "src/objects/templates.h"
@@ -5593,10 +5595,16 @@ class ContainsOnlyOneByteHelper {
   ContainsOnlyOneByteHelper& operator=(const ContainsOnlyOneByteHelper&) =
       delete;
   bool Check(i::Tagged<i::String> string) {
+#if V8_STRING_BUILDER_NARY_BOOL
+    UNREACHABLE();  // TODO
+#elif V8_STRING_BUILDER_BUFFER_BOOL
+    UNREACHABLE();  // TODO
+#else
     i::Tagged<i::ConsString> cons_string =
         i::String::VisitFlat(this, string, 0);
     if (cons_string.is_null()) return is_one_byte_;
     return CheckCons(cons_string);
+#endif
   }
   void VisitOneByteString(const uint8_t* chars, int length) {
     // Nothing to do.
@@ -5634,6 +5642,9 @@ class ContainsOnlyOneByteHelper {
   }
 
  private:
+#if V8_STRING_BUILDER_NARY_BOOL
+#elif V8_STRING_BUILDER_BUFFER_BOOL
+#else
   bool CheckCons(i::Tagged<i::ConsString> cons_string) {
     while (true) {
       // Check left side if flat.
@@ -5674,6 +5685,7 @@ class ContainsOnlyOneByteHelper {
     }
     return is_one_byte_;
   }
+#endif
   bool is_one_byte_;
 };
 

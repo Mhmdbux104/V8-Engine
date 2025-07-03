@@ -2929,8 +2929,14 @@ ReduceResult MaglevGraphBuilder::BuildStringConcat(ValueNode* left,
   }
   RETURN_IF_ABORT(BuildCheckString(left));
   RETURN_IF_ABORT(BuildCheckString(right));
-  PROCESS_AND_RETURN_IF_DONE(TryBuildNewConsString(left, right),
-                             SetAccumulator);
+
+#if V8_STRING_BUILDER_BUFFER_BOOL
+#elif V8_STRING_BUILDER_NARY_BOOL
+#else
+  // TODO: Re-enable.
+  // PROCESS_AND_RETURN_IF_DONE(TryBuildNewConsString(left, right),
+  //                            SetAccumulator);
+#endif
   SetAccumulator(AddNewNode<StringConcat>({left, right}));
   return ReduceResult::Done();
 }

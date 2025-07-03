@@ -66,6 +66,13 @@ class StringBuiltinsAssembler : public CodeStubAssembler {
                             String::Encoding from_encoding,
                             String::Encoding to_encoding);
 
+  // Unlike the above, this just takes pointers for `from` and `to`.
+  void CopyStringCharacters2(TNode<RawPtrT> from_ptr, TNode<RawPtrT> to_ptr,
+                             TNode<IntPtrT> from_index, TNode<IntPtrT> to_index,
+                             TNode<IntPtrT> character_count,
+                             String::Encoding from_encoding,
+                             String::Encoding to_encoding);
+
   // Torque wrapper methods for CallSearchStringRaw for each combination of
   // search and subject character widths (char8/char16). This is a workaround
   // for Torque's current lack of support for extern macros with generics.
@@ -92,6 +99,9 @@ class StringBuiltinsAssembler : public CodeStubAssembler {
   TNode<Smi> IndexOfDollarChar(const TNode<Context> context,
                                const TNode<String> string);
 
+  TNode<RawPtrT> DirectStringData(TNode<String> string,
+                                  TNode<Word32T> string_instance_type);
+
  protected:
   enum class StringComparison {
     kLessThan,
@@ -110,8 +120,10 @@ class StringBuiltinsAssembler : public CodeStubAssembler {
                         TNode<Word32T> rhs_instance_type, MachineType rhs_type,
                         TNode<IntPtrT> length, Label* if_equal,
                         Label* if_not_equal);
-  TNode<RawPtrT> DirectStringData(TNode<String> string,
-                                  TNode<Word32T> string_instance_type);
+
+  TNode<RawPtrT> DataPointerFromSeqString(TNode<String> string);
+  TNode<RawPtrT> DataPointerFromExternalString(TNode<String> string);
+  TNode<RawPtrT> DataPointerFromStringBuilderBuffer(TNode<String> string);
 
   template <typename SubjectChar, typename PatternChar>
   TNode<IntPtrT> CallSearchStringRaw(const TNode<RawPtrT> subject_ptr,
@@ -127,6 +139,13 @@ class StringBuiltinsAssembler : public CodeStubAssembler {
                                              TNode<String> right,
                                              Label* if_less, Label* if_equal,
                                              Label* if_greater);
+  template <typename CharT>
+  void GenerateDirectStringRelationalComparison(TNode<RawPtrT> left,
+                                                TNode<IntPtrT> left_length,
+                                                TNode<RawPtrT> right,
+                                                TNode<IntPtrT> right_length,
+                                                Label* if_less, Label* if_equal,
+                                                Label* if_greater);
   void GenerateStringRelationalComparison(TNode<String> left,
                                           TNode<String> right,
                                           StringComparison op);
@@ -144,7 +163,8 @@ class StringBuiltinsAssembler : public CodeStubAssembler {
                                    TNode<String> right);
 
   TNode<String> StringAdd(TNode<ContextOrEmptyContext> context,
-                          TNode<String> left, TNode<String> right);
+                          TNode<String> left, TNode<String> right,
+                          bool mutate_input_string_builder = false);
 
   // Check if |string| is an indirect (thin or flat cons) string type that can
   // be dereferenced by DerefIndirectString.
@@ -200,6 +220,10 @@ class StringBuiltinsAssembler : public CodeStubAssembler {
                                              TNode<BoolT> from_is_one_byte,
                                              TNode<IntPtrT> from_index,
                                              TNode<IntPtrT> character_count);
+  TNode<String> AllocAndCopyStringCharacters2(ToDirectStringAssembler& tasm,
+                                              TNode<BoolT> from_is_one_byte,
+                                              TNode<IntPtrT> from_index,
+                                              TNode<IntPtrT> character_count);
 };
 
 }  // namespace internal

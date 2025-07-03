@@ -74,7 +74,7 @@ constexpr Tagged_t kStringMapLowerBound = 0;
 // If we have a receiver and need to distinguish whether it is a string or not,
 // it suffices to check whether it is less-than-equal to the following value.
 constexpr Tagged_t kStringMapUpperBound =
-    StaticReadOnlyRoot::kThinOneByteStringMap;
+    StaticReadOnlyRoot::kStringBuilderNaryOneByteMap;
 
 #define ASSERT_IS_LAST_STRING_MAP(instance_type, size, name, Name) \
   static_assert(StaticReadOnlyRoot::k##Name##Map <= kStringMapUpperBound);
