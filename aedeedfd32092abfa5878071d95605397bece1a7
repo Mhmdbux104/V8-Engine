@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d3311cc_6541979c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-07-03T08:34:13Z",
+      "side": 1,
+      "message": "@olivf: Could you please take a look at src/execution?\n\nI\u0027ve checked with Samuel and Leszek and both agree that this mode works for --cet-compatible and --maglev_inline_api_calls.",
+      "revId": "aedeedfd32092abfa5878071d95605397bece1a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
