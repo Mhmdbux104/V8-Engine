@@ -32,6 +32,7 @@ constexpr char kNameString[] = "name";
 constexpr char kSourceMappingURLString[] = "sourceMappingURL";
 constexpr char kInstTraceString[] = "metadata.code.trace_inst";
 constexpr char kBranchHintsString[] = "metadata.code.branch_hint";
+constexpr char kCompilationOrderString[] = "metadata.code.compilation_order";
 constexpr char kDebugInfoString[] = ".debug_info";
 constexpr char kExternalDebugInfoString[] = "external_debug_info";
 constexpr char kBuildIdString[] = "build_id";
@@ -140,6 +141,8 @@ inline SectionCode IdentifyUnknownSectionInternal(Decoder* decoder,
        kSourceMappingURLSectionCode},
       {base::StaticCharVector(kInstTraceString), kInstTraceSectionCode},
       {base::StaticCharVector(kBranchHintsString), kBranchHintsSectionCode},
+      {base::StaticCharVector(kCompilationOrderString),
+       kCompilationOrderSectionCode},
       {base::StaticCharVector(kDebugInfoString), kDebugInfoSectionCode},
       {base::StaticCharVector(kExternalDebugInfoString),
        kExternalDebugInfoSectionCode},
@@ -251,7 +254,8 @@ class WasmSectionIterator {
     }
 
     if (section_code == kUnknownSectionCode) {
-      // Check for the known "name" or "sourceMappingURL" section.
+      // Check for the known "name", "sourceMappingURL" or "compilationOrder"
+      // section.
       // To identify the unknown section we set the end of the decoder bytes to
       // the end of the custom section, so that we do not read the section name
       // beyond the end of the section.
@@ -492,6 +496,15 @@ class ModuleDecoderImpl : public Decoder {
       case kBranchHintsSectionCode:
         if (enabled_features_.has_branch_hinting()) {
           DecodeBranchHintsSection();
+        } else {
+          // Ignore this section when feature was disabled. It is an optional
+          // custom section anyways.
+          consume_bytes(static_cast<uint32_t>(end_ - start_), nullptr);
+        }
+        break;
+      case kCompilationOrderSectionCode:
+        if (enabled_features_.has_compilation_hints()) {
+          DecodeCompilationOrderSection();
         } else {
           // Ignore this section when feature was disabled. It is an optional
           // custom section anyways.
@@ -1749,6 +1762,79 @@ class ModuleDecoderImpl : public Decoder {
       // If everything went well, accept the hints for the module.
       if (inner.ok()) {
         module_->branch_hints = std::move(branch_hints);
+      }
+    }
+    // Skip the whole branch hints section in the outer decoder.
+    consume_bytes(static_cast<uint32_t>(end_ - start_), nullptr);
+  }
+
+  void DecodeCompilationOrderSection() {
+    TRACE("DecodeCompilationOrder module+%d\n", static_cast<int>(pc_ - start_));
+    detected_features_->add_compilation_hints();
+    if (!has_seen_unordered_section(kCompilationOrderSectionCode)) {
+      set_seen_unordered_section(kCompilationOrderSectionCode);
+      // Use an inner decoder so that errors don't fail the outer decoder.
+      Decoder inner(start_, pc_, end_, buffer_offset_);
+      CompilationOrders compilation_orders;
+
+      uint32_t func_count = inner.consume_u32v("number of functions");
+
+      int64_t last_func_index = -1;
+
+      for (uint32_t i = 0; i < func_count; i++) {
+        uint32_t func_index = inner.consume_u32v("function index");
+        if (static_cast<int64_t>(func_index) <= last_func_index) {
+          inner.error("out of order functions");
+          break;
+        }
+        last_func_index = func_index;
+        uint32_t byte_offset = inner.consume_u32v("byte offset");
+        if (byte_offset != 0) {
+          inner.error("byte offset has to be 0 (function level only)");
+          break;
+        }
+        uint32_t hint_length = inner.consume_u32v("hint length");
+        const uint8_t* pc_after_hint_length = inner.pc();
+        uint32_t compilation_priority =
+            inner.consume_u32v("compilation priority");
+        if (static_cast<int64_t>(hint_length) <
+            inner.pc() - pc_after_hint_length) {
+          inner.error("Compilation priority longer than declared hint length");
+          break;
+        }
+        uint32_t hotness = 0;
+
+        // If we exhausted the declared hint length, do not parse hotness.
+        if (static_cast<int64_t>(hint_length) >
+            inner.pc() - pc_after_hint_length) {
+          hotness = inner.consume_u32v("hotness");
+          if (static_cast<int64_t>(hint_length) <
+              inner.pc() - pc_after_hint_length) {
+            inner.error("Hotness overflows declared hint length");
+            break;
+          }
+        }
+
+        // Ignore remaining hint bytes.
+        inner.consume_bytes(
+            hint_length -
+            static_cast<uint32_t>(inner.pc() - pc_after_hint_length));
+
+        if (!inner.ok()) break;
+
+        compilation_orders.emplace(
+            func_index, CompilationOrder{compilation_priority, hotness});
+      }
+
+      // Extra unexpected bytes are an error.
+      if (inner.more()) {
+        inner.errorf("Unexpected extra bytes: %d\n",
+                     static_cast<int>(inner.pc() - inner.start()));
+      }
+      // If everything went well, accept the compilation order hints for the
+      // module.
+      if (inner.ok()) {
+        module_->compilation_orders = std::move(compilation_orders);
       }
     }
     // Skip the whole branch hints section in the outer decoder.
