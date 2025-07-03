@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "131f8673_e8e6b093",
+        "filename": "src/roots/static-roots-default.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-07-03T08:16:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bec7d123_3e3eaaff",
+      "revId": "6ddd3406f0bfd74a656d7f72776df5958eb65366",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8bbe1fb4_3968a720",
@@ -66,6 +84,24 @@
       "writtenOn": "2025-07-02T12:23:04Z",
       "side": 1,
       "message": "what about `use_siso` and co?",
+      "revId": "6ddd3406f0bfd74a656d7f72776df5958eb65366",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45993f72_044d70eb",
+        "filename": "tools/dev/gen-static-roots.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-07-03T08:16:08Z",
+      "side": 1,
+      "message": "that\u0027s now the default. no need to.",
+      "parentUuid": "8bbe1fb4_3968a720",
       "revId": "6ddd3406f0bfd74a656d7f72776df5958eb65366",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -93,6 +129,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "96e4e481_c0ac600e",
+        "filename": "tools/dev/gen-static-roots.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-07-03T08:16:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "65115b1b_bb071467",
+      "range": {
+        "startLine": 77,
+        "startChar": 26,
+        "endLine": 77,
+        "endChar": 78
+      },
+      "revId": "6ddd3406f0bfd74a656d7f72776df5958eb65366",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "99c11753_b450a319",
@@ -106,6 +166,30 @@
       "writtenOn": "2025-07-02T12:23:04Z",
       "side": 1,
       "message": "Why does this condition exist twice?",
+      "range": {
+        "startLine": 135,
+        "startChar": 6,
+        "endLine": 135,
+        "endChar": 44
+      },
+      "revId": "6ddd3406f0bfd74a656d7f72776df5958eb65366",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dea4db67_d07760bc",
+        "filename": "tools/dev/gen-static-roots.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-07-03T08:16:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "99c11753_b450a319",
       "range": {
         "startLine": 135,
         "startChar": 6,

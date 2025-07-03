@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70ef123a_c2072337",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-07-03T08:16:08Z",
+      "side": 1,
+      "message": "ptal again,\n\naddressed the review and:\n* moved the output directory to be directly under our/ to fix siso (see the comment)\n* Run the builds in parallel",
+      "revId": "0f0cc5ef241024f3892f5aa4432fbece1499940a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
