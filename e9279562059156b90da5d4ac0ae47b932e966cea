@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b338d130_03ee34a7",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 981,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2025-07-03T15:40:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6043be40_40c2cf63",
+      "revId": "e9279562059156b90da5d4ac0ae47b932e966cea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "44808faa_ae23f826",
@@ -48,6 +66,30 @@
       "writtenOn": "2025-07-03T14:28:25Z",
       "side": 1,
       "message": "`kLazyBaselineEagerTopTier` is never returned by `GetCompileStrategy`. And `func_index` is unused. In fact, we don\u0027t need a filter per function any more, we can just decide from `is_lazy_module`.",
+      "range": {
+        "startLine": 2218,
+        "startChar": 0,
+        "endLine": 2220,
+        "endChar": 68
+      },
+      "revId": "e9279562059156b90da5d4ac0ae47b932e966cea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73c781ac_aa45082a",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2220,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2025-07-03T15:40:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "44808faa_ae23f826",
       "range": {
         "startLine": 2218,
         "startChar": 0,
@@ -75,6 +117,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ebc9bf6_0212c98e",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3303,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2025-07-03T15:40:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "66979610_8008a64e",
+      "revId": "e9279562059156b90da5d4ac0ae47b932e966cea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "af274333_d3f6d2ef",
@@ -88,6 +148,24 @@
       "writtenOn": "2025-07-03T14:28:25Z",
       "side": 1,
       "message": "This is dead code.",
+      "revId": "e9279562059156b90da5d4ac0ae47b932e966cea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e83dc59d_40666786",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3571,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2025-07-03T15:40:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "af274333_d3f6d2ef",
       "revId": "e9279562059156b90da5d4ac0ae47b932e966cea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
