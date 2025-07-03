@@ -228,6 +228,11 @@ class MaglevReducer {
                               std::initializer_list<ValueNode*> inputs,
                               Args&&... args);
 
+  // Add a new node with a static set of inputs.
+  template <typename NodeT, typename... Args>
+  NodeT* AddNewNodeNoInputConversion(std::initializer_list<ValueNode*> inputs,
+                                     Args&&... args);
+
   void AddInitializedNodeToGraph(Node* node);
 
   std::optional<int32_t> TryGetInt32Constant(ValueNode* value);
@@ -397,7 +402,8 @@ class MaglevReducer {
   };
 
   template <typename NodeT, typename... Args>
-  NodeT* AddNewNodeOrGetEquivalent(std::initializer_list<ValueNode*> raw_inputs,
+  NodeT* AddNewNodeOrGetEquivalent(bool convert_inputs,
+                                   std::initializer_list<ValueNode*> raw_inputs,
                                    Args&&... args);
 
   template <UseReprHintRecording hint = UseReprHintRecording::kRecord>
@@ -418,6 +424,9 @@ class MaglevReducer {
 
   template <typename NodeT>
   void SetNodeInputs(NodeT* node, std::initializer_list<ValueNode*> inputs);
+  template <typename NodeT>
+  void SetNodeInputsNoConversion(NodeT* node,
+                                 std::initializer_list<ValueNode*> inputs);
   template <typename NodeT>
   NodeT* AttachExtraInfoAndAddToGraph(NodeT* node);
   template <typename NodeT>
