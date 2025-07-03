@@ -1,0 +1,95 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6918be8_390e45dc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-07-03T14:28:25Z",
+      "side": 1,
+      "message": "Looks like we can clean up some more. Did you plan to do that in a follow-up? Otherwise we should include it here.",
+      "revId": "e9279562059156b90da5d4ac0ae47b932e966cea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6043be40_40c2cf63",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 981,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-07-03T14:28:25Z",
+      "side": 1,
+      "message": "Do you plan to extend this method again? Otherwise I would propose to just inline it at callsites.",
+      "revId": "e9279562059156b90da5d4ac0ae47b932e966cea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44808faa_ae23f826",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2220,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-07-03T14:28:25Z",
+      "side": 1,
+      "message": "`kLazyBaselineEagerTopTier` is never returned by `GetCompileStrategy`. And `func_index` is unused. In fact, we don\u0027t need a filter per function any more, we can just decide from `is_lazy_module`.",
+      "range": {
+        "startLine": 2218,
+        "startChar": 0,
+        "endLine": 2220,
+        "endChar": 68
+      },
+      "revId": "e9279562059156b90da5d4ac0ae47b932e966cea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66979610_8008a64e",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3303,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-07-03T14:28:25Z",
+      "side": 1,
+      "message": "Again: This will never be returned. Can we just drop unused strategies?",
+      "revId": "e9279562059156b90da5d4ac0ae47b932e966cea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af274333_d3f6d2ef",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3571,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-07-03T14:28:25Z",
+      "side": 1,
+      "message": "This is dead code.",
+      "revId": "e9279562059156b90da5d4ac0ae47b932e966cea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
