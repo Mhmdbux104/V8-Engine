@@ -130,6 +130,7 @@ enum SectionCode : int8_t {
   kBuildIdSectionCode,            // Unique build id to match the symbol file
   kInstTraceSectionCode,          // Instruction trace section
   kBranchHintsSectionCode,        // Branch hints section
+  kCompilationOrderSectionCode,   // Compilation order section
   kDescriptorsSectionCode,        // Descriptors section
 
   // Helper values
