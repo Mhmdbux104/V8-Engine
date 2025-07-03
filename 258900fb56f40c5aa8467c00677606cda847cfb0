@@ -63,6 +63,29 @@
       },
       "revId": "258900fb56f40c5aa8467c00677606cda847cfb0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa8f0b46_3837f185",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 7312,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2025-07-03T20:24:01Z",
+      "side": 1,
+      "message": "How about we fold this, along with ActivateMemoryReducerIfNeeded() into Heap::NotifyBackgrounded, and avoid exposing ActivateMemoryReducerIfNeeded and ComputeAndSetNewAllocationLimits",
+      "range": {
+        "startLine": 7306,
+        "startChar": 4,
+        "endLine": 7312,
+        "endChar": 5
+      },
+      "revId": "258900fb56f40c5aa8467c00677606cda847cfb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
