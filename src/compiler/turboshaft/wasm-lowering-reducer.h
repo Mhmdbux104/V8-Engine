@@ -896,10 +896,29 @@ class WasmLoweringReducer : public Next {
     V<Map> map = __ LoadMapField(object);
 
     DCHECK_IMPLIES(module_->type(config.to.ref_index()).is_final,
-                   config.exactness == kExactMatchOnly);
+                   config.exactness != kMayBeSubtype);
 
     if (config.exactness == kExactMatchOnly) {
       __ TrapIfNot(__ TaggedEqual(map, rtt.value()), TrapId::kTrapIllegalCast);
+      GOTO(end_label);
+    } else if (config.exactness == kExactMatchLastSupertype) {
+      // Check if map instance type identifies a wasm object.
+      if (is_cast_from_any) {
+        V<Word32> is_wasm_obj = IsDataRefMap(map);
+        __ TrapIfNot(is_wasm_obj, TrapId::kTrapIllegalCast);
+      }
+      V<Object> type_info = LoadWasmTypeInfo(map);
+      V<Word32> supertypes_length =
+          __ UntagSmi(__ Load(type_info, LoadOp::Kind::TaggedBase().Immutable(),
+                              MemoryRepresentation::TaggedSigned(),
+                              WasmTypeInfo::kSupertypesLengthOffset));
+      V<Object> maybe_match = __ Load(
+          type_info, __ ChangeInt32ToIntPtr(supertypes_length),
+          LoadOp::Kind::TaggedBase().Immutable(),
+          MemoryRepresentation::TaggedPointer(),
+          WasmTypeInfo::kSupertypesOffset - kTaggedSize, kTaggedSizeLog2);
+      __ TrapIfNot(__ TaggedEqual(maybe_match, rtt.value()),
+                   TrapId::kTrapIllegalCast);
       GOTO(end_label);
     } else {
       // First, check if types happen to be equal. This has been shown to give
@@ -968,10 +987,28 @@ class WasmLoweringReducer : public Next {
     V<Map> map = __ LoadMapField(object);
 
     DCHECK_IMPLIES(module_->type(config.to.ref_index()).is_final,
-                   config.exactness == kExactMatchOnly);
+                   config.exactness != kMayBeSubtype);
 
     if (config.exactness == kExactMatchOnly) {
       GOTO(end_label, __ TaggedEqual(map, rtt.value()));
+    } else if (config.exactness == kExactMatchLastSupertype) {
+      // Check if map instance type identifies a wasm object.
+      if (is_cast_from_any) {
+        V<Word32> is_wasm_obj = IsDataRefMap(map);
+        GOTO_IF_NOT(LIKELY(is_wasm_obj), end_label, __ Word32Constant(0));
+      }
+      V<Object> type_info = LoadWasmTypeInfo(map);
+      V<Word32> supertypes_length =
+          __ UntagSmi(__ Load(type_info, LoadOp::Kind::TaggedBase().Immutable(),
+                              MemoryRepresentation::TaggedSigned(),
+                              WasmTypeInfo::kSupertypesLengthOffset));
+      V<Object> maybe_match = __ Load(
+          type_info, __ ChangeInt32ToIntPtr(supertypes_length),
+          LoadOp::Kind::TaggedBase().Immutable(),
+          MemoryRepresentation::TaggedPointer(),
+          WasmTypeInfo::kSupertypesOffset - kTaggedSize, kTaggedSizeLog2);
+
+      GOTO(end_label, __ TaggedEqual(maybe_match, rtt.value()));
     } else {
       // First, check if types happen to be equal. This has been shown to give
       // large speedups.
