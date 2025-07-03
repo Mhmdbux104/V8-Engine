@@ -1,6 +1,52 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "4779715a_0f742bb5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-07-03T09:00:43Z",
+      "side": 1,
+      "message": "is it worth trying to unify with `convert.tq` (make that one call these Convert methods)?",
+      "range": {
+        "startLine": 17,
+        "startChar": 48,
+        "endLine": 18,
+        "endChar": 53
+      },
+      "revId": "13b69b3be47774c6e2463b78d4fe248d54da9132",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "590c34ee_463b853e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-07-03T09:00:43Z",
+      "side": 1,
+      "message": "I\u0027m actually not sure where this would end up via implicit conversions -- why not add an explicit Int32T overload that goes to IntPtrT?",
+      "range": {
+        "startLine": 25,
+        "startChar": 1,
+        "endLine": 25,
+        "endChar": 32
+      },
+      "revId": "13b69b3be47774c6e2463b78d4fe248d54da9132",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "7c2ebb6e_06dbadbf",
