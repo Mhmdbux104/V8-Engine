@@ -16,6 +16,57 @@
       "message": "Emanuel, PTAL.",
       "revId": "e7cd3c9465467992cf825aa5aa0b151bfbd69027",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a490b1a8_8a17f9ca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2025-07-03T13:45:08Z",
+      "side": 1,
+      "message": "LGTM with comments. Thanks!",
+      "revId": "e7cd3c9465467992cf825aa5aa0b151bfbd69027",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4ee0592_0fe4d593",
+        "filename": "src/wasm/module-decoder-impl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2025-07-03T13:45:08Z",
+      "side": 1,
+      "message": "This list is missing branch hints and will grow further. I\u0027m not sure if it makes sense to keep the comment as such and keep extending it or just make it more generic such that it covers \"known custom sections\" or something like it.",
+      "revId": "e7cd3c9465467992cf825aa5aa0b151bfbd69027",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbfd5242_f0f40141",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 647,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2025-07-03T13:45:08Z",
+      "side": 1,
+      "message": "Note that this will be renamed to \"optimization priority\" once https://github.com/WebAssembly/compilation-hints/pull/17 is merged. I leave it up to you if you want to make the change now or later.",
+      "revId": "e7cd3c9465467992cf825aa5aa0b151bfbd69027",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
