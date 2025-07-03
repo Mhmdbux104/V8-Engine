@@ -824,10 +824,9 @@ class JSTemporalZonedDateTime
              DirectHandle<JSTemporalZonedDateTime> zoned_date_time);
 
   // #sec-temporal.zoneddatetime.prototype.gettimezonetransition
-  V8_WARN_UNUSED_RESULT static MaybeDirectHandle<JSTemporalZonedDateTime>
-  GetTimeZoneTransition(Isolate* isolate,
-                        DirectHandle<JSTemporalZonedDateTime> zoned_date_time,
-                        DirectHandle<Object> direction_param);
+  V8_WARN_UNUSED_RESULT static MaybeDirectHandle<Object> GetTimeZoneTransition(
+      Isolate* isolate, DirectHandle<JSTemporalZonedDateTime> zoned_date_time,
+      DirectHandle<Object> direction_param);
 
   // #sec-temporal.zoneddatetime.prototype.toinstant
   V8_WARN_UNUSED_RESULT static MaybeDirectHandle<JSTemporalInstant> ToInstant(
