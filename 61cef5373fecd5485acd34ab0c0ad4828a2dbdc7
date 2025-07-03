@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ac9c1c1_9b5b2df2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-07-03T11:55:13Z",
+      "side": 1,
+      "message": "This would be the follow-up to https://crrev.com/c/6694956. I\u0027ll wait until next week before landing this, but you can already review if you like.",
+      "revId": "61cef5373fecd5485acd34ab0c0ad4828a2dbdc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
