@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c785354_8682344c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2025-07-03T10:25:18Z",
+      "side": 1,
+      "message": "PTAL! A bit of an unfortunate workaround required for our infrastructure bots. It looks like not even ubuntu 24.04 (latest LTS) has a new enough kernel (6.11 vs 6.12), so there\u0027s not that much we can do on the infrastructure side just yet.",
+      "revId": "0c6bddb5f9f1bb6122b0709086d3f12d105d6ad7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
