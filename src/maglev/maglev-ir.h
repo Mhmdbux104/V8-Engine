@@ -178,6 +178,7 @@ class ExceptionHandlerInfo;
   V(AllocationBlock)                                                  \
   V(ArgumentsElements)                                                \
   V(ArgumentsLength)                                                  \
+  V(ArrayAt)                                                          \
   V(RestLength)                                                       \
   V(Call)                                                             \
   V(CallBuiltin)                                                      \
@@ -3167,6 +3168,40 @@ class Identity : public FixedInputValueNodeT<1, Identity> {
   void SetValueLocationConstraints() {}
   void GenerateCode(MaglevAssembler*, const ProcessingState&) {}
   void PrintParams(std::ostream&) const {}
+};
+
+class ArrayAt : public FixedInputValueNodeT<3, ArrayAt> {
+  using Base = FixedInputValueNodeT<3, ArrayAt>;
+
+ public:
+  explicit ArrayAt(uint64_t bitfield, ElementsKind elements_kind)
+      : Base(bitfield), elements_kind_(elements_kind) {}
+
+  static constexpr OpProperties kProperties = OpProperties::CanRead() |
+                                              OpProperties::CanAllocate() |
+                                              OpProperties::DeferredCall();
+  static constexpr typename Base::InputTypes kInputTypes{
+      ValueRepresentation::kTagged, ValueRepresentation::kInt32,
+      ValueRepresentation::kInt32};
+
+  static constexpr int kArrayIndex = 0;
+  static constexpr int kIndexIndex = 1;
+  static constexpr int kLengthIndex = 2;
+  Input& array_input() { return Node::input(kArrayIndex); }
+  Input& index_input() { return Node::input(kIndexIndex); }
+  Input& length_input() { return Node::input(kLengthIndex); }
+
+  auto options() const { return std::tuple{elements_kind_}; }
+
+  ElementsKind elements_kind() const { return elements_kind_; }
+
+  int MaxCallStackArgs() const;
+  void SetValueLocationConstraints();
+  void GenerateCode(MaglevAssembler*, const ProcessingState&);
+  void PrintParams(std::ostream&) const {}
+
+ private:
+  const ElementsKind elements_kind_;
 };
 
 template <class Derived, Operation kOperation>
