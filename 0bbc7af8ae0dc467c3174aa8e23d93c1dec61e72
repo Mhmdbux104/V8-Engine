@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "00667e5b_2d279860",
+        "filename": "src/maglev/maglev-graph-optimizer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-07-03T12:42:10Z",
+      "side": 1,
+      "message": "It will be annoying it to single it out from other nodes in NODE_BASE_LIST.\nBut by the power of overloading, we can pass it to PostProcessNode and specialize there.\nWe can even specialize ControlNodes, since they also have a different behavior.",
+      "parentUuid": "b484fe40_68f669f0",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 26
+      },
+      "revId": "0bbc7af8ae0dc467c3174aa8e23d93c1dec61e72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "190e9c7f_8c612b8e",
@@ -54,6 +78,30 @@
       "writtenOn": "2025-07-03T11:10:49Z",
       "side": 1,
       "message": "is it worth revisiting the node or would you rather do that in the individual optimization implementations?",
+      "range": {
+        "startLine": 82,
+        "startChar": 24,
+        "endLine": 82,
+        "endChar": 33
+      },
+      "revId": "0bbc7af8ae0dc467c3174aa8e23d93c1dec61e72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89dcec91_dd9bd496",
+        "filename": "src/maglev/maglev-graph-optimizer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-07-03T12:42:10Z",
+      "side": 1,
+      "message": "I don\u0027t think it makes sense to have a generic revisiting mechanism. Let each VisitXXX implementation decide.",
+      "parentUuid": "190e9c7f_8c612b8e",
       "range": {
         "startLine": 82,
         "startChar": 24,
