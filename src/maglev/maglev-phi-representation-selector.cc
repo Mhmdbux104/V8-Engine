@@ -1110,11 +1110,11 @@ NodeT* MaglevPhiRepresentationSelector::AddNewNode(
   NodeT* new_node;
   reducer_.SetNewNodePosition(pos);
   if (block == reducer_.current_block()) {
-    new_node = reducer_.AddNewNode<NodeT>(inputs, std::forward<Args>(args)...);
+    GET_VALUE(new_node, reducer_.AddNewNode<NodeT>(inputs, std::forward<Args>(args)...));
   } else {
     DCHECK_EQ(pos, BasicBlockPosition::kEnd);
-    new_node = reducer_.AddUnbufferedNewNode<NodeT>(
-        block, inputs, std::forward<Args>(args)...);
+    GET_VALUE(new_node, reducer_.AddUnbufferedNewNode<NodeT>(
+        block, inputs, std::forward<Args>(args)...));
   }
 #ifdef DEBUG
   new_nodes_.insert(new_node);

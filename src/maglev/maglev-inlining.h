@@ -41,7 +41,7 @@ class MaglevInliner {
     }
   }
 
-  ValueNode* EnsureTagged(MaglevGraphBuilder& builder, ValueNode* node);
+  ReduceResult EnsureTagged(MaglevGraphBuilder& builder, ValueNode* node);
   static void UpdatePredecessorsOf(BasicBlock* block, BasicBlock* prev_pred,
                                    BasicBlock* new_pred);
   void RemovePredecessorFollowing(ControlNode* control, BasicBlock* call_block);

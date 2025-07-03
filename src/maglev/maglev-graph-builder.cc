@@ -1138,8 +1138,11 @@ ValueNode* MaglevGraphBuilder::GetInlinedArgument(int i) {
 
 void MaglevGraphBuilder::InitializeRegister(interpreter::Register reg,
                                             ValueNode* value) {
+  if (!value) {
+    GET_VALUE(value, AddNewNode<InitialValue>({}, reg));
+  }
   current_interpreter_frame_.set(
-      reg, value ? value : AddNewNode<InitialValue>({}, reg));
+      reg, value);
 }
 
 void MaglevGraphBuilder::BuildRegisterFrameInitialization(
@@ -1165,8 +1168,8 @@ void MaglevGraphBuilder::BuildRegisterFrameInitialization(
 
   if (compilation_unit_->is_osr()) {
     for (; register_index < register_count(); register_index++) {
-      auto val =
-          AddNewNode<InitialValue>({}, interpreter::Register(register_index));
+      InitialValue* val;
+      GET_VALUE(val, AddNewNode<InitialValue>({}, interpreter::Register(register_index)));
       InitializeRegister(interpreter::Register(register_index), val);
       graph_->osr_values().push_back(val);
     }
@@ -1591,24 +1594,24 @@ ReduceResult MaglevGraphBuilder::GetSmiValue(
   switch (representation) {
     case ValueRepresentation::kInt32: {
       if (NodeTypeIsSmi(node_info->type())) {
-        return alternative.set_tagged(AddNewNode<UnsafeSmiTagInt32>({value}));
+        RETURN_SET_ALTERNATIVE(alternative, tagged, AddNewNode<UnsafeSmiTagInt32>({value}));
       }
-      return alternative.set_tagged(AddNewNode<CheckedSmiTagInt32>({value}));
+      RETURN_SET_ALTERNATIVE(alternative, tagged, AddNewNode<CheckedSmiTagInt32>({value}));
     }
     case ValueRepresentation::kUint32: {
       if (NodeTypeIsSmi(node_info->type())) {
-        return alternative.set_tagged(AddNewNode<UnsafeSmiTagUint32>({value}));
+        RETURN_SET_ALTERNATIVE(alternative, tagged, AddNewNode<UnsafeSmiTagUint32>({value}));
       }
-      return alternative.set_tagged(AddNewNode<CheckedSmiTagUint32>({value}));
+      RETURN_SET_ALTERNATIVE(alternative, tagged, AddNewNode<CheckedSmiTagUint32>({value}));
     }
     case ValueRepresentation::kFloat64: {
-      return alternative.set_tagged(AddNewNode<CheckedSmiTagFloat64>({value}));
+      RETURN_SET_ALTERNATIVE(alternative, tagged, AddNewNode<CheckedSmiTagFloat64>({value}));
     }
     case ValueRepresentation::kHoleyFloat64: {
-      return alternative.set_tagged(AddNewNode<CheckedSmiTagFloat64>({value}));
+      RETURN_SET_ALTERNATIVE(alternative, tagged, AddNewNode<CheckedSmiTagFloat64>({value}));
     }
     case ValueRepresentation::kIntPtr:
-      return alternative.set_tagged(AddNewNode<CheckedSmiTagIntPtr>({value}));
+      RETURN_SET_ALTERNATIVE(alternative, tagged, AddNewNode<CheckedSmiTagIntPtr>({value}));
     case ValueRepresentation::kTagged:
       UNREACHABLE();
   }
@@ -1642,15 +1645,15 @@ ReduceResult MaglevGraphBuilder::GetInternalizedString(
   }
 
   // This node may unwrap ThinStrings.
-  ValueNode* maybe_unwrapping_node =
-      AddNewNode<CheckedInternalizedString>({node}, GetCheckType(old_type));
+  ValueNode* maybe_unwrapping_node;
+  GET_VALUE_OR_ABORT(maybe_unwrapping_node, AddNewNode<CheckedInternalizedString>({node}, GetCheckType(old_type)));
   known_info->alternative().set_checked_value(maybe_unwrapping_node);
 
   current_interpreter_frame_.set(reg, maybe_unwrapping_node);
   return maybe_unwrapping_node;
 }
 
-ValueNode* MaglevGraphBuilder::GetTruncatedInt32ForToNumber(
+ReduceResult MaglevGraphBuilder::GetTruncatedInt32ForToNumber(
     ValueNode* value, NodeType allowed_input_type,
     TaggedToFloat64ConversionType conversion_type) {
   RecordUseReprHintIfPhi(value, UseRepresentation::kTruncatedInt32);
@@ -1716,18 +1719,17 @@ ValueNode* MaglevGraphBuilder::GetTruncatedInt32ForToNumber(
       if (NodeTypeIsSmi(old_type)) {
         // Smi untagging can be cached as an int32 alternative, not just a
         // truncated alternative.
-        return alternative.set_int32(BuildSmiUntag(value));
+        RETURN_SET_ALTERNATIVE(alternative, int32, BuildSmiUntag(value));
       }
       if (allowed_input_type == NodeType::kSmi) {
-        return alternative.set_int32(AddNewNode<CheckedSmiUntag>({value}));
+        RETURN_SET_ALTERNATIVE(alternative, int32, AddNewNode<CheckedSmiUntag>({value}));
       }
       if (NodeTypeIs(old_type, allowed_input_type)) {
-        return alternative.set_truncated_int32_to_number(
+        RETURN_SET_ALTERNATIVE(alternative, truncated_int32_to_number, 
             AddNewNode<TruncateNumberOrOddballToInt32>({value},
                                                        conversion_type));
       }
-      return alternative.set_truncated_int32_to_number(
-          AddNewNode<CheckedTruncateNumberOrOddballToInt32>({value},
+      RETURN_SET_ALTERNATIVE(alternative, truncated_int32_to_number, AddNewNode<CheckedTruncateNumberOrOddballToInt32>({value},
                                                             conversion_type));
     }
     case ValueRepresentation::kFloat64:
@@ -1736,15 +1738,16 @@ ValueNode* MaglevGraphBuilder::GetTruncatedInt32ForToNumber(
     // the NaN-ness of the hole, and don't need to do extra oddball checks so
     // we can ignore the hint (though we'll miss updating the feedback).
     case ValueRepresentation::kHoleyFloat64: {
-      return alternative.set_truncated_int32_to_number(
+      RETURN_SET_ALTERNATIVE(alternative, truncated_int32_to_number, 
           AddNewNode<TruncateFloat64ToInt32>({value}));
     }
 
     case ValueRepresentation::kIntPtr: {
       // This is not an efficient implementation, but this only happens in
       // corner cases.
-      ValueNode* value_to_number = AddNewNode<IntPtrToNumber>({value});
-      return alternative.set_truncated_int32_to_number(
+      ValueNode* value_to_number;
+      GET_VALUE_OR_ABORT(value_to_number, AddNewNode<IntPtrToNumber>({value}));
+      RETURN_SET_ALTERNATIVE(alternative, truncated_int32_to_number, 
           AddNewNode<TruncateNumberOrOddballToInt32>(
               {value_to_number}, TaggedToFloat64ConversionType::kOnlyNumber));
     }
@@ -1805,7 +1808,7 @@ std::optional<double> MaglevGraphBuilder::TryGetHoleyFloat64Constant(
 #endif  // V8_ENABLE_EXPERIMENTAL_UNDEFINED_DOUBLE
 
 #ifdef V8_ENABLE_EXPERIMENTAL_UNDEFINED_DOUBLE
-ValueNode* MaglevGraphBuilder::GetHoleyFloat64(ValueNode* value,
+ReduceResult MaglevGraphBuilder::GetHoleyFloat64(ValueNode* value,
                                                bool convert_hole_to_undefined) {
   ValueRepresentation representation =
       value->properties().value_representation();
@@ -1837,14 +1840,14 @@ ValueNode* MaglevGraphBuilder::GetHoleyFloat64(ValueNode* value,
     return AddNewNode<CheckedNumberOrOddballToHoleyFloat64>({value});
   } else if (representation == ValueRepresentation::kInt32) {
     auto& alternative = node_info->alternative();
-    return alternative.set_float64(AddNewNode<ChangeInt32ToFloat64>({value}));
+    RETURN_SET_ALTERNATIVE(alternative, float64, AddNewNode<ChangeInt32ToFloat64>({value}));
   }
 
   UNREACHABLE();
 }
 #endif  // V8_ENABLE_EXPERIMENTAL_UNDEFINED_DOUBLE
 
-ValueNode* MaglevGraphBuilder::GetHoleyFloat64ForToNumber(
+ReduceResult MaglevGraphBuilder::GetHoleyFloat64ForToNumber(
     ValueNode* value, NodeType allowed_input_type,
     TaggedToFloat64ConversionType conversion_type) {
   RecordUseReprHintIfPhi(value, UseRepresentation::kHoleyFloat64);
@@ -1863,7 +1866,7 @@ int32_t ClampToUint8(int32_t value) {
 }
 }  // namespace
 
-ValueNode* MaglevGraphBuilder::GetUint8ClampedForToNumber(ValueNode* value) {
+ReduceResult MaglevGraphBuilder::GetUint8ClampedForToNumber(ValueNode* value) {
   switch (value->properties().value_representation()) {
     case ValueRepresentation::kIntPtr:
       // This is not an efficient implementation, but this only happens in
@@ -1965,29 +1968,29 @@ using Float64NodeFor = typename Float64NodeForHelper<kOperation>::type;
 }  // namespace
 
 template <Operation kOperation>
-void MaglevGraphBuilder::BuildGenericUnaryOperationNode() {
+ReduceResult MaglevGraphBuilder::BuildGenericUnaryOperationNode() {
   FeedbackSlot slot_index = GetSlotOperand(0);
   ValueNode* value = GetAccumulator();
-  SetAccumulator(AddNewNode<GenericNodeForOperation<kOperation>>(
+  return SetAccumulator(AddNewNode<GenericNodeForOperation<kOperation>>(
       {value}, compiler::FeedbackSource{feedback(), slot_index}));
 }
 
 template <Operation kOperation>
-void MaglevGraphBuilder::BuildGenericBinaryOperationNode() {
+ReduceResult MaglevGraphBuilder::BuildGenericBinaryOperationNode() {
   ValueNode* left = LoadRegister(0);
   ValueNode* right = GetAccumulator();
   FeedbackSlot slot_index = GetSlotOperand(1);
-  SetAccumulator(AddNewNode<GenericNodeForOperation<kOperation>>(
+  return SetAccumulator(AddNewNode<GenericNodeForOperation<kOperation>>(
       {left, right}, compiler::FeedbackSource{feedback(), slot_index}));
 }
 
 template <Operation kOperation>
-void MaglevGraphBuilder::BuildGenericBinarySmiOperationNode() {
+ReduceResult MaglevGraphBuilder::BuildGenericBinarySmiOperationNode() {
   ValueNode* left = GetAccumulator();
   int constant = iterator_.GetImmediateOperand(0);
   ValueNode* right = GetSmiConstant(constant);
   FeedbackSlot slot_index = GetSlotOperand(1);
-  SetAccumulator(AddNewNode<GenericNodeForOperation<kOperation>>(
+  return SetAccumulator(AddNewNode<GenericNodeForOperation<kOperation>>(
       {left, right}, compiler::FeedbackSource{feedback(), slot_index}));
 }
 
@@ -2001,8 +2004,7 @@ ReduceResult MaglevGraphBuilder::BuildInt32UnaryOperationNode() {
   PROCESS_AND_RETURN_IF_DONE(
       reducer_.TryFoldInt32UnaryOperation<kOperation>(value), SetAccumulator);
   using OpNodeT = Int32NodeFor<kOperation>;
-  SetAccumulator(AddNewNode<OpNodeT>({value}));
-  return ReduceResult::Done();
+  return SetAccumulator(AddNewNode<OpNodeT>({value}));
 }
 
 ReduceResult MaglevGraphBuilder::BuildTruncatingInt32BitwiseNotForToNumber(
@@ -2014,8 +2016,7 @@ ReduceResult MaglevGraphBuilder::BuildTruncatingInt32BitwiseNotForToNumber(
   PROCESS_AND_RETURN_IF_DONE(
       reducer_.TryFoldInt32UnaryOperation<Operation::kBitwiseNot>(value),
       SetAccumulator);
-  SetAccumulator(AddNewNode<Int32BitwiseNot>({value}));
-  return ReduceResult::Done();
+  return SetAccumulator(AddNewNode<Int32BitwiseNot>({value}));
 }
 
 template <Operation kOperation>
@@ -2029,8 +2030,7 @@ ReduceResult MaglevGraphBuilder::BuildInt32BinaryOperationNode() {
       reducer_.TryFoldInt32BinaryOperation<kOperation>(left, right),
       SetAccumulator);
   using OpNodeT = Int32NodeFor<kOperation>;
-  SetAccumulator(AddNewNode<OpNodeT>({left, right}));
-  return ReduceResult::Done();
+  return SetAccumulator(AddNewNode<OpNodeT>({left, right}));
 }
 
 template <Operation kOperation>
@@ -2056,8 +2056,7 @@ MaglevGraphBuilder::BuildTruncatingInt32BinaryOperationNodeForToNumber(
   PROCESS_AND_RETURN_IF_DONE(
       reducer_.TryFoldInt32BinaryOperation<kOperation>(left, right),
       SetAccumulator);
-  SetAccumulator(AddNewNode<Int32NodeFor<kOperation>>({left, right}));
-  return ReduceResult::Done();
+  return SetAccumulator(AddNewNode<Int32NodeFor<kOperation>>({left, right}));
 }
 
 template <Operation kOperation>
@@ -2073,8 +2072,7 @@ ReduceResult MaglevGraphBuilder::BuildInt32BinarySmiOperationNode() {
       SetAccumulator);
   ValueNode* right = GetInt32Constant(constant);
   using OpNodeT = Int32NodeFor<kOperation>;
-  SetAccumulator(AddNewNode<OpNodeT>({left, right}));
-  return ReduceResult::Done();
+  return SetAccumulator(AddNewNode<OpNodeT>({left, right}));
 }
 
 template <Operation kOperation>
@@ -2091,8 +2089,7 @@ MaglevGraphBuilder::BuildTruncatingInt32BinarySmiOperationNodeForToNumber(
       reducer_.TryFoldInt32BinaryOperation<kOperation>(left, constant),
       SetAccumulator);
   ValueNode* right = GetInt32Constant(constant);
-  SetAccumulator(AddNewNode<Int32NodeFor<kOperation>>({left, right}));
-  return ReduceResult::Done();
+  return SetAccumulator(AddNewNode<Int32NodeFor<kOperation>>({left, right}));
 }
 
 template <Operation kOperation>
@@ -2101,16 +2098,16 @@ ReduceResult MaglevGraphBuilder::BuildFloat64BinarySmiOperationNodeForToNumber(
     TaggedToFloat64ConversionType conversion_type) {
   // TODO(v8:7700): Do constant identity folding. Make sure to normalize
   // HoleyFloat64 nodes if folded.
-  ValueNode* left = GetAccumulatorHoleyFloat64ForToNumber(allowed_input_type,
-                                                          conversion_type);
+  ValueNode* left;
+  GET_VALUE_OR_ABORT(left, GetAccumulatorHoleyFloat64ForToNumber(allowed_input_type,
+                                                          conversion_type));
   double constant = static_cast<double>(iterator_.GetImmediateOperand(0));
   PROCESS_AND_RETURN_IF_DONE(
       reducer_.TryFoldFloat64BinaryOperationForToNumber<kOperation>(
           conversion_type, left, constant),
       SetAccumulator);
   ValueNode* right = GetFloat64Constant(constant);
-  SetAccumulator(AddNewNode<Float64NodeFor<kOperation>>({left, right}));
-  return ReduceResult::Done();
+  return SetAccumulator(AddNewNode<Float64NodeFor<kOperation>>({left, right}));
 }
 
 template <Operation kOperation>
@@ -2119,21 +2116,22 @@ ReduceResult MaglevGraphBuilder::BuildFloat64UnaryOperationNodeForToNumber(
     TaggedToFloat64ConversionType conversion_type) {
   // TODO(v8:7700): Do constant identity folding. Make sure to normalize
   // HoleyFloat64 nodes if folded.
-  ValueNode* value = GetAccumulatorHoleyFloat64ForToNumber(allowed_input_type,
-                                                           conversion_type);
+  ValueNode* value;
+  GET_VALUE_OR_ABORT(value, GetAccumulatorHoleyFloat64ForToNumber(allowed_input_type,
+                                                           conversion_type));
   PROCESS_AND_RETURN_IF_DONE(
       reducer_.TryFoldFloat64UnaryOperationForToNumber<kOperation>(
           conversion_type, value),
       SetAccumulator);
   switch (kOperation) {
     case Operation::kNegate:
-      SetAccumulator(AddNewNode<Float64Negate>({value}));
+      return SetAccumulator(AddNewNode<Float64Negate>({value}));
       break;
     case Operation::kIncrement:
-      SetAccumulator(AddNewNode<Float64Add>({value, GetFloat64Constant(1)}));
+      return SetAccumulator(AddNewNode<Float64Add>({value, GetFloat64Constant(1)}));
       break;
     case Operation::kDecrement:
-      SetAccumulator(
+      return SetAccumulator(
           AddNewNode<Float64Subtract>({value, GetFloat64Constant(1)}));
       break;
     default:
@@ -2148,16 +2146,17 @@ ReduceResult MaglevGraphBuilder::BuildFloat64BinaryOperationNodeForToNumber(
     TaggedToFloat64ConversionType conversion_type) {
   // TODO(v8:7700): Do constant identity folding. Make sure to normalize
   // HoleyFloat64 nodes if folded.
-  ValueNode* left = LoadRegisterHoleyFloat64ForToNumber(0, allowed_input_type,
-                                                        conversion_type);
-  ValueNode* right = GetAccumulatorHoleyFloat64ForToNumber(allowed_input_type,
-                                                           conversion_type);
+  ValueNode* left;
+  GET_VALUE_OR_ABORT(left, LoadRegisterHoleyFloat64ForToNumber(0, allowed_input_type,
+                                                        conversion_type));
+  ValueNode* right;
+  GET_VALUE_OR_ABORT(right, GetAccumulatorHoleyFloat64ForToNumber(allowed_input_type,
+                                                           conversion_type));
   PROCESS_AND_RETURN_IF_DONE(
       reducer_.TryFoldFloat64BinaryOperationForToNumber<kOperation>(
           conversion_type, left, right),
       SetAccumulator);
-  SetAccumulator(AddNewNode<Float64NodeFor<kOperation>>({left, right}));
-  return ReduceResult::Done();
+  return SetAccumulator(AddNewNode<Float64NodeFor<kOperation>>({left, right}));
 }
 
 namespace {
@@ -2224,7 +2223,7 @@ ReduceResult MaglevGraphBuilder::VisitUnaryOperation() {
   return ReduceResult::Done();
 }
 
-ValueNode* MaglevGraphBuilder::BuildNewConsStringMap(ValueNode* left,
+ReduceResult MaglevGraphBuilder::BuildNewConsStringMap(ValueNode* left,
                                                      ValueNode* right) {
   struct Result {
     bool static_map;
@@ -2433,7 +2432,7 @@ MaybeReduceResult MaglevGraphBuilder::TryBuildNewConsString(
       });
 }
 
-ValueNode* MaglevGraphBuilder::BuildUnwrapStringWrapper(ValueNode* input) {
+ReduceResult MaglevGraphBuilder::BuildUnwrapStringWrapper(ValueNode* input) {
   DCHECK(NodeTypeIs(GetType(input), NodeType::kStringOrStringWrapper));
   if (NodeTypeIs(GetType(input), NodeType::kString)) return input;
   return AddNewNode<UnwrapStringWrapper>({input});
@@ -2459,8 +2458,7 @@ ReduceResult MaglevGraphBuilder::BuildStringConcat(ValueNode* left,
   RETURN_IF_ABORT(BuildCheckString(right));
   PROCESS_AND_RETURN_IF_DONE(TryBuildNewConsString(left, right),
                              SetAccumulator);
-  SetAccumulator(AddNewNode<StringConcat>({left, right}));
-  return ReduceResult::Done();
+  return SetAccumulator(AddNewNode<StringConcat>({left, right}));
 }
 
 template <Operation kOperation>
@@ -2641,13 +2639,14 @@ bool MaglevGraphBuilder::TryReduceCompareEqualAgainstConstant() {
         auto bool_other = const_other->TryGetBooleanValue(broker());
         if (bool_other.has_value()) {
           SetAccumulator(GetBooleanConstant(constant == *bool_other));
-          return;
         }
       }
       if (constant) {
         SetAccumulator(other);
       } else {
-        SetAccumulator(AddNewNode<LogicalNot>({other}));
+        ValueNode* value;
+        GET_VALUE(value, AddNewNode<LogicalNot>({other}));
+        SetAccumulator(value);
       }
     };
 
@@ -2697,6 +2696,7 @@ bool MaglevGraphBuilder::TryReduceCompareEqualAgainstConstant() {
                ValueRepresentation::kHoleyFloat64) {
       holey_float = right;
     }
+    // FIXME: what to do if Try* functions end up with impossible types? Should they just return false?
     if (holey_float) {
 #ifdef V8_ENABLE_EXPERIMENTAL_UNDEFINED_DOUBLE
       SetAccumulator(AddNewNode<HoleyFloat64IsUndefinedOrHole>({holey_float}));
@@ -2711,9 +2711,9 @@ bool MaglevGraphBuilder::TryReduceCompareEqualAgainstConstant() {
           ValueRepresentation::kTagged ||
       right->properties().value_representation() !=
           ValueRepresentation::kTagged) {
-    SetAccumulator(GetBooleanConstant(false));
+    SetAccumulator(GetBooleanConstant(false)); // FIXME: this is wrong
   } else {
-    SetAccumulator(BuildTaggedEqual(left, right));
+    SetAccumulator(BuildTaggedEqual(left, right)); // FIXME: this too
   }
   return true;
 }
@@ -2837,8 +2837,8 @@ ReduceResult MaglevGraphBuilder::VisitCompareOperation() {
       }
       auto [allowed_input_type, conversion_type] =
           GetConversionType(nexus.GetCompareOperationFeedback());
-      left = GetFloat64ForToNumber(left, allowed_input_type, conversion_type);
-      right = GetFloat64ForToNumber(right, allowed_input_type, conversion_type);
+      GET_VALUE_OR_ABORT(left, GetFloat64ForToNumber(left, allowed_input_type, conversion_type));
+      GET_VALUE_OR_ABORT(right, GetFloat64ForToNumber(right, allowed_input_type, conversion_type));
       if (left->Is<Float64Constant>() && right->Is<Float64Constant>()) {
         double left_value = left->Cast<Float64Constant>()->value().get_scalar();
         double right_value =
@@ -3167,8 +3167,9 @@ MaybeReduceResult MaglevGraphBuilder::TrySpecializeStoreContextSlot(
     return ReduceResult::Done();
   }
 
+  // TODO(marja): Investigate whether we can detect the empty type earlier.
   if (IsEmptyNodeType(GetType(value))) {
-    return EmitUnconditionalDeopt(DeoptimizeReason::kWrongValue);
+    return EmitUnconditionalDeopt(DeoptimizeReason::kWrongType);
   }
 
   compiler::ContextRef context_ref =
@@ -5220,8 +5221,9 @@ MaybeReduceResult MaglevGraphBuilder::TryBuildStoreField(
   }
 
   ValueNode* value = GetAccumulator();
+  // TODO(marja): Investigate whether we can detect the empty type earlier.
   if (IsEmptyNodeType(GetType(value))) {
-    return EmitUnconditionalDeopt(DeoptimizeReason::kWrongValue);
+    return EmitUnconditionalDeopt(DeoptimizeReason::kWrongType);
   }
 
   if (field_representation.IsSmi()) {
@@ -5910,7 +5912,7 @@ ValueNode* MaglevGraphBuilder::BuildLoadConstantTypedArrayElement(
 #undef BUILD_AND_RETURN_LOAD_CONSTANTTYPED_ARRAY
 }
 
-void MaglevGraphBuilder::BuildStoreTypedArrayElement(
+ReduceResult MaglevGraphBuilder::BuildStoreTypedArrayElement(
     ValueNode* object, ValueNode* index, ElementsKind elements_kind) {
 #define BUILD_STORE_TYPED_ARRAY(Type, value)                           \
   AddNewNode<Store##Type##TypedArrayElement>({object, index, (value)}, \
@@ -5936,19 +5938,23 @@ void MaglevGraphBuilder::BuildStoreTypedArrayElement(
                    TaggedToFloat64ConversionType::kNumberOrOddball))
       break;
     case FLOAT32_ELEMENTS:
-    case FLOAT64_ELEMENTS:
-      BUILD_STORE_TYPED_ARRAY(
-          Double, GetAccumulatorHoleyFloat64ForToNumber(
+    case FLOAT64_ELEMENTS: {
+      ValueNode* value;
+      GET_VALUE_OR_ABORT(value, GetAccumulatorHoleyFloat64ForToNumber(
                       NodeType::kNumberOrOddball,
-                      TaggedToFloat64ConversionType::kNumberOrOddball))
+                      TaggedToFloat64ConversionType::kNumberOrOddball));
+      BUILD_STORE_TYPED_ARRAY(
+          Double, value)
       break;
+          }
     default:
       UNREACHABLE();
   }
 #undef BUILD_STORE_TYPED_ARRAY
+  return ReduceResult::Done();
 }
 
-void MaglevGraphBuilder::BuildStoreConstantTypedArrayElement(
+ReduceResult MaglevGraphBuilder::BuildStoreConstantTypedArrayElement(
     compiler::JSTypedArrayRef typed_array, ValueNode* index,
     ElementsKind elements_kind) {
 #define BUILD_STORE_CONSTANT_TYPED_ARRAY(Type, value) \
@@ -5969,23 +5975,30 @@ void MaglevGraphBuilder::BuildStoreConstantTypedArrayElement(
     case INT32_ELEMENTS:
     case UINT8_ELEMENTS:
     case UINT16_ELEMENTS:
-    case UINT32_ELEMENTS:
-      BUILD_STORE_CONSTANT_TYPED_ARRAY(
-          Int, GetAccumulatorTruncatedInt32ForToNumber(
+    case UINT32_ELEMENTS: {
+    ValueNode* value;
+      GET_VALUE_OR_ABORT(value, GetAccumulatorTruncatedInt32ForToNumber(
                    NodeType::kNumberOrOddball,
-                   TaggedToFloat64ConversionType::kNumberOrOddball))
-      break;
-    case FLOAT32_ELEMENTS:
-    case FLOAT64_ELEMENTS:
+                   TaggedToFloat64ConversionType::kNumberOrOddball));
       BUILD_STORE_CONSTANT_TYPED_ARRAY(
-          Double, GetAccumulatorHoleyFloat64ForToNumber(
-                      NodeType::kNumberOrOddball,
-                      TaggedToFloat64ConversionType::kNumberOrOddball))
+          Int, value);
       break;
+          }
+    case FLOAT32_ELEMENTS:
+    case FLOAT64_ELEMENTS:{
+    ValueNode* value;
+    GET_VALUE_OR_ABORT(value, GetAccumulatorHoleyFloat64ForToNumber(
+                      NodeType::kNumberOrOddball,
+                      TaggedToFloat64ConversionType::kNumberOrOddball));
+      BUILD_STORE_CONSTANT_TYPED_ARRAY(
+          Double, value)
+      break;
+    }
     default:
       UNREACHABLE();
   }
 #undef BUILD_STORE_CONSTANT_TYPED_ARRAY
+  return ReduceResult::Done();
 }
 
 MaybeReduceResult MaglevGraphBuilder::TryBuildElementAccessOnTypedArray(
@@ -6047,13 +6060,11 @@ MaybeReduceResult MaglevGraphBuilder::TryBuildElementAccessOnTypedArray(
         if (constant_object.IsJSTypedArray() &&
             constant_object.AsJSTypedArray().is_off_heap_non_rab_gsab(
                 broker())) {
-          BuildStoreConstantTypedArrayElement(constant_object.AsJSTypedArray(),
+          return BuildStoreConstantTypedArrayElement(constant_object.AsJSTypedArray(),
                                               index, elements_kind);
-          return ReduceResult::Done();
         }
       }
-      BuildStoreTypedArrayElement(object, index, elements_kind);
-      return ReduceResult::Done();
+      return BuildStoreTypedArrayElement(object, index, elements_kind);
     case compiler::AccessMode::kHas:
       // TODO(victorgomes): Implement has element access.
       return {};
@@ -6134,7 +6145,9 @@ ReduceResult MaglevGraphBuilder::ConvertForStoring(ValueNode* value,
     // Make sure we do not store signalling NaNs into double arrays.
     // TODO(leszeks): Consider making this a bit on StoreFixedDoubleArrayElement
     // rather than a separate node.
-    return GetSilencedNaN(GetFloat64(value));
+    ValueNode* float64_value;
+    GET_VALUE_OR_ABORT(float64_value, GetFloat64(value));
+    return GetSilencedNaN(float64_value);
   }
   if (IsSmiElementsKind(kind)) return GetSmiValue(value);
   return value;
@@ -10190,11 +10203,14 @@ MaybeReduceResult MaglevGraphBuilder::TryReduceMathAbs(
         case NodeType::kSmi:
           if (!CanSpeculateCall()) return {};
           return AddNewNode<Int32AbsWithOverflow>({arg});
-        case NodeType::kNumberOrOddball:
-          return AddNewNode<Float64Abs>({GetHoleyFloat64ForToNumber(
+        case NodeType::kNumberOrOddball: {
+          ValueNode* value;
+          GET_VALUE_OR_ABORT(value, GetHoleyFloat64ForToNumber(
               arg, NodeType::kNumberOrOddball,
-              TaggedToFloat64ConversionType::kNumberOrOddball)});
+              TaggedToFloat64ConversionType::kNumberOrOddball));
+          return AddNewNode<Float64Abs>({value});
         // TODO(verwaest): Add support for ToNumberOrNumeric and deopt.
+          }
         default:
           break;
       }
@@ -10238,10 +10254,12 @@ MaybeReduceResult MaglevGraphBuilder::DoTryReduceMathRound(
   }
   DCHECK_EQ(arg_repr, ValueRepresentation::kTagged);
   if (CheckType(arg, NodeType::kNumberOrOddball)) {
-    return AddNewNode<Float64Round>(
-        {GetHoleyFloat64ForToNumber(
+    ValueNode* value;
+    GET_VALUE_OR_ABORT(value, GetHoleyFloat64ForToNumber(
             arg, NodeType::kNumberOrOddball,
-            TaggedToFloat64ConversionType::kNumberOrOddball)},
+            TaggedToFloat64ConversionType::kNumberOrOddball));
+    return AddNewNode<Float64Round>(
+        {value},
         kind);
   }
   if (!CanSpeculateCall()) return {};
@@ -10324,9 +10342,9 @@ MaybeReduceResult MaglevGraphBuilder::TryReduceStringConstructor(
         return {};                                                            \
       }                                                                       \
     }                                                                         \
-    ValueNode* value =                                                        \
-        GetFloat64ForToNumber(args[0], NodeType::kNumber,                     \
-                              TaggedToFloat64ConversionType::kOnlyNumber);    \
+    ValueNode* value;                                                        \
+        GET_VALUE_OR_ABORT(value, GetFloat64ForToNumber(args[0], NodeType::kNumber,                     \
+                              TaggedToFloat64ConversionType::kOnlyNumber));    \
     return AddNewNode<Float64Ieee754Unary>(                                   \
         {value}, Float64Ieee754Unary::Ieee754Function::k##EnumName);          \
   }
@@ -10347,12 +10365,12 @@ IEEE_754_UNARY_LIST(MATH_UNARY_IEEE_BUILTIN_REDUCER)
                                 !CheckType(args[1], NodeType::kNumber))) { \
       return {};                                                           \
     }                                                                      \
-    ValueNode* lhs =                                                       \
-        GetFloat64ForToNumber(args[0], NodeType::kNumber,                  \
-                              TaggedToFloat64ConversionType::kOnlyNumber); \
-    ValueNode* rhs =                                                       \
-        GetFloat64ForToNumber(args[1], NodeType::kNumber,                  \
-                              TaggedToFloat64ConversionType::kOnlyNumber); \
+    ValueNode* lhs;                                                       \
+        GET_VALUE_OR_ABORT(lhs, GetFloat64ForToNumber(args[0], NodeType::kNumber,                  \
+                              TaggedToFloat64ConversionType::kOnlyNumber)); \
+    ValueNode* rhs;                                                       \
+        GET_VALUE_OR_ABORT(rhs, GetFloat64ForToNumber(args[1], NodeType::kNumber,                  \
+                              TaggedToFloat64ConversionType::kOnlyNumber)); \
     return AddNewNode<Float64Ieee754Binary>(                               \
         {lhs, rhs}, Float64Ieee754Binary::Ieee754Function::k##EnumName);   \
   }
@@ -15633,7 +15651,7 @@ ReduceResult MaglevGraphBuilder::VisitSingleBytecode() {
 // `post_create_input_initializer` function before the node is added to the
 // graph.
 template <typename NodeT, typename Function, typename... Args>
-NodeT* MaglevGraphBuilder::AddNewNode(size_t input_count,
+ReduceResult MaglevGraphBuilder::AddNewNode(size_t input_count,
                                       Function&& post_create_input_initializer,
                                       Args&&... args) {
   return reducer_.AddNewNode<NodeT>(input_count,
@@ -15643,7 +15661,7 @@ NodeT* MaglevGraphBuilder::AddNewNode(size_t input_count,
 
 // Add a new node with a static set of inputs.
 template <typename NodeT, typename... Args>
-NodeT* MaglevGraphBuilder::AddNewNode(std::initializer_list<ValueNode*> inputs,
+ReduceResult MaglevGraphBuilder::AddNewNode(std::initializer_list<ValueNode*> inputs,
                                       Args&&... args) {
   return reducer_.AddNewNode<NodeT>(inputs, std::forward<Args>(args)...);
 }
@@ -15716,22 +15734,22 @@ void MaglevGraphBuilder::EnsureInt32(interpreter::Register reg) {
   EnsureInt32(current_interpreter_frame_.get(reg));
 }
 
-ValueNode* MaglevGraphBuilder::GetFloat64(ValueNode* value) {
+ReduceResult MaglevGraphBuilder::GetFloat64(ValueNode* value) {
   return reducer_.GetFloat64(value);
 }
 
-ValueNode* MaglevGraphBuilder::GetFloat64(interpreter::Register reg) {
+ReduceResult MaglevGraphBuilder::GetFloat64(interpreter::Register reg) {
   return GetFloat64(current_interpreter_frame_.get(reg));
 }
 
-ValueNode* MaglevGraphBuilder::GetFloat64ForToNumber(
+ReduceResult MaglevGraphBuilder::GetFloat64ForToNumber(
     ValueNode* value, NodeType allowed_input_type,
     TaggedToFloat64ConversionType conversion_type) {
   return reducer_.GetFloat64ForToNumber(value, allowed_input_type,
                                         conversion_type);
 }
 
-ValueNode* MaglevGraphBuilder::GetFloat64ForToNumber(
+ReduceResult MaglevGraphBuilder::GetFloat64ForToNumber(
     interpreter::Register reg, NodeType allowed_input_type,
     TaggedToFloat64ConversionType conversion_type) {
   return GetFloat64ForToNumber(current_interpreter_frame_.get(reg),
@@ -16031,7 +16049,7 @@ void MaglevGraphBuilder::StartNewBlock(
 }
 
 template <UseReprHintRecording hint>
-ValueNode* MaglevGraphBuilder::ConvertInputTo(ValueNode* input,
+ReduceResult MaglevGraphBuilder::ConvertInputTo(ValueNode* input,
                                               ValueRepresentation expected) {
   ValueRepresentation repr = input->properties().value_representation();
   if (repr == expected) return input;
@@ -16051,7 +16069,7 @@ ValueNode* MaglevGraphBuilder::ConvertInputTo(ValueNode* input,
 }
 
 template <typename NodeT>
-void MaglevGraphBuilder::SetNodeInputs(
+ReduceResult MaglevGraphBuilder::SetNodeInputs(
     NodeT* node, std::initializer_list<ValueNode*> inputs) {
   // Nodes with zero input count don't have kInputTypes defined.
   if constexpr (NodeT::kInputCount > 0) {
@@ -16059,10 +16077,13 @@ void MaglevGraphBuilder::SetNodeInputs(
     int i = 0;
     for (ValueNode* input : inputs) {
       DCHECK_NOT_NULL(input);
-      node->set_input(i, ConvertInputTo<hint>(input, NodeT::kInputTypes[i]));
+      ValueNode* converted_input;
+      GET_VALUE_OR_ABORT(converted_input, ConvertInputTo<hint>(input, NodeT::kInputTypes[i]));
+      node->set_input(i, converted_input);
       i++;
     }
   }
+  return ReduceResult::Done();
 }
 
 template <typename ControlNodeT, typename... Args>
@@ -16070,7 +16091,7 @@ BasicBlock* MaglevGraphBuilder::FinishBlock(
     std::initializer_list<ValueNode*> control_inputs, Args&&... args) {
   ControlNodeT* control_node = NodeBase::New<ControlNodeT>(
       zone(), control_inputs.size(), std::forward<Args>(args)...);
-  SetNodeInputs(control_node, control_inputs);
+  CHECK(SetNodeInputs(control_node, control_inputs).IsDoneWithoutValue());
   AttachEagerDeoptInfo(control_node);
   AttachDeoptCheckpoint(control_node);
   static_assert(!ControlNodeT::kProperties.can_lazy_deopt());

@@ -18,6 +18,7 @@
 #include "src/maglev/maglev-ir.h"
 #include "src/objects/function-kind.h"
 #include "src/zone/zone-containers.h"
+#include "src/maglev/maglev-reducer.h"
 
 namespace v8 {
 namespace internal {
