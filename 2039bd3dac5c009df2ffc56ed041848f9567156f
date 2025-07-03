@@ -16,6 +16,23 @@
       "message": "Hi, PTAL.",
       "revId": "2039bd3dac5c009df2ffc56ed041848f9567156f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd17e2b4_0d729fb4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-07-03T16:26:56Z",
+      "side": 1,
+      "message": "Thanks a lot for taking care of this change!!!\n\nAnd it\u0027s wonderful that we got rid of that flag! :)",
+      "revId": "2039bd3dac5c009df2ffc56ed041848f9567156f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
