@@ -16,6 +16,29 @@
       "message": "Hi, PTAL.",
       "revId": "ca32810f2952065f432ad5ac6032645cbc09ffa0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5cbcb44_fc41d9be",
+        "filename": "test/fuzzer/wasm/interpreter/interpreter-fuzzer-common.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-07-03T16:16:34Z",
+      "side": 1,
+      "message": "While this is only fuzzer code, consider following the practice of only fetching trusted objects (such as `native_module()`) from untrusted objects (such as `module_object`) once per logical atomic unit of behavior, to avoid future bugs introduced by someone using this code as an example. In production code, where the heap is possibly under attacker control, every time you read `module_object-\u003enative_module()`, you could be getting a different `NativeModule` (due to a concurrent swapping attack), which could cause all sorts of exploitable confusion.\nThe whole reason why we dropped the \"convenient\" helper was to make it more visible when code performs double-fetches from the untrusted heap.",
+      "range": {
+        "startLine": 226,
+        "startChar": 15,
+        "endLine": 226,
+        "endChar": 45
+      },
+      "revId": "ca32810f2952065f432ad5ac6032645cbc09ffa0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
