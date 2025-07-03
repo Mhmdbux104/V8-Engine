@@ -33,6 +33,23 @@
       "message": "cbruni@ Sorry, I think your vote got reset accidentally.",
       "revId": "47b4aecf00dd48eb5146fea1d3df7e7302377cf9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d115afb9_eb5734c4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-07-03T11:52:34Z",
+      "side": 1,
+      "message": "I don\u0027t have much of an opinion on this. LGTM if Camillo likes it.",
+      "revId": "47b4aecf00dd48eb5146fea1d3df7e7302377cf9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
