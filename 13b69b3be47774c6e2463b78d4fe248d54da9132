@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f8d15045_5e98b041",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-07-03T09:17:07Z",
+      "side": 1,
+      "message": "I don\u0027t think torque supports templated `extern macro`. So it\u0027s probably simplest to stick with the duplication here.",
+      "parentUuid": "4779715a_0f742bb5",
+      "range": {
+        "startLine": 17,
+        "startChar": 48,
+        "endLine": 18,
+        "endChar": 53
+      },
+      "revId": "13b69b3be47774c6e2463b78d4fe248d54da9132",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "590c34ee_463b853e",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -37,6 +61,30 @@
       "writtenOn": "2025-07-03T09:00:43Z",
       "side": 1,
       "message": "I\u0027m actually not sure where this would end up via implicit conversions -- why not add an explicit Int32T overload that goes to IntPtrT?",
+      "range": {
+        "startLine": 25,
+        "startChar": 1,
+        "endLine": 25,
+        "endChar": 32
+      },
+      "revId": "13b69b3be47774c6e2463b78d4fe248d54da9132",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "90c7930a_0023137c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-07-03T09:17:07Z",
+      "side": 1,
+      "message": "Oh sorry, the example in my commit message is wrong. It should be `Convert\u003cUintPtrT\u003e(Unsigned(x))`.\n\nBut yes, a sign-extending overload doesn\u0027t exist yet in the current PS - I\u0027ll add it now to avoid future confusion.",
+      "parentUuid": "590c34ee_463b853e",
       "range": {
         "startLine": 25,
         "startChar": 1,
