@@ -16,6 +16,52 @@
       "message": "I think this is ready fir a first review, PTAL!",
       "revId": "0bbc7af8ae0dc467c3174aa8e23d93c1dec61e72",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b484fe40_68f669f0",
+        "filename": "src/maglev/maglev-graph-optimizer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-07-03T11:10:49Z",
+      "side": 1,
+      "message": "maybe specialize `Process(Phi*)` to not adjust current_node_index_?",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 26
+      },
+      "revId": "0bbc7af8ae0dc467c3174aa8e23d93c1dec61e72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "190e9c7f_8c612b8e",
+        "filename": "src/maglev/maglev-graph-optimizer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-07-03T11:10:49Z",
+      "side": 1,
+      "message": "is it worth revisiting the node or would you rather do that in the individual optimization implementations?",
+      "range": {
+        "startLine": 82,
+        "startChar": 24,
+        "endLine": 82,
+        "endChar": 33
+      },
+      "revId": "0bbc7af8ae0dc467c3174aa8e23d93c1dec61e72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
