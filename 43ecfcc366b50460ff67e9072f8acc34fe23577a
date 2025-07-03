@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c92f079c_a8ecb892",
+        "filename": "test/filecheck/fail/d8-fails.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-07-03T15:39:21Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "ce551ccc_fc070431",
+      "revId": "43ecfcc366b50460ff67e9072f8acc34fe23577a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2fc457cc_12acf1ee",
