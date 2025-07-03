@@ -721,6 +721,8 @@ void SimplifiedLoweringVerifier::VisitNode(Node* node,
       CASE(JSForInEnumerate)
       CASE(JSForInNext)
       CASE(JSForInPrepare)
+      CASE(JSForOfNext)
+      CASE(JSForOfStep)
       CASE(JSGetIterator)
       CASE(JSLoadMessage)
       CASE(JSStoreMessage)
