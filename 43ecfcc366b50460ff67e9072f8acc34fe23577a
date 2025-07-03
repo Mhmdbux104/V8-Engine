@@ -50,6 +50,24 @@
       "message": "I was worried that something is wrong with the mechanism because all the `wasm-*` test cases weren\u0027t reported as errors on the non-webassembly bot excluding the `wasm-pause`. The reason: They set some wasm-specific flags that the test framework then handles as expected failures while `--experimental-wasm-shared` doesn\u0027t seem to trigger that in the same way. :)",
       "revId": "43ecfcc366b50460ff67e9072f8acc34fe23577a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c92c85be_b769d872",
+        "filename": "test/filecheck/fail/mismatch.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-07-03T14:32:05Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "2fc457cc_12acf1ee",
+      "revId": "43ecfcc366b50460ff67e9072f8acc34fe23577a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
