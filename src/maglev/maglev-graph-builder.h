@@ -288,6 +288,9 @@ class MaglevGraphBuilder {
   template <bool is_possible_map_change = true>
   void ResetBuilderCachedState();
 
+  // Called when a block is killed by an unconditional eager deopt.
+  ReduceResult EmitUnconditionalDeopt(DeoptimizeReason reason);
+
  private:
   class DeoptFrameScopeBase;
 
@@ -411,9 +414,6 @@ class MaglevGraphBuilder {
   ValueNode* GetContextAtDepth(ValueNode* context, size_t depth);
   bool CheckContextExtensions(size_t depth);
 
-  // Called when a block is killed by an unconditional eager deopt.
-  ReduceResult EmitUnconditionalDeopt(DeoptimizeReason reason);
-
   void KillPeeledLoopTargets(int peelings);
 
   void MarkBytecodeDead();
@@ -437,11 +437,13 @@ class MaglevGraphBuilder {
   // `post_create_input_initializer` function before the node is added to the
   // graph.
   template <typename NodeT, typename Function, typename... Args>
-  NodeT* AddNewNode(size_t input_count,
-                    Function&& post_create_input_initializer, Args&&... args);
+  ReduceResult AddNewNode(size_t input_count,
+                          Function&& post_create_input_initializer,
+                          Args&&... args);
   // Add a new node with a static set of inputs.
   template <typename NodeT, typename... Args>
-  NodeT* AddNewNode(std::initializer_list<ValueNode*> inputs, Args&&... args);
+  ReduceResult AddNewNode(std::initializer_list<ValueNode*> inputs,
+                          Args&&... args);
   template <typename NodeT>
   void AttachDeoptCheckpoint(NodeT* node);
   template <typename NodeT>
@@ -465,7 +467,7 @@ class MaglevGraphBuilder {
   bool TrySpecializeLoadContextSlotToFunctionContext(
       ValueNode* context, int slot_index,
       ContextSlotMutability slot_mutability);
-  ValueNode* TrySpecializeLoadContextSlot(ValueNode* context, int index);
+  ReduceResult TrySpecializeLoadContextSlot(ValueNode* context, int index);
   ValueNode* LoadAndCacheContextSlot(ValueNode* context, int offset,
                                      ContextSlotMutability slot_mutability,
                                      ContextMode context_mode);
@@ -626,11 +628,11 @@ class MaglevGraphBuilder {
   // oddballs.
   //
   // Deopts if the ToNumber is non-trivial.
-  ValueNode* GetTruncatedInt32ForToNumber(
+  ReduceResult GetTruncatedInt32ForToNumber(
       ValueNode* value, NodeType allowed_input_type,
       TaggedToFloat64ConversionType conversion_type);
 
-  ValueNode* GetTruncatedInt32ForToNumber(
+  ReduceResult GetTruncatedInt32ForToNumber(
       interpreter::Register reg, NodeType allowed_input_type,
       TaggedToFloat64ConversionType conversion_type) {
     return GetTruncatedInt32ForToNumber(current_interpreter_frame_.get(reg),
@@ -643,9 +645,9 @@ class MaglevGraphBuilder {
   // oddballs.
   //
   // Deopts if the ToNumber is non-trivial.
-  ValueNode* GetUint8ClampedForToNumber(ValueNode* value);
+  ReduceResult GetUint8ClampedForToNumber(ValueNode* value);
 
-  ValueNode* GetUint8ClampedForToNumber(interpreter::Register reg) {
+  ReduceResult GetUint8ClampedForToNumber(interpreter::Register reg) {
     return GetUint8ClampedForToNumber(current_interpreter_frame_.get(reg));
   }
 
@@ -673,10 +675,11 @@ class MaglevGraphBuilder {
   // node.
   //
   // Deopts if the value is not exactly representable as a Float64.
-  ValueNode* GetFloat64(ValueNode* value);
-  ValueNode* GetFloat64(interpreter::Register reg);
+  ReduceResult GetFloat64(ValueNode* value);
+  ReduceResult GetFloat64(interpreter::Register reg);
 
-  ValueNode* GetHoleyFloat64(ValueNode* value, bool convert_hole_to_undefined);
+  ReduceResult GetHoleyFloat64(ValueNode* value,
+                               bool convert_hole_to_undefined);
 
   // Get a Float64 representation node whose value is the result of ToNumber on
   // the given node. Only trivial ToNumber is allowed -- values that are already
@@ -684,18 +687,18 @@ class MaglevGraphBuilder {
   //
   // Deopts if the ToNumber value is not exactly representable as a Float64, or
   // the ToNumber is non-trivial.
-  ValueNode* GetFloat64ForToNumber(
+  ReduceResult GetFloat64ForToNumber(
       ValueNode* value, NodeType allowed_input_type,
       TaggedToFloat64ConversionType conversion_type);
-  ValueNode* GetFloat64ForToNumber(
+  ReduceResult GetFloat64ForToNumber(
       interpreter::Register reg, NodeType allowed_input_type,
       TaggedToFloat64ConversionType conversion_type);
 
-  ValueNode* GetHoleyFloat64ForToNumber(
+  ReduceResult GetHoleyFloat64ForToNumber(
       ValueNode* value, NodeType allowed_input_type,
       TaggedToFloat64ConversionType conversion_type);
 
-  ValueNode* GetHoleyFloat64ForToNumber(
+  ReduceResult GetHoleyFloat64ForToNumber(
       interpreter::Register reg, NodeType allowed_input_type,
       TaggedToFloat64ConversionType conversion_type) {
     return GetHoleyFloat64ForToNumber(current_interpreter_frame_.get(reg),
@@ -714,7 +717,7 @@ class MaglevGraphBuilder {
                        record_use_repr_hint);
   }
 
-  ValueNode* GetAccumulatorTruncatedInt32ForToNumber(
+  ReduceResult GetAccumulatorTruncatedInt32ForToNumber(
       NodeType allowed_input_type,
       TaggedToFloat64ConversionType conversion_type) {
     return GetTruncatedInt32ForToNumber(
@@ -722,12 +725,12 @@ class MaglevGraphBuilder {
         conversion_type);
   }
 
-  ValueNode* GetAccumulatorUint8ClampedForToNumber() {
+  ReduceResult GetAccumulatorUint8ClampedForToNumber() {
     return GetUint8ClampedForToNumber(
         interpreter::Register::virtual_accumulator());
   }
 
-  ValueNode* GetAccumulatorHoleyFloat64ForToNumber(
+  ReduceResult GetAccumulatorHoleyFloat64ForToNumber(
       NodeType allowed_input_type,
       TaggedToFloat64ConversionType conversion_type) {
     return GetHoleyFloat64ForToNumber(
@@ -748,7 +751,7 @@ class MaglevGraphBuilder {
         iterator_.GetRegisterOperand(operand_index));
   }
 
-  ValueNode* LoadRegisterHoleyFloat64ForToNumber(
+  ReduceResult LoadRegisterHoleyFloat64ForToNumber(
       int operand_index, NodeType allowed_input_type,
       TaggedToFloat64ConversionType conversion_type) {
     return GetHoleyFloat64ForToNumber(
@@ -761,6 +764,13 @@ class MaglevGraphBuilder {
     // Accumulator stores are equivalent to stores to the virtual accumulator
     // register.
     StoreRegister(interpreter::Register::virtual_accumulator(), node);
+  }
+
+  ReduceResult SetAccumulator(ReduceResult result) {
+    ValueNode* value;
+    GET_VALUE_OR_ABORT(value, result);
+    SetAccumulator(value);
+    return ReduceResult::Done();
   }
 
   void ClobberAccumulator() {
@@ -836,10 +846,11 @@ class MaglevGraphBuilder {
                           Args&&... args);
 
   template <typename NodeT>
-  void SetNodeInputs(NodeT* node, std::initializer_list<ValueNode*> inputs);
+  ReduceResult SetNodeInputs(NodeT* node,
+                             std::initializer_list<ValueNode*> inputs);
 
   template <UseReprHintRecording hint = UseReprHintRecording::kRecord>
-  ValueNode* ConvertInputTo(ValueNode* input, ValueRepresentation expected);
+  ReduceResult ConvertInputTo(ValueNode* input, ValueRepresentation expected);
 
   template <typename NodeT>
   static constexpr UseReprHintRecording ShouldRecordUseReprHint() {
@@ -1208,7 +1219,7 @@ class MaglevGraphBuilder {
   template <bool flip = false>
   ValueNode* BuildToBoolean(ValueNode* node);
   ValueNode* BuildLogicalNot(ValueNode* value);
-  ValueNode* BuildTestUndetectable(ValueNode* value);
+  ReduceResult BuildTestUndetectable(ValueNode* value);
   ReduceResult BuildToNumberOrToNumeric(Object::Conversion mode);
 
   enum class TrackObjectMode { kLoad, kStore };
@@ -1341,9 +1352,9 @@ class MaglevGraphBuilder {
   ValueNode* BuildLoadConstantTypedArrayElement(
       compiler::JSTypedArrayRef typed_array, ValueNode* index,
       ElementsKind elements_kind);
-  void BuildStoreTypedArrayElement(ValueNode* object, ValueNode* index,
-                                   ElementsKind elements_kind);
-  void BuildStoreConstantTypedArrayElement(
+  ReduceResult BuildStoreTypedArrayElement(ValueNode* object, ValueNode* index,
+                                           ElementsKind elements_kind);
+  ReduceResult BuildStoreConstantTypedArrayElement(
       compiler::JSTypedArrayRef typed_array, ValueNode* index,
       ElementsKind elements_kind);
 
@@ -1519,11 +1530,11 @@ class MaglevGraphBuilder {
       compiler::MapRef map, compiler::ScopeInfoRef scope, int context_length);
 
   template <Operation kOperation>
-  void BuildGenericUnaryOperationNode();
+  ReduceResult BuildGenericUnaryOperationNode();
   template <Operation kOperation>
-  void BuildGenericBinaryOperationNode();
+  ReduceResult BuildGenericBinaryOperationNode();
   template <Operation kOperation>
-  void BuildGenericBinarySmiOperationNode();
+  ReduceResult BuildGenericBinarySmiOperationNode();
 
   template <Operation kOperation>
   bool TryReduceCompareEqualAgainstConstant();
@@ -1566,9 +1577,9 @@ class MaglevGraphBuilder {
   template <Operation kOperation>
   ReduceResult VisitBinarySmiOperation();
 
-  ValueNode* BuildUnwrapStringWrapper(ValueNode* input);
+  ReduceResult BuildUnwrapStringWrapper(ValueNode* input);
   ReduceResult BuildStringConcat(ValueNode* left, ValueNode* right);
-  ValueNode* BuildNewConsStringMap(ValueNode* left, ValueNode* right);
+  ReduceResult BuildNewConsStringMap(ValueNode* left, ValueNode* right);
   size_t StringLengthStaticLowerBound(ValueNode* string, int max_depth = 2);
   MaybeReduceResult TryBuildNewConsString(
       ValueNode* left, ValueNode* right,
@@ -1593,8 +1604,8 @@ class MaglevGraphBuilder {
   bool HasValidInitialMap(compiler::JSFunctionRef new_target,
                           compiler::JSFunctionRef constructor);
 
-  ValueNode* BuildTaggedEqual(ValueNode* lhs, ValueNode* rhs);
-  ValueNode* BuildTaggedEqual(ValueNode* lhs, RootIndex rhs_index);
+  ReduceResult BuildTaggedEqual(ValueNode* lhs, ValueNode* rhs);
+  ReduceResult BuildTaggedEqual(ValueNode* lhs, RootIndex rhs_index);
 
   class BranchBuilder;
 

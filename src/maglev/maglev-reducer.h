@@ -141,6 +141,14 @@ inline ReduceResult MaybeReduceResult::Checked() { return ReduceResult(*this); }
     variable = res.value()->Cast<T>();                                 \
   } while (false)
 
+#define GET_VALUE(variable, result)                                    \
+  do {                                                                 \
+    MaybeReduceResult res = (result);                                  \
+    DCHECK(res.IsDoneWithValue());                                     \
+    using T = std::remove_pointer_t<std::decay_t<decltype(variable)>>; \
+    variable = res.value()->Cast<T>();                                 \
+  } while (false)
+
 // TODO(victorgomes): Unify ScopedModification with Turboshaft one.
 // Set `*ptr` to `new_value` while the scope is active, reset to the previous
 // value upon destruction.
@@ -218,15 +226,17 @@ class MaglevReducer {
   // `post_create_input_initializer` function before the node is added to the
   // graph.
   template <typename NodeT, typename Function, typename... Args>
-  NodeT* AddNewNode(size_t input_count,
-                    Function&& post_create_input_initializer, Args&&... args);
+  ReduceResult AddNewNode(size_t input_count,
+                          Function&& post_create_input_initializer,
+                          Args&&... args);
   // Add a new node with a static set of inputs.
   template <typename NodeT, typename... Args>
-  NodeT* AddNewNode(std::initializer_list<ValueNode*> inputs, Args&&... args);
+  ReduceResult AddNewNode(std::initializer_list<ValueNode*> inputs,
+                          Args&&... args);
   template <typename NodeT, typename... Args>
-  NodeT* AddUnbufferedNewNode(BasicBlock* block,
-                              std::initializer_list<ValueNode*> inputs,
-                              Args&&... args);
+  ReduceResult AddUnbufferedNewNode(BasicBlock* block,
+                                    std::initializer_list<ValueNode*> inputs,
+                                    Args&&... args);
 
   void AddInitializedNodeToGraph(Node* node);
 
@@ -234,31 +244,31 @@ class MaglevReducer {
   std::optional<double> TryGetFloat64Constant(
       ValueNode* value, TaggedToFloat64ConversionType conversion_type);
 
-  ValueNode* BuildSmiUntag(ValueNode* node);
+  ReduceResult BuildSmiUntag(ValueNode* node);
 
-  ValueNode* BuildNumberOrOddballToFloat64(
+  ReduceResult BuildNumberOrOddballToFloat64(
       ValueNode* node, NodeType allowed_input_type,
       TaggedToFloat64ConversionType conversion_type);
 
   // Get a tagged representation node whose value is equivalent to the given
   // node.
-  ValueNode* GetTaggedValue(ValueNode* value,
-                            UseReprHintRecording record_use_repr_hint =
-                                UseReprHintRecording::kRecord);
+  ReduceResult GetTaggedValue(ValueNode* value,
+                              UseReprHintRecording record_use_repr_hint =
+                                  UseReprHintRecording::kRecord);
 
   // Get an Int32 representation node whose value is equivalent to the given
   // node.
   //
   // Deopts if the value is not exactly representable as an Int32.
-  ValueNode* GetInt32(ValueNode* value, bool can_be_heap_number = false);
+  ReduceResult GetInt32(ValueNode* value, bool can_be_heap_number = false);
 
   // Get a Float64 representation node whose value is equivalent to the given
   // node.
   //
   // Deopts if the value is not exactly representable as a Float64.
-  ValueNode* GetFloat64(ValueNode* value);
+  ReduceResult GetFloat64(ValueNode* value);
 
-  ValueNode* GetFloat64ForToNumber(
+  ReduceResult GetFloat64ForToNumber(
       ValueNode* value, NodeType allowed_input_type,
       TaggedToFloat64ConversionType conversion_type);
 
@@ -397,11 +407,11 @@ class MaglevReducer {
   };
 
   template <typename NodeT, typename... Args>
-  NodeT* AddNewNodeOrGetEquivalent(std::initializer_list<ValueNode*> raw_inputs,
-                                   Args&&... args);
+  ReduceResult AddNewNodeOrGetEquivalent(
+      std::initializer_list<ValueNode*> raw_inputs, Args&&... args);
 
   template <UseReprHintRecording hint = UseReprHintRecording::kRecord>
-  ValueNode* ConvertInputTo(ValueNode* input, ValueRepresentation expected);
+  ReduceResult ConvertInputTo(ValueNode* input, ValueRepresentation expected);
 
   template <typename NodeT>
   static constexpr UseReprHintRecording ShouldRecordUseReprHint() {
@@ -417,7 +427,8 @@ class MaglevReducer {
   }
 
   template <typename NodeT>
-  void SetNodeInputs(NodeT* node, std::initializer_list<ValueNode*> inputs);
+  ReduceResult SetNodeInputs(NodeT* node,
+                             std::initializer_list<ValueNode*> inputs);
   template <typename NodeT>
   NodeT* AttachExtraInfoAndAddToGraph(NodeT* node);
   template <typename NodeT>
@@ -496,6 +507,14 @@ class MaglevReducer {
 
   compiler::FeedbackSource current_speculation_feedback_ = {};
 };
+
+#define RETURN_SET_ALTERNATIVE(alternative, type, result) \
+  {                                                       \
+    ValueNode* alternative_value;                         \
+    GET_VALUE_OR_ABORT(alternative_value, (result));      \
+    alternative.set_##type(alternative_value);            \
+    return ReduceResult::Done();                          \
+  }
 
 }  // namespace maglev
 }  // namespace internal

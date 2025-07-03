@@ -16,6 +16,7 @@
 #include "src/maglev/maglev-graph.h"
 #include "src/maglev/maglev-ir-inl.h"
 #include "src/maglev/maglev-ir.h"
+#include "src/maglev/maglev-reducer.h"
 #include "src/objects/function-kind.h"
 #include "src/zone/zone-containers.h"
 

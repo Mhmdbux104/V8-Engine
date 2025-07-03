@@ -162,7 +162,9 @@ MaybeReduceResult MaglevInliner::BuildInlineFunction(
   }
 
   DCHECK(result.IsDoneWithValue());
-  ValueNode* returned_value = EnsureTagged(inner_graph_builder, result.value());
+  ValueNode* returned_value;
+  GET_VALUE_OR_ABORT(returned_value,
+                     EnsureTagged(inner_graph_builder, result.value()));
 
   // Resume execution using the final block of the inner builder.
 
@@ -218,8 +220,8 @@ std::vector<BasicBlock*> MaglevInliner::TruncateGraphAt(BasicBlock* block) {
   return saved_bb;
 }
 
-ValueNode* MaglevInliner::EnsureTagged(MaglevGraphBuilder& builder,
-                                       ValueNode* node) {
+ReduceResult MaglevInliner::EnsureTagged(MaglevGraphBuilder& builder,
+                                         ValueNode* node) {
   // TODO(victorgomes): Use KNA to create better conversion nodes?
   switch (node->value_representation()) {
     case ValueRepresentation::kInt32:
@@ -237,6 +239,7 @@ ValueNode* MaglevInliner::EnsureTagged(MaglevGraphBuilder& builder,
     case ValueRepresentation::kTagged:
       return node;
   }
+  return ReduceResult::Done();
 }
 
 // static

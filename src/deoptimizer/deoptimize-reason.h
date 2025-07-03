@@ -104,6 +104,7 @@ namespace internal {
   V(WrongMap, "wrong map")                                                     \
   V(WrongMapDynamic, "map changed during operation")                           \
   V(WrongName, "wrong name")                                                   \
+  V(WrongType, "wrong type")                                                   \
   V(WrongValue, "wrong value")
 
 enum class DeoptimizeReason : uint8_t {
