@@ -1119,7 +1119,15 @@ class Ticker : public sampler::Sampler {
       : sampler::Sampler(reinterpret_cast<v8::Isolate*>(isolate)),
         sampling_thread_(
             std::make_unique<SamplingThread>(this, interval_microseconds)),
-        perThreadData_(isolate->FindPerThreadDataForThisThread()) {}
+        perThreadData_(isolate->FindPerThreadDataForThisThread()) {
+#ifdef V8_ENABLE_SANDBOX_HARDWARE_SUPPORT
+    // Check whether the sampler can be used. If this fails on test bots, the
+    // corresponding test probably needs to be disabled in the sandbox +
+    // hardware support configuration until crbug.com/429173713 is resolved.
+    CHECK(!SandboxHardwareSupport::IsActive() ||
+          SandboxHardwareSupport::KernelSupportsSignalDeliveryInSandbox());
+#endif  // V8_ENABLE_SANDBOX_HARDWARE_SUPPORT
+  }
 
   ~Ticker() override {
     if (IsActive()) Stop();

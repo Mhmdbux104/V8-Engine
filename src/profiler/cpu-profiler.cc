@@ -37,7 +37,15 @@ class CpuSampler : public sampler::Sampler {
   CpuSampler(Isolate* isolate, SamplingEventsProcessor* processor)
       : sampler::Sampler(reinterpret_cast<v8::Isolate*>(isolate)),
         processor_(processor),
-        perThreadData_(isolate->FindPerThreadDataForThisThread()) {}
+        perThreadData_(isolate->FindPerThreadDataForThisThread()) {
+#ifdef V8_ENABLE_SANDBOX_HARDWARE_SUPPORT
+    // Check whether the sampler can be used. If this fails on test bots, the
+    // corresponding test probably needs to be disabled in the sandbox +
+    // hardware support configuration until crbug.com/429173713 is resolved.
+    CHECK(!SandboxHardwareSupport::IsActive() ||
+          SandboxHardwareSupport::KernelSupportsSignalDeliveryInSandbox());
+#endif  // V8_ENABLE_SANDBOX_HARDWARE_SUPPORT
+  }
 
   void SampleStack(const v8::RegisterState& regs) override {
     Isolate* isolate = reinterpret_cast<Isolate*>(this->isolate());
