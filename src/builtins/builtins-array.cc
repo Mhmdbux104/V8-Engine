@@ -33,13 +33,11 @@ namespace {
 
 inline bool IsJSArrayFastElementMovingAllowed(Isolate* isolate,
                                               Tagged<JSArray> receiver) {
-  Tagged<NativeContext> context = receiver->GetCreationContext().value();
   Tagged<Map> map = receiver->map();
-  if (V8_LIKELY(map->prototype() == context->initial_array_prototype()) &&
-      Protectors::IsNoElementsIntact(isolate)) {
-    return true;
-  }
-  return V8_LIKELY(JSObject::PrototypeHasNoElements(isolate, receiver));
+  Tagged<NativeContext> context = map->map()->native_context();
+  return V8_LIKELY(map->prototype() == context->initial_array_prototype() &&
+                   Protectors::IsNoElementsIntact(isolate)) ||
+         JSObject::PrototypeHasNoElements(isolate, receiver);
 }
 
 inline bool HasSimpleElements(Tagged<JSObject> current) {
@@ -110,9 +108,10 @@ void MatchArrayElementsKindToArguments(Isolate* isolate,
 // IsJSArrayWithAddableFastElements). Returns |false| if not applicable.
 V8_WARN_UNUSED_RESULT
 V8_INLINE bool IsJSArrayWithExtensibleFastElements(
-    Isolate* isolate, DirectHandle<Object> receiver,
-    ElementsKind* elements_kind, DirectHandle<JSArray>* array) {
-  if (V8_UNLIKELY(!TryCast<JSArray>(receiver, array))) return false;
+    DirectHandle<Object> receiver, ElementsKind* elements_kind,
+    DirectHandle<JSArray>* array) {
+  if (V8_UNLIKELY(!Is<JSArray>(*receiver))) return false;
+  *array = UncheckedCast<JSArray>(receiver);
   *elements_kind = (*array)->GetElementsKind();
   if (V8_LIKELY(IsFastElementsKind(*elements_kind))) {
     DCHECK(!IsDictionaryElementsKind(*elements_kind));
@@ -129,8 +128,7 @@ inline bool IsJSArrayWithAddableFastElements(Isolate* isolate,
                                              DirectHandle<Object> receiver,
                                              ElementsKind* kind,
                                              DirectHandle<JSArray>* array) {
-  if (!IsJSArrayWithExtensibleFastElements(isolate, receiver, kind, array))
-    return false;
+  if (!IsJSArrayWithExtensibleFastElements(receiver, kind, array)) return false;
 
   // If there may be elements accessors in the prototype chain, the fast path
   // cannot be used if there arguments to add to the array.
@@ -579,7 +577,7 @@ BUILTIN(ArrayPop) {
   DirectHandle<Object> receiver = args.receiver();
   DirectHandle<JSArray> array;
   ElementsKind kind;
-  if (!IsJSArrayWithExtensibleFastElements(isolate, receiver, &kind, &array)) {
+  if (!IsJSArrayWithExtensibleFastElements(receiver, &kind, &array)) {
     return GenericArrayPop(isolate, &args);
   }
 
@@ -626,9 +624,9 @@ V8_WARN_UNUSED_RESULT bool CanUseFastArrayModification(
 
   DirectHandle<JSArray> array;
   return V8_LIKELY(
-      IsJSArrayWithExtensibleFastElements(isolate, receiver, kind, &array) &&
+      IsJSArrayWithExtensibleFastElements(receiver, kind, &array) &&
       IsJSArrayFastElementMovingAllowed(isolate, *array) &&
-      !JSArray::HasReadOnlyLength(array));
+      !JSArray::MayHaveReadOnlyLength(array->map()));
 }
 
 V8_WARN_UNUSED_RESULT Tagged<Object> GenericArrayShift(
@@ -1631,7 +1629,7 @@ bool IsSimpleArray(Isolate* isolate, DirectHandle<JSArray> obj) {
   Tagged<Map> map = obj->map();
   // If there is only the 'length' property we are fine.
   if (map->prototype() ==
-          isolate->native_context()->initial_array_prototype() &&
+          map->map()->native_context()->initial_array_prototype() &&
       map->NumberOfOwnDescriptors() == 1) {
     return true;
   }
