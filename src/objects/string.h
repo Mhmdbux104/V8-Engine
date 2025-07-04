@@ -106,6 +106,32 @@ class StringShape {
 #endif
 };
 
+class FlattenStrategy {
+ public:
+  inline FlattenStrategy(Tagged<ConsString> string, uint32_t length);
+
+  template <typename SinkCharT>
+  inline void WriteToFlat(SinkCharT* dst,
+                          const SharedStringAccessGuardIfNeeded& aguard,
+                          const DisallowGarbageCollection& no_gc);
+
+ private:
+  inline void SelectStrategy();
+
+  static constexpr int kMaxSampleDepth = 8;
+  static constexpr int kMaxConsRhsForIterativeReverseDfs = kMaxSampleDepth;
+  inline void SampleAndCountConsRhs(Tagged<ConsString> s, int depth,
+                                    int* cons_rhs);
+
+  enum {
+    kGeneric,
+    kIterativeReverseDfs,
+  } strategy_;
+
+  Tagged<ConsString> string_;
+  uint32_t length_;
+};
+
 // The String abstract class captures JavaScript string values:
 //
 // Ecma-262:

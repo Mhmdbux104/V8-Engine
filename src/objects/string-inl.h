@@ -843,6 +843,47 @@ const Char* String::GetDirectStringChars(
                    no_gc, access_guard);
 }
 
+FlattenStrategy::FlattenStrategy(Tagged<ConsString> string, uint32_t length)
+    : string_(string), length_(length) {
+  SelectStrategy();
+}
+
+void FlattenStrategy::SelectStrategy() {
+  int cons_rhs = 0;
+  SampleAndCountConsRhs(string_, 0, &cons_rhs);
+  strategy_ = (cons_rhs > kMaxConsRhsForIterativeReverseDfs)
+                  ? kGeneric
+                  : kIterativeReverseDfs;
+}
+
+void FlattenStrategy::SampleAndCountConsRhs(Tagged<ConsString> s, int depth,
+                                            int* cons_rhs) {
+  if (depth > kMaxSampleDepth) return;
+  auto r = s->second();
+  if (Is<ConsString>(r)) {
+    (*cons_rhs)++;
+    if (*cons_rhs >= kMaxConsRhsForIterativeReverseDfs) return;
+    SampleAndCountConsRhs(Cast<ConsString>(r), depth + 1, cons_rhs);
+    if (*cons_rhs >= kMaxConsRhsForIterativeReverseDfs) return;
+  }
+  auto l = s->first();
+  if (Is<ConsString>(l)) {
+    SampleAndCountConsRhs(Cast<ConsString>(l), depth + 1, cons_rhs);
+    if (*cons_rhs >= kMaxConsRhsForIterativeReverseDfs) return;
+  }
+}
+
+template <typename SinkCharT>
+void FlattenStrategy::WriteToFlat(SinkCharT* dst,
+                                  const SharedStringAccessGuardIfNeeded& aguard,
+                                  const DisallowGarbageCollection& no_gc) {
+  if (strategy_ == kIterativeReverseDfs) {
+    String::WriteToFlat2(dst, string_, 0, length_, aguard, no_gc);
+  } else {
+    String::WriteToFlat(string_, dst, 0, length_, aguard);
+  }
+}
+
 // Note this function is reimplemented by StringSlowFlatten in string.tq.
 // Keep them in sync.
 // Note: This is an inline method template and exporting it for windows
@@ -909,8 +950,9 @@ V8_EXPORT_PRIVATE HandleType<String> String::SlowFlatten(
     }
     DisallowGarbageCollection no_gc;
     Tagged<ConsString> raw_cons = *cons;
-    WriteToFlat2(flat->GetChars(no_gc), raw_cons, 0, length,
-                 SharedStringAccessGuardIfNeeded::NotNeeded(), no_gc);
+    FlattenStrategy(raw_cons, length)
+        .WriteToFlat(flat->GetChars(no_gc),
+                     SharedStringAccessGuardIfNeeded::NotNeeded(), no_gc);
     raw_cons->set_first(*flat);
     raw_cons->set_second(ReadOnlyRoots(isolate).empty_string());
     result = flat;
@@ -930,8 +972,9 @@ V8_EXPORT_PRIVATE HandleType<String> String::SlowFlatten(
     }
     DisallowGarbageCollection no_gc;
     Tagged<ConsString> raw_cons = *cons;
-    WriteToFlat2(flat->GetChars(no_gc), raw_cons, 0, length,
-                 SharedStringAccessGuardIfNeeded::NotNeeded(), no_gc);
+    FlattenStrategy(raw_cons, length)
+        .WriteToFlat(flat->GetChars(no_gc),
+                     SharedStringAccessGuardIfNeeded::NotNeeded(), no_gc);
     raw_cons->set_first(*flat);
     raw_cons->set_second(ReadOnlyRoots(isolate).empty_string());
     result = flat;
