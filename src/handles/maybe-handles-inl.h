@@ -26,8 +26,7 @@ MaybeHandle<T>::MaybeHandle(Tagged<T> object, LocalHeap* local_heap)
 
 template <typename T, typename U>
 inline bool Is(MaybeIndirectHandle<U> value) {
-  IndirectHandle<U> handle;
-  return !value.ToHandle(&handle) || Is<T>(handle);
+  return Is<T>(value.ToHandleChecked());
 }
 template <typename To, typename From>
 inline MaybeIndirectHandle<To> UncheckedCast(MaybeIndirectHandle<From> value) {
@@ -167,8 +166,7 @@ MaybeDirectHandle<T>::MaybeDirectHandle(Tagged<T> object, LocalHeap* local_heap)
 
 template <typename T, typename U>
 inline bool Is(MaybeDirectHandle<U> value) {
-  DirectHandle<U> handle;
-  return !value.ToHandle(&handle) || Is<T>(handle);
+  return Is<T>(value.ToHandleChecked());
 }
 
 template <typename To, typename From>
@@ -180,8 +178,7 @@ inline MaybeDirectHandle<To> UncheckedCast(MaybeDirectHandle<From> value) {
 
 template <typename T, typename U>
 inline bool Is(MaybeDirectHandle<U> value) {
-  DirectHandle<U> handle;
-  return !value.ToHandle(&handle) || Is<T>(handle);
+  return Is<T>(value.ToHandleChecked());
 }
 
 template <typename To, typename From>

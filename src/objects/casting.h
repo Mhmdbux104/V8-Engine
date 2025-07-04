@@ -115,13 +115,38 @@ Tagged<T> GCSafeCast(Tagged<Object> object, const Heap* heap) {
   return UncheckedCast<T>(object);
 }
 
+namespace detail {
+// Check if a value holder is null -- used for Cast DCHECKs, so that null
+// handles pass the check.
+template <typename T>
+inline bool IsNullHolder(Tagged<T> value) {
+  return false;
+}
+template <typename T>
+inline bool IsNullHolder(IndirectHandle<T> value) {
+  return value.is_null();
+}
+template <typename T>
+inline bool IsNullHolder(MaybeIndirectHandle<T> value) {
+  return value.is_null();
+}
+template <typename T>
+inline bool IsNullHolder(DirectHandle<T> value) {
+  return value.is_null();
+}
+template <typename T>
+inline bool IsNullHolder(MaybeDirectHandle<T> value) {
+  return value.is_null();
+}
+}  // namespace detail
+
 // `Cast<T>(value)` casts `value` to a tagged object of type `T`, with a debug
 // check that `value` is a tagged object of type `T`.
 template <typename To, typename From, template <typename> class Holder>
   requires HasCastImplementation<Holder, To, From>
 inline Holder<To> Cast(Holder<From> value, const v8::SourceLocation& loc =
                                                INIT_SOURCE_LOCATION_IN_DEBUG) {
-  DCHECK_WITH_MSG_AND_LOC(Is<To>(value),
+  DCHECK_WITH_MSG_AND_LOC(detail::IsNullHolder(value) || Is<To>(value),
                           V8_PRETTY_FUNCTION_VALUE_OR("Cast type check"), loc);
   return UncheckedCast<To>(value);
 }
