@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "03f9c7704a4f895c980840d1a7a96692f61a1fda",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "102168b2_37822811",
+        "filename": "src/diagnostics/objects-debug.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2695,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-07-04T15:05:37Z",
+      "side": 1,
+      "message": "with",
+      "range": {
+        "startLine": 2695,
+        "startChar": 43,
+        "endLine": 2695,
+        "endChar": 47
+      },
+      "revId": "03f9c7704a4f895c980840d1a7a96692f61a1fda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
