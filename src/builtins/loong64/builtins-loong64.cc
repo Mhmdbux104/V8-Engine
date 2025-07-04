@@ -322,7 +322,8 @@ static void GetSharedFunctionInfoBytecodeOrBaseline(
 
   __ Branch(&done, ne, scratch1, Operand(INTERPRETER_DATA_TYPE));
   __ LoadProtectedPointerField(
-      bytecode, FieldMemOperand(data, InterpreterData::kBytecodeArrayOffset));
+      bytecode,
+      FieldMemOperand(data, offsetof(InterpreterData, bytecode_array_)));
 
   __ bind(&done);
 
@@ -1784,7 +1785,8 @@ static void Generate_InterpreterEnterBytecode(MacroAssembler* masm) {
                       kInterpreterDispatchTableRegister);
 
   __ LoadProtectedPointerField(
-      t0, FieldMemOperand(t0, InterpreterData::kInterpreterTrampolineOffset));
+      t0,
+      FieldMemOperand(t0, offsetof(InterpreterData, interpreter_trampoline_)));
   __ LoadCodeInstructionStart(t0, t0, kJSEntrypointTag);
   __ Branch(&trampoline_loaded);
 

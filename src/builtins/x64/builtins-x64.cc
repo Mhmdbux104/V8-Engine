@@ -779,7 +779,7 @@ static void GetSharedFunctionInfoBytecodeOrBaseline(
   }
 
   __ LoadProtectedPointerField(
-      bytecode, FieldOperand(data, InterpreterData::kBytecodeArrayOffset));
+      bytecode, FieldOperand(data, offsetof(InterpreterData, bytecode_array_)));
 
   __ bind(&done);
   __ IsObjectType(bytecode, BYTECODE_ARRAY_TYPE, scratch1);
@@ -1800,7 +1800,8 @@ static void Generate_InterpreterEnterBytecode(MacroAssembler* masm) {
   __ IsObjectType(rbx, INTERPRETER_DATA_TYPE, kScratchRegister);
   __ j(not_equal, &builtin_trampoline, Label::kNear);
   __ LoadProtectedPointerField(
-      rbx, FieldOperand(rbx, InterpreterData::kInterpreterTrampolineOffset));
+      rbx,
+      FieldOperand(rbx, offsetof(InterpreterData, interpreter_trampoline_)));
   __ LoadCodeInstructionStart(rbx, rbx, kJSEntrypointTag);
   __ jmp(&trampoline_loaded, Label::kNear);
 

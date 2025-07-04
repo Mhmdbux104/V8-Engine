@@ -103,7 +103,8 @@ static void GetSharedFunctionInfoBytecodeOrBaseline(
   }
 
   __ LoadTrustedPointerField(
-      bytecode, FieldMemOperand(data, InterpreterData::kBytecodeArrayOffset),
+      bytecode,
+      FieldMemOperand(data, offsetof(InterpreterData, bytecode_array_)),
       kBytecodeArrayIndirectPointerTag, scratch1);
 
   __ bind(&done);
@@ -2045,7 +2046,8 @@ static void Generate_InterpreterEnterBytecode(MacroAssembler* masm) {
   __ bne(&builtin_trampoline);
 
   __ LoadCodePointerField(
-      r5, FieldMemOperand(r5, InterpreterData::kInterpreterTrampolineOffset),
+      r5,
+      FieldMemOperand(r5, offsetof(InterpreterData, interpreter_trampoline_)),
       r6);
   __ LoadCodeInstructionStart(r5, r5);
   __ b(&trampoline_loaded);

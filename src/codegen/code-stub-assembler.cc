@@ -3794,7 +3794,7 @@ TNode<BytecodeArray> CodeStubAssembler::LoadSharedFunctionInfoBytecodeArray(
 
   GotoIfNot(HasInstanceType(var_result.value(), INTERPRETER_DATA_TYPE), &done);
   TNode<BytecodeArray> bytecode_array = CAST(LoadProtectedPointerField(
-      CAST(var_result.value()), InterpreterData::kBytecodeArrayOffset));
+      CAST(var_result.value()), offsetof(InterpreterData, bytecode_array_)));
   var_result = bytecode_array;
   Goto(&done);
 
@@ -17996,7 +17996,7 @@ TNode<Code> CodeStubAssembler::GetSharedFunctionInfoCode(
     BIND(&check_is_interpreter_data);
     {
       TNode<Code> trampoline = CAST(LoadProtectedPointerField(
-          CAST(sfi_data), InterpreterData::kInterpreterTrampolineOffset));
+          CAST(sfi_data), offsetof(InterpreterData, interpreter_trampoline_)));
       sfi_code = trampoline;
     }
     Goto(&done);

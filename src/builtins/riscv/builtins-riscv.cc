@@ -344,7 +344,8 @@ static void GetSharedFunctionInfoBytecodeOrBaseline(
   __ Branch(&done, eq, scratch1, Operand(BYTECODE_ARRAY_TYPE));
   __ Branch(is_unavailable, ne, scratch1, Operand(INTERPRETER_DATA_TYPE));
   __ LoadProtectedPointerField(
-      bytecode, FieldMemOperand(data, InterpreterData::kBytecodeArrayOffset));
+      bytecode,
+      FieldMemOperand(data, offsetof(InterpreterData, bytecode_array_)));
   __ bind(&done);
 }
 
@@ -1777,7 +1778,8 @@ static void Generate_InterpreterEnterBytecode(MacroAssembler* masm) {
             Operand(INTERPRETER_DATA_TYPE), Label::Distance::kNear);
 
   __ LoadProtectedPointerField(
-      t0, FieldMemOperand(t0, InterpreterData::kInterpreterTrampolineOffset));
+      t0,
+      FieldMemOperand(t0, offsetof(InterpreterData, interpreter_trampoline_)));
   __ LoadCodeInstructionStart(t0, t0, kJSEntrypointTag);
   __ BranchShort(&trampoline_loaded);
 

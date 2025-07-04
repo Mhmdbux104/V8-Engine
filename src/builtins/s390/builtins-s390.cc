@@ -83,7 +83,7 @@ static void GetSharedFunctionInfoBytecodeOrBaseline(
   __ CmpS32(scratch1, Operand(INTERPRETER_DATA_TYPE));
   __ b(ne, is_unavailable);
   __ LoadTaggedField(
-      data, FieldMemOperand(data, InterpreterData::kBytecodeArrayOffset));
+      data, FieldMemOperand(data, offsetof(InterpreterData, bytecode_array_)));
 
   __ bind(&done);
 }
@@ -2064,7 +2064,8 @@ static void Generate_InterpreterEnterBytecode(MacroAssembler* masm) {
   __ bne(&builtin_trampoline);
 
   __ LoadTaggedField(
-      r4, FieldMemOperand(r4, InterpreterData::kInterpreterTrampolineOffset));
+      r4,
+      FieldMemOperand(r4, offsetof(InterpreterData, interpreter_trampoline_)));
   __ LoadCodeInstructionStart(r4, r4);
   __ b(&trampoline_loaded);
 

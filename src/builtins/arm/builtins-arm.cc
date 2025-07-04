@@ -337,7 +337,8 @@ static void GetSharedFunctionInfoBytecodeOrBaseline(
 
   __ cmp(scratch1, Operand(INTERPRETER_DATA_TYPE));
   __ b(ne, is_unavailable);
-  __ ldr(data, FieldMemOperand(data, InterpreterData::kBytecodeArrayOffset));
+  __ ldr(data,
+         FieldMemOperand(data, offsetof(InterpreterData, bytecode_array_)));
 
   __ bind(&done);
 }
@@ -1735,8 +1736,8 @@ static void Generate_InterpreterEnterBytecode(MacroAssembler* masm) {
                        INTERPRETER_DATA_TYPE);
   __ b(ne, &builtin_trampoline);
 
-  __ ldr(r2,
-         FieldMemOperand(r2, InterpreterData::kInterpreterTrampolineOffset));
+  __ ldr(r2, FieldMemOperand(
+                 r2, offsetof(InterpreterData, interpreter_trampoline_)));
   __ LoadCodeInstructionStart(r2, r2);
   __ b(&trampoline_loaded);
 
