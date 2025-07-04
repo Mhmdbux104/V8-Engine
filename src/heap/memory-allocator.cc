@@ -355,6 +355,9 @@ void MemoryAllocator::PerformFreeMemory(MutablePageMetadata* chunk_metadata) {
 
 void MemoryAllocator::Free(MemoryAllocator::FreeMode mode,
                            MutablePageMetadata* page_metadata) {
+  // IsLargePage() internals depend on memory that is released in
+  // PreFreeMemory().
+  const bool is_large_page = page_metadata->IsLargePage();
   PreFreeMemory(page_metadata);
   switch (mode) {
     case FreeMode::kImmediately:
@@ -364,7 +367,7 @@ void MemoryAllocator::Free(MemoryAllocator::FreeMode mode,
       delayed_then_released_pages_.push_back(page_metadata);
       break;
     case FreeMode::kDelayThenPool:
-      if (page_metadata->IsLargePage()) {
+      if (is_large_page) {
         delayed_then_pooled_large_pages_.push_back(
             static_cast<LargePageMetadata*>(page_metadata));
       } else {
@@ -393,6 +396,8 @@ void MemoryAllocator::Free(MemoryAllocator::FreeMode mode,
 }
 
 void MemoryAllocator::ReleaseDelayedPages() {
+  fprintf(stderr, "ReleaseDelayedPages\n");
+  auto start = base::TimeTicks::Now();
   for (auto* delayed_page : delayed_then_pooled_pages_) {
     if (auto* pool = memory_pool()) {
       pool->Add(isolate_, delayed_page);
@@ -400,19 +405,37 @@ void MemoryAllocator::ReleaseDelayedPages() {
       PerformFreeMemory(delayed_page);
     }
   }
+  fprintf(stderr, "   delayed_then_pooled_pages_: %zu %fms\n",
+          delayed_then_pooled_pages_.size(),
+          (base::TimeTicks::Now() - start).InMillisecondsF());
+  start = base::TimeTicks::Now();
   delayed_then_pooled_pages_.clear();
+<<<<<<< Updated upstream
   if (auto* pool = memory_pool()) {
     pool->AddLarge(isolate_, delayed_then_pooled_large_pages_);
   }
+=======
+  auto sz = delayed_then_pooled_large_pages_.size();
+  pool()->AddLarge(isolate_, delayed_then_pooled_large_pages_);
+  fprintf(stderr, "   delayed_then_pooled_large_pages_: pooling %zu %fms\n",
+          sz - delayed_then_pooled_large_pages_.size(),
+          (base::TimeTicks::Now() - start).InMillisecondsF());
+>>>>>>> Stashed changes
   // AddLarge() leaves pages that couldn't be pooled in the vector to be
   // released afterwards.
   for (auto* delayed_page : delayed_then_pooled_large_pages_) {
     PerformFreeMemory(delayed_page);
   }
+  fprintf(stderr, "   delayed_then_pooled_large_pages_: %zu %fms\n", sz,
+          (base::TimeTicks::Now() - start).InMillisecondsF());
+  start = base::TimeTicks::Now();
   delayed_then_pooled_large_pages_.clear();
   for (auto* delayed_page : delayed_then_released_pages_) {
     PerformFreeMemory(delayed_page);
   }
+  fprintf(stderr, "   delayed_then_released_pages_: %zu %fms\n",
+          delayed_then_released_pages_.size(),
+          (base::TimeTicks::Now() - start).InMillisecondsF());
   delayed_then_released_pages_.clear();
 }
 
