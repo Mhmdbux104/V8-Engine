@@ -325,6 +325,8 @@ bool EnableTrapHandler(bool use_v8_handler) {
   return true;
 }
 
+void PrepareTrapHandlerForCurrentThread() { TrapHandlerGuard active_guard; }
+
 void SetLandingPad(uintptr_t landing_pad) { gLandingPad.store(landing_pad); }
 
 }  // namespace v8::internal::trap_handler

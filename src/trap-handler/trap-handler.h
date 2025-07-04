@@ -155,6 +155,8 @@ TH_EXPORT_PRIVATE extern std::atomic<bool> g_can_enable_trap_handler;
 // rather than relying on the embedder to do it.
 TH_EXPORT_PRIVATE bool EnableTrapHandler(bool use_v8_handler);
 
+TH_EXPORT_PRIVATE void PrepareTrapHandlerForCurrentThread();
+
 // Set the address that the trap handler should continue execution from when it
 // gets a fault at a recognised address.
 TH_EXPORT_PRIVATE void SetLandingPad(uintptr_t landing_pad);
