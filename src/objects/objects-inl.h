@@ -1357,8 +1357,8 @@ bool JSArray::HasReadOnlyLength(DirectHandle<JSArray> array) {
   Tagged<Map> map = array->map();
 
   // If map guarantees that there can't be a read-only length, we are done.
-  if (!MayHaveReadOnlyLength(map)) return false;
-  return V8_UNLIKELY(HasReadOnlyLengthSlowPath(array));
+  return V8_UNLIKELY(MayHaveReadOnlyLength(map)) &&
+         HasReadOnlyLengthSlowPath(array);
 }
 
 ReadOnlyRoots HeapObject::EarlyGetReadOnlyRoots() const {

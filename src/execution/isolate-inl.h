@@ -226,8 +226,9 @@ Isolate::ExceptionScope::~ExceptionScope() {
 }
 
 bool Isolate::IsInitialArrayPrototype(Tagged<JSArray> array) {
-  DisallowGarbageCollection no_gc;
-  return IsInCreationContext(array, Context::INITIAL_ARRAY_PROTOTYPE_INDEX);
+  Tagged<Map> map = array->map();
+  Tagged<NativeContext> context = map->map()->native_context();
+  return array == context->initial_array_prototype();
 }
 
 #define NATIVE_CONTEXT_FIELD_ACCESSOR(index, type, name)              \
