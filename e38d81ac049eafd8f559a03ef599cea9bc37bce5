@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e5ff225_cb2315c0",
+        "filename": "src/builtins/builtins-temporal.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-07-04T08:17:08Z",
+      "side": 1,
+      "message": "optional: flip the condition to match `CONVERT_NULLABLE_INTEGER`?",
+      "range": {
+        "startLine": 135,
+        "startChar": 12,
+        "endLine": 135,
+        "endChar": 17
+      },
+      "revId": "e38d81ac049eafd8f559a03ef599cea9bc37bce5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
