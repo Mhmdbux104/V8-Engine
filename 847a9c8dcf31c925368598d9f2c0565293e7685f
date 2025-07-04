@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ebac2623_23c49906",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 8876,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-07-04T06:43:50Z",
+      "side": 1,
+      "message": "try moving this outside of the select -- it\u0027s doing a type conversion and those shouldn\u0027t flow into phis directly (they\u0027ll potentially be resolved by phi representation selection later).",
+      "range": {
+        "startLine": 8876,
+        "startChar": 17,
+        "endLine": 8876,
+        "endChar": 37
+      },
+      "revId": "847a9c8dcf31c925368598d9f2c0565293e7685f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
