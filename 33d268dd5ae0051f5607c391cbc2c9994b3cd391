@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a16cd1d_6bb06606",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2025-07-04T10:51:05Z",
+      "side": 1,
+      "message": "PTAL, fix is in PS #2 (still testing it, but the bot needs ~2.5h to complete). I\u0027ll probably wait until Monday with the resubmit though",
+      "revId": "33d268dd5ae0051f5607c391cbc2c9994b3cd391",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
