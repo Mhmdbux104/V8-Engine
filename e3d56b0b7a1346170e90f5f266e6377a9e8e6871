@@ -16,6 +16,23 @@
       "message": "Hi Matthias,\n\nThe `mjsunit/shared-everything/atomic-instructions` test indeed finds out some issues on loong64, which should be fixed by this CL.\n\nPLAL, thanks!",
       "revId": "e3d56b0b7a1346170e90f5f266e6377a9e8e6871",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "802b3aed_10baa143",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-07-04T11:35:41Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "e3d56b0b7a1346170e90f5f266e6377a9e8e6871",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
