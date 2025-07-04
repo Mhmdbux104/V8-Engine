@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8f069d3_0e015744",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2025-07-04T00:48:19Z",
+      "side": 1,
+      "message": "That is a lot helpful! But still check failures 🥲 Are there anything good to know or learn to fix check failures?",
+      "parentUuid": "075a4389_23346b3a",
+      "revId": "2f54225eb85b947f9985924a93105b79a5eae796",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1a8af7f2_6b4ca436",
@@ -43,6 +61,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3e208d1d_a5a36b7e",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 8885,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2025-07-04T00:48:19Z",
+      "side": 1,
+      "message": "Hmmp, probably stop optimize via returning {}?",
+      "parentUuid": "1a8af7f2_6b4ca436",
+      "range": {
+        "startLine": 8885,
+        "startChar": 4,
+        "endLine": 8885,
+        "endChar": 34
+      },
+      "revId": "2f54225eb85b947f9985924a93105b79a5eae796",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "65121823_8ffbb3c2",
         "filename": "src/maglev/maglev-ir.cc",
         "patchSetId": 3
@@ -54,6 +96,30 @@
       "writtenOn": "2025-07-03T15:22:58Z",
       "side": 1,
       "message": "This should be called something else",
+      "range": {
+        "startLine": 5426,
+        "startChar": 8,
+        "endLine": 5426,
+        "endChar": 20
+      },
+      "revId": "2f54225eb85b947f9985924a93105b79a5eae796",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df66a35b_eb90a9db",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 5426,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2025-07-04T00:48:19Z",
+      "side": 1,
+      "message": "oh yeah thanks for catching this",
+      "parentUuid": "65121823_8ffbb3c2",
       "range": {
         "startLine": 5426,
         "startChar": 8,
