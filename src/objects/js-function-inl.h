@@ -449,6 +449,10 @@ bool JSFunction::osr_tiering_in_progress() {
   return feedback_vector()->osr_tiering_in_progress();
 }
 
+void JSFunction::SetMinimalInterruptBudget() {
+  raw_feedback_cell()->set_interrupt_budget(1);
+}
+
 DEF_GETTER(JSFunction, has_feedback_vector, bool) {
   return shared(cage_base)->is_compiled() &&
          IsFeedbackVector(raw_feedback_cell(cage_base)->value(cage_base),

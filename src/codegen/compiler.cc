@@ -4486,6 +4486,12 @@ void Compiler::FinalizeTurbofanCompilationJob(TurbofanCompilationJob* job,
   }
 
   DCHECK_EQ(job->state(), CompilationJob::State::kFailed);
+  if (compilation_info->bailout_reason() ==
+      BailoutReason::kBailedOutDueToDependencyChange) {
+    // Set the minimal budget such that we have one invocation which allows us
+    // to detect if any dependency change before re-optimization.
+    compilation_info->closure()->SetMinimalInterruptBudget();
+  }
   CompilerTracer::TraceAbortedJob(isolate, compilation_info,
                                   job->prepare_in_ms(), job->execute_in_ms(),
                                   job->finalize_in_ms());
@@ -4565,6 +4571,12 @@ void Compiler::FinalizeMaglevCompilationJob(maglev::MaglevCompilationJob* job,
         isolate, function, job->is_osr(), job->prepare_in_ms(),
         job->execute_in_ms(), job->finalize_in_ms());
   } else {
+    if (job->bailout_reason_ ==
+        BailoutReason::kBailedOutDueToDependencyChange) {
+      // Set the minimal budget such that we have one invocation which allows us
+      // to detect if any dependency change before re-optimization.
+      function->SetMinimalInterruptBudget();
+    }
     CompilerTracer::TraceAbortedMaglevCompile(isolate, function,
                                               job->bailout_reason_);
   }

@@ -260,6 +260,8 @@ class JSFunction : public TorqueGeneratedJSFunction<
 
   inline bool osr_tiering_in_progress();
 
+  inline void SetMinimalInterruptBudget();
+
   // Sets the interrupt budget based on whether the function has a feedback
   // vector and any optimized code.
   void SetInterruptBudget(Isolate* isolate, BudgetModification kind,
