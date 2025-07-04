@@ -102,6 +102,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "20c02af3_34c8629a",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2220,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-07-04T08:14:54Z",
+      "side": 1,
+      "message": "Please check this again; I don\u0027t think we still need a per-function filter. We either validate all functions or none. Also the `only_lazy_functions` parameter is redundant. We could already decide in the caller whether validation (of all functions) should be performed or not.",
+      "parentUuid": "73c781ac_aa45082a",
+      "range": {
+        "startLine": 2218,
+        "startChar": 0,
+        "endLine": 2220,
+        "endChar": 68
+      },
+      "revId": "e9279562059156b90da5d4ac0ae47b932e966cea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "66979610_8008a64e",
         "filename": "src/wasm/module-compiler.cc",
         "patchSetId": 1

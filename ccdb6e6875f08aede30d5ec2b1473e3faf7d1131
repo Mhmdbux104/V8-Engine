@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4cfe5b62_aedb70f2",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-07-04T08:14:54Z",
+      "side": 1,
+      "message": "What I meant in an earlier comment was to fully remove this enum value. Maybe the whole enum class is not needed any more?",
+      "revId": "ccdb6e6875f08aede30d5ec2b1473e3faf7d1131",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1163f7e_7e52f3a1",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3279,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-07-04T08:14:54Z",
+      "side": 1,
+      "message": "Just drop the `strategy` variable and directly use `lazy_module` as a condition here.",
+      "range": {
+        "startLine": 3279,
+        "startChar": 41,
+        "endLine": 3279,
+        "endChar": 75
+      },
+      "revId": "ccdb6e6875f08aede30d5ec2b1473e3faf7d1131",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
