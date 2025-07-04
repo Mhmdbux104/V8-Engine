@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b981a782_a92c18df",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2025-07-04T12:14:06Z",
+      "side": 1,
+      "message": "LGTM % typo, thanks!",
+      "revId": "1b34c2cce54d433f3b6cb17cdd45aacde06155e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4407d96e_3e7e3dba",
+        "filename": "src/wasm/stacks.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2025-07-04T12:14:06Z",
+      "side": 1,
+      "message": "nit: `backing_memory` (also below)",
+      "range": {
+        "startLine": 35,
+        "startChar": 10,
+        "endLine": 35,
+        "endChar": 25
+      },
+      "revId": "1b34c2cce54d433f3b6cb17cdd45aacde06155e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
