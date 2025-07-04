@@ -126,6 +126,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "383fbb7c_33de28cb",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2220,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2025-07-04T13:22:58Z",
+      "side": 1,
+      "message": "I am wondering if we are inlining too much here. I think we might need the same structure for the new compilation-hints proposal, as some functions will be compiled eagerly and some lazily.",
+      "parentUuid": "20c02af3_34c8629a",
+      "range": {
+        "startLine": 2218,
+        "startChar": 0,
+        "endLine": 2220,
+        "endChar": 68
+      },
+      "revId": "e9279562059156b90da5d4ac0ae47b932e966cea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "66979610_8008a64e",
         "filename": "src/wasm/module-compiler.cc",
         "patchSetId": 1
