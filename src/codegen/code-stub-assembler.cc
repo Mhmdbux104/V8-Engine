@@ -3794,7 +3794,7 @@ TNode<BytecodeArray> CodeStubAssembler::LoadSharedFunctionInfoBytecodeArray(
 
   GotoIfNot(HasInstanceType(var_result.value(), INTERPRETER_DATA_TYPE), &done);
   TNode<BytecodeArray> bytecode_array = CAST(LoadProtectedPointerField(
-      CAST(var_result.value()), InterpreterData::kBytecodeArrayOffset));
+      CAST(var_result.value()), offsetof(InterpreterData, bytecode_array_)));
   var_result = bytecode_array;
   Goto(&done);
 
@@ -3840,6 +3840,12 @@ CodeStubAssembler::LoadSharedFunctionInfoWasmJSFunctionData(
   return CAST(function_data);
 }
 #endif  // V8_ENABLE_WEBASSEMBLY
+
+TNode<Code> CodeStubAssembler::LoadInterpreterDataInterpreterTrampoline(
+    TNode<InterpreterData> data) {
+  return CAST(LoadProtectedPointerField(
+      data, offsetof(InterpreterData, interpreter_trampoline_)));
+}
 
 TNode<Int32T> CodeStubAssembler::LoadBytecodeArrayParameterCount(
     TNode<BytecodeArray> bytecode_array) {
@@ -17995,8 +18001,8 @@ TNode<Code> CodeStubAssembler::GetSharedFunctionInfoCode(
     // IsInterpreterData: Interpret bytecode
     BIND(&check_is_interpreter_data);
     {
-      TNode<Code> trampoline = CAST(LoadProtectedPointerField(
-          CAST(sfi_data), InterpreterData::kInterpreterTrampolineOffset));
+      TNode<Code> trampoline =
+          LoadInterpreterDataInterpreterTrampoline(CAST(sfi_data));
       sfi_code = trampoline;
     }
     Goto(&done);
