@@ -188,8 +188,8 @@ void OldLargeObjectSpace::PromoteNewLargeObject(LargePageMetadata* page) {
   PtrComprCageBase cage_base(heap()->isolate());
   static_cast<LargeObjectSpace*>(page->owner())->RemovePage(page);
   chunk->ClearFlagNonExecutable(MemoryChunk::FROM_PAGE);
-  chunk->SetOldGenerationPageFlags(
-      heap()->incremental_marking()->marking_mode(), LO_SPACE);
+  page->SetOldGenerationPageFlags(
+      heap()->incremental_marking()->marking_mode());
   AddPage(page, static_cast<size_t>(page->GetObject()->Size(cage_base)));
 }
 
