@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5810e0f_853361c7",
+        "filename": "test/mjsunit/wasm/bubble-sort.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 4208972
+      },
+      "writtenOn": "2025-07-04T08:21:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9c3d0a76_e7785e7c",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 69,
+        "endChar": 0
+      },
+      "revId": "f526e5501f431b4b0fed99b4f0255b9e79f2fa05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "200831ed_0d956779",
@@ -54,6 +78,30 @@
       "writtenOn": "2025-07-03T16:24:39Z",
       "side": 1,
       "message": "Similarly to above, IIUC this could be optimized to\n```suggestion\n          kExprLocalTee, 4,\n          kExprLocalGet, 3,\n          kExprI32LeS,\n```\n?",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 22
+      },
+      "revId": "f526e5501f431b4b0fed99b4f0255b9e79f2fa05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af4fc209_e11cfd36",
+        "filename": "test/mjsunit/wasm/bubble-sort.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 4208972
+      },
+      "writtenOn": "2025-07-04T08:21:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "200831ed_0d956779",
       "range": {
         "startLine": 70,
         "startChar": 0,
