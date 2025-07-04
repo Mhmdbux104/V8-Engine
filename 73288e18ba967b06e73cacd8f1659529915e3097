@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81077eef_a3f9fccf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1398213
+      },
+      "writtenOn": "2025-07-04T06:54:19Z",
+      "side": 1,
+      "message": "Based on git bisect, I believe this is the v8 CL that is responsible for this revert\n\nhttps://crrev.com/c/6702794\n\nIt\u0027s causing an attempt to access member of a window pointer that is null\n\nthis wndow ptr is null\nhttps://source.chromium.org/chromium/chromium/src/+/main:extensions/browser/guest_view[…]itest.cc;l\u003d124;drc\u003d27109e9099f907362a4eecb1813e2e06bb2ecad3",
+      "revId": "73288e18ba967b06e73cacd8f1659529915e3097",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
