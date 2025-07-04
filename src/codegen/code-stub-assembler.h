@@ -2804,6 +2804,7 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
   TNode<BoolT> IsExtensibleMap(TNode<Map> map);
   TNode<BoolT> IsExtensibleNonPrototypeMap(TNode<Map> map);
   TNode<BoolT> IsExternalStringInstanceType(TNode<Int32T> instance_type);
+  TNode<BoolT> IsThinStringInstanceType(TNode<Int32T> instance_type);
   TNode<BoolT> IsFixedArray(TNode<HeapObject> object);
   TNode<BoolT> IsFixedArraySubclass(TNode<HeapObject> object);
   TNode<BoolT> IsFixedArrayWithKind(TNode<HeapObject> object,
@@ -2920,7 +2921,9 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
   TNode<BoolT> IsSequentialStringMap(TNode<Map> map);
   TNode<BoolT> IsExternalStringMap(TNode<Map> map);
   TNode<BoolT> IsUncachedExternalStringMap(TNode<Map> map);
+  TNode<BoolT> IsThinStringMap(TNode<Map> map);
   TNode<BoolT> IsOneByteStringMap(TNode<Map> map);
+  TNode<BoolT> AreBothOneByteStringMaps(TNode<Map> map1, TNode<Map> map2);
 
   TNode<BoolT> IsSymbolInstanceType(TNode<Int32T> instance_type);
   TNode<BoolT> IsInternalizedStringInstanceType(TNode<Int32T> instance_type);

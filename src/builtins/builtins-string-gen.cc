@@ -433,51 +433,64 @@ TNode<String> StringBuiltinsAssembler::StringFromSingleUTF16EncodedCodePoint(
   return var_result.value();
 }
 
+TNode<String> StringBuiltinsAssembler::UnpackIfThin(TNode<String> string) {
+  return Select<String>(
+      IsThinStringMap(LoadMap(string)),
+      [=, this] {
+        return LoadObjectField<String>(string, offsetof(ThinString, actual_));
+      },
+      [=] { return string; });
+}
+
 TNode<String> StringBuiltinsAssembler::AllocateConsString(TNode<Uint32T> length,
                                                           TNode<String> left,
                                                           TNode<String> right) {
   // Added string can be a cons string.
   Comment("Allocating ConsString");
-  TVARIABLE(String, first, left);
   TNode<Int32T> left_instance_type = LoadInstanceType(left);
-  Label handle_right(this);
   static_assert(base::bits::CountPopulation(kThinStringTagBit) == 1);
-  GotoIfNot(IsSetWord32(left_instance_type, kThinStringTagBit), &handle_right);
-  {
-    first = LoadObjectField<String>(left, offsetof(ThinString, actual_));
-    Goto(&handle_right);
-  }
 
-  BIND(&handle_right);
-  TVARIABLE(String, second, right);
-  TNode<Int32T> right_instance_type = LoadInstanceType(right);
-  Label allocate(this);
-  GotoIfNot(IsSetWord32(right_instance_type, kThinStringTagBit), &allocate);
-  {
-    second = LoadObjectField<String>(right, offsetof(ThinString, actual_));
-    Goto(&allocate);
-  }
+  auto first = UnpackIfThin(left);
+  auto second = UnpackIfThin(right);
 
-  BIND(&allocate);
   // Determine the resulting ConsString map to use depending on whether
   // any of {left} or {right} has two byte encoding.
-  static_assert(kOneByteStringTag != 0);
-  static_assert(kTwoByteStringTag == 0);
-  TNode<Int32T> combined_instance_type =
-      Word32And(left_instance_type, right_instance_type);
   TNode<Map> result_map = CAST(Select<Object>(
-      IsSetWord32(combined_instance_type, kStringEncodingMask),
+      AreBothOneByteStringMaps(LoadMap(left), LoadMap(right)),
       [=, this] { return ConsOneByteStringMapConstant(); },
       [=, this] { return ConsTwoByteStringMapConstant(); }));
+  return AllocateConsString(result_map, length, first, second);
+}
+
+TNode<String> StringBuiltinsAssembler::AllocateConsString(TNode<Map> result_map,
+                                                          TNode<Uint32T> length,
+                                                          TNode<String> left,
+                                                          TNode<String> right) {
+#ifdef DEBUG
+  auto left_instance_type = ReinterpretCast<Uint32T>(LoadInstanceType(left));
+  auto right_instance_type = ReinterpretCast<Uint32T>(LoadInstanceType(right));
+  CSA_DCHECK(this, IsNotSetWord32(left_instance_type, kThinStringTagBit));
+  CSA_DCHECK(this, IsNotSetWord32(right_instance_type, kThinStringTagBit));
+  static_assert(kOneByteStringTag != 0);
+  static_assert(kTwoByteStringTag == 0);
+  TNode<Uint32T> combined_instance_type =
+      Word32And(left_instance_type, right_instance_type);
+  CSA_DCHECK(
+      this,
+      TaggedEqual(result_map,
+                  Select<Object>(
+                      IsSetWord32(combined_instance_type, kStringEncodingMask),
+                      [=, this] { return ConsOneByteStringMapConstant(); },
+                      [=, this] { return ConsTwoByteStringMapConstant(); })));
+#endif  // DEBUG
+
   TNode<HeapObject> result = AllocateInNewSpace(sizeof(ConsString));
   StoreMapNoWriteBarrier(result, result_map);
   StoreObjectFieldNoWriteBarrier(result, offsetof(ConsString, length_), length);
   StoreObjectFieldNoWriteBarrier(result, offsetof(ConsString, raw_hash_field_),
                                  Int32Constant(String::kEmptyHashField));
-  StoreObjectFieldNoWriteBarrier(result, offsetof(ConsString, first_),
-                                 first.value());
-  StoreObjectFieldNoWriteBarrier(result, offsetof(ConsString, second_),
-                                 second.value());
+  StoreObjectFieldNoWriteBarrier(result, offsetof(ConsString, first_), left);
+  StoreObjectFieldNoWriteBarrier(result, offsetof(ConsString, second_), right);
   return CAST(result);
 }
 
@@ -511,78 +524,92 @@ TNode<String> StringBuiltinsAssembler::StringAdd(
     GotoIf(Uint32GreaterThan(new_length, Uint32Constant(String::kMaxLength)),
            &runtime);
 
-    TVARIABLE(String, var_left, left);
-    TVARIABLE(String, var_right, right);
-    Label non_cons(this, {&var_left, &var_right});
-    Label slow(this, Label::kDeferred);
+    Label non_cons(this);
     GotoIf(Uint32LessThan(new_length, Uint32Constant(ConsString::kMinLength)),
            &non_cons);
 
-    result =
-        AllocateConsString(new_length, var_left.value(), var_right.value());
+    result = AllocateConsString(new_length, left, right);
     Goto(&done);
 
     BIND(&non_cons);
-
-    Comment("Full string concatenate");
-    TNode<Int32T> left_instance_type = LoadInstanceType(var_left.value());
-    TNode<Int32T> right_instance_type = LoadInstanceType(var_right.value());
-    // Compute intersection and difference of instance types.
-
-    TNode<Int32T> ored_instance_types =
-        Word32Or(left_instance_type, right_instance_type);
-    TNode<Word32T> xored_instance_types =
-        Word32Xor(left_instance_type, right_instance_type);
-
-    // Check if both strings have the same encoding and both are sequential.
-    GotoIf(IsSetWord32(xored_instance_types, kStringEncodingMask), &runtime);
-    GotoIf(IsSetWord32(ored_instance_types, kStringRepresentationMask), &slow);
-
-    TNode<IntPtrT> word_left_length = Signed(ChangeUint32ToWord(left_length));
-    TNode<IntPtrT> word_right_length = Signed(ChangeUint32ToWord(right_length));
-
-    Label two_byte(this);
-    GotoIf(Word32Equal(Word32And(ored_instance_types,
-                                 Int32Constant(kStringEncodingMask)),
-                       Int32Constant(kTwoByteStringTag)),
-           &two_byte);
-    // One-byte sequential string case
-    result = AllocateNonEmptySeqOneByteString(new_length);
-    CopyStringCharacters(var_left.value(), result.value(), IntPtrConstant(0),
-                         IntPtrConstant(0), word_left_length,
-                         String::ONE_BYTE_ENCODING, String::ONE_BYTE_ENCODING);
-    CopyStringCharacters(var_right.value(), result.value(), IntPtrConstant(0),
-                         word_left_length, word_right_length,
-                         String::ONE_BYTE_ENCODING, String::ONE_BYTE_ENCODING);
+    result = StringAdd_ToSequential(context, new_length, left, left_length,
+                                    right, right_length, &runtime);
     Goto(&done);
-
-    BIND(&two_byte);
-    {
-      // Two-byte sequential string case
-      result = AllocateNonEmptySeqTwoByteString(new_length);
-      CopyStringCharacters(var_left.value(), result.value(), IntPtrConstant(0),
-                           IntPtrConstant(0), word_left_length,
-                           String::TWO_BYTE_ENCODING,
-                           String::TWO_BYTE_ENCODING);
-      CopyStringCharacters(var_right.value(), result.value(), IntPtrConstant(0),
-                           word_left_length, word_right_length,
-                           String::TWO_BYTE_ENCODING,
-                           String::TWO_BYTE_ENCODING);
-      Goto(&done);
-    }
-
-    BIND(&slow);
-    {
-      // Try to unwrap indirect strings, restart the above attempt on success.
-      MaybeDerefIndirectStrings(&var_left, left_instance_type, &var_right,
-                                right_instance_type, &non_cons);
-      Goto(&runtime);
-    }
   }
   BIND(&runtime);
   {
     result = CAST(CallRuntime(Runtime::kStringAdd, context, left, right));
     Goto(&done);
+  }
+
+  BIND(&done);
+  return result.value();
+}
+
+TNode<String> StringBuiltinsAssembler::StringAdd_ToSequential(
+    TNode<ContextOrEmptyContext> context, TNode<Uint32T> new_length,
+    TNode<String> left, TNode<Uint32T> left_length, TNode<String> right,
+    TNode<Uint32T> right_length, Label* runtime) {
+  TVARIABLE(String, result);
+  TVARIABLE(String, var_left, left);
+  TVARIABLE(String, var_right, right);
+  VariableList merge_vars({&var_left, &var_right}, zone());
+  Label done(this), loop_header(this, merge_vars), slow(this, Label::kDeferred);
+
+  Goto(&loop_header);
+  BIND(&loop_header);
+
+  Comment("Full string concatenate");
+  TNode<Int32T> left_instance_type = LoadInstanceType(var_left.value());
+  TNode<Int32T> right_instance_type = LoadInstanceType(var_right.value());
+  // Compute intersection and difference of instance types.
+
+  TNode<Int32T> ored_instance_types =
+      Word32Or(left_instance_type, right_instance_type);
+  TNode<Word32T> xored_instance_types =
+      Word32Xor(left_instance_type, right_instance_type);
+
+  // Check if both strings have the same encoding and both are sequential.
+  GotoIf(IsSetWord32(xored_instance_types, kStringEncodingMask), runtime);
+  GotoIf(IsSetWord32(ored_instance_types, kStringRepresentationMask), &slow);
+
+  TNode<IntPtrT> word_left_length = Signed(ChangeUint32ToWord(left_length));
+  TNode<IntPtrT> word_right_length = Signed(ChangeUint32ToWord(right_length));
+
+  Label two_byte(this);
+  GotoIf(Word32Equal(
+             Word32And(ored_instance_types, Int32Constant(kStringEncodingMask)),
+             Int32Constant(kTwoByteStringTag)),
+         &two_byte);
+  // One-byte sequential string case
+  result = AllocateNonEmptySeqOneByteString(new_length);
+  CopyStringCharacters(var_left.value(), result.value(), IntPtrConstant(0),
+                       IntPtrConstant(0), word_left_length,
+                       String::ONE_BYTE_ENCODING, String::ONE_BYTE_ENCODING);
+  CopyStringCharacters(var_right.value(), result.value(), IntPtrConstant(0),
+                       word_left_length, word_right_length,
+                       String::ONE_BYTE_ENCODING, String::ONE_BYTE_ENCODING);
+  Goto(&done);
+
+  BIND(&two_byte);
+  {
+    // Two-byte sequential string case
+    result = AllocateNonEmptySeqTwoByteString(new_length);
+    CopyStringCharacters(var_left.value(), result.value(), IntPtrConstant(0),
+                         IntPtrConstant(0), word_left_length,
+                         String::TWO_BYTE_ENCODING, String::TWO_BYTE_ENCODING);
+    CopyStringCharacters(var_right.value(), result.value(), IntPtrConstant(0),
+                         word_left_length, word_right_length,
+                         String::TWO_BYTE_ENCODING, String::TWO_BYTE_ENCODING);
+    Goto(&done);
+  }
+
+  BIND(&slow);
+  {
+    // Try to unwrap indirect strings, restart the above attempt on success.
+    MaybeDerefIndirectStrings(&var_left, left_instance_type, &var_right,
+                              right_instance_type, &loop_header);
+    Goto(runtime);
   }
 
   BIND(&done);

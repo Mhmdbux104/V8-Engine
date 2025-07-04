@@ -140,11 +140,21 @@ class StringBuiltinsAssembler : public CodeStubAssembler {
     return SmiLessThan(value, SmiConstant(0));
   }
 
+  TNode<String> UnpackIfThin(TNode<String> string);
+
   TNode<String> AllocateConsString(TNode<Uint32T> length, TNode<String> left,
                                    TNode<String> right);
+  // The proper ConsString map must be passed, length must have been checked,
+  // and left/right must not be ThinStrings.
+  TNode<String> AllocateConsString(TNode<Map> result_map, TNode<Uint32T> length,
+                                   TNode<String> left, TNode<String> right);
 
   TNode<String> StringAdd(TNode<ContextOrEmptyContext> context,
                           TNode<String> left, TNode<String> right);
+  TNode<String> StringAdd_ToSequential(
+      TNode<ContextOrEmptyContext> context, TNode<Uint32T> new_length,
+      TNode<String> left, TNode<Uint32T> left_length, TNode<String> right,
+      TNode<Uint32T> right_length, Label* runtime);
 
   // Check if |string| is an indirect (thin or flat cons) string type that can
   // be dereferenced by DerefIndirectString.
@@ -200,6 +210,8 @@ class StringBuiltinsAssembler : public CodeStubAssembler {
                                              TNode<BoolT> from_is_one_byte,
                                              TNode<IntPtrT> from_index,
                                              TNode<IntPtrT> character_count);
+
+  friend class StringBuilderAssembler;
 };
 
 }  // namespace internal

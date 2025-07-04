@@ -8042,6 +8042,14 @@ TNode<BoolT> CodeStubAssembler::IsExternalStringInstanceType(
       Int32Constant(kExternalStringTag));
 }
 
+TNode<BoolT> CodeStubAssembler::IsThinStringInstanceType(
+    TNode<Int32T> instance_type) {
+  CSA_DCHECK(this, IsStringInstanceType(instance_type));
+  return Word32Equal(
+      Word32And(instance_type, Int32Constant(kStringRepresentationMask)),
+      Int32Constant(kThinStringTag));
+}
+
 TNode<BoolT> CodeStubAssembler::IsUncachedExternalStringInstanceType(
     TNode<Int32T> instance_type) {
   CSA_DCHECK(this, IsStringInstanceType(instance_type));
@@ -8104,6 +8112,17 @@ TNode<BoolT> CodeStubAssembler::IsUncachedExternalStringMap(TNode<Map> map) {
 #endif
 }
 
+TNode<BoolT> CodeStubAssembler::IsThinStringMap(TNode<Map> map) {
+#if V8_STATIC_ROOTS_BOOL
+  return IsInRange(
+      TruncateIntPtrToInt32(BitcastTaggedToWord(map)),
+      InstanceTypeChecker::kUniqueMapRangeOfStringType::kThinString.first,
+      InstanceTypeChecker::kUniqueMapRangeOfStringType::kThinString.second);
+#else
+  return IsThinStringInstanceType(LoadMapInstanceType(map));
+#endif
+}
+
 TNode<BoolT> CodeStubAssembler::IsOneByteStringMap(TNode<Map> map) {
 #if V8_STATIC_ROOTS_BOOL
   CSA_DCHECK(this, IsStringInstanceType(LoadMapInstanceType(map)));
@@ -8130,6 +8149,54 @@ TNode<BoolT> CodeStubAssembler::IsOneByteStringMap(TNode<Map> map) {
       Int32Constant(InstanceTypeChecker::kOneByteStringMapBit));
 #else
   return IsOneByteStringInstanceType(LoadMapInstanceType(map));
+#endif
+}
+
+TNode<BoolT> CodeStubAssembler::AreBothOneByteStringMaps(TNode<Map> map1,
+                                                         TNode<Map> map2) {
+  CSA_DCHECK(this, IsStringInstanceType(LoadMapInstanceType(map1)));
+  CSA_DCHECK(this, IsStringInstanceType(LoadMapInstanceType(map2)));
+#if V8_STATIC_ROOTS_BOOL
+  // These static asserts make sure that the following bit magic on the map word
+  // is safe. See the definition of kStringMapEncodingMask for an explanation.
+#define VALIDATE_STRING_MAP_ENCODING_BIT(instance_type, size, name, Name) \
+  static_assert(                                                          \
+      ((instance_type & kStringEncodingMask) == kOneByteStringTag) ==     \
+      ((StaticReadOnlyRoot::k##Name##Map &                                \
+        InstanceTypeChecker::kStringMapEncodingMask) ==                   \
+       InstanceTypeChecker::kOneByteStringMapBit));                       \
+  static_assert(                                                          \
+      ((instance_type & kStringEncodingMask) == kTwoByteStringTag) ==     \
+      ((StaticReadOnlyRoot::k##Name##Map &                                \
+        InstanceTypeChecker::kStringMapEncodingMask) ==                   \
+       InstanceTypeChecker::kTwoByteStringMapBit));
+  STRING_TYPE_LIST(VALIDATE_STRING_MAP_ENCODING_BIT)
+#undef VALIDATE_STRING_TYPE_RANGES
+
+  if constexpr (InstanceTypeChecker::kOneByteStringMapBit == 0) {
+    TNode<Int32T> combined_map_bits =
+        Word32Or(Convert<Int32T>(BitcastTaggedToWord(map1)),
+                 Convert<Int32T>(BitcastTaggedToWord(map2)));
+    return Word32Equal(
+        Word32And(combined_map_bits,
+                  Int32Constant(InstanceTypeChecker::kStringMapEncodingMask)),
+        Int32Constant(InstanceTypeChecker::kOneByteStringMapBit));
+  } else {
+    TNode<Int32T> combined_map_bits =
+        Word32And(Convert<Int32T>(BitcastTaggedToWord(map1)),
+                  Convert<Int32T>(BitcastTaggedToWord(map2)));
+    return Word32Equal(
+        Word32And(combined_map_bits,
+                  Int32Constant(InstanceTypeChecker::kStringMapEncodingMask)),
+        Int32Constant(InstanceTypeChecker::kOneByteStringMapBit));
+  }
+#else
+  static_assert(kOneByteStringTag != 0);
+  static_assert(kTwoByteStringTag == 0);
+  TNode<Int32T> combined_instance_type =
+      Word32And(LoadMapInstanceType(map1), LoadMapInstanceType(map2));
+  return IsSetWord32(combined_instance_type,
+                     InstanceTypeChecker::kStringEncodingMask);
 #endif
 }
 
