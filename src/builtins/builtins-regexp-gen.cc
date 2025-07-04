@@ -2091,15 +2091,22 @@ TNode<Union<Null, JSArray>> RegExpBuiltinsAssembler::RegExpMatchGlobal(
   return var_result.value();
 }
 
-TNode<String> RegExpBuiltinsAssembler::AppendStringSlice(
-    TNode<Context> context, TNode<String> to_string, TNode<String> from_string,
-    TNode<Smi> slice_start, TNode<Smi> slice_end) {
+void RegExpBuiltinsAssembler::AppendStringSlice(TNode<Context> context,
+                                                StringBuilderAssembler& builder,
+                                                TNode<String> from_string,
+                                                TNode<Smi> slice_start,
+                                                TNode<Smi> slice_end) {
+  Label out(this);
+  GotoIf(SmiEqual(slice_start, slice_end), &out);
   // TODO(jgruber): Consider inlining this.
-  CSA_DCHECK(this, SmiLessThanOrEqual(slice_start, slice_end));
+  CSA_DCHECK(this, SmiLessThan(slice_start, slice_end));
   TNode<String> slice = CAST(CallBuiltin(Builtin::kSubString, context,
                                          from_string, slice_start, slice_end));
-  return CAST(
-      CallBuiltin(Builtin::kStringAdd_CheckNone, context, to_string, slice));
+
+  auto length = Convert<Uint32T>(SmiSub(slice_end, slice_start));
+  builder.Append_NonEmpty(slice, length);
+  Goto(&out);
+  BIND(&out);
 }
 
 TNode<String> RegExpBuiltinsAssembler::RegExpReplaceGlobalSimpleString(
@@ -2114,12 +2121,13 @@ TNode<String> RegExpBuiltinsAssembler::RegExpReplaceGlobalSimpleString(
                                context, replace_string),
                            SmiConstant(-1)));
 
-  TNode<Smi> replace_string_length = LoadStringLengthAsSmi(replace_string);
+  auto replace_string_length = LoadStringLengthAsWord32(replace_string);
 
-  TVARIABLE(String, var_result, EmptyStringConstant());
+  StringBuilderAssembler builder(state(), context);
   TVARIABLE(Smi, var_last_match_end, SmiConstant(0));
 
-  VariableList merge_vars({&var_result, &var_last_match_end}, zone());
+  VariableList merge_vars = builder.merge_vars(zone());
+  merge_vars.push_back(&var_last_match_end);
   RegExpExecInternal_Batched(
       context, regexp, subject, data, merge_vars,
       [&](TNode<IntPtrT> num_matches_in_batch) {},
@@ -2129,28 +2137,18 @@ TNode<String> RegExpBuiltinsAssembler::RegExpReplaceGlobalSimpleString(
         TNode<Smi> end = SmiFromInt32(match_end);
 
         // Append the slice between this and the previous match.
-        var_result = AppendStringSlice(context, var_result.value(), subject,
-                                       var_last_match_end.value(), start);
+        AppendStringSlice(context, builder, subject, var_last_match_end.value(),
+                          start);
 
         // Append the replace_string.
-        {
-          Label next(this);
-          GotoIf(SmiEqual(replace_string_length, SmiConstant(0)), &next);
-
-          var_result = CAST(CallBuiltin(Builtin::kStringAdd_CheckNone, context,
-                                        var_result.value(), replace_string));
-          Goto(&next);
-
-          BIND(&next);
-        }
+        builder.Append(replace_string, replace_string_length);
 
         var_last_match_end = end;
       });
 
-  var_result = AppendStringSlice(context, var_result.value(), subject,
-                                 var_last_match_end.value(),
-                                 LoadStringLengthAsSmi(subject));
-  return var_result.value();
+  AppendStringSlice(context, builder, subject, var_last_match_end.value(),
+                    LoadStringLengthAsSmi(subject));
+  return builder.ToString();
 }
 
 #include "src/codegen/undef-code-stub-assembler-macros.inc"
