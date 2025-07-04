@@ -82,7 +82,7 @@ vars = {
   'ninja_version': 'version:3@1.12.1.chromium.4',
 
   # siso CIPD package version
-  'siso_version': 'git_revision:c46a6c9266d0685fa462694be456204ad243c030',
+  'siso_version': 'git_revision:9d34ddf5122059c051fd4f52bf0150e93144e122',
 
   # Three lines of non-changing comments so that
   # the commit queue can handle CLs rolling Fuchsia sdk
@@ -130,7 +130,7 @@ vars = {
 
 deps = {
   'build':
-    Var('chromium_url') + '/chromium/src/build.git' + '@' + 'f644c70588e2d2ae68a600330f2c1d6ee50567b1',
+    Var('chromium_url') + '/chromium/src/build.git' + '@' + '2321a31b5ef70cc02354edff58dc75678c54da54',
   'buildtools':
     Var('chromium_url') + '/chromium/src/buildtools.git' + '@' + 'f30f8f10c9d1ad97480dc08eb72f7d9d1bf4cf89',
   'buildtools/linux64': {
@@ -282,7 +282,7 @@ deps = {
   'third_party/fuzztest/src':
     Var('chromium_url') + '/external/github.com/google/fuzztest.git' + '@' + '45a1c3ad5ac3de58c8e9a3f89036e3f954820d4c',
   'third_party/googletest/src':
-    Var('chromium_url') + '/external/github.com/google/googletest.git' + '@' + 'c67de117379f4d1c889c7581a0a76aa0979c2083',
+    Var('chromium_url') + '/external/github.com/google/googletest.git' + '@' + '3983f67e32fb3e9294487b9d4f9586efa6e5d088',
   'third_party/highway/src':
     Var('chromium_url') + '/external/github.com/google/highway.git' + '@' + '00fe003dac355b979f36157f9407c7c46448958e',
   'third_party/icu':
@@ -308,7 +308,7 @@ deps = {
   'third_party/libunwind/src':
     Var('chromium_url') + '/external/github.com/llvm/llvm-project/libunwind.git' + '@' + '5bbf35ae6801f579c523893176789774c0726e22',
   'third_party/llvm-libc/src':
-    Var('chromium_url') + '/external/github.com/llvm/llvm-project/libc.git' + '@' + 'cbedb1dbfaa8c2ecb07eaa00fbd979afbf795fac',
+    Var('chromium_url') + '/external/github.com/llvm/llvm-project/libc.git' + '@' + 'e205ed030bab71049235a454a79d145e8fc36bbb',
   'third_party/llvm-build/Release+Asserts': {
     'dep_type': 'gcs',
     'bucket': 'chromium-browser-clang',
@@ -532,7 +532,7 @@ deps = {
     'condition': 'not build_with_chromium and host_cpu != "s390" and host_os != "zos" and host_cpu != "ppc"',
   },
   'third_party/zlib':
-    Var('chromium_url') + '/chromium/src/third_party/zlib.git'+ '@' + '4028ebf8710ee39d2286cb0f847f9b95c59f84d8',
+    Var('chromium_url') + '/chromium/src/third_party/zlib.git'+ '@' + '3102d2a0da9555701b4aa4e531a89dc9ef10d604',
   'tools/clang':
     Var('chromium_url') + '/chromium/src/tools/clang.git' + '@' + '9659fbf62194e9ce75a5142e345615a266d352d7',
   'tools/protoc_wrapper':
