@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "be0f5475_b2db34c6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-07-04T06:35:33Z",
+      "side": 1,
+      "message": "Nit: this is more maglev related, maybe write: [maglev]",
+      "range": {
+        "startLine": 7,
+        "startChar": 1,
+        "endLine": 7,
+        "endChar": 9
+      },
+      "revId": "498f8972dcafac195e60a795bf5f5aff64fc6b04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "e5d51d3a_cd07de35",
@@ -14,6 +37,23 @@
       "writtenOn": "2025-07-04T06:22:38Z",
       "side": 1,
       "message": ": - )",
+      "revId": "498f8972dcafac195e60a795bf5f5aff64fc6b04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0bed44b_b3979d9b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-07-04T06:35:33Z",
+      "side": 1,
+      "message": "Nice! Thanks!",
       "revId": "498f8972dcafac195e60a795bf5f5aff64fc6b04",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
