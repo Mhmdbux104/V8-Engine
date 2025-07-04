@@ -86,6 +86,30 @@
       },
       "revId": "258900fb56f40c5aa8467c00677606cda847cfb0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "848fa5fc_cde520e8",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 7312,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-07-04T11:52:29Z",
+      "side": 1,
+      "message": "Yes, sg. But also add the TODO that we should integrate this properly into the MemoryReducer before launching.",
+      "parentUuid": "fa8f0b46_3837f185",
+      "range": {
+        "startLine": 7306,
+        "startChar": 4,
+        "endLine": 7312,
+        "endChar": 5
+      },
+      "revId": "258900fb56f40c5aa8467c00677606cda847cfb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
