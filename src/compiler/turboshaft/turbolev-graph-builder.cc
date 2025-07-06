@@ -2808,6 +2808,7 @@ class GraphBuildingNodeProcessor {
     SetMap(node, __ StringLength(Map(node->object_input())));
     return maglev::ProcessResult::kContinue;
   }
+
   maglev::ProcessResult Process(maglev::StringAt* node,
                                 const maglev::ProcessingState& state) {
     V<Word32> char_code =
