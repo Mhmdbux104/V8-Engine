@@ -10,7 +10,6 @@
 #include <type_traits>
 #include <unordered_map>
 
-#include "maglev-graph-labeller.h"
 #include "src/base/iterator.h"
 #include "src/base/logging.h"
 #include "src/base/threaded-list.h"
@@ -64,12 +63,6 @@ bool MaglevCompiler::Compile(LocalIsolate* local_isolate,
   compiler::CurrentHeapBrokerScope current_broker(compilation_info->broker());
   Graph* graph = Graph::New(compilation_info);
 
-  // TODO(b/428630874): Assign MaglevGraphLabeller lazily and only register
-  // nodes when needed
-  compilation_info->set_graph_labeller(new MaglevGraphLabeller());
-  MaglevGraphLabellerScope current_thread_graph_labeller(
-      compilation_info->graph_labeller());
-
   bool is_tracing_enabled = false;
   {
     UnparkedScopeIfOnBackground unparked_scope(local_isolate->heap());
@@ -81,11 +74,15 @@ bool MaglevCompiler::Compile(LocalIsolate* local_isolate,
         v8_flags.trace_maglev_escape_analysis ||
         v8_flags.trace_maglev_phi_untagging || v8_flags.trace_maglev_regalloc ||
         v8_flags.trace_maglev_object_tracking ||
-        v8_flags.trace_maglev_truncation) {
+        v8_flags.maglev_untagged_phis || v8_flags.trace_maglev_truncation) {
       is_tracing_enabled = compilation_info->toplevel_compilation_unit()
                                ->shared_function_info()
                                .object()
                                ->PassesFilter(v8_flags.maglev_print_filter);
+      // TODO(b/428630874): Assign MaglevGraphLabeller lazily and only register
+      // nodes when needed
+      compilation_info->set_graph_labeller(new MaglevGraphLabeller());
+      SetCurrentGraphLabeller(compilation_info->graph_labeller());
     }
 
     if (is_tracing_enabled &&
@@ -302,6 +299,7 @@ bool MaglevCompiler::Compile(LocalIsolate* local_isolate,
     compilation_info->set_code_generator(std::move(code_generator));
   }
 
+  if (compilation_info->has_graph_labeller()) UnsetCurrentGraphLabeller();
   return true;
 }
 
@@ -313,11 +311,14 @@ std::pair<MaybeHandle<Code>, BailoutReason> MaglevCompiler::GenerateCode(
       compilation_info->code_generator();
   DCHECK_NOT_NULL(code_generator);
 
-  MaglevGraphLabellerScope current_thread_graph_labeller(
-      compilation_info->graph_labeller());
-
   Handle<Code> code;
   {
+    if (!compilation_info->has_graph_labeller()) {
+      compilation_info->set_graph_labeller(new MaglevGraphLabeller());
+    }
+    MaglevGraphLabellerScope current_thread_graph_labeller(
+        compilation_info->graph_labeller());
+
     TRACE_EVENT0(TRACE_DISABLED_BY_DEFAULT("v8.compile"),
                  "V8.Maglev.CodeGeneration");
     if (compilation_info->is_detached() ||
