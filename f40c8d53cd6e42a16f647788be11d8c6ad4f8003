@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "108de22b_0b95f73e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-07-07T12:18:09Z",
+      "side": 1,
+      "message": "It looks like it\u0027s not actually beneficial and even might cause some regresions in gbemu. Was there some concrete data you had to attempt the CL? The problem might be that often these dependency changes come in clusters and if we try to compile to quickly we might just have to bail again.",
+      "revId": "f40c8d53cd6e42a16f647788be11d8c6ad4f8003",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
