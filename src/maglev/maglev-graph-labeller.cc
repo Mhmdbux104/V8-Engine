@@ -25,6 +25,17 @@ MaglevGraphLabeller* GetCurrentGraphLabeller() {
   return thread_graph_labeller;
 }
 
+void SetCurrentGraphLabeller(MaglevGraphLabeller* graph_labeller) {
+  DCHECK_NULL(thread_graph_labeller);
+  DCHECK_NOT_NULL(graph_labeller);
+  thread_graph_labeller = graph_labeller;
+}
+
+void UnsetCurrentGraphLabeller() {
+  DCHECK_NOT_NULL(thread_graph_labeller);
+  thread_graph_labeller = nullptr;
+}
+
 }  // namespace maglev
 }  // namespace internal
 }  // namespace v8
