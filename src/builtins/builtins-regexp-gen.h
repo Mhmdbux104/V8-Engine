@@ -7,6 +7,7 @@
 
 #include <optional>
 
+#include "src/builtins/string-builder-gen.h"
 #include "src/codegen/code-stub-assembler.h"
 #include "src/common/message-template.h"
 #include "src/objects/string.h"
@@ -231,10 +232,10 @@ class RegExpBuiltinsAssembler : public CodeStubAssembler {
                                                 TNode<JSRegExp> regexp,
                                                 TNode<String> subject,
                                                 TNode<RegExpData> data);
-  TNode<String> AppendStringSlice(TNode<Context> context,
-                                  TNode<String> to_string,
-                                  TNode<String> from_string,
-                                  TNode<Smi> slice_start, TNode<Smi> slice_end);
+  void AppendStringSlice(TNode<Context> context,
+                         StringBuilderAssembler& builder,
+                         TNode<String> from_string, TNode<Smi> slice_start,
+                         TNode<Smi> slice_end);
   TNode<String> RegExpReplaceGlobalSimpleString(TNode<Context> context,
                                                 TNode<JSRegExp> regexp,
                                                 TNode<String> subject,
