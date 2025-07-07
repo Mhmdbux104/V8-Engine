@@ -371,6 +371,7 @@ void MemoryAllocator::Free(MemoryAllocator::FreeMode mode,
         delayed_then_pooled_large_pages_.push_back(
             static_cast<LargePageMetadata*>(page_metadata));
       } else {
+        base::MutexGuard guard(chunks_mutex_);
         delayed_then_pooled_pages_.push_back(page_metadata);
       }
       break;
@@ -396,14 +397,17 @@ void MemoryAllocator::Free(MemoryAllocator::FreeMode mode,
 }
 
 void MemoryAllocator::ReleaseDelayedPages() {
-  for (auto* delayed_page : delayed_then_pooled_pages_) {
-    if (auto* pool = memory_pool()) {
-      pool->Add(isolate_, delayed_page);
-    } else {
-      PerformFreeMemory(delayed_page);
+  {
+    base::MutexGuard guard(chunks_mutex_);
+    for (auto* delayed_page : delayed_then_pooled_pages_) {
+      if (auto* pool = memory_pool()) {
+        pool->Add(isolate_, delayed_page);
+      } else {
+        PerformFreeMemory(delayed_page);
+      }
     }
+    delayed_then_pooled_pages_.clear();
   }
-  delayed_then_pooled_pages_.clear();
   if (auto* pool = memory_pool()) {
     pool->AddLarge(isolate_, delayed_then_pooled_large_pages_);
   }
@@ -607,9 +611,12 @@ bool MemoryAllocator::ResizeLargePage(LargePageMetadata* page,
 std::optional<MemoryAllocator::MemoryChunkAllocationResult>
 MemoryAllocator::AllocateUninitializedPageFromDelayedOrPool(Space* space) {
   MemoryChunkMetadata* chunk_metadata = nullptr;
-  if (!delayed_then_pooled_pages_.empty()) {
-    chunk_metadata = delayed_then_pooled_pages_.back();
-    delayed_then_pooled_pages_.pop_back();
+  {
+    base::MutexGuard guard(chunks_mutex_);
+    if (!delayed_then_pooled_pages_.empty()) {
+      chunk_metadata = delayed_then_pooled_pages_.back();
+      delayed_then_pooled_pages_.pop_back();
+    }
   }
   if (chunk_metadata == nullptr && memory_pool()) {
     chunk_metadata = memory_pool()->Remove(isolate_);
