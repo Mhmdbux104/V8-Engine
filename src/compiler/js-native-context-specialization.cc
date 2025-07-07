@@ -409,11 +409,10 @@ Reduction JSNativeContextSpecialization::ReduceJSAdd(Node* node) {
     }
 
     Handle<String> concatenated =
-        utils::ConcatenateStrings(left, right, broker());
+        utils::ConcatenateStrings(left, right, broker()).ToHandleChecked();
     created_strings_.insert(concatenated);
     Node* reduced = graph()->NewNode(common()->HeapConstant(
         broker()->CanonicalPersistentHandle(concatenated)));
-
     ReplaceWithValue(node, reduced);
     return Replace(reduced);
   }
