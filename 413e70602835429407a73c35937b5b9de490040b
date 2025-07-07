@@ -187,6 +187,30 @@
       },
       "revId": "413e70602835429407a73c35937b5b9de490040b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5feeef3_536c6542",
+        "filename": "src/maglev/maglev-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 4197404
+      },
+      "writtenOn": "2025-07-07T16:59:53Z",
+      "side": 1,
+      "message": "int \"src/maglev/maglev-compiler.cc --\u003e Compile\", I moved back the `set_graph_labeller` inside the if condition (if some kind of print/trace flag is there). \n\nFrom then on, this `compilation_info-\u003egraph_labeller()` started failing a DEBUG Check that the graph labeller is not NULL. The release Dry Run Tests were passing. \n\nThis is kinda weird because the instantiation actually used to be here and moving it back down was to solve the perf regression in b/429715767\n\nI will investigate further...",
+      "parentUuid": "fc4a6c16_19d0c995",
+      "range": {
+        "startLine": 316,
+        "startChar": 0,
+        "endLine": 318,
+        "endChar": 5
+      },
+      "revId": "413e70602835429407a73c35937b5b9de490040b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
