@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c53ab35_7cbee2c5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1606033
+      },
+      "writtenOn": "2025-07-07T07:35:34Z",
+      "side": 1,
+      "message": "Fixed the merge conflict again. (The CL causing the conflict was added-reverted-relanded).",
+      "revId": "c171766a73b339bde3df736d72e3344d7267a7e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
