@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4fad7e1_a4058aff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-07-07T08:55:48Z",
+      "side": 1,
+      "message": "LGTM!",
+      "revId": "5b7757bc649f3d513770e11329d532c6f72b7390",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82a01e74_0195f3c0",
+        "filename": "src/compiler/common-utils.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-07-07T08:55:48Z",
+      "side": 1,
+      "message": "You _could_ also return MaybeHandle and the caller will need to check the return result instead.",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 66
+      },
+      "revId": "5b7757bc649f3d513770e11329d532c6f72b7390",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
