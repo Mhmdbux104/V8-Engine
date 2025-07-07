@@ -2480,7 +2480,8 @@ ReduceResult MaglevGraphBuilder::BuildStringConcat(ValueNode* left,
   auto right_cst = TryGetStringConstant(right);
   Handle<String> left_string;
   Handle<String> right_string;
-  if (left_cst.ToHandle(&left_string) && right_cst.ToHandle(&right_string)) {
+  if (left_cst.ToHandle(&left_string) && right_cst.ToHandle(&right_string) &&
+      left_string->length() + right_string->length() <= String::kMaxLength) {
     Handle<String> concatenated = compiler::utils::ConcatenateStrings(
         left_string, right_string, broker());
     ValueNode* string_node = graph()->GetConstant(MakeRefAssumeMemoryFence(

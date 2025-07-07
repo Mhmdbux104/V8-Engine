@@ -21,6 +21,9 @@ Handle<String> ConcatenateStrings(Handle<String> left, Handle<String> right,
   if (left->length() == 0) return right;
   if (right->length() == 0) return left;
 
+  // Callers need to check this.
+  DCHECK_LE(left->length() + right->length(), String::kMaxLength);
+
   // Repeated concatenations have a quadratic cost (eg, "s+=a;s+=b;s+=c;...").
   // Rather than doing static analysis to determine how many concatenations we
   // there are and how many uses the result of each concatenation have, we
