@@ -16,6 +16,23 @@
       "message": "PTAL, since we talked about this.",
       "revId": "dab4fa5ff169838f0f72aaa9b164c2179d7cc11a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae395997_a87809af",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-07-07T13:28:39Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "dab4fa5ff169838f0f72aaa9b164c2179d7cc11a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
