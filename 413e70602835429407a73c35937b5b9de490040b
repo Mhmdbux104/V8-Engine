@@ -91,6 +91,30 @@
       },
       "revId": "413e70602835429407a73c35937b5b9de490040b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6e46219_d2ebf4cb",
+        "filename": "src/maglev/maglev-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 4197404
+      },
+      "writtenOn": "2025-07-07T16:48:07Z",
+      "side": 1,
+      "message": "It was crashing on some of the Dry Run Test without it.",
+      "parentUuid": "93751954_f279e538",
+      "range": {
+        "startLine": 316,
+        "startChar": 0,
+        "endLine": 318,
+        "endChar": 5
+      },
+      "revId": "413e70602835429407a73c35937b5b9de490040b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
