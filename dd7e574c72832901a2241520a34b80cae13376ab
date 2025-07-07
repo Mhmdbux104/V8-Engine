@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b4f8f36_fd300ee5",
+        "filename": "src/heap/memory-allocator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-07-07T07:21:15Z",
+      "side": 1,
+      "message": "Removed the lock as it should not be necessary and the race was found by TSAN.",
+      "parentUuid": "f0afa411_b7a771f4",
+      "revId": "dd7e574c72832901a2241520a34b80cae13376ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bdc44a31_179bc034",
@@ -48,6 +66,24 @@
       "writtenOn": "2025-07-07T07:04:55Z",
       "side": 1,
       "message": "Do we need a lock here? AFAIU when we call this method in the full GC we are single-threaded again. If so, I think a comment would be nice to add here.",
+      "revId": "dd7e574c72832901a2241520a34b80cae13376ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "507bac8d_910f68c9",
+        "filename": "src/heap/memory-allocator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-07-07T07:21:15Z",
+      "side": 1,
+      "message": "Ditto.",
+      "parentUuid": "bdc44a31_179bc034",
       "revId": "dd7e574c72832901a2241520a34b80cae13376ab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
