@@ -1964,7 +1964,6 @@ torque_files = [
   "src/builtins/array-reduce-right.tq",
   "src/builtins/array-reduce.tq",
   "src/builtins/array-reverse.tq",
-  "src/builtins/array-shift.tq",
   "src/builtins/array-slice.tq",
   "src/builtins/array-some.tq",
   "src/builtins/array-splice.tq",

@@ -4015,8 +4015,8 @@ TEST(DetailedErrorStackTraceBuiltinExitWithAdaptation) {
 // See https://crbug.com/v8/14409.
 TEST(DetailedErrorStackTraceBuiltinExitArrayShift) {
   v8_flags.allow_natives_syntax = true;
-  CHECK(Builtins::IsCpp(Builtin::kArrayShift));
-  CHECK_EQ(Builtins::GetFormalParameterCount(Builtin::kArrayShift),
+  CHECK(Builtins::IsCpp(Builtin::kArrayPrototypeShift));
+  CHECK_EQ(Builtins::GetFormalParameterCount(Builtin::kArrayPrototypeShift),
            kDontAdaptArgumentsSentinel);
 
   constexpr int slow_path_length = JSArray::kMaxCopyElements + 20;

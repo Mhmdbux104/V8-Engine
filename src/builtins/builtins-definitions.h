@@ -504,7 +504,7 @@ namespace internal {
   CPP(ArrayPush, kDontAdaptArgumentsSentinel)                                  \
   TFJ(ArrayPrototypePush, kDontAdaptArgumentsSentinel)                         \
   /* ES6 #sec-array.prototype.shift */                                         \
-  CPP(ArrayShift, kDontAdaptArgumentsSentinel)                                 \
+  CPP(ArrayPrototypeShift, kDontAdaptArgumentsSentinel)                        \
   /* ES6 #sec-array.prototype.unshift */                                       \
   CPP(ArrayUnshift, kDontAdaptArgumentsSentinel)                               \
   /* Support for Array.from and other array-copying idioms */                  \

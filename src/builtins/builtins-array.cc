@@ -691,7 +691,7 @@ V8_WARN_UNUSED_RESULT Tagged<Object> GenericArrayShift(
 }
 }  // namespace
 
-BUILTIN(ArrayShift) {
+BUILTIN(ArrayPrototypeShift) {
   HandleScope scope(isolate);
 
   ElementsKind kind;
