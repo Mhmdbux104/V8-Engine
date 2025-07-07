@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "46b70d08_01f8db3b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-07-07T07:04:55Z",
+      "side": 1,
+      "message": "Thanks, LGTM modulo comments",
+      "revId": "dd7e574c72832901a2241520a34b80cae13376ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0afa411_b7a771f4",
+        "filename": "src/heap/memory-allocator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-07-07T07:04:55Z",
+      "side": 1,
+      "message": "Do we need to lock here? Isn\u0027t this part also single-threaded and that\u0027s the reason we don\u0027t need a lock for the other cases as well? If so, I think we should add a comment that mentions why.",
+      "revId": "dd7e574c72832901a2241520a34b80cae13376ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bdc44a31_179bc034",
+        "filename": "src/heap/memory-allocator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-07-07T07:04:55Z",
+      "side": 1,
+      "message": "Do we need a lock here? AFAIU when we call this method in the full GC we are single-threaded again. If so, I think a comment would be nice to add here.",
+      "revId": "dd7e574c72832901a2241520a34b80cae13376ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
