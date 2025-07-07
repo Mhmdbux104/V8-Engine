@@ -91,6 +91,8 @@ class MaglevGraphLabellerScope {
 extern thread_local MaglevGraphLabeller* thread_graph_labeller;
 
 MaglevGraphLabeller* GetCurrentGraphLabeller();
+void SetCurrentGraphLabeller(MaglevGraphLabeller* graph_labeller);
+void UnsetCurrentGraphLabeller();
 
 #ifdef V8_ENABLE_MAGLEV_GRAPH_PRINTER
 

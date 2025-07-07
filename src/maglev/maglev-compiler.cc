@@ -64,12 +64,6 @@ bool MaglevCompiler::Compile(LocalIsolate* local_isolate,
   compiler::CurrentHeapBrokerScope current_broker(compilation_info->broker());
   Graph* graph = Graph::New(compilation_info);
 
-  // TODO(b/428630874): Assign MaglevGraphLabeller lazily and only register
-  // nodes when needed
-  compilation_info->set_graph_labeller(new MaglevGraphLabeller());
-  MaglevGraphLabellerScope current_thread_graph_labeller(
-      compilation_info->graph_labeller());
-
   bool is_tracing_enabled = false;
   {
     UnparkedScopeIfOnBackground unparked_scope(local_isolate->heap());
@@ -86,6 +80,10 @@ bool MaglevCompiler::Compile(LocalIsolate* local_isolate,
                                ->shared_function_info()
                                .object()
                                ->PassesFilter(v8_flags.maglev_print_filter);
+      // TODO(b/428630874): Assign MaglevGraphLabeller lazily and only register
+      // nodes when needed
+      compilation_info->set_graph_labeller(new MaglevGraphLabeller());
+      SetCurrentGraphLabeller(compilation_info->graph_labeller());
     }
 
     if (is_tracing_enabled &&
@@ -302,6 +300,7 @@ bool MaglevCompiler::Compile(LocalIsolate* local_isolate,
     compilation_info->set_code_generator(std::move(code_generator));
   }
 
+  if (compilation_info->has_graph_labeller()) UnsetCurrentGraphLabeller();
   return true;
 }
 
