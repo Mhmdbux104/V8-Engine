@@ -96,6 +96,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a84a615a_73a2cf8f",
+        "filename": "src/maglev/maglev-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-07-07T16:59:21Z",
+      "side": 1,
+      "message": "ah, actually just `unique_ptr` should work, as it can be uninitialized.",
+      "parentUuid": "62850c82_493d57d7",
+      "range": {
+        "startLine": 302,
+        "startChar": 46,
+        "endLine": 302,
+        "endChar": 71
+      },
+      "revId": "413e70602835429407a73c35937b5b9de490040b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "93751954_f279e538",
         "filename": "src/maglev/maglev-compiler.cc",
         "patchSetId": 5
