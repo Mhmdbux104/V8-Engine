@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d6b12ce_807b86b9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-07-07T16:46:15Z",
+      "side": 1,
+      "message": "nit: keep commit messages short so that git log is easy to read -  you can add more detail in the rest of the message",
+      "range": {
+        "startLine": 7,
+        "startChar": 9,
+        "endLine": 7,
+        "endChar": 114
+      },
+      "revId": "413e70602835429407a73c35937b5b9de490040b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07d88ced_172abfe0",
+        "filename": "src/maglev/maglev-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-07-07T16:46:15Z",
+      "side": 1,
+      "message": "you\u0027re assigning it lazily now.",
+      "range": {
+        "startLine": 82,
+        "startChar": 27,
+        "endLine": 82,
+        "endChar": 61
+      },
+      "revId": "413e70602835429407a73c35937b5b9de490040b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f998140b_982ac3f0",
+        "filename": "src/maglev/maglev-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-07-07T16:46:15Z",
+      "side": 1,
+      "message": "how about keeping the scope, adding a setter for it, and simply unconditionally unsetting the current labeller when it closes?",
+      "range": {
+        "startLine": 302,
+        "startChar": 46,
+        "endLine": 302,
+        "endChar": 71
+      },
+      "revId": "413e70602835429407a73c35937b5b9de490040b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93751954_f279e538",
+        "filename": "src/maglev/maglev-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-07-07T16:46:15Z",
+      "side": 1,
+      "message": "why create a graph labeller here? If we didn\u0027t have one during graph building, it won\u0027t have any labels",
+      "range": {
+        "startLine": 316,
+        "startChar": 0,
+        "endLine": 318,
+        "endChar": 5
+      },
+      "revId": "413e70602835429407a73c35937b5b9de490040b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
