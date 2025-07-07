@@ -10,7 +10,6 @@
 #include <type_traits>
 #include <unordered_map>
 
-#include "maglev-graph-labeller.h"
 #include "src/base/iterator.h"
 #include "src/base/logging.h"
 #include "src/base/threaded-list.h"
@@ -313,11 +312,10 @@ std::pair<MaybeHandle<Code>, BailoutReason> MaglevCompiler::GenerateCode(
       compilation_info->code_generator();
   DCHECK_NOT_NULL(code_generator);
 
-  MaglevGraphLabellerScope current_thread_graph_labeller(
-      compilation_info->graph_labeller());
-
   Handle<Code> code;
   {
+    MaglevGraphLabellerScope current_thread_graph_labeller(
+        compilation_info->graph_labeller());
     TRACE_EVENT0(TRACE_DISABLED_BY_DEFAULT("v8.compile"),
                  "V8.Maglev.CodeGeneration");
     if (compilation_info->is_detached() ||
