@@ -372,8 +372,8 @@ Reduction JSNativeContextSpecialization::ReduceJSAdd(Node* node) {
   std::optional<size_t> rhs_len = GetMaxStringLength(broker(), rhs);
   if (!lhs_len || !rhs_len) return NoChange();
 
-  // Fold if at least one of the parameters is a string constant and the
-  // addition won't throw due to too long result.
+  // Fold if at least one of the parameters is a string constant. (Too long
+  // result will be checked later.)
   if (*lhs_len + *rhs_len <= String::kMaxLength &&
       (IsStringConstant(broker(), lhs) || IsStringConstant(broker(), rhs))) {
     // We need canonical handles for {left} and {right}, in order to be able to
@@ -408,14 +408,15 @@ Reduction JSNativeContextSpecialization::ReduceJSAdd(Node* node) {
       }
     }
 
-    Handle<String> concatenated =
-        utils::ConcatenateStrings(left, right, broker());
-    created_strings_.insert(concatenated);
-    Node* reduced = graph()->NewNode(common()->HeapConstant(
-        broker()->CanonicalPersistentHandle(concatenated)));
-
-    ReplaceWithValue(node, reduced);
-    return Replace(reduced);
+    Handle<String> concatenated;
+    if (utils::ConcatenateStrings(left, right, broker())
+            .ToHandle(&concatenated)) {
+      created_strings_.insert(concatenated);
+      Node* reduced = graph()->NewNode(common()->HeapConstant(
+          broker()->CanonicalPersistentHandle(concatenated)));
+      ReplaceWithValue(node, reduced);
+      return Replace(reduced);
+    }
   }
 
   return NoChange();
