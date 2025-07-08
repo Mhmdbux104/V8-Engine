@@ -379,6 +379,30 @@
       },
       "revId": "413e70602835429407a73c35937b5b9de490040b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74987e50_0b6c9d4c",
+        "filename": "src/maglev/maglev-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-07-08T10:49:17Z",
+      "side": 1,
+      "message": "As discussed offline, looks like the previous crash was because of removing the scope, an early return meant that the current labeller was not getting cleared.",
+      "parentUuid": "4e773201_8feb9659",
+      "range": {
+        "startLine": 316,
+        "startChar": 0,
+        "endLine": 318,
+        "endChar": 5
+      },
+      "revId": "413e70602835429407a73c35937b5b9de490040b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
