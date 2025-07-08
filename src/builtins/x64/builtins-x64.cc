@@ -750,13 +750,21 @@ static void CheckSharedFunctionInfoBytecodeOrBaseline(MacroAssembler* masm,
   }
 
 #if V8_STATIC_ROOTS_BOOL
-  // Scratch1 already contains the compressed map.
+  // Scratch already contains the compressed map.
+  __ CompareInstanceTypeWithUniqueCompressedMap(scratch, BYTECODE_ARRAY_TYPE);
+#else
+  // Scratch1 already contains the instance type.
+  __ CmpInstanceType(scratch, BYTECODE_ARRAY_TYPE);
+#endif  // V8_STATIC_ROOTS_BOOL
+  __ j(equal, is_bytecode, Label::kNear);
+
+#if V8_STATIC_ROOTS_BOOL
   __ CompareInstanceTypeWithUniqueCompressedMap(scratch, INTERPRETER_DATA_TYPE);
 #else
   // Scratch1 already contains the instance type.
   __ CmpInstanceType(scratch, INTERPRETER_DATA_TYPE);
 #endif  // V8_STATIC_ROOTS_BOOL
-  __ j(not_equal, is_bytecode, Label::kNear);
+  __ SbxCheck(equal, AbortReason::kUnexpectedInstanceType);
 }
 
 static void GetSharedFunctionInfoBytecodeOrBaseline(
@@ -5202,7 +5210,7 @@ void Builtins::Generate_InterpreterOnStackReplacement_ToBaseline(
       code_obj,
       FieldOperand(shared_function_info,
                    SharedFunctionInfo::kTrustedFunctionDataOffset),
-      kUnknownIndirectPointerTag, kScratchRegister);
+      kCodeIndirectPointerTag, kScratchRegister);
 
   // For OSR entry it is safe to assume we always have baseline code.
   if (v8_flags.debug_code) {
