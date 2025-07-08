@@ -3683,6 +3683,7 @@ class Float64Negate : public FixedInputValueNodeT<1, Float64Negate> {
   V(MathLog10, log10, Log10)   \
   V(MathLog2, log2, Log2)      \
   V(MathSin, sin, Sin)         \
+  V(MathSqrt, sqrt, Sqrt)      \
   V(MathSinh, sinh, Sinh)      \
   V(MathTan, tan, Tan)         \
   V(MathTanh, tanh, Tanh)
