@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "897d915c_42213ef0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-07-08T22:18:18Z",
+      "side": 1,
+      "message": "These test will be used to measure the performance improvement of for-of loops on ArrayIterators. PTAL. Thanks!",
+      "revId": "98714eaaedd51e40cccc4815cf12b2b035f29deb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
