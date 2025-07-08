@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e1ea29e_b9eeb75d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2025-07-08T13:02:44Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "7a4d2ca5b8b8ed3e62ef9686b4ad8a14f86a3488",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "574cef8f_d9aff927",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 7306,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2025-07-08T13:02:44Z",
+      "side": 1,
+      "message": "Nit: move this to NotifyBackgrounded()?",
+      "range": {
+        "startLine": 7305,
+        "startChar": 4,
+        "endLine": 7306,
+        "endChar": 17
+      },
+      "revId": "7a4d2ca5b8b8ed3e62ef9686b4ad8a14f86a3488",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
