@@ -16,6 +16,29 @@
       "message": "I know you said it doesn\u0027t matter when building inside Chromium - but what about Chromium-external builds (e.g. d8)? Unless you have malloc interception set up there as well? (I\u0027m not sure the implementation of `MallocUsableSize()` implies as such...)",
       "revId": "5061560fc8a956aa2f77f615f91c8e117ee15942",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3cf12614_3486b69e",
+        "filename": "src/base/platform/memory.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-07-08T11:08:34Z",
+      "side": 1,
+      "message": "The man page doesn\u0027t really apply when we build with PA as we know that this works there.\n\nI do get the sentiment though that for glibc we should do this.\n\nI think we can just use PA build flag to get this.\n\nOtherwise, I am worried about performance regressions. E.g., I see that it\u0027s used for allocating zone memory for which we had a project to create a V8-specific allocator to avoid using PA because it was deemed too slow.",
+      "range": {
+        "startLine": 121,
+        "startChar": 8,
+        "endLine": 121,
+        "endChar": 9
+      },
+      "revId": "5061560fc8a956aa2f77f615f91c8e117ee15942",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
