@@ -7302,7 +7302,9 @@ void Isolate::SetPriority(v8::Isolate::Priority priority) {
   priority_ = priority;
   heap()->tracer()->UpdateCurrentEventPriority(priority_);
   if (priority_ == v8::Isolate::Priority::kBestEffort) {
-    heap()->ActivateMemoryReducerIfNeeded();
+    // TODO(thiabaud): Integrate this properly with MemoryReducer if we decide
+    // to launch.
+    heap()->NotifyBackgrounded();
   }
 }
 
