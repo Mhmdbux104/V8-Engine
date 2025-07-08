@@ -16,6 +16,29 @@
       "message": "ptal",
       "revId": "d3a427975c48d57f98064d24072e4b40db57dcb8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb25da9c_48807138",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 3377,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2025-07-08T14:25:41Z",
+      "side": 1,
+      "message": "Maybe add a `prof_` prefix?\n```suggestion\nDEFINE_BOOL(prof_include_idle, false, \"Include idle samples in the profile\")\n```",
+      "range": {
+        "startLine": 3377,
+        "startChar": 0,
+        "endLine": 3377,
+        "endChar": 71
+      },
+      "revId": "d3a427975c48d57f98064d24072e4b40db57dcb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
