@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb34ef1a_f350da90",
+        "filename": "test/unittests/wasm/wasm-disassembler-unittest-shared-everything.wasm.inc",
+        "patchSetId": 5
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-07-08T12:10:03Z",
+      "side": 1,
+      "message": "Ah, maybe a nit, but could you try removing this and then applying the change from the comment below? Hopefully that just works?",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 0
+      },
+      "revId": "9e16f764928f3e71c078f18a816d645436cd0625",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a8d57cc_0833a633",
+        "filename": "test/unittests/wasm/wasm-disassembler-unittest-shared-everything.wat.inc",
+        "patchSetId": 5
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-07-08T12:10:03Z",
+      "side": 1,
+      "message": "```suggestion\n  (func $main (;0;) (result i32)\n```",
+      "revId": "9e16f764928f3e71c078f18a816d645436cd0625",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
