@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18ca5903_f8cb522c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-07-08T11:55:15Z",
+      "side": 1,
+      "message": "I have created a tracking bug for the libfuzzer work (the second id is the tracking bug for shared-everything-threads support in V8):\n\n```suggestion\nBug: 430238864, 42204563\nChange-Id: Ie2d1e6efcd8af9c0d732354e9dd46677d2e73f18\n```",
+      "revId": "bdb465729636c1220a519ab3458cf6e7cb4c47a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23eb3cfd_846bfaf8",
+        "filename": "test/unittests/wasm/wasm-disassembler-unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-07-08T11:55:15Z",
+      "side": 1,
+      "message": "Please add a\n```suggestion\nTEST_F(WasmDisassemblerTest, SharedEverything) {\n  // TODO(42204563): Add tests for other shared-everything instructions.\n```",
+      "revId": "bdb465729636c1220a519ab3458cf6e7cb4c47a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
