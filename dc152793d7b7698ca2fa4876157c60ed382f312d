@@ -33,6 +33,24 @@
       "message": "LGTM, sorry for the late review!",
       "revId": "dc152793d7b7698ca2fa4876157c60ed382f312d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c7a6e95_e1afaedd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4022376
+      },
+      "writtenOn": "2025-07-08T11:01:01Z",
+      "side": 1,
+      "message": "No worries. Thank you!",
+      "parentUuid": "7989fb75_172830a9",
+      "revId": "dc152793d7b7698ca2fa4876157c60ed382f312d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
