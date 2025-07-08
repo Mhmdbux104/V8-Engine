@@ -719,29 +719,36 @@ void CrashFilter(int signal, siginfo_t* info, void* context) {
 #endif  // V8_HOST_ARCH_X64
 }
 
+#if defined(V8_USE_ADDRESS_SANITIZER) || defined(V8_USE_MEMORY_SANITIZER) || \
+    defined(V8_USE_UNDEFINED_BEHAVIOR_SANITIZER)
+void SanitizerFaultHandler() {
 #ifdef V8_USE_ADDRESS_SANITIZER
-void AsanFaultHandler() {
-  Address faultaddr = reinterpret_cast<Address>(__asan_get_report_address());
+  if (__asan_report_present()) {
+    Address faultaddr = reinterpret_cast<Address>(__asan_get_report_address());
 
-  if (faultaddr == kNullAddress) {
-    FilterCrash(
-        "Caught ASan fault without a fault address. Ignoring it as we cannot "
-        "check if it is a sandbox violation. Exiting process...\n");
+    if (faultaddr == kNullAddress) {
+      FilterCrash(
+          "Caught ASan fault without a fault address. Ignoring it as we cannot "
+          "check if it is a sandbox violation. Exiting process...\n");
+    }
+
+    if (Sandbox::current()->Contains(faultaddr)) {
+      FilterCrash(
+          "Caught harmless ASan fault (inside sandbox address space). Exiting "
+          "process...\n");
+    }
   }
+#endif  // V8_USE_ADDRESS_SANITIZER
 
-  if (Sandbox::current()->Contains(faultaddr)) {
-    FilterCrash(
-        "Caught harmless ASan fault (inside sandbox address space). Exiting "
-        "process...\n");
-  }
-
-  // Asan may report the failure via abort(), so we should also restore the
-  // original signal handlers here.
+  // Sanitizers may report the failure via abort(), so we should also restore
+  // the original signal handlers here.
   UninstallCrashFilter();
 
+  // In case of a sanitizer issue we opt for conservatively reporting a sandbox
+  // violation that needs to be investigated.
   PrintToStderr("\n## V8 sandbox violation detected!\n\n");
 }
-#endif  // V8_USE_ADDRESS_SANITIZER
+#endif
 
 void InstallCrashFilter() {
   // Register an alternate stack for signal delivery so that signal handlers
@@ -765,12 +772,14 @@ void InstallCrashFilter() {
   success &= (sigaction(SIGSEGV, &action, &g_old_sigsegv_handler) == 0);
   CHECK(success);
 
-#if defined(V8_USE_ADDRESS_SANITIZER)
-  __sanitizer_set_death_callback(&AsanFaultHandler);
-#elif defined(V8_USE_MEMORY_SANITIZER) || \
+#if defined(V8_USE_ADDRESS_SANITIZER) || defined(V8_USE_MEMORY_SANITIZER) || \
     defined(V8_USE_UNDEFINED_BEHAVIOR_SANITIZER)
-  // TODO(saelo): can we also test for the other sanitizers here somehow?
-  FATAL("The sandbox crash filter currently only supports AddressSanitizer");
+  // We install sanitizer specific crash handlers. These can only check for
+  // in-sandbox crashes on certain configurations.
+  //
+  // The crash handler also resets the signal handler as sanitizer may use
+  // `abort()` via `abort_on_error=1` option to signal problems.
+  __sanitizer_set_death_callback(&SanitizerFaultHandler);
 #endif
 }
 
