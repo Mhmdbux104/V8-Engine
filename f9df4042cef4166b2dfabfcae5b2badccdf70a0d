@@ -22,6 +22,30 @@
       },
       "revId": "f9df4042cef4166b2dfabfcae5b2badccdf70a0d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9fe8e8a5_fa8f158a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 4197404
+      },
+      "writtenOn": "2025-07-08T11:03:29Z",
+      "side": 1,
+      "message": "in `MaglevCompiler::Compile`:\n\nIt has been lowered to the scope inside the brackets (because nested scope in b/429645383 repro)",
+      "parentUuid": "2f13a9eb_78fce3e6",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 56
+      },
+      "revId": "f9df4042cef4166b2dfabfcae5b2badccdf70a0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
