@@ -487,6 +487,10 @@ uint32_t fp64_raw_bits_to_fp16_raw_bits_for_32bit_arch(uint32_t hi,
   return DoubleToFloat16(std::bit_cast<double, uint64_t>(input));
 }
 
+long double sqrt_impl(long double x) { return sqrt(x); }
+
+FUNCTION_REFERENCE(ieee754_sqrt_function, sqrt_impl)
+
 // Since floating point parameters and return value are not supported
 // for C-linkage functions on 32bit architectures, we should use raw bits.
 uint32_t fp16_raw_bits_ieee_to_fp32_raw_bits(uint32_t input) {
