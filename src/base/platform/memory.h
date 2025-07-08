@@ -113,9 +113,12 @@ inline void AlignedFree(void* ptr) {
 
 #if V8_HAS_MALLOC_USABLE_SIZE
 
-// Note that the use of additional bytes that deviate from the original
-// `Malloc()` request returned by `MallocUsableSize()` is not UBSan-safe. Use
-// `AllocateAtLeast()` for a safe version.
+// This function returns an FYI-only, diagnostic value that should not
+// be used to actually write more than what was `malloc()`d, which is
+// undefined behavior.
+//
+// See also:
+// https://man7.org/linux/man-pages/man3/malloc_usable_size.3.html
 inline size_t MallocUsableSize(void* ptr) {
 #if V8_OS_WIN
   // |_msize| cannot handle a null pointer.
@@ -148,17 +151,11 @@ V8_NODISCARD AllocationResult<T*> AllocateAtLeast(size_t n) {
   return {memory, min_wanted_size};
 #else  // V8_HAS_MALLOC_USABLE_SIZE
   const size_t usable_size = MallocUsableSize(memory);
-#if V8_USE_UNDEFINED_BEHAVIOR_SANITIZER
   if (memory == nullptr)
     return {nullptr, 0};
-  // UBSan (specifically, -fsanitize=bounds) assumes that any access outside
-  // of the requested size for malloc is UB and will trap in ud2 instructions.
-  // This can be worked around by using `Realloc()` on the specific memory
-  // region.
   if (usable_size != min_wanted_size) {
     memory = static_cast<T*>(Realloc(memory, usable_size));
   }
-#endif  // V8_USE_UNDEFINED_BEHAVIOR_SANITIZER
   return {memory, usable_size};
 #endif  // V8_HAS_MALLOC_USABLE_SIZE
 }
