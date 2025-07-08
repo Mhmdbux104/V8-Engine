@@ -180,7 +180,7 @@ DISABLE_ASAN void TickSample::Init(Isolate* v8_isolate,
     return;
   }
 
-  if (state != StateTag::EXTERNAL) {
+  if (!IsExternal(state)) {
     state = info.vm_state;
   }
   pc = regs.pc;

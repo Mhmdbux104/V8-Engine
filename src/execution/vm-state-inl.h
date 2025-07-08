@@ -39,6 +39,8 @@ inline const char* StateToString(StateTag state) {
       return "ATOMICS_WAIT";
     case IDLE:
       return "IDLE";
+    case IDLE_EXTERNAL:
+      return "IDLE_EXTERNAL";
     case LOGGING:
       return "LOGGING";
   }
