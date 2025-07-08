@@ -721,18 +721,21 @@ void CrashFilter(int signal, siginfo_t* info, void* context) {
 
 #ifdef V8_USE_ADDRESS_SANITIZER
 void AsanFaultHandler() {
-  Address faultaddr = reinterpret_cast<Address>(__asan_get_report_address());
+  // Only treat asan reports here as there could be other reasons for a fault.
+  if (__asan_report_present()) {
+    Address faultaddr = reinterpret_cast<Address>(__asan_get_report_address());
 
-  if (faultaddr == kNullAddress) {
-    FilterCrash(
-        "Caught ASan fault without a fault address. Ignoring it as we cannot "
-        "check if it is a sandbox violation. Exiting process...\n");
-  }
+    if (faultaddr == kNullAddress) {
+      FilterCrash(
+          "Caught ASan fault without a fault address. Ignoring it as we cannot "
+          "check if it is a sandbox violation. Exiting process...\n");
+    }
 
-  if (Sandbox::current()->Contains(faultaddr)) {
-    FilterCrash(
-        "Caught harmless ASan fault (inside sandbox address space). Exiting "
-        "process...\n");
+    if (Sandbox::current()->Contains(faultaddr)) {
+      FilterCrash(
+          "Caught harmless ASan fault (inside sandbox address space). Exiting "
+          "process...\n");
+    }
   }
 
   // Asan may report the failure via abort(), so we should also restore the
@@ -743,7 +746,20 @@ void AsanFaultHandler() {
 }
 #endif  // V8_USE_ADDRESS_SANITIZER
 
-void InstallCrashFilter() {
+bool TryInstallCrashFilter() {
+#if !defined(V8_USE_ADDRESS_SANITIZER) && \
+    (defined(V8_USE_MEMORY_SANITIZER) ||  \
+     defined(V8_USE_UNDEFINED_BEHAVIOR_SANITIZER))
+  // Sanitzers use `abort()` to signal errors when `abort_on_error=1` in e.g.
+  // ASAN_OPTIONS which would be ignored by the the regular sandbox testing mode
+  // handle. With ASAN enabled we have another handler that can help us catch a
+  // sandbox violation , see `AsanFaultHandler()`.
+  fprintf(
+      stderr,
+      "Not installing signal handlers due to conflicting sanitizer support.\n");
+  return false;
+#endif
+
   // Register an alternate stack for signal delivery so that signal handlers
   // can run properly even if for example the stack pointer has been corrupted
   // or the stack has overflowed.
@@ -767,11 +783,8 @@ void InstallCrashFilter() {
 
 #if defined(V8_USE_ADDRESS_SANITIZER)
   __sanitizer_set_death_callback(&AsanFaultHandler);
-#elif defined(V8_USE_MEMORY_SANITIZER) || \
-    defined(V8_USE_UNDEFINED_BEHAVIOR_SANITIZER)
-  // TODO(saelo): can we also test for the other sanitizers here somehow?
-  FATAL("The sandbox crash filter currently only supports AddressSanitizer");
 #endif
+  return true;
 }
 
 #endif  // V8_OS_LINUX
@@ -784,12 +797,17 @@ void SandboxTesting::Enable(Mode mode) {
 
   mode_ = mode;
 
-  fprintf(stderr,
-          "Sandbox testing mode is enabled. Only sandbox violations will be "
-          "reported, all other crashes will be ignored.\n");
-
 #ifdef V8_OS_LINUX
-  InstallCrashFilter();
+  if (TryInstallCrashFilter()) {
+    mode_ = mode;
+    fprintf(stderr,
+            "Sandbox testing mode is enabled. Only sandbox violations will be "
+            "reported, all other crashes will be ignored.\n");
+  } else {
+    fprintf(stderr,
+            "Sandbox testing mode is disabled due to conflicting "
+            "configurations.\n");
+  }
 #else
   FATAL("The sandbox crash filter is currently only available on Linux");
 #endif  // V8_OS_LINUX
