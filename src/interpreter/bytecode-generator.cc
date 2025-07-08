@@ -3150,13 +3150,49 @@ void BytecodeGenerator::VisitForOfStatement(ForOfStatement* stmt) {
     VisitForAccumulatorValue(stmt->subject());
   }
 
+  /////////////// You need to change the existing code to this format
+
+  // // The loop
+  // {
+  //   LoopBuilder loop_builder(builder(), block_coverage_builder_, stmt,
+  //                            feedback_spec());
+  //   LoopScope loop_scope(this, &loop_builder);
+  //   HoleCheckElisionScope elider(this);
+  //   builder()->SetExpressionAsStatementPosition(stmt->each(),
+  //                                               /*is_breakable= */ false);
+
+  //   builder()->ForOfNext(
+  //       ...);  // Do we need ForOfNext AND ForOfPrepare or one of them is
+  //              // enough? I think ForOfNext is enough.
+  //   loop_builder.ContinueIfUndefined();
+
+  //   {
+  //     EffectResultScope scope(this);
+
+  //     builder()->SetExpressionAsStatementPosition(stmt->each());
+  //     AssignmentLhsData lhs_data = PrepareAssignmentLhs(
+  //         stmt->each(), AccumulatorPreservingMode::kPreserve);
+  //     builder()->SetExpressionPosition(stmt->each());
+  //     BuildAssignment(lhs_data, Token::kAssign, LookupHoistingMode::kNormal);
+  //   }
+
+  //   {
+  //     VisitIterationBody(stmt, &loop_builder);
+  //     builder()->ForOfStep(index);  // incrementing index
+  //   }
+  // }
+  ///////////////
+
   // Store the iterator in a dedicated register so that it can be closed on
   // exit, and the 'done' value in a dedicated register so that it can be
   // changed and accessed independently of the iteration result.
+  // This is equivalent to ForOfPrepare
   IteratorRecord iterator = BuildGetIteratorRecord(stmt->type());
   Register done = register_allocator()->NewRegister();
   builder()->LoadFalse();
   builder()->StoreAccumulatorInRegister(done);
+
+  BytecodeLabel not_js_array_iterator_path, visit_body;
 
   BuildTryFinally(
       // Try block.
@@ -3172,39 +3208,30 @@ void BytecodeGenerator::VisitForOfStatement(ForOfStatement* stmt) {
 
         {
           RegisterAllocationScope allocation_scope(this);
-          Register next_result = register_allocator()->NewRegister();
+          Register value = register_allocator()->NewRegister();
+          Register index_or_done = register_allocator()->NewRegister();
 
-          // Call the iterator's .next() method. Break from the loop if the
-          // `done` property is truthy, otherwise load the value from the
-          // iterator result and append the argument.
           builder()->SetExpressionAsStatementPosition(stmt->each(),
                                                       /* is_breakable */ false);
-          BuildIteratorNext(iterator, next_result);
-          builder()->LoadNamedProperty(
-              next_result, ast_string_constants()->done_string(),
-              feedback_index(feedback_spec()->AddLoadICSlot()));
-          loop_builder.BreakIfTrue(ToBooleanMode::kConvertToBoolean);
 
-          builder()
-              // value = value.value
-              ->LoadNamedProperty(
-                  next_result, ast_string_constants()->value_string(),
-                  feedback_index(feedback_spec()->AddLoadICSlot()));
-          // done = false, before the assignment to each happens, so that done
-          // is false if the assignment throws.
-          builder()
-              ->StoreAccumulatorInRegister(next_result)
-              .LoadFalse()
-              .StoreAccumulatorInRegister(done);
+          // In case of ArrayIterator: value and index, In other cases: value
+          // and done
+          // check done or index and jump to exit if needed
+          builder()->ForOfNext(iterator.object(), iterator.next(), value,
+                               index_or_done);
+          /// check how to use this loop breaker
+          // loop_builder.BreakIfTrue(ToBooleanMode::kConvertToBoolean);
 
           // Assign to the 'each' target.
           builder()->SetExpressionAsStatementPosition(stmt->each());
           AssignmentLhsData lhs_data = PrepareAssignmentLhs(stmt->each());
-          builder()->LoadAccumulatorWithRegister(next_result);
+          builder()->LoadAccumulatorWithRegister(value);
           BuildAssignment(lhs_data, Token::kAssign,
                           LookupHoistingMode::kNormal);
-        }
 
+          // ForOfStep should be called here
+        }
+        builder()->Bind(&visit_body);
         VisitIterationBody(stmt, &loop_builder);
       },
       // Finally block.
