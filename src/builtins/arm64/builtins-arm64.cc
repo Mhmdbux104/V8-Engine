@@ -416,12 +416,20 @@ static void CheckSharedFunctionInfoBytecodeOrBaseline(MacroAssembler* masm,
 #if V8_STATIC_ROOTS_BOOL
   // scratch already contains the compressed map.
   __ CompareInstanceTypeWithUniqueCompressedMap(scratch, Register::no_reg(),
-                                                INTERPRETER_DATA_TYPE);
+                                                BYTECODE_ARRAY_TYPE);
 #else
   // scratch already contains the instance type.
+  __ Cmp(scratch, BYTECODE_ARRAY_TYPE);
+#endif  // V8_STATIC_ROOTS_BOOL
+  __ B(eq, is_bytecode);
+
+#if V8_STATIC_ROOTS_BOOL
+  __ CompareInstanceTypeWithUniqueCompressedMap(scratch, Register::no_reg(),
+                                                INTERPRETER_DATA_TYPE);
+#else
   __ Cmp(scratch, INTERPRETER_DATA_TYPE);
 #endif  // V8_STATIC_ROOTS_BOOL
-  __ B(ne, is_bytecode);
+  __ SbxCheck(eq, AbortReason::kUnexpectedInstanceType);
 }
 
 // TODO(v8:11429): Add a path for "not_compiled" and unify the two uses under
@@ -5454,7 +5462,7 @@ void Builtins::Generate_InterpreterOnStackReplacement_ToBaseline(
   __ LoadTrustedPointerField(
       code_obj,
       FieldMemOperand(code_obj, SharedFunctionInfo::kTrustedFunctionDataOffset),
-      kUnknownIndirectPointerTag);
+      kCodeIndirectPointerTag);
 
   // For OSR entry it is safe to assume we always have baseline code.
   if (v8_flags.debug_code) {
