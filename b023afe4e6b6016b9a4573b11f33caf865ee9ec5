@@ -16,6 +16,46 @@
       "message": "PTAL!",
       "revId": "b023afe4e6b6016b9a4573b11f33caf865ee9ec5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e43f2f7b_e4d5daeb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-07-08T19:20:24Z",
+      "side": 1,
+      "message": "lgtm %",
+      "revId": "b023afe4e6b6016b9a4573b11f33caf865ee9ec5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6d1c8a8_a1bcb7e7",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 8066,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-07-08T19:20:24Z",
+      "side": 1,
+      "message": "Should you also check the kHoleyFloat representation?",
+      "range": {
+        "startLine": 8066,
+        "startChar": 66,
+        "endLine": 8066,
+        "endChar": 74
+      },
+      "revId": "b023afe4e6b6016b9a4573b11f33caf865ee9ec5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
