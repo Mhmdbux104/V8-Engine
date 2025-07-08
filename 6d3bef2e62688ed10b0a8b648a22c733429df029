@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "054b76aa_3c15ecca",
+        "filename": "src/heap/gc-tracer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 855,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-07-08T11:17:31Z",
+      "side": 1,
+      "message": "Note that this is the first value with whitespace. So finding all name-value pairs is now a bit tricker than just `line.split(\" \")`.",
+      "revId": "6d3bef2e62688ed10b0a8b648a22c733429df029",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
