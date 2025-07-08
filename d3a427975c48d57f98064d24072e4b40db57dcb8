@@ -39,6 +39,30 @@
       },
       "revId": "d3a427975c48d57f98064d24072e4b40db57dcb8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc2950de_ea65a12a",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 3377,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2025-07-08T14:32:16Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "fb25da9c_48807138",
+      "range": {
+        "startLine": 3377,
+        "startChar": 0,
+        "endLine": 3377,
+        "endChar": 71
+      },
+      "revId": "d3a427975c48d57f98064d24072e4b40db57dcb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
