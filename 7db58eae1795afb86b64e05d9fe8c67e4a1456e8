@@ -16,6 +16,24 @@
       "message": "Why isn\u0027t sandbox_ released for the process-wide IsolateGroup?",
       "revId": "7db58eae1795afb86b64e05d9fe8c67e4a1456e8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6db28d92_f7c99bf8",
+        "filename": "src/init/isolate-group.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 3945697
+      },
+      "writtenOn": "2025-07-08T14:09:18Z",
+      "side": 1,
+      "message": "From what I recall, the process-wide IsolateGroup uses a statically allocated \"default\" sandbox, which will automatically get released at process exit.\n\nFrom `sandbox.cc`:\n\n```cpp\nvoid Sandbox::InitializeDefaultOncePerProcess(v8::VirtualAddressSpace* vas) {\n   static base::LeakyObject\u003cSandbox\u003e default_sandbox;\n   default_sandbox_ \u003d default_sandbox.get();\n #ifdef V8_COMPRESS_POINTERS_IN_MULTIPLE_CAGES\n   set_current(default_sandbox_);\n #endif\n   default_sandbox_-\u003eInitialize(vas);\n}\n```",
+      "parentUuid": "36308276_cdec3e19",
+      "revId": "7db58eae1795afb86b64e05d9fe8c67e4a1456e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
