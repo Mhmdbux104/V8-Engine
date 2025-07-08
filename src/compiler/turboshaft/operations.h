@@ -5003,6 +5003,7 @@ struct ConvertJSPrimitiveToUntaggedOp
 #ifdef V8_ENABLE_EXPERIMENTAL_UNDEFINED_DOUBLE
     kHoleyFloat64,
 #endif  // V8_ENABLE_EXPERIMENTAL_UNDEFINED_DOUBLE
+    kArrayIndex,
   };
   enum class InputAssumptions : uint8_t {
     kBoolean,
@@ -5032,6 +5033,9 @@ struct ConvertJSPrimitiveToUntaggedOp
       case UntaggedKind::kHoleyFloat64:
 #endif  // V8_ENABLE_EXPERIMENTAL_UNDEFINED_DOUBLE
         return RepVector<RegisterRepresentation::Float64()>();
+      case UntaggedKind::kArrayIndex:
+        return Is64() ? RepVector<RegisterRepresentation::Word64()>()
+                      : RepVector<RegisterRepresentation::Word32()>();
     }
   }
 

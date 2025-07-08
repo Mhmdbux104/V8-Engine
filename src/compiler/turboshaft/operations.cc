@@ -1343,6 +1343,8 @@ std::ostream& operator<<(std::ostream& os,
     case ConvertJSPrimitiveToUntaggedOp::UntaggedKind::kHoleyFloat64:
       return os << "HoleyFloat64";
 #endif  // V8_ENABLE_EXPERIMENTAL_UNDEFINED_DOUBLE
+    case ConvertJSPrimitiveToUntaggedOp::UntaggedKind::kArrayIndex:
+      return os << "ArrayIndex";
   }
 }
 
