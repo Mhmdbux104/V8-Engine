@@ -729,11 +729,21 @@ static void AssertCodeIsBaseline(MacroAssembler* masm, Register code,
   return AssertCodeIsBaselineAllowClobber(masm, code, scratch);
 }
 
-static void CheckSharedFunctionInfoBytecodeOrBaseline(MacroAssembler* masm,
-                                                      Register data,
-                                                      Register scratch,
-                                                      Label* is_baseline,
-                                                      Label* is_bytecode) {
+static void GetSharedFunctionInfoBytecodeOrBaseline(
+    MacroAssembler* masm, Register sfi, Register bytecode, Register scratch1,
+    Label* is_baseline, Label* is_unavailable) {
+  ASM_CODE_COMMENT(masm);
+  Label done;
+
+  Register data = bytecode;
+  __ LoadTrustedPointerField(
+      data, FieldOperand(sfi, SharedFunctionInfo::kTrustedFunctionDataOffset),
+      kUnknownIndirectPointerTag, scratch1);
+
+  if (V8_JITLESS_BOOL) {
+    __ IsObjectType(data, INTERPRETER_DATA_TYPE, scratch1);
+    __ j(not_equal, &done, Label::kNear);
+  } else {
 #if V8_STATIC_ROOTS_BOOL
   __ IsObjectTypeFast(data, CODE_TYPE, scratch);
 #else
@@ -757,25 +767,6 @@ static void CheckSharedFunctionInfoBytecodeOrBaseline(MacroAssembler* masm,
   __ CmpInstanceType(scratch, INTERPRETER_DATA_TYPE);
 #endif  // V8_STATIC_ROOTS_BOOL
   __ j(not_equal, is_bytecode, Label::kNear);
-}
-
-static void GetSharedFunctionInfoBytecodeOrBaseline(
-    MacroAssembler* masm, Register sfi, Register bytecode, Register scratch1,
-    Label* is_baseline, Label* is_unavailable) {
-  ASM_CODE_COMMENT(masm);
-  Label done;
-
-  Register data = bytecode;
-  __ LoadTrustedPointerField(
-      data, FieldOperand(sfi, SharedFunctionInfo::kTrustedFunctionDataOffset),
-      kUnknownIndirectPointerTag, scratch1);
-
-  if (V8_JITLESS_BOOL) {
-    __ IsObjectType(data, INTERPRETER_DATA_TYPE, scratch1);
-    __ j(not_equal, &done, Label::kNear);
-  } else {
-    CheckSharedFunctionInfoBytecodeOrBaseline(masm, data, scratch1, is_baseline,
-                                              &done);
   }
 
   __ LoadProtectedPointerField(
@@ -5202,7 +5193,7 @@ void Builtins::Generate_InterpreterOnStackReplacement_ToBaseline(
       code_obj,
       FieldOperand(shared_function_info,
                    SharedFunctionInfo::kTrustedFunctionDataOffset),
-      kUnknownIndirectPointerTag, kScratchRegister);
+      kCodeIndirectPointerTag, kScratchRegister);
 
   // For OSR entry it is safe to assume we always have baseline code.
   if (v8_flags.debug_code) {
