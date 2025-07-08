@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9780953_52500680",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1606033
+      },
+      "writtenOn": "2025-07-08T09:33:25Z",
+      "side": 1,
+      "message": "The change is the same code as the first patchset here: https://chromium-review.googlesource.com/c/v8/v8/+/6663805/1\n\nThe final patchset that got merged introduced a perf regression, but this original should be an uplift. I measured uplifts from 0.1-0.5% in RegExp benches. \n\nI\u0027d like to have confirmation on the recovered perf, as I don\u0027t have access to that here.",
+      "revId": "0716cc4dd27b12bfeaa4ea8994c18008df24531c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
