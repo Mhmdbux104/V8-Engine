@@ -144,6 +144,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "07c8196b_6b7f5cb0",
+        "filename": "src/maglev/maglev-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-07-08T06:52:03Z",
+      "side": 1,
+      "message": "+1 to keep the scope.",
+      "parentUuid": "4e0ebb9a_d98e7e76",
+      "range": {
+        "startLine": 302,
+        "startChar": 46,
+        "endLine": 302,
+        "endChar": 71
+      },
+      "revId": "413e70602835429407a73c35937b5b9de490040b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "93751954_f279e538",
         "filename": "src/maglev/maglev-compiler.cc",
         "patchSetId": 5
