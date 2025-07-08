@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb2d7c60_36fcace4",
+        "filename": "test/unittests/wasm/wasm-disassembler-unittest-shared-everything.wasm.inc",
+        "patchSetId": 5
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 4208972
+      },
+      "writtenOn": "2025-07-08T12:40:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb34ef1a_f350da90",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 0
+      },
+      "revId": "9e16f764928f3e71c078f18a816d645436cd0625",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8a8d57cc_0833a633",
@@ -37,6 +61,24 @@
       "writtenOn": "2025-07-08T12:10:03Z",
       "side": 1,
       "message": "```suggestion\n  (func $main (;0;) (result i32)\n```",
+      "revId": "9e16f764928f3e71c078f18a816d645436cd0625",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa8c6d6c_5a3ff2ee",
+        "filename": "test/unittests/wasm/wasm-disassembler-unittest-shared-everything.wat.inc",
+        "patchSetId": 5
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 4208972
+      },
+      "writtenOn": "2025-07-08T12:40:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8a8d57cc_0833a633",
       "revId": "9e16f764928f3e71c078f18a816d645436cd0625",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
