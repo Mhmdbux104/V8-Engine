@@ -27,6 +27,8 @@ class MaglevInliner {
   compiler::JSHeapBroker* broker() const { return graph_->broker(); }
   Zone* zone() const { return graph_->zone(); }
 
+  void PrintCandidates();
+
   MaglevCallSiteInfo* ChooseNextCallSite();
   MaybeReduceResult BuildInlineFunction(MaglevCallSiteInfo* call_site);
 
