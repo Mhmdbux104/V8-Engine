@@ -46,6 +46,30 @@
       },
       "revId": "f9df4042cef4166b2dfabfcae5b2badccdf70a0d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c463b143_d357efab",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-07-08T11:04:38Z",
+      "side": 1,
+      "message": "ah yes, I see. Can you remind me where the nested scope was?",
+      "parentUuid": "9fe8e8a5_fa8f158a",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 56
+      },
+      "revId": "f9df4042cef4166b2dfabfcae5b2badccdf70a0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
