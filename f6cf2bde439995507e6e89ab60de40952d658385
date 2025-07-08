@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0d5563b_5175ab32",
+        "filename": "include/v8-unwinder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2025-07-08T12:01:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "297160de_3afc20bc",
+      "range": {
+        "startLine": 36,
+        "startChar": 5,
+        "endLine": 36,
+        "endChar": 13
+      },
+      "revId": "f6cf2bde439995507e6e89ab60de40952d658385",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "08143166_1d7ef284",
@@ -54,6 +78,30 @@
       "writtenOn": "2025-07-08T11:51:34Z",
       "side": 1,
       "message": "Is this comment useful here? I think the class comment is enough.",
+      "range": {
+        "startLine": 19,
+        "startChar": 3,
+        "endLine": 19,
+        "endChar": 10
+      },
+      "revId": "f6cf2bde439995507e6e89ab60de40952d658385",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ade399a_ea8ffb43",
+        "filename": "src/execution/vm-state-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2025-07-08T12:01:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "08143166_1d7ef284",
       "range": {
         "startLine": 19,
         "startChar": 3,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "adc79ce9_c7d3c571",
+        "filename": "src/execution/vm-state-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2025-07-08T12:01:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "51decac4_1498d037",
+      "range": {
+        "startLine": 22,
+        "startChar": 19,
+        "endLine": 22,
+        "endChar": 32
+      },
+      "revId": "f6cf2bde439995507e6e89ab60de40952d658385",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ba135002_0b356d03",
@@ -100,6 +172,30 @@
       "writtenOn": "2025-07-08T11:51:34Z",
       "side": 1,
       "message": "IsExternal()?",
+      "range": {
+        "startLine": 66,
+        "startChar": 31,
+        "endLine": 66,
+        "endChar": 42
+      },
+      "revId": "f6cf2bde439995507e6e89ab60de40952d658385",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3cf363c_c7e6e20a",
+        "filename": "src/profiler/symbolizer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2025-07-08T12:01:26Z",
+      "side": 1,
+      "message": "fixed already :)",
+      "parentUuid": "ba135002_0b356d03",
       "range": {
         "startLine": 66,
         "startChar": 31,
