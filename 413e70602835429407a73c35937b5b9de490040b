@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5d11336_36452e00",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 4197404
+      },
+      "writtenOn": "2025-07-08T09:06:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0d6b12ce_807b86b9",
+      "range": {
+        "startLine": 7,
+        "startChar": 9,
+        "endLine": 7,
+        "endChar": 114
+      },
+      "revId": "413e70602835429407a73c35937b5b9de490040b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "07d88ced_172abfe0",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-07-07T16:46:15Z",
       "side": 1,
       "message": "you\u0027re assigning it lazily now.",
+      "range": {
+        "startLine": 82,
+        "startChar": 27,
+        "endLine": 82,
+        "endChar": 61
+      },
+      "revId": "413e70602835429407a73c35937b5b9de490040b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ed9eb95_dec7feb7",
+        "filename": "src/maglev/maglev-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 4197404
+      },
+      "writtenOn": "2025-07-08T09:06:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "07d88ced_172abfe0",
       "range": {
         "startLine": 82,
         "startChar": 27,
@@ -156,6 +204,30 @@
       "side": 1,
       "message": "+1 to keep the scope.",
       "parentUuid": "4e0ebb9a_d98e7e76",
+      "range": {
+        "startLine": 302,
+        "startChar": 46,
+        "endLine": 302,
+        "endChar": 71
+      },
+      "revId": "413e70602835429407a73c35937b5b9de490040b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85a89b4e_abf27f08",
+        "filename": "src/maglev/maglev-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 4197404
+      },
+      "writtenOn": "2025-07-08T09:06:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "07c8196b_6b7f5cb0",
       "range": {
         "startLine": 302,
         "startChar": 46,
