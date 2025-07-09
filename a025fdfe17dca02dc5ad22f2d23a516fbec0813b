@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b43e1b8_1b86995a",
+        "filename": "DEPS",
+        "patchSetId": 13
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-07-09T13:38:48Z",
+      "side": 0,
+      "message": "Here the parens were placed wrongly. This condition evaluated to true on the mac host.",
+      "range": {
+        "startLine": 349,
+        "startChar": 57,
+        "endLine": 349,
+        "endChar": 85
+      },
+      "revId": "a025fdfe17dca02dc5ad22f2d23a516fbec0813b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eacac541_81cdef1a",
+        "filename": "DEPS",
+        "patchSetId": 13
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-07-09T13:38:48Z",
+      "side": 0,
+      "message": "Same here. The new conditions on the right are the same as in the chromium DEPS file. They don\u0027t make fully sense to me though... i.e. no checkout_windows? But well...",
+      "range": {
+        "startLine": 468,
+        "startChar": 22,
+        "endLine": 468,
+        "endChar": 92
+      },
+      "revId": "a025fdfe17dca02dc5ad22f2d23a516fbec0813b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

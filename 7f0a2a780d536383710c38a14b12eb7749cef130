@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d2e4e90_bde06a6e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-07-09T13:38:48Z",
+      "side": 1,
+      "message": "PTAL. I have a passing run now. I\u0027ve earlier still had failures without any changes. So I\u0027m worried that something\u0027s corrupt on some of the bots by now. Which I could solve by purging all the builder caches if it comes up again.",
+      "revId": "7f0a2a780d536383710c38a14b12eb7749cef130",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
