@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a351109_bf61b481",
+        "filename": "src/heap/gc-tracer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1275,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-07-09T14:44:13Z",
+      "side": 1,
+      "message": "I added the \"GC: \" here as a marker to grep for.",
+      "revId": "5d99899b8ce694c28f523ee1d0e693b39d0fd474",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
