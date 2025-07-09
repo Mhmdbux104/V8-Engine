@@ -5231,7 +5231,7 @@ ReduceResult MaglevGraphBuilder::BuildStoreMap(ValueNode* object,
   return ReduceResult::Done();
 }
 
-ValueNode* MaglevGraphBuilder::BuildExtendPropertiesBackingStore(
+ReduceResult MaglevGraphBuilder::BuildExtendPropertiesBackingStore(
     compiler::MapRef map, ValueNode* receiver, ValueNode* property_array) {
   int length = map.NextFreePropertyIndex() - map.GetInObjectProperties();
   // Under normal circumstances, NextFreePropertyIndex() will always be larger
@@ -5300,8 +5300,9 @@ MaybeReduceResult MaglevGraphBuilder::TryBuildStoreField(
     store_target =
         BuildLoadTaggedField(receiver, JSReceiver::kPropertiesOrHashOffset);
     if (original_map && original_map->UnusedPropertyFields() == 0) {
-      store_target = BuildExtendPropertiesBackingStore(*original_map, receiver,
-                                                       store_target);
+      GET_VALUE_OR_ABORT(store_target,
+                         BuildExtendPropertiesBackingStore(
+                             *original_map, receiver, store_target));
     }
   }
 
@@ -5916,7 +5917,7 @@ ReduceResult MaglevGraphBuilder::BuildLoadTypedArrayLength(
   return result;
 }
 
-ValueNode* MaglevGraphBuilder::BuildLoadTypedArrayElement(
+ReduceResult MaglevGraphBuilder::BuildLoadTypedArrayElement(
     ValueNode* object, ValueNode* index, ElementsKind elements_kind) {
 #define BUILD_AND_RETURN_LOAD_TYPED_ARRAY(Type)                     \
   return AddNewNode<Load##Type##TypedArrayElement>({object, index}, \
