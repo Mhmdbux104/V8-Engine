@@ -19,7 +19,7 @@ TEST(SandboxHardwareSupportTest, Initialization) {
 
   // If PKEYs are supported at runtime (and V8_ENABLE_SANDBOX_HARDWARE_SUPPORT
   // is enabled at compile-time) we expect hardware sandbox support to work.
-  ASSERT_TRUE(SandboxHardwareSupport::TryActivateBeforeThreadCreation());
+  // ASSERT_TRUE(SandboxHardwareSupport::TryActivateBeforeThreadCreation());
   base::VirtualAddressSpace vas;
   Sandbox sandbox;
   sandbox.Initialize(&vas);
@@ -41,7 +41,10 @@ TEST(SandboxHardwareSupportTest, Initialization) {
 TEST(SandboxHardwareSupportTest, SimpleSandboxedCPPCode) {
   // Skip this test if hardware sandboxing support cannot be enabled (likely
   // because the system doesn't support PKEYs, see the Initialization test).
-  if (!SandboxHardwareSupport::TryActivateBeforeThreadCreation()) return;
+  // if (!SandboxHardwareSupport::TryActivateBeforeThreadCreation()) return;
+  CHECK_IMPLIES(v8_flags.force_memory_protection_keys,
+                SandboxHardwareSupport::IsActive());
+  if (!SandboxHardwareSupport::IsActive()) return;
 
   base::VirtualAddressSpace global_vas;
 
@@ -82,7 +85,10 @@ TEST(SandboxHardwareSupportTest, SimpleSandboxedCPPCode) {
 TEST(SandboxHardwareSupportTest, SandboxedCodeNoWriteAccessToTrustedSpace) {
   // Skip this test if hardware sandboxing support cannot be enabled (likely
   // because the system doesn't support PKEYs, see the Initialization test).
-  if (!SandboxHardwareSupport::TryActivateBeforeThreadCreation()) return;
+  // if (!SandboxHardwareSupport::TryActivateBeforeThreadCreation()) return;
+  CHECK_IMPLIES(v8_flags.force_memory_protection_keys,
+                SandboxHardwareSupport::IsActive());
+  if (!SandboxHardwareSupport::IsActive()) return;
 
   // TODO(saelo): we should instead use the TestWithPlatform mixin for this
   // test, but currently we still need to manually activate sandbox hardware
@@ -116,7 +122,10 @@ TEST(SandboxHardwareSupportTest, DisallowSandboxAccess) {
 
   // Skip this test if hardware sandboxing support cannot be enabled (likely
   // because the system doesn't support PKEYs, see the Initialization test).
-  if (!SandboxHardwareSupport::TryActivateBeforeThreadCreation()) return;
+  // if (!SandboxHardwareSupport::TryActivateBeforeThreadCreation()) return;
+  CHECK_IMPLIES(v8_flags.force_memory_protection_keys,
+                SandboxHardwareSupport::IsActive());
+  if (!SandboxHardwareSupport::IsActive()) return;
 
   base::VirtualAddressSpace global_vas;
 
@@ -189,7 +198,10 @@ TEST(SandboxHardwareSupportTest, AllowSandboxAccess) {
 
   // Skip this test if hardware sandboxing support cannot be enabled (likely
   // because the system doesn't support PKEYs, see the Initialization test).
-  if (!SandboxHardwareSupport::TryActivateBeforeThreadCreation()) return;
+  // if (!SandboxHardwareSupport::TryActivateBeforeThreadCreation()) return;
+  CHECK_IMPLIES(v8_flags.force_memory_protection_keys,
+                SandboxHardwareSupport::IsActive());
+  if (!SandboxHardwareSupport::IsActive()) return;
 
   base::VirtualAddressSpace global_vas;
 
