@@ -39,6 +39,30 @@
       },
       "revId": "5061560fc8a956aa2f77f615f91c8e117ee15942",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "336cb8c0_855a4545",
+        "filename": "src/base/platform/memory.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1323140
+      },
+      "writtenOn": "2025-07-09T03:35:59Z",
+      "side": 1,
+      "message": "Acknowledged - thanks for the explanation.",
+      "parentUuid": "3cf12614_3486b69e",
+      "range": {
+        "startLine": 121,
+        "startChar": 8,
+        "endLine": 121,
+        "endChar": 9
+      },
+      "revId": "5061560fc8a956aa2f77f615f91c8e117ee15942",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
