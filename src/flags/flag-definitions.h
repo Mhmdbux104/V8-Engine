@@ -577,7 +577,7 @@ DEFINE_BOOL_READONLY(
     "make OptimizeFunctionOnNextCall optimize to maglev instead of turbofan")
 #endif  //  V8_ENABLE_MAGLEV
 
-DEFINE_BOOL(maglev_inlining, true,
+DEFINE_BOOL(maglev_inlining, false,
             "enable inlining in the maglev optimizing compiler")
 DEFINE_BOOL(maglev_loop_peeling, true,
             "enable loop peeling in the maglev optimizing compiler")
@@ -626,22 +626,22 @@ DEFINE_INT(
 DEFINE_INT(
     max_maglev_hard_inline_depth, 10,
     "max depth of functions that Maglev will inline incl. small functions")
-DEFINE_INT(max_maglev_inlined_bytecode_size, 460,
+DEFINE_INT(max_maglev_inlined_bytecode_size, 0,
            "maximum size of bytecode for a single inlining")
-DEFINE_INT(max_maglev_inlined_bytecode_size_cumulative, 920,
+DEFINE_INT(max_maglev_inlined_bytecode_size_cumulative, 0,
            "maximum cumulative size of bytecode considered for inlining excl. "
            "small functions")
-DEFINE_INT(max_maglev_inlined_bytecode_size_small, 27,
+DEFINE_INT(max_maglev_inlined_bytecode_size_small, 0,
            "maximum size of bytecode considered for small function inlining")
-DEFINE_INT(max_maglev_inlined_bytecode_size_small_with_heapnum_in_out, 75,
+DEFINE_INT(max_maglev_inlined_bytecode_size_small_with_heapnum_in_out, 0,
            "maximum size of bytecode considered for small function inlining, "
            "when the function call has a HeapNumber as input or output")
 DEFINE_FLOAT(min_maglev_inlining_frequency, 0.10,
              "minimum frequency for inlining")
 DEFINE_WEAK_VALUE_IMPLICATION(turbofan, max_maglev_inline_depth, 1)
-DEFINE_WEAK_VALUE_IMPLICATION(turbofan, max_maglev_inlined_bytecode_size, 100)
+DEFINE_WEAK_VALUE_IMPLICATION(turbofan, max_maglev_inlined_bytecode_size, 0)
 DEFINE_WEAK_VALUE_IMPLICATION(turbofan,
-                              max_maglev_inlined_bytecode_size_cumulative, 920)
+                              max_maglev_inlined_bytecode_size_cumulative, 0)
 DEFINE_WEAK_VALUE_IMPLICATION(turbofan, min_maglev_inlining_frequency, 0.95)
 DEFINE_BOOL(maglev_reuse_stack_slots, true,
             "reuse stack slots in the maglev optimizing compiler")
@@ -1371,9 +1371,9 @@ DEFINE_BOOL(turbo_stats_nvp, false,
 DEFINE_BOOL(turbo_stats_wasm, false,
             "print TurboFan statistics of wasm compilations")
 DEFINE_BOOL(turbo_splitting, true, "split nodes during scheduling in TurboFan")
-DEFINE_BOOL(turbo_inlining, true, "enable inlining in TurboFan")
+DEFINE_BOOL(turbo_inlining, false, "enable inlining in TurboFan")
 DEFINE_BOOL(turbo_elide_frames, true, "enable frame elision in TurboFan")
-DEFINE_INT(max_inlined_bytecode_size, 460,
+DEFINE_INT(max_inlined_bytecode_size, 0,
            "maximum size of bytecode for a single inlining")
 // {max_inlined_bytecode_size_cumulative} and
 // {max_inlined_bytecode_size_absolute} are the inlining limits for the regular
@@ -1383,18 +1383,18 @@ DEFINE_INT(max_inlined_bytecode_size, 460,
 // overhead, enable better load elimination and escape analysis, removes heap
 // number allocations...), so small functions usually ignore the limits above
 // and use {max_inlined_bytecode_size_small_total} instead.
-DEFINE_INT(max_inlined_bytecode_size_cumulative, 920,
+DEFINE_INT(max_inlined_bytecode_size_cumulative, 0,
            "maximum cumulative size of bytecode considered for inlining")
-DEFINE_INT(max_inlined_bytecode_size_absolute, 4600,
+DEFINE_INT(max_inlined_bytecode_size_absolute, 0,
            "maximum absolute size of bytecode considered for inlining")
-DEFINE_INT(max_inlined_bytecode_size_small_total, 30000,
+DEFINE_INT(max_inlined_bytecode_size_small_total, 0,
            "maximum size of small functions' bytecode that can be inlining")
 DEFINE_FLOAT(
     reserve_inline_budget_scale_factor, 1.2,
     "scale factor of bytecode size used to calculate the inlining budget")
-DEFINE_INT(max_inlined_bytecode_size_small, 27,
+DEFINE_INT(max_inlined_bytecode_size_small, 0,
            "maximum size of bytecode considered for small function inlining")
-DEFINE_INT(max_inlined_bytecode_size_small_with_heapnum_in_out, 75,
+DEFINE_INT(max_inlined_bytecode_size_small_with_heapnum_in_out, 0,
            "maximum size of bytecode considered for small function inlining, "
            "when the function call has a HeapNumber as input or output")
 DEFINE_INT(max_optimized_bytecode_size, 60 * KB,
