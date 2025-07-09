@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a673b9e_9f2278b5",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 7305,
+      "author": {
+        "id": 1437399
+      },
+      "writtenOn": "2025-07-09T14:28:21Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "ab5d4a2c_77181d4a",
+      "range": {
+        "startLine": 7305,
+        "startChar": 12,
+        "endLine": 7305,
+        "endChar": 41
+      },
+      "revId": "258900fb56f40c5aa8467c00677606cda847cfb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fa8f0b46_3837f185",
@@ -102,6 +126,30 @@
       "side": 1,
       "message": "Yes, sg. But also add the TODO that we should integrate this properly into the MemoryReducer before launching.",
       "parentUuid": "fa8f0b46_3837f185",
+      "range": {
+        "startLine": 7306,
+        "startChar": 4,
+        "endLine": 7312,
+        "endChar": 5
+      },
+      "revId": "258900fb56f40c5aa8467c00677606cda847cfb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "41c36a98_3d856003",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 7312,
+      "author": {
+        "id": 1437399
+      },
+      "writtenOn": "2025-07-09T14:28:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "848fa5fc_cde520e8",
       "range": {
         "startLine": 7306,
         "startChar": 4,
