@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b0413e8_af5ac316",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-07-09T08:40:15Z",
+      "side": 1,
+      "message": "Let\u0027s also link the two bugs here.\n```suggestion\nBug: 430238864, 42204563\nChange-Id: I0f81b8596cff0a9224d2a0f04c06319aba775adb\n```",
+      "revId": "37d60847367c5a6368b42bab5af3cffcb2e14956",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7847a322_a0fc6253",
+        "filename": "src/compiler/turboshaft/wasm-load-elimination-reducer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 612,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-07-09T08:40:15Z",
+      "side": 1,
+      "message": "Nit: let\u0027s maybe make this a bit more explicit (I know that I proposed the initial wording... :D)\n```suggestion\n        // Nothing to be done. We don\u0027t eliminate loads on wasm arrays at all.\n```",
+      "revId": "37d60847367c5a6368b42bab5af3cffcb2e14956",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "097f00a1_b534982a",
+        "filename": "test/mjsunit/wasm/shared-everything/array-atomic-rmw-load-elimination.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-07-09T08:40:15Z",
+      "side": 1,
+      "message": "Let\u0027s remove this comment, it\u0027s outdated anyways.",
+      "revId": "37d60847367c5a6368b42bab5af3cffcb2e14956",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
