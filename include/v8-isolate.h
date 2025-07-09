@@ -592,7 +592,7 @@ class V8_EXPORT Isolate {
     kWasmSimdOpcodes = 106,
     kVarRedeclaredCatchBinding = 107,
     kWasmRefTypes = 108,
-    kOBSOLETE_WasmBulkMemory = 109,
+    kWasmBulkMemory = 109,
     kOBSOLETE_WasmMultiValue = 110,
     kWasmExceptionHandling = 111,
     kInvalidatedMegaDOMProtector = 112,
@@ -658,6 +658,9 @@ class V8_EXPORT Isolate {
     kLogicalAssignment = 172,
     kNullishCoalescing = 173,
     kInvalidatedNoDateTimeConfigurationChangeProtector = 174,
+    kWasmMutableGlobals = 174,
+    kWasmNonTrappingFloatToInt = 176,
+    kWasmSignExtensionOps = 177,
 
     // If you add new values here, you'll also need to update Chromium's:
     // web_feature.mojom, use_counter_callback.cc, and enums.xml. V8 changes to
