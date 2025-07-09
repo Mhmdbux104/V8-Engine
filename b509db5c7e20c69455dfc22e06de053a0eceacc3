@@ -16,6 +16,29 @@
       "message": "More geminalchemy",
       "revId": "b509db5c7e20c69455dfc22e06de053a0eceacc3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9524227a_186942be",
+        "filename": "GEMINI.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-07-09T12:14:22Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by Spellchecker: \"defitions\" is a possible misspelling of \"definitions\".\n\nAnalyzer Description: Checks for common typos.\nOwner: chops-source-team@google.com\n\n\"defitions\" is a possible misspelling of \"definitions\".\n\nTo bypass Spellchecker, add a footer with DISABLE_SPELLCHECKER",
+      "range": {
+        "startLine": 38,
+        "startChar": 99,
+        "endLine": 38,
+        "endChar": 108
+      },
+      "revId": "b509db5c7e20c69455dfc22e06de053a0eceacc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
