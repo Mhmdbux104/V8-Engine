@@ -943,12 +943,23 @@ double flat_string_to_f64(Address string_address) {
                             std::numeric_limits<double>::quiet_NaN());
 }
 
-void start_or_suspend_stack(Isolate* isolate, wasm::StackMemory* from) {
+void start_or_suspend_stack(Isolate* isolate, wasm::StackMemory* from,
+                            Address sp, Address fp, Address pc) {
+  from->jmpbuf()->sp = sp;
+  from->jmpbuf()->fp = fp;
+  from->jmpbuf()->pc = pc;
+  from->jmpbuf()->stack_limit =
+      reinterpret_cast<void*>(isolate->stack_guard()->real_jslimit());
   isolate->SwitchStacks(from, isolate->isolate_data()->active_stack());
 }
 
-void resume_stack(Isolate* isolate, wasm::StackMemory* from,
-                  Address suspender_raw) {
+void resume_stack(Isolate* isolate, wasm::StackMemory* from, Address sp,
+                  Address fp, Address saved_pc, Address suspender_raw) {
+  from->jmpbuf()->sp = sp;
+  from->jmpbuf()->fp = fp;
+  from->jmpbuf()->pc = saved_pc;
+  from->jmpbuf()->stack_limit =
+      reinterpret_cast<void*>(isolate->stack_guard()->real_jslimit());
   Tagged<Object> suspender_obj(suspender_raw);
   auto suspender = Tagged<WasmSuspenderObject>::cast(suspender_obj);
   Tagged<Object> active_suspender = isolate->isolate_data()->active_suspender();

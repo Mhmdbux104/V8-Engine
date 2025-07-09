@@ -3447,16 +3447,6 @@ void SwitchStackState(MacroAssembler* masm, Register stack,
   __ movl(MemOperand(stack, wasm::kStackStateOffset), Immediate(new_state));
 }
 
-void FillJumpBuffer(MacroAssembler* masm, Register stack, Label* pc) {
-  __ movq(MemOperand(stack, wasm::kStackSpOffset), rsp);
-  __ movq(MemOperand(stack, wasm::kStackFpOffset), rbp);
-  __ movq(kScratchRegister,
-          __ StackLimitAsOperand(StackLimitKind::kRealStackLimit));
-  __ movq(MemOperand(stack, wasm::kStackLimitOffset), kScratchRegister);
-  __ leaq(kScratchRegister, MemOperand(pc, 0));
-  __ movq(MemOperand(stack, wasm::kStackPcOffset), kScratchRegister);
-}
-
 void LoadJumpBuffer(MacroAssembler* masm, Register stack, bool load_pc,
                     wasm::JumpBuffer::StackState expected_state) {
   __ movq(rsp, MemOperand(stack, wasm::kStackSpOffset));
@@ -3479,7 +3469,7 @@ void LoadTargetJumpBuffer(MacroAssembler* masm, Register target_stack,
 
 // Updates the stack limit and central stack info, and validates the switch.
 void SwitchStacks(MacroAssembler* masm, ExternalReference fn,
-                  Register old_stack, Register maybe_suspender,
+                  Register old_stack, Label* saved_pc, Register maybe_suspender,
                   const std::initializer_list<Register> keep) {
   for (auto reg : keep) {
     __ Push(reg);
@@ -3487,13 +3477,18 @@ void SwitchStacks(MacroAssembler* masm, ExternalReference fn,
   {
     FrameScope scope(masm, StackFrame::MANUAL);
     DCHECK(old_stack.is_valid());
-    int num_args = 2;
-    DCHECK_NE(kCArgRegs[0], old_stack);
     __ Move(kCArgRegs[1], old_stack);
+    bool is_return = fn == ExternalReference::wasm_return_stack();
+    int num_args = is_return ? 2 : 5;
     if (maybe_suspender.is_valid()) {
       num_args++;
-      DCHECK_NE(kCArgRegs[1], maybe_suspender);
-      __ Move(kCArgRegs[2], maybe_suspender);
+      DCHECK_NE(maybe_suspender, kCArgRegs[1]);
+      __ Move(kCArgRegs[num_args - 1], maybe_suspender);
+    }
+    if (!is_return) {
+      __ Move(kCArgRegs[2], rsp);
+      __ Move(kCArgRegs[3], rbp);
+      __ leaq(kCArgRegs[4], MemOperand(saved_pc, 0));
     }
     __ Move(kCArgRegs[0], ExternalReference::isolate_address());
     __ PrepareCallCFunction(num_args);
@@ -3519,7 +3514,7 @@ void ReloadParentStack(MacroAssembler* masm, Register promise,
   __ StoreRootRelative(IsolateData::active_stack_offset(), parent);
   // Switch stack!
   SwitchStacks(masm, ExternalReference::wasm_return_stack(), active_stack,
-               no_reg, {promise, return_value, context, parent});
+               nullptr, no_reg, {promise, return_value, context, parent});
   LoadJumpBuffer(masm, parent, false, wasm::JumpBuffer::Inactive);
 }
 
@@ -3565,9 +3560,8 @@ void SwitchToAllocatedStack(MacroAssembler* masm, Register wasm_instance,
   Register parent_stack = new_wrapper_buffer;
   __ LoadRootRelative(parent_stack, IsolateData::active_stack_offset());
   __ Move(parent_stack, MemOperand(parent_stack, wasm::kStackParentOffset));
-  FillJumpBuffer(masm, parent_stack, suspend);
   SwitchStacks(masm, ExternalReference::wasm_start_or_suspend_stack(),
-               parent_stack, no_reg,
+               parent_stack, suspend, no_reg,
                {kWasmImplicitArgRegister, wrapper_buffer});
   parent_stack = no_reg;
   Register target_stack = scratch;
@@ -3939,7 +3933,6 @@ void Builtins::Generate_WasmSuspend(MacroAssembler* masm) {
   Label resume;
   Register stack = rbx;
   __ LoadRootRelative(stack, IsolateData::active_stack_offset());
-  FillJumpBuffer(masm, stack, &resume);
   SwitchStackState(masm, stack, wasm::JumpBuffer::Active,
                    wasm::JumpBuffer::Suspended);
   // live: [rax, rbx]
@@ -3980,7 +3973,7 @@ void Builtins::Generate_WasmSuspend(MacroAssembler* masm) {
   // Load jump buffer.
   // -------------------------------------------
   SwitchStacks(masm, ExternalReference::wasm_start_or_suspend_stack(), stack,
-               no_reg, {caller, suspender});
+               &resume, no_reg, {caller, suspender});
   __ LoadTaggedField(
       kReturnRegister0,
       FieldOperand(suspender, WasmSuspenderObject::kPromiseOffset));
@@ -4043,7 +4036,6 @@ void Generate_WasmResumeHelper(MacroAssembler* masm, wasm::OnResume on_resume) {
   Label suspend;
   Register active_stack = r9;
   __ LoadRootRelative(active_stack, IsolateData::active_stack_offset());
-  FillJumpBuffer(masm, active_stack, &suspend);
   SwitchStackState(masm, active_stack, wasm::JumpBuffer::Active,
                    wasm::JumpBuffer::Inactive);
 
@@ -4056,7 +4048,7 @@ void Generate_WasmResumeHelper(MacroAssembler* masm, wasm::OnResume on_resume) {
       kWasmStackMemoryTag, kScratchRegister);
   __ StoreRootRelative(IsolateData::active_stack_offset(), target_stack);
   SwitchStacks(masm, ExternalReference::wasm_resume_stack(), active_stack,
-               suspender, {target_stack});
+               &suspend, suspender, {target_stack});
   suspender = no_reg;
 
   // -------------------------------------------
