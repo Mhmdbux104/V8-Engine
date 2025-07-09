@@ -49,34 +49,19 @@ TEST(SandboxHardwareSupportTest, SimpleSandboxedCPPCode) {
   sandbox.Initialize(&global_vas);
   ASSERT_TRUE(SandboxHardwareSupport::IsActive());
 
-  size_t size = global_vas.allocation_granularity();
-  size_t alignment = global_vas.allocation_granularity();
+  volatile int* in_sandbox_ptr = SandboxAlloc<int>();
+  volatile int* out_of_sandbox_ptr = new int;
 
-  Address page_outside_sandbox =
-      global_vas.AllocatePages(VirtualAddressSpace::kNoHint, size, alignment,
-                               PagePermissions::kReadWrite);
-  EXPECT_NE(page_outside_sandbox, kNullAddress);
-  SandboxHardwareSupport::RegisterOutOfSandboxMemory(
-      page_outside_sandbox, size, PagePermissions::kReadWrite);
-
-  VirtualAddressSpace* sandbox_vas = sandbox.address_space();
-  Address page_in_sandbox =
-      sandbox_vas->AllocatePages(VirtualAddressSpace::kNoHint, size, alignment,
-                                 PagePermissions::kReadWrite);
-  EXPECT_NE(page_in_sandbox, kNullAddress);
-  EXPECT_TRUE(sandbox.Contains(page_in_sandbox));
-
-  // TODO(saelo): in the future, we should be able to use "regular" memory here
-  // (e.g. malloc allocations, global memory, etc.). But for now, that memory
-  // is not yet automatically tagged as out-of-sandbox memory.
-  volatile int* out_of_sandbox_ptr =
-      reinterpret_cast<int*>(page_outside_sandbox);
-  volatile int* in_sandbox_ptr = reinterpret_cast<int*>(page_in_sandbox);
+  // Both memory locations can be written to normally.
+  *in_sandbox_ptr = 1;
+  *out_of_sandbox_ptr = 2;
 
   // Out-of-sandbox memory cannot be written to in sandboxed mode.
-  ASSERT_DEATH_IF_SUPPORTED(RUN_SANDBOXED(*out_of_sandbox_ptr = 42), "");
+  ASSERT_DEATH_IF_SUPPORTED(RUN_SANDBOXED(*out_of_sandbox_ptr = 3), "");
   // In-sandbox memory on the other hand can be written to.
-  RUN_SANDBOXED(*in_sandbox_ptr = 43);
+  RUN_SANDBOXED(*in_sandbox_ptr = 4);
+  // For testing, delete before submit
+  RUN_SANDBOXED(*out_of_sandbox_ptr = 4);
 }
 
 TEST(SandboxHardwareSupportTest, SandboxedCodeNoWriteAccessToTrustedSpace) {
