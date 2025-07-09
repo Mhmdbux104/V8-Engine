@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "84a59260_11df07d4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 4208972
+      },
+      "writtenOn": "2025-07-09T10:17:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2b0413e8_af5ac316",
+      "revId": "37d60847367c5a6368b42bab5af3cffcb2e14956",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7847a322_a0fc6253",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "53f6fbce_a628cb9f",
+        "filename": "src/compiler/turboshaft/wasm-load-elimination-reducer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 612,
+      "author": {
+        "id": 4208972
+      },
+      "writtenOn": "2025-07-09T10:17:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7847a322_a0fc6253",
+      "revId": "37d60847367c5a6368b42bab5af3cffcb2e14956",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "097f00a1_b534982a",
@@ -48,6 +84,24 @@
       "writtenOn": "2025-07-09T08:40:15Z",
       "side": 1,
       "message": "Let\u0027s remove this comment, it\u0027s outdated anyways.",
+      "revId": "37d60847367c5a6368b42bab5af3cffcb2e14956",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3fc3130_33143663",
+        "filename": "test/mjsunit/wasm/shared-everything/array-atomic-rmw-load-elimination.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 4208972
+      },
+      "writtenOn": "2025-07-09T10:17:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "097f00a1_b534982a",
       "revId": "37d60847367c5a6368b42bab5af3cffcb2e14956",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
