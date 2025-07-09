@@ -16,6 +16,24 @@
       "message": "It looks like it\u0027s not actually beneficial and even might cause some regresions in gbemu. Was there some concrete data you had to attempt the CL? The problem might be that often these dependency changes come in clusters and if we try to compile to quickly we might just have to bail again.",
       "revId": "f40c8d53cd6e42a16f647788be11d8c6ad4f8003",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39737970_dc4c04b1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2025-07-09T02:47:23Z",
+      "side": 1,
+      "message": "I\u0027m very sorry, I found unexpected phenomenon. Due to these dependency changes come in clusters, more compilations have been aborted.\nThe reason why I submitted this CL is that after we [set interrupt budget for tiering in progress to INT_MAX / 2](https://source.chromium.org/chromium/chromium/src/+/main:v8/src/execution/tiering-manager.cc;drc\u003dad2ca474fc353b0c0d0c9553fb8880afd90ebae9;l\u003d185), the next state after aborting compilation may (depending on whether the previous set of budget is exhausted during tiering in progress) require large budget ```INT_MAX / 2 - consumed_budget_after_interrupt_tick_when_tiering_in_progress```. I also found the early re-optimization of runtime-compiler.cc.\nThis CL (large budget -\u003e small budget) is too strict. I plan to divide it into two optimization directions.\n1. Avoid large budget when entering the next state.\n2. Is it better to early re-optimization after aborting compilation? (If there is no optimization space, I\u0027ll abandon this CL)",
+      "parentUuid": "108de22b_0b95f73e",
+      "revId": "f40c8d53cd6e42a16f647788be11d8c6ad4f8003",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
