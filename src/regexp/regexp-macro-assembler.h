@@ -266,10 +266,16 @@ class RegExpMacroAssembler {
   bool can_fallback() const { return can_fallback_; }
 
  private:
+  // If you add new members, make sure to also initialize them in the
+  // RegExpMacroAssemblerTracer to avoid wrong results while tracing.
+  friend class RegExpMacroAssemblerTracer;
+  // LINT.IfChange(RegExpMacroAssemblerMembers)
   bool slow_safe_compiler_;
   uint32_t backtrack_limit_;
   bool can_fallback_ = false;
   GlobalMode global_mode_;
+  // LINT.ThenChange(regexp-macro-assembler-tracer.cc:RegExpMacroAssemblerMembmers)
+
   Isolate* const isolate_;
   Zone* const zone_;
 };

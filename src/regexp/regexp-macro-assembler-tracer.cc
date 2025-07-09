@@ -13,6 +13,12 @@ namespace internal {
 RegExpMacroAssemblerTracer::RegExpMacroAssemblerTracer(
     Isolate* isolate, RegExpMacroAssembler* assembler)
     : RegExpMacroAssembler(isolate, assembler->zone()), assembler_(assembler) {
+  // LINT.IfChange(RegExpMacroAssemblerMembmers)
+  slow_safe_compiler_ = assembler->slow_safe_compiler_;
+  backtrack_limit_ = assembler->backtrack_limit_;
+  can_fallback_ = assembler->can_fallback_;
+  global_mode_ = assembler->global_mode_;
+  // LINT.ThenChange()
   PrintF("RegExpMacroAssembler%s();\n",
          ImplementationToString(assembler->Implementation()));
 }
