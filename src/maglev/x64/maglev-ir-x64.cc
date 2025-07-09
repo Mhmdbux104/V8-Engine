@@ -920,6 +920,20 @@ void Float64Ieee754Binary::GenerateCode(MaglevAssembler* masm,
   __ CallCFunction(ieee_function_ref(), 2);
 }
 
+int Float64Sqrt::MaxCallStackArgs() const {
+  return MaglevAssembler::ArgumentStackSlotsForCFunctionCall(1);
+}
+void Float64Sqrt::SetValueLocationConstraints() {
+  UseFixed(input(), xmm0);
+  DefineSameAsFirst(this);
+}
+void Float64Sqrt::GenerateCode(MaglevAssembler* masm,
+                               const ProcessingState& state) {
+  DoubleRegister value = ToDoubleRegister(input());
+  DoubleRegister result_register = ToDoubleRegister(result());
+  __ Sqrtsd(result_register, value);
+}
+
 void HoleyFloat64ToMaybeNanFloat64::SetValueLocationConstraints() {
   UseRegister(input());
   DefineSameAsFirst(this);
