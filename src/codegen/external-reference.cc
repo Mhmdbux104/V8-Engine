@@ -1220,6 +1220,10 @@ FUNCTION_REFERENCE_WITH_TYPE(ieee754_tanh_function, base::ieee754::tanh,
 FUNCTION_REFERENCE_WITH_TYPE(ieee754_pow_function, math::pow,
                              BUILTIN_FP_FP_CALL)
 
+double sqrt_impl(double x) { return sqrt(x); }
+
+FUNCTION_REFERENCE_WITH_TYPE(ieee754_sqrt_function, sqrt_impl, BUILTIN_FP_CALL)
+
 #if defined(V8_USE_LIBM_TRIG_FUNCTIONS)
 ExternalReference ExternalReference::ieee754_sin_function() {
   static_assert(

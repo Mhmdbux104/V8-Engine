@@ -941,7 +941,8 @@ class MaglevGraphBuilder {
   IF_INTL(V, StringPrototypeLocaleCompareIntl) \
   CONTINUATION_PRESERVED_EMBEDDER_DATA_LIST(V) \
   IEEE_754_UNARY_LIST(V)                       \
-  IEEE_754_BINARY_LIST(V)
+  IEEE_754_BINARY_LIST(V)                      \
+  V(MathSqrt)
 
 #define DEFINE_BUILTIN_REDUCER(Name, ...)                           \
   MaybeReduceResult TryReduce##Name(compiler::JSFunctionRef target, \

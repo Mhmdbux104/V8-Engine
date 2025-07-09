@@ -867,6 +867,18 @@ void Float64Ieee754Binary::GenerateCode(MaglevAssembler* masm,
   __ CallCFunction(ieee_function_ref(), 2);
 }
 
+int Float64Ieee754Unary::MaxCallStackArgs() const { return 0; }
+void Float64Ieee754Unary::SetValueLocationConstraints() {
+  UseFixed(input(), fa0);
+  DefineSameAsFirst(this);
+}
+void Float64Ieee754Unary::GenerateCode(MaglevAssembler* masm,
+                                       const ProcessingState& state) {
+  AllowExternalCallThatCantCauseGC scope(masm);
+  __ PrepareCallCFunction(0, 1);
+  __ CallCFunction(ExternalReference::ieee754_sqrt_function(), 1);
+}
+
 void LoadTypedArrayLength::SetValueLocationConstraints() {
   UseRegister(receiver_input());
   DefineAsRegister(this);
