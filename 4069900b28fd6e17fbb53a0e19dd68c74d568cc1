@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9acdd307_f09a5001",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-07-09T09:35:42Z",
+      "side": 1,
+      "message": "Still a little bit confused.",
+      "revId": "4069900b28fd6e17fbb53a0e19dd68c74d568cc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba845182_c3e9ccf3",
+        "filename": "src/builtins/riscv/builtins-riscv.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-07-09T09:35:42Z",
+      "side": 1,
+      "message": "Did you want to add a check here to tell us that this needs adaption if we ever turn on `V8_STATIC_ROOTS_BOOL`?",
+      "revId": "4069900b28fd6e17fbb53a0e19dd68c74d568cc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9774c2cc_aae4beec",
+        "filename": "src/builtins/riscv/builtins-riscv.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-07-09T09:35:42Z",
+      "side": 1,
+      "message": "Isn\u0027t this already checked if `V8_JITLESS_BOOL` is true?",
+      "revId": "4069900b28fd6e17fbb53a0e19dd68c74d568cc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "424f8bac_f832fbe1",
+        "filename": "src/codegen/riscv/macro-assembler-riscv.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 5112,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-07-09T09:35:42Z",
+      "side": 1,
+      "message": "This looks like unused code? It doesn\u0027t match the definitions in the header.",
+      "revId": "4069900b28fd6e17fbb53a0e19dd68c74d568cc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
