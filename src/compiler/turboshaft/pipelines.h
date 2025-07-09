@@ -23,6 +23,7 @@
 #include "src/compiler/turboshaft/machine-lowering-phase.h"
 #include "src/compiler/turboshaft/optimize-phase.h"
 #include "src/compiler/turboshaft/phase.h"
+#include "src/compiler/turboshaft/precondition-optimization-phase.h"
 #include "src/compiler/turboshaft/register-allocation-phase.h"
 #include "src/compiler/turboshaft/sidetable.h"
 #include "src/compiler/turboshaft/store-store-elimination-phase.h"
@@ -188,6 +189,10 @@ class V8_EXPORT_PRIVATE Pipeline {
       RUN_MAYBE_ABORT(turboshaft::WasmInJSInliningPhase);
     }
 #endif  // !V8_ENABLE_WEBASSEMBLY
+
+    if (v8_flags.turboshaft_precondition_optimization) {
+      RUN_MAYBE_ABORT(turboshaft::PreconditionOptimizationPhase);
+    }
 
     RUN_MAYBE_ABORT(turboshaft::MachineLoweringPhase);
 
