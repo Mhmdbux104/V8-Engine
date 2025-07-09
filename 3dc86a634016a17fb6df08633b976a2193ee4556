@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1aefba4a_fb5cd0c0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-07-09T05:00:50Z",
+      "side": 1,
+      "message": "Thank you for sending this my way. Still getting back into the builtins code, but here are my initial comments :)",
+      "revId": "3dc86a634016a17fb6df08633b976a2193ee4556",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51c20bed_66ecf057",
+        "filename": "src/builtins/riscv/builtins-riscv.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-07-09T05:00:50Z",
+      "side": 1,
+      "message": "It don\u0027t like that `GetSharedFunctionInfoBytecodeOrBaseline` sometimes clobbers `a0`. If you need another scratch register, then maybe it should be passed in so the callers of the this function opt into the possible register overwriting.",
+      "revId": "3dc86a634016a17fb6df08633b976a2193ee4556",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9cc64d21_9e9e6b10",
+        "filename": "src/builtins/riscv/builtins-riscv.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-07-09T05:00:50Z",
+      "side": 1,
+      "message": "I\u0027d prefer using `if (V8_STATIC_ROOTS_BOOL)`.",
+      "revId": "3dc86a634016a17fb6df08633b976a2193ee4556",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c609a85c_a5ff9459",
+        "filename": "src/builtins/riscv/builtins-riscv.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-07-09T05:00:50Z",
+      "side": 1,
+      "message": "So is the reason this is guarded with `#if` that the `IsObjectTypeFast` function isn\u0027t defined on RISC-V? Maybe it would be easier to understand this if we turned this into something like this code early in the function:\n\n```\n  // TODO(yahan): Implement this when V8_STATIC_ROOTS_BOOL is set.\n  // Some of the other platforms tend to use IsObjectTypeFast and \n  // CompareInstanceTypeWithUniqueCompressedMap to achieve this.\n  CHECK(!V8_STATIC_ROOTS_BOOL);\n```\n\nand then drop the `#if`s and just keep the two calls to `Branch`.",
+      "revId": "3dc86a634016a17fb6df08633b976a2193ee4556",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "009e4b94_f8676e72",
+        "filename": "src/builtins/riscv/builtins-riscv.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-07-09T05:00:50Z",
+      "side": 1,
+      "message": "I\u0027d prefer using `if (V8_STATIC_ROOTS_BOOL)`.",
+      "revId": "3dc86a634016a17fb6df08633b976a2193ee4556",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66b48ff7_1e5e717d",
+        "filename": "src/builtins/riscv/builtins-riscv.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-07-09T05:00:50Z",
+      "side": 1,
+      "message": "`CompareInstanceTypeWithUniqueCompressedMap` appears undefined.",
+      "revId": "3dc86a634016a17fb6df08633b976a2193ee4556",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
