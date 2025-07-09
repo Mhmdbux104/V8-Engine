@@ -34,6 +34,24 @@
       "parentUuid": "108de22b_0b95f73e",
       "revId": "f40c8d53cd6e42a16f647788be11d8c6ad4f8003",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88d6623d_b85f01a3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-07-09T07:54:26Z",
+      "side": 1,
+      "message": "\u003e The reason why I submitted this CL is that after we set interrupt budget for tiering in progress to INT_MAX / 2, the next state after aborting compilation may (depending on whether the previous set of budget is exhausted during tiering in progress) require large budget INT_MAX / 2 - consumed_budget_after_interrupt_tick_when_tiering_in_progress.\n\nOh interesting. That seems wrong. After an aborted compilation with a temporary error (like a failed dependency) we should always reset the budget to something reasonable. Have you tried to simply do `...-\u003eSetInterruptBudget(kReset)`.",
+      "parentUuid": "39737970_dc4c04b1",
+      "revId": "f40c8d53cd6e42a16f647788be11d8c6ad4f8003",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
