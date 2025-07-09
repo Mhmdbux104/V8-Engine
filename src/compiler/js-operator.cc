@@ -701,6 +701,28 @@ ForInParameters const& ForInParametersOf(const Operator* op) {
   return OpParameter<ForInParameters>(op);
 }
 
+bool operator==(ForOfParameters const& lhs, ForOfParameters const& rhs) {
+  return lhs.feedback() == rhs.feedback();
+}
+
+bool operator!=(ForOfParameters const& lhs, ForOfParameters const& rhs) {
+  return !(lhs == rhs);
+}
+
+size_t hash_value(ForOfParameters const& p) {
+  return FeedbackSource::Hash()(p.feedback());
+}
+
+std::ostream& operator<<(std::ostream& os, ForOfParameters const& p) {
+  return os << p.feedback();
+}
+
+const ForOfParameters& ForOfParametersOf(const Operator* op) {
+  DCHECK(op->opcode() == IrOpcode::kJSForOfNext ||
+         op->opcode() == IrOpcode::kJSForOfStep);
+  return OpParameter<ForOfParameters>(op);
+}
+
 #if V8_ENABLE_WEBASSEMBLY
 JSWasmCallParameters::JSWasmCallParameters(
     const wasm::WasmModule* module, const wasm::CanonicalSig* signature,
@@ -1091,6 +1113,22 @@ const Operator* JSOperatorBuilder::GetIterator(
       "JSGetIterator",                                    // name
       2, 1, 1, 1, 1, 2,                                   // counts
       access);                                            // parameter
+}
+
+const Operator* JSOperatorBuilder::ForOfNext(FeedbackSource const& feedback) {
+  return zone()->New<Operator1<ForOfParameters>>(       // --
+      IrOpcode::kJSForOfNext, Operator::kNoProperties,  // opcode
+      "JSForOfNext",                                    // name
+      1, 1, 1, 3, 1, 1,                                 // counts
+      ForOfParameters{feedback});                       // parameter
+}
+
+const Operator* JSOperatorBuilder::ForOfStep(FeedbackSource const& feedback) {
+  return zone()->New<Operator1<ForOfParameters>>(       // --
+      IrOpcode::kJSForOfStep, Operator::kNoProperties,  // opcode
+      "JSForOfStep",                                    // name
+      1, 1, 1, 3, 1, 1,                                 // counts
+      ForOfParameters{feedback});                       // parameter
 }
 
 const Operator* JSOperatorBuilder::HasProperty(FeedbackSource const& feedback) {
