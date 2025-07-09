@@ -64,21 +64,6 @@ function ForOfStringSetup() {
   expected = "9";
 }
 
-
-function Equals(expected, actual) {
-  if (expected === actual) return true;
-  if (typeof expected !== typeof actual) return false;
-  if (typeof expected !== 'object') return false;
-  for (var k of Object.keys(expected)) {
-    if (!(k in actual)) return false;
-    if (!Equals(expected[k], actual[k])) return false;
-  }
-  for (var k of Object.keys(actual)) {
-    if (!(k in expected)) return false;
-  }
-  return true;
-}
-
 function ForOfTearDown() {
   iterable = null;
   if (!Equals(expected, result)) {
