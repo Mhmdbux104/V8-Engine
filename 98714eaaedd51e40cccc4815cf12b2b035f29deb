@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bde6df53_a2d124bf",
+        "filename": "test/js-perf-test/ArrayIterators/forof.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-07-09T17:35:03Z",
+      "side": 1,
+      "message": "I checked other tests and 1000 seems more reasonable. I updated it.",
+      "parentUuid": "b7f1a7b7_6c086290",
+      "range": {
+        "startLine": 5,
+        "startChar": 29,
+        "endLine": 5,
+        "endChar": 33
+      },
+      "revId": "98714eaaedd51e40cccc4815cf12b2b035f29deb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "065ad898_6747d48e",
@@ -71,6 +95,30 @@
       "writtenOn": "2025-07-09T06:39:24Z",
       "side": 1,
       "message": "Could you make this something else like i + 1 or 10 * i. I never remember which way is for of and which way is for in, and now that you\u0027re using the index as the value, this benchmark also doesn\u0027t make it clear.",
+      "range": {
+        "startLine": 16,
+        "startChar": 44,
+        "endLine": 16,
+        "endChar": 46
+      },
+      "revId": "98714eaaedd51e40cccc4815cf12b2b035f29deb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1eadd22_87682d67",
+        "filename": "test/js-perf-test/ArrayIterators/forof.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-07-09T17:35:03Z",
+      "side": 1,
+      "message": "Ah, because key and value are the same. That\u0027s a good point. I changed it to i+1.",
+      "parentUuid": "065ad898_6747d48e",
       "range": {
         "startLine": 16,
         "startChar": 44,
@@ -106,6 +154,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "9cd40d42_7c5371cb",
+        "filename": "test/js-perf-test/ArrayIterators/forof.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-07-09T17:35:03Z",
+      "side": 1,
+      "message": "This `Equal` function with this signature is only used in one more place (https://source.chromium.org/chromium/chromium/src/+/main:v8/test/js-perf-test/Iterators/forof.js) and there is a `base.js` file included in the `run.js` for both benchmarks. I moved this function to `base.js`.",
+      "parentUuid": "bf977d80_bfe10966",
+      "range": {
+        "startLine": 25,
+        "startChar": 9,
+        "endLine": 25,
+        "endChar": 15
+      },
+      "revId": "98714eaaedd51e40cccc4815cf12b2b035f29deb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "3e198dfd_60b43ffb",
         "filename": "test/js-perf-test/ArrayIterators/forof.js",
         "patchSetId": 2
@@ -117,6 +189,30 @@
       "writtenOn": "2025-07-09T06:39:24Z",
       "side": 1,
       "message": "It\u0027s really hard to test for of without accidentally having a bunch of other things dominate the measurement.\n\nThis only uses the last value; could a clever compiler figure that out and optimize this away somehow? Probably our compilers won\u0027t in any realistic future.\n\nI was thinking about pushing all values into an array, but that ends up then testing Array.push performance, so that\u0027s a worse option. If the array was preallocated to be the right size and we\u0027d just put the value into the correct index, that\u0027d be better, but that probably also would test writing values into the array as much as for-of.\n\nAnyhow, I don\u0027t have a better option here, so maybe this is already the best we can do.",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 3
+      },
+      "revId": "98714eaaedd51e40cccc4815cf12b2b035f29deb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef402c8c_3ef6b5fc",
+        "filename": "test/js-perf-test/ArrayIterators/forof.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-07-09T17:35:03Z",
+      "side": 1,
+      "message": "I looked into the existing test for forof (https://source.chromium.org/chromium/chromium/src/+/main:v8/test/js-perf-test/Iterators/forof.js). So I assumed this is the right way to do it. Now that we change i to i + 1 above, I had to change it as well.",
+      "parentUuid": "3e198dfd_60b43ffb",
       "range": {
         "startLine": 47,
         "startChar": 0,
