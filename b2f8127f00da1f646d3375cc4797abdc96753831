@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "271fd93a_ba9f3ad4",
+        "filename": "test/unittests/wasm/trap-handler-simulator-unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-07-09T09:58:59Z",
+      "side": 1,
+      "message": "```suggestion\n// RISCV64 and RISCV32 don\u0027t have LoadStorePair instr so don\u0027t need to test it.\n```",
+      "revId": "b2f8127f00da1f646d3375cc4797abdc96753831",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
