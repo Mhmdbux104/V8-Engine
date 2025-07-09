@@ -2443,6 +2443,18 @@ void BaselineCompiler::VisitResumeGenerator() {
       static_cast<int>(RegisterCount(2)));  // register_count
 }
 
+void BaselineCompiler::VisitForOfNext() {
+  CallBuiltin<Builtin::kForOfNextBaseline>(
+      RegisterOperand(0),  // iterator
+      IndexAsTagged(1),    // underlying_array
+      IndexAsTagged(2),    // next_index
+      IndexAsTagged(3));   // is_js_array_iterator
+}
+
+void BaselineCompiler::VisitForOfStep() {
+  __ IncrementSmi(__ RegisterFrameOperand(RegisterOperand(0)));
+}
+
 void BaselineCompiler::VisitGetIterator() {
   CallBuiltin<Builtin::kGetIteratorBaseline>(RegisterOperand(0),  // receiver
                                              IndexAsTagged(1),    // load_slot
