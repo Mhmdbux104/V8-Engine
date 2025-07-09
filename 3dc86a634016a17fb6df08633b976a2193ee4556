@@ -37,6 +37,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "7cda44e8_72a409ee",
+        "filename": "src/builtins/riscv/builtins-riscv.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1464828
+      },
+      "writtenOn": "2025-07-09T09:24:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "51c20bed_66ecf057",
+      "revId": "3dc86a634016a17fb6df08633b976a2193ee4556",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "9cc64d21_9e9e6b10",
         "filename": "src/builtins/riscv/builtins-riscv.cc",
         "patchSetId": 3
@@ -71,6 +89,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "15d376ce_d8bf01bf",
+        "filename": "src/builtins/riscv/builtins-riscv.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1464828
+      },
+      "writtenOn": "2025-07-09T09:24:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c609a85c_a5ff9459",
+      "revId": "3dc86a634016a17fb6df08633b976a2193ee4556",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "009e4b94_f8676e72",
         "filename": "src/builtins/riscv/builtins-riscv.cc",
         "patchSetId": 3
@@ -99,6 +135,24 @@
       "writtenOn": "2025-07-09T05:00:50Z",
       "side": 1,
       "message": "`CompareInstanceTypeWithUniqueCompressedMap` appears undefined.",
+      "revId": "3dc86a634016a17fb6df08633b976a2193ee4556",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "91fd8459_c9f4ac19",
+        "filename": "src/builtins/riscv/builtins-riscv.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1464828
+      },
+      "writtenOn": "2025-07-09T09:24:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "66b48ff7_1e5e717d",
       "revId": "3dc86a634016a17fb6df08633b976a2193ee4556",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
