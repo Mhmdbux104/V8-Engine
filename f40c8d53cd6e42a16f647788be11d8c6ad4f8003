@@ -106,6 +106,24 @@
       "parentUuid": "1592c293_10f60216",
       "revId": "f40c8d53cd6e42a16f647788be11d8c6ad4f8003",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0758c24e_e8f2028e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2025-07-10T15:24:20Z",
+      "side": 1,
+      "message": "Sorry, I\u0027ll take about one week leave, I\u0027ll reply to your comment soon after I return to work.",
+      "parentUuid": "88ce0899_87c4adf1",
+      "revId": "f40c8d53cd6e42a16f647788be11d8c6ad4f8003",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
