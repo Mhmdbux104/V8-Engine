@@ -103,6 +103,24 @@
       "message": "This looks like unused code? It doesn\u0027t match the definitions in the header.",
       "revId": "4069900b28fd6e17fbb53a0e19dd68c74d568cc1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8047c3d_d55974af",
+        "filename": "src/codegen/riscv/macro-assembler-riscv.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 5112,
+      "author": {
+        "id": 1464828
+      },
+      "writtenOn": "2025-07-10T02:01:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "424f8bac_f832fbe1",
+      "revId": "4069900b28fd6e17fbb53a0e19dd68c74d568cc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
