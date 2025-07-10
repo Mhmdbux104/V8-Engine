@@ -50,11 +50,6 @@
   /* V8 side owner: jkummerow */                                               \
   V(custom_descriptors, "custom descriptors", false)                           \
                                                                                \
-  /* Shared-Everything Threads proposal. */                                    \
-  /* https://github.com/WebAssembly/shared-everything-threads */               \
-  /* V8 side owner: manoskouk */                                               \
-  V(shared, "shared-everything threads", false)                                \
-                                                                               \
   /* FP16 proposal. */                                                         \
   /* https://github.com/WebAssembly/half-precision */                          \
   /* V8 side owner: irezvov */                                                 \
@@ -83,6 +78,11 @@
 // that this list is empty most of the time and that features spend extended
 // time right before or after this phase.
 #define FOREACH_WASM_PRE_STAGING_FEATURE_FLAG(V) /*      (force 80 columns) */ \
+  /* Shared-Everything Threads proposal. */                                    \
+  /* https://github.com/WebAssembly/shared-everything-threads */               \
+  /* V8 side owner: manoskouk */                                               \
+  /* TODO(niko): add comment about partial implementation */                   \
+  V(shared, "shared-everything threads", false)                                \
   // add pre-staged features right before this line
 
 // #############################################################################

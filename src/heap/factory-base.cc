@@ -1282,7 +1282,7 @@ FactoryBase<Impl>::AllocateRawOneByteInternalizedString(
   const AllocationType allocation =
       RefineAllocationTypeForInPlaceInternalizableString(
           impl()->CanAllocateInReadOnlySpace() ? AllocationType::kReadOnly
-                                               : AllocationType::kOld,
+                                               : AllocationType::kSharedOld,
           map);
   Tagged<HeapObject> result = AllocateRawWithImmortalMap(size, allocation, map);
   Tagged<SeqOneByteString> answer = Cast<SeqOneByteString>(result);
@@ -1307,7 +1307,7 @@ FactoryBase<Impl>::AllocateRawTwoByteInternalizedString(
       Cast<SeqTwoByteString>(AllocateRawWithImmortalMap(
           size,
           RefineAllocationTypeForInPlaceInternalizableString(
-              AllocationType::kOld, map),
+              AllocationType::kSharedOld, map),
           map));
   DisallowGarbageCollection no_gc;
   answer->clear_padding_destructively(length);

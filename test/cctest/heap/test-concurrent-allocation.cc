@@ -222,6 +222,7 @@ UNINITIALIZED_TEST(ConcurrentAllocationWhileMainThreadRunsWithSafepoints) {
   v8_flags.max_old_space_size = v8_flags.conservative_stack_scanning ? 10 : 4;
   v8_flags.stress_concurrent_allocation = false;
   v8_flags.incremental_marking = false;
+
   i::FlagList::EnforceFlagImplications();
 
   v8::Isolate::CreateParams create_params;

@@ -29,6 +29,7 @@ FuzzerSupport::FuzzerSupport(int* argc, char*** argv) {
 
   i::v8_flags.expose_gc = true;
   i::v8_flags.fuzzing = true;
+  i::v8_flags.shared_heap = true;
 
   // Allow changing flags in fuzzers.
   // TODO(12887): Refactor fuzzers to not change flags after initialization.
