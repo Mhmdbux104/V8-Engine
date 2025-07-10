@@ -1,0 +1,134 @@
+diff --git a/src/compiler/bytecode-analysis.cc b/src/compiler/bytecode-analysis.cc
+index 6e18bc9fa5c..a42c72e6147 100644
+--- a/src/compiler/bytecode-analysis.cc
++++ b/src/compiler/bytecode-analysis.cc
+@@ -478,18 +478,18 @@ class BytecodeAnalysis::BytecodeAnalysisImpl {
+     DCHECK_LT(loop_header, loop_end);
+     DCHECK_LT(loop_stack_.top().header_offset, loop_header);
+     DCHECK_EQ(res_.end_to_header_.find(loop_end), res_.end_to_header_.end());
+-    DCHECK_EQ(res_.header_to_info_.find(loop_header),
+-              res_.header_to_info_.end());
++    DCHECK_EQ(res_.header_to_info_index_.find(loop_header),
++              res_.header_to_info_index_.end());
+ 
+     int parent_offset = loop_stack_.top().header_offset;
+ 
+     res_.end_to_header_.insert({loop_end, loop_header});
+-    auto it = res_.header_to_info_.insert(
+-        {loop_header, LoopInfo(parent_offset, loop_header, loop_end,
+-                               bytecode_array()->parameter_count(),
+-                               bytecode_array()->register_count(), zone())});
+-    // Get the loop info pointer from the output of insert.
+-    LoopInfo* loop_info = &it.first->second;
++    res_.loop_infos_.emplace_back(parent_offset, loop_header, loop_end,
++                                 bytecode_array()->parameter_count(),
++                                 bytecode_array()->register_count(), zone());
++    LoopInfo* loop_info = &res_.loop_infos_.back();
++    res_.header_to_info_index_.insert(
++        {loop_header, static_cast<int>(res_.loop_infos_.size() - 1)});
+ 
+     if (loop_stack_.top().loop_info) {
+       loop_stack_.top().loop_info->mark_not_innermost();
+@@ -754,7 +754,7 @@ void BytecodeAnalysis::BytecodeAnalysisImpl::Analyze() {
+ }
+ 
+ bool BytecodeAnalysis::IsLoopHeader(int offset) const {
+-  return header_to_info_.find(offset) != header_to_info_.end();
++  return header_to_info_index_.find(offset) != header_to_info_index_.end();
+ }
+ 
+ int BytecodeAnalysis::GetLoopOffsetFor(int offset) const {
+@@ -785,9 +785,11 @@ int BytecodeAnalysis::GetLoopOffsetFor(int offset) const {
+   //   |
+   //   `- end
+   // We just return the parent of the next loop (might be -1).
+-  DCHECK(header_to_info_.upper_bound(offset) != header_to_info_.end());
++  DCHECK(header_to_info_index_.upper_bound(offset) !=
++         header_to_info_index_.end());
+ 
+-  return header_to_info_.upper_bound(offset)->second.parent_offset();
++  return loop_infos_[header_to_info_index_.upper_bound(offset)->second]
++      .parent_offset();
+ }
+ 
+ int BytecodeAnalysis::GetLoopEndOffsetForInnermost(int header_offset) const {
+@@ -800,13 +802,13 @@ int BytecodeAnalysis::GetLoopEndOffsetForInnermost(int header_offset) const {
+ const LoopInfo& BytecodeAnalysis::GetLoopInfoFor(int header_offset) const {
+   DCHECK(IsLoopHeader(header_offset));
+ 
+-  return header_to_info_.find(header_offset)->second;
++  return loop_infos_[header_to_info_index_.find(header_offset)->second];
+ }
+ 
+ const LoopInfo* BytecodeAnalysis::TryGetLoopInfoFor(int header_offset) const {
+-  auto it = header_to_info_.find(header_offset);
+-  if (it == header_to_info_.end()) return nullptr;
+-  return &it->second;
++  auto it = header_to_info_index_.find(header_offset);
++  if (it == header_to_info_index_.end()) return nullptr;
++  return &loop_infos_[it->second];
+ }
+ 
+ const BytecodeLivenessState* BytecodeAnalysis::GetInLivenessFor(
+@@ -866,13 +868,12 @@ bool BytecodeAnalysis::BytecodeAnalysisImpl::ResumeJumpTargetsAreValid() {
+       valid = false;
+     }
+     // Check loops.
+-    for (const std::pair<const int, LoopInfo>& loop_info :
+-         res_.header_to_info_) {
+-      if (!loop_info.second.resume_jump_targets().empty()) {
++    for (const auto& loop_info : res_.loop_infos_) {
++      if (!loop_info.resume_jump_targets().empty()) {
+         PrintF(stderr,
+                "Found %zu resume targets at loop at offset %d, but no resume "
+                "switch\n",
+-               loop_info.second.resume_jump_targets().size(), loop_info.first);
++               loop_info.resume_jump_targets().size(), loop_info.loop_start());
+         valid = false;
+       }
+     }
+@@ -901,9 +902,9 @@ bool BytecodeAnalysis::BytecodeAnalysisImpl::ResumeJumpTargetsAreValid() {
+     valid = false;
+   }
+   // Check loops.
+-  for (const std::pair<const int, LoopInfo>& loop_info : res_.header_to_info_) {
++  for (const auto& loop_info : res_.loop_infos_) {
+     if (!ResumeJumpTargetLeavesResolveSuspendIds(
+-            loop_info.first, loop_info.second.resume_jump_targets(),
++            loop_info.loop_start(), loop_info.resume_jump_targets(),
+             &unresolved_suspend_ids)) {
+       valid = false;
+     }
+@@ -1169,7 +1170,8 @@ BytecodeAnalysis::BytecodeAnalysis(Handle<BytecodeArray> bytecode_array,
+       analyze_liveness_(analyze_liveness),
+       resume_jump_targets_(zone),
+       end_to_header_(zone),
+-      header_to_info_(zone),
++      header_to_info_index_(zone),
++      loop_infos_(zone),
+       osr_entry_point_(-1) {
+   BytecodeAnalysisImpl analysis(*this, bytecode_array, zone);
+   analysis.Analyze();
+diff --git a/src/compiler/bytecode-analysis.h b/src/compiler/bytecode-analysis.h
+index 7dad9b37a40..7260b3db08e 100644
+--- a/src/compiler/bytecode-analysis.h
++++ b/src/compiler/bytecode-analysis.h
+@@ -133,7 +133,7 @@ class V8_EXPORT_PRIVATE BytecodeAnalysis : public ZoneObject {
+   // null if there isn't any.
+   const LoopInfo* TryGetLoopInfoFor(int header_offset) const;
+ 
+-  const ZoneMap<int, LoopInfo>& GetLoopInfos() const { return header_to_info_; }
++  const ZoneVector<LoopInfo>& GetLoopInfos() const { return loop_infos_; }
+ 
+   // Get the top-level resume jump targets.
+   const ZoneVector<ResumeJumpTarget>& resume_jump_targets() const {
+@@ -175,7 +175,8 @@ class V8_EXPORT_PRIVATE BytecodeAnalysis : public ZoneObject {
+   bool const analyze_liveness_;
+   ZoneVector<ResumeJumpTarget> resume_jump_targets_;
+   ZoneMap<int, int> end_to_header_;
+-  ZoneMap<int, LoopInfo> header_to_info_;
++  ZoneMap<int, int> header_to_info_index_;
++  ZoneVector<LoopInfo> loop_infos_;
+   int osr_entry_point_;
+   std::optional<BytecodeLivenessMap> liveness_map_;
+   int bytecode_count_ = -1;

@@ -133,7 +133,7 @@ class V8_EXPORT_PRIVATE BytecodeAnalysis : public ZoneObject {
   // null if there isn't any.
   const LoopInfo* TryGetLoopInfoFor(int header_offset) const;
 
-  const ZoneMap<int, LoopInfo>& GetLoopInfos() const { return header_to_info_; }
+  const ZoneVector<LoopInfo>& GetLoopInfos() const { return loop_infos_; }
 
   // Get the top-level resume jump targets.
   const ZoneVector<ResumeJumpTarget>& resume_jump_targets() const {
@@ -171,11 +171,13 @@ class V8_EXPORT_PRIVATE BytecodeAnalysis : public ZoneObject {
     return *liveness_map_;
   }
 
+  LoopInfo& GetMutableLoopInfoFor(int header_offset);
+
   BytecodeOffset const osr_bailout_id_;
   bool const analyze_liveness_;
   ZoneVector<ResumeJumpTarget> resume_jump_targets_;
   ZoneMap<int, int> end_to_header_;
-  ZoneMap<int, LoopInfo> header_to_info_;
+  ZoneVector<LoopInfo> loop_infos_;
   int osr_entry_point_;
   std::optional<BytecodeLivenessMap> liveness_map_;
   int bytecode_count_ = -1;
