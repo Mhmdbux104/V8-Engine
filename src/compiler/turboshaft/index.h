@@ -186,6 +186,10 @@ class OptionalOpIndex : protected OpIndex {
     return OpIndex(*this);
   }
   constexpr OpIndex value_or_invalid() const { return OpIndex(*this); }
+  constexpr uint32_t id_or_max() const {
+    if (has_value()) return value().id();
+    return std::numeric_limits<uint32_t>::max();
+  }
 
   template <typename H>
   friend H AbslHashValue(H h, const OptionalOpIndex& idx) {
