@@ -16,6 +16,40 @@
       "message": "PTAL",
       "revId": "ddef527f7ffe46a7ac3a70e535cc6bd2a175fe45",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54820401_87cc5af8",
+        "filename": "src/regexp/regexp-macro-assembler-tracer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-07-10T05:04:45Z",
+      "side": 1,
+      "message": "I think we can avoid all of this by adding a RegExpMacroAssembler ctor that takes another asm and copies member values.",
+      "revId": "ddef527f7ffe46a7ac3a70e535cc6bd2a175fe45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17e8d4c8_271c89ce",
+        "filename": "src/regexp/regexp-macro-assembler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-07-10T05:04:45Z",
+      "side": 1,
+      "message": "? what are these? Was there a team decision to include such comments in our code? Also there\u0027s a typo membmer.",
+      "revId": "ddef527f7ffe46a7ac3a70e535cc6bd2a175fe45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
