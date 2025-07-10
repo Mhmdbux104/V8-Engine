@@ -52,6 +52,24 @@
       "parentUuid": "39737970_dc4c04b1",
       "revId": "f40c8d53cd6e42a16f647788be11d8c6ad4f8003",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47aeab67_2d70e367",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2025-07-10T07:11:28Z",
+      "side": 1,
+      "message": "The large budget (a little less than INT_MAX / 2) is set by [here](https://source.chromium.org/chromium/chromium/src/+/main:v8/src/maglev/maglev-compiler.cc;drc\u003d4c461914b8616f0677e301f0c3335664cab94777;l\u003d337). This large budget won\u0027t be actually consumed because the interrupt budget will be set to reasonable value after aborting compilation (sorry, I previously think the large budget will be actually consumed).\nChanging this line of code from kReduce to kReset can not avoid setting a large budget, because the tiering status has not been changed from kInProgress to kNone, TieringManager::InterruptBudgetFor return INT_MAX / 2. \nThis line of code seems meaningless, what do you think of trying to [remove this line of code](https://chromium-review.googlesource.com/c/v8/v8/+/6720824)?",
+      "parentUuid": "88d6623d_b85f01a3",
+      "revId": "f40c8d53cd6e42a16f647788be11d8c6ad4f8003",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
