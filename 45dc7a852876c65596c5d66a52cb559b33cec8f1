@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "520c353a_b8cf8423",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2025-07-10T13:13:10Z",
+      "side": 1,
+      "message": "Please take a look and comment if things should be done differently. I will push the Chromium-side changes with all counters once this is landed. Thanks!",
+      "revId": "45dc7a852876c65596c5d66a52cb559b33cec8f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

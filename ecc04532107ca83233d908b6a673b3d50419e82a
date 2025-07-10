@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7b479ec_fd616ef1",
+        "filename": "include/v8-isolate.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 654,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2025-07-10T13:13:10Z",
+      "side": 0,
+      "message": "We\u0027re fine re-using this value and the matching obsolete one above because it has not yet been wired to the data collection on Chromium side. So there is no confusion about the value and its semantic meaning.",
+      "revId": "ecc04532107ca83233d908b6a673b3d50419e82a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
