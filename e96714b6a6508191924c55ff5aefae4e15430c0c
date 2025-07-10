@@ -3,6 +3,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "cb4e1708_daae3bd6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1572588
+      },
+      "writtenOn": "2025-07-10T07:37:14Z",
+      "side": 1,
+      "message": "LGTM.This CL would fix the regression by using condition mov.\n\nFunctionPrototypeApply: 104 -\u003e 92 ( Change: -12, Change Rate: -11.54% )\nReflectApply: 120 -\u003e 88 ( Change: -32, Change Rate: -26.67% )\nReflectConstruct: 120 -\u003e 88 ( Change: -32, Change Rate: -26.67% )",
+      "revId": "e96714b6a6508191924c55ff5aefae4e15430c0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "9e7c779a_e17c387b",
         "filename": "src/builtins/riscv/builtins-riscv.cc",
         "patchSetId": 2
