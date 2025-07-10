@@ -35,13 +35,14 @@ class MergePointInterpreterFrameState;
 // other -- again, the LHS here is expected to be mutated.
 template <typename Key, typename Value,
           typename MergeFunc = std::equal_to<Value>>
-void DestructivelyIntersect(ZoneMap<Key, Value>& lhs_map,
-                            const ZoneMap<Key, Value>& rhs_map,
+void DestructivelyIntersect(ZoneAbslBTreeMap<Key, Value>& lhs_map,
+                            const ZoneAbslBTreeMap<Key, Value>& rhs_map,
                             MergeFunc&& func = MergeFunc()) {
-  // Walk the two maps in lock step. This relies on the fact that ZoneMaps are
-  // sorted.
-  typename ZoneMap<Key, Value>::iterator lhs_it = lhs_map.begin();
-  typename ZoneMap<Key, Value>::const_iterator rhs_it = rhs_map.begin();
+  // Walk the two maps in lock step. This relies on the fact that
+  // ZoneAbslBTreeMaps are sorted.
+  typename ZoneAbslBTreeMap<Key, Value>::iterator lhs_it = lhs_map.begin();
+  typename ZoneAbslBTreeMap<Key, Value>::const_iterator rhs_it =
+      rhs_map.begin();
   while (lhs_it != lhs_map.end() && rhs_it != rhs_map.end()) {
     if (lhs_it->first < rhs_it->first) {
       // Remove from LHS elements that are not in RHS.
@@ -257,7 +258,8 @@ class NodeInfo {
   // Maps for a node. Sets of maps that only contain stable maps are valid
   // across side-effecting calls, as long as we install a dependency, otherwise
   // they are cleared on side-effects.
-  // TODO(v8:7700): Investigate a better data structure to use than ZoneMap.
+  // TODO(v8:7700): Investigate a better data structure to use than
+  // ZoneAbslBTreeMap.
   bool possible_maps_are_known_ = false;
   PossibleMaps possible_maps_;
 
@@ -268,7 +270,7 @@ struct LoopEffects;
 
 struct KnownNodeAspects {
   // Permanently valid if checked in a dominator.
-  using NodeInfos = ZoneMap<ValueNode*, NodeInfo>;
+  using NodeInfos = ZoneAbslBTreeMap<ValueNode*, NodeInfo>;
 
   // Copy constructor is defaulted but private so that we explicitly call the
   // Clone method.
@@ -551,7 +553,8 @@ struct KnownNodeAspects {
   // Maps key->object->value, so that stores to a key can invalidate all loads
   // of that key (in case the objects are aliasing).
   using LoadedPropertyMap =
-      ZoneMap<LoadedPropertyMapKey, ZoneMap<ValueNode*, ValueNode*>>;
+      ZoneAbslBTreeMap<LoadedPropertyMapKey,
+                       ZoneAbslBTreeMap<ValueNode*, ValueNode*>>;
 
   // Valid across side-effecting calls, as long as we install a dependency.
   LoadedPropertyMap loaded_constant_properties;
@@ -559,7 +562,8 @@ struct KnownNodeAspects {
   LoadedPropertyMap loaded_properties;
 
   // Unconditionally valid across side-effecting calls.
-  ZoneMap<std::tuple<ValueNode*, int>, ValueNode*> loaded_context_constants;
+  ZoneAbslBTreeMap<std::tuple<ValueNode*, int>, ValueNode*>
+      loaded_context_constants;
   enum class ContextSlotLoadsAlias : uint8_t {
     kNone,
     kOnlyLoadsRelativeToCurrentContext,
@@ -582,14 +586,15 @@ struct KnownNodeAspects {
 
   // Flushed after side-effecting calls.
   using LoadedContextSlotsKey = std::tuple<ValueNode*, int>;
-  using LoadedContextSlots = ZoneMap<LoadedContextSlotsKey, ValueNode*>;
+  using LoadedContextSlots =
+      ZoneAbslBTreeMap<LoadedContextSlotsKey, ValueNode*>;
   LoadedContextSlots loaded_context_slots;
 
   struct AvailableExpression {
     NodeBase* node;
     uint32_t effect_epoch;
   };
-  ZoneMap<uint32_t, AvailableExpression> available_expressions;
+  ZoneAbslBTreeMap<uint32_t, AvailableExpression> available_expressions;
   uint32_t effect_epoch() const { return effect_epoch_; }
   static constexpr uint32_t kEffectEpochForPureInstructions =
       std::numeric_limits<uint32_t>::max();

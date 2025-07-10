@@ -49,8 +49,8 @@ void KnownNodeAspects::Merge(const KnownNodeAspects& other, Zone* zone) {
   this->any_map_for_any_node_is_unstable = any_merged_map_is_unstable;
 
   auto merge_loaded_properties =
-      [](ZoneMap<ValueNode*, ValueNode*>& lhs,
-         const ZoneMap<ValueNode*, ValueNode*>& rhs) {
+      [](ZoneAbslBTreeMap<ValueNode*, ValueNode*>& lhs,
+         const ZoneAbslBTreeMap<ValueNode*, ValueNode*>& rhs) {
         // Loaded properties are maps of maps, so just do the destructive
         // intersection recursively.
         DestructivelyIntersect(lhs, rhs);
