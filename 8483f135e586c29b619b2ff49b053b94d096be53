@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6fd79eb_5eee0027",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-07-10T14:15:47Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "8483f135e586c29b619b2ff49b053b94d096be53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "413d420e_c37b30e9",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2634,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-07-10T14:15:47Z",
+      "side": 1,
+      "message": "const auto",
+      "range": {
+        "startLine": 2634,
+        "startChar": 2,
+        "endLine": 2634,
+        "endChar": 6
+      },
+      "revId": "8483f135e586c29b619b2ff49b053b94d096be53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
