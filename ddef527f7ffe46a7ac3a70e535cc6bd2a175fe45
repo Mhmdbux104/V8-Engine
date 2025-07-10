@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0d365322_5b3653e7",
+        "filename": "src/regexp/regexp-macro-assembler-tracer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-07-10T08:06:43Z",
+      "side": 1,
+      "message": "Please do, that\u0027s the logical place for it (and imo then we don\u0027t need the LINT comments).",
+      "parentUuid": "c1ea7693_bd7e162d",
+      "revId": "ddef527f7ffe46a7ac3a70e535cc6bd2a175fe45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "17e8d4c8_271c89ce",
         "filename": "src/regexp/regexp-macro-assembler.h",
         "patchSetId": 1
@@ -84,6 +102,24 @@
       "side": 1,
       "message": "http://go/gerrit-ifthisthenthat\n\nWe use them in a couple of places in V8 by now. Pretty useful.\n\nThanks for spotting the typo!",
       "parentUuid": "17e8d4c8_271c89ce",
+      "revId": "ddef527f7ffe46a7ac3a70e535cc6bd2a175fe45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58b6c7fb_7eb62cc4",
+        "filename": "src/regexp/regexp-macro-assembler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-07-10T08:06:43Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "77a6e36c_e29962dd",
       "revId": "ddef527f7ffe46a7ac3a70e535cc6bd2a175fe45",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
