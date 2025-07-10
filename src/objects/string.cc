@@ -1049,6 +1049,27 @@ V8_INLINE void WriteToFlat2Impl(SinkCharT*& rdst, wtf_stack_top_t& top,
 
 // static
 template <typename SinkCharT>
+void String::WriteToFlat_Single(
+    Tagged<ConsString> source, SinkCharT* sink, uint32_t start, uint32_t length,
+    const SharedStringAccessGuardIfNeeded& access_guard) {
+  DCHECK_EQ(start, 0);
+  DCHECK_EQ(length, source->length());
+  DCHECK_NE(length, 0);
+  DisallowGarbageCollection no_gc;
+
+  Tagged<String> l = source->first();
+  Tagged<String> r = source->second();
+
+  uint32_t l_length = l->length();
+  uint32_t r_length = r->length();
+  WriteNonConsToFlat2(l, StringShape{l}, sink, 0, l_length, access_guard,
+                      no_gc);
+  WriteNonConsToFlat2(r, StringShape{r}, sink + l_length, 0, r_length,
+                      access_guard, no_gc);
+}
+
+// static
+template <typename SinkCharT>
 void String::WriteToFlat2(SinkCharT* dst, Tagged<ConsString> src,
                           uint32_t src_index, uint32_t length,
                           const SharedStringAccessGuardIfNeeded& aguard,
@@ -2272,6 +2293,12 @@ template EXPORT_TEMPLATE_DEFINE(V8_EXPORT_PRIVATE) void String::WriteToFlat(
 template EXPORT_TEMPLATE_DEFINE(V8_EXPORT_PRIVATE) void String::WriteToFlat(
     Tagged<String>, uint8_t*, uint32_t, uint32_t,
     const SharedStringAccessGuardIfNeeded&);
+template EXPORT_TEMPLATE_DEFINE(V8_EXPORT_PRIVATE) void String::
+    WriteToFlat_Single(Tagged<ConsString>, uint16_t*, uint32_t, uint32_t to,
+                       const SharedStringAccessGuardIfNeeded&);
+template EXPORT_TEMPLATE_DEFINE(V8_EXPORT_PRIVATE) void String::
+    WriteToFlat_Single(Tagged<ConsString>, uint8_t*, uint32_t, uint32_t,
+                       const SharedStringAccessGuardIfNeeded&);
 template EXPORT_TEMPLATE_DEFINE(V8_EXPORT_PRIVATE) void String::WriteToFlat2(
     uint8_t*, Tagged<ConsString>, uint32_t, uint32_t,
     const SharedStringAccessGuardIfNeeded&, const DisallowGarbageCollection&);
