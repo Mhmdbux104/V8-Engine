@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c1ea7693_bd7e162d",
+        "filename": "src/regexp/regexp-macro-assembler-tracer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-07-10T08:00:22Z",
+      "side": 1,
+      "message": "Yeah sure we could move all of this stuff also directly to a RegExpMacroAssembler Copy Constructor, if you prefer that. I added it to the RegExpMacroAssemblerTracer since it\u0027s only used here and the code would be the same.",
+      "parentUuid": "54820401_87cc5af8",
+      "revId": "ddef527f7ffe46a7ac3a70e535cc6bd2a175fe45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "17e8d4c8_271c89ce",
         "filename": "src/regexp/regexp-macro-assembler.h",
         "patchSetId": 1
@@ -48,6 +66,24 @@
       "writtenOn": "2025-07-10T05:04:45Z",
       "side": 1,
       "message": "? what are these? Was there a team decision to include such comments in our code? Also there\u0027s a typo membmer.",
+      "revId": "ddef527f7ffe46a7ac3a70e535cc6bd2a175fe45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77a6e36c_e29962dd",
+        "filename": "src/regexp/regexp-macro-assembler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-07-10T08:00:22Z",
+      "side": 1,
+      "message": "http://go/gerrit-ifthisthenthat\n\nWe use them in a couple of places in V8 by now. Pretty useful.\n\nThanks for spotting the typo!",
+      "parentUuid": "17e8d4c8_271c89ce",
       "revId": "ddef527f7ffe46a7ac3a70e535cc6bd2a175fe45",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
