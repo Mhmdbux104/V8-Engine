@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f1e41139_07c79f11",
+        "filename": "src/builtins/riscv/builtins-riscv.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1464828
+      },
+      "writtenOn": "2025-07-10T01:56:40Z",
+      "side": 1,
+      "message": "I update code and implemented it.",
+      "parentUuid": "ba845182_c3e9ccf3",
+      "revId": "4069900b28fd6e17fbb53a0e19dd68c74d568cc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9774c2cc_aae4beec",
         "filename": "src/builtins/riscv/builtins-riscv.cc",
         "patchSetId": 8
@@ -48,6 +66,24 @@
       "writtenOn": "2025-07-09T09:35:42Z",
       "side": 1,
       "message": "Isn\u0027t this already checked if `V8_JITLESS_BOOL` is true?",
+      "revId": "4069900b28fd6e17fbb53a0e19dd68c74d568cc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33560b3c_a55e879f",
+        "filename": "src/builtins/riscv/builtins-riscv.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1464828
+      },
+      "writtenOn": "2025-07-10T01:56:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9774c2cc_aae4beec",
       "revId": "4069900b28fd6e17fbb53a0e19dd68c74d568cc1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
