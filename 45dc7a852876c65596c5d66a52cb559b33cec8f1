@@ -56,6 +56,30 @@
       },
       "revId": "45dc7a852876c65596c5d66a52cb559b33cec8f1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b71dada_7b8cf00c",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 4845,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2025-07-10T14:28:14Z",
+      "side": 1,
+      "message": ":facepalm: It fell victim to the last round of refactoring. Added it back now, thanks!",
+      "parentUuid": "055d4283_37c393c9",
+      "range": {
+        "startLine": 4844,
+        "startChar": 0,
+        "endLine": 4845,
+        "endChar": 71
+      },
+      "revId": "45dc7a852876c65596c5d66a52cb559b33cec8f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
