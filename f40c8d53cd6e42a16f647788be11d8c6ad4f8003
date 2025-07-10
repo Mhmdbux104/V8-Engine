@@ -88,6 +88,24 @@
       "parentUuid": "47aeab67_2d70e367",
       "revId": "f40c8d53cd6e42a16f647788be11d8c6ad4f8003",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88ce0899_87c4adf1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2025-07-10T08:28:00Z",
+      "side": 1,
+      "message": "After my lined [sets](https://source.chromium.org/chromium/chromium/src/+/main:v8/src/maglev/maglev-compiler.cc;drc\u003d4c461914b8616f0677e301f0c3335664cab94777;l\u003d337), the tiering_in_progress will be reset [here](https://source.chromium.org/chromium/chromium/src/+/main:v8/src/codegen/compiler.cc;drc\u003dc13399090539582640a92c3e360362f2d91c14a8;l\u003d4571), in JSFunction::SetTieringInProgress, the budget will be set to reasonable value [here](https://source.chromium.org/chromium/chromium/src/+/main:v8/src/objects/js-function-inl.h;drc\u003d89d86374d4eaae6c7f911be96bd00ff23427684a;l\u003d416). I don\u0027t understand the reason of repeatedly resetting tiering_in_progress.",
+      "parentUuid": "1592c293_10f60216",
+      "revId": "f40c8d53cd6e42a16f647788be11d8c6ad4f8003",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
