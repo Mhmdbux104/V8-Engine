@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae507467_9d18bcbd",
+        "filename": "src/maglev/maglev-reducer.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-07-10T12:40:06Z",
+      "side": 1,
+      "message": "I\u0027m not sure about this one. The pattern we have in most places is that we check outside of RegisterNode whether it needs to be called; if we want to move that check into here (which is reasonable), then we should also remove those external checks.",
+      "range": {
+        "startLine": 319,
+        "startChar": 4,
+        "endLine": 319,
+        "endChar": 31
+      },
+      "revId": "1e7e05881498db0692abe4ac1b48117b166524e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
