@@ -525,6 +525,13 @@ declare_args() {
   v8_function_arguments_caller_are_own_props = false
 }
 
+if (target_os == "ios" && target_platform == "tvos") {
+  # tvOS runs in single process mode and is not allowed to use JIT. But, if
+  # `v8_enable_drumbrake` is set, WebAssembly can work in Wasm interpreter
+  # mode without JIT.
+  v8_enable_drumbrake = true
+}
+
 # Derived defaults.
 if (cppgc_enable_verify_heap == "") {
   cppgc_enable_verify_heap = v8_enable_debugging_features || v8_dcheck_always_on
@@ -572,7 +579,7 @@ if (v8_enable_snapshot_native_code_counters == "") {
 if (v8_enable_drumbrake && v8_enable_webassembly) {
   assert(
       is_drumbrake_supported,
-      "DrumBrake is only available on x64, arm64 on Windows, Linux and MacOS.")
+      "DrumBrake is only available on x64, arm64 on Windows, Linux, MacOS, and tvOS.")
 }
 if (v8_enable_black_allocated_pages == "") {
   v8_enable_black_allocated_pages = !v8_enable_sticky_mark_bits
