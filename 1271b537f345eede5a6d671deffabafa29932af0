@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0129af38_db9e5ebb",
+        "filename": "test/mjsunit/compiler/fast-api-calls-nested.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-07-10T05:51:04Z",
+      "side": 1,
+      "message": "The test failures are because this testing API function used here didn\u0027t exist back then. I think we should just remove this test and the changes in mjsunit.status to fix this.",
+      "revId": "1271b537f345eede5a6d671deffabafa29932af0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
