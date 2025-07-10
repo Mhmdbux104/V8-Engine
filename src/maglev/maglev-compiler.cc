@@ -71,13 +71,12 @@ bool MaglevCompiler::Compile(LocalIsolate* local_isolate,
     UnparkedScopeIfOnBackground unparked_scope(local_isolate->heap());
 
     // Build graph.
-    if (v8_flags.print_maglev_code || v8_flags.code_comments ||
-        v8_flags.print_maglev_graph || v8_flags.print_maglev_graphs ||
-        v8_flags.trace_maglev_graph_building ||
+    if (v8_flags.print_maglev_code || v8_flags.print_maglev_graph ||
+        v8_flags.print_maglev_graphs || v8_flags.trace_maglev_graph_building ||
         v8_flags.trace_maglev_escape_analysis ||
         v8_flags.trace_maglev_phi_untagging || v8_flags.trace_maglev_regalloc ||
         v8_flags.trace_maglev_object_tracking ||
-        v8_flags.maglev_untagged_phis || v8_flags.trace_maglev_truncation) {
+        v8_flags.trace_maglev_truncation) {
       is_tracing_enabled = compilation_info->toplevel_compilation_unit()
                                ->shared_function_info()
                                .object()
