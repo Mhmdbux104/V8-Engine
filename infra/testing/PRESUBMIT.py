@@ -29,6 +29,7 @@ SUPPORTED_SWARMING_DIMENSIONS = [
   'device_os',
   'device_type',
   'gpu',
+  'host_class',
   'os',
   'pool',
 ]
