@@ -10,6 +10,7 @@
 #include "src/execution/local-isolate.h"
 #include "src/maglev/maglev-graph-optimizer.h"
 #include "src/maglev/maglev-graph-processor.h"
+#include "src/maglev/maglev-ir.h"
 #include "src/maglev/maglev-reducer-inl.h"
 
 namespace v8::internal::maglev {
@@ -122,7 +123,9 @@ MaybeReduceResult MaglevInliner::BuildInlineFunction(
                                               call_exception_handler_info);
   rem_handlers_in_call_block.DropHead();
 
-  // Truncate the basic block and remove the generic call node.
+  // Truncate the basic block. The generic call node will remain in the graph.
+  // It will either be updated with an Identity to the returned value or a Dead
+  // node.
   ZoneVector<Node*> rem_nodes_in_call_block =
       call_block->Split(call_node, zone());
 
@@ -157,6 +160,7 @@ MaybeReduceResult MaglevInliner::BuildInlineFunction(
       call_node->closure().node(), call_node->new_target().node());
 
   if (result.IsDoneWithAbort()) {
+    call_node->OverwriteWithDead();
     // Since the rest of the block is dead, these nodes don't belong
     // to any basic block anymore.
     for (auto node : rem_nodes_in_call_block) {
@@ -234,6 +238,11 @@ std::vector<BasicBlock*> MaglevInliner::TruncateGraphAt(BasicBlock* block) {
 ValueNode* MaglevInliner::EnsureTagged(MaglevGraphBuilder& builder,
                                        ValueNode* node) {
   // TODO(victorgomes): Use KNA to create better conversion nodes?
+  if (node->Is<Identity>()) {
+    // TODO(victorgomes): Properly support identities with different
+    // value representations.
+    return EnsureTagged(builder, node->input(0).node());
+  }
   switch (node->value_representation()) {
     case ValueRepresentation::kInt32:
       return builder.reducer().AddNewNodeNoInputConversion<Int32ToNumber>(
