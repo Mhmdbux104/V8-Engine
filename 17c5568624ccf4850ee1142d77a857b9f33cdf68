@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4452cd8_7c2c52e0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-07-10T14:30:12Z",
+      "side": 1,
+      "message": "PTAL.",
+      "revId": "17c5568624ccf4850ee1142d77a857b9f33cdf68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39c42fbe_fc4b0110",
+        "filename": "src/compiler/turboshaft/wasm-gc-typed-optimization-reducer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-07-10T14:30:12Z",
+      "side": 1,
+      "message": "This is the equivalent of the change to the function body decoder; here we need the same bailout after type inference.",
+      "range": {
+        "startLine": 182,
+        "startChar": 10,
+        "endLine": 182,
+        "endChar": 51
+      },
+      "revId": "17c5568624ccf4850ee1142d77a857b9f33cdf68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8688276a_6e616a8f",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 7903,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-07-10T14:30:12Z",
+      "side": 1,
+      "message": "Dunno why I left out `is_final` here originally. When the `type` itself is already final anyway, then all references to it (`target_type`) are effectively \"exact\".",
+      "range": {
+        "startLine": 7903,
+        "startChar": 34,
+        "endLine": 7903,
+        "endChar": 47
+      },
+      "revId": "17c5568624ccf4850ee1142d77a857b9f33cdf68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48468e9b_8eb4045c",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 6351,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-07-10T14:30:12Z",
+      "side": 1,
+      "message": "This caused incorrect behavior: we\u0027d take the branch although we shouldn\u0027t.",
+      "range": {
+        "startLine": 6351,
+        "startChar": 16,
+        "endLine": 6351,
+        "endChar": 46
+      },
+      "revId": "17c5568624ccf4850ee1142d77a857b9f33cdf68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf6e880a_77c9e7a6",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 6369,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-07-10T14:30:12Z",
+      "side": 1,
+      "message": "This caused DCHECK failures due to mismatching heights between the decoder\u0027s value stack and Liftoff\u0027s value stack.",
+      "range": {
+        "startLine": 6369,
+        "startChar": 12,
+        "endLine": 6369,
+        "endChar": 54
+      },
+      "revId": "17c5568624ccf4850ee1142d77a857b9f33cdf68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "869a57ff_b7046e47",
+        "filename": "src/wasm/module-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 642,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-07-10T14:30:12Z",
+      "side": 1,
+      "message": "...however it did *not* say \"described by descriptor $123\", it only said \"described by descriptor\". Yay.",
+      "range": {
+        "startLine": 642,
+        "startChar": 6,
+        "endLine": 642,
+        "endChar": 52
+      },
+      "revId": "17c5568624ccf4850ee1142d77a857b9f33cdf68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1883a1e2_b520e1b2",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 8692,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-07-10T14:30:12Z",
+      "side": 1,
+      "message": "In unreachable code, this DCHECK would fail, because `descriptor` isn\u0027t necessarily valid then.",
+      "range": {
+        "startLine": 8692,
+        "startChar": 37,
+        "endLine": 8692,
+        "endChar": 58
+      },
+      "revId": "17c5568624ccf4850ee1142d77a857b9f33cdf68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
