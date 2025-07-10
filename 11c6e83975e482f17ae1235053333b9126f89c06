@@ -33,6 +33,24 @@
       "message": "Hello, on ppc64, 32 bit addition overflow doesn\u0027t use the normal kOverflow flag for detection. Would it be a good idea to let SmiTagInt32AndSetFlags to return the flag instead?",
       "revId": "11c6e83975e482f17ae1235053333b9126f89c06",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8efd78f9_ca88105e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-07-10T14:31:42Z",
+      "side": 1,
+      "message": "Thank you for your suggestion! On 64-bit platforms, we often have full 32-bit smis, so tagging an int32 and turning it into a smi cannot overflow there. What is the situation on ppc64?",
+      "parentUuid": "3e8e93eb_2acbd9e1",
+      "revId": "11c6e83975e482f17ae1235053333b9126f89c06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
