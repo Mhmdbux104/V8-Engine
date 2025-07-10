@@ -810,9 +810,11 @@ inline void MaglevAssembler::SetMapAsRoot(Register object, RootIndex map) {
 
 inline void MaglevAssembler::SmiTagInt32AndJumpIfFail(
     Register dst, Register src, Label* fail, Label::Distance distance) {
-  SmiTagInt32AndSetFlags(dst, src);
   if (!SmiValuesAre32Bits()) {
+    SmiTagInt32AndSetFlags(dst, src);
     JumpIf(kOverflow, fail, distance);
+  } else {
+    SmiTag(dst, src);
   }
 }
 
@@ -823,10 +825,11 @@ inline void MaglevAssembler::SmiTagInt32AndJumpIfFail(
 
 inline void MaglevAssembler::SmiTagInt32AndJumpIfSuccess(
     Register dst, Register src, Label* success, Label::Distance distance) {
-  SmiTagInt32AndSetFlags(dst, src);
   if (!SmiValuesAre32Bits()) {
+    SmiTagInt32AndSetFlags(dst, src);
     JumpIf(kNoOverflow, success, distance);
   } else {
+    SmiTag(dst, src);
     jmp(success);
   }
 }
@@ -837,9 +840,11 @@ inline void MaglevAssembler::SmiTagInt32AndJumpIfSuccess(
 }
 
 inline void MaglevAssembler::UncheckedSmiTagInt32(Register dst, Register src) {
-  SmiTagInt32AndSetFlags(dst, src);
   if (!SmiValuesAre32Bits()) {
+    SmiTagInt32AndSetFlags(dst, src);
     Assert(kNoOverflow, AbortReason::kInputDoesNotFitSmi);
+  } else {
+    SmiTag(dst, src);
   }
 }
 
@@ -852,9 +857,11 @@ inline void MaglevAssembler::SmiTagUint32AndJumpIfFail(
   // Perform an unsigned comparison against Smi::kMaxValue.
   CompareInt32AndJumpIf(src, Smi::kMaxValue, kUnsignedGreaterThan, fail,
                         distance);
-  SmiTagInt32AndSetFlags(dst, src);
   if (!SmiValuesAre32Bits()) {
+    SmiTagInt32AndSetFlags(dst, src);
     Assert(kNoOverflow, AbortReason::kInputDoesNotFitSmi);
+  } else {
+    SmiTag(dst, src);
   }
 }
 
@@ -867,9 +874,11 @@ inline void MaglevAssembler::SmiTagIntPtrAndJumpIfFail(
     Register dst, Register src, Label* fail, Label::Distance distance) {
   CheckIntPtrIsSmi(src, fail, distance);
   // If the IntPtr is in the Smi range, we can treat it as Int32.
-  SmiTagInt32AndSetFlags(dst, src);
   if (!SmiValuesAre32Bits()) {
+    SmiTagInt32AndSetFlags(dst, src);
     Assert(kNoOverflow, AbortReason::kInputDoesNotFitSmi);
+  } else {
+    SmiTag(dst, src);
   }
 }
 
@@ -900,9 +909,11 @@ inline void MaglevAssembler::UncheckedSmiTagUint32(Register dst, Register src) {
     CompareInt32AndAssert(src, Smi::kMaxValue, kUnsignedLessThanEqual,
                           AbortReason::kInputDoesNotFitSmi);
   }
-  SmiTagInt32AndSetFlags(dst, src);
   if (!SmiValuesAre32Bits()) {
+    SmiTagInt32AndSetFlags(dst, src);
     Assert(kNoOverflow, AbortReason::kInputDoesNotFitSmi);
+  } else {
+    SmiTag(dst, src);
   }
 }
 

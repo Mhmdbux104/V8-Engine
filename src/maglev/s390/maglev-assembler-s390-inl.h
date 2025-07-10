@@ -217,16 +217,13 @@ inline void MaglevAssembler::BindBlock(BasicBlock* block) {
 
 inline void MaglevAssembler::SmiTagInt32AndSetFlags(Register dst,
                                                     Register src) {
-  if (SmiValuesAre31Bits()) {
-    AddS32(dst, src, src);
-  } else {
-    SmiTag(dst, src);
-  }
+  static_assert(!SmiValuesAre32Bits());
+  AddS32(dst, src, src);
 }
 
 inline void MaglevAssembler::CheckInt32IsSmi(Register obj, Label* fail,
                                              Register scratch) {
-  DCHECK(!SmiValuesAre32Bits());
+  static_assert(!SmiValuesAre32Bits());
   if (scratch == Register::no_reg()) {
     scratch = r0;
   }
