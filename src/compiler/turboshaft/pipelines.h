@@ -14,6 +14,7 @@
 #include "src/compiler/turbofan-graph-visualizer.h"
 #include "src/compiler/turboshaft/block-instrumentation-phase.h"
 #include "src/compiler/turboshaft/build-graph-phase.h"
+#include "src/compiler/turboshaft/check-minimization-phase.h"
 #include "src/compiler/turboshaft/code-elimination-and-simplification-phase.h"
 #include "src/compiler/turboshaft/debug-feature-lowering-phase.h"
 #include "src/compiler/turboshaft/decompression-optimization-phase.h"
@@ -188,6 +189,10 @@ class V8_EXPORT_PRIVATE Pipeline {
       RUN_MAYBE_ABORT(turboshaft::WasmInJSInliningPhase);
     }
 #endif  // !V8_ENABLE_WEBASSEMBLY
+
+    if (v8_flags.turboshaft_check_elimination) {
+      RUN_MAYBE_ABORT(turboshaft::CheckMinimizationPhase);
+    }
 
     RUN_MAYBE_ABORT(turboshaft::MachineLoweringPhase);
 
