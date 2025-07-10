@@ -316,7 +316,9 @@ class MaglevReducer {
   }
 
   void RegisterNode(NodeBase* node) {
-    graph_labeller()->RegisterNode(node, &current_provenance_);
+    if (has_graph_labeller()) {
+      graph_labeller()->RegisterNode(node, &current_provenance_);
+    }
   }
 
   bool has_graph_labeller() const { return graph()->has_graph_labeller(); }
