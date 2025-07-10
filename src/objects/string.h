@@ -106,6 +106,37 @@ class StringShape {
 #endif
 };
 
+class FlattenStrategy {
+ public:
+  inline FlattenStrategy(Tagged<ConsString> string, uint32_t length);
+
+  template <typename SinkCharT>
+  inline void WriteToFlat(SinkCharT* dst,
+                          const SharedStringAccessGuardIfNeeded& aguard,
+                          const DisallowGarbageCollection& no_gc);
+
+ private:
+  inline void SelectStrategy();
+
+  struct Stats {
+    uint32_t max_depth = 0;
+    uint32_t cons_lhs = 0;
+    uint32_t cons_rhs = 0;
+  };
+
+  static constexpr uint32_t kMaxSampleDepth = 8;
+  inline void Sample(Tagged<ConsString> s, uint32_t depth, Stats* stats);
+
+  enum {
+    kSingle,
+    kIterativeReverseDfs,
+    kGeneric,
+  } strategy_;
+
+  Tagged<ConsString> string_;
+  uint32_t length_;
+};
+
 // The String abstract class captures JavaScript string values:
 //
 // Ecma-262:
@@ -537,6 +568,10 @@ V8_OBJECT class String : public Name {
   static void WriteToFlat(Tagged<String> source, SinkCharT* sink,
                           uint32_t start, uint32_t length,
                           const SharedStringAccessGuardIfNeeded& access_guard);
+  template <typename SinkCharT>
+  static void WriteToFlat_Single(
+      Tagged<ConsString> source, SinkCharT* sink, uint32_t start,
+      uint32_t length, const SharedStringAccessGuardIfNeeded& access_guard);
 
   // Note: this WriteToFlat variant is optimized for the common append-to-end
   // string builder pattern. Unlike the more generic WriteToFlat, it supports
@@ -807,6 +842,14 @@ extern template EXPORT_TEMPLATE_DECLARE(V8_EXPORT_PRIVATE)
 extern template EXPORT_TEMPLATE_DECLARE(V8_EXPORT_PRIVATE)
   void String::WriteToFlat(Tagged<String> source, uint16_t* sink, uint32_t from,
                            uint32_t to, const SharedStringAccessGuardIfNeeded&);
+extern template EXPORT_TEMPLATE_DECLARE(V8_EXPORT_PRIVATE)
+  void String::WriteToFlat_Single(Tagged<ConsString> source, uint8_t* sink,
+                                  uint32_t from, uint32_t to,
+                                  const SharedStringAccessGuardIfNeeded&);
+extern template EXPORT_TEMPLATE_DECLARE(V8_EXPORT_PRIVATE)
+  void String::WriteToFlat_Single(Tagged<ConsString> source, uint16_t* sink,
+                                  uint32_t from, uint32_t to,
+                                  const SharedStringAccessGuardIfNeeded&);
 // clang-format on
 
 class SubStringRange {
