@@ -14076,7 +14076,7 @@ ReduceResult MaglevGraphBuilder::VisitJumpLoop() {
   auto FinishLoopBlock = [&]() {
     return FinishBlock<JumpLoop>({}, jump_targets_[target].block_ptr());
   };
-  if (is_peeled_loop && in_peeled_iteration()) {
+  if (is_peeled_loop) {
     ClobberAccumulator();
     if (in_optimistic_peeling_iteration()) {
       // Let's see if we can finish this loop without peeling it.
