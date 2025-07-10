@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e7c779a_e17c387b",
+        "filename": "src/builtins/riscv/builtins-riscv.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2262,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-07-10T05:41:52Z",
+      "side": 1,
+      "message": "Maybe drop the label distances? I don\u0027t think we use them on RISC-V, so they will just be ignored.",
+      "revId": "e96714b6a6508191924c55ff5aefae4e15430c0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
