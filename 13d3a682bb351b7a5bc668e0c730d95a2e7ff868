@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10ed9b7e_50704b15",
+        "filename": "src/wasm/wasm-feature-flags.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-07-10T14:54:12Z",
+      "side": 1,
+      "message": "Can we try the following as an experiment:\n1) Move this back to experimental.\n2) Set `v8_flags.experimental_wasm_shared \u003d true;` in the EnableExperimentalWasmFeatures() thingy in fuzzer-common.cc and see if this solves the test failures? We might just want to be a bit more defensive and not enabling `shared_heap` fuzzing for all fuzzers that use the pre-staging features and only start with our libfuzzers based on `fuzzer-common.cc`.",
+      "range": {
+        "startLine": 81,
+        "startChar": 0,
+        "endLine": 85,
+        "endChar": 80
+      },
+      "revId": "13d3a682bb351b7a5bc668e0c730d95a2e7ff868",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
