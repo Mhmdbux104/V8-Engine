@@ -2270,9 +2270,36 @@ void BytecodeGenerator::VisitDeclarations(Declaration::List* declarations) {
   }
 }
 
+static bool ConsecutiveAssign(const ZonePtrList<Statement>* statements,
+                              int start) {
+  Statement* stmt = statements->at(start);
+  if (stmt->node_type() != AstNode::kExpressionStatement) return false;
+
+  Expression* expr = static_cast<ExpressionStatement*>(stmt)->expression();
+  if (!expr || expr->node_type() != AstNode::kAssignment) return false;
+
+  Assignment* assign = expr->AsAssignment();
+  AstNode* target = assign->target();
+  if (!target) return false;
+  if (assign->op() != Token::kAssign) return false;
+
+  if (!target->IsVariableProxy()) return false;
+  VariableProxy* var_proxy = target->AsVariableProxy();
+
+  var_proxy->raw_name()->Print();
+  var_proxy->var()->raw_name()->Print();
+  // target->Print(Isolate::GetCurrent());
+  // var_proxy->Print(Isolate::GetCurrent());
+  // var_proxy->var()->Print();
+
+  fflush(stdout);
+  fflush(stderr);
+  return true;
+}
 void BytecodeGenerator::VisitStatements(
     const ZonePtrList<Statement>* statements, int start) {
   for (int i = start; i < statements->length(); i++) {
+    ConsecutiveAssign(statements, i);
     // Allocate an outer register allocations scope for the statement.
     RegisterAllocationScope allocation_scope(this);
     Statement* stmt = statements->at(i);
@@ -5578,6 +5605,9 @@ void BytecodeGenerator::BuildAssignment(
       break;
     }
     case NAMED_PROPERTY: {
+      lhs_data.name()->Print();
+      // std::cout << lhs_data.object().code() << std::endl;
+      std::cout << lhs_data.object().index() << std::endl << std::endl;
       BuildSetNamedProperty(lhs_data.object_expr(), lhs_data.object(),
                             lhs_data.name());
       break;
