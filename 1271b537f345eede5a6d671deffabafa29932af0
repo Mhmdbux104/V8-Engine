@@ -16,6 +16,24 @@
       "message": "The test failures are because this testing API function used here didn\u0027t exist back then. I think we should just remove this test and the changes in mjsunit.status to fix this.",
       "revId": "1271b537f345eede5a6d671deffabafa29932af0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "741589b8_9c8a1d61",
+        "filename": "test/mjsunit/compiler/fast-api-calls-nested.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 3562289
+      },
+      "writtenOn": "2025-07-10T09:12:11Z",
+      "side": 1,
+      "message": "Thank you for letting me know that. So I removed them in this CL.",
+      "parentUuid": "0129af38_db9e5ebb",
+      "revId": "1271b537f345eede5a6d671deffabafa29932af0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
