@@ -70,6 +70,24 @@
       "parentUuid": "88d6623d_b85f01a3",
       "revId": "f40c8d53cd6e42a16f647788be11d8c6ad4f8003",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1592c293_10f60216",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-07-10T07:38:24Z",
+      "side": 1,
+      "message": "\u003e The large budget (a little less than INT_MAX / 2) is set by here.\n\nOh I see. I don\u0027t think removing the line is the right approach though. What we should do reset tiering_in_progress first, such that the line you linked sets the budget to a reasonable value.",
+      "parentUuid": "47aeab67_2d70e367",
+      "revId": "f40c8d53cd6e42a16f647788be11d8c6ad4f8003",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
