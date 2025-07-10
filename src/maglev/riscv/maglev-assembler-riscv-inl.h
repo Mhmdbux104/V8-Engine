@@ -341,29 +341,22 @@ inline void MaglevAssembler::AssertMap(Register object) {
 
 inline void MaglevAssembler::SmiTagInt32AndSetFlags(Register dst,
                                                     Register src) {
-  // FIXME check callsites and subsequent calls to Assert!
+  CHECK(!SmiValuesAre32Bits());
   ASM_CODE_COMMENT(this);
   static_assert(kSmiTag == 0);
-  // NB: JumpIf expects the result in dedicated "flag" register
+  // NB: JumpIf expects the result in dedicated "flag" register.
   Register overflow_flag = MaglevAssembler::GetFlagsRegister();
-  if (SmiValuesAre31Bits()) {
-    // Smi is shifted left by 1, so double incoming integer using 64- and 32-bit
-    // addition operations and then compare the results to detect overflow. The
-    // order does matter cuz in common way dst != src is NOT guarantied
-    Add64(overflow_flag, src, src);
-    Add32(dst, src, src);
-    Sne(overflow_flag, overflow_flag, Operand(dst));
-  } else {
-    // Smi goes to upper 32
-    slli(dst, src, 32);
-    // no overflow happens (check!)
-    Move(overflow_flag, zero_reg);
-  }
+  // Smi is shifted left by 1, so double incoming integer using 64- and 32-bit
+  // addition operations and then compare the results to detect overflow. The
+  // order does matter because the dst and src registers may be the same.
+  Add64(overflow_flag, src, src);
+  Add32(dst, src, src);
+  Sne(overflow_flag, overflow_flag, Operand(dst));
 }
 
 inline void MaglevAssembler::CheckInt32IsSmi(Register maybeSmi, Label* fail,
                                              Register scratch) {
-  DCHECK(!SmiValuesAre32Bits());
+  CHECK(!SmiValuesAre32Bits());
   // Smi is shifted left by 1
   MaglevAssembler::TemporaryRegisterScope temps(this);
   if (scratch == Register::no_reg()) {
