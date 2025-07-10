@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9c73abe_f4541843",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-07-10T15:25:51Z",
+      "side": 1,
+      "message": "PTAL.",
+      "revId": "94babbe6c8c5ccc0de1945e0a8a3305a232fd8fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1516a372_7bca11d8",
+        "filename": "test/unittests/wasm/trap-handler-simulator-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-07-10T15:25:51Z",
+      "side": 1,
+      "message": "Gerrit doesn\u0027t highlight it well: everything in this class is old code, just slightly massaged (dropping backslashes at the line ends, adding trailing underscores to class fields).",
+      "range": {
+        "startLine": 98,
+        "startChar": 4,
+        "endLine": 98,
+        "endChar": 43
+      },
+      "revId": "94babbe6c8c5ccc0de1945e0a8a3305a232fd8fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
