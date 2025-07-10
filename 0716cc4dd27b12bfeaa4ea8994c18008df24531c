@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "582ffdd9_e235e00e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1606033
+      },
+      "writtenOn": "2025-07-10T16:44:33Z",
+      "side": 1,
+      "message": "Hi Patrick,\n\nYou are right, this had to be investigated more. I left some comments on the bug, and I think this patch should be abandoned.",
+      "parentUuid": "a05dd9b6_1ed311f7",
+      "revId": "0716cc4dd27b12bfeaa4ea8994c18008df24531c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bb9b1908_57030267",
         "filename": "src/regexp/arm64/regexp-macro-assembler-arm64.cc",
         "patchSetId": 1
