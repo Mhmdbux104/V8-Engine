@@ -16,6 +16,23 @@
       "message": "Let me know what you think!",
       "revId": "11c6e83975e482f17ae1235053333b9126f89c06",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e8e93eb_2acbd9e1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1453398
+      },
+      "writtenOn": "2025-07-10T13:15:02Z",
+      "side": 1,
+      "message": "Hello, on ppc64, 32 bit addition overflow doesn\u0027t use the normal kOverflow flag for detection. Would it be a good idea to let SmiTagInt32AndSetFlags to return the flag instead?",
+      "revId": "11c6e83975e482f17ae1235053333b9126f89c06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
