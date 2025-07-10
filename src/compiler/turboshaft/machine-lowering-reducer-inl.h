@@ -1326,6 +1326,12 @@ class MachineLoweringReducer : public Next {
         return result;
       }
 #endif  // V8_ENABLE_EXPERIMENTAL_UNDEFINED_DOUBLE
+      case ConvertJSPrimitiveToUntaggedOp::UntaggedKind::kArrayIndex: {
+        DCHECK_EQ(input_assumptions,
+                  ConvertJSPrimitiveToUntaggedOp::InputAssumptions::kSmi);
+        // In the Smi case, just convert to intptr_t.
+        return __ ChangeInt32ToIntPtr(__ UntagSmi(V<Smi>::Cast(object)));
+      }
     }
     UNREACHABLE();
   }
