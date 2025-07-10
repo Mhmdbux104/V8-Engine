@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa484038_68945db4",
+        "filename": "src/builtins/riscv/builtins-riscv.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-07-10T05:40:30Z",
+      "side": 1,
+      "message": "Can we use `if (V8_STATIC_ROOTS_BOOL)` instead now? Here and the next two occurrences. I\u0027m trying to understand why we would prefer the `#if` variant.",
+      "revId": "7100effcdd5a5b9b02b5a0db39ce871aba3b9ffb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30944b22_a84a07e0",
+        "filename": "src/builtins/riscv/builtins-riscv.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-07-10T05:40:30Z",
+      "side": 1,
+      "message": "So `scratch1` is also an output register from `BranchObjectTypeFast` and we need both calls (lines 339 and 349) to use the same \"scratch\" register for this to work? It feels a bit brittle and like an undocumented and unchecked property.",
+      "revId": "7100effcdd5a5b9b02b5a0db39ce871aba3b9ffb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ebdd0db_1c799ec4",
+        "filename": "src/codegen/riscv/macro-assembler-riscv.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 5122,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-07-10T05:40:30Z",
+      "side": 1,
+      "message": "This comment seems outdated.",
+      "revId": "7100effcdd5a5b9b02b5a0db39ce871aba3b9ffb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
