@@ -218,6 +218,7 @@ inline void MaglevAssembler::BindBlock(BasicBlock* block) {
 
 inline void MaglevAssembler::SmiTagInt32AndSetFlags(Register dst,
                                                     Register src) {
+  static_assert(!SmiValuesAre32Bits());
   add(dst, src, src, SetCC);
 }
 
