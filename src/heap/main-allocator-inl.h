@@ -15,11 +15,12 @@
 namespace v8 {
 namespace internal {
 
-AllocationResult MainAllocator::AllocateRaw(int size_in_bytes,
+AllocationResult MainAllocator::AllocateRaw(SafeHeapObjectSize size_in_bytes,
                                             AllocationAlignment alignment,
                                             AllocationOrigin origin,
                                             AllocationHint hint) {
-  size_in_bytes = ALIGN_TO_ALLOCATION_ALIGNMENT(size_in_bytes);
+  size_in_bytes =
+      SafeHeapObjectSize(ALIGN_TO_ALLOCATION_ALIGNMENT(size_in_bytes.value()));
 
   DCHECK_EQ(in_gc(), origin == AllocationOrigin::kGC);
   DCHECK_EQ(in_gc(), isolate_heap()->IsInGC());
@@ -41,16 +42,17 @@ AllocationResult MainAllocator::AllocateRaw(int size_in_bytes,
                             : result;
 }
 
-AllocationResult MainAllocator::AllocateFastUnaligned(int size_in_bytes,
-                                                      AllocationOrigin origin) {
-  size_in_bytes = ALIGN_TO_ALLOCATION_ALIGNMENT(size_in_bytes);
-  if (!allocation_info().CanIncrementTop(size_in_bytes)) {
+AllocationResult MainAllocator::AllocateFastUnaligned(
+    SafeHeapObjectSize size_in_bytes, AllocationOrigin origin) {
+  size_in_bytes =
+      SafeHeapObjectSize(ALIGN_TO_ALLOCATION_ALIGNMENT(size_in_bytes.value()));
+  if (!allocation_info().CanIncrementTop(size_in_bytes.value())) {
     return AllocationResult::Failure();
   }
-  Tagged<HeapObject> obj =
-      HeapObject::FromAddress(allocation_info().IncrementTop(size_in_bytes));
+  Tagged<HeapObject> obj = HeapObject::FromAddress(
+      allocation_info().IncrementTop(size_in_bytes.value()));
 
-  MSAN_ALLOCATED_UNINITIALIZED_MEMORY(obj.address(), size_in_bytes);
+  MSAN_ALLOCATED_UNINITIALIZED_MEMORY(obj.address(), size_in_bytes.value());
 
   DCHECK_IMPLIES(black_allocation_ == BlackAllocation::kAlwaysEnabled,
                  space_heap()->marking_state()->IsMarked(obj));
@@ -59,11 +61,12 @@ AllocationResult MainAllocator::AllocateFastUnaligned(int size_in_bytes,
 }
 
 AllocationResult MainAllocator::AllocateFastAligned(
-    int size_in_bytes, int* result_aligned_size_in_bytes,
+    SafeHeapObjectSize size_in_bytes, size_t* result_aligned_size_in_bytes,
     AllocationAlignment alignment, AllocationOrigin origin) {
   Address top = allocation_info().top();
-  int filler_size = Heap::GetFillToAlign(top, alignment);
-  int aligned_size_in_bytes = size_in_bytes + filler_size;
+  uint32_t filler_size =
+      static_cast<uint32_t>(Heap::GetFillToAlign(top, alignment));
+  const size_t aligned_size_in_bytes = size_in_bytes.value() + filler_size;
 
   if (!allocation_info().CanIncrementTop(aligned_size_in_bytes)) {
     return AllocationResult::Failure();
@@ -77,7 +80,7 @@ AllocationResult MainAllocator::AllocateFastAligned(
     obj = space_heap()->PrecedeWithFiller(obj, filler_size);
   }
 
-  MSAN_ALLOCATED_UNINITIALIZED_MEMORY(obj.address(), size_in_bytes);
+  MSAN_ALLOCATED_UNINITIALIZED_MEMORY(obj.address(), size_in_bytes.value());
 
   DCHECK_IMPLIES(black_allocation_ == BlackAllocation::kAlwaysEnabled,
                  space_heap()->marking_state()->IsMarked(obj));

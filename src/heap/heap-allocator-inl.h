@@ -117,13 +117,13 @@ HeapAllocator::AllocateRaw(int size_in_bytes, AllocationOrigin origin,
   } else {
     switch (type) {
       case AllocationType::kYoung:
-        allocation = new_space_allocator_->AllocateRaw(size_in_bytes, alignment,
-                                                       origin, hint);
+        allocation = new_space_allocator_->AllocateRaw(
+            SafeHeapObjectSize(size_in_bytes), alignment, origin, hint);
         break;
       case AllocationType::kMap:
       case AllocationType::kOld:
-        allocation = old_space_allocator_->AllocateRaw(size_in_bytes, alignment,
-                                                       origin, hint);
+        allocation = old_space_allocator_->AllocateRaw(
+            SafeHeapObjectSize(size_in_bytes), alignment, origin, hint);
         DCHECK_IMPLIES(v8_flags.sticky_mark_bits && !allocation.IsFailure(),
                        heap_->marking_state()->IsMarked(allocation.ToObject()));
         break;
@@ -131,7 +131,8 @@ HeapAllocator::AllocateRaw(int size_in_bytes, AllocationOrigin origin,
         DCHECK_EQ(alignment, AllocationAlignment::kTaggedAligned);
         DCHECK(AllowCodeAllocation::IsAllowed());
         allocation = code_space_allocator_->AllocateRaw(
-            size_in_bytes, AllocationAlignment::kTaggedAligned, origin, hint);
+            SafeHeapObjectSize(size_in_bytes),
+            AllocationAlignment::kTaggedAligned, origin, hint);
         break;
       }
       case AllocationType::kReadOnly:
@@ -142,15 +143,15 @@ HeapAllocator::AllocateRaw(int size_in_bytes, AllocationOrigin origin,
       case AllocationType::kSharedMap:
       case AllocationType::kSharedOld:
         allocation = shared_space_allocator_->AllocateRaw(
-            size_in_bytes, alignment, origin, hint);
+            SafeHeapObjectSize(size_in_bytes), alignment, origin, hint);
         break;
       case AllocationType::kTrusted:
         allocation = trusted_space_allocator_->AllocateRaw(
-            size_in_bytes, alignment, origin, hint);
+            SafeHeapObjectSize(size_in_bytes), alignment, origin, hint);
         break;
       case AllocationType::kSharedTrusted:
         allocation = shared_trusted_space_allocator_->AllocateRaw(
-            size_in_bytes, alignment, origin, hint);
+            SafeHeapObjectSize(size_in_bytes), alignment, origin, hint);
         break;
     }
   }

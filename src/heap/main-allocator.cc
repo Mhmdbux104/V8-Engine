@@ -81,8 +81,10 @@ Address MainAllocator::AlignTopForTesting(AllocationAlignment alignment,
 }
 
 AllocationResult MainAllocator::AllocateRawForceAlignmentForTesting(
-    int size_in_bytes, AllocationAlignment alignment, AllocationOrigin origin) {
-  size_in_bytes = ALIGN_TO_ALLOCATION_ALIGNMENT(size_in_bytes);
+    SafeHeapObjectSize size_in_bytes, AllocationAlignment alignment,
+    AllocationOrigin origin) {
+  size_in_bytes =
+      SafeHeapObjectSize(ALIGN_TO_ALLOCATION_ALIGNMENT(size_in_bytes.value()));
 
   AllocationResult result =
       AllocateFastAligned(size_in_bytes, nullptr, alignment, origin);
@@ -192,9 +194,9 @@ void MainAllocator::InvokeAllocationObservers(Address soon_object,
             allocation_counter().NextBytes());
 }
 
-AllocationResult MainAllocator::AllocateRawSlow(int size_in_bytes,
-                                                AllocationAlignment alignment,
-                                                AllocationOrigin origin) {
+AllocationResult MainAllocator::AllocateRawSlow(
+    SafeHeapObjectSize size_in_bytes, AllocationAlignment alignment,
+    AllocationOrigin origin) {
   // We are not supposed to allocate in fast c calls.
   CHECK_IMPLIES(is_main_thread(),
                 v8_flags.allow_allocation_in_fast_api_call ||
@@ -208,35 +210,39 @@ AllocationResult MainAllocator::AllocateRawSlow(int size_in_bytes,
 }
 
 AllocationResult MainAllocator::AllocateRawSlowUnaligned(
-    int size_in_bytes, AllocationOrigin origin) {
-  if (!EnsureAllocation(size_in_bytes, kTaggedAligned, origin)) {
+    SafeHeapObjectSize size_in_bytes, AllocationOrigin origin) {
+  if (!EnsureAllocation(size_in_bytes.value(), kTaggedAligned, origin)) {
     return AllocationResult::Failure();
   }
 
   AllocationResult result = AllocateFastUnaligned(size_in_bytes, origin);
   DCHECK(!result.IsFailure());
 
-  InvokeAllocationObservers(result.ToAddress(), size_in_bytes, size_in_bytes,
-                            size_in_bytes);
+  InvokeAllocationObservers(result.ToAddress(), size_in_bytes.value(),
+                            size_in_bytes.value(), size_in_bytes.value());
 
   return result;
 }
 
 AllocationResult MainAllocator::AllocateRawSlowAligned(
-    int size_in_bytes, AllocationAlignment alignment, AllocationOrigin origin) {
-  if (!EnsureAllocation(size_in_bytes, alignment, origin)) {
+    SafeHeapObjectSize size_in_bytes, AllocationAlignment alignment,
+    AllocationOrigin origin) {
+  if (!EnsureAllocation(size_in_bytes.value(), alignment, origin)) {
     return AllocationResult::Failure();
   }
 
-  int max_aligned_size = size_in_bytes + Heap::GetMaximumFillToAlign(alignment);
-  int aligned_size_in_bytes;
+  const size_t max_aligned_size =
+      size_in_bytes.value() +
+      static_cast<uint32_t>(Heap::GetMaximumFillToAlign(alignment));
+  size_t aligned_size_in_bytes;
 
-  AllocationResult result = AllocateFastAligned(
-      size_in_bytes, &aligned_size_in_bytes, alignment, origin);
+  AllocationResult result =
+      AllocateFastAligned(SafeHeapObjectSize(size_in_bytes),
+                          &aligned_size_in_bytes, alignment, origin);
   DCHECK_GE(max_aligned_size, aligned_size_in_bytes);
   DCHECK(!result.IsFailure());
 
-  InvokeAllocationObservers(result.ToAddress(), size_in_bytes,
+  InvokeAllocationObservers(result.ToAddress(), size_in_bytes.value(),
                             aligned_size_in_bytes, max_aligned_size);
 
   return result;
