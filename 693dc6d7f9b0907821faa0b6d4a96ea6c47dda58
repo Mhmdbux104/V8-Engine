@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2eb7a54a_8bc7de92",
+        "filename": "src/codegen/riscv/macro-assembler-riscv.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 6833,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-07-10T08:41:55Z",
+      "side": 0,
+      "message": "This is already checked by `SmiUntag` and there is no code in the updated `SmiToInt32(dst, src)` method that relies on the checked predicate.",
+      "revId": "693dc6d7f9b0907821faa0b6d4a96ea6c47dda58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
