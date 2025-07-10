@@ -20,6 +20,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "ce55bb7f_d8d0a8f1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-07-10T15:44:56Z",
+      "side": 1,
+      "message": "Nice! LGTM.",
+      "revId": "94babbe6c8c5ccc0de1945e0a8a3305a232fd8fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "1516a372_7bca11d8",
         "filename": "test/unittests/wasm/trap-handler-simulator-unittest.cc",
         "patchSetId": 1
