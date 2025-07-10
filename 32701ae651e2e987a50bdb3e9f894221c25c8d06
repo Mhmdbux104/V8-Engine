@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2e0403d_a190102c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-07-10T14:41:30Z",
+      "side": 1,
+      "message": "Clemens: PTAL. See the dependent CL for what this fuzzer has found :-)\n\nNikolas: FYI. I hope this isn\u0027t colliding with the changes you\u0027re making.",
+      "revId": "32701ae651e2e987a50bdb3e9f894221c25c8d06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53c68d37_26507ca8",
+        "filename": "src/wasm/fuzzing/random-module-generation.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1489,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-07-10T14:41:30Z",
+      "side": 1,
+      "message": "See comment on the definition for what \"unsafe\" means.\n\nWe could have introduced a `NoTypeAdditionsScope`, or made copies of `TypeDefinition`; but I decided that a relatively simple solution was good enough for fuzzer purposes, and the name is hopefully sufficiently scary to avoid future accidents.",
+      "range": {
+        "startLine": 1489,
+        "startChar": 41,
+        "endLine": 1489,
+        "endChar": 47
+      },
+      "revId": "32701ae651e2e987a50bdb3e9f894221c25c8d06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "945aa376_90ec39c6",
+        "filename": "src/wasm/fuzzing/random-module-generation.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2178,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-07-10T14:41:30Z",
+      "side": 1,
+      "message": "This block is obviously new; the surroundings (lines 2176-2177 and 2190-2197) are just factoring out what was previously duplicated in the `if(br_on_success)`/`else`.",
+      "range": {
+        "startLine": 2178,
+        "startChar": 4,
+        "endLine": 2178,
+        "endChar": 6
+      },
+      "revId": "32701ae651e2e987a50bdb3e9f894221c25c8d06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c66f2e5d_053f7e49",
+        "filename": "src/wasm/wasm-module-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 710,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-07-10T14:41:30Z",
+      "side": 1,
+      "message": "This might explain the lost `shared` bit you observed.",
+      "range": {
+        "startLine": 708,
+        "startChar": 6,
+        "endLine": 710,
+        "endChar": 7
+      },
+      "revId": "32701ae651e2e987a50bdb3e9f894221c25c8d06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
