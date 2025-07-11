@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5247151_49d3470d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-07-11T11:33:34Z",
+      "side": 1,
+      "message": "thx",
+      "revId": "21676aec9f0ee9c02f0371ab4b48912b366adcd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f1e5b49b_6bf83d1d",
@@ -31,6 +48,30 @@
       "writtenOn": "2025-07-11T11:31:29Z",
       "side": 1,
       "message": "Naming is hard! But when I think of continuation, I think of call/cc. This is more like branch duplication. But I don\u0027t have a better name...",
+      "range": {
+        "startLine": 1391,
+        "startChar": 2,
+        "endLine": 1391,
+        "endChar": 44
+      },
+      "revId": "21676aec9f0ee9c02f0371ab4b48912b366adcd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f85aa87_04231b96",
+        "filename": "src/maglev/maglev-graph-builder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1391,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-07-11T11:33:34Z",
+      "side": 1,
+      "message": "I hear ya. Let\u0027s iterate on the name as a potential follow-up... I was thinking about the same but also didn\u0027t yet figure out a better one.",
+      "parentUuid": "f1e5b49b_6bf83d1d",
       "range": {
         "startLine": 1391,
         "startChar": 2,
