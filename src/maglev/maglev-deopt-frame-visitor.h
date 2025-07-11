@@ -58,7 +58,15 @@ class DeoptInfoVisitor {
   void VisitSingleFrame(DeoptFrameT& frame, Function&& f) {
     auto updated_f = [&](ValueNodeT node) {
       DCHECK(!node->template Is<VirtualObject>());
-      if (node->template Is<Identity>()) {
+      while (node->template Is<Identity>()) {
+        if constexpr (std::is_same_v<ValueNodeT, ValueNode*&>) {
+          // If we are bypassing the Identity for the deopt frame here, we must
+          // remove the deopt use and add to the new node.
+          node->remove_use();
+          // TODO(victorgomes): if the input to the Identity node is an
+          // InlinedAllocation, this is forcing its materialization.
+          node->input(0).node()->add_use();
+        }
         node = node->input(0).node();
       }
       if (auto alloc = node->template TryCast<InlinedAllocation>()) {
