@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "261d3fae_225342ee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-07-11T11:31:29Z",
+      "side": 1,
+      "message": "LGTM!",
+      "revId": "21676aec9f0ee9c02f0371ab4b48912b366adcd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1e5b49b_6bf83d1d",
+        "filename": "src/maglev/maglev-graph-builder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1391,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-07-11T11:31:29Z",
+      "side": 1,
+      "message": "Naming is hard! But when I think of continuation, I think of call/cc. This is more like branch duplication. But I don\u0027t have a better name...",
+      "range": {
+        "startLine": 1391,
+        "startChar": 2,
+        "endLine": 1391,
+        "endChar": 44
+      },
+      "revId": "21676aec9f0ee9c02f0371ab4b48912b366adcd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
