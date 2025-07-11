@@ -47,7 +47,7 @@ assertEquals(-1, worker.getMessage());
 // NaN patterns in typed arrays are mocked out. Test that we get no
 // difference between unoptimized and optimized code.
 function testSameOptimized(pattern, create_fun) {
-  const expected = new Uint32Array(pattern);
+  const expected = new Uint16Array(pattern);
   %PrepareFunctionForOptimization(create_fun);
   assertEquals(expected, create_fun());
   %OptimizeFunctionOnNextCall(create_fun);
@@ -57,48 +57,50 @@ function testSameOptimized(pattern, create_fun) {
 function testArrayType(arrayType, pattern) {
   // Test passing NaNs to constructor with array.
   let create = function() {
-    return new Uint32Array(new arrayType([-NaN]).buffer);
+    return new Uint16Array(new arrayType([-NaN]).buffer);
   };
   testSameOptimized(pattern, create);
   // Test passing NaNs to constructor with iterator.
   create = function() {
     const iter = function*(){ yield* [-NaN]; }();
-    return new Uint32Array(new arrayType(iter).buffer);
+    return new Uint16Array(new arrayType(iter).buffer);
   };
   testSameOptimized(pattern, create);
   // Test setting NaN property.
   create = function() {
     const arr = new arrayType(1);
     arr[0] = -NaN;
-    return new Uint32Array(arr.buffer);
+    return new Uint16Array(arr.buffer);
   };
   testSameOptimized(pattern, create);
   // Test passing NaN using set.
   create = function() {
     const arr = new arrayType(1);
     arr.set([-NaN], 0);
-    return new Uint32Array(arr.buffer);
+    return new Uint16Array(arr.buffer);
   };
   testSameOptimized(pattern, create);
 }
 
 var isBigEndian = new Uint8Array(new Uint16Array([0xABCD]).buffer)[0] === 0xAB;
-testArrayType(Float32Array, [1065353216]);
+testArrayType(Float16Array, [15360]);
 if (isBigEndian){
-  testArrayType(Float64Array, [1072693248, 0]);
+  testArrayType(Float32Array, [16256, 0]);
+  testArrayType(Float64Array, [16368, 0, 0, 0]);
 }
 else {
-  testArrayType(Float64Array, [0, 1072693248]);
+  testArrayType(Float32Array, [0, 16256]);
+  testArrayType(Float64Array, [0,0,0,16368]);
 }
 
 // Test that DataView has the same NaN patterns with optimized and
 // unoptimized code.
-var expected_array = [4213246272,405619796,61503,0,3675212096,32831];
+var expected_array = [2368,64289,17492,6189,61503,0,0,0,18752,56079,32831,0];
 if (isBigEndian){
   expected_array = [1074340347,1413754136,1072693248,0,1078530011,1065353216];
 }
 testSameOptimized(expected_array, () => {
-  const array = new Uint32Array(6);
+  const array = new Uint16Array(12);
   const view = new DataView(array.buffer);
   view.setFloat64(0, Math.PI);
   view.setFloat64(8, -undefined);

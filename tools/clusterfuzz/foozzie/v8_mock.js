@@ -134,6 +134,7 @@ Object.defineProperty(
     return new Proxy(type, handler);
   }
 
+  Float16Array = mock(Float16Array);
   Float32Array = mock(Float32Array);
   Float64Array = mock(Float64Array);
 })();
@@ -200,6 +201,7 @@ Object.defineProperty(
   Uint32Array = mock(Uint32Array);
   BigInt64Array = mock(BigInt64Array);
   BigUint64Array = mock(BigUint64Array);
+  Float16Array = mock(Float16Array);
   Float32Array = mock(Float32Array);
   Float64Array = mock(Float64Array);
 })();
