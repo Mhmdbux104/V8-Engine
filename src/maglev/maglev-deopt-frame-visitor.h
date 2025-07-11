@@ -88,6 +88,17 @@ class DeoptInfoVisitor {
                 // irrelevant for lazy deopts (unoptimized code will recreate
                 // the result).
                 if (skip_frame_result && deopt_info_->IsResultRegister(reg)) {
+                  while (node->template Is<Identity>()) {
+                    // If we are bypassing the Identity for the deopt frame
+                    // here, we must remove the deopt use and add to the new
+                    // node.
+                    node->remove_use();
+                    // TODO(victorgomes): if the input to the Identity node is
+                    // an InlinedAllocation, this is forcing its
+                    // materialization.
+                    node->input(0).node()->add_use();
+                    node = node->input(0).node();
+                  }
                   return;
                 }
               }

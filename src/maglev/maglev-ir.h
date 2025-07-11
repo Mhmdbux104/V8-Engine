@@ -2404,6 +2404,7 @@ class NodeBase : public ZoneObject {
     set_properties(new_properties);
   }
 
+  inline void OverwriteWithDead();
   inline void OverwriteWithIdentityTo(ValueNode* node);
 
   auto options() const { return std::tuple{}; }

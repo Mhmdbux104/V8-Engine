@@ -110,6 +110,23 @@ CallKnownJSFunction::CallKnownJSFunction(
   set_input(kNewTargetIndex, new_target);
 }
 
+inline void NodeBase::OverwriteWithDead() {
+  // OverwriteWith() checks if the node we're overwriting to has the same
+  // input count and the same properties. Here we don't need to do that, since
+  // overwriting with a node with property pure.
+  for (int i = 0; i < input_count(); ++i) {
+    input(i).clear();
+  }
+  if (properties().can_eager_deopt()) {
+    eager_deopt_info()->ForEachInput([](ValueNode*) {});
+  }
+  if (properties().can_lazy_deopt()) {
+    lazy_deopt_info()->ForEachInput([](ValueNode*) {});
+  }
+  set_opcode(Opcode::kDead);
+  set_properties(OpProperties::Pure());
+}
+
 void NodeBase::OverwriteWithIdentityTo(ValueNode* node) {
   // OverwriteWith() checks if the node we're overwriting to has the same
   // input count and the same properties. Here we don't need to do that, since
@@ -119,6 +136,12 @@ void NodeBase::OverwriteWithIdentityTo(ValueNode* node) {
   DCHECK_GE(input_count(), 1);
   for (int i = 0; i < input_count(); ++i) {
     input(i).clear();
+  }
+  if (properties().can_eager_deopt()) {
+    eager_deopt_info()->ForEachInput([](ValueNode*) {});
+  }
+  if (properties().can_lazy_deopt()) {
+    lazy_deopt_info()->ForEachInput([](ValueNode*) {});
   }
   set_opcode(NodeBase::opcode_of<Identity>);
   set_properties(OpProperties::Pure());

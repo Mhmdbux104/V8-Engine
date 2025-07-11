@@ -3351,7 +3351,7 @@ ReduceResult MaglevGraphBuilder::StoreAndCacheContextSlot(
         KnownNodeAspects::ContextSlotLoadsAlias::kYes) {
       auto last_store = unobserved_context_slot_stores_.find(key);
       if (last_store != unobserved_context_slot_stores_.end()) {
-        MarkNodeDead(last_store->second);
+        last_store->second->OverwriteWithDead();
         last_store->second = store;
       } else {
         unobserved_context_slot_stores_[key] = store;
@@ -8123,10 +8123,10 @@ MaybeReduceResult MaglevGraphBuilder::TryBuildInlineCall(
   float call_frequency = feedback_frequency * GetCurrentCallFrequency();
 
   if (!CanInlineCall(shared, call_frequency)) return {};
-  if (ShouldEagerInlineCall(shared, args)) {
-    return BuildEagerInlineCall(context, function, new_target, shared,
-                                feedback_cell, args, call_frequency);
-  }
+  // if (ShouldEagerInlineCall(shared, args)) {
+  //   return BuildEagerInlineCall(context, function, new_target, shared,
+  //                               feedback_cell, args, call_frequency);
+  // }
 
   // Should we inline call?
   if (inlining_depth() > max_inline_depth()) {

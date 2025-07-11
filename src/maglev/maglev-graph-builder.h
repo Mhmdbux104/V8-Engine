@@ -2000,13 +2000,6 @@ class MaglevGraphBuilder {
                      current_speculation_mode_) != supported_modes.end();
   }
 
-  inline void MarkNodeDead(Node* node) {
-    for (int i = 0; i < node->input_count(); ++i) {
-      node->input(i).clear();
-    }
-    node->OverwriteWith(Opcode::kDead);
-  }
-
   ZoneUnorderedMap<KnownNodeAspects::LoadedContextSlotsKey, Node*>
       unobserved_context_slot_stores_;
 };
