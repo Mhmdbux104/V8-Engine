@@ -69,6 +69,74 @@
       "parentUuid": "8efd78f9_ca88105e",
       "revId": "11c6e83975e482f17ae1235053333b9126f89c06",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83a2da83_352e53db",
+        "filename": "src/maglev/maglev-assembler-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 816,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2025-07-11T09:55:57Z",
+      "side": 1,
+      "message": "This code is now pretty weird.\n\nAfaiu the reason why `SmiTag` doesn\u0027t support `dst \u003d\u003d src` is so that we ensure that the caller knows what we\u0027re doing and that we don\u0027t accidentally get `movs` that aren\u0027t free. I think that\u0027s not a bad invariant to have; and perhaps the `DCHECK` in `SmiTag(Register,Register)` should be turned into a `CHECK`.\n\nAlternatively we change `SmiTag(Register,Register)` on all architectures to support `src\u003d\u003ddst`. It\u0027s easy enough to add I think.\n\nEither way I don\u0027t think we should add a variant of SmiTag around SmiTag that does the opposite because it makes everything inconsistent. I\u0027m ok with either solution though (change SmiTag to be flexible or change all of these functions to be explicit)",
+      "revId": "11c6e83975e482f17ae1235053333b9126f89c06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91d02dc4_e1191e69",
+        "filename": "src/maglev/maglev-assembler-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 826,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2025-07-11T09:55:57Z",
+      "side": 1,
+      "message": "It would be more readable to make it `if (SmiValuesAre32Bits()) {` and flip the branches; or `if (SmiValuesAre31Bits()) {` here and below.\nAll the code looks pretty similar now, but I tried to refactor it a bit and it doesn\u0027t really look better, so let\u0027s keep it as is :-)",
+      "revId": "11c6e83975e482f17ae1235053333b9126f89c06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c08ae03_e84cbc1b",
+        "filename": "src/maglev/maglev-assembler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 858,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2025-07-11T09:55:57Z",
+      "side": 1,
+      "message": "What about adding a comment above `// Use when SmiValuesAre32Bits()` and `// Use when SmiValuesAre31Bits()` or something",
+      "revId": "11c6e83975e482f17ae1235053333b9126f89c06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a2392c0_e448aeb8",
+        "filename": "src/maglev/x64/maglev-assembler-x64-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2025-07-11T09:55:57Z",
+      "side": 1,
+      "message": "These could all `CHECK(SmiValuesAre31Bits())`",
+      "revId": "11c6e83975e482f17ae1235053333b9126f89c06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
