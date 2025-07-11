@@ -35,6 +35,19 @@ void MarkingWorklists::Print() {
   PrintWorklist("on_hold", &on_hold_);
 }
 
+bool MarkingWorklists::IsEmpty() const {
+  if (!shared_.IsEmpty()) {
+    return false;
+  }
+  if (!IsPerContextMode()) {
+    return true;
+  }
+  return std::all_of(context_worklists_.begin(), context_worklists_.end(),
+                     [](auto& context_worklist) {
+                       return context_worklist.worklist->IsEmpty();
+                     });
+}
+
 void MarkingWorklists::CreateContextWorklists(
     const std::vector<Address>& contexts) {
   DCHECK(context_worklists_.empty());
@@ -93,7 +106,7 @@ MarkingWorklists::Local::Local(
       shared_(*global->shared()),
       on_hold_(*global->on_hold()),
       active_context_(kSharedContext),
-      is_per_context_mode_(!global->context_worklists().empty()),
+      is_per_context_mode_(global->IsPerContextMode()),
       worklist_by_context_(global->worklist_by_context_),
       cpp_marking_state_(std::move(cpp_marking_state)) {
   if (!is_per_context_mode_) {
@@ -157,6 +170,12 @@ void MarkingWorklists::Local::ShareWork() {
       shared_.Publish();
     }
   }
+  // Check that no other context should be published as well.
+  DCHECK(std::all_of(context_worklists_.begin(), context_worklists_.end(),
+                     [](const auto& worklist) {
+                       return worklist.IsLocalEmpty() ||
+                              !worklist.IsGlobalEmpty();
+                     }));
 }
 
 void MarkingWorklists::Local::PublishWork() {
