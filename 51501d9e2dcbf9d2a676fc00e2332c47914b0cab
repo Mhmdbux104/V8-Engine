@@ -33,6 +33,24 @@
       "message": "Ah, a D8 flag. Then I need another method to disable this.",
       "revId": "51501d9e2dcbf9d2a676fc00e2332c47914b0cab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57f62c9a_8df7930c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-07-11T08:05:50Z",
+      "side": 1,
+      "message": "Disabled the flag in the harness as we cannot disable that flag in flags.cc.",
+      "parentUuid": "6c8504e7_2254fbfd",
+      "revId": "51501d9e2dcbf9d2a676fc00e2332c47914b0cab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
