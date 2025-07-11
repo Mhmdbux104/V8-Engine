@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c42e032_f78b018a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-07-11T06:44:23Z",
+      "side": 1,
+      "message": "But i\u0027m a bit confused; see below. LGTMing tho so that you\u0027re not blocked on me being confused :)",
+      "revId": "42c4f8bcbd062b4c9d424fb9dd98de7cee26c370",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

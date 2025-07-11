@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd9eaee5_f2607778",
+        "filename": "test/js-perf-test/Iterators/forof.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-07-11T06:44:23Z",
+      "side": 0,
+      "message": "Wait, now I\u0027m confused, now we have the ForOf + ArrayValues test in two different places? Will the ArrayIterators test be extended to contain other cases, or what\u0027s the overall plan here? Or was it not possible to use the existing test for testing the performance improvements you wanted to test?",
+      "range": {
+        "startLine": 90,
+        "startChar": 9,
+        "endLine": 90,
+        "endChar": 14
+      },
+      "revId": "b93ff55540bd10ba093bf58966437e2a728be852",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

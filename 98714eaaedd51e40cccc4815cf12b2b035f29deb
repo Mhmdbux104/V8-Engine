@@ -221,6 +221,30 @@
       },
       "revId": "98714eaaedd51e40cccc4815cf12b2b035f29deb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa73ac2a_1722923e",
+        "filename": "test/js-perf-test/ArrayIterators/forof.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-07-11T06:44:23Z",
+      "side": 1,
+      "message": "Well yea these are microbenchmarks and writing good microbenchmarks, which don\u0027t accidentally end up testing something else than intended, is generally very hard. These tests should be taken with a grain of salt and we don\u0027t use them super much. But they\u0027re okay for very targeted things like what you\u0027re doing.",
+      "parentUuid": "ef402c8c_3ef6b5fc",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 3
+      },
+      "revId": "98714eaaedd51e40cccc4815cf12b2b035f29deb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
