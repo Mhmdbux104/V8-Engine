@@ -83,6 +83,7 @@ function testArrayType(arrayType, pattern) {
 }
 
 var isBigEndian = new Uint8Array(new Uint16Array([0xABCD]).buffer)[0] === 0xAB;
+testArrayType(Float16Array, [0]);
 testArrayType(Float32Array, [1065353216]);
 if (isBigEndian){
   testArrayType(Float64Array, [1072693248, 0]);
