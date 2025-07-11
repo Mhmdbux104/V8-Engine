@@ -243,6 +243,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5d889acf_8fa65ed7",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 8886,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-07-11T12:41:09Z",
+      "side": 1,
+      "message": "Here\u0027s the missing test:\n\n```\nfunction foo(a) {\n  return a.at(1);\n}\n%PrepareFunctionForOptimization(foo);\nfoo([1, 2, 3,,4]);\n\n%OptimizeFunctionOnNextCall(foo);\nfoo([1, 2, 3,,4]);\n\nArray.prototype[1] \u003d 3333;\nprint(foo([1,, 3,, 4]));\n```\n\n-\u003e if you don\u0027t depend on the array prototype protector, this produces a different result.\n\nWould you like to add this test for maglev / turbolev in this CL and another version for turbofan?",
+      "parentUuid": "ecf5fd06_2ec3165e",
+      "revId": "f9140404917c2aae2fbce3aa44431270f80e6952",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2374a8ca_dc9bcdf3",
         "filename": "test/mjsunit/turboshaft/maglev-frontend/array-prototype-at.js",
         "patchSetId": 11
