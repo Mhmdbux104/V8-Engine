@@ -497,6 +497,8 @@ ReadOnlyPageMetadata* MemoryAllocator::AllocateReadOnlyPage(
 
   new (chunk_info->chunk) MemoryChunk(metadata->InitialFlags(), metadata);
 
+  CHECK(metadata->Chunk()->InReadOnlySpace());
+
 #ifdef V8_ENABLE_SANDBOX_HARDWARE_SUPPORT
   SandboxHardwareSupport::RegisterReadOnlyMemoryInsideSandbox(
       metadata->ChunkAddress(), metadata->size(), PagePermissions::kReadWrite);
