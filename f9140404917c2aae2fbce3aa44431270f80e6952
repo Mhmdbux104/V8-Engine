@@ -146,6 +146,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "46e9f283_2447702a",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 8885,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-07-11T12:06:21Z",
+      "side": 1,
+      "message": "Looks good thanks :)",
+      "parentUuid": "2fc30d4b_bf48e663",
+      "range": {
+        "startLine": 8881,
+        "startChar": 0,
+        "endLine": 8885,
+        "endChar": 3
+      },
+      "revId": "f9140404917c2aae2fbce3aa44431270f80e6952",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c97d477a_79f4cc3b",
@@ -177,6 +201,24 @@
       "side": 1,
       "message": "Unfortunately, when run `gm arm64.release mjsunit` with removing that from js-call-reducer.cc as your suggestion, it does not fail.. do we need to run it debug build? added this one here PTAL",
       "parentUuid": "c97d477a_79f4cc3b",
+      "revId": "f9140404917c2aae2fbce3aa44431270f80e6952",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a18b5681_05b335dd",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 8886,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-07-11T12:06:21Z",
+      "side": 1,
+      "message": "Argh. @marja@chromium.org any chance you know what this protector is for?",
+      "parentUuid": "ec3f015d_d03392bc",
       "revId": "f9140404917c2aae2fbce3aa44431270f80e6952",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
