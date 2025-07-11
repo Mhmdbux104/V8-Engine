@@ -7,6 +7,7 @@
 #include <optional>
 
 #include "src/ast/ast.h"
+#include "src/base/logging.h"
 #include "src/codegen/source-position-table.h"
 #include "src/codegen/tick-counter.h"
 #include "src/common/assert-scope.h"
@@ -3862,6 +3863,10 @@ void BytecodeGraphBuilder::VisitForInStep() {
                   index, jsgraph()->OneConstant());
   environment()->BindRegister(index_reg, index, Environment::kAttachFrameState);
 }
+
+void BytecodeGraphBuilder::VisitForOfNext() { UNREACHABLE(); }
+
+void BytecodeGraphBuilder::VisitForOfStep() { UNREACHABLE(); }
 
 void BytecodeGraphBuilder::VisitGetIterator() {
   PrepareEagerCheckpoint();

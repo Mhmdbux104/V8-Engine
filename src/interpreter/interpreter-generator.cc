@@ -13,6 +13,7 @@
 #include "src/compiler/linkage.h"
 #include "src/compiler/pipeline.h"
 #include "src/compiler/turboshaft/builtin-compiler.h"
+#include "src/flags/flags.h"
 #include "src/ic/accessor-assembler.h"
 #include "src/ic/binary-op-assembler.h"
 #include "src/ic/ic.h"
@@ -23,8 +24,11 @@
 #include "src/interpreter/interpreter-generator-tsa.h"
 #include "src/interpreter/interpreter-intrinsics-generator.h"
 #include "src/objects/cell.h"
+#include "src/objects/fixed-array.h"
 #include "src/objects/js-generator.h"
+#include "src/objects/js-objects.h"
 #include "src/objects/objects-inl.h"
+#include "src/objects/objects.h"
 #include "src/objects/oddball.h"
 #include "src/objects/shared-function-info.h"
 #include "src/objects/source-text-module.h"
@@ -3269,6 +3273,102 @@ IGNITION_HANDLER(ForInNext, InterpreterAssembler) {
 // Increments the loop counter in register |index| and stores the result
 // back into the same register.
 IGNITION_HANDLER(ForInStep, InterpreterAssembler) {
+  TNode<Smi> index = CAST(LoadRegisterAtOperandIndex(0));
+  TNode<Smi> one = SmiConstant(1);
+  TNode<Smi> result = SmiAdd(index, one);
+  StoreRegisterAtOperandIndex(result, 0);
+  Dispatch();
+}
+
+// ForOfNext <iterator>
+//
+// Get the next value of the iterable.
+IGNITION_HANDLER(ForOfNext, InterpreterAssembler) {
+  TNode<Object> object = LoadRegisterAtOperandIndex(0);
+  TNode<Object> next = LoadRegisterAtOperandIndex(1);
+
+  Label is_not_for_of_optimization(this), reach_end(this), dispatch(this);
+
+  TNode<BoolT> is_array_iterator = IsJSArrayIterator(CAST(object));
+  GotoIfNot(is_array_iterator, &is_not_for_of_optimization);
+
+  // Fast path for JSArrayIterator.
+  {
+    TNode<JSArrayIterator> array_iterator =
+        UncheckedCast<JSArrayIterator>(object);
+    TNode<JSArray> iterated_array = UncheckedCast<JSArray>(LoadObjectField(
+        array_iterator, JSArrayIterator::kIteratedObjectOffset));
+
+    // Check that the array is in fast mode.
+    TNode<Map> map = LoadMap(iterated_array);
+    TNode<Int32T> elements_kind = LoadMapElementsKind(map);
+    GotoIfNot(IsFastElementsKind(elements_kind), &is_not_for_of_optimization);
+
+    TNode<Smi> length = LoadFastJSArrayLength(iterated_array);
+    TNode<Number> current_index = LoadObjectField<Number>(
+        array_iterator, JSArrayIterator::kNextIndexOffset);
+
+    GotoIfNot(TaggedIsSmi(current_index), &is_not_for_of_optimization);
+    TNode<Smi> smi_index = UncheckedCast<Smi>(current_index);
+
+    // Check if we are still in bounds.
+    GotoIf(SmiGreaterThanOrEqual(smi_index, length), &reach_end);
+
+    // Load the element and update the iterator's index.
+    TVARIABLE(Object, var_element_value);
+    TNode<FixedArrayBase> elements = LoadElements(iterated_array);
+    Label if_double(this), if_smi_or_object(this), done(this);
+    Branch(IsDoubleElementsKind(elements_kind), &if_double, &if_smi_or_object);
+    BIND(&if_smi_or_object);
+    {
+      var_element_value =
+          LoadFixedArrayElement(UncheckedCast<FixedArray>(elements), smi_index);
+      Goto(&done);
+    }
+    BIND(&if_double);
+    {
+      Label if_hole(this);
+      TNode<Float64T> value = LoadFixedDoubleArrayElement(
+          UncheckedCast<FixedDoubleArray>(elements), SmiToIntPtr(smi_index),
+          &if_hole, &if_hole);
+      var_element_value = AllocateHeapNumberWithValue(value);
+      Goto(&done);
+
+      BIND(&if_hole);
+      Goto(&is_not_for_of_optimization);
+    }
+    BIND(&done);
+    StoreObjectFieldNoWriteBarrier(array_iterator,
+                                   JSArrayIterator::kNextIndexOffset,
+                                   SmiAdd(smi_index, SmiConstant(1)));
+    SetAccumulator(FalseConstant());
+    StoreRegisterAtOperandIndex(var_element_value.value(), 2);
+    Goto(&dispatch);
+
+    BIND(&reach_end);
+    SetAccumulator(TrueConstant());
+    Goto(&dispatch);
+  }
+
+  BIND(&is_not_for_of_optimization);
+  {
+    TNode<Context> context = GetContext();
+    auto [value, done] = CallIteratorNextAndUnpack(object, next, context);
+    SetAccumulator(done);
+    StoreRegisterAtOperandIndex(value, 2);
+    Goto(&dispatch);
+  }
+
+  BIND(&dispatch);
+  Dispatch();
+}
+
+// ForOfStep <index>
+//
+// Increments the loop counter in register |index| and stores the result
+// back into the same register.
+IGNITION_HANDLER(ForOfStep, InterpreterAssembler) {
+  // This code is not complete.
   TNode<Smi> index = CAST(LoadRegisterAtOperandIndex(0));
   TNode<Smi> one = SmiConstant(1);
   TNode<Smi> result = SmiAdd(index, one);

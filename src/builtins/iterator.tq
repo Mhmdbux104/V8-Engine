@@ -104,6 +104,12 @@ transitioning builtin CreateAsyncFromSyncIteratorBaseline(syncIterator: JSAny):
   return CreateAsyncFromSyncIterator(context, syncIterator);
 }
 
+transitioning builtin ForOfNextBaseline(
+    _iterator: JSAny, _underlyingArray: TaggedIndex, _nextIndex: TaggedIndex,
+    _isJsArrayIterator: TaggedIndex): JSAny {
+  return Undefined;
+}
+
 @export
 transitioning macro GetIteratorRecordAfterCreateAsyncFromSyncIterator(
     context: Context, asyncIterator: IteratorRecord): IteratorRecord {

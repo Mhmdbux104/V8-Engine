@@ -441,6 +441,11 @@ namespace interpreter {
     OperandType::kReg, OperandType::kRegPair, OperandType::kIdx)               \
   V(ForInStep, ImplicitRegisterUse::kNone, OperandType::kRegInOut)             \
                                                                                \
+  /* Optimizing For..of */                                                     \
+  V(ForOfNext, ImplicitRegisterUse::kWriteAccumulator, OperandType::kReg,      \
+    OperandType::kReg, OperandType::kRegOut)                                   \
+  V(ForOfStep, ImplicitRegisterUse::kNone, OperandType::kRegInOut)             \
+                                                                               \
   /* Update the pending message */                                             \
   V(SetPendingMessage, ImplicitRegisterUse::kReadWriteAccumulator)             \
                                                                                \
