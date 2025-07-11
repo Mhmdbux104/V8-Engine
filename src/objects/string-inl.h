@@ -843,6 +843,61 @@ const Char* String::GetDirectStringChars(
                    no_gc, access_guard);
 }
 
+FlattenStrategy::FlattenStrategy(Tagged<ConsString> string, uint32_t length)
+    : string_(string), length_(length) {
+  SelectStrategy();
+}
+
+void FlattenStrategy::SelectStrategy() {
+  Stats stats;
+  Sample(string_, 0, &stats);
+  if (stats.max_depth == 0) {
+    strategy_ = kSingle;
+  } else if (stats.cons_lhs > stats.cons_rhs * 2) {
+    strategy_ = kIterativeReverseDfs;
+  } else if (stats.cons_rhs > stats.cons_lhs * 2) {
+    // We could do iterative-dfs here.
+    strategy_ = kGeneric;
+  } else {
+    strategy_ = kGeneric;
+  }
+}
+
+void FlattenStrategy::Sample(Tagged<ConsString> s, uint32_t depth,
+                             Stats* stats) {
+  stats->max_depth = std::max(stats->max_depth, depth);
+  if (depth > kMaxSampleDepth) return;
+  auto l = s->first();
+  auto r = s->second();
+  if (Is<ConsString>(r)) {
+    stats->cons_rhs++;
+    if (Is<ConsString>(l)) {
+      stats->cons_lhs++;
+      Sample(Cast<ConsString>(l), depth + 1, stats);
+      if (stats->max_depth > kMaxSampleDepth) return;
+      Sample(Cast<ConsString>(r), depth + 1, stats);
+    } else {
+      Sample(Cast<ConsString>(r), depth + 1, stats);
+    }
+  } else if (Is<ConsString>(l)) {
+    stats->cons_lhs++;
+    Sample(Cast<ConsString>(l), depth + 1, stats);
+  }
+}
+
+template <typename SinkCharT>
+void FlattenStrategy::WriteToFlat(SinkCharT* dst,
+                                  const SharedStringAccessGuardIfNeeded& aguard,
+                                  const DisallowGarbageCollection& no_gc) {
+  if (strategy_ == kIterativeReverseDfs) {
+    String::WriteToFlat_ReverseDFS(dst, string_, 0, length_, aguard, no_gc);
+  } else if (strategy_ == kSingle) {
+    String::WriteToFlat_Single(string_, dst, 0, length_, aguard);
+  } else {
+    String::WriteToFlat(string_, dst, 0, length_, aguard);
+  }
+}
+
 // Note this function is reimplemented by StringSlowFlatten in string.tq.
 // Keep them in sync.
 // Note: This is an inline method template and exporting it for windows
@@ -892,6 +947,7 @@ V8_EXPORT_PRIVATE HandleType<String> String::SlowFlatten(
   DCHECK_EQ(is_one_byte_representation, cons->IsOneByteRepresentation());
   DCHECK(AllowGarbageCollection::IsAllowed());
 
+  auto aguard = SharedStringAccessGuardIfNeeded::NotNeeded();
   HandleType<SeqString> result;
   if (is_one_byte_representation) {
     HandleType<SeqOneByteString> flat =
@@ -909,8 +965,8 @@ V8_EXPORT_PRIVATE HandleType<String> String::SlowFlatten(
     }
     DisallowGarbageCollection no_gc;
     Tagged<ConsString> raw_cons = *cons;
-    WriteToFlat2(flat->GetChars(no_gc), raw_cons, 0, length,
-                 SharedStringAccessGuardIfNeeded::NotNeeded(), no_gc);
+    FlattenStrategy(raw_cons, length)
+        .WriteToFlat(flat->GetChars(no_gc), aguard, no_gc);
     raw_cons->set_first(*flat);
     raw_cons->set_second(ReadOnlyRoots(isolate).empty_string());
     result = flat;
@@ -930,8 +986,8 @@ V8_EXPORT_PRIVATE HandleType<String> String::SlowFlatten(
     }
     DisallowGarbageCollection no_gc;
     Tagged<ConsString> raw_cons = *cons;
-    WriteToFlat2(flat->GetChars(no_gc), raw_cons, 0, length,
-                 SharedStringAccessGuardIfNeeded::NotNeeded(), no_gc);
+    FlattenStrategy(raw_cons, length)
+        .WriteToFlat(flat->GetChars(no_gc), aguard, no_gc);
     raw_cons->set_first(*flat);
     raw_cons->set_second(ReadOnlyRoots(isolate).empty_string());
     result = flat;

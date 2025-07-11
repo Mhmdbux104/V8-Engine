@@ -106,6 +106,37 @@ class StringShape {
 #endif
 };
 
+class FlattenStrategy {
+ public:
+  inline FlattenStrategy(Tagged<ConsString> string, uint32_t length);
+
+  template <typename SinkCharT>
+  inline void WriteToFlat(SinkCharT* dst,
+                          const SharedStringAccessGuardIfNeeded& aguard,
+                          const DisallowGarbageCollection& no_gc);
+
+ private:
+  inline void SelectStrategy();
+
+  struct Stats {
+    uint32_t max_depth = 0;
+    uint32_t cons_lhs = 0;
+    uint32_t cons_rhs = 0;
+  };
+
+  static constexpr uint32_t kMaxSampleDepth = 4;
+  inline void Sample(Tagged<ConsString> s, uint32_t depth, Stats* stats);
+
+  enum {
+    kSingle,
+    kIterativeReverseDfs,
+    kGeneric,
+  } strategy_;
+
+  Tagged<ConsString> string_;
+  uint32_t length_;
+};
+
 // The String abstract class captures JavaScript string values:
 //
 // Ecma-262:
@@ -537,24 +568,28 @@ V8_OBJECT class String : public Name {
   static void WriteToFlat(Tagged<String> source, SinkCharT* sink,
                           uint32_t start, uint32_t length,
                           const SharedStringAccessGuardIfNeeded& access_guard);
+  template <typename SinkCharT>
+  static void WriteToFlat_Single(
+      Tagged<ConsString> source, SinkCharT* sink, uint32_t start,
+      uint32_t length, const SharedStringAccessGuardIfNeeded& access_guard);
 
   // Note: this WriteToFlat variant is optimized for the common append-to-end
   // string builder pattern. Unlike the more generic WriteToFlat, it supports
   // only full string serialization (and *not* substring extraction).
   //
-  // TODO(jgruber): Rename this and helper functions. Change the signature to
-  // remove src_index and length arguments, which are required to be 0 and
-  // src->length() due to the implementation.
+  // TODO(jgruber): Change the signature to remove src_index and length
+  // arguments, which are required to be 0 and src->length() due to the
+  // implementation.
   //
   // `src_index` and `length` always refer to the desired substring within
   // `src`. `dst` is guaranteed to fit `length`, and is written to
   // starting at index 0.
   template <typename SinkCharT>
   EXPORT_TEMPLATE_DECLARE(V8_EXPORT_PRIVATE)
-  static void WriteToFlat2(SinkCharT* dst, Tagged<ConsString> src,
-                           uint32_t src_index, uint32_t length,
-                           const SharedStringAccessGuardIfNeeded& aguard,
-                           const DisallowGarbageCollection& no_gc);
+  static void WriteToFlat_ReverseDFS(
+      SinkCharT* dst, Tagged<ConsString> src, uint32_t src_index,
+      uint32_t length, const SharedStringAccessGuardIfNeeded& aguard,
+      const DisallowGarbageCollection& no_gc);
 
   // Computes the number of bytes required for the Utf8 encoding of the string.
   //
@@ -794,20 +829,26 @@ struct ObjectTraits<String> {
                 "String object size in bytes must fit into an int");
 };
 
-// clang-format off
-extern template EXPORT_TEMPLATE_DECLARE(V8_EXPORT_PRIVATE)
-  void String::WriteToFlat(Tagged<String> source, uint8_t* sink, uint32_t from,
-                           uint32_t to);
-extern template EXPORT_TEMPLATE_DECLARE(V8_EXPORT_PRIVATE)
-  void String::WriteToFlat(Tagged<String> source, uint16_t* sink, uint32_t from,
-                           uint32_t to);
-extern template EXPORT_TEMPLATE_DECLARE(V8_EXPORT_PRIVATE)
-  void String::WriteToFlat(Tagged<String> source, uint8_t* sink, uint32_t from,
-                           uint32_t to, const SharedStringAccessGuardIfNeeded&);
-extern template EXPORT_TEMPLATE_DECLARE(V8_EXPORT_PRIVATE)
-  void String::WriteToFlat(Tagged<String> source, uint16_t* sink, uint32_t from,
-                           uint32_t to, const SharedStringAccessGuardIfNeeded&);
-// clang-format on
+#define WRAP_SIG(...) __VA_ARGS__
+#define WRITETOFLAT_FUNCTION_LIST(V, SINKCHAR_T)                               \
+  V(WRAP_SIG(void String::WriteToFlat(Tagged<String> source, SINKCHAR_T* sink, \
+                                      uint32_t from, uint32_t to)))            \
+  V(WRAP_SIG(void String::WriteToFlat(                                         \
+      Tagged<String> source, SINKCHAR_T* sink, uint32_t from, uint32_t to,     \
+      const SharedStringAccessGuardIfNeeded&)))                                \
+  V(WRAP_SIG(void String::WriteToFlat_ReverseDFS(                              \
+      SINKCHAR_T*, Tagged<ConsString>, uint32_t, uint32_t,                     \
+      const SharedStringAccessGuardIfNeeded&,                                  \
+      const DisallowGarbageCollection&)))                                      \
+  V(WRAP_SIG(void String::WriteToFlat_Single(                                  \
+      Tagged<ConsString> source, SINKCHAR_T* sink, uint32_t from, uint32_t to, \
+      const SharedStringAccessGuardIfNeeded&)))
+
+#define DECL_TEMPLATE(F) \
+  extern template EXPORT_TEMPLATE_DECLARE(V8_EXPORT_PRIVATE) F;
+WRITETOFLAT_FUNCTION_LIST(DECL_TEMPLATE, uint8_t)
+WRITETOFLAT_FUNCTION_LIST(DECL_TEMPLATE, uint16_t)
+#undef DECL_TEMPLATE
 
 class SubStringRange {
  public:
