@@ -673,10 +673,10 @@
   },
   'v8_linux64_pku_dbg': {
     'swarming_dimensions' : {
-      'os': 'Ubuntu-22.04',
+      'os': 'Ubuntu-24.04',
       'cpu': 'x86-64-avx2',
       'pool': 'v8.tests',
-      'host_class': 'pku',
+      'host_class': 'default',
     },
     'tests': [
       {'name': 'v8testing',
@@ -687,10 +687,10 @@
   },
   'v8_linux64_pku_rel': {
     'swarming_dimensions' : {
-      'os': 'Ubuntu-22.04',
+      'os': 'Ubuntu-24.04',
       'cpu': 'x86-64-avx2',
       'pool': 'v8.tests',
-      'host_class': 'pku',
+      'host_class': 'default',
     },
     'tests': [
       {'name': 'v8testing',
@@ -1718,10 +1718,10 @@
   },
   'V8 Linux64 - PKU': {
     'swarming_dimensions' : {
-      'os': 'Ubuntu-22.04',
+      'os': 'Ubuntu-24.04',
       'cpu': 'x86-64-avx2',
       'pool': 'v8.tests',
-      'host_class': 'pku',
+      'host_class': 'default',
     },
     'tests': [
       {'name': 'v8testing',
@@ -1732,10 +1732,10 @@
   },
   'V8 Linux64 - PKU - debug': {
     'swarming_dimensions' : {
-      'os': 'Ubuntu-22.04',
+      'os': 'Ubuntu-24.04',
       'cpu': 'x86-64-avx2',
       'pool': 'v8.tests',
-      'host_class': 'pku',
+      'host_class': 'default',
     },
     'tests': [
       {'name': 'v8testing',
