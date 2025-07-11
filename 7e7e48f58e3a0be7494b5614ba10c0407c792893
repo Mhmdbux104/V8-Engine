@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6d6ea468_df38ab98",
+        "filename": "src/builtins/builtins-array.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2025-07-11T11:37:13Z",
+      "side": 1,
+      "message": "The helper we have is what we used to call; which returns an optional result. Since we have a JSArray though we know we\u0027ll have a native context and can avoid the branch. I can introduce a helper that `DCHECK`s the result I suppose.",
+      "parentUuid": "fdbe7cfc_9532100e",
+      "range": {
+        "startLine": 37,
+        "startChar": 34,
+        "endLine": 37,
+        "endChar": 62
+      },
+      "revId": "7e7e48f58e3a0be7494b5614ba10c0407c792893",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "76d4d73b_4b7e3930",
         "filename": "src/builtins/builtins-array.cc",
         "patchSetId": 3
@@ -37,6 +61,30 @@
       "writtenOn": "2025-07-09T14:46:20Z",
       "side": 1,
       "message": "did this make a difference? It\u0027s a bit unusual to have more logic outside of the `V8_LIKELY/UNLIKELY`",
+      "range": {
+        "startLine": 113,
+        "startChar": 2,
+        "endLine": 113,
+        "endChar": 16
+      },
+      "revId": "7e7e48f58e3a0be7494b5614ba10c0407c792893",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc69cb36_40bad55f",
+        "filename": "src/builtins/builtins-array.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2025-07-11T11:37:13Z",
+      "side": 1,
+      "message": "Oh no this was a spurious change. I can undo.",
+      "parentUuid": "76d4d73b_4b7e3930",
       "range": {
         "startLine": 113,
         "startChar": 2,
