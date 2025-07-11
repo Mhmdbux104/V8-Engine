@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4ec8336_5d5977ce",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-07-11T12:15:06Z",
+      "side": 1,
+      "message": "I think there\u0027s a difference in how this is all reported. See reporting here: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/heap/memory-measurement.cc;l\u003d234;drc\u003de18a32c4b96ad2b2c2f50195936594d1f7c4f62a;bpv\u003d1;bpt\u003d1\n\nBasically:\n- \"shared\": reported as shared by all contexts (cannot be exactly attributed)\n- \"other\": Explicitly not tracked and not reported.",
+      "range": {
+        "startLine": 19,
+        "startChar": 11,
+        "endLine": 19,
+        "endChar": 46
+      },
+      "revId": "460f91e9b409fd2be68d47afc4f6da4ef632d635",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "ecfc1d71_ad0ef0bc",
@@ -14,6 +37,52 @@
       "writtenOn": "2025-07-11T10:54:50Z",
       "side": 1,
       "message": "ptal",
+      "revId": "460f91e9b409fd2be68d47afc4f6da4ef632d635",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e87d57c_d5c916d0",
+        "filename": "src/heap/marking-worklist.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-07-11T12:15:06Z",
+      "side": 1,
+      "message": "Why a 32-bit hash? Because we use pointer compression?",
+      "range": {
+        "startLine": 71,
+        "startChar": 23,
+        "endLine": 71,
+        "endChar": 31
+      },
+      "revId": "460f91e9b409fd2be68d47afc4f6da4ef632d635",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac1a65bd_1c6c28e9",
+        "filename": "src/heap/marking-worklist.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-07-11T12:15:06Z",
+      "side": 1,
+      "message": "`Address` should already be uintptr_t,no?",
+      "range": {
+        "startLine": 72,
+        "startChar": 44,
+        "endLine": 72,
+        "endChar": 53
+      },
       "revId": "460f91e9b409fd2be68d47afc4f6da4ef632d635",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
