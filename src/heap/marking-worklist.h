@@ -66,14 +66,19 @@ struct ContextWorklistPair {
 
 // A helper class that owns all global marking worklists.
 class V8_EXPORT_PRIVATE MarkingWorklists final {
+  struct ContextHash {
+    V8_INLINE size_t operator()(const Address context) const {
+      return std::hash<uint32_t>{}(
+          static_cast<uint32_t>(static_cast<uintptr_t>(context)));
+    }
+  };
+  using ContextToIndexMap = std::unordered_map<Address, uint32_t, ContextHash>;
+
  public:
   class Local;
-  // Fake addresses of special contexts used for per-context accounting.
-  // - kSharedContext is for objects that are not attributed to any context.
-  // - kOtherContext is for objects that are attributed to contexts that are
-  //   not being measured.
-  static constexpr Address kSharedContext = 0;
-  static constexpr Address kOtherContext = 8;
+  // Fake address of a special context used for per-context accounting.
+  // kSharedContext is for objects that are not attributed to any context.
+  static constexpr Address kSharedContext = kNullAddress;
 
   MarkingWorklists() = default;
 
@@ -82,7 +87,6 @@ class V8_EXPORT_PRIVATE MarkingWorklists final {
 
   MarkingWorklist* shared() { return &shared_; }
   MarkingWorklist* on_hold() { return &on_hold_; }
-  MarkingWorklist* other() { return &other_; }
 
   // A list of (context, worklist) pairs that was set up at the start of
   // marking by CreateContextWorklists.
@@ -116,9 +120,7 @@ class V8_EXPORT_PRIVATE MarkingWorklists final {
 
   // Per-context worklists. Objects are in the `shared_` worklist by default.
   std::vector<ContextWorklistPair> context_worklists_;
-  // Worklist used for objects that are attributed to contexts that are
-  // not being measured.
-  MarkingWorklist other_;
+  ContextToIndexMap worklist_by_context_;
 };
 
 // A thread-local view of the marking worklists. It owns all local marking
@@ -132,7 +134,6 @@ class V8_EXPORT_PRIVATE MarkingWorklists final {
 class V8_EXPORT_PRIVATE MarkingWorklists::Local final {
  public:
   static constexpr Address kSharedContext = MarkingWorklists::kSharedContext;
-  static constexpr Address kOtherContext = MarkingWorklists::kOtherContext;
   static constexpr std::nullptr_t kNoCppMarkingState = nullptr;
 
   explicit Local(
@@ -182,7 +183,7 @@ class V8_EXPORT_PRIVATE MarkingWorklists::Local final {
   bool PopContext(Tagged<HeapObject>* object);
   Address SwitchToContextSlow(Address context);
 
-  // Points to either `shared_`, `other_` or to a per-context worklist.
+  // Points to either `shared_` or to a per-context worklist.
   MarkingWorklist::Local* active_;
   MarkingWorklist::Local shared_;
   MarkingWorklist::Local on_hold_;
@@ -190,8 +191,7 @@ class V8_EXPORT_PRIVATE MarkingWorklists::Local final {
   const bool is_per_context_mode_;
 
   std::vector<MarkingWorklist::Local> context_worklists_;
-  AddressToIndexHashMap worklist_by_context_;
-  MarkingWorklist::Local other_;
+  const ContextToIndexMap& worklist_by_context_;
   std::unique_ptr<CppMarkingState> cpp_marking_state_;
 };
 
