@@ -16,6 +16,24 @@
       "message": "oh check has been failed, I\u0027m gonna take a look...",
       "revId": "07073e7d636958350db516c1c7cdb107ea6a227a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "808ec7be_db09289d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2025-07-11T12:02:44Z",
+      "side": 1,
+      "message": "If any tips for this, please let me know :)",
+      "parentUuid": "6ad1fce1_74bb1e27",
+      "revId": "07073e7d636958350db516c1c7cdb107ea6a227a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
