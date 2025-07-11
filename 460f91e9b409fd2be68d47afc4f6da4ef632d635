@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "6aca0334_75a24c85",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-07-11T13:51:12Z",
+      "side": 1,
+      "message": "Thanks. I missed that. I restored the `other_` worklist.",
+      "parentUuid": "e4ec8336_5d5977ce",
+      "range": {
+        "startLine": 19,
+        "startChar": 11,
+        "endLine": 19,
+        "endChar": 46
+      },
+      "revId": "460f91e9b409fd2be68d47afc4f6da4ef632d635",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "ecfc1d71_ad0ef0bc",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
@@ -66,6 +90,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e0fbdfc2_3c98cdb8",
+        "filename": "src/heap/marking-worklist.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-07-11T13:51:12Z",
+      "side": 1,
+      "message": "The casts in this method were based on the hash we had before (https://source.chromium.org/chromium/chromium/src/+/main:v8/src/utils/address-map.h;drc\u003de18a32c4b96ad2b2c2f50195936594d1f7c4f62a;l\u003d39). I was initially trying to keep it the same, but the old hash wasn\u0027t actually hashing anything so I added `std::hash` on top.\n\nFor the uint32_t cast, I believe it\u0027s because of pointer compression.\nWe could differentiate between build with and without pointer compression, but I doubt it\u0027s worth it considering that (I think) we don\u0027t expect anyone to use the per-context mode outside of chrome.",
+      "parentUuid": "6e87d57c_d5c916d0",
+      "range": {
+        "startLine": 71,
+        "startChar": 23,
+        "endLine": 71,
+        "endChar": 31
+      },
+      "revId": "460f91e9b409fd2be68d47afc4f6da4ef632d635",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ac1a65bd_1c6c28e9",
         "filename": "src/heap/marking-worklist.h",
         "patchSetId": 2
@@ -77,6 +125,30 @@
       "writtenOn": "2025-07-11T12:15:06Z",
       "side": 1,
       "message": "`Address` should already be uintptr_t,no?",
+      "range": {
+        "startLine": 72,
+        "startChar": 44,
+        "endLine": 72,
+        "endChar": 53
+      },
+      "revId": "460f91e9b409fd2be68d47afc4f6da4ef632d635",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f4bfafa_ca23e978",
+        "filename": "src/heap/marking-worklist.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-07-11T13:51:12Z",
+      "side": 1,
+      "message": "Right, removed.",
+      "parentUuid": "ac1a65bd_1c6c28e9",
       "range": {
         "startLine": 72,
         "startChar": 44,
