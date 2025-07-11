@@ -1,0 +1,101 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f57b9161_130d03ff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-07-11T07:10:09Z",
+      "side": 1,
+      "message": "LGTM % comments",
+      "revId": "f9140404917c2aae2fbce3aa44431270f80e6952",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbfffa3c_4f403b71",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 8885,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-07-11T07:10:09Z",
+      "side": 1,
+      "message": "Please add a TODO to support more polymorphism and in particular when DOUBLE_ELEMENTS and ELEMENTS together (CanInlineArrayIteratingBuiltin will return false if there possible_maps contains possible DOUBLE and ELEMENTS maps).\n(TF does this already)",
+      "range": {
+        "startLine": 8881,
+        "startChar": 0,
+        "endLine": 8885,
+        "endChar": 3
+      },
+      "revId": "f9140404917c2aae2fbce3aa44431270f80e6952",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b1b7aaf_556773c9",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 8885,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-07-11T07:10:09Z",
+      "side": 1,
+      "message": "I\u0027d move this higher to avoid unnecessary work when it\u0027s not possible to inline this builtin (where \"higher\" \u003d right after `ValueNode* receiver \u003d GetValueOrUndefined(args.receiver());` and before the length loading.",
+      "range": {
+        "startLine": 8880,
+        "startChar": 0,
+        "endLine": 8885,
+        "endChar": 3
+      },
+      "revId": "f9140404917c2aae2fbce3aa44431270f80e6952",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c97d477a_79f4cc3b",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 8886,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-07-11T07:10:09Z",
+      "side": 1,
+      "message": "Seems that you are missing a DependOnNoElementsProtector. I don\u0027t recall what that\u0027s for, but given that Turbofan adds this dependency when lowering Array.at, I guess that you need it. (suggestion: remove this from Turbofan\u0027s code, run mjsunit, see what breaks, and that you tell you why it\u0027s necessary)",
+      "revId": "f9140404917c2aae2fbce3aa44431270f80e6952",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2374a8ca_dc9bcdf3",
+        "filename": "test/mjsunit/turboshaft/maglev-frontend/array-prototype-at.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-07-11T07:10:09Z",
+      "side": 1,
+      "message": "nit: move to test/mjsunit/maglev folder (since the inlining is not Turbolev-specific)",
+      "revId": "f9140404917c2aae2fbce3aa44431270f80e6952",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
