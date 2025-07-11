@@ -22,6 +22,30 @@
       },
       "revId": "b93ff55540bd10ba093bf58966437e2a728be852",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8ba39d8_becf33bd",
+        "filename": "test/js-perf-test/Iterators/forof.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-07-11T17:34:06Z",
+      "side": 0,
+      "message": "That is a very good question. I think you are right and we don\u0027t need a new tests. When I added the new test, I was thinking that this existing test has extra checks (like for-of loop on Strings which I think they are not JSArrayIterators) that we don\u0027t want. But now your question made me thinking. It is better to use this existing test. There is no need to add a duplicate one. Thanks for catching this!",
+      "parentUuid": "dd9eaee5_f2607778",
+      "range": {
+        "startLine": 90,
+        "startChar": 9,
+        "endLine": 90,
+        "endChar": 14
+      },
+      "revId": "b93ff55540bd10ba093bf58966437e2a728be852",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
