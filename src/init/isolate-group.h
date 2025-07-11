@@ -160,6 +160,13 @@ class SnapshotData;
 // group.  Ensuring this invariant is the responsibility of the API user.
 class V8_EXPORT_PRIVATE IsolateGroup final {
  public:
+#ifdef V8_ENABLE_SANDBOX
+  struct MemoryChunkMetadataTableEntry {
+    MemoryChunkMetadata* metadata = nullptr;
+    Isolate* isolate = nullptr;
+  };
+#endif  // V8_ENABLE_SANDBOX
+
   // InitializeOncePerProcess should be called early on to initialize the
   // process-wide group.
   static IsolateGroup* AcquireDefault() { return GetDefault()->Acquire(); }
@@ -265,7 +272,7 @@ class V8_EXPORT_PRIVATE IsolateGroup final {
 
   CodePointerTable* code_pointer_table() { return &code_pointer_table_; }
 
-  MemoryChunkMetadata** metadata_pointer_table() {
+  MemoryChunkMetadataTableEntry* metadata_pointer_table() {
     return metadata_pointer_table_;
   }
 
@@ -384,9 +391,8 @@ class V8_EXPORT_PRIVATE IsolateGroup final {
 #ifdef V8_ENABLE_SANDBOX
   Sandbox* sandbox_ = nullptr;
   CodePointerTable code_pointer_table_;
-  MemoryChunkMetadata*
-      metadata_pointer_table_[MemoryChunkConstants::kMetadataPointerTableSize] =
-          {nullptr};
+  MemoryChunkMetadataTableEntry metadata_pointer_table_
+      [MemoryChunkConstants::kMetadataPointerTableSize]{};
 #if defined(V8_USE_PA_BACKED_SANDBOX_FOR_ARRAY_BUFFER_ALLOCATOR)
   PABackedSandboxedArrayBufferAllocator backend_allocator_;
 #else

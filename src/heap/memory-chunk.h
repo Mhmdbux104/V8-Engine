@@ -191,8 +191,10 @@ class V8_EXPORT_PRIVATE MemoryChunk final {
     return FromAddress(object.ptr());
   }
 
-  V8_INLINE MemoryChunkMetadata* Metadata();
+  V8_INLINE MemoryChunkMetadata* Metadata(const Isolate* isolate);
+  V8_INLINE const MemoryChunkMetadata* Metadata(const Isolate* isolate) const;
 
+  V8_INLINE MemoryChunkMetadata* Metadata();
   V8_INLINE const MemoryChunkMetadata* Metadata() const;
 
   V8_INLINE bool IsFlagSet(Flag flag) const {
@@ -392,7 +394,8 @@ class V8_EXPORT_PRIVATE MemoryChunk final {
   V8_INLINE static MemoryChunkMetadata* FromIndex(uint32_t index);
   static uint32_t MetadataTableIndex(Address chunk_address);
 
-  V8_INLINE static MemoryChunkMetadata** MetadataTableAddress() {
+  V8_INLINE static IsolateGroup::MemoryChunkMetadataTableEntry*
+  MetadataTableAddress() {
     return IsolateGroup::current()->metadata_pointer_table();
   }
 
