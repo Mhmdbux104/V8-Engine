@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a415f3bf_0324eaf1",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5398,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-07-11T08:10:02Z",
+      "side": 1,
+      "message": "Peak memory cannot just be added up but would need tracked properly. I\u0027d suggest leaving that our here.",
+      "range": {
+        "startLine": 5398,
+        "startChar": 9,
+        "endLine": 5398,
+        "endChar": 29
+      },
+      "revId": "1f31cc7fc86838bdf967b38334ab49b115eeb469",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
