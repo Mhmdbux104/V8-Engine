@@ -41,7 +41,7 @@ namespace maglev {
 //   // overloading as appropriate to group node processing.
 //   void Process(FooNode* node, const ProcessingState& state) {}
 //
-template <typename NodeProcessor, bool visit_identity_nodes = false>
+template <typename NodeProcessor>
 class GraphProcessor;
 
 enum class BlockProcessResult {
@@ -86,7 +86,7 @@ class ProcessingState {
   NodeIterator* node_it_;
 };
 
-template <typename NodeProcessor, bool visit_identity_nodes>
+template <typename NodeProcessor>
 class GraphProcessor {
  public:
   template <typename... Args>
@@ -228,10 +228,6 @@ class GraphProcessor {
     switch (node->opcode()) {
 #define CASE(OPCODE)                                        \
   case Opcode::k##OPCODE:                                   \
-    if constexpr (!visit_identity_nodes &&                  \
-                  Opcode::k##OPCODE == Opcode::kIdentity) { \
-      return ProcessResult::kContinue;                      \
-    }                                                       \
     PreProcess(node->Cast<OPCODE>(), state);                \
     return node_processor_.Process(node->Cast<OPCODE>(), state);
 

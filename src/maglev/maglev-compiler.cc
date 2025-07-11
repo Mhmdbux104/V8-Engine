@@ -59,6 +59,17 @@ namespace v8 {
 namespace internal {
 namespace maglev {
 
+namespace {
+void VerifyGraph(Graph* graph) {
+#ifdef DEBUG
+  {
+    GraphProcessor<MaglevGraphVerifier> verifier(graph->compilation_info());
+    verifier.ProcessGraph(graph);
+  }
+#endif
+}
+}  // namespace
+
 // static
 bool MaglevCompiler::Compile(LocalIsolate* local_isolate,
                              MaglevCompilationInfo* compilation_info) {
@@ -113,15 +124,9 @@ bool MaglevCompiler::Compile(LocalIsolate* local_isolate,
         std::cout << "\nAfter graph building" << std::endl;
         PrintGraph(std::cout, graph);
       }
-    }
 
-#ifdef DEBUG
-    {
-      GraphProcessor<MaglevGraphVerifier, /* visit_identity_nodes */ true>
-          verifier(compilation_info);
-      verifier.ProcessGraph(graph);
+      VerifyGraph(graph);
     }
-#endif
 
     if (v8_flags.maglev_non_eager_inlining) {
       TRACE_EVENT0(TRACE_DISABLED_BY_DEFAULT("v8.compile"),
@@ -134,17 +139,11 @@ bool MaglevCompiler::Compile(LocalIsolate* local_isolate,
       // PhiRepresentationSelector. Since Identity has different semantics
       // there. Check if we can remove the identity nodes during
       // PhiRepresentationSelector instead.
-      GraphProcessor<SweepIdentityNodes, /* visit_identity_nodes */ true> sweep;
+      GraphProcessor<SweepIdentityNodes> sweep;
       sweep.ProcessGraph(graph);
-    }
 
-#ifdef DEBUG
-    {
-      GraphProcessor<MaglevGraphVerifier, /* visit_identity_nodes */ true>
-          verifier(compilation_info);
-      verifier.ProcessGraph(graph);
+      VerifyGraph(graph);
     }
-#endif
 
     // TODO(victorgomes): Add a enable/disable feature to graph processors, so
     // that we can compile passes that can be disabled by flags.
@@ -159,15 +158,9 @@ bool MaglevCompiler::Compile(LocalIsolate* local_isolate,
         std::cout << "\nAfter truncation" << std::endl;
         PrintGraph(std::cout, graph);
       }
-    }
 
-#ifdef DEBUG
-    {
-      GraphProcessor<MaglevGraphVerifier, /* visit_identity_nodes */ true>
-          verifier(compilation_info);
-      verifier.ProcessGraph(graph);
+      VerifyGraph(graph);
     }
-#endif
 
     if (v8_flags.maglev_licm) {
       TRACE_EVENT0(TRACE_DISABLED_BY_DEFAULT("v8.compile"),
@@ -181,15 +174,9 @@ bool MaglevCompiler::Compile(LocalIsolate* local_isolate,
         std::cout << "\nAfter loop optimizations" << std::endl;
         PrintGraph(std::cout, graph);
       }
-    }
 
-#ifdef DEBUG
-    {
-      GraphProcessor<MaglevGraphVerifier, /* visit_identity_nodes */ true>
-          verifier(compilation_info);
-      verifier.ProcessGraph(graph);
+      VerifyGraph(graph);
     }
-#endif
 
     if (v8_flags.maglev_untagged_phis) {
       TRACE_EVENT0(TRACE_DISABLED_BY_DEFAULT("v8.compile"),
@@ -203,15 +190,9 @@ bool MaglevCompiler::Compile(LocalIsolate* local_isolate,
         std::cout << "\nAfter Phi untagging" << std::endl;
         PrintGraph(std::cout, graph);
       }
-    }
 
-#ifdef DEBUG
-  {
-    GraphProcessor<MaglevGraphVerifier, /* visit_identity_nodes */ true>
-        verifier(compilation_info);
-    verifier.ProcessGraph(graph);
-  }
-#endif
+      VerifyGraph(graph);
+    }
   }
 
   {
@@ -224,7 +205,7 @@ bool MaglevCompiler::Compile(LocalIsolate* local_isolate,
     if (graph->may_have_unreachable_blocks()) {
       graph->RemoveUnreachableBlocks();
     }
-    GraphProcessor<AnyUseMarkingProcessor> processor;
+    GraphMultiProcessor<SweepIdentityNodes, AnyUseMarkingProcessor> processor;
     processor.ProcessGraph(graph);
   }
 
@@ -234,13 +215,7 @@ bool MaglevCompiler::Compile(LocalIsolate* local_isolate,
     PrintGraph(std::cout, graph);
   }
 
-#ifdef DEBUG
-  {
-    GraphProcessor<MaglevGraphVerifier, /* visit_identity_nodes */ true>
-        verifier(compilation_info);
-    verifier.ProcessGraph(graph);
-  }
-#endif
+  VerifyGraph(graph);
 
   {
     RegallocInfo regalloc_info;

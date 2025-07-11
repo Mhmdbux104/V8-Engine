@@ -117,10 +117,13 @@ void NodeBase::OverwriteWithIdentityTo(ValueNode* node) {
   // there is at least 1 input. Since the first input is always the one
   // closest to the input_base().
   DCHECK_GE(input_count(), 1);
+  for (int i = 0; i < input_count(); ++i) {
+    input(i).clear();
+  }
   set_opcode(NodeBase::opcode_of<Identity>);
   set_properties(OpProperties::Pure());
   bitfield_ = InputCountField::update(bitfield_, 1);
-  change_input(0, node);
+  set_input(0, node);
 }
 
 }  // namespace maglev

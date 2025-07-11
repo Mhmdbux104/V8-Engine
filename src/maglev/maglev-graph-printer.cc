@@ -468,6 +468,13 @@ void PrintSingleDeoptFrame(
       if (!v8_flags.print_maglev_deopt_verbose) return;
       os << " : {";
       auto arguments = frame.as_inlined_arguments().arguments();
+      os << "<closure>:"
+         << PrintNodeLabel(frame.as_inlined_arguments().closure()) << ":";
+      PrintInputLocationAndAdvance(os, frame.as_inlined_arguments().closure(),
+                                   current_input_location);
+      if (arguments.size() > 0) {
+        os << ", ";
+      }
       DCHECK_GT(arguments.size(), 0);
       os << "<this>:" << PrintNodeLabel(arguments[0]) << ":";
       PrintInputLocationAndAdvance(os, arguments[0], current_input_location);
@@ -1018,8 +1025,7 @@ ProcessResult MaglevPrintingVisitor::Process(ControlNode* control_node,
 }
 
 void PrintGraph(std::ostream& os, Graph* const graph) {
-  GraphProcessor<MaglevPrintingVisitor, /*visit_identity_nodes*/ true> printer(
-      os);
+  GraphProcessor<MaglevPrintingVisitor> printer(os);
   printer.ProcessGraph(graph);
 }
 
