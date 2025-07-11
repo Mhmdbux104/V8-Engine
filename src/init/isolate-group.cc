@@ -69,6 +69,18 @@ class IsolateGroupAccessScope final {
 };
 #endif  // V8_COMPRESS_POINTERS_IN_MULTIPLE_CAGES
 
+#ifdef V8_ENABLE_SANDBOX
+void IsolateGroup::MemoryChunkMetadataTableEntry::SetMetadata(
+    MemoryChunkMetadata* metadata, Isolate* isolate) {
+  metadata_ = metadata;
+  if (metadata && metadata->Chunk()->InReadOnlySpace()) {
+    isolate_ = reinterpret_cast<Isolate*>(kSharedEntryIsolateSentinel);
+    return;
+  }
+  isolate_ = isolate;
+}
+#endif  // V8_ENABLE_SANDBOX
+
 IsolateGroup* IsolateGroup::default_isolate_group_ = nullptr;
 
 #ifdef V8_COMPRESS_POINTERS
