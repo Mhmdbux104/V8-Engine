@@ -225,6 +225,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ecf5fd06_2ec3165e",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 8886,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-07-11T12:31:33Z",
+      "side": 1,
+      "message": "No memory of this, but just code searching... so based on v8/test/mjsunit/harmony/object-groupby-fast-path-assumptions-array-protector.js, looks like it\u0027s protecting against doing `Array.prototype[5] \u003d 42;` and that then causing differences.\n\nDo you somehow make that thing not cause problems for you, like, do you exclude holey elements kinds somewhere, or...?",
+      "parentUuid": "a18b5681_05b335dd",
+      "revId": "f9140404917c2aae2fbce3aa44431270f80e6952",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2374a8ca_dc9bcdf3",
         "filename": "test/mjsunit/turboshaft/maglev-frontend/array-prototype-at.js",
         "patchSetId": 11
