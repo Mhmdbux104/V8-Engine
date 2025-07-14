@@ -56,6 +56,30 @@
       },
       "revId": "117774f9dc562fa54acd0328f05ef8d705115178",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "133b2c40_aff5f3cb",
+        "filename": "src/diagnostics/objects-printer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 635,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2025-07-14T14:34:50Z",
+      "side": 1,
+      "message": "Yeah there are a few places where I changed printing of nans, I wasn\u0027t sure yet if we want this permanently. Will toggle all of them when shipping the feature.",
+      "parentUuid": "9a4559b9_130b8cb1",
+      "range": {
+        "startLine": 635,
+        "startChar": 0,
+        "endLine": 635,
+        "endChar": 46
+      },
+      "revId": "117774f9dc562fa54acd0328f05ef8d705115178",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
