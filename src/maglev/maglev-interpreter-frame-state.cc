@@ -1458,6 +1458,10 @@ void MergePointInterpreterFrameState::RemovePredecessorAt(int predecessor_id) {
     for (int i = predecessor_id; i < phi->input_count() - 1; i++) {
       phi->change_input(i, phi->input(i + 1).node());
     }
+    // Remove use of last/truncated input.
+    if (phi->input(phi->input_count() - 1).node()) {
+      phi->input(phi->input_count() - 1).clear();
+    }
     phi->reduce_input_count(1);
   }
   predecessor_count_--;
