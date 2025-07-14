@@ -16,6 +16,23 @@
       "message": "ptal",
       "revId": "981028b525d034ea802e4f8e082db2ea1e7f760b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bdea0fc0_c1efd614",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 8023,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-07-14T15:29:33Z",
+      "side": 1,
+      "message": "Actually this only works for the default inlining. The experimental non-eager inlining will first check at https://source.chromium.org/chromium/chromium/src/+/main:v8/src/maglev/maglev-graph-builder.cc;l\u003d8131?q\u003dmaglev-graph-builder\u0026ss\u003dchromium\nthen add it to a pending list at\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/src/maglev/maglev-graph-builder.cc;l\u003d8177?q\u003dmaglev-graph-builder\u0026ss\u003dchromium\n\nSo the current list of inlined functions + the inlinable_calls list could still overflow the number of ids, without the check failing. And later we probably don\u0027t check anymore.",
+      "revId": "981028b525d034ea802e4f8e082db2ea1e7f760b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
