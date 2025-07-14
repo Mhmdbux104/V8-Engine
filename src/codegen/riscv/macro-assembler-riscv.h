@@ -814,6 +814,7 @@ class V8_EXPORT_PRIVATE MacroAssembler : public MacroAssemblerBase {
   void Ctz64(Register rd, Register rs);
   void Clz64(Register rd, Register rs);
 #elif V8_TARGET_ARCH_RISCV32
+  void SignExtendWord(Register rd, Register rs) { Move(rd, rs); }
   void AddPair(Register dst_low, Register dst_high, Register left_low,
                Register left_high, Register right_low, Register right_high,
                Register scratch1, Register scratch2);
