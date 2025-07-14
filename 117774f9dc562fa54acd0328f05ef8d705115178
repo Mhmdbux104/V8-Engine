@@ -16,6 +16,46 @@
       "message": "PTAL, thanks",
       "revId": "117774f9dc562fa54acd0328f05ef8d705115178",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b350f78b_4f2b9f37",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-07-14T14:28:42Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "117774f9dc562fa54acd0328f05ef8d705115178",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a4559b9_130b8cb1",
+        "filename": "src/diagnostics/objects-printer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 635,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-07-14T14:28:42Z",
+      "side": 1,
+      "message": "Drop this maybe? I guess that this is useful even without UNDEFINED_DOUBLE stuff.",
+      "range": {
+        "startLine": 635,
+        "startChar": 0,
+        "endLine": 635,
+        "endChar": 46
+      },
+      "revId": "117774f9dc562fa54acd0328f05ef8d705115178",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
