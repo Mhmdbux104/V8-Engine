@@ -6888,12 +6888,23 @@ MaglevGraphBuilder::FindContinuationForPolymorphicPropertyLoad() {
   }
 
   switch (iterator_.current_bytecode()) {
-#define CASE(Name, ...)                                                \
-  case interpreter::Bytecode::k##Name:                                 \
-    if (iterator_.GetRegisterOperand(0) == loaded_property_register) { \
-      return ContinuationOffsets{iterator_.current_offset(),           \
-                                 iterator_.next_offset()};             \
-    }                                                                  \
+#define CASE(Name, ...)                                                      \
+  case interpreter::Bytecode::k##Name:                                       \
+    if (iterator_.GetRegisterOperand(0) == loaded_property_register) {       \
+      /* Check if the call frequency is high enough for inlining the call.*/ \
+      FeedbackSlot slot =                                                    \
+          GetSlotOperand(interpreter::Bytecodes::NumberOfOperands(           \
+                             interpreter::Bytecode::k##Name) -               \
+                         1);                                                 \
+      compiler::FeedbackSource feedback_source(feedback(), slot);            \
+      float call_frequency = GetCallFrequency(feedback_source);              \
+      if (call_frequency >= min_inlining_frequency()) {                      \
+        return ContinuationOffsets{iterator_.current_offset(),               \
+                                   iterator_.next_offset()};                 \
+      } else {                                                               \
+        return {};                                                           \
+      }                                                                      \
+    }                                                                        \
     break;
 
     CALL_PROPERTY_BYTECODES(CASE)
@@ -8097,6 +8108,18 @@ bool MaglevGraphBuilder::ShouldEagerInlineCall(
   return false;
 }
 
+float MaglevGraphBuilder::GetCallFrequency(
+    const compiler::FeedbackSource& feedback_source) const {
+  float feedback_frequency = 0.0f;
+  if (feedback_source.IsValid()) {
+    compiler::ProcessedFeedback const& feedback =
+        broker()->GetFeedbackForCall(feedback_source);
+    feedback_frequency =
+        feedback.IsInsufficient() ? 0.0f : feedback.AsCall().frequency();
+  }
+  return feedback_frequency * GetCurrentCallFrequency();
+}
+
 MaybeReduceResult MaglevGraphBuilder::TryBuildInlineCall(
     ValueNode* context, ValueNode* function, ValueNode* new_target,
 #ifdef V8_ENABLE_LEAPTIERING
@@ -8112,15 +8135,7 @@ MaybeReduceResult MaglevGraphBuilder::TryBuildInlineCall(
     return {};
   }
 
-  float feedback_frequency = 0.0f;
-  if (feedback_source.IsValid()) {
-    compiler::ProcessedFeedback const& feedback =
-        broker()->GetFeedbackForCall(feedback_source);
-    feedback_frequency =
-        feedback.IsInsufficient() ? 0.0f : feedback.AsCall().frequency();
-  }
-  float call_frequency = feedback_frequency * GetCurrentCallFrequency();
-
+  float call_frequency = GetCallFrequency(feedback_source);
   if (!CanInlineCall(shared, call_frequency)) return {};
   if (ShouldEagerInlineCall(shared, args)) {
     return BuildEagerInlineCall(context, function, new_target, shared,

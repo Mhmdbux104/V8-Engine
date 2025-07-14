@@ -1027,6 +1027,7 @@ class MaglevGraphBuilder {
                      float call_frequency);
   bool ShouldEagerInlineCall(compiler::SharedFunctionInfoRef shared,
                              CallArguments& args);
+  float GetCallFrequency(const compiler::FeedbackSource& feedback_source) const;
   ReduceResult BuildEagerInlineCall(ValueNode* context, ValueNode* function,
                                     ValueNode* new_target,
                                     compiler::SharedFunctionInfoRef shared,
@@ -1805,7 +1806,7 @@ class MaglevGraphBuilder {
   int parameter_count_without_receiver() const { return parameter_count() - 1; }
   int register_count() const { return compilation_unit_->register_count(); }
 
-  float GetCurrentCallFrequency() {
+  float GetCurrentCallFrequency() const {
     if (!is_inline()) return 1.0f;
     return caller_details_->call_frequency;
   }
