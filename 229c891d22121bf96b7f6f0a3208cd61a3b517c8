@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a7ef64c_c80b58df",
+        "filename": "src/heap/factory-base.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1285,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-07-14T09:33:17Z",
+      "side": 1,
+      "message": "@dinfuehr@chromium.org: Does this make sense? Should we do an extra `v8_flags.shared_heap ? AllocationType::kSharedOld : AllocationType::kOld` or should that be handled by the allocation (as we seem to use `kSharedOld` also in other cases unconditionally)?\n\nIs it correct that string internalization should use the shared heap when enabled?",
+      "revId": "229c891d22121bf96b7f6f0a3208cd61a3b517c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
