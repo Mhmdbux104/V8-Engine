@@ -897,6 +897,9 @@ void Verifier::Visitor::Check(Node* node, const AllNodes& all) {
       CheckTypeIs(node, Type::Union(Type::Name(), Type::Undefined(), zone));
       break;
 
+    case IrOpcode::kJSForOfNext:
+      break;
+
     case IrOpcode::kJSLoadMessage:
     case IrOpcode::kJSStoreMessage:
       break;
