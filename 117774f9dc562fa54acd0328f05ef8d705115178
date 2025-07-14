@@ -80,6 +80,30 @@
       },
       "revId": "117774f9dc562fa54acd0328f05ef8d705115178",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a3457cb_4c74f77c",
+        "filename": "src/diagnostics/objects-printer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 635,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-07-14T14:36:22Z",
+      "side": 1,
+      "message": "\"wasn\u0027t sure yet if we want this permanently\" --\u003e I\u0027m happy to get it permanently; I\u0027ve wasted time looking at NaNs a few times before :)\n(but I can wait until you ship the feature, that\u0027s fine as well :) )",
+      "parentUuid": "133b2c40_aff5f3cb",
+      "range": {
+        "startLine": 635,
+        "startChar": 0,
+        "endLine": 635,
+        "endChar": 46
+      },
+      "revId": "117774f9dc562fa54acd0328f05ef8d705115178",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
