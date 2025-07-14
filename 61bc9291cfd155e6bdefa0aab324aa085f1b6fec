@@ -3,6 +3,46 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "982e1df1_1c045e47",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-07-14T07:02:58Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "61bc9291cfd155e6bdefa0aab324aa085f1b6fec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a221c6ef_44dbe73e",
+        "filename": "test/mjsunit/tools/foozzie.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-07-14T07:02:58Z",
+      "side": 1,
+      "message": "you\u0027re now switching these tests over from Uint32Array to Uint16Array, don\u0027t we want to test both?",
+      "range": {
+        "startLine": 50,
+        "startChar": 23,
+        "endLine": 50,
+        "endChar": 34
+      },
+      "revId": "61bc9291cfd155e6bdefa0aab324aa085f1b6fec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "9cc372ef_a1b572ec",
         "filename": "test/mjsunit/tools/foozzie.js",
         "patchSetId": 6
@@ -19,6 +59,76 @@
         "startChar": 4,
         "endLine": 104,
         "endChar": 66
+      },
+      "revId": "61bc9291cfd155e6bdefa0aab324aa085f1b6fec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc6b0428_7a875855",
+        "filename": "test/mjsunit/tools/foozzie.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-07-14T07:02:58Z",
+      "side": 1,
+      "message": "Does this help (with the values which were here before):\n\n```\n\u003e\u003e\u003e hex(4213246272)\n\u00270xfb210940\u0027\n\u003e\u003e\u003e hex(1074340347)\n\u00270x400921fb\u0027\n```\nso instead of 2368 which is 0x0940, we should have 0x4009 which is 16393 etc.",
+      "parentUuid": "9cc372ef_a1b572ec",
+      "range": {
+        "startLine": 104,
+        "startChar": 4,
+        "endLine": 104,
+        "endChar": 66
+      },
+      "revId": "61bc9291cfd155e6bdefa0aab324aa085f1b6fec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1054a82e_7a1ae010",
+        "filename": "test/mjsunit/tools/foozzie.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-07-14T07:02:58Z",
+      "side": 1,
+      "message": "Why is this test not testing what\u0027s in offsets 8, 20 and 26, since it does set them?",
+      "range": {
+        "startLine": 116,
+        "startChar": 2,
+        "endLine": 116,
+        "endChar": 14
+      },
+      "revId": "61bc9291cfd155e6bdefa0aab324aa085f1b6fec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8b568a7_cd3cbca5",
+        "filename": "tools/clusterfuzz/foozzie/v8_mock.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-07-14T07:02:58Z",
+      "side": 1,
+      "message": "(not for this CL, just out of curiosity) why are we converting NaNs to 1 instead of using a canonical NaN? Is that too brittle, or is it too difficult to make sure our canonical NaN representation doesn\u0027t get non-canonicalized?",
+      "range": {
+        "startLine": 145,
+        "startChar": 63,
+        "endLine": 145,
+        "endChar": 64
       },
       "revId": "61bc9291cfd155e6bdefa0aab324aa085f1b6fec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
