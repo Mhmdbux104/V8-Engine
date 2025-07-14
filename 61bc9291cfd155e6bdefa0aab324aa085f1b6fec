@@ -43,6 +43,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "11a371fe_4729af9b",
+        "filename": "test/mjsunit/tools/foozzie.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-07-14T09:26:13Z",
+      "side": 1,
+      "message": "I just didn\u0027t get the combo Uint32Array and Float16 to work with the current setup. But I\u0027ve parameterized the tests now to run with Uint32Array and Uint16Array and preserved all the previous tests.",
+      "parentUuid": "a221c6ef_44dbe73e",
+      "range": {
+        "startLine": 50,
+        "startChar": 23,
+        "endLine": 50,
+        "endChar": 34
+      },
+      "revId": "61bc9291cfd155e6bdefa0aab324aa085f1b6fec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "9cc372ef_a1b572ec",
         "filename": "test/mjsunit/tools/foozzie.js",
         "patchSetId": 6
@@ -88,6 +112,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "22e32f3c_a25abc4b",
+        "filename": "test/mjsunit/tools/foozzie.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-07-14T09:26:13Z",
+      "side": 1,
+      "message": "Thanks, converted it now with this script:\n```\nresult \u003d []\nfor i in [\n  2368, 64289, 17492, 6189, 61503, 0, 0, 0,\n  18752, 56079, 32831, 0, 18498, 60,\n]:\n  result.append(int(\u00270x\u0027 + (i).to_bytes(2, byteorder\u003d\u0027little\u0027).hex(), 0))\n\nprint(result)\n```",
+      "parentUuid": "fc6b0428_7a875855",
+      "range": {
+        "startLine": 104,
+        "startChar": 4,
+        "endLine": 104,
+        "endChar": 66
+      },
+      "revId": "61bc9291cfd155e6bdefa0aab324aa085f1b6fec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1054a82e_7a1ae010",
@@ -111,6 +159,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d81b9305_992c8349",
+        "filename": "test/mjsunit/tools/foozzie.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-07-14T09:26:13Z",
+      "side": 1,
+      "message": "This is implicitly tested by testSameOptimized. This function returns the whole array and testSameOptimized asserts that the NaN patterns are the same in optimized and unoptimized code. We only additionally test that the actual numbers (not NaN) are preserved.",
+      "parentUuid": "1054a82e_7a1ae010",
+      "range": {
+        "startLine": 116,
+        "startChar": 2,
+        "endLine": 116,
+        "endChar": 14
+      },
+      "revId": "61bc9291cfd155e6bdefa0aab324aa085f1b6fec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c8b568a7_cd3cbca5",
@@ -124,6 +196,30 @@
       "writtenOn": "2025-07-14T07:02:58Z",
       "side": 1,
       "message": "(not for this CL, just out of curiosity) why are we converting NaNs to 1 instead of using a canonical NaN? Is that too brittle, or is it too difficult to make sure our canonical NaN representation doesn\u0027t get non-canonicalized?",
+      "range": {
+        "startLine": 145,
+        "startChar": 63,
+        "endLine": 145,
+        "endChar": 64
+      },
+      "revId": "61bc9291cfd155e6bdefa0aab324aa085f1b6fec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d1a5849_8d33694d",
+        "filename": "tools/clusterfuzz/foozzie/v8_mock.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-07-14T09:26:13Z",
+      "side": 1,
+      "message": "Is there a way to access this canonical NaN from JS here? I\u0027d be fine with using it instead of this 1. Or do you mean to just pick one fixed pattern from the various NaN possibilities?",
+      "parentUuid": "c8b568a7_cd3cbca5",
       "range": {
         "startLine": 145,
         "startChar": 63,
