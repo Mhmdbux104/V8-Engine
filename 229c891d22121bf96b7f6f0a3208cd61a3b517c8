@@ -34,6 +34,24 @@
       "parentUuid": "6a7ef64c_c80b58df",
       "revId": "229c891d22121bf96b7f6f0a3208cd61a3b517c8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa977a2e_cfa3a8b4",
+        "filename": "src/heap/factory-base.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1285,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-07-14T09:56:25Z",
+      "side": 1,
+      "message": "Thanks!\nOur issue only appears in the fuzzer which set up the isolate here: https://source.chromium.org/chromium/chromium/src/+/main:v8/test/fuzzer/fuzzer-support.cc;l\u003d66;drc\u003d307f31f87bae903bf2b86f42918a1f1599c9e056\nWould you happen to know if anything specific needs to be done during set up, so that the shared heap \"works\"?\nOtherwise I can try to debug, though I\u0027m not exactly sure how to investigate this. Where do client isolates come from? The fuzzer just calls `FuzzerSupport::GetIsolate` and then reinterpret_casts that to an internal Isolate and doesn\u0027t seem to create any extra isolates.",
+      "parentUuid": "ffbcd0c8_a12e0656",
+      "revId": "229c891d22121bf96b7f6f0a3208cd61a3b517c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
