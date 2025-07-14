@@ -49,7 +49,7 @@ class MemoryAllocationPermissionsTest : public TestWithPlatform {
     struct sigaction action;
     action.sa_sigaction = SignalHandler;
     sigemptyset(&action.sa_mask);
-    action.sa_flags = SA_SIGINFO;
+    action.sa_flags = SA_SIGINFO | SA_ONSTACK;
     sigaction(SIGSEGV, &action, &old_action_);
 #if V8_OS_DARWIN
     sigaction(SIGBUS, &action, &old_bus_action_);
