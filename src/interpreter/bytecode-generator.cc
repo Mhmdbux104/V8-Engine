@@ -4,6 +4,8 @@
 
 #include "src/interpreter/bytecode-generator.h"
 
+#include <cstddef>
+#include <cstdio>
 #include <map>
 #include <optional>
 #include <unordered_map>
@@ -2270,9 +2272,157 @@ void BytecodeGenerator::VisitDeclarations(Declaration::List* declarations) {
   }
 }
 
+// static bool ConsecutiveAssign(const ZonePtrList<Statement>* statements,
+//                               int start) {
+//   Statement* stmt = statements->at(start);
+//   if (stmt->node_type() != AstNode::kExpressionStatement) return false;
+
+//   Expression* expr = static_cast<ExpressionStatement*>(stmt)->expression();
+//   if (!expr || expr->node_type() != AstNode::kAssignment) return false;
+
+//   Assignment* assign = expr->AsAssignment();
+//   AstNode* target = assign->target();
+//   if (!target) return false;
+//   if (assign->op() != Token::kAssign) return false;
+
+//   if(!target->IsProperty()) return false;
+
+//   Property* prop = nullptr;
+//   prop = target->AsProperty();
+//   do {
+//     // Print
+//     if(!prop->key()->IsLiteral()) break;
+//     prop->key()->AsLiteral()->AsRawString()->Print();
+
+//     // Go Up
+//     if(!prop->obj()->IsProperty()) break;
+//     prop = prop->obj()->AsProperty();
+//   } while(prop);
+
+//   if (!prop->obj()->IsVariableProxy()) return false;
+//   VariableProxy* var_proxy = prop->obj()->AsVariableProxy();
+//   // var_proxy->raw_name()->Print();
+//   var_proxy->var()->raw_name()->Print();
+
+//   std::cout << std::endl << std::endl;
+//   fflush(stdout);
+//   fflush(stderr);
+//   return true;
+// }
+
+thread_local char buffer[4096];
+static bool ConsecutiveAssign(Statement* stmt, const void* var) {
+  // The expression Statment is an assignment
+  // ========================================
+  if (stmt->node_type() != AstNode::kExpressionStatement) return false;
+
+  Expression* expr = static_cast<ExpressionStatement*>(stmt)->expression();
+  if (!expr || expr->node_type() != AstNode::kAssignment) return false;
+
+  Assignment* assign = expr->AsAssignment();
+  AstNode* target = assign->target();
+  if (!target) return false;
+  if (assign->op() != Token::kAssign) return false;
+
+  // The target is a property
+  // ========================
+  if (!target->IsProperty()) return false;
+  Property* prop = nullptr;
+  prop = target->AsProperty();
+
+  if (!prop->key()->IsLiteral()) return false;
+
+  // The target Object is the "prototype" property
+  // =============================================
+  if (!prop->obj()->IsProperty()) return false;
+  prop = prop->obj()->AsProperty();
+
+  if (!prop->key()->IsLiteral()) return false;
+  size_t sz = prop->key()->AsLiteral()->AsRawString()->byte_length();
+  const unsigned char* str =
+      prop->key()->AsLiteral()->AsRawString()->raw_data();
+  if (memcmp(str, "prototype", sz) != 0) return false;
+
+  // Immediately on the left of "prototype" should be the leftmost object
+  // ====================================================================
+  if (!prop->obj()->IsVariableProxy()) return false;
+
+  return (var == prop->obj()->AsVariableProxy()->var());
+}
+
+// xxx.prototype.yyy = ...;
+bool IsPrototypeAssignment(Statement* stmt, const void** var) {
+  // The expression Statment is an assignment
+  // ========================================
+  if (stmt->node_type() != AstNode::kExpressionStatement) return false;
+
+  Expression* expr = static_cast<ExpressionStatement*>(stmt)->expression();
+  if (!expr || expr->node_type() != AstNode::kAssignment) return false;
+
+  Assignment* assign = expr->AsAssignment();
+  AstNode* target = assign->target();
+  if (!target) return false;
+  if (assign->op() != Token::kAssign) return false;
+
+  // The target is a property
+  // ========================
+  if (!target->IsProperty()) return false;
+  Property* prop = nullptr;
+  prop = target->AsProperty();
+
+  if (!prop->key()->IsLiteral()) return false;
+
+  // The target Object is the "prototype" property
+  // =============================================
+  if (!prop->obj()->IsProperty()) return false;
+  prop = prop->obj()->AsProperty();
+
+  if (!prop->key()->IsLiteral()) return false;
+  size_t sz = prop->key()->AsLiteral()->AsRawString()->byte_length();
+  const unsigned char* str =
+      prop->key()->AsLiteral()->AsRawString()->raw_data();
+  if (memcmp(str, "prototype", sz) != 0) return false;
+
+  // Immediately on the left of "prototype" should be the leftmost object
+  // ====================================================================
+  if (!prop->obj()->IsVariableProxy()) return false;
+  *var = prop->obj()->AsVariableProxy()->var();
+
+  return true;
+}
+
 void BytecodeGenerator::VisitStatements(
     const ZonePtrList<Statement>* statements, int start) {
+  // size_t counter = 0;
   for (int i = start; i < statements->length(); i++) {
+    const void* var;
+    int j = i;
+    if (IsPrototypeAssignment(statements->at(j), &var)) {
+      ++j;
+      while (j < statements->length() &&
+             ConsecutiveAssign(statements->at(j), var)) {
+        std::cout << "Statement " << j
+                  << ", at position: " << statements->at(j)->position()
+                  << std::endl;
+        fflush(stdout);
+        fflush(stderr);
+        ++j;
+      }
+      if (j - i > 1)
+        std::cout << "Counter: " << j - i << ", starting at " << i << std::endl;
+    }
+    // if (ConsecutiveAssign(statements, i)) {
+    //   std::cout << buffer << std::endl;
+    //   fflush(stdout);
+    //   fflush(stderr);
+    //   ++counter;
+    // } else if (counter != 0) {
+    //   std::cout << counter << std::endl << std::endl;
+    //   fflush(stdout);
+    //   fflush(stderr);
+    //   counter = 0;
+    // }
+
     // Allocate an outer register allocations scope for the statement.
     RegisterAllocationScope allocation_scope(this);
     Statement* stmt = statements->at(i);
@@ -5578,6 +5728,9 @@ void BytecodeGenerator::BuildAssignment(
       break;
     }
     case NAMED_PROPERTY: {
+      // lhs_data.name()->Print();
+      // // std::cout << lhs_data.object().code() << std::endl;
+      // std::cout << lhs_data.object().index() << std::endl << std::endl;
       BuildSetNamedProperty(lhs_data.object_expr(), lhs_data.object(),
                             lhs_data.name());
       break;
