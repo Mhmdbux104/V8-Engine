@@ -16,6 +16,24 @@
       "message": "This particular change broke ARM debug mode for us: https://github.com/cloudflare/workerd/actions/runs/15764220435/job/44437334948?pr\u003d4294#step:11:1054",
       "revId": "c7387c77792baf109fb80792aa768195569a334b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1375a11_6aa78eeb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 37
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-07-14T14:26:14Z",
+      "side": 1,
+      "message": "Whups, I don\u0027t think that we actually run DEBUG Bazel builds, thanks for letting me know. \nFix just landed: https://crrev.com/c/6732381",
+      "parentUuid": "d40eaea8_443936a8",
+      "revId": "c7387c77792baf109fb80792aa768195569a334b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
