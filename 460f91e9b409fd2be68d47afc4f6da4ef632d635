@@ -112,6 +112,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "20b67088_e3854f42",
+        "filename": "src/heap/marking-worklist.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-07-14T08:43:14Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "e0fbdfc2_3c98cdb8",
+      "range": {
+        "startLine": 71,
+        "startChar": 23,
+        "endLine": 71,
+        "endChar": 31
+      },
+      "revId": "460f91e9b409fd2be68d47afc4f6da4ef632d635",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ac1a65bd_1c6c28e9",
