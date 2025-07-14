@@ -4715,6 +4715,9 @@ EVALUATE(LGR) {
   DCHECK_OPCODE(LGR);
   DECODE_RRE_INSTRUCTION(r1, r2);
   set_register(r1, get_register(r2));
+  if (r1 == r2) {
+    // PrintF("%ld r%d = 0x%lx\n", icount_, r1, get_register(r1));
+  }
   return length;
 }
 

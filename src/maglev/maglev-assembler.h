@@ -855,7 +855,8 @@ class V8_EXPORT_PRIVATE MaglevAssembler : public MacroAssembler {
            index * kSystemPointerSize;
   }
 
-  inline void SmiTagInt32AndSetFlags(Register dst, Register src);
+  // Returns the condition code for the overflow flag.
+  inline Condition SmiTagInt32AndSetFlags(Register dst, Register src);
 
   MaglevCodeGenState* const code_gen_state_;
   TemporaryRegisterScope* scratch_register_scope_ = nullptr;
@@ -1028,7 +1029,7 @@ inline void MaglevAssembler::EmitEagerDeoptIf(Condition cond,
                                               DeoptimizeReason reason,
                                               NodeT* node) {
   RecordComment("-- Jump to eager deopt");
-  JumpIf(cond, GetDeoptLabel(node, reason));
+  JumpIf(cond, GetDeoptLabel(node, reason), Label::kFar);
 }
 
 template <typename NodeT>

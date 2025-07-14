@@ -248,14 +248,15 @@ inline void MaglevAssembler::BindBlock(BasicBlock* block) {
   bind(block->label());
 }
 
-inline void MaglevAssembler::SmiTagInt32AndSetFlags(Register dst,
-                                                    Register src) {
+inline Condition MaglevAssembler::SmiTagInt32AndSetFlags(Register dst,
+                                                         Register src) {
   Move(dst, src);
   if (SmiValuesAre31Bits()) {
     addl(dst, dst);
   } else {
     SmiTag(dst);
   }
+  return kOverflow;
 }
 
 inline void MaglevAssembler::CheckInt32IsSmi(Register obj, Label* fail,
