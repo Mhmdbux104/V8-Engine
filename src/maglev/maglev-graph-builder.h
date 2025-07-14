@@ -231,6 +231,9 @@ class MaglevGraphBuilder {
   // Inlining configuration. For Maglev, we use the Maglev flags, and for
   // Turbolev, we use the Turbofan flags.
   int max_inlined_bytecode_size() {
+    if (only_inline_small_) {
+      return max_inlined_bytecode_size_small();
+    }
     if (is_turbolev()) {
       return v8_flags.max_inlined_bytecode_size;
     } else {
@@ -1990,6 +1993,10 @@ class MaglevGraphBuilder {
 
   ZoneUnorderedMap<KnownNodeAspects::LoadedContextSlotsKey, Node*>
       unobserved_context_slot_stores_;
+
+  // When set, sets the inlining bytecode limit to be the small function limit,
+  // only allowing to inline small functions.
+  bool only_inline_small_ = false;
 };
 
 template <bool is_possible_map_change>
