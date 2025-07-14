@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "fee90236_7b70c74c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-07-14T12:43:57Z",
+      "side": 1,
+      "message": "Right; I removed it in my local commit message, but of course this does not get uploaded (looks like `--commit-description\u003d+` would do this)...",
+      "parentUuid": "6558effd_bd58f538",
+      "range": {
+        "startLine": 9,
+        "startChar": 32,
+        "endLine": 9,
+        "endChar": 72
+      },
+      "revId": "b2c8fb7327a8883dbe53fcbf864ab45e8a9b4880",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "124d0857_82adfde7",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
