@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "45e79dee_c4c47d12",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-07-14T09:10:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc948e07_050ccf63",
+      "range": {
+        "startLine": 12,
+        "startChar": 45,
+        "endLine": 12,
+        "endChar": 56
+      },
+      "revId": "cd1a655d48a0675b2db27f847f253dfe59b7b491",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "a3947689_870b6adb",
         "filename": "/COMMIT_MSG",
         "patchSetId": 4
@@ -37,6 +61,30 @@
       "writtenOn": "2025-07-14T08:43:14Z",
       "side": 1,
       "message": "Intering that we (a) have so many Local::Local calls and (b) that this is so slow...",
+      "range": {
+        "startLine": 15,
+        "startChar": 25,
+        "endLine": 15,
+        "endChar": 38
+      },
+      "revId": "cd1a655d48a0675b2db27f847f253dfe59b7b491",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a11f602_1734fb49",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-07-14T09:10:12Z",
+      "side": 1,
+      "message": "I think the issue I\u0027m fixing in the followup, where we weren\u0027t accounting for all worklists when e.g. popping, checking if out of work, etc. probably made this worse. We likely created and destroyed locals more than we should have.\n\nPerhaps, the perf diff is also caused by the better hashing.\n\nHowever, if the \"homemade\" hash map is not strictly better (and afaict it\u0027s not here), then I think switching to the standard std::unordered_map is anyway nicer for code health.",
+      "parentUuid": "a3947689_870b6adb",
       "range": {
         "startLine": 15,
         "startChar": 25,
@@ -77,6 +125,30 @@
       "writtenOn": "2025-07-14T08:43:14Z",
       "side": 1,
       "message": "This block can be below in the `private` section?",
+      "range": {
+        "startLine": 69,
+        "startChar": 2,
+        "endLine": 69,
+        "endChar": 8
+      },
+      "revId": "cd1a655d48a0675b2db27f847f253dfe59b7b491",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f70ee448_3e46a770",
+        "filename": "src/heap/marking-worklist.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-07-14T09:10:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd93c79a_261d3f46",
       "range": {
         "startLine": 69,
         "startChar": 2,
