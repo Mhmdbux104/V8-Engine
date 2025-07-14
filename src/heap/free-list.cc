@@ -66,9 +66,11 @@ Tagged<FreeSpace> FreeListCategory::SearchForNodeInList(size_t minimum_size,
                                    prev_non_evac_node->Size());
           WritableFreeSpace free_space = jit_page.FreeRange(
               prev_non_evac_node->address(), prev_non_evac_node->Size());
-          prev_non_evac_node->SetNext(free_space, cur_node->next());
+          prev_non_evac_node->SetNext(Isolate::Current()->heap(), free_space,
+                                      cur_node->next());
         } else {
           prev_non_evac_node->SetNext(
+              Isolate::Current()->heap(),
               WritableFreeSpace::ForNonExecutableMemory(
                   prev_non_evac_node->address(), prev_non_evac_node->Size()),
               cur_node->next());
@@ -83,12 +85,13 @@ Tagged<FreeSpace> FreeListCategory::SearchForNodeInList(size_t minimum_size,
   return Tagged<FreeSpace>();
 }
 
-void FreeListCategory::Free(const WritableFreeSpace& writable_free_space,
+void FreeListCategory::Free(const Heap* heap,
+                            const WritableFreeSpace& writable_free_space,
                             FreeMode mode, FreeList* owner) {
   Tagged<FreeSpace> free_space =
       Cast<FreeSpace>(HeapObject::FromAddress(writable_free_space.Address()));
   DCHECK_EQ(free_space->Size(), writable_free_space.Size());
-  free_space->SetNext(writable_free_space, top());
+  free_space->SetNext(heap, writable_free_space, top());
   set_top(free_space);
   size_t size_in_bytes = writable_free_space.Size();
   available_ += size_in_bytes;
@@ -172,10 +175,11 @@ Tagged<FreeSpace> FreeList::SearchForNodeInList(FreeListCategoryType type,
   return node;
 }
 
-size_t FreeList::Free(const WritableFreeSpace& free_space, FreeMode mode) {
+size_t FreeList::Free(const Isolate* isolate,
+                      const WritableFreeSpace& free_space, FreeMode mode) {
   Address start = free_space.Address();
   size_t size_in_bytes = free_space.Size();
-  PageMetadata* page = PageMetadata::FromAddress(start);
+  PageMetadata* page = PageMetadata::FromAddress(isolate, start);
   page->DecreaseAllocatedBytes(size_in_bytes);
 
   // Blocks have to be a minimum size to hold free list items.
@@ -187,7 +191,7 @@ size_t FreeList::Free(const WritableFreeSpace& free_space, FreeMode mode) {
   // Insert other blocks at the head of a free list of the appropriate
   // magnitude.
   FreeListCategoryType type = SelectFreeListCategoryType(size_in_bytes);
-  page->free_list_category(type)->Free(free_space, mode, this);
+  page->free_list_category(type)->Free(isolate->heap(), free_space, mode, this);
   DCHECK_EQ(page->AvailableInFreeList(),
             page->AvailableInFreeListFromAllocatedBytes());
   return 0;
@@ -288,11 +292,12 @@ void FreeListManyCached::RemoveCategory(FreeListCategory* category) {
 #endif
 }
 
-size_t FreeListManyCached::Free(const WritableFreeSpace& free_space,
+size_t FreeListManyCached::Free(const Isolate* isolate,
+                                const WritableFreeSpace& free_space,
                                 FreeMode mode) {
   Address start = free_space.Address();
   size_t size_in_bytes = free_space.Size();
-  PageMetadata* page = PageMetadata::FromAddress(start);
+  PageMetadata* page = PageMetadata::FromAddress(isolate, start);
   page->DecreaseAllocatedBytes(size_in_bytes);
 
   // Blocks have to be a minimum size to hold free list items.
@@ -304,7 +309,7 @@ size_t FreeListManyCached::Free(const WritableFreeSpace& free_space,
   // Insert other blocks at the head of a free list of the appropriate
   // magnitude.
   FreeListCategoryType type = SelectFreeListCategoryType(size_in_bytes);
-  page->free_list_category(type)->Free(free_space, mode, this);
+  page->free_list_category(type)->Free(isolate->heap(), free_space, mode, this);
 
   // Updating cache
   if (mode == kLinkCategory) {
