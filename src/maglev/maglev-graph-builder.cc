@@ -6849,10 +6849,6 @@ MaglevGraphBuilder::FindContinuationForPolymorphicPropertyLoad() {
     return {};
   }
 
-  if (!is_turbolev()) {
-    return {};
-  }
-
   if (iterator_.current_bytecode() !=
       interpreter::Bytecode::kGetNamedProperty) {
     return {};
@@ -6916,13 +6912,17 @@ MaglevGraphBuilder::FindContinuationForPolymorphicPropertyLoad() {
 
 ReduceResult MaglevGraphBuilder::BuildContinuationForPolymorphicPropertyLoad(
     const ContinuationOffsets& continuation) {
+  auto last_only_inline_small = only_inline_small_;
+  only_inline_small_ = true;
   while (iterator_.current_offset() < continuation.last_continuation) {
     iterator_.Advance();
     if (VisitSingleBytecode().IsDoneWithAbort()) {
       AdvanceThroughContinuationForPolymorphicPropertyLoad(continuation);
+      only_inline_small_ = last_only_inline_small;
       return ReduceResult::DoneWithAbort();
     }
   }
+  only_inline_small_ = last_only_inline_small;
   return ReduceResult::Done();
 }
 
