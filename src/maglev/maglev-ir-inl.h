@@ -110,6 +110,18 @@ CallKnownJSFunction::CallKnownJSFunction(
   set_input(kNewTargetIndex, new_target);
 }
 
+void NodeBase::reduce_input_count(int num) {
+  DCHECK_EQ(opcode(), Opcode::kPhi);
+  DCHECK_GE(input_count(), num);
+  DCHECK(!properties().can_lazy_deopt());
+  DCHECK(!properties().can_eager_deopt());
+  // Remove use of lost inputs.
+  for (int i = input_count() - num; i < input_count(); i++) {
+    if (input(i).node()) input(i).clear();
+  }
+  bitfield_ = InputCountField::update(bitfield_, input_count() - num);
+}
+
 void NodeBase::OverwriteWithIdentityTo(ValueNode* node) {
   // OverwriteWith() checks if the node we're overwriting to has the same
   // input count and the same properties. Here we don't need to do that, since
@@ -117,10 +129,16 @@ void NodeBase::OverwriteWithIdentityTo(ValueNode* node) {
   // there is at least 1 input. Since the first input is always the one
   // closest to the input_base().
   DCHECK_GE(input_count(), 1);
-  set_opcode(NodeBase::opcode_of<Identity>);
+  // Remove use of all inputs first.
+  for (Input& input : *this) {
+    input.clear();
+  }
+  // Unfortunately we cannot remove uses from deopt frames, since these could be
+  // shared with other nodes.
+  set_opcode(Opcode::kIdentity);
   set_properties(OpProperties::Pure());
   bitfield_ = InputCountField::update(bitfield_, 1);
-  change_input(0, node);
+  set_input(0, node);
 }
 
 }  // namespace maglev
