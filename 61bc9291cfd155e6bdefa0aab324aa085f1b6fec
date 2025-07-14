@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9cc372ef_a1b572ec",
+        "filename": "test/mjsunit/tools/foozzie.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-07-14T06:32:13Z",
+      "side": 1,
+      "message": "Big endian maintainers: I have no idea how to update these. Maybe someone with a big endian machine could provide updated values afterwards if we still case about testing this.",
+      "range": {
+        "startLine": 104,
+        "startChar": 4,
+        "endLine": 104,
+        "endChar": 66
+      },
+      "revId": "61bc9291cfd155e6bdefa0aab324aa085f1b6fec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
