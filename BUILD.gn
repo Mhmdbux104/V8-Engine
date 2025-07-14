@@ -8156,6 +8156,8 @@ if (v8_enable_webassembly) {
       "test/common/wasm/flag-utils.h",
       "test/common/wasm/wasm-module-runner.cc",
       "test/common/wasm/wasm-module-runner.h",
+      "test/common/wasm/wasm-run-utils.cc",
+      "test/common/wasm/wasm-run-utils.h",
     ]
 
     deps = [
