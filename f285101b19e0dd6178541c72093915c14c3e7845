@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "781f075e_48adf2ca",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 695,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-07-14T12:45:52Z",
+      "side": 1,
+      "message": "That was a mistake! Thanks!",
+      "parentUuid": "7b1ccf16_21e0de48",
+      "range": {
+        "startLine": 695,
+        "startChar": 52,
+        "endLine": 695,
+        "endChar": 66
+      },
+      "revId": "f285101b19e0dd6178541c72093915c14c3e7845",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2d2c218b_67e23352",
@@ -54,6 +78,30 @@
       "writtenOn": "2025-07-14T12:29:57Z",
       "side": 1,
       "message": "ditto",
+      "range": {
+        "startLine": 697,
+        "startChar": 47,
+        "endLine": 697,
+        "endChar": 61
+      },
+      "revId": "f285101b19e0dd6178541c72093915c14c3e7845",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a664b464_1e7e31ab",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 697,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-07-14T12:45:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2d2c218b_67e23352",
       "range": {
         "startLine": 697,
         "startChar": 47,
