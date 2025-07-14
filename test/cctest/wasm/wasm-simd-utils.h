@@ -10,7 +10,7 @@
 #include "src/compiler/opcodes.h"
 #include "src/wasm/compilation-environment.h"
 #include "src/wasm/wasm-opcodes.h"
-#include "test/cctest/wasm/wasm-run-utils.h"
+#include "test/cctest/wasm/wasm-runner.h"
 #include "test/common/wasm/wasm-macro-gen.h"
 #ifdef V8_ENABLE_WASM_SIMD256_REVEC
 #include "src/compiler/turboshaft/wasm-revec-phase.h"
