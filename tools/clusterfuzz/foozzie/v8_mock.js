@@ -73,13 +73,6 @@ var prettyPrinted = function prettyPrinted(msg) { return msg; };
 // Mock readline so that test cases don't hang.
 readline = function() { return "foo"; };
 
-// Mock stack traces.
-Error.prepareStackTrace = function(error, structuredStackTrace) {
-  return "";
-};
-Object.defineProperty(
-    Error, 'prepareStackTrace', { configurable: false, writable: false });
-
 // Mock buffer access in float typed arrays because of varying NaN patterns.
 (function() {
   const origArrayFrom = Array.from;
@@ -89,6 +82,7 @@ Object.defineProperty(
   const applyOrigArrayMap = origFunctionPrototype.apply.bind(origArrayMap);
   const origIsNaN = isNaN;
   const origIterator = Symbol.iterator;
+  const origObjectDefineProperty = Object.defineProperty;
   const deNaNify = function(value) { return origIsNaN(value) ? 1 : value; };
   const mock = function(type) {
 
@@ -137,6 +131,26 @@ Object.defineProperty(
   Float16Array = mock(Float16Array);
   Float32Array = mock(Float32Array);
   Float64Array = mock(Float64Array);
+
+  Object.defineProperty = function (obj, prop, descriptor) {
+    print(isNaN(undefined))
+    //print(typeof(obj))
+    //print(obj instanceof Float16Array)
+    //print(descriptor?.value instanceof Function)
+    let newDescriptor = { value : () => {
+      let value;
+      if (descriptor?.value instanceof Function) {
+        value = descriptor.value()
+      } else {
+        value = descriptor?.value;
+      }
+      print(value)
+      return deNaNify(value);
+    }
+  };
+    print(newDescriptor.value())
+    origObjectDefineProperty(obj, prop, newDescriptor);
+  };
 })();
 
 // Mock buffer access via DataViews because of varying NaN patterns.

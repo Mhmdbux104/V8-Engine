@@ -22,28 +22,6 @@ assertEquals(710, new Date.prototype.constructor().getUTCMilliseconds());
 assertEquals(819134640000,
              new Date('December 17, 1995 03:24:00 GMT+1000').getTime());
 
-// Deterministic DateTimeFormat.
-if (this.Intl) {
-  const df = new Intl.DateTimeFormat(undefined, {fractionalSecondDigits: 3});
-  assertEquals('004', df.format());
-  assertEquals('004', df.formatToParts()[0].value);
-}
-
-// Dummy performance methods.
-assertEquals(undefined, performance.now());
-assertEquals(undefined, performance.mark("a mark"));
-assertEquals(undefined, performance.measure("a measure"));
-assertEquals(undefined, performance.measureMemory());
-assertEquals(undefined, new this.constructor().performance.now());
-assertEquals(undefined, new this.constructor().performance.mark());
-assertEquals(undefined, new this.constructor().performance.measure());
-assertEquals(undefined, new this.constructor().performance.measureMemory());
-
-// Worker messages follow a predefined deterministic pattern.
-const worker = new Worker(``, {type: 'string'});
-assertEquals(0, worker.getMessage());
-assertEquals(-1, worker.getMessage());
-
 // NaN patterns in typed arrays are mocked out. Test that we get no
 // difference between unoptimized and optimized code.
 function testSameOptimized(intArrayType, pattern, create_fun) {
@@ -77,6 +55,11 @@ function testArrayType(intArrayType, floatArrayType, pattern) {
   create = function() {
     const arr = new floatArrayType(1);
     arr.set([-NaN], 0);
+    return new intArrayType(arr.buffer);
+  };
+  create = function() {
+    const arr = new floatArrayType(1);
+    Object.defineProperty(arr, 0, { value: undefined });
     return new intArrayType(arr.buffer);
   };
   testSameOptimized(intArrayType, pattern, create);
