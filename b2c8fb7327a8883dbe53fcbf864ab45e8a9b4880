@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "124d0857_82adfde7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-07-14T12:39:29Z",
+      "side": 1,
+      "message": "Michael, this is a random omission I spotted. Not sure what this annotation does; does it make sense to add it here?",
+      "revId": "b2c8fb7327a8883dbe53fcbf864ab45e8a9b4880",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
