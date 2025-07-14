@@ -16,6 +16,24 @@
       "message": "@dinfuehr@chromium.org: Does this make sense? Should we do an extra `v8_flags.shared_heap ? AllocationType::kSharedOld : AllocationType::kOld` or should that be handled by the allocation (as we seem to use `kSharedOld` also in other cases unconditionally)?\n\nIs it correct that string internalization should use the shared heap when enabled?",
       "revId": "229c891d22121bf96b7f6f0a3208cd61a3b517c8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ffbcd0c8_a12e0656",
+        "filename": "src/heap/factory-base.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1285,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-07-14T09:45:15Z",
+      "side": 1,
+      "message": "AFAIU `kSharedOld` only works with `v8_flags.shared_heap` and should just fail/crash when running without a shared heap (see [0] - the shared_lo_space should be either null or invalid and we don\u0027t fall back to some other space like e.g. lo_space).\n\nI would have expected this to be correct already. The kOld will be overwritten in [1] from what I can see. Maybe the issue here is that with a shared heap this should mean that the \"main\" isolate will use `kOld` but client isolates use `kSharedOld`? Note that `OwnsStringTable()` should always return true for every isolate without a shared heap. With a shared heap, the main isolate has `OwnsStringTable() \u003d\u003d true` but all worker/client isolates have `OwnsStringTable() \u003d\u003d false`.\n\n0: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/heap/heap-allocator.cc;l\u003d82;drc\u003de9ac133ded3ebcc18683b40d0a70e376bf18bfb5\n1: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/heap/factory-base.cc;l\u003d1475;drc\u003de9ac133ded3ebcc18683b40d0a70e376bf18bfb5",
+      "parentUuid": "6a7ef64c_c80b58df",
+      "revId": "229c891d22121bf96b7f6f0a3208cd61a3b517c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
