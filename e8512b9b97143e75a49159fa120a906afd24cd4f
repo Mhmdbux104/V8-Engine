@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0094aa48_6178f35b",
+        "filename": "test/cctest/wasm/test-run-wasm.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-07-14T11:41:56Z",
+      "side": 1,
+      "message": "FYI, this is the line that we would duplicate per new opcode, plus the respective function to determine the expected result.",
+      "revId": "e8512b9b97143e75a49159fa120a906afd24cd4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
