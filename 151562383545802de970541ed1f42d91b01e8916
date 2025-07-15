@@ -16,6 +16,41 @@
       "message": "@paolosev@microsoft.com This is superseded now by the split CLs, right? I.e., can we abandon it?",
       "revId": "151562383545802de970541ed1f42d91b01e8916",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e14e5858_8f49d7be",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-07-15T11:47:26Z",
+      "side": 1,
+      "message": "Replaced by \nhttps://chromium-review.googlesource.com/c/v8/v8/+/6518896\nhttps://chromium-review.googlesource.com/c/v8/v8/+/6541895\nhttps://chromium-review.googlesource.com/c/v8/v8/+/6623972",
+      "revId": "151562383545802de970541ed1f42d91b01e8916",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5684d15d_badd2710",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-07-15T11:47:26Z",
+      "side": 1,
+      "message": "Yes of course. Forgot to abandon it...",
+      "parentUuid": "86c0cafc_b987d1af",
+      "revId": "151562383545802de970541ed1f42d91b01e8916",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
