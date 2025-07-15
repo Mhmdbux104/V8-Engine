@@ -94,18 +94,19 @@ struct SharedWasmMemoryData {
   std::vector<Isolate*> isolates_;
 };
 
-BackingStore::BackingStore(PageAllocator* page_allocator, void* buffer_start,
-                           size_t byte_length, size_t max_byte_length,
-                           size_t byte_capacity, SharedFlag shared,
-                           ResizableFlag resizable, bool is_wasm_memory,
-                           bool is_wasm_memory64, bool has_guard_regions,
-                           bool custom_deleter, bool empty_deleter)
+BackingStore::BackingStore(std::weak_ptr<PageAllocator> page_allocator,
+                           void* buffer_start, size_t byte_length,
+                           size_t max_byte_length, size_t byte_capacity,
+                           SharedFlag shared, ResizableFlag resizable,
+                           bool is_wasm_memory, bool is_wasm_memory64,
+                           bool has_guard_regions, bool custom_deleter,
+                           bool empty_deleter)
     : buffer_start_(buffer_start),
       byte_length_(byte_length),
       max_byte_length_(max_byte_length),
       byte_capacity_(byte_capacity),
       id_(next_backing_store_id_.fetch_add(1)),
-      page_allocator_(page_allocator) {
+      page_allocator_(std::move(page_allocator)) {
   // TODO(v8:11111): RAB / GSAB - Wasm integration.
   DCHECK_IMPLIES(is_wasm_memory64, is_wasm_memory);
   DCHECK_IMPLIES(has_guard_regions, is_wasm_memory);
@@ -153,8 +154,9 @@ BackingStore::~BackingStore() {
     DCHECK(is_resizable_by_js() || is_wasm_memory());
     auto region = GetReservedRegion(has_guard_regions(), is_wasm_memory64(),
                                     buffer_start_, byte_capacity_);
-    if (!region.is_empty()) {
-      FreePages(page_allocator_, reinterpret_cast<void*>(region.begin()),
+    if (!region.is_empty() && !page_allocator_.expired()) {
+      auto page_allocator = page_allocator_.lock();
+      FreePages(page_allocator.get(), reinterpret_cast<void*>(region.begin()),
                 region.size());
     }
   };
@@ -239,9 +241,9 @@ std::unique_ptr<BackingStore> BackingStore::Allocate(
 #endif
   }
 
-  PageAllocator* page_allocator =
+  std::weak_ptr<PageAllocator> page_allocator =
       isolate->isolate_group()->GetBackingStorePageAllocator();
-  auto result = new BackingStore(page_allocator,
+  auto result = new BackingStore(std::move(page_allocator),
                                  buffer_start,                  // start
                                  byte_length,                   // length
                                  byte_length,                   // max length
@@ -333,8 +335,16 @@ std::unique_ptr<BackingStore> BackingStore::TryAllocateAndPartiallyCommitMemory(
 #endif
   IsolateGroup* group =
       isolate ? isolate->isolate_group() : IsolateGroup::current();
-  PageAllocator* page_allocator = group ? group->GetBackingStorePageAllocator()
-                                        : GetArrayBufferPageAllocator();
+  PageAllocator* page_allocator = nullptr;
+  std::shared_ptr<PageAllocator> page_allocator_shared;
+  std::weak_ptr<PageAllocator> page_allocator_weak;
+  if (group) {
+    page_allocator_weak = group->GetBackingStorePageAllocator();
+    page_allocator_shared = page_allocator_weak.lock();
+    page_allocator = page_allocator_shared.get();
+  } else {
+    page_allocator = GetArrayBufferPageAllocator();
+  }
   auto allocate_pages = [&] {
     allocation_base = AllocatePages(page_allocator, reservation_size, page_size,
                                     PageAllocator::kNoAccess);
@@ -377,7 +387,7 @@ std::unique_ptr<BackingStore> BackingStore::TryAllocateAndPartiallyCommitMemory(
   ResizableFlag resizable =
       is_wasm_memory ? ResizableFlag::kNotResizable : ResizableFlag::kResizable;
 
-  auto result = new BackingStore(page_allocator,
+  auto result = new BackingStore(std::move(page_allocator_weak),
                                  buffer_start,       // start
                                  byte_length,        // length
                                  max_byte_length,    // max_byte_length
@@ -699,7 +709,7 @@ std::unique_ptr<BackingStore> BackingStore::WrapAllocation(
     v8::BackingStore::DeleterCallback deleter, void* deleter_data,
     SharedFlag shared) {
   bool is_empty_deleter = (deleter == v8::BackingStore::EmptyDeleter);
-  auto result = new BackingStore(nullptr,
+  auto result = new BackingStore(std::weak_ptr<PageAllocator>(),
                                  allocation_base,               // start
                                  allocation_length,             // length
                                  allocation_length,             // max length
@@ -719,7 +729,7 @@ std::unique_ptr<BackingStore> BackingStore::WrapAllocation(
 
 std::unique_ptr<BackingStore> BackingStore::EmptyBackingStore(
     SharedFlag shared) {
-  auto result = new BackingStore(nullptr,
+  auto result = new BackingStore(std::weak_ptr<PageAllocator>(),
                                  nullptr,                       // start
                                  0,                             // length
                                  0,                             // max length
