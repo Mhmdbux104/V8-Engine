@@ -33,6 +33,29 @@
       "message": "LGTM!",
       "revId": "f071b51c4fe2657e97ecf662de113c7ff4bb7e19",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5bf2432_20723445",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 15185,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-07-15T09:26:35Z",
+      "side": 1,
+      "message": "Shouldn\u0027t be kJSReceiver? We seem to check that the `this` is a JSReceiver before the call: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/codegen/x64/macro-assembler-x64.cc;drc\u003df22b514ad5ae298c735546ecc1de402a74210f93;l\u003d4032",
+      "range": {
+        "startLine": 15185,
+        "startChar": 30,
+        "endLine": 15185,
+        "endChar": 44
+      },
+      "revId": "f071b51c4fe2657e97ecf662de113c7ff4bb7e19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
