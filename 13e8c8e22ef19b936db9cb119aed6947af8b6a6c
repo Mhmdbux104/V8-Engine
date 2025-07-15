@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1761d48_9e125704",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-07-15T07:29:56Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "13e8c8e22ef19b936db9cb119aed6947af8b6a6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aab90519_1280fc35",
@@ -48,6 +65,30 @@
       "writtenOn": "2025-07-14T15:40:22Z",
       "side": 1,
       "message": "`Word64` representation used to be used exclusively for Smis so in a number of places SL/RC did assume that values with `Word64` representation contain Smis. That changed when I added small BigInt support, but it required fixing many surprising issues. I have a slight concern that we could run into similar issues now. I\u0027m thinking about RepresentationChanger not knowing how to convert to/from `Word64` under specific circumstances. I cannot think of a concrete repro right now, but be prepared that we will see issue from fuzzers.",
+      "range": {
+        "startLine": 1237,
+        "startChar": 6,
+        "endLine": 1237,
+        "endChar": 44
+      },
+      "revId": "13e8c8e22ef19b936db9cb119aed6947af8b6a6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3615dd3_ca42ba1f",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1237,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-07-15T07:29:56Z",
+      "side": 1,
+      "message": "😥",
+      "parentUuid": "aab90519_1280fc35",
       "range": {
         "startLine": 1237,
         "startChar": 6,
