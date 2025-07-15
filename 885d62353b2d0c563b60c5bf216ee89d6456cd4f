@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "e798a02e_b5472e65",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-07-15T14:27:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b2bad47b_24d7454e",
+      "range": {
+        "startLine": 7,
+        "startChar": 29,
+        "endLine": 7,
+        "endChar": 33
+      },
+      "revId": "885d62353b2d0c563b60c5bf216ee89d6456cd4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "bd2a672a_84db9a13",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 4
@@ -54,6 +78,30 @@
       "writtenOn": "2025-07-15T14:18:03Z",
       "side": 1,
       "message": "Nit: No need to wrap.",
+      "range": {
+        "startLine": 2439,
+        "startChar": 11,
+        "endLine": 2439,
+        "endChar": 23
+      },
+      "revId": "885d62353b2d0c563b60c5bf216ee89d6456cd4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b318ca44_ae399bfc",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2439,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-07-15T14:27:14Z",
+      "side": 1,
+      "message": "Done, need to specify the return type then but that\u0027s prob better anyway",
+      "parentUuid": "75ffe943_b758dfb3",
       "range": {
         "startLine": 2439,
         "startChar": 11,
