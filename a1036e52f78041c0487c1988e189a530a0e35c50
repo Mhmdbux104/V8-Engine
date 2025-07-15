@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b3f33f2_91d0f94f",
+        "filename": "include/v8-sandbox.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-07-15T12:15:28Z",
+      "side": 1,
+      "message": "Sorry I missed this before: \n- Either add a comment that this is fully experimental and may be gone at any time, or\n- Move this internally as d8 can also access internals (although it necessarily shouldn\u0027t always do so)",
+      "range": {
+        "startLine": 104,
+        "startChar": 6,
+        "endLine": 104,
+        "endChar": 28
+      },
+      "revId": "a1036e52f78041c0487c1988e189a530a0e35c50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
