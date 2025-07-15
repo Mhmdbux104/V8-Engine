@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "60d7f18c_e0c5278c",
+        "filename": "src/maglev/maglev-interpreter-frame-state.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1464,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-07-15T08:27:02Z",
+      "side": 1,
+      "message": "These are updated in the loop via `change_input`!\n`change_input` removes the previous use and add the new one (via `set_input`).\nSo, after the loop, the only use not counted for is the last input!",
+      "parentUuid": "951a6404_f573ee46",
+      "range": {
+        "startLine": 1461,
+        "startChar": 0,
+        "endLine": 1464,
+        "endChar": 5
+      },
+      "revId": "5e383f18e29292fcd8af27dbd582c9bab926f5b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "edca0d8a_21299ea8",
         "filename": "src/maglev/maglev-ir-inl.h",
         "patchSetId": 3
@@ -37,6 +61,30 @@
       "writtenOn": "2025-07-15T08:19:18Z",
       "side": 1,
       "message": "change_input had some checks around `is_used()` -- are those not needed here?",
+      "range": {
+        "startLine": 122,
+        "startChar": 10,
+        "endLine": 122,
+        "endChar": 15
+      },
+      "revId": "5e383f18e29292fcd8af27dbd582c9bab926f5b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b413e8bc_d6d06185",
+        "filename": "src/maglev/maglev-ir-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-07-15T08:27:02Z",
+      "side": 1,
+      "message": "Currently, this is only used before `AnyUseMarkingProcessor`, so it should be fine. I also prefer not to protect around `is_used()` for the moment, because if we eventually call this function after `AnyUseMarkingProcessor`, we will fail `DCHECK_GT(use_count_, 0);`. And whoever is calling `OverwriteWithIdentityTo` at this point should think twice about what they are doing, instead of silently working...",
+      "parentUuid": "edca0d8a_21299ea8",
       "range": {
         "startLine": 122,
         "startChar": 10,
