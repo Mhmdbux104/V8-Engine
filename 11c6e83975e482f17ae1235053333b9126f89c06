@@ -73,6 +73,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "75d9bda0_10e3150d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-07-15T09:08:20Z",
+      "side": 1,
+      "message": "Btw, to support PPC, we want to return the `Condition` to be checked, so I just suggested this function to be renamed `Condition TrySmiTagInt32(Register, Register)` in https://chromium-review.googlesource.com/c/v8/v8/+/6732140\n\nI also like the idea that the `SmiValuesAre32Bits` is now checked in the caller side.",
+      "revId": "11c6e83975e482f17ae1235053333b9126f89c06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "83a2da83_352e53db",
         "filename": "src/maglev/maglev-assembler-inl.h",
         "patchSetId": 3
