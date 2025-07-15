@@ -1,0 +1,118 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2d92d8a_145680b1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-07-15T12:58:06Z",
+      "side": 1,
+      "message": "Adding @clemensb@chromium.org regarding the \"weight\" of individual instructions.",
+      "revId": "3437aa98e592278f4c5b8891e15a225ac5d719d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "445b8f6f_d5c296f9",
+        "filename": "src/wasm/fuzzing/random-module-generation.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1725,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-07-15T12:58:06Z",
+      "side": 1,
+      "message": "Nit: I think it\u0027s more readable to move the condition into the loop:\n```suggestion\n    for (ModuleTypeIndex i : arrays_) {\n      DCHECK(builder-\u003eIsArrayType(i));\n      ValueType result_type \u003d allow_packed\n        ? builder-\u003eGetArrayType(i)-\u003eelement_type().Unpacked()\n        : builder-\u003eGetArrayType(i)-\u003eelement_type();\n      if (result_type \u003d\u003d value_type) {\n        array_indices.push_back(i);\n      }\n    }\n  }\n\n```",
+      "range": {
+        "startLine": 1709,
+        "startChar": 0,
+        "endLine": 1725,
+        "endChar": 0
+      },
+      "revId": "3437aa98e592278f4c5b8891e15a225ac5d719d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28dc9ade_5b71b176",
+        "filename": "src/wasm/fuzzing/random-module-generation.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1810,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-07-15T12:58:06Z",
+      "side": 1,
+      "message": "```suggestion\n      // array.atomic.get is only valid on subtypes of anyref.\n      return false;\n```",
+      "revId": "3437aa98e592278f4c5b8891e15a225ac5d719d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fcdec811_a109c2b2",
+        "filename": "src/wasm/fuzzing/random-module-generation.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2029,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-07-15T12:58:06Z",
+      "side": 1,
+      "message": "Nit: Unneeded scopes\n```suggestion\n          case kI64:\n            array_indices.push_back(i);\n            break;\n          case kRef:\n          case kRefNull:\n            if (top_type(element_type.heap_type()) \u003d\u003d kWasmAnyRef) {\n              array_indices.push_back(i);\n            }\n            break;\n          default:\n            break;\n```",
+      "range": {
+        "startLine": 2019,
+        "startChar": 0,
+        "endLine": 2029,
+        "endChar": 11
+      },
+      "revId": "3437aa98e592278f4c5b8891e15a225ac5d719d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9f88389_930668f8",
+        "filename": "src/wasm/fuzzing/random-module-generation.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2073,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-07-15T12:58:06Z",
+      "side": 1,
+      "message": "Nit:\n```suggestion\n        matching_fields.emplace_back(i, index);\n```",
+      "revId": "3437aa98e592278f4c5b8891e15a225ac5d719d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "428da602_5debad18",
+        "filename": "src/wasm/fuzzing/random-module-generation.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3207,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-07-15T12:58:06Z",
+      "side": 1,
+      "message": "@clemensb@chromium.org: Any thoughts on the fact that the atomic instructions significantly outnumber the non-atomic `get`s?\nI\u0027m not a huge fan but we already have all the atomic linear memory instructions just pushed into the `MvpAlternatives`, so this is seems to be a generally unsolved problem if we think that we should apply some manual weights?",
+      "revId": "3437aa98e592278f4c5b8891e15a225ac5d719d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
