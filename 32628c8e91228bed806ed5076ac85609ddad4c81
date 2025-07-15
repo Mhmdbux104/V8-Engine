@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2f6c914_2d1b2c47",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-07-15T11:59:28Z",
+      "side": 1,
+      "message": "Thanks, LGTM",
+      "revId": "32628c8e91228bed806ed5076ac85609ddad4c81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0862b5d_c3b3a72c",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 2275,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-07-15T11:59:28Z",
+      "side": 1,
+      "message": "nit: We should also remove all direct uses of `is_shared_space_isolate_` and replace them with the getter.",
+      "range": {
+        "startLine": 2275,
+        "startChar": 7,
+        "endLine": 2275,
+        "endChar": 30
+      },
+      "revId": "32628c8e91228bed806ed5076ac85609ddad4c81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
