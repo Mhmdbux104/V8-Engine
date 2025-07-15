@@ -16,6 +16,46 @@
       "message": "ptal",
       "revId": "1772b47e22111b4e7685b69499f7d2f220c2d51b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1aab97b0_0d29e8f5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-07-15T12:42:28Z",
+      "side": 1,
+      "message": "LGTM % comment",
+      "revId": "1772b47e22111b4e7685b69499f7d2f220c2d51b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f07afd33_b090b843",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1230,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-07-15T12:42:28Z",
+      "side": 1,
+      "message": "PARSE_LAZILY?",
+      "range": {
+        "startLine": 1230,
+        "startChar": 46,
+        "endLine": 1230,
+        "endChar": 59
+      },
+      "revId": "1772b47e22111b4e7685b69499f7d2f220c2d51b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
