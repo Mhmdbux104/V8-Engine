@@ -16,6 +16,92 @@
       "message": "Hello Victor, would you please help review the common changes?",
       "revId": "0d71f726debd7d6d057f874cd57d6466c714bcf3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "caac6507_a5add5c2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-07-15T07:59:13Z",
+      "side": 1,
+      "message": "The shared code LGTM % small nits.",
+      "revId": "0d71f726debd7d6d057f874cd57d6466c714bcf3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9bfa2b13_e36fa3e2",
+        "filename": "src/maglev/maglev-assembler-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1010,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-07-15T07:59:13Z",
+      "side": 1,
+      "message": "Could we have a version of `LoadCompressedMap(Register, Register)` in PPC MacroAssembler that acquires the scratch via UseScratchRegisterScope instead?",
+      "range": {
+        "startLine": 1010,
+        "startChar": 0,
+        "endLine": 1010,
+        "endChar": 51
+      },
+      "revId": "0d71f726debd7d6d057f874cd57d6466c714bcf3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68eefa75_eea2fb21",
+        "filename": "src/maglev/maglev-assembler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 859,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-07-15T07:59:13Z",
+      "side": 1,
+      "message": "I think we could rename this. What about `Condition TrySmiTagInt32(Register, Register)` ?\n\nI would be nicer if we return the successful condition instead, like in `Condition CheckSmi(Register)`\n\n```\n// Tries to tag a 32-bit value in a register as a Smi.\n// Returns the condition that indicates that the tag was successful\nCondition TrySmiTagInt32(Register dst, Register src);\n```",
+      "range": {
+        "startLine": 859,
+        "startChar": 19,
+        "endLine": 859,
+        "endChar": 41
+      },
+      "revId": "0d71f726debd7d6d057f874cd57d6466c714bcf3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd5a2617_9df11bc8",
+        "filename": "src/maglev/maglev-assembler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1032,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-07-15T07:59:13Z",
+      "side": 1,
+      "message": "The default argument is already far, you shouldn\u0027t need this change.",
+      "range": {
+        "startLine": 1032,
+        "startChar": 42,
+        "endLine": 1032,
+        "endChar": 55
+      },
+      "revId": "0d71f726debd7d6d057f874cd57d6466c714bcf3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
