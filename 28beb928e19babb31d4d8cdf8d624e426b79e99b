@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34ddd8ed_d928a404",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-07-15T12:36:37Z",
+      "side": 1,
+      "message": "ptal - now turning on this optimization improves delta-blue!",
+      "revId": "28beb928e19babb31d4d8cdf8d624e426b79e99b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
