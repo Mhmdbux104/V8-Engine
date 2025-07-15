@@ -50,6 +50,24 @@
       "message": "Is this error ever surfaced anywhere?\nIf not, should we (as an info on stdout / stderr maybe)?\nIf not, why don\u0027t we even pass those strings?",
       "revId": "1b682dc2661eb940c71ce5449f1b908d322e7a77",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93b9c096_16bbff60",
+        "filename": "src/wasm/module-decoder-impl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 1791,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2025-07-15T14:46:38Z",
+      "side": 1,
+      "message": "I added some tracing at the end of decoding in the case of an error.",
+      "parentUuid": "e044bd3d_63e2ff2a",
+      "revId": "1b682dc2661eb940c71ce5449f1b908d322e7a77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
