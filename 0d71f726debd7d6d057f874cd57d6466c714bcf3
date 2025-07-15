@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e03265e9_9afc728d",
+        "filename": "src/maglev/maglev-assembler-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1010,
+      "author": {
+        "id": 1453398
+      },
+      "writtenOn": "2025-07-15T17:03:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9bfa2b13_e36fa3e2",
+      "range": {
+        "startLine": 1010,
+        "startChar": 0,
+        "endLine": 1010,
+        "endChar": 51
+      },
+      "revId": "0d71f726debd7d6d057f874cd57d6466c714bcf3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "68eefa75_eea2fb21",
@@ -81,6 +105,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb1e254f_28054afe",
+        "filename": "src/maglev/maglev-assembler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 859,
+      "author": {
+        "id": 1453398
+      },
+      "writtenOn": "2025-07-15T17:03:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "68eefa75_eea2fb21",
+      "range": {
+        "startLine": 859,
+        "startChar": 19,
+        "endLine": 859,
+        "endChar": 41
+      },
+      "revId": "0d71f726debd7d6d057f874cd57d6466c714bcf3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cd5a2617_9df11bc8",
@@ -94,6 +142,30 @@
       "writtenOn": "2025-07-15T07:59:13Z",
       "side": 1,
       "message": "The default argument is already far, you shouldn\u0027t need this change.",
+      "range": {
+        "startLine": 1032,
+        "startChar": 42,
+        "endLine": 1032,
+        "endChar": 55
+      },
+      "revId": "0d71f726debd7d6d057f874cd57d6466c714bcf3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54adf3dc_cca74a43",
+        "filename": "src/maglev/maglev-assembler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1032,
+      "author": {
+        "id": 1453398
+      },
+      "writtenOn": "2025-07-15T17:03:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd5a2617_9df11bc8",
       "range": {
         "startLine": 1032,
         "startChar": 42,
