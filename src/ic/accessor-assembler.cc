@@ -3209,7 +3209,6 @@ void AccessorAssembler::LoadIC_BytecodeHandler(const LazyLoadICParameters* p,
   BIND(&stub_call);
   {
     Comment("LoadIC_BytecodeHandler_noninlined");
-
     // Call into the stub that implements the non-inlined parts of LoadIC.
     exit_point->ReturnCallBuiltin(Builtin::kLoadIC_Noninlined, p->context(),
                                   p->receiver_and_lookup_start_object(),
@@ -3235,7 +3234,8 @@ void AccessorAssembler::LoadIC_BytecodeHandler(const LazyLoadICParameters* p,
   }
 }
 
-void AccessorAssembler::LoadIC(const LoadICParameters* p) {
+void AccessorAssembler::LoadIC(const LoadICParameters* p,
+                               bool from_patchable_baseline) {
   // Must be kept in sync with LoadIC_BytecodeHandler.
 
   ExitPoint direct_exit(this);
@@ -3276,9 +3276,16 @@ void AccessorAssembler::LoadIC(const LoadICParameters* p) {
   }
 
   BIND(&miss);
-  direct_exit.ReturnCallRuntime(Runtime::kLoadIC_Miss, p->context(),
-                                p->receiver_and_lookup_start_object(),
-                                p->name(), p->slot(), p->vector());
+  if (from_patchable_baseline) {
+    direct_exit.ReturnCallRuntime(Runtime::kLoadIC_Miss_FromBaseline,
+                                  p->context(),
+                                  p->receiver_and_lookup_start_object(),
+                                  p->name(), p->slot(), p->vector());
+  } else {
+    direct_exit.ReturnCallRuntime(Runtime::kLoadIC_Miss, p->context(),
+                                  p->receiver_and_lookup_start_object(),
+                                  p->name(), p->slot(), p->vector());
+  }
 }
 
 void AccessorAssembler::LoadSuperIC(const LoadICParameters* p) {
@@ -4467,7 +4474,332 @@ void AccessorAssembler::GenerateLoadICBaseline() {
   TNode<Context> context = LoadContextFromBaseline();
 
   LoadICParameters p(context, receiver, name, slot, vector);
-  LoadIC(&p);
+  LoadIC(&p, true);
+}
+
+void AccessorAssembler::GenerateLoadICGenericBaseline() {
+  using Descriptor = LoadBaselineDescriptor;
+
+  auto receiver = Parameter<JSAny>(Descriptor::kReceiver);
+  auto name = Parameter<Object>(Descriptor::kName);
+  auto slot = Parameter<TaggedIndex>(Descriptor::kSlot);
+  TNode<FeedbackVector> vector = LoadFeedbackVectorFromBaseline();
+  TNode<Context> context = LoadContextFromBaseline();
+
+  LoadICParameters p(context, receiver, name, slot, vector);
+  LoadIC(&p, false);
+}
+
+void AccessorAssembler::GenerateLoadICInObjectNonDoubleFieldBaseline() {
+  using Descriptor = LoadBaselineDescriptor;
+
+  auto receiver = Parameter<JSAny>(Descriptor::kReceiver);
+  auto name = Parameter<Object>(Descriptor::kName);
+  auto slot = Parameter<TaggedIndex>(Descriptor::kSlot);
+  TNode<FeedbackVector> vector = LoadFeedbackVectorFromBaseline();
+
+  ExitPoint direct_exit(this);
+  TVARIABLE(MaybeObject, var_handler);
+  Label if_handler(this), miss(this, Label::kDeferred);
+
+  GotoIf(TaggedIsSmi(receiver), &miss);
+  TNode<Map> map = LoadMap(UncheckedCast<HeapObject>(receiver));
+  TNode<HeapObjectReference> weak_map = MakeWeak(map);
+
+  TryMonomorphicCase(slot, vector, weak_map, &if_handler, &var_handler, &miss);
+
+  BIND(&if_handler);
+  {
+    GotoIfNot(TaggedIsSmi(var_handler.value()), &miss);
+    TNode<Smi> smi_handler = CAST(var_handler.value());
+    TNode<Int32T> handler_word = SmiToInt32(smi_handler);
+    TNode<Int32T> mask = Int32Constant(LoadHandler::KindBits::kMask |
+                                       LoadHandler::IsInobjectBits::kMask |
+                                       LoadHandler::IsDoubleBits::kMask);
+    GotoIfNot(Word32Equal(Word32And(handler_word, mask),
+                          Int32Constant(
+                              static_cast<int32_t>(LoadHandler::Kind::kField) |
+                              LoadHandler::IsInobjectBits::kMask)),
+              &miss);
+    TNode<IntPtrT> index =
+        Signed(DecodeWordFromWord32<LoadHandler::FieldIndexBits>(handler_word));
+    TNode<IntPtrT> offset = IntPtrMul(index, IntPtrConstant(kTaggedSize));
+    TNode<HeapObject> holder = CAST(receiver);
+    TNode<Object> value = LoadObjectField(holder, offset);
+    direct_exit.Return(value);
+  }
+
+  BIND(&miss);
+  {
+    TNode<Context> context = LoadContextFromBaseline();
+    direct_exit.ReturnCallRuntime(Runtime::kLoadIC_Miss_FromBaseline, context,
+                                  receiver, name, slot, vector);
+  }
+}
+
+void AccessorAssembler::GenerateLoadICInObjectNonDoubleField0Baseline() {
+  using Descriptor = LoadBaselineDescriptor;
+
+  auto receiver = Parameter<JSAny>(Descriptor::kReceiver);
+  auto name = Parameter<Object>(Descriptor::kName);
+  auto slot = Parameter<TaggedIndex>(Descriptor::kSlot);
+  TNode<FeedbackVector> vector = LoadFeedbackVectorFromBaseline();
+
+  ExitPoint direct_exit(this);
+  TVARIABLE(MaybeObject, var_handler);
+  Label if_handler(this), miss(this, Label::kDeferred);
+
+  GotoIf(TaggedIsSmi(receiver), &miss);
+  TNode<Map> map = LoadMap(UncheckedCast<HeapObject>(receiver));
+  TNode<HeapObjectReference> weak_map = MakeWeak(map);
+
+  TryMonomorphicCase(slot, vector, weak_map, &if_handler, &var_handler, &miss);
+
+  BIND(&if_handler);
+  {
+    int target_field_index = JSObject::kHeaderSize / kTaggedSize;
+    TNode<Smi> target_handler =
+        SmiConstant(LoadHandler::KindBits::encode(LoadHandler::Kind::kField) |
+                    LoadHandler::IsInobjectBits::encode(true) |
+                    LoadHandler::FieldIndexBits::encode(target_field_index));
+    TNode<Smi> smi_handler = CAST(var_handler.value());
+
+    GotoIfNot(SmiEqual(smi_handler, target_handler), &miss);
+    TNode<IntPtrT> offset = IntPtrConstant(target_field_index * kTaggedSize);
+    TNode<HeapObject> holder = CAST(receiver);
+    TNode<Object> value = LoadObjectField(holder, offset);
+    direct_exit.Return(value);
+  }
+
+  BIND(&miss);
+  {
+    TNode<Context> context = LoadContextFromBaseline();
+    direct_exit.ReturnCallRuntime(Runtime::kLoadIC_Miss_FromBaseline, context,
+                                  receiver, name, slot, vector);
+  }
+}
+
+void AccessorAssembler::GenerateLoadICInObjectNonDoubleField1Baseline() {
+  using Descriptor = LoadBaselineDescriptor;
+
+  auto receiver = Parameter<JSAny>(Descriptor::kReceiver);
+  auto name = Parameter<Object>(Descriptor::kName);
+  auto slot = Parameter<TaggedIndex>(Descriptor::kSlot);
+  TNode<FeedbackVector> vector = LoadFeedbackVectorFromBaseline();
+
+  ExitPoint direct_exit(this);
+  TVARIABLE(MaybeObject, var_handler);
+  Label if_handler(this), miss(this, Label::kDeferred);
+
+  GotoIf(TaggedIsSmi(receiver), &miss);
+  TNode<Map> map = LoadMap(UncheckedCast<HeapObject>(receiver));
+  TNode<HeapObjectReference> weak_map = MakeWeak(map);
+
+  TryMonomorphicCase(slot, vector, weak_map, &if_handler, &var_handler, &miss);
+
+  BIND(&if_handler);
+  {
+    int target_field_index = JSObject::kHeaderSize / kTaggedSize + 1;
+    TNode<Smi> target_handler =
+        SmiConstant(LoadHandler::KindBits::encode(LoadHandler::Kind::kField) |
+                    LoadHandler::IsInobjectBits::encode(true) |
+                    LoadHandler::FieldIndexBits::encode(target_field_index));
+    TNode<Smi> smi_handler = CAST(var_handler.value());
+
+    GotoIfNot(SmiEqual(smi_handler, target_handler), &miss);
+    TNode<IntPtrT> offset = IntPtrConstant(target_field_index * kTaggedSize);
+    TNode<HeapObject> holder = CAST(receiver);
+    TNode<Object> value = LoadObjectField(holder, offset);
+    direct_exit.Return(value);
+  }
+
+  BIND(&miss);
+  {
+    TNode<Context> context = LoadContextFromBaseline();
+    direct_exit.ReturnCallRuntime(Runtime::kLoadIC_Miss_FromBaseline, context,
+                                  receiver, name, slot, vector);
+  }
+}
+
+void AccessorAssembler::GenerateLoadICInObjectNonDoubleField2Baseline() {
+  using Descriptor = LoadBaselineDescriptor;
+
+  auto receiver = Parameter<JSAny>(Descriptor::kReceiver);
+  auto name = Parameter<Object>(Descriptor::kName);
+  auto slot = Parameter<TaggedIndex>(Descriptor::kSlot);
+  TNode<FeedbackVector> vector = LoadFeedbackVectorFromBaseline();
+
+  ExitPoint direct_exit(this);
+  TVARIABLE(MaybeObject, var_handler);
+  Label if_handler(this), miss(this, Label::kDeferred);
+
+  GotoIf(TaggedIsSmi(receiver), &miss);
+  TNode<Map> map = LoadMap(UncheckedCast<HeapObject>(receiver));
+  TNode<HeapObjectReference> weak_map = MakeWeak(map);
+
+  TryMonomorphicCase(slot, vector, weak_map, &if_handler, &var_handler, &miss);
+
+  BIND(&if_handler);
+  {
+    int target_field_index = JSObject::kHeaderSize / kTaggedSize + 2;
+    TNode<Smi> target_handler =
+        SmiConstant(LoadHandler::KindBits::encode(LoadHandler::Kind::kField) |
+                    LoadHandler::IsInobjectBits::encode(true) |
+                    LoadHandler::FieldIndexBits::encode(target_field_index));
+    TNode<Smi> smi_handler = CAST(var_handler.value());
+
+    GotoIfNot(SmiEqual(smi_handler, target_handler), &miss);
+    TNode<IntPtrT> offset = IntPtrConstant(target_field_index * kTaggedSize);
+    TNode<HeapObject> holder = CAST(receiver);
+    TNode<Object> value = LoadObjectField(holder, offset);
+    direct_exit.Return(value);
+  }
+
+  BIND(&miss);
+  {
+    TNode<Context> context = LoadContextFromBaseline();
+    direct_exit.ReturnCallRuntime(Runtime::kLoadIC_Miss_FromBaseline, context,
+                                  receiver, name, slot, vector);
+  }
+}
+
+void AccessorAssembler::GenerateLoadICInObjectNonDoubleField3Baseline() {
+  using Descriptor = LoadBaselineDescriptor;
+
+  auto receiver = Parameter<JSAny>(Descriptor::kReceiver);
+  auto name = Parameter<Object>(Descriptor::kName);
+  auto slot = Parameter<TaggedIndex>(Descriptor::kSlot);
+  TNode<FeedbackVector> vector = LoadFeedbackVectorFromBaseline();
+
+  ExitPoint direct_exit(this);
+  TVARIABLE(MaybeObject, var_handler);
+  Label if_handler(this), miss(this, Label::kDeferred);
+
+  GotoIf(TaggedIsSmi(receiver), &miss);
+  TNode<Map> map = LoadMap(UncheckedCast<HeapObject>(receiver));
+  TNode<HeapObjectReference> weak_map = MakeWeak(map);
+
+  TryMonomorphicCase(slot, vector, weak_map, &if_handler, &var_handler, &miss);
+
+  BIND(&if_handler);
+  {
+    int target_field_index = JSObject::kHeaderSize / kTaggedSize + 3;
+    TNode<Smi> target_handler =
+        SmiConstant(LoadHandler::KindBits::encode(LoadHandler::Kind::kField) |
+                    LoadHandler::IsInobjectBits::encode(true) |
+                    LoadHandler::FieldIndexBits::encode(target_field_index));
+    TNode<Smi> smi_handler = CAST(var_handler.value());
+
+    GotoIfNot(SmiEqual(smi_handler, target_handler), &miss);
+    TNode<IntPtrT> offset = IntPtrConstant(target_field_index * kTaggedSize);
+    TNode<HeapObject> holder = CAST(receiver);
+    TNode<Object> value = LoadObjectField(holder, offset);
+    direct_exit.Return(value);
+  }
+
+  BIND(&miss);
+  {
+    TNode<Context> context = LoadContextFromBaseline();
+    direct_exit.ReturnCallRuntime(Runtime::kLoadIC_Miss_FromBaseline, context,
+                                  receiver, name, slot, vector);
+  }
+}
+
+void AccessorAssembler::GenerateLoadICOutOfObjectNonDoubleFieldBaseline() {
+  using Descriptor = LoadBaselineDescriptor;
+
+  auto receiver = Parameter<JSAny>(Descriptor::kReceiver);
+  auto name = Parameter<Object>(Descriptor::kName);
+  auto slot = Parameter<TaggedIndex>(Descriptor::kSlot);
+  TNode<FeedbackVector> vector = LoadFeedbackVectorFromBaseline();
+
+  ExitPoint direct_exit(this);
+  TVARIABLE(MaybeObject, var_handler);
+  Label if_handler(this), miss(this, Label::kDeferred);
+
+  GotoIf(TaggedIsSmi(receiver), &miss);
+  TNode<Map> map = LoadMap(UncheckedCast<HeapObject>(receiver));
+  TNode<HeapObjectReference> weak_map = MakeWeak(map);
+
+  TryMonomorphicCase(slot, vector, weak_map, &if_handler, &var_handler, &miss);
+
+  BIND(&if_handler);
+  {
+    GotoIfNot(TaggedIsSmi(var_handler.value()), &miss);
+    TNode<Smi> smi_handler = CAST(var_handler.value());
+    TNode<Int32T> handler_word = SmiToInt32(smi_handler);
+    TNode<Int32T> mask = Int32Constant(LoadHandler::KindBits::kMask |
+                                       LoadHandler::IsInobjectBits::kMask |
+                                       LoadHandler::IsDoubleBits::kMask);
+    GotoIfNot(Word32Equal(Word32And(handler_word, mask),
+                          Int32Constant(
+                              static_cast<int32_t>(LoadHandler::Kind::kField))),
+              &miss);
+    TNode<IntPtrT> index =
+        Signed(DecodeWordFromWord32<LoadHandler::FieldIndexBits>(handler_word));
+    TNode<IntPtrT> offset = IntPtrMul(index, IntPtrConstant(kTaggedSize));
+    TNode<HeapObject> holder = LoadFastProperties(CAST(receiver), true);
+    TNode<Object> value = LoadObjectField(holder, offset);
+    direct_exit.Return(value);
+  }
+
+  BIND(&miss);
+  {
+    TNode<Context> context = LoadContextFromBaseline();
+    direct_exit.ReturnCallRuntime(Runtime::kLoadIC_Miss_FromBaseline, context,
+                                  receiver, name, slot, vector);
+  }
+}
+
+void AccessorAssembler::GenerateLoadICConstantFromPrototypeBaseline() {
+  using Descriptor = LoadBaselineDescriptor;
+
+  auto receiver = Parameter<JSAny>(Descriptor::kReceiver);
+  auto name = Parameter<Object>(Descriptor::kName);
+  auto slot = Parameter<TaggedIndex>(Descriptor::kSlot);
+  TNode<FeedbackVector> vector = LoadFeedbackVectorFromBaseline();
+  TNode<Context> context = LoadContextFromBaseline();
+
+  ExitPoint direct_exit(this);
+  TVARIABLE(MaybeObject, var_handler);
+  Label if_handler(this), miss(this, Label::kDeferred);
+
+  GotoIf(TaggedIsSmi(receiver), &miss);
+  TNode<Map> map = LoadMap(UncheckedCast<HeapObject>(receiver));
+  TNode<HeapObjectReference> weak_map = MakeWeak(map);
+
+  TryMonomorphicCase(slot, vector, weak_map, &if_handler, &var_handler, &miss);
+
+  BIND(&if_handler);
+  {
+    GotoIfNot(TaggedIsNotSmi(var_handler.value()), &miss);
+    GotoIfNot(Word32BinaryNot(IsWeakOrCleared(var_handler.value())), &miss);
+    GotoIfNot(Word32BinaryNot(IsCode(CAST(var_handler.value()))), &miss);
+    TNode<DataHandler> handler = CAST(var_handler.value());
+
+    LoadICParameters p(context, receiver, name, slot, vector);
+    LazyLoadICParameters lazy_p(&p);
+    TVARIABLE(Object, var_holder, p.lookup_start_object());
+    TVARIABLE(MaybeObject, var_smi_handler);
+    Label load_constant_from_prototype(this, {&var_holder});
+
+    HandleLoadICProtoHandler(&lazy_p, handler, &var_holder, &var_smi_handler,
+                             &load_constant_from_prototype, &miss, &direct_exit,
+                             ICMode::kNonGlobalIC, LoadAccessMode::kLoad);
+
+    BIND(&load_constant_from_prototype);
+    {
+      GotoIfNot(Word32Equal(DecodeWord32<LoadHandler::KindBits>(
+                                SmiToInt32(CAST(var_smi_handler.value()))),
+                            LOAD_KIND(kConstantFromPrototype)),
+                &miss);
+      direct_exit.Return(var_holder.value());
+    }
+  }
+
+  BIND(&miss);
+  direct_exit.ReturnCallRuntime(Runtime::kLoadIC_Miss_FromBaseline, context,
+                                receiver, name, slot, vector);
 }
 
 void AccessorAssembler::GenerateLoadICTrampoline_Megamorphic() {
