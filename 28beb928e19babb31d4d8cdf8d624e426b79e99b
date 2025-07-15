@@ -16,6 +16,46 @@
       "message": "ptal - now turning on this optimization improves delta-blue!",
       "revId": "28beb928e19babb31d4d8cdf8d624e426b79e99b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5bf7d5a6_e1836351",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-07-15T12:56:16Z",
+      "side": 1,
+      "message": "LGTM % comment",
+      "revId": "28beb928e19babb31d4d8cdf8d624e426b79e99b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "213753dc_5bcc61fd",
+        "filename": "src/maglev/maglev-graph-builder.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-07-15T12:56:16Z",
+      "side": 1,
+      "message": "I wouldn\u0027t do that! Put it on `TryBuildInlineCall`.\nAfter the test ShouldEagerInlineCall().\nThen `if (only_inline_small_) return {}`\n\nWhat about Turbolev? Shoulnd\u0027t Turbolev inline any function?",
+      "range": {
+        "startLine": 234,
+        "startChar": 0,
+        "endLine": 236,
+        "endChar": 5
+      },
+      "revId": "28beb928e19babb31d4d8cdf8d624e426b79e99b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
