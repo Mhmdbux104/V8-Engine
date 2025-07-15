@@ -25,6 +25,7 @@ let sig_r_r = makeSig([kWasmAnyRef], [kWasmAnyRef]);
 let sig_v_r = makeSig([kWasmAnyRef], []);
 let sig_i_r = makeSig([kWasmAnyRef], [kWasmI32])
 let anyref = wasmRefNullType(kWasmAnyRef);
+let nullref = wasmRefNullType(kWasmNullRef);
 
 builder.startRecGroup();
 const kNumStructs = 2;
@@ -146,6 +147,36 @@ builder.addFunction("br_on_cast_desc_fail_s" + type_index, sig_i_r)
     kExprDrop,
     kExprI32Const, 1, // If branch taken (cast failed), return 1.
   ]);
+
+  // Custom descriptors relaxes the requirement that the cast target be a
+  // subtype of the cast source. We can cast up from nullref.
+  builder.addFunction("br_on_cast_desc_from_null_s" + type_index, sig_i_r)
+    .exportFunc()
+    .addBody([
+      kExprBlock, kAnyRefCode,
+        kExprRefNull, kNullRefCode,
+        kExprGlobalGet, global_index,
+        ...wasmBrOnCastDesc(0, nullref, wasmRefType(type_index)),
+        kExprI32Const, 0, // If branch not taken, return 0.
+        kExprReturn,
+      kExprEnd,
+      kExprDrop,
+      kExprI32Const, 1, // If branch taken, return 1.
+    ]);
+
+  builder.addFunction("br_on_cast_desc_fail_from_null_s" + type_index, sig_i_r)
+    .exportFunc()
+    .addBody([
+      kExprBlock, kAnyRefCode,
+        kExprRefNull, kNullRefCode,
+        kExprGlobalGet, global_index,
+        ...wasmBrOnCastDescFail(0, nullref, wasmRefType(type_index)),
+        kExprI32Const, 0, // If branch not taken, return 0.
+        kExprReturn,
+      kExprEnd,
+      kExprDrop,
+      kExprI32Const, 1, // If branch taken, return 1.
+    ]);
 }
 
 MakeFunctions($s0);
@@ -216,3 +247,11 @@ assertEquals(1, wasm.br_on_cast_desc_fail_s0(null));
 assertEquals(1, wasm.br_on_cast_desc_fail_s1(s0));
 assertEquals(0, wasm.br_on_cast_desc_fail_s1(s1));
 assertEquals(1, wasm.br_on_cast_desc_fail_s1(null));
+
+assertEquals(1, wasm.br_on_cast_desc_from_null_s1(s0));
+assertEquals(1, wasm.br_on_cast_desc_from_null_s1(s1));
+assertEquals(1, wasm.br_on_cast_desc_from_null_s1(null));
+
+assertEquals(0, wasm.br_on_cast_desc_fail_from_null_s1(s0));
+assertEquals(0, wasm.br_on_cast_desc_fail_from_null_s1(s1));
+assertEquals(0, wasm.br_on_cast_desc_fail_from_null_s1(null));
