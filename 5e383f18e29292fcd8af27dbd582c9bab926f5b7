@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dba444e4_00e5ba82",
+        "filename": "src/maglev/maglev-interpreter-frame-state.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1464,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-07-15T14:43:49Z",
+      "side": 1,
+      "message": "Ah right -- I guess that could be optimized but ok. Maybe a TODO?",
+      "parentUuid": "60d7f18c_e0c5278c",
+      "range": {
+        "startLine": 1461,
+        "startChar": 0,
+        "endLine": 1464,
+        "endChar": 5
+      },
+      "revId": "5e383f18e29292fcd8af27dbd582c9bab926f5b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "edca0d8a_21299ea8",
         "filename": "src/maglev/maglev-ir-inl.h",
         "patchSetId": 3
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "Currently, this is only used before `AnyUseMarkingProcessor`, so it should be fine. I also prefer not to protect around `is_used()` for the moment, because if we eventually call this function after `AnyUseMarkingProcessor`, we will fail `DCHECK_GT(use_count_, 0);`. And whoever is calling `OverwriteWithIdentityTo` at this point should think twice about what they are doing, instead of silently working...",
       "parentUuid": "edca0d8a_21299ea8",
+      "range": {
+        "startLine": 122,
+        "startChar": 10,
+        "endLine": 122,
+        "endChar": 15
+      },
+      "revId": "5e383f18e29292fcd8af27dbd582c9bab926f5b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b3ee4aa_a2972e87",
+        "filename": "src/maglev/maglev-ir-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-07-15T14:43:49Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "b413e8bc_d6d06185",
       "range": {
         "startLine": 122,
         "startChar": 10,
