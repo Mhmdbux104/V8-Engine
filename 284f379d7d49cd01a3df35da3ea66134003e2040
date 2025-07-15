@@ -16,6 +16,23 @@
       "message": "Michael, PTAL.",
       "revId": "284f379d7d49cd01a3df35da3ea66134003e2040",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a42201f_ba31ec4f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1524248
+      },
+      "writtenOn": "2025-07-15T14:09:40Z",
+      "side": 1,
+      "message": "Camillo, PTAL as well due to me not being a V8 committer.",
+      "revId": "284f379d7d49cd01a3df35da3ea66134003e2040",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
