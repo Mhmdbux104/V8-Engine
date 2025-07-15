@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9475a467_9f102be9",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 14389,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2025-07-15T16:37:03Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "a858e997_cad4c4c9",
+      "range": {
+        "startLine": 14389,
+        "startChar": 31,
+        "endLine": 14389,
+        "endChar": 32
+      },
+      "revId": "c5a083ae76ca1ce4d23e96196bf812ffdc05c12a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ee36ccd6_d4f36f02",
@@ -49,6 +73,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "80a28522_a6b8634f",
+        "filename": "src/heap/free-list.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2025-07-15T16:37:03Z",
+      "side": 1,
+      "message": "In the contexts, where `Isolate*` is needed (like the isolate check) I pass `Isolate*`. In this context, `Heap*` is needed (like to check if free-list entry is valid), I pass `Heap*`.",
+      "parentUuid": "ee36ccd6_d4f36f02",
+      "range": {
+        "startLine": 73,
+        "startChar": 14,
+        "endLine": 73,
+        "endChar": 21
+      },
+      "revId": "c5a083ae76ca1ce4d23e96196bf812ffdc05c12a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fb49524d_1c0bed38",
         "filename": "src/init/isolate-group.h",
         "patchSetId": 15
@@ -60,6 +108,30 @@
       "writtenOn": "2025-07-15T16:29:38Z",
       "side": 1,
       "message": "Shared or read-only? I guess this is for RO space, right? Lets name it that way then.",
+      "range": {
+        "startLine": 182,
+        "startChar": 31,
+        "endLine": 182,
+        "endChar": 58
+      },
+      "revId": "c5a083ae76ca1ce4d23e96196bf812ffdc05c12a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04ad5319_4e231978",
+        "filename": "src/init/isolate-group.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2025-07-15T16:37:03Z",
+      "side": 1,
+      "message": "It\u0027s used for both shared and RO pages.\n\nRegardless, I used \"shared\" to convey that the entry may be accessed from all isolates.",
+      "parentUuid": "fb49524d_1c0bed38",
       "range": {
         "startLine": 182,
         "startChar": 31,
