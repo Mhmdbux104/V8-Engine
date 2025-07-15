@@ -96,30 +96,7 @@ Address ConservativeStackVisitorBase<ConcreteVisitor>::FindBasePtr(
                : obj.address();
   }
 
-  // Otherwise, we have a pointer inside a normal page.
-  const PageMetadata* page = static_cast<const PageMetadata*>(chunk_metadata);
-  // Try to find the address of a previous valid object on this page.
-  Address base_ptr =
-      MarkingBitmap::FindPreviousValidObject(page, maybe_inner_ptr);
-  // Iterate through the objects in the page forwards, until we find the object
-  // containing maybe_inner_ptr.
-  DCHECK_LE(base_ptr, maybe_inner_ptr);
-  MarkingBitmap* bitmap = const_cast<MarkingBitmap*>(page->marking_bitmap());
-  while (true) {
-    Tagged<HeapObject> obj(HeapObject::FromAddress(base_ptr));
-    MapWord map_word = obj->map_word(cage_base, kRelaxedLoad);
-    if (!ConcreteVisitor::FilterNormalObject(obj, map_word, bitmap)) {
-      return kNullAddress;
-    }
-    const int size = obj->SizeFromMap(map_word.ToMap());
-    DCHECK_LT(0, size);
-    if (maybe_inner_ptr < base_ptr + size) {
-      ConcreteVisitor::HandleObjectFound(obj, size, bitmap);
-      return IsFreeSpaceOrFiller(obj, cage_base) ? kNullAddress : base_ptr;
-    }
-    base_ptr += ALIGN_TO_ALLOCATION_ALIGNMENT(size);
-    DCHECK_LT(base_ptr, page->area_end());
-  }
+  return kNullAddress;
 }
 
 template <typename ConcreteVisitor>
