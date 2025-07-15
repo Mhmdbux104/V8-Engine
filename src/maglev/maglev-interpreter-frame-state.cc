@@ -1455,8 +1455,12 @@ void MergePointInterpreterFrameState::RemovePredecessorAt(int predecessor_id) {
   for (Phi* phi : *phis()) {
     DCHECK_EQ(phi->input_count(), predecessor_count_);
     // Shift phi inputs by 1.
+    if (phi->input(predecessor_id).node()) {
+      phi->input(predecessor_id).clear();
+    }
     for (int i = predecessor_id; i < phi->input_count() - 1; i++) {
-      phi->change_input(i, phi->input(i + 1).node());
+      // Do not call change_input, since we don't want to update the use count.
+      new (&phi->input(i)) Input(phi->input(i + 1).node());
     }
     phi->reduce_input_count(1);
   }
