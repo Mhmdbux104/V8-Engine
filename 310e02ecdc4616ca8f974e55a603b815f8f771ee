@@ -75,6 +75,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2231cdd9_a1a9fe93",
+        "filename": "test/mjsunit/tools/foozzie.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-07-15T12:11:54Z",
+      "side": 1,
+      "message": "Oops, fixed!",
+      "parentUuid": "76a1b421_59994209",
+      "range": {
+        "startLine": 81,
+        "startChar": 3,
+        "endLine": 81,
+        "endChar": 4
+      },
+      "revId": "310e02ecdc4616ca8f974e55a603b815f8f771ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "994fd580_203add8f",
@@ -136,6 +160,30 @@
       "side": 1,
       "message": "This is exactly to handle that case. When calling `f64Array.set(Uint32Array)` for example, then `array` is not an \"array\" but the spec treats it as an \"array like\".",
       "parentUuid": "468e0355_905120b3",
+      "range": {
+        "startLine": 98,
+        "startChar": 37,
+        "endLine": 98,
+        "endChar": 49
+      },
+      "revId": "310e02ecdc4616ca8f974e55a603b815f8f771ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1c0940c_cbcacc7c",
+        "filename": "tools/clusterfuzz/foozzie/v8_mock.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-07-15T12:11:54Z",
+      "side": 1,
+      "message": "I added a comment.",
+      "parentUuid": "b242fa9e_25734f5b",
       "range": {
         "startLine": 98,
         "startChar": 37,
