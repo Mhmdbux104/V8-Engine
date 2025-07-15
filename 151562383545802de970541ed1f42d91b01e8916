@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86c0cafc_b987d1af",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-07-15T11:41:55Z",
+      "side": 1,
+      "message": "@paolosev@microsoft.com This is superseded now by the split CLs, right? I.e., can we abandon it?",
+      "revId": "151562383545802de970541ed1f42d91b01e8916",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
