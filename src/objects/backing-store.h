@@ -198,7 +198,7 @@ class V8_EXPORT_PRIVATE BackingStore : public BackingStoreBase {
     kEmptyDeleter
   };
 
-  BackingStore(PageAllocator* page_allocator, void* buffer_start,
+  BackingStore(std::weak_ptr<PageAllocator> page_allocator, void* buffer_start,
                size_t byte_length, size_t max_byte_length, size_t byte_capacity,
                SharedFlag shared, ResizableFlag resizable, bool is_wasm_memory,
                bool is_wasm_memory64, bool has_guard_regions,
@@ -248,7 +248,7 @@ class V8_EXPORT_PRIVATE BackingStore : public BackingStoreBase {
   // (reported by the inspector as [[ArrayBufferData]] internal property)
   const uint32_t id_;
 
-  v8::PageAllocator* page_allocator_ = nullptr;
+  std::weak_ptr<v8::PageAllocator> page_allocator_;
 
   union TypeSpecificData {
     TypeSpecificData() : v8_api_array_buffer_allocator(nullptr) {}
