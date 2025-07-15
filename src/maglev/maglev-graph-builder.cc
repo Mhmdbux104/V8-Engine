@@ -15180,6 +15180,10 @@ void MaglevGraphBuilder::Build() {
     DCHECK_EQ(graph()->parameters().size(), static_cast<size_t>(i));
     graph()->parameters().push_back(v);
     SetArgument(i, v);
+    if (i == 0) {
+      // This is the receiver (the "this" register).
+      EnsureType(v, ReceiverType());
+    }
   }
 
   BuildRegisterFrameInitialization();
@@ -15297,6 +15301,19 @@ bool MaglevGraphBuilder::ShouldEmitOsrInterruptBudgetChecks() {
   // callee. The solution is to support osr from maglev without
   // deoptimization.
   return !is_inline();
+}
+
+NodeType MaglevGraphBuilder::ReceiverType() const {
+  if (is_sloppy(compilation_unit_->shared_function_info().language_mode())) {
+    DCHECK(compilation_unit_->shared_function_info().IsUserJavaScript());
+    return NodeType::kJSReceiver;
+  } else {
+    // Parameter[this] can be a hole type for derived class constructors.
+    // Technically, this type should be "JSReceiver or Hole", but we don't have
+    // a Hole type, and adding it just for this use case seems a bit wasteful,
+    // so instead we use AnyHeapObject type.
+    return NodeType::kAnyHeapObject;
+  }
 }
 
 BasicBlock* MaglevGraphBuilder::CreateEdgeSplitBlock(
