@@ -33,6 +33,69 @@
       "message": "LGTM thanks",
       "revId": "310e02ecdc4616ca8f974e55a603b815f8f771ee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8b2d9fb_e890849a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-07-15T11:14:55Z",
+      "side": 1,
+      "message": "lgtm modulo these",
+      "revId": "310e02ecdc4616ca8f974e55a603b815f8f771ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76a1b421_59994209",
+        "filename": "test/mjsunit/tools/foozzie.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-07-15T11:14:55Z",
+      "side": 1,
+      "message": "are you missing one testSameOptimized here?",
+      "range": {
+        "startLine": 81,
+        "startChar": 3,
+        "endLine": 81,
+        "endChar": 4
+      },
+      "revId": "310e02ecdc4616ca8f974e55a603b815f8f771ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "994fd580_203add8f",
+        "filename": "tools/clusterfuzz/foozzie/v8_mock.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-07-15T11:14:55Z",
+      "side": 1,
+      "message": "What\u0027s this? Why? What else can `array` be than an array? Can it be a function? (We were just bitten today by functions having a \"length\" property even though it\u0027s not the length in the same sense than array\u0027s length.)",
+      "range": {
+        "startLine": 98,
+        "startChar": 37,
+        "endLine": 98,
+        "endChar": 49
+      },
+      "revId": "310e02ecdc4616ca8f974e55a603b815f8f771ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
