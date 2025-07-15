@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "463cd135_839a8693",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 6480,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-07-15T16:29:38Z",
+      "side": 0,
+      "message": "Unrelated: Can we remove this method? The heap accessor on MemoryChunk is error prone.",
+      "range": {
+        "startLine": 6480,
+        "startChar": 26,
+        "endLine": 6480,
+        "endChar": 38
+      },
+      "revId": "7c00bd12c2b2f296c86cceb44053515dcf04417f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

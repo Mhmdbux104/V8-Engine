@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a858e997_cad4c4c9",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 14389,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-07-15T16:29:38Z",
+      "side": 1,
+      "message": "Can we have a better name here? \n\nAnd/or also a static assert against some memory layout somewhere?",
+      "range": {
+        "startLine": 14389,
+        "startChar": 31,
+        "endLine": 14389,
+        "endChar": 32
+      },
+      "revId": "c5a083ae76ca1ce4d23e96196bf812ffdc05c12a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee36ccd6_d4f36f02",
+        "filename": "src/heap/free-list.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-07-15T16:29:38Z",
+      "side": 1,
+      "message": "Sometimes you use Isolate::Current(), sometimes a Heap parameter. Why so?",
+      "range": {
+        "startLine": 73,
+        "startChar": 14,
+        "endLine": 73,
+        "endChar": 21
+      },
+      "revId": "c5a083ae76ca1ce4d23e96196bf812ffdc05c12a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb49524d_1c0bed38",
+        "filename": "src/init/isolate-group.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-07-15T16:29:38Z",
+      "side": 1,
+      "message": "Shared or read-only? I guess this is for RO space, right? Lets name it that way then.",
+      "range": {
+        "startLine": 182,
+        "startChar": 31,
+        "endLine": 182,
+        "endChar": 58
+      },
+      "revId": "c5a083ae76ca1ce4d23e96196bf812ffdc05c12a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
