@@ -1830,6 +1830,8 @@ class MaglevGraphBuilder {
     return bytecode().length();
   }
 
+  NodeType ReceiverType() const;
+
   MaglevReducer<MaglevGraphBuilder> reducer_;
 
   LocalIsolate* const local_isolate_;

@@ -722,10 +722,11 @@ typedef base::EnumSet<UseRepresentation, int8_t> UseRepresentationSet;
 #define LEAF_NODE_TYPE_LIST(V)                      \
   V(Smi, (1 << 0))                                  \
   V(HeapNumber, (1 << 1))                           \
-  V(Null, (1 << 2))                                 \
-  V(Undefined, (1 << 3))                            \
-  V(Boolean, (1 << 4))                              \
-  V(Symbol, (1 << 5))                               \
+  V(Undefined, (1 << 2))                            \
+  V(Hole, (1 << 3))                                 \
+  V(Null, (1 << 4))                                 \
+  V(Boolean, (1 << 5))                              \
+  V(Symbol, (1 << 6))                               \
   /* String Venn diagram:                        */ \
   /* ┌String───────────────────────────────────┐ */ \
   /* │                            OtherString  │ */ \
@@ -742,19 +743,19 @@ typedef base::EnumSet<UseRepresentation, int8_t> UseRepresentationSet;
   /* ││OneByteString     │  │                 ││ */ \
   /* │└──────────────────┴──┴─────────────────┘│ */ \
   /* └─────────────────────────────────────────┘ */ \
-  V(ROSeqInternalizedOneByteString, (1 << 6))       \
-  V(OtherSeqInternalizedOneByteString, (1 << 7))    \
-  V(OtherInternalizedString, (1 << 8))              \
-  V(OtherSeqOneByteString, (1 << 9))                \
-  V(OtherString, (1 << 10))                         \
+  V(ROSeqInternalizedOneByteString, (1 << 7))       \
+  V(OtherSeqInternalizedOneByteString, (1 << 8))    \
+  V(OtherInternalizedString, (1 << 9))              \
+  V(OtherSeqOneByteString, (1 << 10))               \
+  V(OtherString, (1 << 11))                         \
                                                     \
-  V(Context, (1 << 11))                             \
-  V(StringWrapper, (1 << 12))                       \
-  V(JSArray, (1 << 13))                             \
-  V(JSFunction, (1 << 14))                          \
-  V(OtherCallable, (1 << 15))                       \
-  V(OtherHeapObject, (1 << 16))                     \
-  V(OtherJSReceiver, (1 << 17))
+  V(Context, (1 << 12))                             \
+  V(StringWrapper, (1 << 13))                       \
+  V(JSArray, (1 << 14))                             \
+  V(JSFunction, (1 << 15))                          \
+  V(OtherCallable, (1 << 16))                       \
+  V(OtherHeapObject, (1 << 17))                     \
+  V(OtherJSReceiver, (1 << 18))
 
 #define COUNT(...) +1
 static constexpr int kNumberOfLeafNodeTypes = 0 LEAF_NODE_TYPE_LIST(COUNT);
@@ -781,6 +782,7 @@ static constexpr int kNumberOfLeafNodeTypes = 0 LEAF_NODE_TYPE_LIST(COUNT);
   V(Name, kString | kSymbol)                                              \
   V(JSReceiver, kJSArray | kCallable | kStringWrapper | kOtherJSReceiver) \
   V(JSReceiverOrNullOrUndefined, kJSReceiver | kNullOrUndefined)          \
+  V(JSReceiverOrHole, kJSReceiver | kHole)                                \
   V(AnyHeapObject, kUnknown - kSmi)
 
 #define NODE_TYPE_LIST(V) \
