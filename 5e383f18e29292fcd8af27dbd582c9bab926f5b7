@@ -72,6 +72,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "83e96140_4934ef9e",
+        "filename": "src/maglev/maglev-interpreter-frame-state.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1464,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-07-15T15:52:56Z",
+      "side": 1,
+      "message": "As discussed offline.",
+      "parentUuid": "dba444e4_00e5ba82",
+      "range": {
+        "startLine": 1461,
+        "startChar": 0,
+        "endLine": 1464,
+        "endChar": 5
+      },
+      "revId": "5e383f18e29292fcd8af27dbd582c9bab926f5b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "edca0d8a_21299ea8",
