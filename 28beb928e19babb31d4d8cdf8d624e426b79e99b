@@ -56,6 +56,30 @@
       },
       "revId": "28beb928e19babb31d4d8cdf8d624e426b79e99b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b985ecc1_4e8d42f7",
+        "filename": "src/maglev/maglev-graph-builder.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-07-15T14:22:19Z",
+      "side": 1,
+      "message": "ah, you\u0027re right, we probably want to inline more in turbolev, at least there we have okay results now",
+      "parentUuid": "213753dc_5bcc61fd",
+      "range": {
+        "startLine": 234,
+        "startChar": 0,
+        "endLine": 236,
+        "endChar": 5
+      },
+      "revId": "28beb928e19babb31d4d8cdf8d624e426b79e99b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
