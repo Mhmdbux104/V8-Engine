@@ -52,6 +52,24 @@
       "parentUuid": "ffbcd0c8_a12e0656",
       "revId": "229c891d22121bf96b7f6f0a3208cd61a3b517c8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "924b53c1_fd609100",
+        "filename": "src/heap/factory-base.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1285,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-07-15T05:40:31Z",
+      "side": 1,
+      "message": "Isolate setup shouldn\u0027t need something special, we just need `v8_flags.shared_heap` to be true. In theory, the first isolate joining the IsolateGroup (we should only ever have one - only embedders use multiple) should become the main isolate as part of Isolate::Init (see [0]). Other isolates (usually started through the Worker-API by the main thread) then should become client isolates automatically.\n\nDo you know what\u0027s broken or what fails without this change? That\u0027s not clear to me at the moment and may help us figuring this out.\n\n0: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/init/isolate-group.cc;l\u003d299;drc\u003de9ac133ded3ebcc18683b40d0a70e376bf18bfb5",
+      "parentUuid": "fa977a2e_cfa3a8b4",
+      "revId": "229c891d22121bf96b7f6f0a3208cd61a3b517c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
