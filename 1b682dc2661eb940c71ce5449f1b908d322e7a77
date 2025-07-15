@@ -16,6 +16,40 @@
       "message": "Clemens, as discussed, feel free to take a look, although Emanuel already gave the +1.",
       "revId": "1b682dc2661eb940c71ce5449f1b908d322e7a77",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20e6d136_fa7123e8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-07-15T13:52:14Z",
+      "side": 1,
+      "message": "LGTM, with one comment. I see that we do the same for e.g. branch hints, but I wonder if there\u0027s any reason to produce those error messages that we never use for anything. Maybe I am missing something. Or maybe we should clean this up.",
+      "revId": "1b682dc2661eb940c71ce5449f1b908d322e7a77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e044bd3d_63e2ff2a",
+        "filename": "src/wasm/module-decoder-impl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 1791,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-07-15T13:52:14Z",
+      "side": 1,
+      "message": "Is this error ever surfaced anywhere?\nIf not, should we (as an info on stdout / stderr maybe)?\nIf not, why don\u0027t we even pass those strings?",
+      "revId": "1b682dc2661eb940c71ce5449f1b908d322e7a77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
