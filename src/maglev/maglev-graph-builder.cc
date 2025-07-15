@@ -15180,6 +15180,10 @@ void MaglevGraphBuilder::Build() {
     DCHECK_EQ(graph()->parameters().size(), static_cast<size_t>(i));
     graph()->parameters().push_back(v);
     SetArgument(i, v);
+    if (i == 0) {
+      // This is receiver (the "this" register), which is always a HeapObject.
+      EnsureType(v, NodeType::kAnyHeapObject);
+    }
   }
 
   BuildRegisterFrameInitialization();
