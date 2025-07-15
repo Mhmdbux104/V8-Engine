@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb251a47_60068b0d",
+        "filename": "src/wasm/module-decoder-impl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2025-07-15T10:22:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c4ee0592_0fe4d593",
+      "revId": "e7cd3c9465467992cf825aa5aa0b151bfbd69027",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bbfd5242_f0f40141",
@@ -65,6 +83,24 @@
       "writtenOn": "2025-07-03T13:45:08Z",
       "side": 1,
       "message": "Note that this will be renamed to \"optimization priority\" once https://github.com/WebAssembly/compilation-hints/pull/17 is merged. I leave it up to you if you want to make the change now or later.",
+      "revId": "e7cd3c9465467992cf825aa5aa0b151bfbd69027",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dab847f1_6ac3223d",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 647,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2025-07-15T10:22:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bbfd5242_f0f40141",
       "revId": "e7cd3c9465467992cf825aa5aa0b151bfbd69027",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

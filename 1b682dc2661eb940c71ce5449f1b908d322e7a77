@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "948f245c_db37aed4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2025-07-15T10:22:11Z",
+      "side": 1,
+      "message": "Clemens, as discussed, feel free to take a look, although Emanuel already gave the +1.",
+      "revId": "1b682dc2661eb940c71ce5449f1b908d322e7a77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
