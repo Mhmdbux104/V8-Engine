@@ -258,7 +258,7 @@ class V8_EXPORT_PRIVATE IsolateGroup final {
   // of memory for array backing stores or Wasm memory. When pointer compression
   // is enabled it allocates memory outside of the pointer compression
   // cage. When sandbox is enabled, it allocates memory within the sandbox.
-  PageAllocator* GetBackingStorePageAllocator();
+  std::weak_ptr<PageAllocator> GetBackingStorePageAllocator();
 
 #ifdef V8_ENABLE_SANDBOX
   Sandbox* sandbox() { return sandbox_; }
@@ -392,6 +392,8 @@ class V8_EXPORT_PRIVATE IsolateGroup final {
 #else
   SandboxedArrayBufferAllocator backend_allocator_;
 #endif
+#else
+  std::shared_ptr<PageAllocator> backing_store_platform_allocator_;
 #endif  // V8_ENABLE_SANDBOX
 
 #ifdef V8_ENABLE_LEAPTIERING

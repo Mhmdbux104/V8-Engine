@@ -186,6 +186,8 @@ void IsolateGroup::Initialize(bool process_wide) {
         "pointer compression cage");
   }
   page_allocator_ = reservation_.page_allocator();
+  backing_store_platform_allocator_ =
+      std::shared_ptr<v8::PageAllocator>(GetPlatformPageAllocator());
   pointer_compression_cage_ = &reservation_;
   trusted_pointer_compression_cage_ = &reservation_;
   optimizing_compile_task_executor_ =
@@ -199,6 +201,8 @@ void IsolateGroup::Initialize(bool process_wide) {
 void IsolateGroup::Initialize(bool process_wide) {
   process_wide_ = process_wide;
   page_allocator_ = GetPlatformPageAllocator();
+  backing_store_platform_allocator_ =
+      std::shared_ptr<v8::PageAllocator>(GetPlatformPageAllocator());
   optimizing_compile_task_executor_ =
       std::make_unique<OptimizingCompileTaskExecutor>();
   memory_pool_ = std::make_unique<MemoryPool>();
@@ -280,11 +284,11 @@ ReadOnlyArtifacts* IsolateGroup::InitializeReadOnlyArtifacts() {
   return read_only_artifacts_.get();
 }
 
-PageAllocator* IsolateGroup::GetBackingStorePageAllocator() {
+std::weak_ptr<PageAllocator> IsolateGroup::GetBackingStorePageAllocator() {
 #ifdef V8_ENABLE_SANDBOX
-  return sandbox()->page_allocator();
+  return sandbox()->page_allocator_weak();
 #else
-  return GetPlatformPageAllocator();
+  return backing_store_platform_allocator_;
 #endif
 }
 
