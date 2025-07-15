@@ -22,6 +22,30 @@
       },
       "revId": "a1036e52f78041c0487c1988e189a530a0e35c50",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "894804f1_2b0d1cdc",
+        "filename": "include/v8-sandbox.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2025-07-15T12:24:01Z",
+      "side": 1,
+      "message": "Good point, added a comment!\nI think we\u0027ll want to keep it here since we will need to use this from the embedder/blink for experimenting with hardware support in a full chromium build (not just d8).",
+      "parentUuid": "2b3f33f2_91d0f94f",
+      "range": {
+        "startLine": 104,
+        "startChar": 6,
+        "endLine": 104,
+        "endChar": 28
+      },
+      "revId": "a1036e52f78041c0487c1988e189a530a0e35c50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
