@@ -68,60 +68,8 @@ Address ConservativeStackVisitorBase<ConcreteVisitor>::FindBasePtr(
 #ifdef V8_COMPRESS_POINTERS
   DCHECK(IsInterestingCage(cage_base));
 #endif  // V8_COMPRESS_POINTERS
-  // Check if the pointer is contained by a normal or large page owned by this
-  // heap. Bail out if it is not.
-  // TODO(379788114): Consider introducing a bloom filter for pages.
-  const MemoryChunk* chunk =
-      allocator_->LookupChunkContainingAddressInSafepoint(maybe_inner_ptr);
-  if (chunk == nullptr) {
-    return kNullAddress;
-  }
-  // This code can run from the shared heap isolate and the slot may point
-  // into a client heap isolate, so ignore the isolate check.
-  const MemoryChunkMetadata* chunk_metadata = chunk->MetadataNoIsolateCheck();
-  DCHECK(chunk_metadata->Contains(maybe_inner_ptr));
 
-  if (!ConcreteVisitor::FilterPage(chunk)) {
-    return kNullAddress;
-  }
-
-  // If it is contained in a large page, we want to mark the only object on it.
-  if (chunk->IsLargePage()) {
-    // This could be simplified if we could guarantee that there are no free
-    // space or filler objects in large pages. A few cctests violate this now.
-    Tagged<HeapObject> obj(
-        static_cast<const LargePageMetadata*>(chunk_metadata)->GetObject());
-    MapWord map_word = obj->map_word(cage_base, kRelaxedLoad);
-    return (!ConcreteVisitor::FilterLargeObject(obj, map_word) ||
-            InstanceTypeChecker::IsFreeSpaceOrFiller(map_word.ToMap()))
-               ? kNullAddress
-               : obj.address();
-  }
-
-  // Otherwise, we have a pointer inside a normal page.
-  const PageMetadata* page = static_cast<const PageMetadata*>(chunk_metadata);
-  // Try to find the address of a previous valid object on this page.
-  Address base_ptr =
-      MarkingBitmap::FindPreviousValidObject(page, maybe_inner_ptr);
-  // Iterate through the objects in the page forwards, until we find the object
-  // containing maybe_inner_ptr.
-  DCHECK_LE(base_ptr, maybe_inner_ptr);
-  MarkingBitmap* bitmap = const_cast<MarkingBitmap*>(page->marking_bitmap());
-  while (true) {
-    Tagged<HeapObject> obj(HeapObject::FromAddress(base_ptr));
-    MapWord map_word = obj->map_word(cage_base, kRelaxedLoad);
-    if (!ConcreteVisitor::FilterNormalObject(obj, map_word, bitmap)) {
-      return kNullAddress;
-    }
-    const int size = obj->SizeFromMap(map_word.ToMap());
-    DCHECK_LT(0, size);
-    if (maybe_inner_ptr < base_ptr + size) {
-      ConcreteVisitor::HandleObjectFound(obj, size, bitmap);
-      return IsFreeSpaceOrFiller(obj, cage_base) ? kNullAddress : base_ptr;
-    }
-    base_ptr += ALIGN_TO_ALLOCATION_ALIGNMENT(size);
-    DCHECK_LT(base_ptr, page->area_end());
-  }
+  return kNullAddress;
 }
 
 template <typename ConcreteVisitor>
