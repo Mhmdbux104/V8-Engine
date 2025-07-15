@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4241db1b_efad5edf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-07-15T06:46:51Z",
+      "side": 1,
+      "message": "PTAL",
+      "revId": "549672231fe8a49c307491ae8168fdecb10636aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00ded1ab_583782ea",
+        "filename": "test/mjsunit/tools/foozzie.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-07-15T06:46:51Z",
+      "side": 1,
+      "message": "This is to cover the case in https://crbug.com/431592649.",
+      "range": {
+        "startLine": 85,
+        "startChar": 36,
+        "endLine": 85,
+        "endChar": 52
+      },
+      "revId": "549672231fe8a49c307491ae8168fdecb10636aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76a8fe9a_d806fc22",
+        "filename": "test/mjsunit/tools/foozzie.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-07-15T06:46:51Z",
+      "side": 1,
+      "message": "This is from the repro from https://crbug.com/415110525. I think the content of this arrow function doesn\u0027t matter. It\u0027s not actually called. I think just that the primitive value of it is undefined, therefore it turns into a NaN pattern.",
+      "range": {
+        "startLine": 91,
+        "startChar": 43,
+        "endLine": 91,
+        "endChar": 70
+      },
+      "revId": "549672231fe8a49c307491ae8168fdecb10636aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4ba1c2c_40871250",
+        "filename": "tools/clusterfuzz/foozzie/v8_mock.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-07-15T06:46:51Z",
+      "side": 1,
+      "message": "We store some stuff for the closure like in other cases above, as fuzzers might alter all this during execution.",
+      "range": {
+        "startLine": 141,
+        "startChar": 2,
+        "endLine": 141,
+        "endChar": 32
+      },
+      "revId": "549672231fe8a49c307491ae8168fdecb10636aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "efdf7658_9d5e727a",
+        "filename": "tools/clusterfuzz/foozzie/v8_mock.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-07-15T06:46:51Z",
+      "side": 1,
+      "message": "This is maybe a bit hand-waving. I wanted to come somewhat close to the real behavior, but stay simple. E.g. 42 and \"42\" both count as numbers and are accepted as an index property for the array. 3.14 is a number, but will raise an exception when used as property of a typed array (we just preserve that logic here, it\u0027d raise the same exception).",
+      "range": {
+        "startLine": 153,
+        "startChar": 25,
+        "endLine": 153,
+        "endChar": 34
+      },
+      "revId": "549672231fe8a49c307491ae8168fdecb10636aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14e1e977_2d68dce9",
+        "filename": "tools/clusterfuzz/foozzie/v8_mock.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-07-15T06:46:51Z",
+      "side": 1,
+      "message": "We deviate a little from JS semantics here and just always replace this with a value descriptor (also ignoring other configurations it might have).\n\nThe original descriptor, however, could be a descriptor with a getter, which would raise an exception normally.",
+      "range": {
+        "startLine": 154,
+        "startChar": 24,
+        "endLine": 154,
+        "endChar": 29
+      },
+      "revId": "549672231fe8a49c307491ae8168fdecb10636aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
