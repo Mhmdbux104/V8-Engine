@@ -16,6 +16,24 @@
       "message": "After the recent changes around workers we are destroying them after ~Sandbox but BackingStores\u0027 use sandbox page allocator to free their memory.\n\nHere I used weak_ptr to check if page_allocator is still alive.\n\nOther possible is to change workers so that they free their memory before ~Sandbox",
       "revId": "378184d85394a6ae93bc80bb7b179299f38a324a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26eac58f_9416f4a8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3313062
+      },
+      "writtenOn": "2025-07-15T15:46:27Z",
+      "side": 1,
+      "message": "* Other possible solution is to change workers so that they free their memory before ~Sandbox",
+      "parentUuid": "aad94ed9_1557a855",
+      "revId": "378184d85394a6ae93bc80bb7b179299f38a324a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
