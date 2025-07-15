@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4dcf713_34d2996e",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 15307,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-07-15T12:51:27Z",
+      "side": 1,
+      "message": "As discussed offline, in strict mode the receiver can be pretty much anything.",
+      "parentUuid": "29d36f98_ca458ed3",
+      "range": {
+        "startLine": 15307,
+        "startChar": 0,
+        "endLine": 15307,
+        "endChar": 77
+      },
+      "revId": "1c6c85a577501ae0befd87e987bb28df5a0ed609",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7a98451c_f6994f8f",
