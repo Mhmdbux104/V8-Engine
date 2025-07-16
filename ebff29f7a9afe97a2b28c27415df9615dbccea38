@@ -33,6 +33,24 @@
       "message": "Huh, that\u0027s unexpected. Is this because we don\u0027t use our inl header principle correctly, or is there something fundamentally missing there? I thought inl headers are our solution to such cyclic dependencies.",
       "revId": "ebff29f7a9afe97a2b28c27415df9615dbccea38",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5be0ed1_7480c5fe",
+        "filename": "src/execution/isolate-current.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-07-16T13:26:35Z",
+      "side": 1,
+      "message": "I tried it locally, and it seems that this can be solved by adding a few missing includes and removing the new header again: https://crrev.com/c/6760396",
+      "parentUuid": "2e8a6096_0c0e171d",
+      "revId": "ebff29f7a9afe97a2b28c27415df9615dbccea38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
