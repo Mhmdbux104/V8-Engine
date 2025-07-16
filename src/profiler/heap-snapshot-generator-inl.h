@@ -10,6 +10,7 @@
 
 #include "src/profiler/heap-profiler.h"
 #include "src/strings/string-hasher-inl.h"
+#include "third_party/rapidhash-v8/secret.h"
 
 namespace v8 {
 namespace internal {
@@ -56,8 +57,8 @@ Isolate* HeapEntry::isolate() const { return snapshot_->profiler()->isolate(); }
 uint32_t HeapSnapshotJSONSerializer::StringHash(const void* string) {
   const char* s = reinterpret_cast<const char*>(string);
   int len = static_cast<int>(strlen(s));
-  return StringHasher::HashSequentialString(s, len,
-                                            v8::internal::kZeroHashSeed);
+  return StringHasher::HashSequentialString(
+      s, len, HashSeed(RAPIDHASH_DEFAULT_SEED, RAPIDHASH_DEFAULT_SECRET));
 }
 
 int HeapSnapshotJSONSerializer::to_node_index(const HeapEntry* e) {
