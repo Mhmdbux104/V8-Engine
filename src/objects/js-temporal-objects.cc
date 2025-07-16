@@ -2620,10 +2620,20 @@ MaybeDirectHandle<JSTemporalPlainYearMonth> ToTemporalYearMonth(
 
       // TODO(manishearth) We can handle this correctly once
       // https://github.com/boa-dev/temporal/pull/351 lands,
-      // for now we do something mostly sensible that will not
-      // throw errors for missing fields and will not handle month codes.
-      year = fields.date.year.value_or(0);
-      month = fields.date.month.value_or(1);
+      // For now we return the TypeErrors that CalendarResolveFields wants
+      // us to.
+      if (!fields.date.month.has_value()) {
+        // This should allow `monthCode`-but-no-`month`, but we currently have
+        // no API for constructing from monthCode.
+        THROW_NEW_ERROR(isolate, NEW_TEMPORAL_TYPE_ERROR(
+                                     "YearMonth argument must have month."));
+      }
+      if (!fields.date.year.has_value()) {
+        THROW_NEW_ERROR(isolate, NEW_TEMPORAL_TYPE_ERROR(
+                                     "YearMonth argument must have year."));
+      }
+      year = fields.date.year.value();
+      month = fields.date.month.value();
       kind = fields.date.calendar;
     }
 
@@ -2893,11 +2903,21 @@ MaybeDirectHandle<JSTemporalPlainMonthDay> ToTemporalMonthDay(
 
       // TODO(manishearth) We can handle this correctly once
       // https://github.com/boa-dev/temporal/pull/351 lands,
-      // for now we do something mostly sensible that will not
-      // throw errors for missing fields and will not handle month codes.
+      // For now we return the TypeErrors that CalendarResolveFields wants
+      // us to.
+      if (!fields.date.month.has_value()) {
+        // This should allow `monthCode`-but-no-`month`, but we currently have
+        // no API for constructing from monthCode.
+        THROW_NEW_ERROR(isolate, NEW_TEMPORAL_TYPE_ERROR(
+                                     "MonthDay argument must have month."));
+      }
+      if (!fields.date.day.has_value()) {
+        THROW_NEW_ERROR(isolate, NEW_TEMPORAL_TYPE_ERROR(
+                                     "MonthDay argument must have day."));
+      }
       year = fields.date.year;
-      month = fields.date.month.value_or(1);
-      day = fields.date.day.value_or(1);
+      month = fields.date.month.value();
+      day = fields.date.day.value();
       kind = fields.date.calendar;
     }
 
@@ -5087,7 +5107,7 @@ JSTemporalPlainYearMonth::Constructor(
   if (!IsUndefined(*calendar_like)) {
     // 6. If calendar is not a String, throw a TypeError exception.
     if (!IsString(*calendar_like)) {
-      THROW_NEW_ERROR(isolate, NEW_TEMPORAL_RANGE_ERROR(kCalendarMustBeString));
+      THROW_NEW_ERROR(isolate, NEW_TEMPORAL_TYPE_ERROR(kCalendarMustBeString));
     }
 
     // 7. Set calendar to ?CanonicalizeCalendar(calendar).
@@ -5199,9 +5219,13 @@ MaybeDirectHandle<JSTemporalDuration> JSTemporalPlainYearMonth::Until(
     DirectHandle<Object> other, DirectHandle<Object> options) {
   static const char method_name[] = "Temporal.PlainYearMonth.prototype.until";
 
+  // Options from DifferenceTemporalPlainYearMonth
+  // (DifferenceTemporalPlainYearMonth) 5. Let settings be
+  // ? GetDifferenceSettings(operation, resolvedOptions, date, « week, day »,
+  // month, year).
   return temporal::GenericDifferenceTemporal(
-      isolate, &temporal_rs::PlainYearMonth::until, UnitGroup::kDate, Unit::Day,
-      handle, other, options, method_name);
+      isolate, &temporal_rs::PlainYearMonth::until, UnitGroup::kDate,
+      Unit::Month, handle, other, options, method_name);
 }
 
 // https://tc39.es/proposal-temporal/#sec-temporal.plainyearmonth.prototype.since
@@ -5210,9 +5234,13 @@ MaybeDirectHandle<JSTemporalDuration> JSTemporalPlainYearMonth::Since(
     DirectHandle<Object> other, DirectHandle<Object> options) {
   static const char method_name[] = "Temporal.PlainYearMonth.prototype.since";
 
+  // Options from DifferenceTemporalPlainYearMonth
+  // (DifferenceTemporalPlainYearMonth) 5. Let settings be
+  // ? GetDifferenceSettings(operation, resolvedOptions, date, « week, day »,
+  // month, year).
   return temporal::GenericDifferenceTemporal(
-      isolate, &temporal_rs::PlainYearMonth::since, UnitGroup::kDate, Unit::Day,
-      handle, other, options, method_name);
+      isolate, &temporal_rs::PlainYearMonth::since, UnitGroup::kDate,
+      Unit::Month, handle, other, options, method_name);
 }
 
 // https://tc39.es/proposal-temporal/#sec-temporal.plainyearmonth.prototype.with
