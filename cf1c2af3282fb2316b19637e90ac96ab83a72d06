@@ -1,0 +1,182 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd8acb85_313db4fe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-07-16T13:22:08Z",
+      "side": 1,
+      "message": "Manos: PTAL. You\u0027ll notice that this is quite similar to code you\u0027ve already reviewed earlier in `module-instantiate.cc`. Obviously we wouldn\u0027t want to have such duplication permanently; it is expected that one of the implementations will be deleted as the proposal stabilizes, so unifying them now would be a waste of effort.\nFor now, the spec that this implements is written up at\nhttps://docs.google.com/document/d/1wA6pxV-JK8ryyCF751Sv58T1rtoBS56qOZ149wGFo8I/edit?pli\u003d1\u0026tab\u003dt.0#heading\u003dh.qez4a4w2joxy\nand (limited) test coverage is provided by the benchmarks published at\nhttps://docs.google.com/document/d/1kNY4mIj5lYJCYJxCte-lXel9CfCjUDjmpaG4k4j_K4M/edit?pli\u003d1\u0026tab\u003dt.0\nObviously test coverage will have to be extended when the design stabilizes.\n\nThomas: FYI.",
+      "revId": "cf1c2af3282fb2316b19637e90ac96ab83a72d06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2cdfeec3_980865c6",
+        "filename": "src/builtins/wasm-strings.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-07-16T13:22:08Z",
+      "side": 1,
+      "message": "As long as it\u0027s just ten lines, a separate file didn\u0027t quite seem worth it yet.",
+      "range": {
+        "startLine": 231,
+        "startChar": 33,
+        "endLine": 231,
+        "endChar": 43
+      },
+      "revId": "cf1c2af3282fb2316b19637e90ac96ab83a72d06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e37e6650_244025e2",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1297,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-07-16T13:22:08Z",
+      "side": 1,
+      "message": "Admittedly, the split between this class and the runtime function that uses it (right below) is somewhat arbitrary. One design consideration was that I\u0027m planning to explore the optimization where we don\u0027t allocate temporary arrays, but instead parse the respective sections directly. That will likely be implemented by subclassing this class, and its current structure is a guess for what might be convenient for that split. Given the early state of the proposal, nothing about its implementation (behavior, code organization, ...) is final yet :-)",
+      "range": {
+        "startLine": 1297,
+        "startChar": 6,
+        "endLine": 1297,
+        "endChar": 21
+      },
+      "revId": "cf1c2af3282fb2316b19637e90ac96ab83a72d06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e79cd1c_7c7930c8",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1331,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-07-16T13:22:08Z",
+      "side": 1,
+      "message": "This and `NextPrototype()` below would be implemented differently by a future subclass that parses the respective elem segments directly.",
+      "range": {
+        "startLine": 1331,
+        "startChar": 37,
+        "endLine": 1331,
+        "endChar": 49
+      },
+      "revId": "cf1c2af3282fb2316b19637e90ac96ab83a72d06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58ede9ea_e9c44282",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1362,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-07-16T13:22:08Z",
+      "side": 1,
+      "message": "This is exactly the same as the helper of the same name in `module-instantiate.cc`.",
+      "range": {
+        "startLine": 1362,
+        "startChar": 7,
+        "endLine": 1362,
+        "endChar": 23
+      },
+      "revId": "cf1c2af3282fb2316b19637e90ac96ab83a72d06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f905d88a_ac55fe5d",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1369,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-07-16T13:22:08Z",
+      "side": 1,
+      "message": "This is almost exactly the same as `InstallMethodImpl` in `module-instantiate.cc`.",
+      "range": {
+        "startLine": 1369,
+        "startChar": 7,
+        "endLine": 1369,
+        "endChar": 20
+      },
+      "revId": "cf1c2af3282fb2316b19637e90ac96ab83a72d06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed1c9fec_bca6009d",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1394,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-07-16T13:22:08Z",
+      "side": 1,
+      "message": "This is almost exactly the same as `MakeConstructor` in `module-instantiate.cc`.",
+      "range": {
+        "startLine": 1394,
+        "startChar": 7,
+        "endLine": 1394,
+        "endChar": 25
+      },
+      "revId": "cf1c2af3282fb2316b19637e90ac96ab83a72d06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b56d1d18_9b189245",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2287,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-07-16T13:22:08Z",
+      "side": 1,
+      "message": "...but even there, attempting to optimize them will be the subject of future work :-)\n\n\"These\" is plural because there will likely be one or two more.",
+      "range": {
+        "startLine": 2287,
+        "startChar": 19,
+        "endLine": 2287,
+        "endChar": 44
+      },
+      "revId": "cf1c2af3282fb2316b19637e90ac96ab83a72d06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2f74db6_f0918786",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1752,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-07-16T13:22:08Z",
+      "side": 0,
+      "message": "With the new `ValueType` implementation, it is no longer necessary to check anything else before `has_index()`.",
+      "range": {
+        "startLine": 1752,
+        "startChar": 12,
+        "endLine": 1752,
+        "endChar": 33
+      },
+      "revId": "ebff29f7a9afe97a2b28c27415df9615dbccea38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d57f21ac_c38e9d1e",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1754,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-07-16T13:22:08Z",
+      "side": 0,
+      "message": "This is implied by (and no faster than) the canonical type id check below.",
+      "range": {
+        "startLine": 1754,
+        "startChar": 7,
+        "endLine": 1754,
+        "endChar": 33
+      },
+      "revId": "ebff29f7a9afe97a2b28c27415df9615dbccea38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f650190c_66c2a714",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 620,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-07-16T13:22:08Z",
+      "side": 0,
+      "message": "This has been done a while ago.",
+      "range": {
+        "startLine": 620,
+        "startChar": 11,
+        "endLine": 620,
+        "endChar": 26
+      },
+      "revId": "ebff29f7a9afe97a2b28c27415df9615dbccea38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "542e8fe7_7ce36849",
+        "filename": "src/wasm/wrappers.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-07-16T13:22:08Z",
+      "side": 0,
+      "message": "Drive-by cleanup (all changes in this file): we don\u0027t need that parameter any more.",
+      "range": {
+        "startLine": 336,
+        "startChar": 29,
+        "endLine": 336,
+        "endChar": 50
+      },
+      "revId": "ebff29f7a9afe97a2b28c27415df9615dbccea38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
