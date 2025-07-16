@@ -20,6 +20,7 @@
 #include "src/objects/js-generator-inl.h"
 #include "src/profiler/heap-profiler.h"
 #include "src/strings/string-builder-inl.h"
+#include "third_party/rapidhash-v8/secret.h"
 
 #if V8_ENABLE_WEBASSEMBLY
 #include "src/debug/debug-wasm-objects-inl.h"
@@ -925,8 +926,9 @@ uint32_t WasmScript::GetFunctionHash(int function_index) {
   base::Vector<const uint8_t> function_bytes =
       wire_bytes.GetFunctionBytes(&func);
   // TODO(herhut): Maybe also take module, name and signature into account.
-  return i::StringHasher::HashSequentialString(function_bytes.begin(),
-                                               function_bytes.length(), 0);
+  return i::StringHasher::HashSequentialString(
+      function_bytes.begin(), function_bytes.length(),
+      internal::HashSeed(RAPIDHASH_DEFAULT_SEED, RAPIDHASH_DEFAULT_SECRET));
 }
 
 Maybe<v8::MemorySpan<const uint8_t>> WasmScript::GetModuleBuildId() const {
