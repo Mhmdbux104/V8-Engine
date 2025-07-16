@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2d85084_386d4b13",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-07-16T22:25:35Z",
+      "side": 1,
+      "message": "Can you add some explanation/context to the commit message?",
+      "revId": "851b89e6fb8ec3484a0cc076e5f96de9671ecff7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
