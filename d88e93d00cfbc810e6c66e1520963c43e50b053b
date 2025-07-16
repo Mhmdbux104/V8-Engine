@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d3de337_22b14d34",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-07-16T11:57:37Z",
+      "side": 1,
+      "message": "Thanks for the review!",
+      "revId": "d88e93d00cfbc810e6c66e1520963c43e50b053b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "131c728b_542f6cca",
@@ -14,6 +31,30 @@
       "writtenOn": "2025-07-16T11:12:07Z",
       "side": 1,
       "message": "might be a bit noisy in the default v8 category? I guess you still have to enable the prints though.",
+      "range": {
+        "startLine": 7303,
+        "startChar": 23,
+        "endLine": 7303,
+        "endChar": 27
+      },
+      "revId": "d88e93d00cfbc810e6c66e1520963c43e50b053b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3c657a8_d4dc3b6e",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 7303,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-07-16T11:57:37Z",
+      "side": 1,
+      "message": "Yes, none of this is printed by default. It needs a command line argument like `--trace-incremental-marking`, etc. That\u0027s why I chose v8 here initially. If you prefer I could use `disabled-by-default.v8` as well though.",
+      "parentUuid": "131c728b_542f6cca",
       "range": {
         "startLine": 7303,
         "startChar": 23,
