@@ -33,6 +33,46 @@
       "message": "src/compiler LGTM",
       "revId": "0a1a9e68785defc43e3d78c57c343e87be1185cd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "936d1c12_c8e175ae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-07-16T13:40:26Z",
+      "side": 1,
+      "message": "LGTM with a question.",
+      "revId": "0a1a9e68785defc43e3d78c57c343e87be1185cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d52422e5_6fd249c1",
+        "filename": "test/cctest/wasm/test-run-wasm.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-07-16T13:40:26Z",
+      "side": 1,
+      "message": "This looks like the behavior you\u0027d expect anywhere; why is it behind `#ifdef ARM64`?",
+      "range": {
+        "startLine": 184,
+        "startChar": 4,
+        "endLine": 186,
+        "endChar": 15
+      },
+      "revId": "0a1a9e68785defc43e3d78c57c343e87be1185cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
