@@ -1841,25 +1841,32 @@ void Heap::CheckHeapLimitReached() {
   }
 }
 
-class IdleTaskOnContextDispose : public CancelableIdleTask {
+class TaskOnContextDispose : public CancelableTask {
  public:
   static void TryPostJob(Heap* heap) {
-    const auto runner = heap->GetForegroundTaskRunner();
-    if (runner->IdleTasksEnabled()) {
-      runner->PostIdleTask(
-          std::make_unique<IdleTaskOnContextDispose>(heap->isolate()));
+    const auto task_runner =
+        heap->GetForegroundTaskRunner(TaskPriority::kUserVisible);
+    const bool non_nestable_tasks_enabled =
+        task_runner->NonNestableTasksEnabled();
+    auto task = std::make_unique<TaskOnContextDispose>(
+        heap->isolate(), non_nestable_tasks_enabled
+                             ? StackState::kNoHeapPointers
+                             : StackState::kMayContainHeapPointers);
+
+    if (non_nestable_tasks_enabled) {
+      task_runner->PostNonNestableTask(std::move(task));
+    } else {
+      task_runner->PostTask(std::move(task));
     }
   }
 
-  explicit IdleTaskOnContextDispose(Isolate* isolate)
-      : CancelableIdleTask(isolate), isolate_(isolate) {}
+  explicit TaskOnContextDispose(Isolate* isolate, StackState stack_state)
+      : CancelableTask(isolate), isolate_(isolate), stack_state_(stack_state) {}
 
-  void RunInternal(double deadline_in_seconds) override {
-    auto* heap = isolate_->heap();
+  void RunInternal() override {
     const base::TimeDelta time_to_run = base::TimeTicks::Now() - creation_time_;
     // The provided delta uses embedder timestamps.
-    const base::TimeDelta idle_time = base::TimeDelta::FromMillisecondsD(
-        (deadline_in_seconds * 1000) - heap->MonotonicallyIncreasingTimeInMs());
+    const base::TimeDelta idle_time = base::TimeDelta::FromMilliseconds(5);
     const bool time_to_run_exceeded = time_to_run > kMaxTimeToRun;
     if (V8_UNLIKELY(v8_flags.trace_context_disposal)) {
       isolate_->PrintWithTimestamp(
@@ -1902,8 +1909,7 @@ class IdleTaskOnContextDispose : public CancelableIdleTask {
     const base::TimeDelta young_gen_estimate =
         base::TimeDelta::FromMillisecondsD(young_gen_bytes /
                                            *young_gen_gc_speed);
-    const bool run_young_gen_gc =
-        young_gen_estimate < idle_time && young_gen_bytes > kMinYounGenSize;
+    const bool run_young_gen_gc = young_gen_bytes > kMinYounGenSize;
     if (V8_UNLIKELY(v8_flags.trace_context_disposal)) {
       isolate_->PrintWithTimestamp(
           "[context-disposal/idle task] young generation size: %zuKB (min: "
@@ -1914,12 +1920,16 @@ class IdleTaskOnContextDispose : public CancelableIdleTask {
                            : ", not starting young gen GC");
     }
     if (run_young_gen_gc) {
+      EmbedderStackStateScope scope(
+          heap, EmbedderStackStateOrigin::kImplicitThroughTask, stack_state_);
+
       heap->CollectGarbage(NEW_SPACE,
                            GarbageCollectionReason::kIdleContextDisposal);
     }
   }
 
-  Isolate* isolate_;
+  Isolate* const isolate_;
+  StackState const stack_state_;
   const base::TimeTicks creation_time_ = base::TimeTicks::Now();
 };
 
@@ -1937,7 +1947,7 @@ int Heap::NotifyContextDisposed(bool has_dependent_context) {
   } else if (v8_flags.idle_gc_on_context_disposal &&
              !v8_flags.single_generation) {
     DCHECK_NOT_NULL(new_space());
-    IdleTaskOnContextDispose::TryPostJob(this);
+    TaskOnContextDispose::TryPostJob(this);
   }
   if (!isolate()->context().is_null()) {
     RemoveDirtyFinalizationRegistriesOnContext(isolate()->raw_native_context());
