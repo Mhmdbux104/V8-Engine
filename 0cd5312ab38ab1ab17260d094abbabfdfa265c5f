@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc983864_fa4a51e1",
+        "filename": "src/objects/js-date-time-format.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1016,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2025-07-16T23:40:00Z",
+      "side": 1,
+      "message": "I make this change because GetTzString return something like \"Pacific Standard Time\" in some cases. We can work on performance improvement later once we enable all the test so we won\u0027t optmize for common cases but taking short cut that break uncommon cases but those are in the test suit.",
+      "parentUuid": "07c7fbae_b41d7b02",
+      "revId": "0cd5312ab38ab1ab17260d094abbabfdfa265c5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5d2354f7_2eef0840",
@@ -66,6 +84,24 @@
       "writtenOn": "2025-07-16T15:47:22Z",
       "side": 1,
       "message": "suggestion: if you implement my suggestion to use MaybeDirectHandle for this parameter, then the parameter can just be `{}`, passed in inline.",
+      "revId": "0cd5312ab38ab1ab17260d094abbabfdfa265c5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a5106f0_d77e3abe",
+        "filename": "src/objects/js-date-time-format.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1471,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2025-07-16T23:40:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5d2354f7_2eef0840",
       "revId": "0cd5312ab38ab1ab17260d094abbabfdfa265c5f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -87,6 +123,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2bc75207_8dd43f0b",
+        "filename": "src/objects/js-date-time-format.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1513,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2025-07-16T23:40:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "afb9577b_08689a3e",
+      "revId": "0cd5312ab38ab1ab17260d094abbabfdfa265c5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "abb5f635_5acf3c4a",
@@ -100,6 +154,24 @@
       "writtenOn": "2025-07-16T15:48:47Z",
       "side": 1,
       "message": "issue: this code will need to be gated behind V8_TEMPORAL_SUPPORT.",
+      "revId": "0cd5312ab38ab1ab17260d094abbabfdfa265c5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "847f8bd3_497f15f6",
+        "filename": "src/objects/js-date-time-format.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1521,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2025-07-16T23:40:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "abb5f635_5acf3c4a",
       "revId": "0cd5312ab38ab1ab17260d094abbabfdfa265c5f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -121,6 +193,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d34e7d0e_b86f4b1e",
+        "filename": "src/objects/js-date-time-format.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1533,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2025-07-16T23:40:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "affde5f6_c734554f",
+      "revId": "0cd5312ab38ab1ab17260d094abbabfdfa265c5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "05aa39b9_eb0d65fd",
@@ -138,6 +228,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ebe139a_300d40e3",
+        "filename": "src/objects/js-date-time-format.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2114,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2025-07-16T23:40:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "05aa39b9_eb0d65fd",
+      "revId": "0cd5312ab38ab1ab17260d094abbabfdfa265c5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2aa249cb_570fe41a",
@@ -151,6 +259,24 @@
       "writtenOn": "2025-07-16T15:47:22Z",
       "side": 1,
       "message": "observation/question: it doesn\u0027t seem like the AdjustDateTimeStyleFormat steps (step 45) are being handled here yet, is that intentional? I *think* those were the ones @sffc@chromium.org was saying were tricky.\n\nIt\u0027s fine if you want to do them separately, I\u0027m just trying to understand how much of the spec is being implemented here. My understanding is that CreateDateTimeFormat has had a lot of changes since it was last implemented here.",
+      "revId": "0cd5312ab38ab1ab17260d094abbabfdfa265c5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5aec339_6f66d4fd",
+        "filename": "src/objects/js-date-time-format.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2302,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2025-07-16T23:40:00Z",
+      "side": 1,
+      "message": "This part we need to be super careful. I am not changing constructor for this. The reason is, the Temporal spec totaly ignore the unnecessary overhead would added to Intl.DateTimeFormat while it is not used with Temporal and require it to drmatically increase the memory usage even when it is not used for Temporal but just for the old fashion date. If I change the construtor like the spec mandate, it will drmatically increase the memory usage and latency when the Intl.DateTimeFormat is just used for the old fashion Date() . I want to carefully exam how to do that in lazy fashion (during the Format function) instead of in the constructor.",
+      "parentUuid": "2aa249cb_570fe41a",
       "revId": "0cd5312ab38ab1ab17260d094abbabfdfa265c5f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
