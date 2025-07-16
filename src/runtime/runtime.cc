@@ -8,6 +8,7 @@
 #include "src/execution/isolate.h"
 #include "src/runtime/runtime-utils.h"
 #include "src/strings/string-hasher-inl.h"
+#include "third_party/rapidhash-v8/secret.h"
 
 namespace v8 {
 namespace internal {
@@ -65,7 +66,8 @@ struct IntrinsicFunctionIdentifier {
 
   uint32_t Hash() {
     return StringHasher::HashSequentialString<uint8_t>(
-        data_, length_, v8::internal::kZeroHashSeed);
+        data_, length_,
+        HashSeed(RAPIDHASH_DEFAULT_SEED, RAPIDHASH_DEFAULT_SECRET));
   }
 
   const unsigned char* data_;

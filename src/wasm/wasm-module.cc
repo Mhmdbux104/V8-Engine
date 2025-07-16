@@ -22,6 +22,7 @@
 #include "src/wasm/wasm-objects-inl.h"
 #include "src/wasm/wasm-result.h"
 #include "src/wasm/wasm-subtyping.h"
+#include "third_party/rapidhash-v8/secret.h"
 
 namespace v8::internal::wasm {
 
@@ -848,7 +849,7 @@ int JumpTableOffset(const WasmModule* module, int func_index) {
 size_t GetWireBytesHash(base::Vector<const uint8_t> wire_bytes) {
   return StringHasher::HashSequentialString(
       reinterpret_cast<const char*>(wire_bytes.begin()), wire_bytes.length(),
-      kZeroHashSeed);
+      HashSeed(0, RAPIDHASH_DEFAULT_SECRET));
 }
 
 int NumFeedbackSlots(const WasmModule* module, int func_index) {
