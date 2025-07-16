@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5de82611_6c0e2bb8",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 14389,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2025-07-16T11:21:42Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "9475a467_9f102be9",
+      "range": {
+        "startLine": 14389,
+        "startChar": 31,
+        "endLine": 14389,
+        "endChar": 32
+      },
+      "revId": "c5a083ae76ca1ce4d23e96196bf812ffdc05c12a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ee36ccd6_d4f36f02",
@@ -197,6 +221,30 @@
       "side": 1,
       "message": "Lets use `kReadOnlyOrSharedEntryIsolateSentinel` then\n\nLets also add that we only free pages from the shared isolate in the global safepoint which is why this is safe: There\u0027s no other Isolate that can observe a stale value in a racy way here.",
       "parentUuid": "04ad5319_4e231978",
+      "range": {
+        "startLine": 182,
+        "startChar": 31,
+        "endLine": 182,
+        "endChar": 58
+      },
+      "revId": "c5a083ae76ca1ce4d23e96196bf812ffdc05c12a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "67633893_d4131587",
+        "filename": "src/init/isolate-group.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2025-07-16T11:21:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "54950f4f_afb355bb",
       "range": {
         "startLine": 182,
         "startChar": 31,

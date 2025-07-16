@@ -22,6 +22,30 @@
       },
       "revId": "7c00bd12c2b2f296c86cceb44053515dcf04417f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0bd91f13_bd5dd592",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 6480,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2025-07-16T11:21:42Z",
+      "side": 0,
+      "message": "There are still other callers. Since it\u0027s unrelated, let\u0027s do it in a separate CL.",
+      "parentUuid": "463cd135_839a8693",
+      "range": {
+        "startLine": 6480,
+        "startChar": 26,
+        "endLine": 6480,
+        "endChar": 38
+      },
+      "revId": "7c00bd12c2b2f296c86cceb44053515dcf04417f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
