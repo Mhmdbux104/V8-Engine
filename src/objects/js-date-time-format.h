@@ -48,7 +48,9 @@ class JSDateTimeFormat
   CreateDateTimeFormat(Isolate* isolate, DirectHandle<Map> map,
                        DirectHandle<Object> locales,
                        DirectHandle<Object> options, RequiredOption required,
-                       DefaultsOption defaults, const char* service);
+                       DefaultsOption defaults,
+                       DirectHandle<String> toLocaleStringTimeZone,
+                       const char* service);
 
   V8_WARN_UNUSED_RESULT static MaybeDirectHandle<JSObject> ResolvedOptions(
       Isolate* isolate, DirectHandle<JSDateTimeFormat> date_time_format);
@@ -95,7 +97,14 @@ class JSDateTimeFormat
   V8_WARN_UNUSED_RESULT static MaybeDirectHandle<String> TemporalToLocaleString(
       Isolate* isolate, DirectHandle<JSReceiver> temporal,
       DirectHandle<Object> locales, DirectHandle<Object> options,
+      RequiredOption required, DefaultsOption defaults,
       const char* method_name);
+  V8_WARN_UNUSED_RESULT static MaybeDirectHandle<String>
+  TemporalZonedDateTimeToLocaleString(Isolate* isolate,
+                                      DirectHandle<JSTemporalZonedDateTime> zdt,
+                                      DirectHandle<Object> locales,
+                                      DirectHandle<Object> options,
+                                      const char* method_name);
 
   V8_EXPORT_PRIVATE static const std::set<std::string>& GetAvailableLocales();
 
