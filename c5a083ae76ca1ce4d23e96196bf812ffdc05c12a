@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "81a4ac38_498b904c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-07-16T10:51:09Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "c5a083ae76ca1ce4d23e96196bf812ffdc05c12a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a858e997_cad4c4c9",
@@ -156,6 +173,30 @@
       "side": 1,
       "message": "It\u0027s used for both shared and RO pages.\n\nRegardless, I used \"shared\" to convey that the entry may be accessed from all isolates.",
       "parentUuid": "fb49524d_1c0bed38",
+      "range": {
+        "startLine": 182,
+        "startChar": 31,
+        "endLine": 182,
+        "endChar": 58
+      },
+      "revId": "c5a083ae76ca1ce4d23e96196bf812ffdc05c12a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54950f4f_afb355bb",
+        "filename": "src/init/isolate-group.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-07-16T10:51:09Z",
+      "side": 1,
+      "message": "Lets use `kReadOnlyOrSharedEntryIsolateSentinel` then\n\nLets also add that we only free pages from the shared isolate in the global safepoint which is why this is safe: There\u0027s no other Isolate that can observe a stale value in a racy way here.",
+      "parentUuid": "04ad5319_4e231978",
       "range": {
         "startLine": 182,
         "startChar": 31,
