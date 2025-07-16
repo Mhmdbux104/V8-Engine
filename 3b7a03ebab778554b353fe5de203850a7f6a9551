@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d8a0185_913b41f8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3542690
+      },
+      "writtenOn": "2025-07-16T11:24:16Z",
+      "side": 1,
+      "message": "what if rd and rs are the same register ?\nbetter to not emit anything then",
+      "revId": "3b7a03ebab778554b353fe5de203850a7f6a9551",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
