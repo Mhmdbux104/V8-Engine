@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "56949a52_1132878c",
+        "filename": "src/objects/js-date-time-format.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1016,
+      "author": {
+        "id": 1526357
+      },
+      "writtenOn": "2025-07-16T20:58:02Z",
+      "side": 1,
+      "message": "Talked with Frank: GetTzString was buggy and was operating on display names; GetTimeZone is better. We can later clean up GetTimeZone to work with std::strings if needed.",
+      "parentUuid": "07c7fbae_b41d7b02",
+      "revId": "0cd5312ab38ab1ab17260d094abbabfdfa265c5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5d2354f7_2eef0840",
