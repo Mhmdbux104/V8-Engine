@@ -4,6 +4,8 @@
 
 #include "src/interpreter/bytecode-generator.h"
 
+#include <cstddef>
+#include <cstdio>
 #include <map>
 #include <optional>
 #include <unordered_map>
@@ -2270,12 +2272,145 @@ void BytecodeGenerator::VisitDeclarations(Declaration::List* declarations) {
   }
 }
 
+static bool ConsecutiveAssign(Statement* stmt, ZoneObject* var,
+                              std::vector<Property*>& properties) {
+  // The expression Statement is an assignment
+  // =========================================
+  Property* out_prop = nullptr;
+  if (stmt->node_type() != AstNode::kExpressionStatement) return false;
+
+  Expression* expr = static_cast<ExpressionStatement*>(stmt)->expression();
+  if (!expr || expr->node_type() != AstNode::kAssignment) return false;
+
+  Assignment* assign = expr->AsAssignment();
+  AstNode* target = assign->target();
+  if (!target) return false;
+  if (assign->op() != Token::kAssign) return false;
+
+  // The target is a property
+  // ========================
+  if (!target->IsProperty()) return false;
+  Property* prop = nullptr;
+  prop = target->AsProperty();
+
+  if (!prop->key()->IsLiteral()) return false;
+
+  out_prop = prop;
+
+  // The target Object is the "prototype" property
+  // =============================================
+  if (!prop->obj()->IsProperty()) return false;
+  prop = prop->obj()->AsProperty();
+
+  if (!prop->key()->IsLiteral()) return false;
+  size_t sz = prop->key()->AsLiteral()->AsRawString()->byte_length();
+  const unsigned char* str =
+      prop->key()->AsLiteral()->AsRawString()->raw_data();
+  if (memcmp(str, "prototype", sz) != 0) return false;
+
+  // Immediately on the left of "prototype" should be the leftmost object
+  // ====================================================================
+  if (!prop->obj()->IsVariableProxy()) return false;
+  if (var != prop->obj()->AsVariableProxy()->var()) return false;
+
+  properties.push_back(out_prop);
+  return true;
+}
+
+bool IsPrototypeAssignment(Statement* stmt, ZoneObject** var,
+                           std::vector<Property*>& properties) {
+  // The expression Statement is an assignment
+  // ========================================
+  Property* out_prop = nullptr;
+
+  if (stmt->node_type() != AstNode::kExpressionStatement) return false;
+
+  Expression* expr = static_cast<ExpressionStatement*>(stmt)->expression();
+  if (!expr || expr->node_type() != AstNode::kAssignment) return false;
+
+  Assignment* assign = expr->AsAssignment();
+  AstNode* target = assign->target();
+  if (!target) return false;
+  if (assign->op() != Token::kAssign) return false;
+
+  // The target is a property
+  // ========================
+  if (!target->IsProperty()) return false;
+  Property* prop = nullptr;
+  prop = target->AsProperty();
+
+  if (!prop->key()->IsLiteral() ||
+      prop->key()->AsLiteral()->type() != Literal::kString)
+    return false;
+
+  out_prop = prop;
+
+  // The target Object is the "prototype" property
+  // =============================================
+  if (!prop->obj()->IsProperty()) return false;
+  prop = prop->obj()->AsProperty();
+
+  if (!prop->key()->IsLiteral() ||
+      prop->key()->AsLiteral()->type() != Literal::kString)
+    return false;
+  size_t byte_len = prop->key()->AsLiteral()->AsRawString()->byte_length();
+  size_t sz = sizeof("prototype");
+
+  if (byte_len != sz - 1) return false;
+
+  const unsigned char* str =
+      prop->key()->AsLiteral()->AsRawString()->raw_data();
+
+  if (memcmp(str, "prototype", byte_len) != 0) return false;
+
+  // Immediately on the left of "prototype" should be the leftmost object
+  // ====================================================================
+  if (!prop->obj()->IsVariableProxy()) return false;
+
+  // Success
+  *var = prop->obj()->AsVariableProxy()->var();
+  properties.push_back(
+      out_prop);  // This will be reused as part of an ObjectLitteral
+
+  return true;
+}
+
 void BytecodeGenerator::VisitStatements(
     const ZonePtrList<Statement>* statements, int start) {
+  // size_t counter = 0;
   for (int i = start; i < statements->length(); i++) {
+    Statement* stmt = statements->at(i);
+    ZoneObject* var;
+    int j = i;
+    std::vector<Property*> properties;
+    if (IsPrototypeAssignment(statements->at(j), &var, properties)) {
+      ++j;
+      while (j < statements->length() &&
+             ConsecutiveAssign(statements->at(j), var, properties)) {
+        ++j;
+      }
+      if (j - i > 1) {
+        DCHECK((size_t)(j - i) == properties.size());
+        // ---> VisitObjectLiteral
+        // ---> CallIntrinsec for merge
+
+        // Expression* expr =
+        // static_cast<ExpressionStatement*>(stmt)->expression(); size_t entry;
+        // uint8_t flags = CreateObjectLiteralFlags::Encode(
+        //     expr->builder()->ComputeFlags(),
+        //     expr->builder()->IsFastCloningSupported());
+        // Register literal = register_allocator()->NewRegister();
+        // entry = builder()->AllocateDeferredConstantPoolEntry();
+        // object_literals_.push_back(std::make_pair(expr->builder(), entry));
+        // BuildCreateObjectLiteral(literal, flags, entry);
+        std::cout << "consec: " << statements->at(i)->position() << ": "
+                  << j - i << std::endl;
+        // i = j; // the outer loop should now ignore these statements
+      }
+    }
+
     // Allocate an outer register allocations scope for the statement.
     RegisterAllocationScope allocation_scope(this);
-    Statement* stmt = statements->at(i);
     Visit(stmt);
     if (builder()->RemainderOfBlockIsDead()) break;
   }
@@ -5578,6 +5713,9 @@ void BytecodeGenerator::BuildAssignment(
       break;
     }
     case NAMED_PROPERTY: {
+      // lhs_data.name()->Print();
+      // // std::cout << lhs_data.object().code() << std::endl;
+      // std::cout << lhs_data.object().index() << std::endl << std::endl;
       BuildSetNamedProperty(lhs_data.object_expr(), lhs_data.object(),
                             lhs_data.name());
       break;
