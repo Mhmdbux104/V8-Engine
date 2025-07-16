@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1868c07_e83028c2",
+        "filename": "test/fuzzer/inspector-fuzzer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 647,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-07-16T14:53:08Z",
+      "side": 1,
+      "message": "I\u0027m wondering whether the marked lines should be a macro and then this would be\n```suggestion\nLLVM_FUZZER_INITIALIZE(int* argc, char*** argv) {\n```\n@clemensb@chromium.org: What\u0027s your feeling?",
+      "range": {
+        "startLine": 640,
+        "startChar": 0,
+        "endLine": 647,
+        "endChar": 20
+      },
+      "revId": "fc152c4dcdbbb5ee4f56dda124acf431dffb3fb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb080a47_d1917db0",
+        "filename": "test/fuzzer/wasm/deopt.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 414,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-07-16T14:53:08Z",
+      "side": 1,
+      "message": "This one will also end up emitting shared_everything, so you\u0027ll need the flags here as well.",
+      "revId": "fc152c4dcdbbb5ee4f56dda124acf431dffb3fb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
