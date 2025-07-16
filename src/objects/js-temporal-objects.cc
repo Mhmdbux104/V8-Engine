@@ -4035,6 +4035,23 @@ MaybeDirectHandle<String> JSTemporalDuration::ToLocaleString(
                                            std::move(temporal::kToStringAuto));
 }
 
+temporal::DurationRecord JSTemporalDuration::ToRecord() {
+  auto rust = this->duration()->raw();
+  return temporal::DurationRecord{
+      .years = static_cast<double>(rust->years()),
+      .months = static_cast<double>(rust->months()),
+      .weeks = static_cast<double>(rust->weeks()),
+      .time_duration = {
+          .days = static_cast<double>(rust->days()),
+          .hours = static_cast<double>(rust->hours()),
+          .minutes = static_cast<double>(rust->minutes()),
+          .seconds = static_cast<double>(rust->seconds()),
+          .milliseconds = static_cast<double>(rust->milliseconds()),
+          .microseconds = static_cast<double>(rust->microseconds()),
+          .nanoseconds = static_cast<double>(rust->nanoseconds()),
+      }};
+}
+
 MaybeDirectHandle<JSTemporalPlainDate> JSTemporalPlainDate::Constructor(
     Isolate* isolate, DirectHandle<JSFunction> target,
     DirectHandle<HeapObject> new_target, DirectHandle<Object> iso_year_obj,

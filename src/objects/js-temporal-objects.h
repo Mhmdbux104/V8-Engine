@@ -7,6 +7,7 @@
 
 #include "src/execution/isolate.h"
 #include "src/heap/factory.h"
+#include "src/objects/js-temporal-helpers.h"
 #include "src/objects/managed.h"
 #include "src/objects/objects.h"
 #include "temporal_rs/Instant.d.hpp"
@@ -142,6 +143,8 @@ class JSTemporalDuration
   V8_WARN_UNUSED_RESULT static MaybeDirectHandle<JSTemporalDuration> With(
       Isolate* isolate, DirectHandle<JSTemporalDuration> duration,
       DirectHandle<Object> temporal_duration_like);
+
+  temporal::DurationRecord ToRecord();
 
   DECL_PRINTER(JSTemporalDuration)
 
@@ -899,6 +902,10 @@ BuiltinTimeZoneGetPlainDateTimeFor(Isolate* isolate,
 V8_WARN_UNUSED_RESULT MaybeDirectHandle<Object> InvokeCalendarMethod(
     Isolate* isolate, DirectHandle<JSReceiver> calendar,
     DirectHandle<String> name, DirectHandle<JSReceiver> temporal_like);
+
+// Used in DurationFormat
+V8_WARN_UNUSED_RESULT MaybeDirectHandle<JSTemporalDuration> ToTemporalDuration(
+    Isolate* isolate, DirectHandle<Object> item, const char* method_name);
 
 }  // namespace temporal
 }  // namespace internal
