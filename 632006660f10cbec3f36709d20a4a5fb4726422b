@@ -34,6 +34,24 @@
       "parentUuid": "d293cea2_36d4a93a",
       "revId": "632006660f10cbec3f36709d20a4a5fb4726422b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46e7d199_e7b46606",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-07-16T14:32:34Z",
+      "side": 1,
+      "message": "A regression test in the `test/mjsunit/sandbox` folder. Like here: https://crrev.com/c/6701150",
+      "parentUuid": "53173be0_440ce9e0",
+      "revId": "632006660f10cbec3f36709d20a4a5fb4726422b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
