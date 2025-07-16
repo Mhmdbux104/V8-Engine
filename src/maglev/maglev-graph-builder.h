@@ -219,6 +219,8 @@ class MaglevGraphBuilder {
 
   uint32_t NewObjectId() { return graph_->NewObjectId(); }
 
+  bool enable_pretenuring() const { return is_turbolev(); }
+
   bool is_turbolev() const { return is_turbolev_; }
 
   bool is_non_eager_inlining_enabled() const {

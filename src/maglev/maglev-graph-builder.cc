@@ -4812,7 +4812,7 @@ ReduceResult MaglevGraphBuilder::BuildStoreTaggedField(
   } else {
     // Detect stores that would create old-to-new references and pretenure the
     // value.
-    if (v8_flags.maglev_pretenure_store_values) {
+    if (enable_pretenuring() && v8_flags.maglev_pretenure_store_values) {
       if (auto alloc = object->TryCast<InlinedAllocation>()) {
         if (alloc->allocation_block()->allocation_type() ==
             AllocationType::kOld) {
@@ -11949,8 +11949,10 @@ MaybeReduceResult MaglevGraphBuilder::TryReduceConstructArrayConstructor(
 
   if (maybe_allocation_site) {
     can_inline_call = maybe_allocation_site->CanInlineCall();
-    allocation_type =
-        broker()->dependencies()->DependOnPretenureMode(*maybe_allocation_site);
+    if (enable_pretenuring()) {
+      allocation_type = broker()->dependencies()->DependOnPretenureMode(
+          *maybe_allocation_site);
+    }
     broker()->dependencies()->DependOnElementsKind(*maybe_allocation_site);
   } else {
     can_inline_call = CanSpeculateCall();
@@ -13345,6 +13347,8 @@ VirtualObject* MaglevGraphBuilder::CreateJSStringIterator(compiler::MapRef map,
 
 InlinedAllocation* MaglevGraphBuilder::ExtendOrReallocateCurrentAllocationBlock(
     AllocationType allocation_type, VirtualObject* vobject) {
+  DCHECK_IMPLIES(!enable_pretenuring() || is_turbolev(),
+                 allocation_type == AllocationType::kYoung);
   DCHECK_LE(vobject->size(), kMaxRegularHeapObjectSize);
   if (!current_allocation_block_ || v8_flags.maglev_allocation_folding == 0 ||
       current_allocation_block_->allocation_type() != allocation_type ||
@@ -13689,8 +13693,10 @@ MaybeReduceResult MaglevGraphBuilder::TryBuildFastCreateObjectOrArrayLiteral(
     const compiler::LiteralFeedback& feedback) {
   compiler::AllocationSiteRef site = feedback.value();
   if (!site.boilerplate(broker()).has_value()) return {};
-  AllocationType allocation_type =
-      broker()->dependencies()->DependOnPretenureMode(site);
+  AllocationType allocation_type = AllocationType::kYoung;
+  if (enable_pretenuring()) {
+    allocation_type = broker()->dependencies()->DependOnPretenureMode(site);
+  }
 
   // First try to extract out the shape and values of the boilerplate, bailing
   // out on complex boilerplates.
