@@ -2383,10 +2383,6 @@ size_t MaglevGraphBuilder::StringLengthStaticLowerBound(ValueNode* string,
 
 MaybeReduceResult MaglevGraphBuilder::TryBuildNewConsString(
     ValueNode* left, ValueNode* right, AllocationType allocation_type) {
-  // This optimization is also done by Turboshaft.
-  if (is_turbolev()) {
-    return ReduceResult::Fail();
-  }
   if (!v8_flags.maglev_cons_string_elision) {
     return ReduceResult::Fail();
   }

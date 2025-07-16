@@ -2789,7 +2789,8 @@ class GraphBuildingNodeProcessor {
   }
   maglev::ProcessResult Process(maglev::ConsStringMap* node,
                                 const maglev::ProcessingState& state) {
-    UNREACHABLE();
+    SetMap(node, __ ConsStringMap(Map(node->lhs()), Map(node->rhs())));
+    return maglev::ProcessResult::kContinue;
   }
   maglev::ProcessResult Process(maglev::StringEqual* node,
                                 const maglev::ProcessingState& state) {
