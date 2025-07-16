@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db5f6f5b_b4a5fd73",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-07-16T13:19:48Z",
+      "side": 1,
+      "message": "PTAL",
+      "revId": "f79228e4016234f0e31a7f1d726c914233a67f5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09707be7_ba513c32",
+        "filename": "src/compiler/turboshaft/machine-optimization-reducer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 605,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-07-16T13:19:48Z",
+      "side": 1,
+      "message": "FYI: I uploaded a follow-up CL to use this pattern everywhere (checking the result instead of checking the input): https://crrev.com/c/6760395",
+      "revId": "f79228e4016234f0e31a7f1d726c914233a67f5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
