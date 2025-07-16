@@ -34,6 +34,24 @@
       "parentUuid": "a2d85084_386d4b13",
       "revId": "851b89e6fb8ec3484a0cc076e5f96de9671ecff7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20c4adf1_1eba3231",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-07-16T22:34:10Z",
+      "side": 1,
+      "message": "Yeah, I missed the comment. That was clear indeed.",
+      "parentUuid": "bd503f36_7d51512a",
+      "revId": "851b89e6fb8ec3484a0cc076e5f96de9671ecff7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
