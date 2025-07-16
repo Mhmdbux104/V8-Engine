@@ -1585,6 +1585,16 @@ class InputLocation : public ValueLocation {
 class Input : public InputLocation {
  public:
   explicit Input(ValueNode* node) : node_(node) {}
+  Input(const Input&) V8_NOEXCEPT = default;
+  Input& operator=(const Input&) V8_NOEXCEPT = default;
+  Input(Input&& other) V8_NOEXCEPT {
+    DCHECK_NULL(node_);
+    node_ = other.node_;
+#ifdef DEBUG
+    other.node_ = nullptr;
+#endif  // DEBUG
+  }
+
   ValueNode* node() const { return node_; }
   void set_node(ValueNode* node) { node_ = node; }
   void clear();
@@ -2409,8 +2419,8 @@ class NodeBase : public ZoneObject {
 
   auto options() const { return std::tuple{}; }
 
-  void ClearUnstableNodeAspects(KnownNodeAspects&);
-  void ClearElementsProperties(KnownNodeAspects&);
+  void ClearUnstableNodeAspects(bool is_tracing_enabled, KnownNodeAspects&);
+  void ClearElementsProperties(bool is_tracing_enabled, KnownNodeAspects&);
 
   void set_owner(BasicBlock* block) { owner_or_temporaries_ = block; }
 
@@ -2876,6 +2886,7 @@ class ValueNode : public Node {
     return NodeTypeIs(GetStaticType(broker), type);
   }
 
+  inline void RecordUseReprHintIfPhi(UseRepresentationSet repr);
   inline void RecordUseReprHintIfPhi(UseRepresentation repr);
 
   void InitializeRegisterData() {
@@ -3003,7 +3014,7 @@ inline void NodeBase::initialize_input_null(int index) {
 
 inline void NodeBase::set_input(int index, ValueNode* node) {
   DCHECK_NOT_NULL(node);
-  DCHECK_EQ(input(index).node(), nullptr);
+  DCHECK_NULL(input(index).node());
   node->add_use();
   new (&input(index)) Input(node);
 }
@@ -7586,7 +7597,8 @@ class CheckMapsWithMigration
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
   void PrintParams(std::ostream&) const;
 
-  void ClearUnstableNodeAspects(KnownNodeAspects& known_node_aspects);
+  void ClearUnstableNodeAspects(bool is_tracing_enabled,
+                                KnownNodeAspects& known_node_aspects);
 
  private:
   using CheckTypeBitField = NextBitField<CheckType, 1>;
@@ -7618,7 +7630,8 @@ class MigrateMapIfNeeded : public FixedInputValueNodeT<2, MigrateMapIfNeeded> {
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
   void PrintParams(std::ostream&) const {}
 
-  void ClearUnstableNodeAspects(KnownNodeAspects& known_node_aspects);
+  void ClearUnstableNodeAspects(bool is_tracing_enabled,
+                                KnownNodeAspects& known_node_aspects);
 };
 
 class CheckCacheIndicesNotCleared
@@ -9358,7 +9371,7 @@ class StoreMap : public FixedInputNodeT<1, StoreMap> {
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
   void PrintParams(std::ostream&) const;
 
-  void ClearUnstableNodeAspects(KnownNodeAspects&);
+  void ClearUnstableNodeAspects(bool is_tracing_enabled, KnownNodeAspects&);
 
  private:
   using KindField = NextBitField<Kind, 3>;
@@ -10120,10 +10133,6 @@ class Phi : public ValueNodeT<Phi> {
 
   BasicBlock* predecessor_at(int i);
 
-  void RecordUseReprHint(UseRepresentation repr) {
-    RecordUseReprHint(UseRepresentationSet{repr});
-  }
-
   void RecordUseReprHint(UseRepresentationSet repr_mask);
 
   UseRepresentationSet get_uses_repr_hints() { return uses_repr_hint_; }
@@ -10225,8 +10234,12 @@ class Phi : public ValueNodeT<Phi> {
 };
 
 void ValueNode::RecordUseReprHintIfPhi(UseRepresentation repr) {
+  RecordUseReprHintIfPhi(UseRepresentationSet{repr});
+}
+
+void ValueNode::RecordUseReprHintIfPhi(UseRepresentationSet repr_mask) {
   if (Phi* phi = TryCast<Phi>()) {
-    phi->RecordUseReprHint(repr);
+    phi->RecordUseReprHint(repr_mask);
   }
 }
 

@@ -204,12 +204,6 @@ class MaglevGraphBuilder {
            v8_flags.maglev_licm;
   }
 
-  bool TopLevelFunctionPassMaglevPrintFilter();
-
-  void RecordUseReprHint(Phi* phi, UseRepresentationSet reprs);
-  void RecordUseReprHint(Phi* phi, UseRepresentation repr);
-  void RecordUseReprHintIfPhi(ValueNode* node, UseRepresentation repr);
-
   SourcePosition GetCurrentSourcePosition() const;
 
   BasicBlock* current_block() const;
@@ -275,6 +269,10 @@ class MaglevGraphBuilder {
     } else {
       return v8_flags.max_maglev_inline_depth;
     }
+  }
+
+  bool is_tracing_enabled() const {
+    return compilation_unit_->info()->is_tracing_enabled();
   }
 
   KnownNodeAspects& known_node_aspects() {
@@ -1148,9 +1146,6 @@ class MaglevGraphBuilder {
       std::pair<interpreter::Register, interpreter::Register> result);
 
   ValueNode* BuildSmiUntag(ValueNode* node);
-  ValueNode* BuildNumberOrOddballToFloat64(
-      ValueNode* node, NodeType allowed_input_type,
-      TaggedToFloat64ConversionType conversion_type);
 
   ReduceResult BuildCheckSmi(ValueNode* object, bool elidable = true);
   ReduceResult BuildCheckNumber(ValueNode* object);
@@ -1300,9 +1295,9 @@ class MaglevGraphBuilder {
   ValueNode* BuildLoadJSFunctionFeedbackCell(ValueNode* closure);
   ValueNode* BuildLoadJSFunctionContext(ValueNode* closure);
 
-  ReduceResult TryBuildCheckInt32Condition(
-      ValueNode* lhs, ValueNode* rhs, AssertCondition condition,
-      DeoptimizeReason reason, bool allow_unconditional_deopt = true);
+  ReduceResult TryBuildCheckInt32Condition(ValueNode* lhs, ValueNode* rhs,
+                                           AssertCondition condition,
+                                           DeoptimizeReason reason);
 
   MaybeReduceResult TryBuildPropertyLoad(
       ValueNode* receiver, ValueNode* lookup_start_object,
@@ -1568,7 +1563,7 @@ class MaglevGraphBuilder {
 
   ValueNode* BuildUnwrapStringWrapper(ValueNode* input);
   ReduceResult BuildStringConcat(ValueNode* left, ValueNode* right);
-  ValueNode* BuildNewConsStringMap(ValueNode* left, ValueNode* right);
+  ReduceResult BuildNewConsStringMap(ValueNode* left, ValueNode* right);
   size_t StringLengthStaticLowerBound(ValueNode* string, int max_depth = 2);
   MaybeReduceResult TryBuildNewConsString(
       ValueNode* left, ValueNode* right,
@@ -1990,6 +1985,9 @@ class MaglevGraphBuilder {
 
   ZoneUnorderedMap<KnownNodeAspects::LoadedContextSlotsKey, Node*>
       unobserved_context_slot_stores_;
+
+  // When set, inline only small functions.
+  bool only_inline_small_ = false;
 };
 
 template <bool is_possible_map_change>
@@ -2027,7 +2025,7 @@ void MaglevGraphBuilder::MarkPossibleSideEffect(NodeT* node) {
   // once we finish the inlined function.
 
   if constexpr (IsElementsArrayWrite(Node::opcode_of<NodeT>)) {
-    node->ClearElementsProperties(known_node_aspects());
+    node->ClearElementsProperties(is_tracing_enabled(), known_node_aspects());
     if (is_loop_effect_tracking()) {
       loop_effects_->keys_cleared.insert(
           KnownNodeAspects::LoadedPropertyMapKey::Elements());
@@ -2038,7 +2036,7 @@ void MaglevGraphBuilder::MarkPossibleSideEffect(NodeT* node) {
     // relevant side effect on these is writes to objects which invalidate
     // loaded properties and context slots, and we invalidate these already as
     // part of emitting the store.
-    node->ClearUnstableNodeAspects(known_node_aspects());
+    node->ClearUnstableNodeAspects(is_tracing_enabled(), known_node_aspects());
     if (is_loop_effect_tracking()) {
       loop_effects_->unstable_aspects_cleared = true;
     }

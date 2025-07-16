@@ -180,8 +180,8 @@ Heap::Heap()
       safepoint_(std::make_unique<IsolateSafepoint>(this)),
       external_string_table_(this),
       allocation_type_for_in_place_internalizable_strings_(
-          isolate()->OwnsStringTables() ? AllocationType::kOld
-                                        : AllocationType::kSharedOld),
+          v8_flags.shared_string_table ? AllocationType::kSharedOld
+                                       : AllocationType::kOld),
       marking_state_(isolate_),
       non_atomic_marking_state_(isolate_),
       pretenuring_handler_(this) {
@@ -2630,6 +2630,15 @@ Heap::LimitsCompuatationResult Heap::ComputeNewAllocationLimits(Heap* heap) {
           new_space_capacity, mode);
 
   return {new_old_generation_allocation_limit, new_global_allocation_limit};
+}
+
+void Heap::ComputeAndSetNewAllocationLimits() {
+  if (using_initial_limit()) return;
+
+  const auto new_limits = ComputeNewAllocationLimits(this);
+  SetOldGenerationAndGlobalAllocationLimit(
+      new_limits.old_generation_allocation_limit,
+      new_limits.global_allocation_limit);
 }
 
 void Heap::RecomputeLimits(GarbageCollector collector, base::TimeTicks time) {
@@ -7591,12 +7600,7 @@ void Heap::EnsureSweepingCompleted(SweepingForcedFinalizationMode mode) {
       !tracer()->IsSweepingInProgress());
 
   if (v8_flags.external_memory_accounted_in_global_limit) {
-    if (!using_initial_limit()) {
-      auto new_limits = ComputeNewAllocationLimits(this);
-      SetOldGenerationAndGlobalAllocationLimit(
-          new_limits.old_generation_allocation_limit,
-          new_limits.global_allocation_limit);
-    }
+    ComputeAndSetNewAllocationLimits();
   }
 }
 
@@ -7625,6 +7629,18 @@ void Heap::EnsureYoungSweepingCompleted() {
   paged_new_space()->paged_space()->RefillFreeList();
 
   tracer()->NotifyYoungSweepingCompletedAndStopCycleIfFinished();
+}
+
+void Heap::NotifyBackgrounded() {
+  // TODO(b/430536195): Integrate this properly with MemoryReducer if we decide
+  // to launch.
+  ActivateMemoryReducerIfNeeded();
+  if (v8_flags.gc_on_background_notification) {
+    ComputeAndSetNewAllocationLimits();
+    StartIncrementalMarkingIfAllocationLimitIsReached(
+        main_thread_local_heap(), GCFlagsForIncrementalMarking(),
+        kGCCallbackScheduleIdleGarbageCollection);
+  }
 }
 
 void Heap::NotifyLoadingStarted() {

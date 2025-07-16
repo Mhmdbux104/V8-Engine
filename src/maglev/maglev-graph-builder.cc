@@ -81,9 +81,10 @@
 #include "src/objects/intl-objects.h"
 #endif
 
-#define TRACE(...)                            \
-  if (v8_flags.trace_maglev_graph_building) { \
-    std::cout << __VA_ARGS__ << std::endl;    \
+#define TRACE(...)                                        \
+  if (V8_UNLIKELY(v8_flags.trace_maglev_graph_building && \
+                  is_tracing_enabled())) {                \
+    std::cout << __VA_ARGS__ << std::endl;                \
   }
 
 #define FAIL(...)                                                         \
@@ -1092,11 +1093,9 @@ MaglevGraphBuilder::MaglevGraphBuilder(LocalIsolate* local_isolate,
 
     iterator_.AdvanceTo(entrypoint_);
 
-    if (v8_flags.trace_maglev_graph_building) {
-      std::cout << "- Non-standard entrypoint @" << entrypoint_
-                << " by OSR from @" << compilation_unit_->osr_offset().ToInt()
-                << std::endl;
-    }
+    TRACE("- Non-standard entrypoint @"
+          << entrypoint_ << " by OSR from @"
+          << compilation_unit_->osr_offset().ToInt());
   }
   CHECK_IMPLIES(!compilation_unit_->is_osr(), entrypoint_ == 0);
 
@@ -1211,9 +1210,7 @@ void MaglevGraphBuilder::BuildMergeStates() {
     }
     const compiler::BytecodeLivenessState* liveness = GetInLivenessFor(offset);
     DCHECK_NULL(merge_states_[offset]);
-    if (v8_flags.trace_maglev_graph_building) {
-      std::cout << "- Creating loop merge state at @" << offset << std::endl;
-    }
+    TRACE("- Creating loop merge state at @" << offset);
     merge_states_[offset] = MergePointInterpreterFrameState::NewForLoop(
         current_interpreter_frame_, graph_, *compilation_unit_, offset,
         predecessor_count(offset), liveness, &loop_info);
@@ -1229,11 +1226,9 @@ void MaglevGraphBuilder::BuildMergeStates() {
           GetInLivenessFor(offset);
       DCHECK_EQ(predecessor_count(offset), 0);
       DCHECK_NULL(merge_states_[offset]);
-      if (v8_flags.trace_maglev_graph_building) {
-        std::cout << "- Creating exception merge state at @" << offset
-                  << (was_used ? "" : " (never used)") << ", context register r"
-                  << context_reg.index() << std::endl;
-      }
+      TRACE("- Creating exception merge state at @"
+            << offset << (was_used ? "" : " (never used)")
+            << ", context register r" << context_reg.index());
       merge_states_[offset] = MergePointInterpreterFrameState::NewForCatchBlock(
           *compilation_unit_, liveness, offset, was_used, context_reg, graph_);
     }
@@ -1565,7 +1560,7 @@ InterpretedDeoptFrame MaglevGraphBuilder::GetDeoptFrameForEntryStackCheck() {
 ReduceResult MaglevGraphBuilder::GetSmiValue(
     ValueNode* value, UseReprHintRecording record_use_repr_hint) {
   if (V8_LIKELY(record_use_repr_hint == UseReprHintRecording::kRecord)) {
-    RecordUseReprHintIfPhi(value, UseRepresentation::kTagged);
+    value->RecordUseReprHintIfPhi(UseRepresentation::kTagged);
   }
 
   NodeInfo* node_info = GetOrCreateInfoFor(value);
@@ -1662,7 +1657,7 @@ ReduceResult MaglevGraphBuilder::GetInternalizedString(
 ValueNode* MaglevGraphBuilder::GetTruncatedInt32ForToNumber(
     ValueNode* value, NodeType allowed_input_type,
     TaggedToFloat64ConversionType conversion_type) {
-  RecordUseReprHintIfPhi(value, UseRepresentation::kTruncatedInt32);
+  value->RecordUseReprHintIfPhi(UseRepresentation::kTruncatedInt32);
 
   ValueRepresentation representation =
       value->properties().value_representation();
@@ -1873,7 +1868,7 @@ ValueNode* MaglevGraphBuilder::GetHoleyFloat64(
 ValueNode* MaglevGraphBuilder::GetHoleyFloat64ForToNumber(
     ValueNode* value, NodeType allowed_input_type,
     TaggedToFloat64ConversionType conversion_type) {
-  RecordUseReprHintIfPhi(value, UseRepresentation::kHoleyFloat64);
+  value->RecordUseReprHintIfPhi(UseRepresentation::kHoleyFloat64);
   ValueRepresentation representation =
       value->properties().value_representation();
   // Ignore the hint for
@@ -2252,8 +2247,8 @@ ReduceResult MaglevGraphBuilder::VisitUnaryOperation() {
   return BuildGenericUnaryOperationNode<kOperation>();
 }
 
-ValueNode* MaglevGraphBuilder::BuildNewConsStringMap(ValueNode* left,
-                                                     ValueNode* right) {
+ReduceResult MaglevGraphBuilder::BuildNewConsStringMap(ValueNode* left,
+                                                       ValueNode* right) {
   struct Result {
     bool static_map;
     bool is_two_byte;
@@ -2412,7 +2407,7 @@ MaybeReduceResult MaglevGraphBuilder::TryBuildNewConsString(
   ValueNode* left_length = BuildLoadStringLength(left);
   ValueNode* right_length = BuildLoadStringLength(right);
 
-  auto BuildConsString = [&]() {
+  auto BuildConsString = [&]() -> ReduceResult {
     ValueNode* new_length;
     MaybeReduceResult folded =
         reducer_.TryFoldInt32BinaryOperation<Operation::kAdd>(left_length,
@@ -2424,16 +2419,13 @@ MaybeReduceResult MaglevGraphBuilder::TryBuildNewConsString(
           AddNewNode<Int32AddWithOverflow>({left_length, right_length});
     }
 
-    // TODO(olivf): Add unconditional deopt support to the Select builder
-    // instead of disabling unconditional deopt it here.
-    MaybeReduceResult too_long = TryBuildCheckInt32Condition(
+    RETURN_IF_ABORT(TryBuildCheckInt32Condition(
         new_length, GetInt32Constant(String::kMaxLength),
         AssertCondition::kUnsignedLessThanEqual,
-        DeoptimizeReason::kStringTooLarge,
-        /* allow_unconditional_deopt */ false);
-    CHECK(!too_long.IsDoneWithAbort());
+        DeoptimizeReason::kStringTooLarge));
 
-    ValueNode* new_map = BuildNewConsStringMap(left, right);
+    ValueNode* new_map;
+    GET_VALUE_OR_ABORT(new_map, BuildNewConsStringMap(left, right));
     VirtualObject* cons_string =
         CreateConsString(new_map, new_length, left, right);
     ValueNode* allocation =
@@ -2442,7 +2434,7 @@ MaybeReduceResult MaglevGraphBuilder::TryBuildNewConsString(
     return allocation;
   };
 
-  return Select(
+  return SelectReduction(
       [&](BranchBuilder& builder) {
         if (left_min_length > 0) return BranchResult::kAlwaysFalse;
         return BuildBranchIfInt32Compare(builder, Operation::kEqual,
@@ -2450,7 +2442,7 @@ MaybeReduceResult MaglevGraphBuilder::TryBuildNewConsString(
       },
       [&] { return right; },
       [&] {
-        return Select(
+        return SelectReduction(
             [&](BranchBuilder& builder) {
               if (right_min_length > 0) return BranchResult::kAlwaysFalse;
               return BuildBranchIfInt32Compare(builder, Operation::kEqual,
@@ -3162,11 +3154,9 @@ ValueNode* MaglevGraphBuilder::LoadAndCacheContextSlot(
           ? known_node_aspects().loaded_context_slots[{context, offset}]
           : known_node_aspects().loaded_context_constants[{context, offset}];
   if (cached_value) {
-    if (v8_flags.trace_maglev_graph_building) {
-      std::cout << "  * Reusing cached context slot " << PrintNodeLabel(context)
-                << "[" << offset << "]: " << PrintNode(cached_value)
-                << std::endl;
-    }
+    TRACE("  * Reusing cached context slot "
+          << PrintNodeLabel(context) << "[" << offset
+          << "]: " << PrintNode(cached_value));
     return cached_value;
   }
   if (slot_mutability == kMutable &&
@@ -3300,10 +3290,9 @@ ReduceResult MaglevGraphBuilder::StoreAndCacheContextSlot(
                                           StoreTaggedMode::kDefault, &store));
   }
 
-  if (v8_flags.trace_maglev_graph_building) {
-    std::cout << "  * Recording context slot store " << PrintNodeLabel(context)
-              << "[" << offset << "]: " << PrintNode(value) << std::endl;
-  }
+  TRACE("  * Recording context slot store " << PrintNodeLabel(context) << "["
+                                            << offset
+                                            << "]: " << PrintNode(value));
   KnownNodeAspects::LoadedContextSlots& loaded_context_slots =
       known_node_aspects().loaded_context_slots;
   if (!loaded_context_slots.empty()) {
@@ -3319,12 +3308,9 @@ ReduceResult MaglevGraphBuilder::StoreAndCacheContextSlot(
           std::get<ValueNode*>(cache.first) != context) {
         if (ContextMayAlias(std::get<ValueNode*>(cache.first), scope_info) &&
             cache.second != value) {
-          if (v8_flags.trace_maglev_graph_building) {
-            std::cout << "  * Clearing probably aliasing value "
-                      << PrintNodeLabel(std::get<ValueNode*>(cache.first))
-                      << "[" << offset << "]: " << PrintNode(value)
-                      << std::endl;
-          }
+          TRACE("  * Clearing probably aliasing value "
+                << PrintNodeLabel(std::get<ValueNode*>(cache.first)) << "["
+                << offset << "]: " << PrintNode(value));
           cache.second = nullptr;
           if (is_loop_effect_tracking()) {
             loop_effects_->context_slot_written.insert(cache.first);
@@ -4613,7 +4599,7 @@ bool MaglevGraphBuilder::CanElideWriteBarrier(ValueNode* object,
                                               ValueNode* value) {
   if (value->Is<RootConstant>() || value->Is<ConsStringMap>()) return true;
   if (!IsEmptyNodeType(GetType(value)) && CheckType(value, NodeType::kSmi)) {
-    RecordUseReprHintIfPhi(value, UseRepresentation::kTagged);
+    value->RecordUseReprHintIfPhi(UseRepresentation::kTagged);
     return true;
   }
 
@@ -5634,7 +5620,7 @@ MaybeReduceResult MaglevGraphBuilder::TryBuildNamedAccess(
 }
 
 ReduceResult MaglevGraphBuilder::GetInt32ElementIndex(ValueNode* object) {
-  RecordUseReprHintIfPhi(object, UseRepresentation::kInt32);
+  object->RecordUseReprHintIfPhi(UseRepresentation::kInt32);
 
   switch (object->properties().value_representation()) {
     case ValueRepresentation::kIntPtr:
@@ -5851,7 +5837,7 @@ bool CompareUint32(uint32_t lhs, uint32_t rhs, Operation operation) {
 
 ReduceResult MaglevGraphBuilder::TryBuildCheckInt32Condition(
     ValueNode* lhs, ValueNode* rhs, AssertCondition condition,
-    DeoptimizeReason reason, bool allow_unconditional_deopt) {
+    DeoptimizeReason reason) {
   auto lhs_const = TryGetInt32Constant(lhs);
   if (lhs_const) {
     auto rhs_const = TryGetInt32Constant(rhs);
@@ -5859,9 +5845,7 @@ ReduceResult MaglevGraphBuilder::TryBuildCheckInt32Condition(
       if (CheckConditionIn32(lhs_const.value(), rhs_const.value(), condition)) {
         return ReduceResult::Done();
       }
-      if (allow_unconditional_deopt) {
-        return EmitUnconditionalDeopt(reason);
-      }
+      return EmitUnconditionalDeopt(reason);
     }
   }
   AddNewNode<CheckInt32Condition>({lhs, rhs}, condition, reason);
@@ -5874,11 +5858,9 @@ ValueNode* MaglevGraphBuilder::BuildLoadElements(ValueNode* object) {
                             KnownNodeAspects::LoadedPropertyMapKey::Elements());
   if (known_elements.IsDone()) {
     DCHECK(known_elements.IsDoneWithValue());
-    if (v8_flags.trace_maglev_graph_building) {
-      std::cout << "  * Reusing non-constant [Elements] "
-                << PrintNodeLabel(known_elements.value()) << ": "
-                << PrintNode(known_elements.value()) << std::endl;
-    }
+    TRACE("  * Reusing non-constant [Elements] "
+          << PrintNodeLabel(known_elements.value()) << ": "
+          << PrintNode(known_elements.value()));
     return known_elements.value();
   }
 
@@ -6195,11 +6177,11 @@ ReduceResult MaglevGraphBuilder::ConvertForStoring(ValueNode* value,
   if (IsDoubleElementsKind(kind)) {
 #ifdef V8_ENABLE_EXPERIMENTAL_UNDEFINED_DOUBLE
     if (kind == ElementsKind::HOLEY_DOUBLE_ELEMENTS) {
-        RecordUseReprHintIfPhi(value, UseRepresentation::kHoleyFloat64);
-        const bool convert_hole_to_undefined = true;
-        return GetHoleyFloat64(
-            value, TaggedToFloat64ConversionType::kNumberOrUndefined,
-            convert_hole_to_undefined);
+      value->RecordUseReprHintIfPhi(UseRepresentation::kHoleyFloat64);
+      const bool convert_hole_to_undefined = true;
+      return GetHoleyFloat64(value,
+                             TaggedToFloat64ConversionType::kNumberOrUndefined,
+                             convert_hole_to_undefined);
     }
 #endif  // V8_ENABLE_EXPERIMENTAL_UNDEFINED_DOUBLE
     // Make sure we do not store signalling NaNs into double arrays.
@@ -6849,10 +6831,6 @@ MaglevGraphBuilder::FindContinuationForPolymorphicPropertyLoad() {
     return {};
   }
 
-  if (!is_turbolev()) {
-    return {};
-  }
-
   if (iterator_.current_bytecode() !=
       interpreter::Bytecode::kGetNamedProperty) {
     return {};
@@ -6916,6 +6894,7 @@ MaglevGraphBuilder::FindContinuationForPolymorphicPropertyLoad() {
 
 ReduceResult MaglevGraphBuilder::BuildContinuationForPolymorphicPropertyLoad(
     const ContinuationOffsets& continuation) {
+  ScopedModification<bool> only_inline_small_scope(&only_inline_small_, true);
   while (iterator_.current_offset() < continuation.last_continuation) {
     iterator_.Advance();
     if (VisitSingleBytecode().IsDoneWithAbort()) {
@@ -6956,7 +6935,8 @@ void MaglevGraphBuilder::RecordKnownProperty(
     // change and therefore can't be clobbered.
     // TODO(leszeks): Do some light aliasing analysis here, e.g. checking
     // whether there's an intersection of known maps.
-    if (v8_flags.trace_maglev_graph_building) {
+    if (V8_UNLIKELY(v8_flags.trace_maglev_graph_building &&
+                    is_tracing_enabled())) {
       std::cout << "  * Removing all non-constant cached ";
       switch (key.type()) {
         case KnownNodeAspects::LoadedPropertyMapKey::kName:
@@ -6977,7 +6957,8 @@ void MaglevGraphBuilder::RecordKnownProperty(
     props_for_key.clear();
   }
 
-  if (v8_flags.trace_maglev_graph_building) {
+  if (V8_UNLIKELY(v8_flags.trace_maglev_graph_building &&
+                  is_tracing_enabled())) {
     std::cout << "  * Recording " << (is_const ? "constant" : "non-constant")
               << " known property " << PrintNodeLabel(lookup_start_object)
               << ": " << PrintNode(lookup_start_object) << " [";
@@ -7017,10 +6998,10 @@ MaybeReduceResult MaglevGraphBuilder::TryReuseKnownPropertyLoad(
   if (MaybeReduceResult result = TryFindLoadedProperty(
           known_node_aspects().loaded_properties, lookup_start_object, name);
       result.IsDone()) {
-    if (v8_flags.trace_maglev_graph_building && result.IsDoneWithValue()) {
-      std::cout << "  * Reusing non-constant loaded property "
-                << PrintNodeLabel(result.value()) << ": "
-                << PrintNode(result.value()) << std::endl;
+    if (result.IsDoneWithValue()) {
+      TRACE("  * Reusing non-constant loaded property "
+            << PrintNodeLabel(result.value()) << ": "
+            << PrintNode(result.value()));
     }
     return result;
   }
@@ -7028,10 +7009,10 @@ MaybeReduceResult MaglevGraphBuilder::TryReuseKnownPropertyLoad(
           TryFindLoadedProperty(known_node_aspects().loaded_constant_properties,
                                 lookup_start_object, name);
       result.IsDone()) {
-    if (v8_flags.trace_maglev_graph_building && result.IsDoneWithValue()) {
-      std::cout << "  * Reusing constant loaded property "
-                << PrintNodeLabel(result.value()) << ": "
-                << PrintNode(result.value()) << std::endl;
+    if (result.IsDoneWithValue()) {
+      TRACE("  * Reusing constant loaded property "
+            << PrintNodeLabel(result.value()) << ": "
+            << PrintNode(result.value()));
     }
     return result;
   }
@@ -7054,10 +7035,10 @@ ValueNode* MaglevGraphBuilder::BuildLoadStringLength(ValueNode* string) {
           known_node_aspects().loaded_constant_properties, string,
           KnownNodeAspects::LoadedPropertyMapKey::StringLength());
       result.IsDone()) {
-    if (v8_flags.trace_maglev_graph_building && result.IsDoneWithValue()) {
-      std::cout << "  * Reusing constant [String length]"
-                << PrintNodeLabel(result.value()) << ": "
-                << PrintNode(result.value()) << std::endl;
+    if (result.IsDoneWithValue()) {
+      TRACE("  * Reusing constant [String length]"
+            << PrintNodeLabel(result.value()) << ": "
+            << PrintNode(result.value()));
     }
     return result.value();
   }
@@ -7916,19 +7897,17 @@ ReduceResult MaglevGraphBuilder::BuildInlineFunction(
   compiler::BytecodeArrayRef bytecode = compilation_unit_->bytecode();
   compiler::FeedbackVectorRef feedback = compilation_unit_->feedback();
 
-  if (v8_flags.maglev_print_inlined &&
-      TopLevelFunctionPassMaglevPrintFilter() &&
-      (v8_flags.print_maglev_code || v8_flags.print_maglev_graph ||
-       v8_flags.print_maglev_graphs ||
-       v8_flags.trace_maglev_inlining_verbose)) {
-    std::cout << "== Inlining " << Brief(*shared.object()) << std::endl;
-    BytecodeArray::Disassemble(bytecode.object(), std::cout);
-    if (v8_flags.maglev_print_feedback) {
-      i::Print(*feedback.object(), std::cout);
+  if (is_tracing_enabled()) {
+    if (v8_flags.maglev_print_inlined && v8_flags.maglev_print_bytecode) {
+      std::cout << "== Inlining " << Brief(*shared.object()) << std::endl;
+      BytecodeArray::Disassemble(bytecode.object(), std::cout);
+      if (v8_flags.maglev_print_feedback) {
+        i::Print(*feedback.object(), std::cout);
+      }
+    } else if (v8_flags.trace_maglev_graph_building ||
+               v8_flags.trace_maglev_inlining) {
+      std::cout << "== Inlining " << shared.object() << std::endl;
     }
-  } else if (v8_flags.trace_maglev_graph_building ||
-             v8_flags.trace_maglev_inlining) {
-    std::cout << "== Inlining " << shared.object() << std::endl;
   }
 
   graph()->inlined_functions().push_back(
@@ -7989,10 +7968,7 @@ ReduceResult MaglevGraphBuilder::BuildInlineFunction(
     // no control flow that reaches the end of the inlined function, either
     // because of infinite loops or deopts
     if (merge_states_[inline_exit_offset()] == nullptr) {
-      if (v8_flags.trace_maglev_graph_building) {
-        std::cout << "== Finished inlining (abort) " << shared.object()
-                  << std::endl;
-      }
+      TRACE("== Finished inlining (abort) " << shared.object());
       return ReduceResult::DoneWithAbort();
     }
 
@@ -8000,19 +7976,17 @@ ReduceResult MaglevGraphBuilder::BuildInlineFunction(
     StartNewBlock(inline_exit_offset(), /*predecessor*/ nullptr);
   }
 
-  if (v8_flags.trace_maglev_graph_building) {
-    std::cout << "== Finished inlining " << shared.object() << std::endl;
-  }
+  TRACE("== Finished inlining " << shared.object());
 
   // Pull the returned accumulator value out of the inlined function's final
   // merged return state.
   return current_interpreter_frame_.accumulator();
 }
 
-#define TRACE_INLINING(...)                       \
-  do {                                            \
-    if (v8_flags.trace_maglev_inlining)           \
-      StdoutStream{} << __VA_ARGS__ << std::endl; \
+#define TRACE_INLINING(...)                                                  \
+  do {                                                                       \
+    if (V8_UNLIKELY(v8_flags.trace_maglev_inlining && is_tracing_enabled())) \
+      StdoutStream{} << __VA_ARGS__ << std::endl;                            \
   } while (false)
 
 #define TRACE_CANNOT_INLINE(...) \
@@ -8020,6 +7994,13 @@ ReduceResult MaglevGraphBuilder::BuildInlineFunction(
 
 bool MaglevGraphBuilder::CanInlineCall(compiler::SharedFunctionInfoRef shared,
                                        float call_frequency) {
+  if (static_cast<int>(graph()->inlined_functions().size()) >=
+      SourcePosition::MaxInliningId()) {
+    compilation_unit_->info()->set_could_not_inline_all_candidates();
+    TRACE_CANNOT_INLINE("maximum inlining ids");
+    return false;
+  }
+
   if (graph()->total_inlined_bytecode_size() >
       max_inlined_bytecode_size_cumulative()) {
     compilation_unit_->info()->set_could_not_inline_all_candidates();
@@ -8066,13 +8047,6 @@ bool MaglevGraphBuilder::CanInlineCall(compiler::SharedFunctionInfoRef shared,
     return false;
   }
   return true;
-}
-
-bool MaglevGraphBuilder::TopLevelFunctionPassMaglevPrintFilter() {
-  return compilation_unit_->GetTopLevelCompilationUnit()
-      ->shared_function_info()
-      .object()
-      ->PassesFilter(v8_flags.maglev_print_filter);
 }
 
 bool MaglevGraphBuilder::ShouldEagerInlineCall(
@@ -8136,6 +8110,10 @@ MaybeReduceResult MaglevGraphBuilder::TryBuildInlineCall(
   if (ShouldEagerInlineCall(shared, args)) {
     return BuildEagerInlineCall(context, function, new_target, shared,
                                 feedback_cell, args, call_frequency);
+  }
+
+  if (!is_turbolev() && only_inline_small_) {
+    return {};
   }
 
   // Should we inline call?
@@ -8321,53 +8299,32 @@ MaybeReduceResult MaglevGraphBuilder::TryReduceArrayForEach(
   if (!receiver) return {};
 
   if (args.count() < 1) {
-    if (v8_flags.trace_maglev_graph_building) {
-      std::cout << "  ! Failed to reduce Array.prototype.forEach - not enough "
-                   "arguments"
-                << std::endl;
-    }
-    return {};
+    FAIL(" to reduce Array.prototype.forEach - not enough arguments");
   }
 
   auto possible_maps = known_node_aspects().TryGetPossibleMaps(receiver);
   if (!possible_maps) {
-    if (v8_flags.trace_maglev_graph_building) {
-      std::cout << "  ! Failed to reduce Array.prototype.forEach - receiver "
-                   "map is unknown"
-                << std::endl;
-    }
-    return {};
+    FAIL(" to reduce Array.prototype.forEach - receiver map is unknown");
   }
 
   ElementsKind elements_kind;
   if (!CanInlineArrayIteratingBuiltin(broker(), *possible_maps,
                                       &elements_kind)) {
-    if (v8_flags.trace_maglev_graph_building) {
-      std::cout << "  ! Failed to reduce Array.prototype.forEach - doesn't "
-                   "support fast array iteration or incompatible maps"
-                << std::endl;
-    }
-    return {};
+    FAIL(
+        " to reduce Array.prototype.forEach - doesn't support fast array "
+        "iteration or incompatible maps");
   }
 
   // TODO(leszeks): May only be needed for holey elements kinds.
   if (!broker()->dependencies()->DependOnNoElementsProtector()) {
-    if (v8_flags.trace_maglev_graph_building) {
-      std::cout << "  ! Failed to reduce Array.prototype.forEach - invalidated "
-                   "no elements protector"
-                << std::endl;
-    }
-    return {};
+    FAIL(
+        " to reduce Array.prototype.forEach - invalidated no elements "
+        "protector");
   }
 
   ValueNode* callback = args[0];
   if (!callback->is_tagged()) {
-    if (v8_flags.trace_maglev_graph_building) {
-      std::cout << "  ! Failed to reduce Array.prototype.forEach - callback is "
-                   "untagged value"
-                << std::endl;
-    }
-    return {};
+    FAIL(" to reduce Array.prototype.forEach - callback is untagged value")
   }
 
   auto get_lazy_deopt_scope =
@@ -8407,12 +8364,9 @@ MaybeReduceResult MaglevGraphBuilder::TryReduceArrayMap(
   }
 
   if (!broker()->dependencies()->DependOnArraySpeciesProtector()) {
-    if (v8_flags.trace_maglev_graph_building) {
-      std::cout << "  ! Failed to reduce Array.prototype.map - invalidated "
-                   "array species protector"
-                << std::endl;
-    }
-    return {};
+    FAIL(
+        "  to reduce Array.prototype.map - invalidated array species "
+        "protector");
   }
 
   compiler::NativeContextRef native_context = broker()->target_native_context();
@@ -8510,49 +8464,30 @@ MaybeReduceResult MaglevGraphBuilder::TryReduceArrayIteratingBuiltin(
   if (!receiver) return {};
 
   if (args.count() < 1) {
-    if (v8_flags.trace_maglev_graph_building) {
-      std::cout << "  ! Failed to reduce " << name << " - not enough arguments"
-                << std::endl;
-    }
-    return {};
+    FAIL(" to reduce " << name << " - not enough arguments");
   }
 
   auto possible_maps = known_node_aspects().TryGetPossibleMaps(receiver);
   if (!possible_maps) {
-    if (v8_flags.trace_maglev_graph_building) {
-      std::cout << "  ! Failed to reduce " << name
-                << " - receiver map is unknown" << std::endl;
-    }
-    return {};
+    FAIL(" to reduce " << name << " - receiver map is unknown");
   }
 
   ElementsKind elements_kind;
   if (!CanInlineArrayIteratingBuiltin(broker(), *possible_maps,
                                       &elements_kind)) {
-    if (v8_flags.trace_maglev_graph_building) {
-      std::cout << "  ! Failed to reduce " << name
-                << " - doesn't support fast array iteration or incompatible"
-                << " maps" << std::endl;
-    }
-    return {};
+    FAIL(" to reduce "
+         << name << " - doesn't support fast array iteration or incompatible"
+         << " maps");
   }
 
   // TODO(leszeks): May only be needed for holey elements kinds.
   if (!broker()->dependencies()->DependOnNoElementsProtector()) {
-    if (v8_flags.trace_maglev_graph_building) {
-      std::cout << "  ! Failed to reduce " << name
-                << " - invalidated no elements protector" << std::endl;
-    }
-    return {};
+    FAIL(" to reduce " << name << " - invalidated no elements protector");
   }
 
   ValueNode* callback = args[0];
   if (!callback->is_tagged()) {
-    if (v8_flags.trace_maglev_graph_building) {
-      std::cout << "  ! Failed to reduce " << name
-                << " - callback is untagged value" << std::endl;
-    }
-    return {};
+    FAIL(" to reduce " << name << " - callback is untagged value");
   }
 
   ValueNode* this_arg =
@@ -9497,11 +9432,7 @@ MaybeReduceResult MaglevGraphBuilder::TryReduceDatePrototypeGetField(
   if (!CanSpeculateCall()) return {};
 
   if (args.receiver_mode() == ConvertReceiverMode::kNullOrUndefined) {
-    if (v8_flags.trace_maglev_graph_building) {
-      std::cout << "  ! Failed to reduce Date.prototype.GetXXX - no receiver"
-                << std::endl;
-    }
-    return {};
+    FAIL(" to reduce Date.prototype.GetXXX - no receiver");
   }
 
   ValueNode* receiver = GetValueOrUndefined(args.receiver());
@@ -9510,12 +9441,7 @@ MaybeReduceResult MaglevGraphBuilder::TryReduceDatePrototypeGetField(
   auto possible_receiver_maps =
       known_node_aspects().TryGetPossibleMaps(receiver);
   if (!possible_receiver_maps) {
-    if (v8_flags.trace_maglev_graph_building) {
-      std::cout
-          << "  ! Failed to reduce Date.prototype.GetXXX - unknown receiver map"
-          << std::endl;
-    }
-    return {};
+    FAIL(" to reduce Date.prototype.GetXXX - unknown receiver map");
   }
 
   // If the set of possible maps is empty, then there's no possible map for this
@@ -9529,23 +9455,15 @@ MaybeReduceResult MaglevGraphBuilder::TryReduceDatePrototypeGetField(
   }
 
   if (!AllOfInstanceTypesAre(*possible_receiver_maps, JS_DATE_TYPE)) {
-    if (v8_flags.trace_maglev_graph_building) {
-      std::cout
-          << "  ! Failed to reduce Date.prototype.GetXXX - wrong receiver maps "
-          << std::endl;
-    }
-    return {};
+    FAIL(" to reduce Date.prototype.GetXXX - wrong receiver maps ");
   }
 
   if (!broker()
            ->dependencies()
            ->DependOnNoDateTimeConfigurationChangeProtector()) {
-    if (v8_flags.trace_maglev_graph_building) {
-      std::cout << "  ! Failed to reduce Date.prototype.GetXXX - "
-                   "NoDateTimeConfigurationChangeProtector invalidated"
-                << std::endl;
-    }
-    return {};
+    FAIL(
+        " to reduce Date.prototype.GetXXX - "
+        "NoDateTimeConfigurationChangeProtector invalidated");
   }
 
   int field_offset = JSDate::kYearOffset + field_index * kTaggedSize;
@@ -9716,19 +9634,10 @@ MaybeReduceResult MaglevGraphBuilder::TryReduceMapPrototypeGet(
   }
 
   if (args.receiver_mode() == ConvertReceiverMode::kNullOrUndefined) {
-    if (v8_flags.trace_maglev_graph_building) {
-      std::cout << "  ! Failed to reduce Map.prototype.Get - no receiver"
-                << std::endl;
-    }
-    return {};
+    FAIL(" to reduce Map.prototype.Get - no receiver");
   }
   if (args.count() != 1) {
-    if (v8_flags.trace_maglev_graph_building) {
-      std::cout << "  ! Failed to reduce Map.prototype.Get - invalid "
-                   "argument count"
-                << std::endl;
-    }
-    return {};
+    FAIL(" to reduce Map.prototype.Get - invalid argument count");
   }
 
   ValueNode* receiver = GetValueOrUndefined(args.receiver());
@@ -9737,12 +9646,7 @@ MaybeReduceResult MaglevGraphBuilder::TryReduceMapPrototypeGet(
   // If the map set is not found, then we don't know anything about the map of
   // the receiver, so bail.
   if (!possible_receiver_maps) {
-    if (v8_flags.trace_maglev_graph_building) {
-      std::cout
-          << "  ! Failed to reduce Map.prototype.Get - unknown receiver map"
-          << std::endl;
-    }
-    return {};
+    FAIL(" to reduce Map.prototype.Get - unknown receiver map");
   }
 
   // If the set of possible maps is empty, then there's no possible map for this
@@ -9756,12 +9660,7 @@ MaybeReduceResult MaglevGraphBuilder::TryReduceMapPrototypeGet(
   }
 
   if (!AllOfInstanceTypesAre(*possible_receiver_maps, JS_MAP_TYPE)) {
-    if (v8_flags.trace_maglev_graph_building) {
-      std::cout
-          << "  ! Failed to reduce Map.prototype.Get - wrong receiver maps "
-          << std::endl;
-    }
-    return {};
+    FAIL(" to reduce Map.prototype.Get - wrong receiver maps");
   }
 
   ValueNode* key = args[0];
@@ -9791,22 +9690,13 @@ MaybeReduceResult MaglevGraphBuilder::TryReduceSetPrototypeHas(
   if (!receiver) return {};
 
   if (args.count() != 1) {
-    if (v8_flags.trace_maglev_graph_building) {
-      std::cout << "  ! Failed to reduce Set.prototype.has - invalid "
-                   "argument count"
-                << std::endl;
-    }
-    return {};
+    FAIL(" to reduce Set.prototype.has - invalid argument count");
   }
 
   auto possible_receiver_maps =
       known_node_aspects().TryGetPossibleMaps(receiver);
   if (!possible_receiver_maps) {
-    if (v8_flags.trace_maglev_graph_building) {
-      std::cout << "  ! Failed to reduce Set.prototype.has"
-                << " - receiver map is unknown" << std::endl;
-    }
-    return {};
+    FAIL(" to reduce Set.prototype.has - receiver map is unknown");
   }
 
   // If the set of possible maps is empty, then there's no possible map for this
@@ -9820,12 +9710,7 @@ MaybeReduceResult MaglevGraphBuilder::TryReduceSetPrototypeHas(
   }
 
   if (!AllOfInstanceTypesAre(*possible_receiver_maps, JS_SET_TYPE)) {
-    if (v8_flags.trace_maglev_graph_building) {
-      std::cout
-          << "  ! Failed to reduce Set.prototype.has - wrong receiver maps "
-          << std::endl;
-    }
-    return {};
+    FAIL(" to reduce Set.prototype.has - wrong receiver maps");
   }
 
   ValueNode* key = args[0];
@@ -9839,21 +9724,12 @@ MaybeReduceResult MaglevGraphBuilder::TryReduceArrayPrototypePush(
   if (!CanSpeculateCall()) return {};
   // We can't reduce Function#call when there is no receiver function.
   if (args.receiver_mode() == ConvertReceiverMode::kNullOrUndefined) {
-    if (v8_flags.trace_maglev_graph_building) {
-      std::cout << "  ! Failed to reduce Array.prototype.push - no receiver"
-                << std::endl;
-    }
-    return {};
+    FAIL(" to reduce Array.prototype.push - no receiver");
   }
 
   // TODO(pthier): Support multiple arguments.
   if (args.count() != 1) {
-    if (v8_flags.trace_maglev_graph_building) {
-      std::cout << "  ! Failed to reduce Array.prototype.push - invalid "
-                   "argument count"
-                << std::endl;
-    }
-    return {};
+    FAIL("  to reduce Array.prototype.push - invalid argument count");
   }
   ValueNode* receiver = GetValueOrUndefined(args.receiver());
 
@@ -9861,12 +9737,7 @@ MaybeReduceResult MaglevGraphBuilder::TryReduceArrayPrototypePush(
   // If the map set is not found, then we don't know anything about the map of
   // the receiver, so bail.
   if (!possible_maps) {
-    if (v8_flags.trace_maglev_graph_building) {
-      std::cout
-          << "  ! Failed to reduce Array.prototype.push - unknown receiver map"
-          << std::endl;
-    }
-    return {};
+    FAIL(" to reduce Array.prototype.push - unknown receiver map");
   }
 
   // If the set of possible maps is empty, then there's no possible map for this
@@ -9880,12 +9751,7 @@ MaybeReduceResult MaglevGraphBuilder::TryReduceArrayPrototypePush(
   }
 
   if (!broker()->dependencies()->DependOnNoElementsProtector()) {
-    if (v8_flags.trace_maglev_graph_building) {
-      std::cout << "  ! Failed to reduce Array.prototype.push - "
-                   "NoElementsProtector invalidated"
-                << std::endl;
-    }
-    return {};
+    FAIL(" to reduce Array.prototype.push - NoElementsProtector invalidated");
   }
 
   // Check that inlining resizing array builtins is supported and group maps
@@ -9910,12 +9776,7 @@ MaybeReduceResult MaglevGraphBuilder::TryReduceArrayPrototypePush(
   if (!CanInlineArrayResizingBuiltin(broker(), *possible_maps, map_kinds,
                                      elements_kind_to_index, &unique_kind_count,
                                      false)) {
-    if (v8_flags.trace_maglev_graph_building) {
-      std::cout << "  ! Failed to reduce Array.prototype.push - Map doesn't "
-                   "support fast resizing"
-                << std::endl;
-    }
-    return {};
+    FAIL(" to reduce Array.prototype.push - Map doesn't support fast resizing");
   }
 
   MaglevSubGraphBuilder sub_graph(this, 0);
@@ -9976,11 +9837,7 @@ MaybeReduceResult MaglevGraphBuilder::TryReduceArrayPrototypePop(
   if (!CanSpeculateCall()) return {};
   // We can't reduce Function#call when there is no receiver function.
   if (args.receiver_mode() == ConvertReceiverMode::kNullOrUndefined) {
-    if (v8_flags.trace_maglev_graph_building) {
-      std::cout << "  ! Failed to reduce Array.prototype.pop - no receiver"
-                << std::endl;
-    }
-    return {};
+    FAIL(" to reduce Array.prototype.pop - no receiver");
   }
 
   ValueNode* receiver = GetValueOrUndefined(args.receiver());
@@ -9989,12 +9846,7 @@ MaybeReduceResult MaglevGraphBuilder::TryReduceArrayPrototypePop(
   // If the map set is not found, then we don't know anything about the map of
   // the receiver, so bail.
   if (!possible_maps) {
-    if (v8_flags.trace_maglev_graph_building) {
-      std::cout
-          << "  ! Failed to reduce Array.prototype.pop - unknown receiver map"
-          << std::endl;
-    }
-    return {};
+    FAIL(" to reduce Array.prototype.pop - unknown receiver map");
   }
 
   // If the set of possible maps is empty, then there's no possible map for this
@@ -10008,12 +9860,7 @@ MaybeReduceResult MaglevGraphBuilder::TryReduceArrayPrototypePop(
   }
 
   if (!broker()->dependencies()->DependOnNoElementsProtector()) {
-    if (v8_flags.trace_maglev_graph_building) {
-      std::cout << "  ! Failed to reduce Array.prototype.pop - "
-                   "NoElementsProtector invalidated"
-                << std::endl;
-    }
-    return {};
+    FAIL(" to reduce Array.prototype.pop - NoElementsProtector invalidated");
   }
 
   constexpr int max_kind_count = 4;
@@ -10053,12 +9900,7 @@ MaybeReduceResult MaglevGraphBuilder::TryReduceArrayPrototypePop(
   if (!CanInlineArrayResizingBuiltin(broker(), *possible_maps, map_kinds,
                                      elements_kind_to_index, &unique_kind_count,
                                      true)) {
-    if (v8_flags.trace_maglev_graph_building) {
-      std::cout << "  ! Failed to reduce Array.prototype.pop - Map doesn't "
-                   "support fast resizing"
-                << std::endl;
-    }
-    return {};
+    FAIL(" to reduce Array.prototype.pop - Map doesn't support fast resizing");
   }
 
   MaglevSubGraphBuilder sub_graph(this, 2);
@@ -10562,10 +10404,7 @@ MaybeReduceResult MaglevGraphBuilder::TryReduceBuiltin(
   }
   SaveCallSpeculationScope speculate(this, feedback_source);
   if (!shared.HasBuiltinId()) return {};
-  if (v8_flags.trace_maglev_graph_building) {
-    std::cout << "  ! Trying to reduce builtin "
-              << Builtins::name(shared.builtin_id()) << std::endl;
-  }
+  TRACE("  ! Trying to reduce builtin " << Builtins::name(shared.builtin_id()));
   switch (shared.builtin_id()) {
 #define CASE(Name, ...)  \
   case Builtin::k##Name: \
@@ -13979,11 +13818,7 @@ void MaglevGraphBuilder::PeelLoop() {
   peeled_iteration_count_ = v8_flags.maglev_optimistic_peeled_loops ? 2 : 1;
   any_peeled_loop_ = true;
   allow_loop_peeling_ = false;
-
-  if (v8_flags.trace_maglev_graph_building) {
-    std::cout << "  * Begin loop peeling...." << std::endl;
-  }
-
+  TRACE("  * Begin loop peeling....");
   while (in_peeled_iteration()) {
     BuildLoopForPeeling();
   }
@@ -14295,9 +14130,7 @@ void MaglevGraphBuilder::MergeDeadIntoFrameState(int target) {
     // If this merge is the last one which kills a loop merge, remove that
     // merge state.
     if (merge_states_[target]->is_unmerged_unreachable_loop()) {
-      if (v8_flags.trace_maglev_graph_building) {
-        std::cout << "! Killing loop merge state at @" << target << std::endl;
-      }
+      TRACE("! Killing loop merge state at @" << target);
       merge_states_[target] = nullptr;
     }
   }
@@ -15350,6 +15183,18 @@ void MaglevGraphBuilder::Build() {
     DCHECK_EQ(graph()->parameters().size(), static_cast<size_t>(i));
     graph()->parameters().push_back(v);
     SetArgument(i, v);
+    if (i == 0) {
+      // This is the receiver (the "this" register).
+      if (is_sloppy(
+              compilation_unit_->shared_function_info().language_mode())) {
+        DCHECK(compilation_unit_->shared_function_info().IsUserJavaScript());
+        EnsureType(v, NodeType::kJSReceiver);
+      }
+      // In strict mode, the receiver can be pretty much anything (ie, not just
+      // a JSReceiver but also a Smi or undefined, and in derived constructors
+      // it can even be the_hole). The type would be NodeType::kUnknown, so we
+      // just don't set it.
+    }
   }
 
   BuildRegisterFrameInitialization();
@@ -15406,20 +15251,6 @@ void MaglevGraphBuilder::BuildBody() {
             is_inline() && caller_details_->loop_effects ? 1 : 0);
 }
 
-void MaglevGraphBuilder::RecordUseReprHint(Phi* phi,
-                                           UseRepresentationSet reprs) {
-  phi->RecordUseReprHint(reprs);
-}
-void MaglevGraphBuilder::RecordUseReprHint(Phi* phi, UseRepresentation repr) {
-  RecordUseReprHint(phi, UseRepresentationSet{repr});
-}
-void MaglevGraphBuilder::RecordUseReprHintIfPhi(ValueNode* node,
-                                                UseRepresentation repr) {
-  if (Phi* phi = node->TryCast<Phi>()) {
-    RecordUseReprHint(phi, repr);
-  }
-}
-
 SourcePosition MaglevGraphBuilder::GetCurrentSourcePosition() const {
   return reducer_.current_provenance().position;
 }
@@ -15471,7 +15302,8 @@ bool MaglevGraphBuilder::ShouldEmitOsrInterruptBudgetChecks() {
 
 BasicBlock* MaglevGraphBuilder::CreateEdgeSplitBlock(
     BasicBlockRef& jump_targets, BasicBlock* predecessor) {
-  if (v8_flags.trace_maglev_graph_building) {
+  if (V8_UNLIKELY(v8_flags.trace_maglev_graph_building &&
+                  is_tracing_enabled())) {
     std::cout << "== New empty block ==" << std::endl;
     PrintVirtualObjects();
   }
@@ -15507,10 +15339,8 @@ void MaglevGraphBuilder::ProcessMergePointAtExceptionHandlerStart(int offset) {
       graph_labeller()->RegisterNode(phi, compilation_unit_,
                                      BytecodeOffset(offset),
                                      GetCurrentSourcePosition());
-      if (v8_flags.trace_maglev_graph_building) {
-        std::cout << "  " << phi << "  " << PrintNodeLabel(phi) << ": "
-                  << PrintNode(phi) << std::endl;
-      }
+      TRACE("  " << phi << "  " << PrintNodeLabel(phi) << ": "
+                 << PrintNode(phi));
     }
   }
 }
@@ -15583,10 +15413,7 @@ void MaglevGraphBuilder::RegisterPhisWithGraphLabeller(
 
   for (Phi* phi : *merge_state.phis()) {
     reducer_.RegisterNode(phi);
-    if (v8_flags.trace_maglev_graph_building) {
-      std::cout << "  " << phi << "  " << PrintNodeLabel(phi) << ": "
-                << PrintNode(phi) << std::endl;
-    }
+    TRACE("  " << phi << "  " << PrintNodeLabel(phi) << ": " << PrintNode(phi));
   }
 }
 
@@ -15631,7 +15458,8 @@ void MaglevGraphBuilder::KillPeeledLoopTargets(int peelings) {
 
 void MaglevGraphBuilder::MarkBytecodeDead() {
   DCHECK_NULL(current_block());
-  if (v8_flags.trace_maglev_graph_building) {
+  if (V8_UNLIKELY(v8_flags.trace_maglev_graph_building &&
+                  is_tracing_enabled())) {
     std::cout << "== Dead ==\n"
               << std::setw(4) << iterator_.current_offset() << " : ";
     interpreter::BytecodeDecoder::Decode(std::cout,
@@ -15687,13 +15515,15 @@ void MaglevGraphBuilder::UpdateSourceAndBytecodePosition(int offset) {
 }
 
 void MaglevGraphBuilder::PrintVirtualObjects() {
-  if (!v8_flags.trace_maglev_graph_building) return;
+  if (V8_LIKELY(!v8_flags.trace_maglev_graph_building)) return;
+  if (V8_LIKELY(!is_tracing_enabled())) return;
   current_interpreter_frame_.virtual_objects().Print(
       std::cout, "* VOs (Interpreter Frame State): ");
 }
 
 ReduceResult MaglevGraphBuilder::VisitSingleBytecode() {
-  if (v8_flags.trace_maglev_graph_building) {
+  if (V8_UNLIKELY(v8_flags.trace_maglev_graph_building &&
+                  is_tracing_enabled())) {
     std::cout << std::setw(4) << iterator_.current_offset() << " : ";
     interpreter::BytecodeDecoder::Decode(std::cout,
                                          iterator_.current_address());
@@ -15725,7 +15555,8 @@ ReduceResult MaglevGraphBuilder::VisitSingleBytecode() {
       merge_state->Merge(this, *compilation_unit_, current_interpreter_frame_,
                          predecessor);
     }
-    if (v8_flags.trace_maglev_graph_building) {
+    if (V8_UNLIKELY(v8_flags.trace_maglev_graph_building &&
+                    is_tracing_enabled())) {
       auto detail = merge_state->is_exception_handler() ? "exception handler"
                     : merge_state->is_loop()            ? "loop header"
                                                         : "merge";
@@ -16260,7 +16091,8 @@ void MaglevGraphBuilder::StartFallthroughBlock(int next_block_offset,
   DCHECK_NULL(current_block());
 
   if (predecessor_count(next_block_offset) == 1) {
-    if (v8_flags.trace_maglev_graph_building) {
+    if (V8_UNLIKELY(v8_flags.trace_maglev_graph_building &&
+                    is_tracing_enabled())) {
       std::cout << "== New block (single fallthrough) at "
                 << *compilation_unit_->shared_function_info().object()
                 << "==" << std::endl;
@@ -16425,12 +16257,6 @@ bool MaglevGraphBuilder::IsInsideLoop() const {
 
 ValueNode* MaglevGraphBuilder::BuildSmiUntag(ValueNode* node) {
   return reducer_.BuildSmiUntag(node);
-}
-ValueNode* MaglevGraphBuilder::BuildNumberOrOddballToFloat64(
-    ValueNode* node, NodeType allowed_input_type,
-    TaggedToFloat64ConversionType conversion_type) {
-  return reducer_.BuildNumberOrOddballToFloat64(node, allowed_input_type,
-                                                conversion_type);
 }
 
 }  // namespace v8::internal::maglev

@@ -723,9 +723,9 @@ int GetSourcePosition(const WasmModule* module, uint32_t func_index,
 size_t WasmModule::EstimateStoredSize() const {
   UPDATE_WHEN_CLASS_CHANGES(WasmModule,
 #if V8_ENABLE_DRUMBRAKE
-                            808
+                            824
 #else   // V8_ENABLE_DRUMBRAKE
-                            776
+                            792
 #endif  // V8_ENABLE_DRUMBRAKE
   );
   return sizeof(WasmModule) +                            // --
@@ -742,8 +742,8 @@ size_t WasmModule::EstimateStoredSize() const {
          ContentSize(tags) +                             // --
          ContentSize(stringref_literals) +               // --
          ContentSize(elem_segments) +                    // --
-         ContentSize(compilation_hints) +                // --
          ContentSize(branch_hints) +                     // --
+         ContentSize(compilation_priorities) +           // --
          ContentSize(inst_traces) +                      // --
          (num_declared_functions + 7) / 8;               // validated_functions
 }
@@ -802,9 +802,9 @@ size_t TypeFeedbackStorage::EstimateCurrentMemoryConsumption() const {
 size_t WasmModule::EstimateCurrentMemoryConsumption() const {
   UPDATE_WHEN_CLASS_CHANGES(WasmModule,
 #if V8_ENABLE_DRUMBRAKE
-                            808
+                            824
 #else   // V8_ENABLE_DRUMBRAKE
-                            776
+                            792
 #endif  // V8_ENABLE_DRUMBRAKE
   );
   size_t result = EstimateStoredSize();
