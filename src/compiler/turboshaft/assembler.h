@@ -4679,6 +4679,10 @@ class TurboshaftAssemblerOpInterface
     return ReduceIfReachableStringOrOddballStrictEqual(left, right);
   }
 
+  V<Boolean> ConsStringMap(V<Map> left_map, V<Map> right_map) {
+    return ReduceIfReachableConsStringMap(left_map, right_map);
+  }
+
   V<Smi> ArgumentsLength() {
     return ReduceIfReachableArgumentsLength(ArgumentsLengthOp::Kind::kArguments,
                                             0);
