@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "32a0a4de_3ed4dc17",
+        "filename": "src/wasm/fuzzing/random-module-generation.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1725,
+      "author": {
+        "id": 4208972
+      },
+      "writtenOn": "2025-07-16T12:00:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "445b8f6f_d5c296f9",
+      "range": {
+        "startLine": 1709,
+        "startChar": 0,
+        "endLine": 1725,
+        "endChar": 0
+      },
+      "revId": "3437aa98e592278f4c5b8891e15a225ac5d719d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "28dc9ade_5b71b176",
@@ -54,6 +78,24 @@
       "writtenOn": "2025-07-15T12:58:06Z",
       "side": 1,
       "message": "```suggestion\n      // array.atomic.get is only valid on subtypes of anyref.\n      return false;\n```",
+      "revId": "3437aa98e592278f4c5b8891e15a225ac5d719d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4aae65fb_ef62c723",
+        "filename": "src/wasm/fuzzing/random-module-generation.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1810,
+      "author": {
+        "id": 4208972
+      },
+      "writtenOn": "2025-07-16T12:00:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "28dc9ade_5b71b176",
       "revId": "3437aa98e592278f4c5b8891e15a225ac5d719d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -81,6 +123,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "26e3f32a_23d12327",
+        "filename": "src/wasm/fuzzing/random-module-generation.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2029,
+      "author": {
+        "id": 4208972
+      },
+      "writtenOn": "2025-07-16T12:00:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fcdec811_a109c2b2",
+      "range": {
+        "startLine": 2019,
+        "startChar": 0,
+        "endLine": 2029,
+        "endChar": 11
+      },
+      "revId": "3437aa98e592278f4c5b8891e15a225ac5d719d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a9f88389_930668f8",
@@ -94,6 +160,24 @@
       "writtenOn": "2025-07-15T12:58:06Z",
       "side": 1,
       "message": "Nit:\n```suggestion\n        matching_fields.emplace_back(i, index);\n```",
+      "revId": "3437aa98e592278f4c5b8891e15a225ac5d719d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "adf07099_9417568a",
+        "filename": "src/wasm/fuzzing/random-module-generation.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2073,
+      "author": {
+        "id": 4208972
+      },
+      "writtenOn": "2025-07-16T12:00:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a9f88389_930668f8",
       "revId": "3437aa98e592278f4c5b8891e15a225ac5d719d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
