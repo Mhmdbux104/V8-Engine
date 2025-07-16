@@ -175,15 +175,6 @@ struct BitfieldCheck {
   }
 };
 
-template <typename T>
-bool CanFoldFloatConstants(bool ensure_deterministic_nan, T k1, T k2) {
-  if (!ensure_deterministic_nan) return true;
-  // Operations involving NaN values have platform specific results.
-  return (!std::isnan(k1) && !std::isnan(k2)) &&
-         // Operations involving +/-Inf values have platform specific results.
-         (!std::isinf(k1) || !std::isinf(k2));
-}
-
 }  // namespace detail
 
 template <class Next>
@@ -577,6 +568,19 @@ class MachineOptimizationReducer : public Next {
     return Next::ReduceWordUnary(input, kind, rep);
   }
 
+  // Return a float constant of appropriate type (Float32 or Float64) if we
+  // allow nondeterministic NaNs or the result is not a NaN.
+  template <typename T>
+    requires std::is_same_v<T, float> || std::is_same_v<T, double>
+  std::optional<V<FloatWithBits<8 * sizeof(T)>>> TryFoldConstant(T value) {
+    if (ensure_deterministic_nan && std::isnan(value)) return {};
+    if constexpr (std::is_same_v<T, float>) {
+      return __ Float32Constant(value);
+    } else {
+      return __ Float64Constant(value);
+    }
+  }
+
   V<Float> REDUCE(FloatBinop)(V<Float> lhs, V<Float> rhs,
                               FloatBinopOp::Kind kind,
                               FloatRepresentation rep) {
@@ -593,60 +597,69 @@ class MachineOptimizationReducer : public Next {
     }
 
     // constant folding
-    if (float k1, k2;
-        rep == FloatRepresentation::Float32() &&
-        matcher_.MatchFloat32Constant(lhs, &k1) &&
-        matcher_.MatchFloat32Constant(rhs, &k2) &&
-        detail::CanFoldFloatConstants(ensure_deterministic_nan, k1, k2)) {
+    if (float k1, k2; rep == FloatRepresentation::Float32() &&
+                      matcher_.MatchFloat32Constant(lhs, &k1) &&
+                      matcher_.MatchFloat32Constant(rhs, &k2)) {
       switch (kind) {
         case Kind::kAdd:
-          return __ Float32Constant(k1 + k2);
+          if (auto c = TryFoldConstant(k1 + k2)) return *c;
+          break;
         case Kind::kMul:
-          if (ensure_deterministic_nan && std::isnan(k1 * k2)) break;
-          return __ Float32Constant(k1 * k2);
+          if (auto c = TryFoldConstant(k1 * k2)) return *c;
+          break;
         case Kind::kSub:
-          return __ Float32Constant(k1 - k2);
+          if (auto c = TryFoldConstant(k1 - k2)) return *c;
+          break;
         case Kind::kMin:
-          return __ Float32Constant(JSMin(k1, k2));
+          if (auto c = TryFoldConstant(JSMin(k1, k2))) return *c;
+          break;
         case Kind::kMax:
-          return __ Float32Constant(JSMax(k1, k2));
+          if (auto c = TryFoldConstant(JSMax(k1, k2))) return *c;
+          break;
         case Kind::kDiv:
-          if (ensure_deterministic_nan && k2 == 0) break;
-          return __ Float32Constant(k1 / k2);
+          if (auto c = TryFoldConstant(k1 / k2)) return *c;
+          break;
         case Kind::kPower:
-          return __ Float32Constant(internal::math::pow(k1, k2));
+          if (auto c = TryFoldConstant(i::math::pow(k1, k2))) return *c;
+          break;
         case Kind::kAtan2:
-          return __ Float32Constant(base::ieee754::atan2(k1, k2));
+          if (auto c = TryFoldConstant(base::ieee754::atan2(k1, k2))) return *c;
+          break;
         case Kind::kMod:
           UNREACHABLE();
       }
     }
-    if (double k1, k2;
-        rep == FloatRepresentation::Float64() &&
-        matcher_.MatchFloat64Constant(lhs, &k1) &&
-        matcher_.MatchFloat64Constant(rhs, &k2) &&
-        detail::CanFoldFloatConstants(ensure_deterministic_nan, k1, k2)) {
+    if (double k1, k2; rep == FloatRepresentation::Float64() &&
+                       matcher_.MatchFloat64Constant(lhs, &k1) &&
+                       matcher_.MatchFloat64Constant(rhs, &k2)) {
       switch (kind) {
         case Kind::kAdd:
-          return __ Float64Constant(k1 + k2);
+          if (auto c = TryFoldConstant(k1 + k2)) return *c;
+          break;
         case Kind::kMul:
-          if (ensure_deterministic_nan && std::isnan(k1 * k2)) break;
-          return __ Float64Constant(k1 * k2);
+          if (auto c = TryFoldConstant(k1 * k2)) return *c;
+          break;
         case Kind::kSub:
-          return __ Float64Constant(k1 - k2);
+          if (auto c = TryFoldConstant(k1 - k2)) return *c;
+          break;
         case Kind::kMin:
-          return __ Float64Constant(JSMin(k1, k2));
+          if (auto c = TryFoldConstant(JSMin(k1, k2))) return *c;
+          break;
         case Kind::kMax:
-          return __ Float64Constant(JSMax(k1, k2));
+          if (auto c = TryFoldConstant(JSMax(k1, k2))) return *c;
+          break;
         case Kind::kDiv:
-          if (ensure_deterministic_nan && k2 == 0) break;
-          return __ Float64Constant(k1 / k2);
+          if (auto c = TryFoldConstant(k1 / k2)) return *c;
+          break;
         case Kind::kMod:
-          return __ Float64Constant(Modulo(k1, k2));
+          if (auto c = TryFoldConstant(Modulo(k1, k2))) return *c;
+          break;
         case Kind::kPower:
-          return __ Float64Constant(math::pow(k1, k2));
+          if (auto c = TryFoldConstant(i::math::pow(k1, k2))) return *c;
+          break;
         case Kind::kAtan2:
-          return __ Float64Constant(base::ieee754::atan2(k1, k2));
+          if (auto c = TryFoldConstant(base::ieee754::atan2(k1, k2))) return *c;
+          break;
       }
     }
 
