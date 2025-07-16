@@ -1606,7 +1606,7 @@ void BaselineCompiler::VisitTestEqual() {
 }
 
 void BaselineCompiler::VisitTestEqualStrict() {
-  CallBuiltin<Builtin::kStrictEqual_Baseline>(
+  CallBuiltin<Builtin::kStrictEqual_None_Baseline>(
       RegisterOperand(0), kInterpreterAccumulatorRegister, Index(1));
 }
 

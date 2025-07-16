@@ -8193,6 +8193,10 @@ TNode<BoolT> CodeStubAssembler::IsNullOrUndefined(TNode<Object> value) {
   return UncheckedCast<BoolT>(Word32Or(IsUndefined(value), IsNull(value)));
 }
 
+TNode<BoolT> CodeStubAssembler::IsBooleanConstant(TNode<Object> object) {
+  return UncheckedCast<BoolT>(Word32Or(IsTrue(object), IsFalse(object)));
+}
+
 TNode<BoolT> CodeStubAssembler::IsJSGlobalProxyInstanceType(
     TNode<Int32T> instance_type) {
   return InstanceTypeEqual(instance_type, JS_GLOBAL_PROXY_TYPE);
@@ -8449,6 +8453,10 @@ TNode<BoolT> CodeStubAssembler::IsHeapNumberInstanceType(
   return InstanceTypeEqual(instance_type, HEAP_NUMBER_TYPE);
 }
 
+TNode<BoolT> CodeStubAssembler::IsHeapNumber(TNode<HeapObject> object) {
+  return IsHeapNumberInstanceType(LoadInstanceType(object));
+}
+
 TNode<BoolT> CodeStubAssembler::IsNotAnyHole(TNode<Object> object) {
   return Select<BoolT>(
       TaggedIsSmi(object), [=, this] { return Int32TrueConstant(); },
@@ -8517,6 +8525,10 @@ TNode<BoolT> CodeStubAssembler::IsSequentialString(TNode<HeapObject> object) {
 TNode<BoolT> CodeStubAssembler::IsSymbolInstanceType(
     TNode<Int32T> instance_type) {
   return InstanceTypeEqual(instance_type, SYMBOL_TYPE);
+}
+
+TNode<BoolT> CodeStubAssembler::IsSymbol(TNode<HeapObject> object) {
+  return IsSymbolInstanceType(LoadInstanceType(object));
 }
 
 TNode<BoolT> CodeStubAssembler::IsInternalizedStringInstanceType(
@@ -15433,6 +15445,24 @@ TNode<Smi> CodeStubAssembler::CollectFeedbackForString(
       CompareOperationFeedback::kInternalizedString,
       CompareOperationFeedback::kString);
   return feedback;
+}
+
+void CodeStubAssembler::GenerateStrictEqualAndTryPatchCode(
+    TNode<Object> lhs, TNode<Object> rhs, TNode<Smi> current_type_feedback,
+    TNode<FeedbackVector> feedback_vector, TNode<UintPtrT> slot_id) {
+  // get compare result and try patch to typed stubs
+  TVARIABLE(Smi, var_type_feedback);
+
+  TNode<Boolean> result = StrictEqual(lhs, rhs, &var_type_feedback);
+  TNode<Smi> combined_type_feedback =
+      SmiOr(var_type_feedback.value(), current_type_feedback);
+
+  // TODO(yuheng): do not update feedback here, instead let optimizer read
+  // type hint according to baseline code stub address
+  StoreFeedbackVectorSlot(feedback_vector, slot_id, combined_type_feedback,
+                          SKIP_WRITE_BARRIER);
+  TailCallRuntime(Runtime::kMaybePatchBinaryBaselineCode, NoContextConstant(),
+                  combined_type_feedback, result);
 }
 
 void CodeStubAssembler::GenerateEqual_Same(TNode<Object> value, Label* if_equal,
