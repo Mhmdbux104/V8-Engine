@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfbff1c2_a328041f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-07-16T13:28:40Z",
+      "side": 1,
+      "message": "LGTM % comment",
+      "revId": "cae40345e5195e6488e22d1d173a272b88f033e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9e48d23_94280652",
+        "filename": "src/compiler/turboshaft/machine-optimization-reducer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 606,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-07-16T13:28:40Z",
+      "side": 1,
+      "message": "What about wrapping this in a macro to make it a little bit nicer on the eyes here?",
+      "range": {
+        "startLine": 605,
+        "startChar": 10,
+        "endLine": 606,
+        "endChar": 16
+      },
+      "revId": "cae40345e5195e6488e22d1d173a272b88f033e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
