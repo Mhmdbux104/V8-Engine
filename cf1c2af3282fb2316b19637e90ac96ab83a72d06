@@ -20,6 +20,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "cd5e775f_961074fa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2025-07-16T14:44:20Z",
+      "side": 1,
+      "message": "Thanks for the helpful comments! LGTM with one question.",
+      "revId": "cf1c2af3282fb2316b19637e90ac96ab83a72d06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "2cdfeec3_980865c6",
         "filename": "src/builtins/wasm-strings.tq",
         "patchSetId": 1
@@ -151,6 +168,29 @@
         "startChar": 7,
         "endLine": 1394,
         "endChar": 25
+      },
+      "revId": "cf1c2af3282fb2316b19637e90ac96ab83a72d06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4dc4c699_5115fd16",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1538,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2025-07-16T14:44:20Z",
+      "side": 1,
+      "message": "This is different from other erroneous paths where you return the isolate\u0027s exception. Is this intended?",
+      "range": {
+        "startLine": 1538,
+        "startChar": 11,
+        "endLine": 1538,
+        "endChar": 33
       },
       "revId": "cf1c2af3282fb2316b19637e90ac96ab83a72d06",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
