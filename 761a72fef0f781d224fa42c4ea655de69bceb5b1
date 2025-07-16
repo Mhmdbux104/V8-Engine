@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "97453909_41c6af6b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2025-07-16T14:12:51Z",
+      "side": 1,
+      "message": "After http://crrev.com/c/6703541 we are getting this link error with gcc 12 \nwhich may or may not be a bug in gcc. Using `__attribute__((used))` to workaround it for now. We are experimenting with moving to Clang http://crrev.com/c/6705431 and once that happens we can remove this patch.\n\nPlease let me know if you prefer a different workaround.",
+      "revId": "761a72fef0f781d224fa42c4ea655de69bceb5b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
