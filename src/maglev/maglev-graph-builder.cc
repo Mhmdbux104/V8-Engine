@@ -9292,6 +9292,23 @@ MaybeReduceResult MaglevGraphBuilder::TryReduceStringPrototypeIterator(
   return allocation;
 }
 
+MaybeReduceResult MaglevGraphBuilder::TryReduceTypedArrayPrototypeLength(
+    compiler::JSFunctionRef target, CallArguments& args) {
+  if (!CanSpeculateCall()) return {};
+
+  ValueNode* receiver = GetValueOrUndefined(args.receiver());
+  auto possible_maps = known_node_aspects().TryGetPossibleMaps(receiver);
+  ElementsKind elements_kind = NO_ELEMENTS;
+  if (!possible_maps ||
+      !CanInlineArrayIteratingBuiltin(broker(), *possible_maps,
+                                      &elements_kind) ||
+      !IsTypedArrayElementsKind(elements_kind)) {
+    return {};
+  }
+
+  return BuildLoadTypedArrayLength(receiver, elements_kind);
+}
+
 #ifdef V8_INTL_SUPPORT
 
 MaybeReduceResult MaglevGraphBuilder::TryReduceStringPrototypeLocaleCompareIntl(
