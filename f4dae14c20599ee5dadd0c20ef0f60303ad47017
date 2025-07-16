@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f8b0f4e_b1d97133",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-07-16T11:37:50Z",
+      "side": 1,
+      "message": "PTAL",
+      "revId": "f4dae14c20599ee5dadd0c20ef0f60303ad47017",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4549281_2fecdab1",
+        "filename": "src/base/small-vector.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-07-16T11:37:50Z",
+      "side": 1,
+      "message": "note: This is not super strict, but expressing the exact requirements seemed overly complex. We can extend this later if needed.",
+      "revId": "f4dae14c20599ee5dadd0c20ef0f60303ad47017",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c89ed29b_f25e28ee",
+        "filename": "test/unittests/wasm/cross-compiler-determinism-fuzztest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-07-16T11:37:50Z",
+      "side": 1,
+      "message": "Note: I initially had a version where all the logic encoded in these structs was inside GetFloat32BinopResult instead. This was more compact, but messy, so I prefer this way of defining it. Let me know if you want to see the other version.",
+      "revId": "f4dae14c20599ee5dadd0c20ef0f60303ad47017",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
