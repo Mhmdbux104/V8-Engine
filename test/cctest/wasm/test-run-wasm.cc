@@ -169,6 +169,34 @@ Float32 f32_add_result(Float32 lhs, Float32 rhs) {
   return Float32::FromNonSignallingFloat(lhs.get_scalar() + rhs.get_scalar());
 }
 
+Float32 f32_sub_result(Float32 lhs, Float32 rhs) {
+#if defined(V8_TARGET_ARCH_ARM64) || defined(V8_TARGET_ARCH_S390X) || \
+    defined(V8_TARGET_ARCH_LOONG64)
+  // On these platforms any signalling NaN "wins" (but is made quiet).
+  if (lhs.is_nan() && !lhs.is_quiet_nan()) return lhs.to_quiet_nan();
+  if (rhs.is_nan() && !rhs.is_quiet_nan()) return rhs.to_quiet_nan();
+#endif
+#if defined(V8_TARGET_ARCH_RISCV64) || defined(V8_TARGET_ARCH_RISCV32)
+  // On Riscv platforms the result is a canonical NaN if either operand is a
+  // NaN.
+  if (lhs.is_nan() || rhs.is_nan()) return Float32::quiet_nan();
+#endif
+  if (lhs.is_nan()) return lhs.to_quiet_nan();
+  if (rhs.is_nan()) return rhs.to_quiet_nan();
+
+#if defined(V8_TARGET_ARCH_ARM64)
+  if (lhs.is_inf() && rhs.is_inf()) {
+    // Same sign -> NaN
+    if (lhs.is_negative() == rhs.is_negative()) return Float32::quiet_nan();
+    // inf - -inf -> inf
+    // -inf - inf -> -inf
+    return lhs;
+  }
+#endif
+
+  return Float32::FromNonSignallingFloat(lhs.get_scalar() - rhs.get_scalar());
+}
+
 using F32ExpectedFn = base::FunctionRef<Float32(Float32, Float32)>;
 
 void TestF32BinopOnConsts(TestExecutionTier tier, uint8_t opcode,
@@ -178,9 +206,12 @@ void TestF32BinopOnConsts(TestExecutionTier tier, uint8_t opcode,
     FOR_FLOAT32_INPUTS(j) {
       WasmRunner<float> r(tier);
       r.Build({WASM_F32(i), WASM_F32(j), opcode});
-      Float32 expected =
-          expected_fn(Float32::FromBits(base::bit_cast<uint32_t>(i)),
-                      Float32::FromBits(base::bit_cast<uint32_t>(j)));
+      Float32 expected = expected_fn(Float32::FromNonSignallingFloat(i),
+                                     Float32::FromNonSignallingFloat(j));
+      printf(" float i=%f/%x j=%f/%x expected=%f/%x actual=%f/%x\n", i,
+             base::bit_cast<uint32_t>(i), j, base::bit_cast<uint32_t>(j),
+             expected.get_scalar(), expected.get_bits(), r.Call(),
+             base::bit_cast<uint32_t>(r.Call()));
       CHECK_FLOAT_EQ(expected.get_scalar(), r.Call());
     }
   }
@@ -194,6 +225,11 @@ void TestF32BinopOnConsts(TestExecutionTier tier, uint8_t opcode,
                kExprI32ReinterpretF32});
       Float32 expected =
           expected_fn(Float32::FromBits(i), Float32::FromBits(j));
+      printf(" int i=%f/%x j=%f/%x expected=%f/%x actual=%f/%x\n",
+             Float32::FromBits(i).get_scalar(), i,
+             Float32::FromBits(j).get_scalar(), j, expected.get_scalar(),
+             expected.get_bits(), Float32::FromBits(r.Call()).get_scalar(),
+             r.Call());
       CHECK_EQ(expected.get_bits(), r.Call());
     }
   }
@@ -207,9 +243,8 @@ void TestF32BinopOnParams(TestExecutionTier tier, uint8_t opcode,
 
   FOR_FLOAT32_INPUTS(i) {
     FOR_FLOAT32_INPUTS(j) {
-      Float32 expected =
-          expected_fn(Float32::FromBits(base::bit_cast<uint32_t>(i)),
-                      Float32::FromBits(base::bit_cast<uint32_t>(j)));
+      Float32 expected = expected_fn(Float32::FromNonSignallingFloat(i),
+                                     Float32::FromNonSignallingFloat(j));
       CHECK_FLOAT_EQ(expected.get_scalar(), r1.Call(i, j));
     }
   }
@@ -236,9 +271,8 @@ void TestF32BinopOnConstAndParam(TestExecutionTier tier, uint8_t opcode,
     r.Build({WASM_F32(i), WASM_LOCAL_GET(0), opcode});
 
     FOR_FLOAT32_INPUTS(j) {
-      Float32 expected =
-          expected_fn(Float32::FromBits(base::bit_cast<uint32_t>(i)),
-                      Float32::FromBits(base::bit_cast<uint32_t>(j)));
+      Float32 expected = expected_fn(Float32::FromNonSignallingFloat(i),
+                                     Float32::FromNonSignallingFloat(j));
       CHECK_FLOAT_EQ(expected.get_scalar(), r.Call(j));
     }
   }
@@ -265,9 +299,12 @@ void TestF32BinopOnParamAndConst(TestExecutionTier tier, uint8_t opcode,
     r.Build({WASM_LOCAL_GET(0), WASM_F32(j), opcode});
 
     FOR_FLOAT32_INPUTS(i) {
-      Float32 expected =
-          expected_fn(Float32::FromBits(base::bit_cast<uint32_t>(i)),
-                      Float32::FromBits(base::bit_cast<uint32_t>(j)));
+      Float32 expected = expected_fn(Float32::FromNonSignallingFloat(i),
+                                     Float32::FromNonSignallingFloat(j));
+      printf(" float i=%f/%x j=%f/%x expected=%f/%x actual=%f/%x\n", i,
+             base::bit_cast<uint32_t>(i), j, base::bit_cast<uint32_t>(j),
+             expected.get_scalar(), expected.get_bits(), r.Call(i),
+             base::bit_cast<uint32_t>(r.Call(i)));
       CHECK_FLOAT_EQ(expected.get_scalar(), r.Call(i));
     }
   }
@@ -281,6 +318,11 @@ void TestF32BinopOnParamAndConst(TestExecutionTier tier, uint8_t opcode,
     FOR_UINT32_INPUTS(i) {
       Float32 expected =
           expected_fn(Float32::FromBits(i), Float32::FromBits(j));
+      printf(" int i=%f/%x j=%f/%x expected=%f/%x actual=%f/%x\n",
+             Float32::FromBits(i).get_scalar(), i,
+             Float32::FromBits(j).get_scalar(), j, expected.get_scalar(),
+             expected.get_bits(), Float32::FromBits(r.Call(i)).get_scalar(),
+             r.Call(i));
       CHECK_EQ(expected.get_bits(), r.Call(i));
     }
   }
@@ -303,6 +345,7 @@ void TestF32BinopOnParamAndConst(TestExecutionTier tier, uint8_t opcode,
 }  // anonymous namespace
 
 F32_BINOP_TEST(Float32Add, kExprF32Add, f32_add_result)
+F32_BINOP_TEST(Float32Sub, kExprF32Sub, f32_sub_result)
 
 WASM_EXEC_TEST(Float64Add) {
   WasmRunner<int32_t> r(execution_tier);
