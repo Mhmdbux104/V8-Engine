@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15a53449_4b66e94e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-07-16T10:10:39Z",
+      "side": 1,
+      "message": "PTAL. This just moves a class, but a few adjustments were necessary to avoid using any of CcTest\u0027s utilities. In particular, we always pass an isolate now instead of implicitly using CcTest\u0027s main isolate.",
+      "revId": "94b3ada5747e251e980b77c85139854eba9326f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5615d511_75ffd117",
+        "filename": "test/cctest/wasm/wasm-simd-utils.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-07-16T10:10:39Z",
+      "side": 0,
+      "message": "FYI: A presubmit check complained about this empty line, so I removed it.",
+      "revId": "90fa95f410b007f3ae44693a1047a69c010e94cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
