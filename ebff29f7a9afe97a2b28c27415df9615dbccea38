@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1bd297ba_093132d2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 19
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-07-16T12:50:35Z",
+      "side": 1,
+      "message": "Note that this broke compilation on TSan: https://cr-buildbucket.appspot.com/build/8709188386793284097",
+      "revId": "ebff29f7a9afe97a2b28c27415df9615dbccea38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e8a6096_0c0e171d",
+        "filename": "src/execution/isolate-current.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-07-16T12:50:35Z",
+      "side": 1,
+      "message": "Huh, that\u0027s unexpected. Is this because we don\u0027t use our inl header principle correctly, or is there something fundamentally missing there? I thought inl headers are our solution to such cyclic dependencies.",
+      "revId": "ebff29f7a9afe97a2b28c27415df9615dbccea38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
