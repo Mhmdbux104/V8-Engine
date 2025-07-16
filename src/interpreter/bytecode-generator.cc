@@ -3153,10 +3153,13 @@ void BytecodeGenerator::VisitForOfStatement(ForOfStatement* stmt) {
   // Store the iterator in a dedicated register so that it can be closed on
   // exit, and the 'done' value in a dedicated register so that it can be
   // changed and accessed independently of the iteration result.
+  // This is equivalent to ForOfPrepare
   IteratorRecord iterator = BuildGetIteratorRecord(stmt->type());
   Register done = register_allocator()->NewRegister();
   builder()->LoadFalse();
   builder()->StoreAccumulatorInRegister(done);
+
+  BytecodeLabel assign_to_each;
 
   BuildTryFinally(
       // Try block.
@@ -3174,11 +3177,16 @@ void BytecodeGenerator::VisitForOfStatement(ForOfStatement* stmt) {
           RegisterAllocationScope allocation_scope(this);
           Register next_result = register_allocator()->NewRegister();
 
-          // Call the iterator's .next() method. Break from the loop if the
-          // `done` property is truthy, otherwise load the value from the
-          // iterator result and append the argument.
           builder()->SetExpressionAsStatementPosition(stmt->each(),
                                                       /* is_breakable */ false);
+
+          if (v8_flags.for_of_optimization) {
+            builder()->ForOfNext(iterator.object(), iterator.next(),
+                                 next_result);
+            loop_builder.BreakIfTrue(ToBooleanMode::kConvertToBoolean);
+
+            builder()->Jump(&assign_to_each);
+          }
           BuildIteratorNext(iterator, next_result);
           builder()->LoadNamedProperty(
               next_result, ast_string_constants()->done_string(),
@@ -3197,6 +3205,7 @@ void BytecodeGenerator::VisitForOfStatement(ForOfStatement* stmt) {
               .LoadFalse()
               .StoreAccumulatorInRegister(done);
 
+          builder()->Bind(&assign_to_each);
           // Assign to the 'each' target.
           builder()->SetExpressionAsStatementPosition(stmt->each());
           AssignmentLhsData lhs_data = PrepareAssignmentLhs(stmt->each());
@@ -3204,7 +3213,6 @@ void BytecodeGenerator::VisitForOfStatement(ForOfStatement* stmt) {
           BuildAssignment(lhs_data, Token::kAssign,
                           LookupHoistingMode::kNormal);
         }
-
         VisitIterationBody(stmt, &loop_builder);
       },
       // Finally block.

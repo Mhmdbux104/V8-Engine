@@ -841,6 +841,23 @@ size_t hash_value(ForInParameters const&);
 std::ostream& operator<<(std::ostream&, ForInParameters const&);
 const ForInParameters& ForInParametersOf(const Operator* op);
 
+class ForOfParameters final {
+ public:
+  ForOfParameters(const FeedbackSource& feedback) : feedback_(feedback) {}
+
+  const FeedbackSource& feedback() const { return feedback_; }
+
+ private:
+  const FeedbackSource feedback_;
+};
+
+bool operator==(ForOfParameters const&, ForOfParameters const&);
+bool operator!=(ForOfParameters const&, ForOfParameters const&);
+size_t hash_value(ForOfParameters const&);
+std::ostream& operator<<(std::ostream&, ForOfParameters const&);
+const ForOfParameters& ForOfParametersOf(const Operator* op)
+    V8_WARN_UNUSED_RESULT;
+
 #if V8_ENABLE_WEBASSEMBLY
 class JSWasmCallParameters {
  public:
@@ -1079,6 +1096,8 @@ class V8_EXPORT_PRIVATE JSOperatorBuilder final
   const Operator* ForInEnumerate();
   const Operator* ForInNext(ForInMode mode, const FeedbackSource& feedback);
   const Operator* ForInPrepare(ForInMode mode, const FeedbackSource& feedback);
+
+  const Operator* ForOfNext();
 
   const Operator* LoadMessage();
   const Operator* StoreMessage();
