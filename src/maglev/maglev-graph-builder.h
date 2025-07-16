@@ -70,6 +70,7 @@ struct MaglevCallSiteInfo {
   CallKnownJSFunction* generic_call_node;
   compiler::FeedbackCellRef feedback_cell;
   float score;
+  int bytecode_length;
 };
 
 class MaglevGraphBuilder {
@@ -258,6 +259,13 @@ class MaglevGraphBuilder {
       return v8_flags.max_inlined_bytecode_size_cumulative;
     } else {
       return v8_flags.max_maglev_inlined_bytecode_size_cumulative;
+    }
+  }
+  int max_inlined_bytecode_size_small_total() {
+    if (is_turbolev()) {
+      return v8_flags.max_inlined_bytecode_size_small_total;
+    } else {
+      return v8_flags.max_maglev_inlined_bytecode_size_small_total;
     }
   }
   int max_inline_depth() {
