@@ -187,7 +187,7 @@ void OldLargeObjectSpace::PromoteNewLargeObject(LargePageMetadata* page) {
   DCHECK(!chunk->IsFlagSet(MemoryChunk::TO_PAGE));
   PtrComprCageBase cage_base(heap()->isolate());
   static_cast<LargeObjectSpace*>(page->owner())->RemovePage(page);
-  chunk->ClearFlagNonExecutable(MemoryChunk::FROM_PAGE);
+  page->ClearFlagNonExecutable(MemoryChunk::FROM_PAGE);
   AddPage(page, static_cast<size_t>(page->GetObject()->Size(cage_base)));
   page->SetOldGenerationPageFlags(
       heap()->incremental_marking()->marking_mode());
@@ -398,7 +398,7 @@ AllocationResult NewLargeObjectSpace::AllocateRaw(LocalHeap* local_heap,
 
   Tagged<HeapObject> result = page->GetObject();
   MemoryChunk* chunk = page->Chunk();
-  chunk->SetFlagNonExecutable(MemoryChunk::TO_PAGE);
+  page->SetFlagNonExecutable(MemoryChunk::TO_PAGE);
   UpdatePendingObject(result);
   if (v8_flags.minor_ms) {
     page->ClearLiveness();
@@ -421,9 +421,8 @@ size_t NewLargeObjectSpace::Available() const {
 void NewLargeObjectSpace::Flip() {
   for (LargePageMetadata* page = first_page(); page != nullptr;
        page = page->next_page()) {
-    MemoryChunk* chunk = page->Chunk();
-    chunk->SetFlagNonExecutable(MemoryChunk::FROM_PAGE);
-    chunk->ClearFlagNonExecutable(MemoryChunk::TO_PAGE);
+    page->SetFlagNonExecutable(MemoryChunk::FROM_PAGE);
+    page->ClearFlagNonExecutable(MemoryChunk::TO_PAGE);
   }
 }
 

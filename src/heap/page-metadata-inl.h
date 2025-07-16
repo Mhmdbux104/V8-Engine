@@ -43,7 +43,7 @@ void PageMetadata::MarkEvacuationCandidate() {
   DCHECK(!Chunk()->IsFlagSet(MemoryChunk::NEVER_EVACUATE));
   DCHECK_NULL(slot_set<OLD_TO_OLD>());
   DCHECK_NULL(typed_slot_set<OLD_TO_OLD>());
-  Chunk()->SetFlagSlow(MemoryChunk::EVACUATION_CANDIDATE);
+  SetFlagMaybeExecutable(MemoryChunk::EVACUATION_CANDIDATE);
   reinterpret_cast<PagedSpace*>(owner())->free_list()->EvictFreeListItems(this);
 }
 
@@ -53,7 +53,7 @@ void PageMetadata::ClearEvacuationCandidate() {
     DCHECK_NULL(slot_set<OLD_TO_OLD>());
     DCHECK_NULL(typed_slot_set<OLD_TO_OLD>());
   }
-  chunk->ClearFlagSlow(MemoryChunk::EVACUATION_CANDIDATE);
+  ClearFlagMaybeExecutable(MemoryChunk::EVACUATION_CANDIDATE);
   InitializeFreeListCategories();
 }
 
