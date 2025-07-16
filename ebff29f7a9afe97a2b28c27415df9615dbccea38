@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a6b5cbff_9accfd22",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 19
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2025-07-16T13:34:40Z",
+      "side": 1,
+      "message": "ouch",
+      "parentUuid": "1bd297ba_093132d2",
+      "revId": "ebff29f7a9afe97a2b28c27415df9615dbccea38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2e8a6096_0c0e171d",
         "filename": "src/execution/isolate-current.h",
         "patchSetId": 19
@@ -49,6 +67,24 @@
       "side": 1,
       "message": "I tried it locally, and it seems that this can be solved by adding a few missing includes and removing the new header again: https://crrev.com/c/6760396",
       "parentUuid": "2e8a6096_0c0e171d",
+      "revId": "ebff29f7a9afe97a2b28c27415df9615dbccea38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "103fdbb7_f61e4d8d",
+        "filename": "src/execution/isolate-current.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2025-07-16T13:34:40Z",
+      "side": 1,
+      "message": "Ah, cool. Thanks for fixing it!",
+      "parentUuid": "a5be0ed1_7480c5fe",
       "revId": "ebff29f7a9afe97a2b28c27415df9615dbccea38",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
