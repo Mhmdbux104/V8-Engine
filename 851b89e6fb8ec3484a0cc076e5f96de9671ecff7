@@ -16,6 +16,24 @@
       "message": "Can you add some explanation/context to the commit message?",
       "revId": "851b89e6fb8ec3484a0cc076e5f96de9671ecff7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd503f36_7d51512a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1526357
+      },
+      "writtenOn": "2025-07-16T22:28:07Z",
+      "side": 1,
+      "message": "Done: the spec comment in the code was already accurate, but added context in the CL comment",
+      "parentUuid": "a2d85084_386d4b13",
+      "revId": "851b89e6fb8ec3484a0cc076e5f96de9671ecff7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
