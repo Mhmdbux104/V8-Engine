@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f36e84f_220f7abf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-07-16T14:10:41Z",
+      "side": 1,
+      "message": "I\u0027ve verified locally that interesting patterns do get generated. Also, this patch has already found two failing DCHECKs (fixed in the dependency) :)",
+      "parentUuid": "3633097f_1fe48323",
+      "revId": "e7ac28df9dea8967206a76187c00e47be26f490f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f65b4e01_1aa5fc2a",
@@ -31,6 +49,30 @@
       "writtenOn": "2025-07-11T12:37:42Z",
       "side": 1,
       "message": "nit: surrounding lines don\u0027t have those parentheses, so please drop them here as well.",
+      "range": {
+        "startLine": 2147,
+        "startChar": 26,
+        "endLine": 2147,
+        "endChar": 39
+      },
+      "revId": "e7ac28df9dea8967206a76187c00e47be26f490f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52fe1708_076d0eff",
+        "filename": "src/wasm/fuzzing/random-module-generation.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2147,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-07-16T14:10:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f65b4e01_1aa5fc2a",
       "range": {
         "startLine": 2147,
         "startChar": 26,
