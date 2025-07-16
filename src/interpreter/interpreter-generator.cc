@@ -3276,6 +3276,128 @@ IGNITION_HANDLER(ForInStep, InterpreterAssembler) {
   Dispatch();
 }
 
+// ForOfNext <iterator>
+//
+// Get the next value of the iterable.
+IGNITION_HANDLER(ForOfNext, InterpreterAssembler) {
+  TNode<Object> object = LoadRegisterAtOperandIndex(0);
+  TNode<Object> next = LoadRegisterAtOperandIndex(1);
+
+  Label is_not_for_of_optimization(this), reach_end(this), dispatch(this);
+
+  TNode<BoolT> is_array_iterator = IsJSArrayIterator(CAST(object));
+  GotoIfNot(is_array_iterator, &is_not_for_of_optimization);
+
+  // Fast path for JSArrayIterator.
+  {
+    TNode<JSArrayIterator> array_iterator =
+        UncheckedCast<JSArrayIterator>(object);
+    TNode<JSArray> iterated_array = UncheckedCast<JSArray>(LoadObjectField(
+        array_iterator, JSArrayIterator::kIteratedObjectOffset));
+
+    TNode<Map> map = LoadMap(iterated_array);
+    TNode<Int32T> elements_kind = LoadMapElementsKind(map);
+    GotoIfNot(IsFastElementsKind(elements_kind), &is_not_for_of_optimization);
+
+    TNode<Smi> length = LoadFastJSArrayLength(iterated_array);
+    TNode<Number> current_index = LoadObjectField<Number>(
+        array_iterator, JSArrayIterator::kNextIndexOffset);
+
+    GotoIfNot(TaggedIsSmi(current_index), &is_not_for_of_optimization);
+    TNode<Smi> smi_index = UncheckedCast<Smi>(current_index);
+
+    GotoIf(SmiGreaterThanOrEqual(smi_index, length), &reach_end);
+    TNode<Smi> iter_kind =
+        LoadObjectField<Smi>(array_iterator, JSArrayIterator::kKindOffset);
+
+    // Load the element and update the iterator's index.
+    TVARIABLE(Object, var_element_value);
+    TNode<FixedArrayBase> elements = LoadElements(iterated_array);
+
+    Label load_element(this), load_key(this), load_entry(this);
+    GotoIf(SmiEqual(iter_kind, SmiConstant(IterationKind::kValues)),
+           &load_element);
+    GotoIf(SmiEqual(iter_kind, SmiConstant(IterationKind::kKeys)), &load_key);
+    Goto(&load_entry);
+
+    Label if_double(this), if_smi_or_object(this), done(this);
+    BIND(&load_element);
+    {
+      Branch(IsDoubleElementsKind(elements_kind), &if_double,
+             &if_smi_or_object);
+      BIND(&if_smi_or_object);
+      {
+        var_element_value = LoadFixedArrayElement(
+            UncheckedCast<FixedArray>(elements), smi_index);
+        Goto(&done);
+      }
+      BIND(&if_double);
+      {
+        TNode<Float64T> value = LoadFixedDoubleArrayElement(
+            UncheckedCast<FixedDoubleArray>(elements), SmiToIntPtr(smi_index),
+            &is_not_for_of_optimization, &is_not_for_of_optimization);
+        var_element_value = AllocateHeapNumberWithValue(value);
+        Goto(&done);
+      }
+    }
+
+    BIND(&load_key);
+    {
+      var_element_value = smi_index;
+      Goto(&done);
+    }
+
+    BIND(&load_entry);
+    {
+      TVARIABLE(Object, var_value);
+      Branch(IsDoubleElementsKind(elements_kind), &if_double,
+             &if_smi_or_object);
+      BIND(&if_smi_or_object);
+      {
+        var_value = LoadFixedArrayElement(UncheckedCast<FixedArray>(elements),
+                                          smi_index);
+      }
+      BIND(&if_double);
+      {
+        TNode<Float64T> value = LoadFixedDoubleArrayElement(
+            UncheckedCast<FixedDoubleArray>(elements), SmiToIntPtr(smi_index),
+            &is_not_for_of_optimization, &is_not_for_of_optimization);
+        var_value = AllocateHeapNumberWithValue(value);
+      }
+      var_element_value = [ smi_index, var_value.value() ];
+      Goto(&done);
+    }
+
+    BIND(&done);
+    {
+      StoreObjectFieldNoWriteBarrier(array_iterator,
+                                     JSArrayIterator::kNextIndexOffset,
+                                     SmiAdd(smi_index, SmiConstant(1)));
+      SetAccumulator(FalseConstant());
+      StoreRegisterAtOperandIndex(var_element_value.value(), 2);
+      Goto(&dispatch);
+    }
+
+    BIND(&reach_end);
+    {
+      SetAccumulator(TrueConstant());
+      Goto(&dispatch);
+    }
+  }
+
+  BIND(&is_not_for_of_optimization);
+  {
+    TNode<Context> context = GetContext();
+    auto [value, done_value] = CallIteratorNext(object, next, context);
+    SetAccumulator(done_value);
+    StoreRegisterAtOperandIndex(value, 2);
+    Goto(&dispatch);
+  }
+
+  BIND(&dispatch);
+  Dispatch();
+}
+
 // GetIterator <object>
 //
 // Retrieves the object[Symbol.iterator] method, calls it and stores
