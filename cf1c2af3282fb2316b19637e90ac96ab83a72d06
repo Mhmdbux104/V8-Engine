@@ -37,6 +37,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "1fa8bd95_c56c5f8f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-07-16T18:07:00Z",
+      "side": 1,
+      "message": "Thanks for the review! Question answered; landing.",
+      "revId": "cf1c2af3282fb2316b19637e90ac96ab83a72d06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "2cdfeec3_980865c6",
         "filename": "src/builtins/wasm-strings.tq",
         "patchSetId": 1
@@ -186,6 +203,30 @@
       "writtenOn": "2025-07-16T14:44:20Z",
       "side": 1,
       "message": "This is different from other erroneous paths where you return the isolate\u0027s exception. Is this intended?",
+      "range": {
+        "startLine": 1538,
+        "startChar": 11,
+        "endLine": 1538,
+        "endChar": 33
+      },
+      "revId": "cf1c2af3282fb2316b19637e90ac96ab83a72d06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02d13847_ee6a4b45",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1538,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-07-16T18:07:00Z",
+      "side": 1,
+      "message": "Yes: `Isolate::Throw` is meant to be used like this, and returns the exception sentinel.",
+      "parentUuid": "4dc4c699_5115fd16",
       "range": {
         "startLine": 1538,
         "startChar": 11,
