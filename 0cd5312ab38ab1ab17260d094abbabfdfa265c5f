@@ -71,6 +71,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "abb5f635_5acf3c4a",
+        "filename": "src/objects/js-date-time-format.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1521,
+      "author": {
+        "id": 1526357
+      },
+      "writtenOn": "2025-07-16T15:48:47Z",
+      "side": 1,
+      "message": "issue: this code will need to be gated behind V8_TEMPORAL_SUPPORT.",
+      "revId": "0cd5312ab38ab1ab17260d094abbabfdfa265c5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "affde5f6_c734554f",
         "filename": "src/objects/js-date-time-format.cc",
         "patchSetId": 4
