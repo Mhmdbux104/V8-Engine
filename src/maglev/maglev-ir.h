@@ -3052,6 +3052,16 @@ ValueLocation& Node::result() {
   return Cast<ValueNode>()->result();
 }
 
+inline ValueNode* UnwrapIdentities(ValueNode* node) {
+  while (node->Is<Identity>()) node = node->input(0).node();
+  return node;
+}
+
+inline const ValueNode* UnwrapIdentities(const ValueNode* node) {
+  while (node->Is<Identity>()) node = node->input(0).node();
+  return node;
+}
+
 // Mixin for a node with known class (and therefore known opcode and static
 // properties), but possibly unknown numbers of inputs.
 template <typename Base, typename Derived>
@@ -6620,9 +6630,7 @@ template <typename Function>
 inline void VirtualObject::ForEachNestedRuntimeInput(
     VirtualObjectList virtual_objects, Function&& f) {
   ForEachInput([&](ValueNode*& value) {
-    if (value->Is<Identity>()) {
-      value = value->input(0).node();
-    }
+    value = UnwrapIdentities(value);
     if (IsConstantNode(value->opcode())) {
       // No location assigned to constants.
       return;
