@@ -18,6 +18,7 @@
 #include "src/base/platform/time.h"
 #include "src/base/small-vector.h"
 #include "src/base/vector.h"
+#include "test/fuzzer/fuzzer-support.h"
 #include "test/inspector/frontend-channel.h"
 #include "test/inspector/isolate-data.h"
 #include "test/inspector/task-runner.h"
@@ -635,6 +636,18 @@ void FuzzInspector(const uint8_t* data, size_t size) {
 }  // namespace
 }  // namespace internal
 }  // namespace v8
+
+// Explicitly specify some attributes to avoid issues with the linker dead-
+// stripping the following function on macOS, as it is not called directly
+// by fuzz target. LibFuzzer runtime uses dlsym() to resolve that function.
+#if V8_OS_DARWIN
+__attribute__((used)) __attribute__((visibility("default")))
+#endif  // V8_OS_DARWIN
+extern "C" int
+LLVMFuzzerInitialize(int* argc, char*** argv) {
+  v8_fuzzer::FuzzerSupport::InitializeFuzzerSupport(argc, argv);
+  return 0;
+}
 
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size) {
   v8::internal::FuzzInspector(data, size);

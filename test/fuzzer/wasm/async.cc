@@ -49,6 +49,18 @@ class AsyncFuzzerResolver : public CompilationResultResolver {
   int fuzzing_return_value_ = -1;
 };
 
+// Explicitly specify some attributes to avoid issues with the linker dead-
+// stripping the following function on macOS, as it is not called directly
+// by fuzz target. LibFuzzer runtime uses dlsym() to resolve that function.
+#if V8_OS_DARWIN
+__attribute__((used)) __attribute__((visibility("default")))
+#endif  // V8_OS_DARWIN
+extern "C" int
+LLVMFuzzerInitialize(int* argc, char*** argv) {
+  v8_fuzzer::FuzzerSupport::InitializeFuzzerSupport(argc, argv);
+  return 0;
+}
+
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size) {
   v8_fuzzer::FuzzerSupport* support = v8_fuzzer::FuzzerSupport::Get();
   v8::Isolate* isolate = support->GetIsolate();

@@ -8,6 +8,7 @@
 #include "src/execution/isolate.h"
 #include "src/wasm/wasm-module-builder.h"
 #include "test/common/wasm/test-signatures.h"
+#include "test/fuzzer/fuzzer-support.h"
 #include "test/fuzzer/wasm/fuzzer-common.h"
 
 namespace v8::internal::wasm::fuzzing {
@@ -28,6 +29,18 @@ class WasmCodeFuzzer : public WasmExecutionFuzzer {
     return true;
   }
 };
+
+// Explicitly specify some attributes to avoid issues with the linker dead-
+// stripping the following function on macOS, as it is not called directly
+// by fuzz target. LibFuzzer runtime uses dlsym() to resolve that function.
+#if V8_OS_DARWIN
+__attribute__((used)) __attribute__((visibility("default")))
+#endif  // V8_OS_DARWIN
+extern "C" int
+LLVMFuzzerInitialize(int* argc, char*** argv) {
+  v8_fuzzer::FuzzerSupport::InitializeFuzzerSupport(argc, argv);
+  return 0;
+}
 
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size) {
   // Differently to fuzzers generating "always valid" wasm modules, also mark
