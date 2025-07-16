@@ -214,6 +214,24 @@
       "message": "As discussed offline, I think we should figure out a way to do this only for the wasm libfuzzers, maybe via defines?",
       "revId": "3437aa98e592278f4c5b8891e15a225ac5d719d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37b6e361_d7c81fff",
+        "filename": "test/fuzzer/fuzzer-support.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 4208972
+      },
+      "writtenOn": "2025-07-16T14:38:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "927fd1ee_2ecd7315",
+      "revId": "3437aa98e592278f4c5b8891e15a225ac5d719d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
