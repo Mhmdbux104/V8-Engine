@@ -203,6 +203,47 @@ Float32 f32_mul_result(Float32 lhs, Float32 rhs) {
   return Float32::FromNonSignallingFloat(lhs.get_scalar() * rhs.get_scalar());
 }
 
+Float32 f32_div_result(Float32 lhs, Float32 rhs) {
+#if defined(V8_TARGET_ARCH_ARM)
+  // Division by zero has strange results.
+  if (rhs.get_scalar() == 0) {
+    // +-0 / +-0 == NaN
+    // +-NaN / +-0 == NaN
+    if (lhs.get_scalar() == 0 || lhs.is_nan()) return Float32::quiet_nan();
+    // Otherwise it's -inf or inf.
+    bool is_negative = lhs.is_negative() ^ rhs.is_negative();
+    constexpr float inf = std::numeric_limits<float>::infinity();
+    return Float32{is_negative ? -inf : inf};
+  }
+#endif
+
+  if (auto maybe_nan = propagate_f32_binop_nan(lhs, rhs)) return *maybe_nan;
+
+#if defined(V8_TARGET_ARCH_ARM64)
+  // +-inf / +-inf == NaN
+  if (lhs.is_inf() && rhs.is_inf()) return Float32::quiet_nan();
+  // Division by zero has strange results.
+  if (rhs.get_scalar() == 0) {
+    // +-0 / +-0 == NaN
+    if (lhs.get_scalar() == 0) return Float32::quiet_nan();
+    // Otherwise it's -inf or inf.
+    bool is_negative = lhs.is_negative() ^ rhs.is_negative();
+    constexpr float inf = std::numeric_limits<float>::infinity();
+    return Float32{is_negative ? -inf : inf};
+  }
+#endif
+
+#if defined(V8_TARGET_ARCH_IA32) || defined(V8_TARGET_ARCH_X64)
+  // Intel: The `vdivss` instruction generates -NaN for two zero or inf inputs.
+  if ((lhs.get_scalar() == 0 && rhs.get_scalar() == 0) ||
+      (lhs.is_inf() && rhs.is_inf())) {
+    return Float32::quiet_nan().to_negative();
+  }
+#endif
+
+  return Float32::FromNonSignallingFloat(lhs.get_scalar() / rhs.get_scalar());
+}
+
 using F32ExpectedFn = base::FunctionRef<Float32(Float32, Float32)>;
 
 void TestF32BinopOnConsts(TestExecutionTier tier, uint8_t opcode,
@@ -335,6 +376,7 @@ void TestF32BinopOnParamAndConst(TestExecutionTier tier, uint8_t opcode,
 F32_BINOP_TEST(Float32Add, kExprF32Add, f32_add_result)
 F32_BINOP_TEST(Float32Sub, kExprF32Sub, f32_sub_result)
 F32_BINOP_TEST(Float32Mul, kExprF32Mul, f32_mul_result)
+F32_BINOP_TEST(Float32Div, kExprF32Div, f32_div_result)
 
 WASM_EXEC_TEST(Float64Add) {
   WasmRunner<int32_t> r(execution_tier);
