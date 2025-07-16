@@ -170,6 +170,24 @@
       "message": "observation: Looks like the spec updated duration formatter code to use ToTemporalDuration instead of ToDurationRecord. One of us should fix that, not in this CL.",
       "revId": "0cd5312ab38ab1ab17260d094abbabfdfa265c5f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae98ff70_9d2eb0f6",
+        "filename": "src/objects/js-duration-format.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1144,
+      "author": {
+        "id": 1526357
+      },
+      "writtenOn": "2025-07-16T21:19:11Z",
+      "side": 1,
+      "message": "https://chromium-review.googlesource.com/c/v8/v8/+/6761514",
+      "parentUuid": "d31d6e78_3923f90b",
+      "revId": "0cd5312ab38ab1ab17260d094abbabfdfa265c5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
