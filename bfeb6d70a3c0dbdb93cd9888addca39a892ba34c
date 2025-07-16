@@ -39,6 +39,30 @@
       },
       "revId": "bfeb6d70a3c0dbdb93cd9888addca39a892ba34c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77bf1f26_5234afed",
+        "filename": "src/builtins/builtins-array.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1499,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-07-16T15:14:26Z",
+      "side": 1,
+      "message": "yeah, the array prototype itself is still mutable",
+      "parentUuid": "8398baeb_f1e1064c",
+      "range": {
+        "startLine": 1499,
+        "startChar": 22,
+        "endLine": 1499,
+        "endChar": 61
+      },
+      "revId": "bfeb6d70a3c0dbdb93cd9888addca39a892ba34c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
