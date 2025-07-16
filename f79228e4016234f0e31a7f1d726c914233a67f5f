@@ -50,6 +50,24 @@
       "message": "FYI: I uploaded a follow-up CL to use this pattern everywhere (checking the result instead of checking the input): https://crrev.com/c/6760395",
       "revId": "f79228e4016234f0e31a7f1d726c914233a67f5f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "afe8e68e_8c3236fb",
+        "filename": "src/compiler/turboshaft/machine-optimization-reducer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 605,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-07-16T13:42:14Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "09707be7_ba513c32",
+      "revId": "f79228e4016234f0e31a7f1d726c914233a67f5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
