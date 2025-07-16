@@ -16,6 +16,23 @@
       "message": "LGTM",
       "revId": "2474d65ecce12d8fac1c12ed0f0c4c406998bbf6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26cdf801_995e913b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-07-16T09:49:12Z",
+      "side": 1,
+      "message": "Thanks! Rubber stamping the code changes though...",
+      "revId": "2474d65ecce12d8fac1c12ed0f0c4c406998bbf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
