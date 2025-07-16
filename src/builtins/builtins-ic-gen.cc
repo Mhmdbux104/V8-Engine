@@ -35,6 +35,46 @@ void Builtins::Generate_LoadICBaseline(compiler::CodeAssemblerState* state) {
   AccessorAssembler assembler(state);
   assembler.GenerateLoadICBaseline();
 }
+void Builtins::Generate_LoadICInObjectNonDoubleFieldBaseline(
+    compiler::CodeAssemblerState* state) {
+  AccessorAssembler assembler(state);
+  assembler.GenerateLoadICInObjectNonDoubleFieldBaseline();
+}
+void Builtins::Generate_LoadICInObjectNonDoubleField0Baseline(
+    compiler::CodeAssemblerState* state) {
+  AccessorAssembler assembler(state);
+  assembler.GenerateLoadICInObjectNonDoubleField0Baseline();
+}
+void Builtins::Generate_LoadICInObjectNonDoubleField1Baseline(
+    compiler::CodeAssemblerState* state) {
+  AccessorAssembler assembler(state);
+  assembler.GenerateLoadICInObjectNonDoubleField1Baseline();
+}
+void Builtins::Generate_LoadICInObjectNonDoubleField2Baseline(
+    compiler::CodeAssemblerState* state) {
+  AccessorAssembler assembler(state);
+  assembler.GenerateLoadICInObjectNonDoubleField2Baseline();
+}
+void Builtins::Generate_LoadICInObjectNonDoubleField3Baseline(
+    compiler::CodeAssemblerState* state) {
+  AccessorAssembler assembler(state);
+  assembler.GenerateLoadICInObjectNonDoubleField3Baseline();
+}
+void Builtins::Generate_LoadICOutOfObjectNonDoubleFieldBaseline(
+    compiler::CodeAssemblerState* state) {
+  AccessorAssembler assembler(state);
+  assembler.GenerateLoadICOutOfObjectNonDoubleFieldBaseline();
+}
+void Builtins::Generate_LoadICConstantFromPrototypeBaseline(
+    compiler::CodeAssemblerState* state) {
+  AccessorAssembler assembler(state);
+  assembler.GenerateLoadICConstantFromPrototypeBaseline();
+}
+void Builtins::Generate_LoadICGenericBaseline(
+    compiler::CodeAssemblerState* state) {
+  AccessorAssembler assembler(state);
+  assembler.GenerateLoadICGenericBaseline();
+}
 void Builtins::Generate_LoadICTrampoline_Megamorphic(
     compiler::CodeAssemblerState* state) {
   AccessorAssembler assembler(state);
