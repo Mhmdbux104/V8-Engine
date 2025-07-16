@@ -16,6 +16,24 @@
       "message": "To land on closed tree, should add to CL description footer:\n\nNo-Tree-Checks: true",
       "revId": "81aeb4f0378b68299921eee02314e87750a3013c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ab267e6_78685f48",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-07-16T14:44:11Z",
+      "side": 1,
+      "message": "nvm - opening the tree also works ;)",
+      "parentUuid": "955a7244_38a6a9e3",
+      "revId": "81aeb4f0378b68299921eee02314e87750a3013c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
