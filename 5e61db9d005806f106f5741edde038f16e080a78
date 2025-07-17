@@ -216,6 +216,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "febec40c_37c2b888",
+        "filename": "third_party/rapidhash-v8/secret.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-07-17T16:11:03Z",
+      "side": 1,
+      "message": "it\u0027s only used in the default HashSeed constructor, right? That could be a zero-valued seed (which would also match most of the old behaviour, you wouldn\u0027t need the WithSeed thing then)",
+      "parentUuid": "2dc668ce_94cce92c",
+      "range": {
+        "startLine": 158,
+        "startChar": 26,
+        "endLine": 158,
+        "endChar": 48
+      },
+      "revId": "5e61db9d005806f106f5741edde038f16e080a78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "eda6ed0a_955009ff",
         "filename": "third_party/rapidhash-v8/secret.h",
         "patchSetId": 4
