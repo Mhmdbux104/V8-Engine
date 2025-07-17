@@ -238,6 +238,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b10edf09_3d3d8f03",
+        "filename": "third_party/rapidhash-v8/secret.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1437132
+      },
+      "writtenOn": "2025-07-17T21:16:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "febec40c_37c2b888",
+      "range": {
+        "startLine": 158,
+        "startChar": 26,
+        "endLine": 158,
+        "endChar": 48
+      },
+      "revId": "5e61db9d005806f106f5741edde038f16e080a78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eda6ed0a_955009ff",
