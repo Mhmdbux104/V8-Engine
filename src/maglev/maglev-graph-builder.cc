@@ -2383,10 +2383,6 @@ size_t MaglevGraphBuilder::StringLengthStaticLowerBound(ValueNode* string,
 
 MaybeReduceResult MaglevGraphBuilder::TryBuildNewConsString(
     ValueNode* left, ValueNode* right, AllocationType allocation_type) {
-  // This optimization is also done by Turboshaft.
-  if (is_turbolev()) {
-    return ReduceResult::Fail();
-  }
   if (!v8_flags.maglev_cons_string_elision) {
     return ReduceResult::Fail();
   }
@@ -2431,8 +2427,13 @@ MaybeReduceResult MaglevGraphBuilder::TryBuildNewConsString(
     ValueNode* new_map = BuildNewConsStringMap(left, right);
     VirtualObject* cons_string =
         CreateConsString(new_map, new_length, left, right);
-    ValueNode* allocation =
+    InlinedAllocation* allocation =
         BuildInlinedAllocation(cons_string, allocation_type);
+
+    // TODO(dmercadier): Make Turbolev escape analysis handle cons strings.
+    if (is_turbolev()) {
+      allocation->ForceEscaping();
+    }
 
     return allocation;
   };
