@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a5ba7a4_99e166b4",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4649,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-07-17T15:28:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a4d954e2_7a8f4533",
+      "range": {
+        "startLine": 4649,
+        "startChar": 26,
+        "endLine": 4649,
+        "endChar": 34
+      },
+      "revId": "2ff9e5f3f012d96de44ba7a45a26ebc6b742d2aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "805a6034_fb441eb1",
@@ -81,6 +105,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "53929e2f_5889585d",
+        "filename": "src/heap/mark-compact-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-07-17T15:28:08Z",
+      "side": 1,
+      "message": "It\u0027s a static method and we don\u0027t have the Isolate here.",
+      "parentUuid": "805a6034_fb441eb1",
+      "range": {
+        "startLine": 92,
+        "startChar": 60,
+        "endLine": 92,
+        "endChar": 61
+      },
+      "revId": "2ff9e5f3f012d96de44ba7a45a26ebc6b742d2aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d2707fb7_104fe6f7",
@@ -94,6 +142,24 @@
       "writtenOn": "2025-07-17T14:53:50Z",
       "side": 1,
       "message": "nit: I think here you can provide as well, it will bail out since the recorded metadata-isolate will be sentinel, but you would avoid TLS.",
+      "revId": "2ff9e5f3f012d96de44ba7a45a26ebc6b742d2aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f32b4d9b_0a3cf960",
+        "filename": "src/heap/mark-compact-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-07-17T15:28:08Z",
+      "side": 1,
+      "message": "It\u0027s a static method and we don\u0027t have the Isolate here.",
+      "parentUuid": "d2707fb7_104fe6f7",
       "revId": "2ff9e5f3f012d96de44ba7a45a26ebc6b742d2aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
