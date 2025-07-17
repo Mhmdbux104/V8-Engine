@@ -3158,6 +3158,8 @@ void BytecodeGenerator::VisitForOfStatement(ForOfStatement* stmt) {
   builder()->LoadFalse();
   builder()->StoreAccumulatorInRegister(done);
 
+  BytecodeLabel assign_to_each;
+
   BuildTryFinally(
       // Try block.
       [&]() {
@@ -3174,11 +3176,20 @@ void BytecodeGenerator::VisitForOfStatement(ForOfStatement* stmt) {
           RegisterAllocationScope allocation_scope(this);
           Register next_result = register_allocator()->NewRegister();
 
+          builder()->SetExpressionAsStatementPosition(stmt->each(),
+                                                      /* is_breakable */ false);
+
+          if (v8_flags.for_of_optimization) {
+            builder()->ForOfNext(iterator.object(), iterator.next(),
+                                 next_result);
+            loop_builder.BreakIfTrue(ToBooleanMode::kConvertToBoolean);
+
+            builder()->Jump(&assign_to_each);
+          }
+
           // Call the iterator's .next() method. Break from the loop if the
           // `done` property is truthy, otherwise load the value from the
           // iterator result and append the argument.
-          builder()->SetExpressionAsStatementPosition(stmt->each(),
-                                                      /* is_breakable */ false);
           BuildIteratorNext(iterator, next_result);
           builder()->LoadNamedProperty(
               next_result, ast_string_constants()->done_string(),
@@ -3197,6 +3208,7 @@ void BytecodeGenerator::VisitForOfStatement(ForOfStatement* stmt) {
               .LoadFalse()
               .StoreAccumulatorInRegister(done);
 
+          builder()->Bind(&assign_to_each);
           // Assign to the 'each' target.
           builder()->SetExpressionAsStatementPosition(stmt->each());
           AssignmentLhsData lhs_data = PrepareAssignmentLhs(stmt->each());
