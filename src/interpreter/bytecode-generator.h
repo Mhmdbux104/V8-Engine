@@ -73,6 +73,8 @@ class BytecodeGenerator final : public AstVisitor<BytecodeGenerator> {
   void VisitModuleDeclarations(Declaration::List* declarations);
   void VisitGlobalDeclarations(Declaration::List* declarations);
   void VisitDeclarations(Declaration::List* declarations);
+  void VisitConsecutivePrototypeAssignments(std::vector<Property*> properties,
+                                            Variable* var);
   void VisitStatements(const ZonePtrList<Statement>* statments, int start = 0);
 
  private:
