@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a07d75bc_00930eb2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1526357
+      },
+      "writtenOn": "2025-07-17T15:41:24Z",
+      "side": 1,
+      "message": "The crashes were because we lazy-initialize Temporal, so any codepath that calls ConstructRustWrappingType will fail if it\u0027s called before anything Temporal is initialized. I moved the code over to not constructing a JSTemporalDuration, instead operating on the internal temporal_rs::Duration.\n\nI\u0027ve fixed the crashes; we still have some issues with out-of-range durations that I need to look into.",
+      "revId": "50a3f603512d4e296ee82ec2b540f7bb662b70c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
