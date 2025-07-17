@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "6d3ece48fb3fcb34f91ec422a634eb0a775a8113",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "295b5216_6080ece1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-07-17T10:58:36Z",
+      "side": 1,
+      "message": "To prevent issues like https://ci.chromium.org/ui/p/v8/builders/ci/V8%20Linux64%20-%20PKU%20-%20debug%20builder/1273/overview",
+      "revId": "6d3ece48fb3fcb34f91ec422a634eb0a775a8113",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
