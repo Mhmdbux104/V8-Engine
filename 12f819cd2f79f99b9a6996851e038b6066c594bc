@@ -75,6 +75,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c290b7be_3d3063e3",
+        "filename": "test/cctest/wasm/test-run-wasm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-07-17T13:22:13Z",
+      "side": 1,
+      "message": "I removed any mention of \"strange\" as that\u0027s pretty subjective :)",
+      "parentUuid": "61561c63_d5f8b542",
+      "range": {
+        "startLine": 208,
+        "startChar": 26,
+        "endLine": 208,
+        "endChar": 33
+      },
+      "revId": "12f819cd2f79f99b9a6996851e038b6066c594bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0b15038c_375e91bc",
@@ -98,6 +122,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "feab29c7_0427593e",
+        "filename": "test/cctest/wasm/test-run-wasm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-07-17T13:22:13Z",
+      "side": 1,
+      "message": "No, NaN propagation on arm returns an input NaN, but division by zero always produces the canonical quiet nan.",
+      "parentUuid": "0b15038c_375e91bc",
+      "range": {
+        "startLine": 211,
+        "startChar": 4,
+        "endLine": 211,
+        "endChar": 25
+      },
+      "revId": "12f819cd2f79f99b9a6996851e038b6066c594bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a0e359d6_86cf52a4",
@@ -111,6 +159,30 @@
       "writtenOn": "2025-07-16T13:52:51Z",
       "side": 1,
       "message": "strange how?",
+      "range": {
+        "startLine": 225,
+        "startChar": 26,
+        "endLine": 225,
+        "endChar": 33
+      },
+      "revId": "12f819cd2f79f99b9a6996851e038b6066c594bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6796aade_b144e7a4",
+        "filename": "test/cctest/wasm/test-run-wasm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-07-17T13:22:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a0e359d6_86cf52a4",
       "range": {
         "startLine": 225,
         "startChar": 26,
