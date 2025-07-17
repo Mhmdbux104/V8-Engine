@@ -56,6 +56,30 @@
       },
       "revId": "d80470f532dbb0310a03f5d7cd82ac6901f162ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c15b8534_7ea67d07",
+        "filename": "tools/clusterfuzz/foozzie/v8_foozzie.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-07-17T13:13:12Z",
+      "side": 1,
+      "message": "Some old leftovers. I removed them now. I think we kept them right after removing those experiments... not sure why. Not some years have passed. Just dead configs.",
+      "parentUuid": "01d7478d_e895d96e",
+      "range": {
+        "startLine": 78,
+        "startChar": 10,
+        "endLine": 78,
+        "endChar": 26
+      },
+      "revId": "d80470f532dbb0310a03f5d7cd82ac6901f162ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
