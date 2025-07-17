@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "31ab126c42ff6ec101beb6ce15ebe14ca0e7bf33",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0fbc51d4_82c49266",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-07-17T09:17:20Z",
+      "side": 1,
+      "message": "lgtm from Manish means lgtm from me.",
+      "revId": "31ab126c42ff6ec101beb6ce15ebe14ca0e7bf33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
