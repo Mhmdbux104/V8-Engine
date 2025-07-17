@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fdcd14e7_3d1f7a00",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-07-17T06:54:20Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "96e8cd2d09f7f6956ff073c9b0b4febb0c543425",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ba465b55_58ecf968",
@@ -14,6 +31,30 @@
       "writtenOn": "2025-07-16T23:18:05Z",
       "side": 1,
       "message": "I added this benchmarksuit in the existing forof.js file. I need to pass flags just for this benchmarksuit and not `ForOf` suit. The only way I can find was to add a new entry in this json file and pass the flags. But, I am not sure if duplicate name (`Iterator`) works. I used the same name because I wanted two benchmarks (`ForOf` and `ForOfWithOptimization`) be in a same test subset. Is there any other way to do that? Maybe I have to use a new name.",
+      "range": {
+        "startLine": 256,
+        "startChar": 18,
+        "endLine": 256,
+        "endChar": 39
+      },
+      "revId": "96e8cd2d09f7f6956ff073c9b0b4febb0c543425",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "014c70fa_fbf52727",
+        "filename": "test/js-perf-test/JSTests5.json",
+        "patchSetId": 5
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-07-17T06:54:20Z",
+      "side": 1,
+      "message": "I\u0027d assume the duplicate name won\u0027t work, but I\u0027m not sure (and this benchmark is very under-maintained, so, I don\u0027t think anyone knows by heart). Is it important they\u0027re both in the same suite? Maybe not? Feel free to do whatever works. When in doubt, you can just use a different name. Benchmarks are not very comparable to each other anyway, these microbenchmarks give reliable results mostly in the cases where you land something and want to see the effects of that, but comparing two benchmarks against each other is not easy to get right.",
+      "parentUuid": "ba465b55_58ecf968",
       "range": {
         "startLine": 256,
         "startChar": 18,
