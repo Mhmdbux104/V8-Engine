@@ -307,4 +307,10 @@ void MutablePageMetadata::MarkNeverEvacuate() {
   SetFlagMaybeExecutable(MemoryChunk::NEVER_EVACUATE);
 }
 
+void MutablePageMetadata::SetInitialFlags(MemoryChunk::MainThreadFlags flags) {
+  // This sets up the initial flags that are then cross checked against
+  // untrusted flags.
+  trusted_main_thread_flags_ = flags;
+}
+
 }  // namespace v8::internal

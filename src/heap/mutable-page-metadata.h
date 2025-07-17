@@ -100,6 +100,7 @@ class MutablePageMetadata : public MemoryChunkMetadata {
                       VirtualMemory reservation, PageSize page_size);
 
   MemoryChunk::MainThreadFlags InitialFlags(Executability executable) const;
+  void SetInitialFlags(MemoryChunk::MainThreadFlags flags);
   void SetOldGenerationPageFlags(MarkingMode marking_mode);
   void SetYoungGenerationPageFlags(MarkingMode marking_mode);
 
@@ -372,6 +373,9 @@ class MutablePageMetadata : public MemoryChunkMetadata {
   // Counts the number of young gen GCs that a page survived in new space. This
   // counter is reset to 0 whenever the page is empty.
   size_t age_in_new_space_ = 0;
+
+  MemoryChunk::MainThreadFlags trusted_main_thread_flags_ =
+      MemoryChunk::Flag::NO_FLAGS;
 
   MarkingBitmap marking_bitmap_;
 

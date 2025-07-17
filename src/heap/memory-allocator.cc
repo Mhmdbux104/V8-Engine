@@ -477,6 +477,7 @@ PageMetadata* MemoryAllocator::AllocatePage(
   } else {
     chunk = new (chunk_info->chunk) MemoryChunk(flags, metadata);
   }
+  metadata->SetInitialFlags(flags);
 
 #ifdef DEBUG
   if (chunk->executable()) RegisterExecutableMemoryChunk(metadata);
@@ -563,6 +564,7 @@ LargePageMetadata* MemoryAllocator::AllocateLargePage(LargeObjectSpace* space,
   } else {
     chunk = new (chunk_info->chunk) MemoryChunk(flags, metadata);
   }
+  metadata->SetInitialFlags(flags);
 
 #ifdef DEBUG
   if (chunk->executable()) RegisterExecutableMemoryChunk(metadata);
