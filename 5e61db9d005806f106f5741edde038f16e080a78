@@ -144,6 +144,53 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d67c9d56_3bb0c18f",
+        "filename": "third_party/rapidhash-v8/secret.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-07-17T15:06:25Z",
+      "side": 1,
+      "message": "could just drop it I reckon",
+      "parentUuid": "5acaa52c_997ec50b",
+      "range": {
+        "startLine": 158,
+        "startChar": 26,
+        "endLine": 158,
+        "endChar": 48
+      },
+      "revId": "5e61db9d005806f106f5741edde038f16e080a78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eda6ed0a_955009ff",
+        "filename": "third_party/rapidhash-v8/secret.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-07-17T15:06:25Z",
+      "side": 1,
+      "message": "can you make this (and the helpers) conditional on the build flag?",
+      "range": {
+        "startLine": 162,
+        "startChar": 19,
+        "endLine": 162,
+        "endChar": 40
+      },
+      "revId": "5e61db9d005806f106f5741edde038f16e080a78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5d840507_e5eccf6a",
         "filename": "third_party/rapidhash-v8/secret.h",
         "patchSetId": 4
@@ -179,6 +226,30 @@
       "side": 1,
       "message": "i wondered the same thing... if another human agrees it looks safe to change it to 3 in this loop i\u0027ll do it.",
       "parentUuid": "5d840507_e5eccf6a",
+      "range": {
+        "startLine": 169,
+        "startChar": 25,
+        "endLine": 169,
+        "endChar": 27
+      },
+      "revId": "5e61db9d005806f106f5741edde038f16e080a78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e126ca67_ded849d9",
+        "filename": "third_party/rapidhash-v8/secret.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-07-17T15:06:25Z",
+      "side": 1,
+      "message": "Fair enough, I\u0027m a human (afaik) and I think it looks safe to change.",
+      "parentUuid": "5bd69ef8_16c6f9ae",
       "range": {
         "startLine": 169,
         "startChar": 25,

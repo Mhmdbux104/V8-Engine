@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4f117966_a02074e4",
+        "filename": "src/debug/debug-interface.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 929,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-07-17T15:06:25Z",
+      "side": 0,
+      "message": "test expectations in Chromium, I had those fail when I changed the hash to rapidhash in the first place.",
+      "parentUuid": "2c1be040_89853b83",
+      "range": {
+        "startLine": 929,
+        "startChar": 70,
+        "endLine": 929,
+        "endChar": 73
+      },
+      "revId": "638add6d35712871aa6db0a6993cb143d59aaaf0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e9fc7075_527f9063",
         "filename": "src/objects/string-table.cc",
         "patchSetId": 4
