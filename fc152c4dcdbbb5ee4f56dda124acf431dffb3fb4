@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "62f755f3_fd1826bf",
+        "filename": "test/fuzzer/inspector-fuzzer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 647,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-07-17T17:26:54Z",
+      "side": 1,
+      "message": "After we spent quite some time trying to make the \"recreate the `FuzzerSupport`\" to work which is just not possible due to the various issues with things like `AdvanceStartupState`, the Sandbox and other issues, I want to re-raise this question:\nWhy does it seem \"clean\" that each fuzzer specifies what it wants to fuzz but no fuzzer may specify what it wants to do at startup?\nShouldn\u0027t `LLVMFuzzerTestOneInput` and `LLVMFuzzerInitialize` be treated consistently especially given that we now have evidence that different fuzzers want to do different things here?\nWe can discuss about code duplication but this duplication is just caused by the fact that so far most fuzzers have done the same stuff at startup and that is only the case because the fuzzers don\u0027t set the flags cleanly at startup as discussed. (E.g. I\u0027d argue that the flag part of `EnableExperimentalWasmFeatures` should run *before* initializing the `Isolate` and then we wouldn\u0027t even have to worry about `v8_flags.shared_heap` because that\u0027s implied by `v8_flags.experimental_wasm_shared` and similarly for `v8_flags.shared_string_table`, so we wouldn\u0027t have to worry about manually setting implied flags either.)\n\nWe can certainly split it out into a separate CL to not mix up these different things but I\u0027d argue very heavily in favor of making each fuzzer set its own startup logic if the fuzzer needs one.",
+      "parentUuid": "f1868c07_e83028c2",
+      "range": {
+        "startLine": 640,
+        "startChar": 0,
+        "endLine": 647,
+        "endChar": 20
+      },
+      "revId": "fc152c4dcdbbb5ee4f56dda124acf431dffb3fb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "eb080a47_d1917db0",
         "filename": "test/fuzzer/wasm/deopt.cc",
         "patchSetId": 7
