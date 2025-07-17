@@ -8,6 +8,7 @@
 #include <utility>
 
 #include "src/base/base-export.h"
+#include "src/base/logging.h"
 #include "src/execution/local-isolate.h"
 #include "src/maglev/maglev-graph-optimizer.h"
 #include "src/maglev/maglev-graph-processor.h"
@@ -256,6 +257,8 @@ ValueNode* MaglevInliner::EnsureTagged(MaglevGraphBuilder& builder,
           {node});
     case ValueRepresentation::kTagged:
       return node;
+    case ValueRepresentation::kNone:
+      UNREACHABLE();
   }
 }
 
