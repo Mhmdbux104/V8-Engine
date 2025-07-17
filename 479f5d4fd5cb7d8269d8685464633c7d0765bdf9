@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b1f3bba_fed0438f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-07-17T15:16:33Z",
+      "side": 1,
+      "message": "Oli, I see that you introduced the equality and the two different (!?) hash_value functions last year (https://crrev.com/c/5244669, https://crrev.com/c/5257578).\nIs there a reason why they need to be defined like that or can we define them equivalent to the Float32 equality (more strict, checking every bit)?",
+      "revId": "479f5d4fd5cb7d8269d8685464633c7d0765bdf9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
