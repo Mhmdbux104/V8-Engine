@@ -5046,10 +5046,15 @@ MaybeDirectHandle<String> JSTemporalPlainMonthDay::ToLocaleString(
 Maybe<int64_t> JSTemporalPlainMonthDay::GetEpochMillisecondsFor(
     Isolate* isolate, std::string_view time_zone) {
   std::unique_ptr<temporal_rs::PlainDate> date;
+
+  auto partial_date = temporal::kNullPartialDate;
+  // TODO (manishearth, 432343766): Switch to .year() when it is available
+  // Or https://github.com/boa-dev/temporal/issues/410
+  partial_date.year = month_day()->raw()->iso_year();
   MOVE_RETURN_ON_EXCEPTION(
       isolate, date,
       ExtractRustResult(isolate,
-                        month_day()->raw()->to_plain_date(std::nullopt)));
+                        month_day()->raw()->to_plain_date(partial_date)));
   return temporal::GetEpochMillisecondsForDate(isolate, *date, time_zone);
 }
 
@@ -5307,10 +5312,15 @@ MaybeDirectHandle<String> JSTemporalPlainYearMonth::ToLocaleString(
 Maybe<int64_t> JSTemporalPlainYearMonth::GetEpochMillisecondsFor(
     Isolate* isolate, std::string_view time_zone) {
   std::unique_ptr<temporal_rs::PlainDate> date;
+
+  auto partial_date = temporal::kNullPartialDate;
+  // TODO (manishearth): We should ideally be using the refDay here
+  // https://github.com/boa-dev/temporal/issues/410
+  partial_date.day = 1;
   MOVE_RETURN_ON_EXCEPTION(
       isolate, date,
       ExtractRustResult(isolate,
-                        year_month()->raw()->to_plain_date(std::nullopt)));
+                        year_month()->raw()->to_plain_date(partial_date)));
   return temporal::GetEpochMillisecondsForDate(isolate, *date, time_zone);
 }
 
