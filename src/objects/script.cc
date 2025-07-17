@@ -5,6 +5,7 @@
 #include "src/objects/script.h"
 
 #include "src/ast/ast.h"
+#include "src/common/globals.h"
 #include "src/objects/shared-function-info-inl.h"
 #include "src/utils/hex-format.h"
 #include "src/utils/sha-256.h"
@@ -31,6 +32,10 @@ MaybeHandle<SharedFunctionInfo> Script::FindSharedFunctionInfo(
   }
   Handle<SharedFunctionInfo> result(Cast<SharedFunctionInfo>(heap_object),
                                     isolate);
+  CHECK_EQ(result->StartPosition(), function_literal->start_position());
+  CHECK_EQ(result->EndPosition(), function_literal->end_position());
+  CHECK_EQ(result->function_literal_id(kRelaxedLoad),
+           function_literal->function_literal_id());
   function_literal->set_shared_function_info(result);
   return result;
 }
