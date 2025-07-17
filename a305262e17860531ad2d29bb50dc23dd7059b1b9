@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e2a8b70_e89407f4",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 7437,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-07-17T17:44:50Z",
+      "side": 0,
+      "message": "This is actually the case:\nThe underlying `StoreObjectField` only uses the argument if we store a reference field: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/wasm/baseline/liftoff-compiler.cc;l\u003d10150;drc\u003de8bdb12beb1b4753854d55ce5e7c420b1cdd5247\n(Which makes sense, the write barrier can\u0027t be used on untagged values.)",
+      "range": {
+        "startLine": 7437,
+        "startChar": 52,
+        "endLine": 7437,
+        "endChar": 67
+      },
+      "revId": "a305262e17860531ad2d29bb50dc23dd7059b1b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74dfb6d3_86342cfa",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 10174,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-07-17T17:44:50Z",
+      "side": 0,
+      "message": "I did this already but forgot to remove the `TODO`, see the `\u0026protected_load_pc` in combination with line 10179.",
+      "revId": "a305262e17860531ad2d29bb50dc23dd7059b1b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8669b3c8_b445d4c2",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3465,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-07-17T17:44:50Z",
+      "side": 0,
+      "message": "Also done already with the `.is_shared()` in the two calls below.",
+      "revId": "a305262e17860531ad2d29bb50dc23dd7059b1b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
