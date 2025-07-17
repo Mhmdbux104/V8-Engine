@@ -39,6 +39,30 @@
       },
       "revId": "cae40345e5195e6488e22d1d173a272b88f033e2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2bb81212_7cb05f38",
+        "filename": "src/compiler/turboshaft/machine-optimization-reducer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 606,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-07-17T13:32:40Z",
+      "side": 1,
+      "message": "Hm, my goal is usually to reduce the number of macros in the code base. Since you are the owner here I added it anyway, ensuring to leave the \"k\" prefix as part of the macro argument, to make it more code-searchable.\nIs this what you had in mind?",
+      "parentUuid": "e9e48d23_94280652",
+      "range": {
+        "startLine": 605,
+        "startChar": 10,
+        "endLine": 606,
+        "endChar": 16
+      },
+      "revId": "cae40345e5195e6488e22d1d173a272b88f033e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
