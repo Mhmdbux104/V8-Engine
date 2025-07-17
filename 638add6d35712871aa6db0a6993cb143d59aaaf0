@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2c1be040_89853b83",
+        "filename": "src/debug/debug-interface.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 929,
+      "author": {
+        "id": 1437132
+      },
+      "writtenOn": "2025-07-17T14:44:11Z",
+      "side": 0,
+      "message": "the tests are passing and i didn\u0027t have to update expectations so i think its ok?",
+      "parentUuid": "d6ea36fc_3cec0a04",
+      "range": {
+        "startLine": 929,
+        "startChar": 70,
+        "endLine": 929,
+        "endChar": 73
+      },
+      "revId": "638add6d35712871aa6db0a6993cb143d59aaaf0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e9fc7075_527f9063",
         "filename": "src/objects/string-table.cc",
         "patchSetId": 4
@@ -37,6 +61,30 @@
       "writtenOn": "2025-07-17T11:09:35Z",
       "side": 0,
       "message": "wait, was this just super broken?",
+      "range": {
+        "startLine": 596,
+        "startChar": 73,
+        "endLine": 596,
+        "endChar": 77
+      },
+      "revId": "638add6d35712871aa6db0a6993cb143d59aaaf0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44ee42d1_f0312284",
+        "filename": "src/objects/string-table.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 596,
+      "author": {
+        "id": 1437132
+      },
+      "writtenOn": "2025-07-17T14:44:11Z",
+      "side": 0,
+      "message": "yeah i guess it was coercing to boolean? weird for sure",
+      "parentUuid": "e9fc7075_527f9063",
       "range": {
         "startLine": 596,
         "startChar": 73,

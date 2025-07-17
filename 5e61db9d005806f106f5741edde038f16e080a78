@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "96b14fba_ecfe6af3",
+        "filename": "src/DEPS",
+        "patchSetId": 4
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1437132
+      },
+      "writtenOn": "2025-07-17T14:44:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0dc23314_3c727ece",
+      "range": {
+        "startLine": 137,
+        "startChar": 1,
+        "endLine": 157,
+        "endChar": 3
+      },
+      "revId": "5e61db9d005806f106f5741edde038f16e080a78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bee246d8_4d9410b0",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-07-17T11:09:35Z",
       "side": 1,
       "message": "should this be `begin() + kInt64Size`?",
+      "range": {
+        "startLine": 6171,
+        "startChar": 63,
+        "endLine": 6171,
+        "endChar": 68
+      },
+      "revId": "5e61db9d005806f106f5741edde038f16e080a78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bfdb4401_4a7cb12c",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 6171,
+      "author": {
+        "id": 1437132
+      },
+      "writtenOn": "2025-07-17T14:44:11Z",
+      "side": 1,
+      "message": "well it currently outputs 4 values, so only if that changed",
+      "parentUuid": "bee246d8_4d9410b0",
       "range": {
         "startLine": 6171,
         "startChar": 63,
@@ -72,6 +120,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5acaa52c_997ec50b",
+        "filename": "third_party/rapidhash-v8/secret.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1437132
+      },
+      "writtenOn": "2025-07-17T14:44:11Z",
+      "side": 1,
+      "message": "yeah i wasn\u0027t really sure what to call it, i\u0027m open to better suggestions",
+      "parentUuid": "82953efb_026c7f5f",
+      "range": {
+        "startLine": 158,
+        "startChar": 26,
+        "endLine": 158,
+        "endChar": 48
+      },
+      "revId": "5e61db9d005806f106f5741edde038f16e080a78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5d840507_e5eccf6a",
         "filename": "third_party/rapidhash-v8/secret.h",
         "patchSetId": 4
@@ -83,6 +155,30 @@
       "writtenOn": "2025-07-17T11:09:35Z",
       "side": 1,
       "message": "why 4, isn\u0027t the secret 3 values?",
+      "range": {
+        "startLine": 169,
+        "startChar": 25,
+        "endLine": 169,
+        "endChar": 27
+      },
+      "revId": "5e61db9d005806f106f5741edde038f16e080a78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5bd69ef8_16c6f9ae",
+        "filename": "third_party/rapidhash-v8/secret.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1437132
+      },
+      "writtenOn": "2025-07-17T14:44:11Z",
+      "side": 1,
+      "message": "i wondered the same thing... if another human agrees it looks safe to change it to 3 in this loop i\u0027ll do it.",
+      "parentUuid": "5d840507_e5eccf6a",
       "range": {
         "startLine": 169,
         "startChar": 25,
@@ -116,6 +212,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a649fe09_c22aca34",
+        "filename": "third_party/rapidhash-v8/secret.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1437132
+      },
+      "writtenOn": "2025-07-17T14:44:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0c2269ac_15017b5a",
+      "range": {
+        "startLine": 175,
+        "startChar": 23,
+        "endLine": 175,
+        "endChar": 31
+      },
+      "revId": "5e61db9d005806f106f5741edde038f16e080a78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "71f273af_9de6fe9a",
@@ -129,6 +249,30 @@
       "writtenOn": "2025-07-17T11:09:35Z",
       "side": 1,
       "message": "we have `base::bits::CountPopulation`, use that",
+      "range": {
+        "startLine": 182,
+        "startChar": 12,
+        "endLine": 182,
+        "endChar": 32
+      },
+      "revId": "5e61db9d005806f106f5741edde038f16e080a78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff286c95_85941665",
+        "filename": "third_party/rapidhash-v8/secret.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1437132
+      },
+      "writtenOn": "2025-07-17T14:44:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "71f273af_9de6fe9a",
       "range": {
         "startLine": 182,
         "startChar": 12,
