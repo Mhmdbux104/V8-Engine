@@ -26,8 +26,6 @@
 // OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 // Flags: --concurrent-recompilation
-// Flags: --no-always-turbofan
-
 Debug = debug.Debug;
 
 function listener(event, exec_state, event_data, data) {

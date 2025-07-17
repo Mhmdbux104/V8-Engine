@@ -645,22 +645,6 @@ class SystemTest(unittest.TestCase):
     self.assertIn(
         'Dropped second config using --jitless based on content rule.', stdout)
 
-  def testAvoidCrossArchComparison(self):
-    """We turn a cross-arch into a same-arch comparison if a directive is in
-    the baseline output.
-    """
-    stdout = run_foozzie(
-        'build3',
-        '--first-config-extra-flags=--avoid-cross-arch',
-        second_config='ignition_turbo_opt',
-        filename='fuzz-123.js')
-
-    self.assertIn('# Adjusted experiments based on baseline output', stdout)
-    self.assertIn(
-        'Running the default config on the same architecture.', stdout)
-    self.assertIn(
-        'Running the second config on the same architecture.', stdout)
-
   def testSkipSuppressions(self):
     """Test that the suppressions file is not passed when skipping
     suppressions.

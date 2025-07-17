@@ -12,7 +12,6 @@ EXTRA_FLAGS = [
     (0.05, '--always-osr'),
     (0.05, '--always-osr-from-maglev'),
     (0.05, '--always-sparkplug'),
-    (0.05, '--always-turbofan'),
     (0.1, '--assert-types'),
     (0.1, '--cache=code'),
     (0.1, '--force-slow-path'),

@@ -3,8 +3,6 @@
 // found in the LICENSE file.
 
 // Flags: --allow-natives-syntax --turbolev --turbofan
-// Flags: --no-always-turbofan
-
 let o = { "a" : 42, "b": 17, "c": 1 };
 
 function load_const_key(k) {

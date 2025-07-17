@@ -3,8 +3,6 @@
 // found in the LICENSE file.
 
 // Flags: --allow-natives-syntax --turbolev --turbofan
-// Flags: --no-always-turbofan
-
 %NeverOptimizeFunction(h);
 function h(x, d) {
   if (d == 2) { return f(x, d-1); }

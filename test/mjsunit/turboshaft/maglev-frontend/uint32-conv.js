@@ -3,8 +3,6 @@
 // found in the LICENSE file.
 
 // Flags: --allow-natives-syntax --turbolev --turbofan
-// Flags: --no-always-turbofan
-
 const arr = new Uint32Array(2);
 function uint_to_i32_f64() {
   let v1 = arr[0] + 7; // requires Uint32->Int32 conversion

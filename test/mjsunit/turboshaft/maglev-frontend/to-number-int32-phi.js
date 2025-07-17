@@ -3,8 +3,6 @@
 // found in the LICENSE file.
 
 // Flags: --allow-natives-syntax --turbolev --turbofan
-// Flags: --no-always-turbofan
-
 function check_int32_is_smi(a, b) {
   let v1 = a + 1_000_000_000;
   let phi = b ? v1 : 42;  // Int32 inputs for the Smi, which means that it can

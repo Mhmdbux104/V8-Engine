@@ -3,8 +3,6 @@
 // found in the LICENSE file.
 
 // Flags: --allow-natives-syntax --turbolev --turbofan
-// Flags: --no-always-turbofan
-
 function foo(arr, x) {
   let sum = 0;
   let v = 4.65; // {v} will be a HoleyFloat64 Phi

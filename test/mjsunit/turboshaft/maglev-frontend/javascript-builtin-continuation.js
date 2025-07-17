@@ -3,8 +3,6 @@
 // found in the LICENSE file.
 
 // Flags: --allow-natives-syntax --turbolev --turbofan
-// Flags: --no-always-turbofan
-
 let arr = [1, 2, 3, 4, 5, 6];
 
 // Make this slot mutable by assigning it twice. This ensures we are not adding

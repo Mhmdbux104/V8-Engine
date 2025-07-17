@@ -3,8 +3,6 @@
 // found in the LICENSE file.
 
 // Flags: --allow-natives-syntax --turbo-inline-array-builtins --turbofan
-// Flags: --no-always-turbofan
-
 const arr = [];
 const arrHoley = [];
 arrHoley[10000] = 42;

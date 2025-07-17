@@ -20,7 +20,6 @@ namespace v8::internal::compiler {
 using RunUnwindingInfoTest = TestWithContext;
 
 TEST_F(RunUnwindingInfoTest, RunUnwindingInfo) {
-  v8_flags.always_turbofan = true;
   v8_flags.perf_prof_unwinding_info = true;
 
   FunctionTester tester(i_isolate(),

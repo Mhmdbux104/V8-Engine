@@ -60,15 +60,6 @@ CONFIGS = dict(
     ignition_turbo_no_ic=[
         '--no-use-ic',
     ],
-    ignition_turbo_opt=[
-        '--always-turbofan',
-        '--no-liftoff',
-    ],
-    ignition_turbo_opt_eager=[
-        '--always-turbofan',
-        '--no-lazy',
-        '--no-lazy-inner-functions',
-    ],
     ignition_maglev=[
         '--maglev',
         '--turbo-filter=~',
@@ -78,10 +69,6 @@ CONFIGS = dict(
         '--jitless',
     ],
     slow_path=[
-        '--force-slow-path',
-    ],
-    slow_path_opt=[
-        '--always-turbofan',
         '--force-slow-path',
     ],
 )
@@ -207,7 +194,6 @@ DISALLOWED_FLAG_PREFIXES = [
 # No need to list other contradictions, they are omitted by the
 # --fuzzing flag).
 CONTRADICTORY_FLAGS = [
-  ('--always-turbofan', '--jitless'),
   ('--assert-types', '--stress-concurrent-inlining'),
   ('--assert-types', '--stress-concurrent-inlining-attach-code'),
   ('--jitless', '--stress-concurrent-inlining'),
