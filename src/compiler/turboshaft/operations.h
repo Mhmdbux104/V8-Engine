@@ -242,6 +242,7 @@ using Variable = SnapshotTable<OpIndex, VariableData>::Key;
   V(CheckEqualsInternalizedString)              \
   V(CheckMaps)                                  \
   V(CompareMaps)                                \
+  V(ConsStringMap)                              \
   V(Float64Is)                                  \
   V(ObjectIs)                                   \
   V(ObjectIsNumericValue)                       \
@@ -5867,6 +5868,27 @@ struct StringOrOddballStrictEqualOp
 
   StringOrOddballStrictEqualOp(V<HeapObject> left, V<HeapObject> right)
       : Base(left, right) {}
+
+  auto options() const { return std::tuple{}; }
+};
+
+struct ConsStringMapOp : FixedArityOperationT<2, ConsStringMapOp> {
+  static constexpr OpEffects effects = OpEffects();
+
+  base::Vector<const RegisterRepresentation> outputs_rep() const {
+    return RepVector<RegisterRepresentation::Tagged()>();
+  }
+
+  base::Vector<const MaybeRegisterRepresentation> inputs_rep(
+      ZoneVector<MaybeRegisterRepresentation>& storage) const {
+    return MaybeRepVector<MaybeRegisterRepresentation::Tagged(),
+                          MaybeRegisterRepresentation::Tagged()>();
+  }
+
+  V<Map> left() const { return Base::input<Map>(0); }
+  V<Map> right() const { return Base::input<Map>(1); }
+
+  ConsStringMapOp(V<Map> left, V<Map> right) : Base(left, right) {}
 
   auto options() const { return std::tuple{}; }
 };

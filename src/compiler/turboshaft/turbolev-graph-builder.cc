@@ -2789,7 +2789,8 @@ class GraphBuildingNodeProcessor {
   }
   maglev::ProcessResult Process(maglev::ConsStringMap* node,
                                 const maglev::ProcessingState& state) {
-    UNREACHABLE();
+    SetMap(node, __ ConsStringMap(Map(node->lhs()), Map(node->rhs())));
+    return maglev::ProcessResult::kContinue;
   }
   maglev::ProcessResult Process(maglev::StringEqual* node,
                                 const maglev::ProcessingState& state) {
@@ -5371,9 +5372,9 @@ class GraphBuildingNodeProcessor {
       // We need to add HeapNumbers as dematerialized HeapNumbers (rather than
       // simply NumberConstant), because they could be mutable HeapNumber
       // fields, in which case we don't want GVN to merge them.
-      constexpr int kNumberOfField = 2;  // map + value
+      constexpr int kNumberOfFields = 2;  // map + value
       builder.AddDematerializedObject(deduplicator_.CreateUnduplicatableId().id,
-                                      kNumberOfField);
+                                      kNumberOfFields);
       builder.AddInput(MachineType::AnyTagged(),
                        __ HeapConstant(local_factory_->heap_number_map()));
       builder.AddInput(MachineType::Float64(),
@@ -5391,9 +5392,15 @@ class GraphBuildingNodeProcessor {
       case maglev::VirtualObject::kHeapNumber:
         // Handled above
         UNREACHABLE();
-      case maglev::VirtualObject::kConsString:
-        // TODO(olivf): Support elided maglev cons strings in turbolev.
-        UNREACHABLE();
+      case maglev::VirtualObject::kConsString: {
+        builder.AddDematerializedStringConcat(
+            deduplicator_.CreateUnduplicatableId().id);
+        AddVirtualObjectNestedValue(builder, virtual_objects,
+                                    vobj->cons_string().first());
+        AddVirtualObjectNestedValue(builder, virtual_objects,
+                                    vobj->cons_string().second());
+        break;
+      }
       case maglev::VirtualObject::kFixedDoubleArray: {
         constexpr int kMapAndLengthFieldCount = 2;
         uint32_t length = vobj->double_elements_length();

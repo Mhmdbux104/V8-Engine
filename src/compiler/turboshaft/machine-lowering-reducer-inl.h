@@ -1814,7 +1814,7 @@ class MachineLoweringReducer : public Next {
 
   V<ConsString> REDUCE(NewConsString)(V<Word32> length, V<String> first,
                                       V<String> second) {
-    ScopedVar<Map> map(this);
+    V<Map> map;
 
     // Determine the instance types of {first} and {second}.
     StringEncoding first_encoding = GetStringEncoding(first);
@@ -1848,16 +1848,7 @@ class MachineLoweringReducer : public Next {
         second_type = __ Word32Constant(kAllOnesMask);
       }
 
-      static_assert(kOneByteStringTag != 0);
-      static_assert(kTwoByteStringTag == 0);
-      V<Word32> instance_type = __ Word32BitwiseAnd(first_type, second_type);
-      V<Word32> encoding =
-          __ Word32BitwiseAnd(instance_type, kStringEncodingMask);
-      IF (__ Word32Equal(encoding, kTwoByteStringTag)) {
-        map = __ HeapConstant(factory_->cons_two_byte_string_map());
-      } ELSE {
-        map = __ HeapConstant(factory_->cons_one_byte_string_map());
-      }
+      map = ConsStringMapFromInstanceTypes(first_type, second_type);
     }
 
     // Allocate the resulting ConsString.
@@ -2703,6 +2694,31 @@ class MachineLoweringReducer : public Next {
     } ELSE {
       GOTO(*done, __ HeapConstant(factory_->false_value()));
     }
+  }
+
+  V<Map> REDUCE(ConsStringMap)(V<Map> left_map, V<Map> right_map) {
+    // TODO(marja): This is a simple implementation but not the most efficient.
+    V<Word32> left_type = __ LoadInstanceTypeField(left_map);
+    V<Word32> right_type = __ LoadInstanceTypeField(right_map);
+
+    return ConsStringMapFromInstanceTypes(left_type, right_type);
+  }
+
+  V<Map> ConsStringMapFromInstanceTypes(V<Word32> first_type,
+                                        V<Word32> second_type) {
+    static_assert(kOneByteStringTag != 0);
+    static_assert(kTwoByteStringTag == 0);
+    V<Word32> instance_type = __ Word32BitwiseAnd(first_type, second_type);
+    V<Word32> encoding =
+        __ Word32BitwiseAnd(instance_type, kStringEncodingMask);
+
+    ScopedVar<Map> map(this);
+    IF (__ Word32Equal(encoding, kTwoByteStringTag)) {
+      map = __ HeapConstant(factory_->cons_two_byte_string_map());
+    } ELSE {
+      map = __ HeapConstant(factory_->cons_one_byte_string_map());
+    }
+    return map;
   }
 
   V<Smi> REDUCE(ArgumentsLength)(ArgumentsLengthOp::Kind kind,
