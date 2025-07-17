@@ -16,6 +16,86 @@
       "message": "No semantic changes. Just making clear where heap comes from",
       "revId": "2ff9e5f3f012d96de44ba7a45a26ebc6b742d2aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d30c98c_dcd70796",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2025-07-17T14:53:50Z",
+      "side": 1,
+      "message": "lgtm % few nits",
+      "revId": "2ff9e5f3f012d96de44ba7a45a26ebc6b742d2aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4d954e2_7a8f4533",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4649,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2025-07-17T14:53:50Z",
+      "side": 1,
+      "message": "could you perhaps `Metadata(isolate()))`?",
+      "range": {
+        "startLine": 4649,
+        "startChar": 26,
+        "endLine": 4649,
+        "endChar": 34
+      },
+      "revId": "2ff9e5f3f012d96de44ba7a45a26ebc6b742d2aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "805a6034_fb441eb1",
+        "filename": "src/heap/mark-compact-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2025-07-17T14:53:50Z",
+      "side": 1,
+      "message": "nit: here as well.",
+      "range": {
+        "startLine": 92,
+        "startChar": 60,
+        "endLine": 92,
+        "endChar": 61
+      },
+      "revId": "2ff9e5f3f012d96de44ba7a45a26ebc6b742d2aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2707fb7_104fe6f7",
+        "filename": "src/heap/mark-compact-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2025-07-17T14:53:50Z",
+      "side": 1,
+      "message": "nit: I think here you can provide as well, it will bail out since the recorded metadata-isolate will be sentinel, but you would avoid TLS.",
+      "revId": "2ff9e5f3f012d96de44ba7a45a26ebc6b742d2aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
