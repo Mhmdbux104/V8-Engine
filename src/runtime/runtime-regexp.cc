@@ -935,6 +935,20 @@ std::optional<int> RegExpExec(Isolate* isolate, DirectHandle<JSRegExp> regexp,
                       result_offsets_vector_length);
 }
 
+std::optional<int> RegExpExec(Isolate* isolate, Tagged<JSRegExp> regexp,
+                              Tagged<String> subject, int32_t index,
+                              int32_t* result_offsets_vector,
+                              uint32_t result_offsets_vector_length,
+                              const ConservativePinningScope& cp_scope) {
+  // Due to the way the JS calls are constructed this must be less than the
+  // length of a string, i.e. it is always a Smi.  We check anyway for security.
+  CHECK_LE(0, index);
+  CHECK_GE(subject->length(), index);
+  isolate->counters()->regexp_entry_runtime()->Increment();
+  return RegExp::Exec(isolate, regexp, subject, index, result_offsets_vector,
+                      result_offsets_vector_length, cp_scope);
+}
+
 std::optional<int> ExperimentalOneshotExec(
     Isolate* isolate, DirectHandle<JSRegExp> regexp,
     DirectHandle<String> subject, int32_t index, int32_t* result_offsets_vector,
@@ -972,6 +986,31 @@ RUNTIME_FUNCTION(Runtime_RegExpExec) {
   std::optional<int> result =
       RegExpExec(isolate, regexp, subject, index, result_offsets_vector,
                  result_offsets_vector_length);
+  DCHECK_EQ(!result, isolate->has_exception());
+  if (!result) return ReadOnlyRoots(isolate).exception();
+  return Smi::FromInt(result.value());
+}
+
+RUNTIME_FUNCTION(Runtime_RegExpExec2) {
+  HandleScope scope(isolate);
+  DCHECK_EQ(4, args.length());
+  ConservativePinningScope cp_scope(isolate->heap());
+
+  Tagged<JSRegExp> regexp = Cast<JSRegExp>(args[0]);
+  Tagged<String> subject = Cast<String>(args[1]);
+  int32_t index = 0;
+  CHECK(Object::ToInt32(args[2], &index));
+  uint32_t result_offsets_vector_length = 0;
+  CHECK(Object::ToUint32(args[3], &result_offsets_vector_length));
+
+  // This untagged arg must be passed as an implicit arg.
+  int32_t* result_offsets_vector = reinterpret_cast<int32_t*>(
+      isolate->isolate_data()->regexp_exec_vector_argument());
+  DCHECK_NOT_NULL(result_offsets_vector);
+
+  std::optional<int> result =
+      RegExpExec(isolate, regexp, subject, index, result_offsets_vector,
+                 result_offsets_vector_length, cp_scope);
   DCHECK_EQ(!result, isolate->has_exception());
   if (!result) return ReadOnlyRoots(isolate).exception();
   return Smi::FromInt(result.value());

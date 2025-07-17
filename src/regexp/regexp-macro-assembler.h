@@ -308,6 +308,10 @@ class NativeRegExpMacroAssembler: public RegExpMacroAssembler {
                    DirectHandle<String> subject, int* offsets_vector,
                    int offsets_vector_length, int previous_index,
                    Isolate* isolate);
+  static int Match(Tagged<IrRegExpData> regexp_data, Tagged<String> subject,
+                   int* offsets_vector, int offsets_vector_length,
+                   int previous_index, Isolate* isolate,
+                   const ConservativePinningScope& cp_scope);
 
   V8_EXPORT_PRIVATE static int ExecuteForTesting(
       Tagged<String> input, int start_offset, const uint8_t* input_start,

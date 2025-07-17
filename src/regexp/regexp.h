@@ -5,6 +5,7 @@
 #ifndef V8_REGEXP_REGEXP_H_
 #define V8_REGEXP_REGEXP_H_
 
+#include "include/v8-maybe.h"
 #include "src/common/assert-scope.h"
 #include "src/handles/handles.h"
 #include "src/regexp/regexp-error.h"
@@ -23,6 +24,7 @@ class AtomRegExpData;
 class RegExpMatchInfo;
 class RegExpNode;
 class RegExpTree;
+class ConservativePinningScope;
 
 enum class RegExpCompilationTarget : int { kBytecode, kNative };
 
@@ -92,6 +94,10 @@ class RegExp final : public AllStatic {
   V8_WARN_UNUSED_RESULT static MaybeDirectHandle<Object> Compile(
       Isolate* isolate, DirectHandle<JSRegExp> re, DirectHandle<String> pattern,
       RegExpFlags flags, uint32_t backtrack_limit);
+  V8_WARN_UNUSED_RESULT static Maybe<Tagged<Object>> Compile(
+      Isolate* isolate, Tagged<JSRegExp> re, Tagged<String> pattern,
+      RegExpFlags flags, uint32_t backtrack_limit,
+      const ConservativePinningScope& cp_scope);
 
   // Ensures that a regexp is fully compiled and ready to be executed on a
   // subject string.  Returns true on success. Throw and return false on
@@ -111,6 +117,11 @@ class RegExp final : public AllStatic {
       Isolate* isolate, DirectHandle<JSRegExp> regexp,
       DirectHandle<String> subject, int index, int32_t* result_offsets_vector,
       uint32_t result_offsets_vector_length);
+  V8_EXPORT_PRIVATE V8_WARN_UNUSED_RESULT static std::optional<int> Exec(
+      Isolate* isolate, Tagged<JSRegExp> regexp, Tagged<String> subject,
+      int index, int32_t* result_offsets_vector,
+      uint32_t result_offsets_vector_length,
+      const ConservativePinningScope& cp_scope);
   // As above, but passes the result through the old-style RegExpMatchInfo|Null
   // interface. At most one match is returned.
   V8_EXPORT_PRIVATE V8_WARN_UNUSED_RESULT static MaybeDirectHandle<Object>
@@ -166,15 +177,25 @@ class RegExp final : public AllStatic {
   static MaybeDirectHandle<Object> ThrowRegExpException(
       Isolate* isolate, RegExpFlags flags, DirectHandle<String> pattern,
       RegExpError error);
+  V8_WARN_UNUSED_RESULT
+  static Maybe<Tagged<Object>> ThrowRegExpException(
+      Isolate* isolate, RegExpFlags flags, Tagged<String> pattern,
+      RegExpError error, const ConservativePinningScope& cp_scope);
   static void ThrowRegExpException(Isolate* isolate,
                                    DirectHandle<RegExpData> re_data,
                                    RegExpError error_text);
+  static void ThrowRegExpException(Isolate* isolate, Tagged<RegExpData> re_data,
+                                   RegExpError error_text,
+                                   const ConservativePinningScope& cp_scope);
 
   static bool IsUnmodifiedRegExp(Isolate* isolate,
                                  DirectHandle<JSRegExp> regexp);
 
   static DirectHandle<FixedArray> CreateCaptureNameMap(
       Isolate* isolate, ZoneVector<RegExpCapture*>* named_captures);
+  static Tagged<FixedArray> CreateCaptureNameMap(
+      Isolate* isolate, ZoneVector<RegExpCapture*>* named_captures,
+      const ConservativePinningScope& cp_scope);
 };
 
 // Uses a special global mode of irregexp-generated code to perform a global

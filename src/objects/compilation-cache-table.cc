@@ -154,6 +154,12 @@ class RegExpKey : public HashTableKey {
       : HashTableKey(
             CompilationCacheShape::RegExpHash(*string, Smi::FromInt(flags))),
         isolate_(isolate),
+        string_(*string),
+        flags_(flags) {}
+  RegExpKey(Isolate* isolate, Tagged<String> string, JSRegExp::Flags flags)
+      : HashTableKey(
+            CompilationCacheShape::RegExpHash(string, Smi::FromInt(flags))),
+        isolate_(isolate),
         string_(string),
         flags_(flags) {}
 
@@ -169,7 +175,7 @@ class RegExpKey : public HashTableKey {
   }
 
   Isolate* isolate_;
-  DirectHandle<String> string_;
+  Tagged<String> string_;
   JSRegExp::Flags flags_;
 };
 
@@ -448,6 +454,17 @@ DirectHandle<Object> CompilationCacheTable::LookupRegExp(
   return DirectHandle<Object>(PrimaryValueAt(entry), isolate);
 }
 
+Tagged<Object> CompilationCacheTable::LookupRegExp(
+    Tagged<String> src, JSRegExp::Flags flags,
+    const ConservativePinningScope& cp_scope) {
+  Isolate* isolate = Isolate::Current();
+  DisallowGarbageCollection no_gc;
+  RegExpKey key(isolate, src, flags);
+  InternalIndex entry = FindEntry(isolate, &key);
+  if (entry.is_not_found()) return ReadOnlyRoots(isolate).undefined_value();
+  return PrimaryValueAt(entry);
+}
+
 Handle<CompilationCacheTable> CompilationCacheTable::EnsureScriptTableCapacity(
     Isolate* isolate, Handle<CompilationCacheTable> cache) {
   if (cache->HasSufficientCapacityToAdd(1)) return cache;
@@ -564,6 +581,22 @@ DirectHandle<CompilationCacheTable> CompilationCacheTable::PutRegExp(
     DirectHandle<RegExpData> value) {
   RegExpKey key(isolate, src, flags);
   cache = EnsureCapacity(isolate, cache);
+  InternalIndex entry = cache->FindInsertionEntry(isolate, key.Hash());
+  // We store the value in the key slot, and compare the search key
+  // to the stored value with a custom IsMatch function during lookups.
+  cache->SetKeyAt(entry, value->wrapper());
+  cache->SetPrimaryValueAt(entry, value->wrapper());
+  cache->ElementAdded();
+  return cache;
+}
+
+Tagged<CompilationCacheTable> CompilationCacheTable::PutRegExp(
+    Isolate* isolate, Tagged<CompilationCacheTable> cache, Tagged<String> src,
+    JSRegExp::Flags flags, Tagged<RegExpData> value,
+    const ConservativePinningScope& cp_scope) {
+  RegExpKey key(isolate, src, flags);
+  HandleScope scope(isolate);
+  cache = *EnsureCapacity(isolate, direct_handle(cache, isolate));
   InternalIndex entry = cache->FindInsertionEntry(isolate, key.Hash());
   // We store the value in the key slot, and compare the search key
   // to the stored value with a custom IsMatch function during lookups.

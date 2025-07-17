@@ -51,6 +51,21 @@ DirectHandle<CompilationCacheTable> CompilationCacheRegExp::GetTable(
   return result;
 }
 
+Tagged<CompilationCacheTable> CompilationCacheRegExp::GetTable(
+    int generation, const ConservativePinningScope& cp_scope) {
+  DCHECK_LT(generation, kGenerations);
+  Tagged<CompilationCacheTable> result;
+  if (IsUndefined(tables_[generation], isolate())) {
+    result = *CompilationCacheTable::New(isolate(), kInitialCacheSize);
+    tables_[generation] = result;
+  } else {
+    Tagged<CompilationCacheTable> table =
+        Cast<CompilationCacheTable>(tables_[generation]);
+    result = table;
+  }
+  return result;
+}
+
 void CompilationCacheRegExp::Age() {
   static_assert(kGenerations > 1);
 
@@ -221,6 +236,32 @@ MaybeDirectHandle<RegExpData> CompilationCacheRegExp::Lookup(
   }
 }
 
+Maybe<Tagged<RegExpData>> CompilationCacheRegExp::Lookup(
+    Tagged<String> source, JSRegExp::Flags flags,
+    const ConservativePinningScope& cp_scope) {
+  // Make sure not to leak the table into the surrounding handle
+  // scope. Otherwise, we risk keeping old tables around even after
+  // having cleared the cache.
+  Tagged<Object> result = ReadOnlyRoots(isolate()).undefined_value();
+  int generation;
+  for (generation = 0; generation < kGenerations; generation++) {
+    Tagged<CompilationCacheTable> table = GetTable(generation, cp_scope);
+    result = table->LookupRegExp(source, flags, cp_scope);
+    if (IsRegExpDataWrapper(result)) break;
+  }
+  if (IsRegExpDataWrapper(result)) {
+    Tagged<RegExpData> data = Cast<RegExpDataWrapper>(result)->data(isolate());
+    if (generation != 0) {
+      Put(source, flags, data, cp_scope);
+    }
+    isolate()->counters()->compilation_cache_hits()->Increment();
+    return Just(data);
+  } else {
+    isolate()->counters()->compilation_cache_misses()->Increment();
+    return {};
+  }
+}
+
 void CompilationCacheRegExp::Put(DirectHandle<String> source,
                                  JSRegExp::Flags flags,
                                  DirectHandle<RegExpData> data) {
@@ -228,6 +269,14 @@ void CompilationCacheRegExp::Put(DirectHandle<String> source,
   DirectHandle<CompilationCacheTable> table = GetTable(0);
   tables_[0] =
       *CompilationCacheTable::PutRegExp(isolate(), table, source, flags, data);
+}
+
+void CompilationCacheRegExp::Put(Tagged<String> source, JSRegExp::Flags flags,
+                                 Tagged<RegExpData> data,
+                                 const ConservativePinningScope& cp_scope) {
+  Tagged<CompilationCacheTable> table = GetTable(0, cp_scope);
+  tables_[0] = CompilationCacheTable::PutRegExp(isolate(), table, source, flags,
+                                                data, cp_scope);
 }
 
 void CompilationCache::Remove(DirectHandle<SharedFunctionInfo> function_info) {
@@ -294,6 +343,12 @@ MaybeDirectHandle<RegExpData> CompilationCache::LookupRegExp(
   return reg_exp_.Lookup(source, flags);
 }
 
+Maybe<Tagged<RegExpData>> CompilationCache::LookupRegExp(
+    Tagged<String> source, JSRegExp::Flags flags,
+    const ConservativePinningScope& cp_scope) {
+  return reg_exp_.Lookup(source, flags, cp_scope);
+}
+
 void CompilationCache::PutScript(
     Handle<String> source, LanguageMode language_mode,
     DirectHandle<SharedFunctionInfo> function_info) {
@@ -326,6 +381,12 @@ void CompilationCache::PutRegExp(DirectHandle<String> source,
                                  JSRegExp::Flags flags,
                                  DirectHandle<RegExpData> data) {
   reg_exp_.Put(source, flags, data);
+}
+
+void CompilationCache::PutRegExp(Tagged<String> source, JSRegExp::Flags flags,
+                                 Tagged<RegExpData> data,
+                                 const ConservativePinningScope& cp_scope) {
+  reg_exp_.Put(source, flags, data, cp_scope);
 }
 
 void CompilationCache::Clear() {

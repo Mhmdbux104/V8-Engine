@@ -108,9 +108,13 @@ class CompilationCacheRegExp {
 
   MaybeDirectHandle<RegExpData> Lookup(DirectHandle<String> source,
                                        JSRegExp::Flags flags);
+  Maybe<Tagged<RegExpData>> Lookup(Tagged<String> source, JSRegExp::Flags flags,
+                                   const ConservativePinningScope& cp_scope);
 
   void Put(DirectHandle<String> source, JSRegExp::Flags flags,
            DirectHandle<RegExpData> data);
+  void Put(Tagged<String> source, JSRegExp::Flags flags,
+           Tagged<RegExpData> data, const ConservativePinningScope& cp_scope);
 
   // The number of generations for the RegExp sub cache.
   static const int kGenerations = 2;
@@ -118,6 +122,8 @@ class CompilationCacheRegExp {
   // Gets the compilation cache tables for a specific generation. Allocates the
   // table if it does not yet exist.
   DirectHandle<CompilationCacheTable> GetTable(int generation);
+  Tagged<CompilationCacheTable> GetTable(
+      int generation, const ConservativePinningScope& cp_scope);
 
   // Ages the sub-cache by evicting the oldest generation and creating a new
   // young generation.
@@ -171,6 +177,9 @@ class V8_EXPORT_PRIVATE CompilationCache {
   // is in cache, otherwise an empty handle.
   MaybeDirectHandle<RegExpData> LookupRegExp(DirectHandle<String> source,
                                              JSRegExp::Flags flags);
+  Maybe<Tagged<RegExpData>> LookupRegExp(
+      Tagged<String> source, JSRegExp::Flags flags,
+      const ConservativePinningScope& cp_scope);
 
   // Associate the (source, kind) pair to the shared function
   // info. This may overwrite an existing mapping.
@@ -187,6 +196,9 @@ class V8_EXPORT_PRIVATE CompilationCache {
   // This may overwrite an existing mapping.
   void PutRegExp(DirectHandle<String> source, JSRegExp::Flags flags,
                  DirectHandle<RegExpData> data);
+  void PutRegExp(Tagged<String> source, JSRegExp::Flags flags,
+                 Tagged<RegExpData> data,
+                 const ConservativePinningScope& cp_scope);
 
   // Clear the cache - also used to initialize the cache at startup.
   void Clear();

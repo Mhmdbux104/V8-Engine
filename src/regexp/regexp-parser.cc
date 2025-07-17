@@ -3266,6 +3266,26 @@ bool RegExpParser::ParseRegExpFromHeapString(Isolate* isolate, Zone* zone,
 }
 
 // static
+bool RegExpParser::ParseRegExpFromHeapString(
+    Isolate* isolate, Zone* zone, Tagged<String> input, RegExpFlags flags,
+    RegExpCompileData* result, const ConservativePinningScope& cp_scope) {
+  DisallowGarbageCollection no_gc;
+  uintptr_t stack_limit = isolate->stack_guard()->real_climit();
+  String::FlatContent content = input->GetFlatContent(no_gc);
+  if (content.IsOneByte()) {
+    base::Vector<const uint8_t> v = content.ToOneByteVector();
+    return RegExpParserImpl<uint8_t>{v.begin(),   v.length(), flags,
+                                     stack_limit, zone,       no_gc}
+        .Parse(result);
+  } else {
+    base::Vector<const base::uc16> v = content.ToUC16Vector();
+    return RegExpParserImpl<base::uc16>{v.begin(),   v.length(), flags,
+                                        stack_limit, zone,       no_gc}
+        .Parse(result);
+  }
+}
+
+// static
 template <class CharT>
 bool RegExpParser::VerifyRegExpSyntax(Zone* zone, uintptr_t stack_limit,
                                       const CharT* input, int input_length,
