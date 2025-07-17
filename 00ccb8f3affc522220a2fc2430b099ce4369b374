@@ -33,6 +33,23 @@
       "message": "Still fails one test locally, working on it",
       "revId": "00ccb8f3affc522220a2fc2430b099ce4369b374",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20ca6c4b_7d213235",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1526357
+      },
+      "writtenOn": "2025-07-17T16:12:46Z",
+      "side": 1,
+      "message": "The test failure is https://github.com/boa-dev/temporal/pull/411\n\nWe could mark it as an expected failure if we desire; but there\u0027s no rush to land this, so we can just wait for the next temporal_rs sync. I\u0027m hoping to have one soon.",
+      "revId": "00ccb8f3affc522220a2fc2430b099ce4369b374",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
