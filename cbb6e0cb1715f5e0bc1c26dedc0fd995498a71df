@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa476a72_6a98e6fd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-07-17T16:56:36Z",
+      "side": 1,
+      "message": "Sorry for lots of back and forth review requests for such a small change. I need your +1 again Marja. Hopefully, it is the last time on this CL.",
+      "revId": "cbb6e0cb1715f5e0bc1c26dedc0fd995498a71df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
