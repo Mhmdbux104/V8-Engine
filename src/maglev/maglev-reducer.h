@@ -441,11 +441,15 @@ class MaglevReducer {
   // since std::intializer_list can be converted to std::span.
   template <typename NodeT, typename InputsT>
   void SetNodeInputs(NodeT* node, InputsT inputs);
-
   // TODO(marja): When we have C++26, `inputs` can be std::span<ValueNode*>,
   // since std::intializer_list can be converted to std::span.
   template <typename NodeT, typename InputsT>
   void SetNodeInputsNoConversion(NodeT* node, InputsT inputs);
+  RangeType GetRangeType(ValueNode* node);
+  template <typename NodeT>
+  void SetRangeType(NodeT* node);
+  template <typename NodeT, typename InputsContainer>
+  void SetTruncation(NodeT* node, InputsContainer inputs);
   template <typename NodeT>
   NodeT* AttachExtraInfoAndAddToGraph(NodeT* node);
   template <typename NodeT>

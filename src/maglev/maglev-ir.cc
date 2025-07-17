@@ -208,6 +208,12 @@ void PrintResult(std::ostream& os, const ValueNode* node) {
     os << ", live range: [" << node->live_range().start << "-"
        << node->live_range().end << "]";
   }
+  // if (HasRangeType(node->opcode())) {
+  if (node->CanTruncateToInt32()) {
+    os << ", will be truncated to int32,";
+  }
+  // auto type = node->Cast<Float64Add>()->range_type().IsSafeIntegerRange()
+  // }
   if (!node->has_id()) {
     os << ", " << node->use_count() << " uses";
     if (const InlinedAllocation* alloc = node->TryCast<InlinedAllocation>()) {
@@ -487,6 +493,32 @@ void ValueNode::SetConstantLocation() {
   spill_ = compiler::ConstantOperand(
       compiler::UnallocatedOperand::cast(result().operand())
           .virtual_register());
+}
+
+bool ValueNode::CanTruncateToInt32() const {
+  if (properties().is_conversion() ||
+      opcode() == Opcode::kCheckedTruncateNumberOrOddballToInt32 ||
+      opcode() == Opcode::kTruncateNumberOrOddballToInt32 ||
+      opcode() == Opcode::kTruncateFloat64ToInt32 ||
+      opcode() == Opcode::kTruncateUint32ToInt32) {
+    return input(0).node()->CanTruncateToInt32();
+  }
+  if (value_representation() == ValueRepresentation::kInt32) {
+    return true;
+  }
+  if (IsConstantNode(opcode())) {
+    // TODO(victorgomes): can this be a runtime property?
+    switch (opcode()) {
+#define CASE(Name)      \
+  case Opcode::k##Name: \
+    return Cast<Name>()->CanTruncateToInt32();
+      CONSTANT_VALUE_NODE_LIST(CASE)
+#undef CASE
+      default:
+        UNREACHABLE();
+    }
+  }
+  return can_truncate_to_int32();
 }
 
 compiler::OptionalHeapObjectRef ValueNode::TryGetConstant(

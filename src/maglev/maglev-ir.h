@@ -22,6 +22,7 @@
 #include "src/codegen/machine-type.h"
 #include "src/codegen/reglist.h"
 #include "src/codegen/source-position.h"
+#include "src/common/checks.h"
 #include "src/common/globals.h"
 #include "src/common/operation.h"
 #include "src/compiler/access-info.h"
@@ -32,6 +33,7 @@
 // TODO(dmercadier): move the Turboshaft utils functions to shared code (in
 // particular, any_of, which is the reason we're including this Turboshaft
 // header)
+#include "src/base/functional/function-ref.h"
 #include "src/compiler/js-heap-broker.h"
 #include "src/compiler/turboshaft/snapshot-table.h"
 #include "src/compiler/turboshaft/utils.h"
@@ -611,6 +613,47 @@ constexpr bool CanBeStoreToNonEscapedObject(Opcode opcode) {
   }
 }
 
+constexpr bool HasRangeType(Opcode opcode) {
+  switch (opcode) {
+    case Opcode::kFloat64Add:
+    case Opcode::kFloat64Subtract:
+    case Opcode::kFloat64Multiply:
+    case Opcode::kFloat64Divide:
+      return true;
+    default:
+      return false;
+  }
+}
+
+constexpr bool TruncateInputToInt32(Opcode opcode) {
+  switch (opcode) {
+    case Opcode::kInt32BitwiseNot:
+    case Opcode::kInt32BitwiseAnd:
+    case Opcode::kInt32BitwiseOr:
+    case Opcode::kInt32BitwiseXor:
+    case Opcode::kInt32ShiftLeft:
+    case Opcode::kInt32ShiftRight:
+    case Opcode::kInt32ShiftRightLogical:
+      return true;
+    default:
+      return false;
+  }
+}
+
+constexpr bool IsConversionToInt32(Opcode opcode) {
+  switch (opcode) {
+    case Opcode::kChangeInt32ToFloat64:
+    case Opcode::kCheckedTruncateFloat64ToInt32:
+    case Opcode::kTruncateFloat64ToInt32:
+    case Opcode::kCheckedTruncateNumberOrOddballToInt32:
+    case Opcode::kTruncateNumberOrOddballToInt32:
+    case Opcode::kCheckedNumberToInt32:
+      return true;
+    default:
+      return false;
+  }
+}
+
 // MAP_OPERATION_TO_NODES are tuples with the following format:
 // - Operation name,
 // - Int32 operation node,
@@ -676,6 +719,16 @@ enum class ValueRepresentation : uint8_t {
   kIntPtr,
   kNone,
 };
+
+inline constexpr bool IsSafeInteger(int64_t value) {
+  return value >= kMinSafeInteger && value <= kMaxSafeInteger;
+}
+
+inline constexpr bool IsSafeInteger(double value) {
+  if (!std::isfinite(value)) return false;
+  if (value != std::trunc(value)) return false;
+  return IsSafeInteger(static_cast<int64_t>(value));
+}
 
 inline constexpr bool IsDoubleRepresentation(ValueRepresentation repr) {
   return repr == ValueRepresentation::kFloat64 ||
@@ -1089,6 +1142,52 @@ inline bool NodeTypeMayBeNullOrUndefined(NodeType type) {
   return (static_cast<int>(type) &
           static_cast<int>(NodeType::kNullOrUndefined)) != 0;
 }
+
+struct RangeType {
+  RangeType() = default;
+  RangeType(int64_t min, int64_t max) : is_valid_(true), min_(min), max_(max) {
+    DCHECK(min <= max);
+  }
+  explicit RangeType(int64_t value) : RangeType(value, value) {}
+
+  bool is_valid() { return is_valid_; }
+
+  int64_t max() {
+    DCHECK(is_valid_);
+    return max_;
+  }
+
+  int64_t min() {
+    DCHECK(is_valid_);
+    return min_;
+  }
+
+  static RangeType Join(base::FunctionRef<double(double, double)> op,
+                        RangeType left, RangeType right) {
+    double results[4];
+    results[0] =
+        op(static_cast<double>(left.min()), static_cast<double>(right.min()));
+    results[1] =
+        op(static_cast<double>(left.min()), static_cast<double>(right.max()));
+    results[2] =
+        op(static_cast<double>(left.max()), static_cast<double>(right.min()));
+    results[3] =
+        op(static_cast<double>(left.max()), static_cast<double>(right.max()));
+    double min = *std::min_element(std::begin(results), std::end(results));
+    double max = *std::max_element(std::begin(results), std::end(results));
+    return RangeType(static_cast<int64_t>(min), static_cast<int64_t>(max));
+  }
+
+  bool IsSafeIntegerRange() {
+    if (!is_valid_) return false;
+    return min_ >= kMinSafeInteger && max_ <= kMaxSafeInteger;
+  }
+
+ private:
+  bool is_valid_ = false;
+  int64_t min_ = 0;
+  int64_t max_ = 0;
+};
 
 enum class TaggedToFloat64ConversionType : uint8_t {
   kOnlyNumber,
@@ -2197,10 +2296,11 @@ class NodeBase : public ZoneObject {
       NumTemporariesNeededField::Next<uint8_t, 1>;
  protected:
   // Reserved for intermediate superclasses such as ValueNode.
-  using ReservedField = NumDoubleTemporariesNeededField::Next<bool, 1>;
+  using LastNodeBaseField = NumDoubleTemporariesNeededField;
+  using ReservedValueNodeFields = LastNodeBaseField::Next<uint8_t, 2>;
   // Subclasses may use the remaining bitfield bits.
   template <class T, int size>
-  using NextBitField = ReservedField::Next<T, size>;
+  using NextBitField = ReservedValueNodeFields::Next<T, size>;
 
   static constexpr int kMaxInputs = InputCountField::kMax;
 
@@ -2442,7 +2542,7 @@ class NodeBase : public ZoneObject {
     // bitfield start, excluding any spare bits) are equal in the new value.
     const uint64_t base_bitfield_mask =
         ((uint64_t{1} << NextBitField<bool, 1>::kShift) - 1) &
-        ~ReservedField::kMask;
+        ~ReservedValueNodeFields::kMask;
     DCHECK_EQ(bitfield_ & base_bitfield_mask,
               new_bitfield & base_bitfield_mask);
 #endif
@@ -2704,13 +2804,23 @@ class Node : public NodeBase {
   using NodeBase::NodeBase;
 };
 
+enum class Truncation {
+  kDontTruncate,  // The value node should not or cannot be truncated.
+  kTruncatesIfFirstInputTruncate,  // Used by conversion nodes.
+  kCanTruncate,  // The value node is a candidate for truncation.
+  kShouldTruncate,
+};
+
 // All non-control nodes with a result.
 class ValueNode : public Node {
  private:
-  using TaggedResultNeedsDecompressField = NodeBase::ReservedField;
+  static_assert(ReservedValueNodeFields::kSize == 2);
+  using TaggedResultNeedsDecompressField =
+      NodeBase::LastNodeBaseField::Next<bool, 1>;
+  using TruncationField = TaggedResultNeedsDecompressField::Next<Truncation, 2>;
 
  protected:
-  using ReservedField = void;
+  using ReservedValueNodeFields = void;
 
  public:
   ValueLocation& result() { return result_; }
@@ -2832,6 +2942,32 @@ class ValueNode : public Node {
   constexpr bool is_tagged() const {
     return (properties().value_representation() ==
             ValueRepresentation::kTagged);
+  }
+
+  Truncation truncation() const { return TruncationField::decode(bitfield()); }
+
+  void set_truncation(Truncation value) {
+    set_bitfield(TruncationField::update(bitfield(), value));
+  }
+
+  bool CanTruncate() const {
+    if (truncation() == Truncation::kTruncatesIfFirstInputTruncate) {
+      return input(0).node()->CanTruncate();
+    }
+    return truncation() != Truncation::kDontTruncate;
+  }
+
+  void SetCanTruncate(bool value) {
+    set_truncation(value ? Truncation::kCanTruncate
+                         : Truncation::kDontTruncate);
+  }
+
+  void MarkForTruncation() {
+    DCHECK(truncation() != Truncation::kDontTruncate);
+    SLOW_DCHECK_IMPLIES(
+        truncation() == Truncation::kTruncatesIfFirstInputTruncate,
+        input(0).node()->CanTruncate());
+    set_truncation(Truncation::kShouldTruncate);
   }
 
 #ifdef V8_COMPRESS_POINTERS
@@ -3590,10 +3726,18 @@ class Float64BinaryNode : public FixedInputValueNodeT<2, Derived> {
   Input& left_input() { return Node::input(kLeftIndex); }
   Input& right_input() { return Node::input(kRightIndex); }
 
+  RangeType range() const { return range_; }
+  void set_range(RangeType r) { range_ = r; }
+
  protected:
   explicit Float64BinaryNode(uint64_t bitfield) : Base(bitfield) {}
 
   void PrintParams(std::ostream&) const {}
+
+  // TODO(victorgomes): This could be in the KNA for more use-precision.
+  // However, for truncation purposes, since it depends on all uses, it is
+  // simpler to store this here.
+  RangeType range_ = {};
 };
 
 #define DEF_OPERATION_NODE_WITH_CALL(Name, Super, OpName)        \
@@ -4124,6 +4268,8 @@ class Int32Constant : public FixedInputValueNodeT<0, Int32Constant> {
 
   void DoLoadToRegister(MaglevAssembler*, OutputRegister);
   DirectHandle<Object> DoReify(LocalIsolate* isolate) const;
+  bool CanTruncateToInt32() const { return true; }
+  int32_t TruncateToInt32() const { return value_; }
 
  private:
   const int32_t value_;
@@ -4150,6 +4296,8 @@ class Uint32Constant : public FixedInputValueNodeT<0, Uint32Constant> {
 
   void DoLoadToRegister(MaglevAssembler*, OutputRegister);
   DirectHandle<Object> DoReify(LocalIsolate* isolate) const;
+  bool CanTruncateToInt32() const { return true; }
+  int32_t TruncateToInt32() const { return static_cast<int32_t>(value_); }
 
  private:
   const uint32_t value_;
@@ -4176,6 +4324,11 @@ class IntPtrConstant : public FixedInputValueNodeT<0, IntPtrConstant> {
 
   void DoLoadToRegister(MaglevAssembler*, OutputRegister);
   DirectHandle<Object> DoReify(LocalIsolate* isolate) const;
+  bool CanTruncateToInt32() const { return IsSafeInteger(value_); }
+  int32_t TruncateToInt32() const {
+    DCHECK(CanTruncateToInt32());
+    return static_cast<int32_t>(value_);
+  }
 
  private:
   const intptr_t value_;
@@ -4207,6 +4360,11 @@ class Float64Constant : public FixedInputValueNodeT<0, Float64Constant> {
 
   void DoLoadToRegister(MaglevAssembler*, OutputRegister);
   DirectHandle<Object> DoReify(LocalIsolate* isolate) const;
+  bool CanTruncateToInt32() const { return IsSafeInteger(value_.get_scalar()); }
+  int32_t TruncateToInt32() const {
+    DCHECK(CanTruncateToInt32());
+    return static_cast<int32_t>(value_.get_scalar());
+  }
 
  private:
   const Float64 value_;
@@ -5817,6 +5975,8 @@ class SmiConstant : public FixedInputValueNodeT<0, SmiConstant> {
 
   void DoLoadToRegister(MaglevAssembler*, OutputRegister);
   DirectHandle<Object> DoReify(LocalIsolate* isolate) const;
+  bool CanTruncateToInt32() const { return true; }
+  int32_t TruncateToInt32() const { return value_.value(); }
 
  private:
   const Tagged<Smi> value_;
@@ -5844,6 +6004,10 @@ class TaggedIndexConstant
 
   void DoLoadToRegister(MaglevAssembler*, OutputRegister);
   DirectHandle<Object> DoReify(LocalIsolate* isolate) const;
+  bool CanTruncateToInt32() const { return true; }
+  int32_t TruncateToInt32() const {
+    return static_cast<int32_t>(value_.value());
+  }
 
  private:
   const Tagged<TaggedIndex> value_;
@@ -5875,6 +6039,17 @@ class Constant : public FixedInputValueNodeT<0, Constant> {
   void DoLoadToRegister(MaglevAssembler*, OutputRegister);
   DirectHandle<Object> DoReify(LocalIsolate* isolate) const;
 
+  bool CanTruncateToInt32() const {
+    if (object_.IsHeapNumber()) {
+      return IsSafeInteger(object_.AsHeapNumber().value());
+    }
+    return false;
+  }
+  int32_t TruncateToInt32() const {
+    DCHECK(CanTruncateToInt32());
+    return static_cast<int32_t>(object_.AsHeapNumber().value());
+  }
+
   compiler::HeapObjectRef ref() const { return object_; }
 
  private:
@@ -5900,6 +6075,9 @@ class RootConstant : public FixedInputValueNodeT<0, RootConstant> {
 
   void DoLoadToRegister(MaglevAssembler*, OutputRegister);
   Handle<Object> DoReify(LocalIsolate* isolate) const;
+  // TODO(victorgomes): Should we support Odddball truncation?
+  bool CanTruncateToInt32() const { return false; }
+  int32_t TruncateToInt32() const { UNREACHABLE(); }
 
  private:
   const RootIndex index_;
@@ -5928,6 +6106,8 @@ class TrustedConstant : public FixedInputValueNodeT<0, TrustedConstant> {
 
   void DoLoadToRegister(MaglevAssembler*, OutputRegister);
   DirectHandle<Object> DoReify(LocalIsolate* isolate) const;
+  bool CanTruncateToInt32() const { return false; }
+  int32_t TruncateToInt32() const { UNREACHABLE(); }
 
  private:
   const compiler::HeapObjectRef object_;

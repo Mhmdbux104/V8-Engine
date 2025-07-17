@@ -43,6 +43,8 @@ namespace maglev {
 //
 template <typename NodeProcessor, bool visit_identity_nodes = false>
 class GraphProcessor;
+template <typename NodeProcessor>
+class GraphBackwardProcessor;
 
 enum class BlockProcessResult {
   kContinue,  // Process exited normally.
@@ -245,6 +247,148 @@ class GraphProcessor {
   Graph* graph_;
   BlockConstIterator block_it_;
   NodeIterator node_it_;
+};
+
+template <typename NodeProcessor>
+class GraphBackwardProcessor {
+ public:
+  template <typename... Args>
+  explicit GraphBackwardProcessor(Args&&... args)
+      : node_processor_(std::forward<Args>(args)...) {}
+
+  void ProcessGraph(Graph* graph) {
+    node_processor_.PreProcessGraph(graph);
+
+    auto process_constants = [&](auto& map) {
+      for (auto it = map.begin(); it != map.end();) {
+        ProcessResult result = node_processor_.Process(it->second);
+        switch (result) {
+          [[likely]] case ProcessResult::kContinue:
+            ++it;
+            break;
+          case ProcessResult::kRemove:
+            it = map.erase(it);
+            break;
+          case ProcessResult::kHoist:
+          case ProcessResult::kAbort:
+          case ProcessResult::kSkipBlock:
+            UNREACHABLE();
+        }
+      }
+    };
+    process_constants(graph->constants());
+    process_constants(graph->root());
+    process_constants(graph->smi());
+    process_constants(graph->tagged_index());
+    process_constants(graph->int32());
+    process_constants(graph->uint32());
+    process_constants(graph->intptr());
+    process_constants(graph->float64());
+    process_constants(graph->trusted_constants());
+
+    std::vector<BasicBlock*> worklist;
+    std::vector<bool> visited_blocks(graph->max_block_id(), false);
+    for (BasicBlock* block : graph->blocks()) {
+      if (block->control_node()->Is<TerminalControlNode>()) {
+        worklist.push_back(block);
+      }
+    }
+
+    if (worklist.empty()) {
+      // The graph has no terminal nodes.
+      return;
+    }
+
+    while (!worklist.empty()) {
+      BasicBlock* block = worklist.back();
+      worklist.pop_back();
+
+      DCHECK(!block->is_dead());
+      visited_blocks[block->id()] = true;
+      block->ForEachPredecessor([&](BasicBlock* pred) {
+        if (!visited_blocks[pred->id()]) {
+          worklist.push_back(pred);
+        }
+      });
+
+      BlockProcessResult preprocess_result =
+          node_processor_.PreProcessBasicBlock(block);
+      switch (preprocess_result) {
+        [[likely]] case BlockProcessResult::kContinue:
+          break;
+        case BlockProcessResult::kSkip:
+          continue;
+      }
+
+      if (block->has_phi()) {
+        auto& phis = *block->phis();
+        for (auto it = phis.begin(); it != phis.end();) {
+          Phi* phi = *it;
+          ProcessResult result = node_processor_.Process(phi);
+          switch (result) {
+            [[likely]] case ProcessResult::kContinue:
+              ++it;
+              break;
+            case ProcessResult::kRemove:
+              it = phis.RemoveAt(it);
+              break;
+            case ProcessResult::kAbort:
+              return;
+            case ProcessResult::kSkipBlock:
+            case ProcessResult::kHoist:
+              UNREACHABLE();
+          }
+        }
+      }
+
+      node_processor_.PostPhiProcessing();
+
+      {
+        ProcessResult control_result = ProcessNodeBase(block->control_node());
+        switch (control_result) {
+          [[likely]] case ProcessResult::kContinue:
+          case ProcessResult::kSkipBlock:
+            break;
+          case ProcessResult::kAbort:
+            return;
+          case ProcessResult::kRemove:
+          case ProcessResult::kHoist:
+            UNREACHABLE();
+        }
+      }
+
+      for (Node* node : base::Reversed(block->nodes())) {
+        ProcessResult result = ProcessNodeBase(node);
+        switch (result) {
+          [[likely]] case ProcessResult::kContinue:
+            break;
+          case ProcessResult::kAbort:
+            return;
+          case ProcessResult::kRemove:
+          case ProcessResult::kHoist:
+          case ProcessResult::kSkipBlock:
+            UNREACHABLE();
+        }
+      }
+
+      node_processor_.PostProcessBasicBlock(block);
+    }
+
+    node_processor_.PostProcessGraph(graph);
+  }
+
+ private:
+  ProcessResult ProcessNodeBase(NodeBase* node) {
+    switch (node->opcode()) {
+#define CASE(OPCODE)      \
+  case Opcode::k##OPCODE: \
+    return node_processor_.Process(node->Cast<OPCODE>());
+      NODE_BASE_LIST(CASE)
+#undef CASE
+    }
+  }
+
+  NodeProcessor node_processor_;
 };
 
 // A NodeProcessor that wraps multiple NodeProcessors, and forwards to each of

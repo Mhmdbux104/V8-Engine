@@ -118,6 +118,9 @@ bool MaglevCompiler::Compile(LocalIsolate* local_isolate,
     if (v8_flags.maglev_truncation) {
       TRACE_EVENT0(TRACE_DISABLED_BY_DEFAULT("v8.compile"),
                    "V8.Maglev.Truncation");
+      GraphBackwardProcessor<PropagateTruncation> propagate;
+      propagate.ProcessGraph(graph);
+      // TODO(victorgomes): This could be attached to other processors?
       GraphProcessor<MaglevTruncationProcessor> truncate(graph);
       truncate.ProcessGraph(graph);
       PrintGraph(graph, v8_flags.print_maglev_graphs, "After truncation");

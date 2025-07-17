@@ -14,6 +14,7 @@
 #include "src/maglev/maglev-ir-inl.h"
 #include "src/numbers/ieee754.h"
 #include "src/objects/heap-number-inl.h"
+#include "v8-value.h"
 
 namespace v8 {
 namespace internal {
@@ -97,6 +98,10 @@ NodeT* MaglevReducer<BaseT>::AddNewNode(
   NodeT* node =
       NodeBase::New<NodeT>(zone(), inputs.size(), std::forward<Args>(args)...);
   SetNodeInputs(node, inputs);
+  if (v8_flags.maglev_truncation) {
+    SetRangeType(node);
+    SetTruncation(node, inputs);
+  }
   return AttachExtraInfoAndAddToGraph(node);
 }
 
@@ -257,6 +262,10 @@ NodeT* MaglevReducer<BaseT>::AddNewNodeOrGetEquivalent(
   if (epoch != KnownNodeAspects::kEffectEpochOverflow) {
     known_node_aspects().available_expressions[value_number] = {node, epoch};
   }
+  if (v8_flags.maglev_truncation) {
+    SetRangeType(node);
+    SetTruncation(node, inputs);
+  }
   return AttachExtraInfoAndAddToGraph(node);
 }
 
@@ -347,6 +356,116 @@ void MaglevReducer<BaseT>::SetNodeInputsNoConversion(NodeT* node,
       node->set_input(i, input);
       i++;
     }
+  }
+}
+
+template <typename BaseT>
+RangeType MaglevReducer<BaseT>::GetRangeType(ValueNode* node) {
+  if (IsConstantNode(node->opcode())) {
+    // TODO(victorgomes): can this be a runtime property?
+    switch (node->opcode()) {
+#define CASE(Name)                                   \
+  case Opcode::k##Name: {                            \
+    auto cst_node = node->Cast<Name>();              \
+    if (cst_node->CanTruncateToInt32()) {            \
+      return RangeType(cst_node->TruncateToInt32()); \
+    }                                                \
+    return {};                                       \
+  }
+      CONSTANT_VALUE_NODE_LIST(CASE)
+#undef CASE
+      default:
+        UNREACHABLE();
+    }
+  }
+  if (node->properties().is_conversion()) {
+    return GetRangeType(node->input(0).node());
+  }
+  switch (node->value_representation()) {
+    case ValueRepresentation::kInt32:
+      // TODO(victorgomes): we could be more precise for Int32 operations.
+      return RangeType(INT32_MIN, INT32_MAX);
+    case ValueRepresentation::kFloat64:
+      switch (node->opcode()) {
+        case Opcode::kFloat64Add:
+          return node->Cast<Float64Add>()->range();
+        case Opcode::kFloat64Subtract:
+          return node->Cast<Float64Subtract>()->range();
+        case Opcode::kFloat64Multiply:
+          return node->Cast<Float64Multiply>()->range();
+        case Opcode::kFloat64Divide:
+          return node->Cast<Float64Divide>()->range();
+        default:
+          return {};
+      }
+    default:
+      return {};
+  }
+}
+
+template <typename BaseT>
+template <typename NodeT>
+void MaglevReducer<BaseT>::SetRangeType(NodeT* node) {
+  if constexpr (HasRangeType(Node::opcode_of<NodeT>)) {
+    RangeType r1 = GetRangeType(node->input(0).node());
+    RangeType r2 = GetRangeType(node->input(1).node());
+    if (!r1.is_valid() || !r2.is_valid()) return;
+    RangeType result;
+    switch (Node::opcode_of<NodeT>) {
+      case Opcode::kFloat64Add:
+        result =
+            RangeType::Join([](double x, double y) { return x + y; }, r1, r2);
+        break;
+      case Opcode::kFloat64Subtract:
+        result =
+            RangeType::Join([](double x, double y) { return x - y; }, r1, r2);
+        break;
+      case Opcode::kFloat64Multiply:
+        result =
+            RangeType::Join([](double x, double y) { return x * y; }, r1, r2);
+        break;
+      case Opcode::kFloat64Divide:
+        result = {};
+        break;
+      default:
+        UNREACHABLE();
+    }
+    node->set_range(result);
+  }
+}
+
+template <typename BaseT>
+template <typename NodeT, typename InputsContainer>
+void MaglevReducer<BaseT>::SetTruncation(NodeT* node, InputsContainer inputs) {
+  constexpr Opcode opcode = Node::opcode_of<NodeT>;
+  constexpr OpProperties properties = StaticPropertiesForOpcode(opcode);
+  if constexpr (properties.is_conversion() ||
+                opcode == Opcode::kCheckedTruncateNumberOrOddballToInt32 ||
+                opcode == Opcode::kTruncateNumberOrOddballToInt32 ||
+                opcode == Opcode::kTruncateFloat64ToInt32 ||
+                opcode == Opcode::kTruncateUint32ToInt32) {
+    node->set_truncation(Truncation::kTruncatesIfFirstInputTruncate);
+    return;
+  }
+  if constexpr (IsConstantNode(opcode)) {
+    switch (opcode) {
+#define CASE(Name)                                        \
+  case Opcode::k##Name:                                   \
+    return node->set_truncation(                          \
+        node->template Cast<Name>()->CanTruncateToInt32() \
+            ? Truncation::kCanTruncate                    \
+            : Truncation::kDontTruncate);
+      CONSTANT_VALUE_NODE_LIST(CASE)
+#undef CASE
+      default:
+        UNREACHABLE();
+    }
+    UNREACHABLE();
+    return;
+  }
+  if constexpr (HasRangeType(opcode)) {
+    // These nodes can be truncated if in the safe integer range.
+    node->set_truncation(Truncation::kCanTruncate);
   }
 }
 

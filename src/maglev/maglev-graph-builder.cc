@@ -2140,7 +2140,9 @@ ReduceResult MaglevGraphBuilder::BuildFloat64BinarySmiOperationNodeForToNumber(
           conversion_type, left, constant),
       SetAccumulator);
   ValueNode* right = GetFloat64Constant(constant);
-  SetAccumulator(AddNewNode<Float64NodeFor<kOperation>>({left, right}));
+  Float64NodeFor<kOperation>* result =
+      AddNewNode<Float64NodeFor<kOperation>>({left, right});
+  SetAccumulator(result);
   return ReduceResult::Done();
 }
 
