@@ -16,6 +16,46 @@
       "message": "PTAL",
       "revId": "d80470f532dbb0310a03f5d7cd82ac6901f162ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3708ed0a_68ce5d1c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-07-17T13:07:12Z",
+      "side": 1,
+      "message": "LGTM % comment",
+      "revId": "d80470f532dbb0310a03f5d7cd82ac6901f162ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01d7478d_e895d96e",
+        "filename": "tools/clusterfuzz/foozzie/v8_foozzie.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-07-17T13:07:12Z",
+      "side": 1,
+      "message": "What about this one?",
+      "range": {
+        "startLine": 78,
+        "startChar": 10,
+        "endLine": 78,
+        "endChar": 26
+      },
+      "revId": "d80470f532dbb0310a03f5d7cd82ac6901f162ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
