@@ -925,8 +925,9 @@ uint32_t WasmScript::GetFunctionHash(int function_index) {
   base::Vector<const uint8_t> function_bytes =
       wire_bytes.GetFunctionBytes(&func);
   // TODO(herhut): Maybe also take module, name and signature into account.
-  return i::StringHasher::HashSequentialString(function_bytes.begin(),
-                                               function_bytes.length(), 0);
+  return i::StringHasher::HashSequentialString(
+      function_bytes.begin(), function_bytes.length(),
+      internal::HashSeed::Default().WithSeed(0));
 }
 
 Maybe<v8::MemorySpan<const uint8_t>> WasmScript::GetModuleBuildId() const {
