@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b98f857e_57c4f6d2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-07-17T14:44:58Z",
+      "side": 1,
+      "message": "No semantic changes. Just making clear where heap comes from",
+      "revId": "2ff9e5f3f012d96de44ba7a45a26ebc6b742d2aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
