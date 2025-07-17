@@ -16,6 +16,23 @@
       "message": "still lgtm",
       "revId": "00ccb8f3affc522220a2fc2430b099ce4369b374",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f80d826_9bbf5431",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1526357
+      },
+      "writtenOn": "2025-07-17T15:54:25Z",
+      "side": 1,
+      "message": "Still fails one test locally, working on it",
+      "revId": "00ccb8f3affc522220a2fc2430b099ce4369b374",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
