@@ -63,6 +63,30 @@
       },
       "revId": "cae40345e5195e6488e22d1d173a272b88f033e2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71fc7c3a_4fec9605",
+        "filename": "src/compiler/turboshaft/machine-optimization-reducer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 606,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-07-18T05:51:35Z",
+      "side": 1,
+      "message": "Yea this is exactly what I had in mind, thanks. Personally I prefer this compared to the previous version, and I think that this is a case where a macro doesn\u0027t hinder readability, on the contrary.",
+      "parentUuid": "2bb81212_7cb05f38",
+      "range": {
+        "startLine": 605,
+        "startChar": 10,
+        "endLine": 606,
+        "endChar": 16
+      },
+      "revId": "cae40345e5195e6488e22d1d173a272b88f033e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
