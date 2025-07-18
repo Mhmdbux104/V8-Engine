@@ -34,6 +34,24 @@
       "parentUuid": "3f6a277d_3aaac74a",
       "revId": "ce2c3990ec5f10234c378618a53ac70e3857dfd4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e977b13c_4dbd578a",
+        "filename": "BUILD.gn",
+        "patchSetId": 6
+      },
+      "lineNbr": 6761,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-07-18T07:52:27Z",
+      "side": 1,
+      "message": "Done, ptala.",
+      "parentUuid": "16a51f43_0171c4a4",
+      "revId": "ce2c3990ec5f10234c378618a53ac70e3857dfd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
