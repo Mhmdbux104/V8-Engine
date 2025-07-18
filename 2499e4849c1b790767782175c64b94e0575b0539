@@ -16,6 +16,69 @@
       "message": "ptal",
       "revId": "2499e4849c1b790767782175c64b94e0575b0539",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1bbbbb9_96704dd3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-07-18T06:22:18Z",
+      "side": 1,
+      "message": "I\u0027m not sure that you should bother with the ConsStringMap node in Turboshaft, since it\u0027s always dead with the current implementation (because NewConsString doesn\u0027t take the map as input).\n\nYou could change the TS NewConsString operation to take the Map as input, but I\u0027ve experimented with this before, and it barely improved Splay by 1% (which, tbh, could be noise), cf https://chromium-review.googlesource.com/c/v8/v8/+/6218553.\n\nSo for now, I\u0027d suggest to not have ConsStringMap in TS and leave it as a TODO.",
+      "revId": "2499e4849c1b790767782175c64b94e0575b0539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f1a9603_f010897a",
+        "filename": "src/compiler/turboshaft/assembler.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 4682,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-07-18T06:22:18Z",
+      "side": 1,
+      "message": "`Map`",
+      "range": {
+        "startLine": 4682,
+        "startChar": 4,
+        "endLine": 4682,
+        "endChar": 11
+      },
+      "revId": "2499e4849c1b790767782175c64b94e0575b0539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a756536_5fb3511c",
+        "filename": "src/compiler/turboshaft/turbolev-graph-builder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 5403,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-07-18T06:22:18Z",
+      "side": 1,
+      "message": "Maybe switch back to UNREACHABLE? Because this is now untested since elided cons strings can\u0027t reach this point",
+      "range": {
+        "startLine": 5395,
+        "startChar": 46,
+        "endLine": 5403,
+        "endChar": 7
+      },
+      "revId": "2499e4849c1b790767782175c64b94e0575b0539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
