@@ -185,7 +185,7 @@ void MutablePageMetadata::SetYoungGenerationPageFlags(
 }
 
 size_t MutablePageMetadata::CommittedPhysicalMemory() const {
-  if (!base::OS::HasLazyCommits() || Chunk()->IsLargePage()) return size();
+  if (!base::OS::HasLazyCommits() || is_large()) return size();
   return active_system_pages_->Size(MemoryAllocator::GetCommitPageSizeBits());
 }
 
@@ -207,7 +207,7 @@ void MutablePageMetadata::ReleaseAllocatedMemoryNeededForWritableChunk() {
   ReleaseTypedSlotSet(OLD_TO_OLD);
   ReleaseTypedSlotSet(OLD_TO_SHARED);
 
-  if (!Chunk()->IsLargePage()) {
+  if (!is_large()) {
     PageMetadata* page = static_cast<PageMetadata*>(this);
     page->ReleaseFreeListCategories();
   }
