@@ -508,6 +508,10 @@ class RegExpCompiler {
   CompilationResult Assemble(Isolate* isolate, RegExpMacroAssembler* assembler,
                              RegExpNode* start, int capture_count,
                              DirectHandle<String> pattern);
+  CompilationResult Assemble(Isolate* isolate, RegExpMacroAssembler* assembler,
+                             RegExpNode* start, int capture_count,
+                             Tagged<String> pattern,
+                             const ConservativePinningScope& cp_scope);
 
   // Preprocessing is the final step of node creation before analysis
   // and assembly. It includes:

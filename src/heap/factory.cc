@@ -4218,6 +4218,16 @@ void Factory::SetRegExpIrregexpData(DirectHandle<JSRegExp> regexp,
   regexp->set_data(*regexp_data);
 }
 
+void Factory::SetRegExpIrregexpData(Tagged<JSRegExp> regexp,
+                                    Tagged<String> source,
+                                    JSRegExp::Flags flags, int capture_count,
+                                    uint32_t backtrack_limit,
+                                    const ConservativePinningScope& cp_scope) {
+  Tagged<RegExpData> regexp_data = *NewIrRegExpData(
+      handle(source, isolate()), flags, capture_count, backtrack_limit);
+  regexp->set_data(regexp_data);
+}
+
 void Factory::SetRegExpExperimentalData(DirectHandle<JSRegExp> regexp,
                                         DirectHandle<String> source,
                                         JSRegExp::Flags flags,

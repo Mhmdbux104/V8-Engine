@@ -41,6 +41,7 @@ class CallSiteInfo;
 class Expression;
 class EmbedderDataArray;
 class ArrayBoilerplateDescription;
+class ConservativePinningScope;
 class CoverageInfo;
 class DebugInfo;
 class DeoptimizationData;
@@ -1070,6 +1071,10 @@ class V8_EXPORT_PRIVATE Factory : public FactoryBase<Factory> {
   void SetRegExpIrregexpData(DirectHandle<JSRegExp> regexp,
                              DirectHandle<String> source, JSRegExp::Flags flags,
                              int capture_count, uint32_t backtrack_limit);
+  void SetRegExpIrregexpData(Tagged<JSRegExp> regexp, Tagged<String> source,
+                             JSRegExp::Flags flags, int capture_count,
+                             uint32_t backtrack_limit,
+                             const ConservativePinningScope& cp_scope);
 
   // Creates a new FixedArray that holds the data associated with the
   // experimental regexp and stores it in the regexp.

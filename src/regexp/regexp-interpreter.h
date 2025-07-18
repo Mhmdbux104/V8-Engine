@@ -32,6 +32,13 @@ class V8_EXPORT_PRIVATE IrregexpInterpreter : public AllStatic {
                                      int* output_registers,
                                      int output_register_count,
                                      int start_position);
+  static int MatchForCallFromRuntime(Isolate* isolate,
+                                     Tagged<IrRegExpData> regexp_data,
+                                     Tagged<String> subject_string,
+                                     int* output_registers,
+                                     int output_register_count,
+                                     int start_position,
+                                     const ConservativePinningScope& cp_scope);
 
   // In case a StackOverflow occurs, EXCEPTION is returned. The caller is
   // responsible for creating the exception.

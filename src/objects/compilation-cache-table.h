@@ -17,6 +17,7 @@
 namespace v8 {
 namespace internal {
 
+class ConservativePinningScope;
 struct ScriptDetails;
 
 class CompilationCacheShape : public BaseShape<HashTableKey*> {
@@ -155,10 +156,16 @@ class CompilationCacheTable
   // The RegExp cache contains RegExpData objects.
   DirectHandle<Object> LookupRegExp(DirectHandle<String> source,
                                     JSRegExp::Flags flags);
+  Tagged<Object> LookupRegExp(Tagged<String> source, JSRegExp::Flags flags,
+                              const ConservativePinningScope& cp_scope);
   static DirectHandle<CompilationCacheTable> PutRegExp(
       Isolate* isolate, DirectHandle<CompilationCacheTable> cache,
       DirectHandle<String> src, JSRegExp::Flags flags,
       DirectHandle<RegExpData> value);
+  static Tagged<CompilationCacheTable> PutRegExp(
+      Isolate* isolate, Tagged<CompilationCacheTable> cache, Tagged<String> src,
+      JSRegExp::Flags flags, Tagged<RegExpData> value,
+      const ConservativePinningScope& cp_scope);
 
   void Remove(Tagged<Object> value);
   void RemoveEntry(InternalIndex entry);

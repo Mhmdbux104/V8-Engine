@@ -468,6 +468,7 @@ constexpr bool CanTriggerGC(T... properties) {
   F(StringReplaceNonGlobalRegExpWithFunction, 3, 1) \
   F(StringSplit, 3, 1)                              \
   F(RegExpExec, 4, 1)                               \
+  F(RegExpExec2, 4, 1)                              \
   F(RegExpExperimentalOneshotExec, 4, 1)
 
 #define FOR_EACH_THROWING_INTRINSIC_SCOPES(F, I) \
@@ -506,6 +507,7 @@ constexpr bool CanTriggerGC(T... properties) {
 
 #define FOR_EACH_INTRINSIC_STRINGS(F, I)             \
   F(FlattenString, 1, 1)                             \
+  F(FlattenString_CSS, 1, 1)                         \
   F(GetSubstitution, 5, 1)                           \
   F(InternalizeString, 1, 1)                         \
   F(StringAdd, 2, 1)                                 \

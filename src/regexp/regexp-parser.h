@@ -12,6 +12,7 @@
 namespace v8 {
 namespace internal {
 
+class ConservativePinningScope;
 class String;
 class Zone;
 
@@ -23,6 +24,9 @@ class V8_EXPORT_PRIVATE RegExpParser : public AllStatic {
                                         DirectHandle<String> input,
                                         RegExpFlags flags,
                                         RegExpCompileData* result);
+  static bool ParseRegExpFromHeapString(
+      Isolate* isolate, Zone* zone, Tagged<String> input, RegExpFlags flags,
+      RegExpCompileData* result, const ConservativePinningScope& cp_scope);
 
   template <class CharT>
   static bool VerifyRegExpSyntax(Zone* zone, uintptr_t stack_limit,

@@ -9130,8 +9130,18 @@ TNode<String> ToDirectStringAssembler::ToDirect() {
   Goto(&out);
 
   BIND(&flatten_in_runtime);
-  var_string_ = CAST(CallRuntime(Runtime::kFlattenString, NoContextConstant(),
-                                 var_string_.value()));
+  auto function =
+      ExternalConstant(ExternalReference::string_flatten_function());
+  auto isolate_ptr = ExternalConstant(ExternalReference::isolate_address());
+  auto result = CallCFunction(
+      function, MachineType::AnyTagged(),
+      std::make_pair(MachineType::Pointer(), isolate_ptr),
+      std::make_pair(MachineType::AnyTagged(), var_string_.value()));
+  var_string_ = CAST(result);
+  /*
+  var_string_ = CAST(CallRuntime(Runtime::kFlattenString_CSS,
+  NoContextConstant(), var_string_.value()));
+  */
 #if V8_STATIC_ROOTS_BOOL
   var_map_ = LoadMap(var_string_.value());
 #else

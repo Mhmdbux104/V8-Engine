@@ -413,6 +413,52 @@ int NativeRegExpMacroAssembler::Match(DirectHandle<IrRegExpData> regexp_data,
                  offsets_vector_length, isolate, *regexp_data);
 }
 
+int NativeRegExpMacroAssembler::Match(
+    Tagged<IrRegExpData> regexp_data, Tagged<String> subject,
+    int* offsets_vector, int offsets_vector_length, int previous_index,
+    Isolate* isolate, const ConservativePinningScope& cp_scope) {
+  DCHECK(subject->IsFlat());
+  DCHECK_LE(0, previous_index);
+  DCHECK_LE(previous_index, subject->length());
+
+  // No allocations before calling the regexp, but we can't use
+  // DisallowGarbageCollection, since regexps might be preempted, and another
+  // thread might do allocation anyway.
+
+  Tagged<String> subject_ptr = subject;
+  // Character offsets into string.
+  int start_offset = previous_index;
+  int char_length = subject_ptr->length() - start_offset;
+  int slice_offset = 0;
+
+  // The string has been flattened, so if it is a cons string it contains the
+  // full string in the first part.
+  if (StringShape(subject_ptr).IsCons()) {
+    DCHECK_EQ(0, Cast<ConsString>(subject_ptr)->second()->length());
+    subject_ptr = Cast<ConsString>(subject_ptr)->first();
+  } else if (StringShape(subject_ptr).IsSliced()) {
+    Tagged<SlicedString> slice = Cast<SlicedString>(subject_ptr);
+    subject_ptr = slice->parent();
+    slice_offset = slice->offset();
+  }
+  if (StringShape(subject_ptr).IsThin()) {
+    subject_ptr = Cast<ThinString>(subject_ptr)->actual();
+  }
+  // Ensure that an underlying string has the same representation.
+  bool is_one_byte = subject_ptr->IsOneByteRepresentation();
+  DCHECK(IsExternalString(subject_ptr) || IsSeqString(subject_ptr));
+  // String is now either Sequential or External
+  int char_size_shift = is_one_byte ? 0 : 1;
+
+  DisallowGarbageCollection no_gc;
+  const uint8_t* input_start =
+      subject_ptr->AddressOfCharacterAt(start_offset + slice_offset, no_gc);
+  int byte_length = char_length << char_size_shift;
+  const uint8_t* input_end = input_start + byte_length;
+  return Execute(subject, start_offset, input_start, input_end, offsets_vector,
+                 offsets_vector_length, isolate, regexp_data);
+}
+
 // static
 int NativeRegExpMacroAssembler::ExecuteForTesting(
     Tagged<String> input, int start_offset, const uint8_t* input_start,

@@ -1489,6 +1489,7 @@ FUNCTION_REFERENCE(string_from_forward_table,
 FUNCTION_REFERENCE(raw_hash_from_forward_table,
                    StringForwardingTable::GetRawHashStatic)
 FUNCTION_REFERENCE(string_to_array_index_function, String::ToArrayIndex)
+FUNCTION_REFERENCE(string_flatten_function, String::FlattenRaw)
 FUNCTION_REFERENCE(array_indexof_includes_smi_or_object,
                    ArrayIndexOfIncludesSmiOrObject)
 FUNCTION_REFERENCE(array_indexof_includes_double, ArrayIndexOfIncludesDouble)

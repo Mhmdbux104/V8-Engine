@@ -1222,5 +1222,15 @@ int IrregexpInterpreter::MatchForCallFromRuntime(
                RegExp::CallOrigin::kFromRuntime);
 }
 
+int IrregexpInterpreter::MatchForCallFromRuntime(
+    Isolate* isolate, Tagged<IrRegExpData> regexp_data,
+    Tagged<String> subject_string, int* output_registers,
+    int output_register_count, int start_position,
+    const ConservativePinningScope& cp_scope) {
+  return Match(isolate, regexp_data, subject_string, output_registers,
+               output_register_count, start_position,
+               RegExp::CallOrigin::kFromRuntime);
+}
+
 }  // namespace internal
 }  // namespace v8
