@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a75c784e_f007bbdc",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 7437,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-07-18T08:42:23Z",
+      "side": 0,
+      "message": "Acknowledged",
+      "parentUuid": "4e2a8b70_e89407f4",
+      "range": {
+        "startLine": 7437,
+        "startChar": 52,
+        "endLine": 7437,
+        "endChar": 67
+      },
+      "revId": "a305262e17860531ad2d29bb50dc23dd7059b1b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "74dfb6d3_86342cfa",
@@ -41,6 +65,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2da0d9de_f85d8998",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 10174,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-07-18T08:42:23Z",
+      "side": 0,
+      "message": "Acknowledged",
+      "parentUuid": "74dfb6d3_86342cfa",
+      "revId": "a305262e17860531ad2d29bb50dc23dd7059b1b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8669b3c8_b445d4c2",
@@ -54,6 +96,24 @@
       "writtenOn": "2025-07-17T17:44:50Z",
       "side": 0,
       "message": "Also done already with the `.is_shared()` in the two calls below.",
+      "revId": "a305262e17860531ad2d29bb50dc23dd7059b1b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c5515b1_a54eaad5",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3465,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-07-18T08:42:23Z",
+      "side": 0,
+      "message": "Acknowledged",
+      "parentUuid": "8669b3c8_b445d4c2",
       "revId": "a305262e17860531ad2d29bb50dc23dd7059b1b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
