@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0bddf043_75f3a4e6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1526357
+      },
+      "writtenOn": "2025-07-18T05:52:52Z",
+      "side": 1,
+      "message": "Removing from attention set, this CL needs to wait for the next temporal_rs sync to land.\n\n(I could also update expectations, but I\u0027d rather not make shipping code less conformant, even if it is in a minor edge case, and we\u0027re in no rush here)",
+      "revId": "e0567f4fccaffc19776ac3c97e4d7141900ee9a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
