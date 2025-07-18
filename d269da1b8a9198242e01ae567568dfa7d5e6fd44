@@ -16,6 +16,98 @@
       "message": "PTAL! :)",
       "revId": "d269da1b8a9198242e01ae567568dfa7d5e6fd44",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f9085d1_3a0489de",
+        "filename": "src/compiler/turboshaft/turbolev-graph-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 6429,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-07-18T14:23:11Z",
+      "side": 1,
+      "message": "Inside Inlining we already print the graphs, but via --print-maglev-graphs. Should we do || trace_turbo_graph there?",
+      "range": {
+        "startLine": 6427,
+        "startChar": 0,
+        "endLine": 6429,
+        "endChar": 3
+      },
+      "revId": "d269da1b8a9198242e01ae567568dfa7d5e6fd44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b86d65dd_0a2f83ea",
+        "filename": "src/maglev/maglev-inlining.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-07-18T14:23:11Z",
+      "side": 1,
+      "message": "Here",
+      "range": {
+        "startLine": 116,
+        "startChar": 29,
+        "endLine": 116,
+        "endChar": 48
+      },
+      "revId": "d269da1b8a9198242e01ae567568dfa7d5e6fd44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55b0022e_21e0d4dc",
+        "filename": "src/maglev/maglev-inlining.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-07-18T14:23:11Z",
+      "side": 1,
+      "message": "Here",
+      "range": {
+        "startLine": 128,
+        "startChar": 31,
+        "endLine": 128,
+        "endChar": 50
+      },
+      "revId": "d269da1b8a9198242e01ae567568dfa7d5e6fd44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "955e6e0f_af89eb6f",
+        "filename": "src/maglev/maglev-inlining.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-07-18T14:23:11Z",
+      "side": 1,
+      "message": "and here",
+      "range": {
+        "startLine": 151,
+        "startChar": 27,
+        "endLine": 151,
+        "endChar": 46
+      },
+      "revId": "d269da1b8a9198242e01ae567568dfa7d5e6fd44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
