@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33dd49a8_dfdd4a6a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-07-18T21:29:25Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by Check Contents: Please remove the trailing whitespace.\n\nAnalyzer Description: Validates that changes do not have discouraged expressions in them.\nOwner: ayeaye-team@google.com\n\nPlease remove the trailing whitespace.\n\nTo rerun the analyzer locally, run: `alint -- -c CheckContents`\n\nFor more information, see go/alint.",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 1
+      },
+      "revId": "6efbe254f8556316302309888355815ed4439e2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc682a92_ca755b29",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-07-18T21:29:25Z",
+      "side": 1,
+      "message": "lgtm with nits. Also, shouldn\u0027t `test262.status` file be updated if these fixes are related to some tests?",
+      "revId": "6efbe254f8556316302309888355815ed4439e2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8eb1ef8f_a5fbc827",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5227,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-07-18T21:29:25Z",
+      "side": 1,
+      "message": "nit (here and below): move to the next line for better readability. \nAlso, is 5 the correct step number? It seems to be step 3 according to the spec text.",
+      "range": {
+        "startLine": 5227,
+        "startChar": 40,
+        "endLine": 5227,
+        "endChar": 43
+      },
+      "revId": "6efbe254f8556316302309888355815ed4439e2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
