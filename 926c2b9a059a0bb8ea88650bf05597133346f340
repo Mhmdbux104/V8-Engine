@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dfbff119_5ce325fa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-07-18T08:26:33Z",
+      "side": 1,
+      "message": "PTAL. Was good to do this experiment, but better to pull the plug than let it carry on forever...",
+      "revId": "926c2b9a059a0bb8ea88650bf05597133346f340",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
