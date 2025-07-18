@@ -1742,6 +1742,9 @@ temporal_rs::PartialZonedDateTime CombinedRecord::To() && {
   auto record = temporal_rs::PartialZonedDateTime{
       .date = std::move(date),
       .time = std::move(time),
+#ifndef TEMPORAL_CAPI_VERSION_0_0_10
+      .has_utc_designator = false,
+#endif
       .offset = std::nullopt,
       .timezone = nullptr,
   };
@@ -3183,6 +3186,9 @@ Maybe<RelativeTo> GetTemporalRelativeToOptionHandleUndefined(
     auto record = temporal_rs::PartialZonedDateTime{
         .date = kNullPartialDate,
         .time = kNullPartialTime,
+#ifndef TEMPORAL_CAPI_VERSION_0_0_10
+        .has_utc_designator = false,
+#endif
         .offset = std::nullopt,
         .timezone = nullptr,
     };
