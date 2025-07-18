@@ -34,6 +34,24 @@
       "parentUuid": "7b1f3bba_fed0438f",
       "revId": "479f5d4fd5cb7d8269d8685464633c7d0765bdf9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38551f3e_b659e796",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-07-18T09:11:14Z",
+      "side": 1,
+      "message": "Hm, that\u0027s a problem, this class is not only used in JS contexts. Also optimizations happen across Wasm and JS, and in Wasm we need to preserve NaN patterns on certain operations.\nSo I would say if JS needs special semantics, then we either need a JS clone of this class, or a special equality comparator (class) which ignores differences between NaNs (except for holes).\n\nSince this change passes all tests: What could go wrong if we land this now? Would we potentially not treat different NaNs as identical even though we could? Could that lead to issues, or just potentially missed optimizations?",
+      "parentUuid": "69f592bf_2aaa3735",
+      "revId": "479f5d4fd5cb7d8269d8685464633c7d0765bdf9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
