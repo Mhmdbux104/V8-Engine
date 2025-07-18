@@ -87,6 +87,30 @@
       },
       "revId": "cae40345e5195e6488e22d1d173a272b88f033e2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2336defb_b966f413",
+        "filename": "src/compiler/turboshaft/machine-optimization-reducer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 606,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-07-18T12:37:08Z",
+      "side": 1,
+      "message": "Ack, definitly more readable. And in this case I think also discoverability and IDE navigation still work well enough.\n\nI also inlined the templatized `TryFoldConstant` helper now, which IMO makes it even simpler. We have two macros now instead of one (for f32 and f64).",
+      "parentUuid": "71fc7c3a_4fec9605",
+      "range": {
+        "startLine": 605,
+        "startChar": 10,
+        "endLine": 606,
+        "endChar": 16
+      },
+      "revId": "cae40345e5195e6488e22d1d173a272b88f033e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
