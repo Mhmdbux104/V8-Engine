@@ -713,6 +713,8 @@ enum class UseRepresentation : uint8_t {
   kHoleyFloat64,
 };
 
+std::ostream& operator<<(std::ostream& os, UseRepresentation repr);
+
 typedef base::EnumSet<ValueRepresentation, int8_t> ValueRepresentationSet;
 typedef base::EnumSet<UseRepresentation, int8_t> UseRepresentationSet;
 
@@ -2886,8 +2888,8 @@ class ValueNode : public Node {
     return NodeTypeIs(GetStaticType(broker), type);
   }
 
-  inline void RecordUseReprHintIfPhi(UseRepresentationSet repr);
-  inline void RecordUseReprHintIfPhi(UseRepresentation repr);
+  inline void MaybeRecordUseReprHint(UseRepresentationSet repr);
+  inline void MaybeRecordUseReprHint(UseRepresentation repr);
 
   void InitializeRegisterData() {
     if (use_double_register()) {
@@ -2959,6 +2961,9 @@ class ValueNode : public Node {
     CHECK(is_loadable());
     return spill_;
   }
+
+  ValueNode* UnwrapIdentities();
+  const ValueNode* UnwrapIdentities() const;
 
  protected:
   explicit ValueNode(uint64_t bitfield)
@@ -3050,6 +3055,18 @@ void NodeBase::change_input(int index, ValueNode* node) {
 ValueLocation& Node::result() {
   DCHECK(Is<ValueNode>());
   return Cast<ValueNode>()->result();
+}
+
+inline ValueNode* ValueNode::UnwrapIdentities() {
+  ValueNode* node = this;
+  while (node->Is<Identity>()) node = node->input(0).node();
+  return node;
+}
+
+inline const ValueNode* ValueNode::UnwrapIdentities() const {
+  const ValueNode* node = this;
+  while (node->Is<Identity>()) node = node->input(0).node();
+  return node;
 }
 
 // Mixin for a node with known class (and therefore known opcode and static
@@ -6620,9 +6637,7 @@ template <typename Function>
 inline void VirtualObject::ForEachNestedRuntimeInput(
     VirtualObjectList virtual_objects, Function&& f) {
   ForEachInput([&](ValueNode*& value) {
-    if (value->Is<Identity>()) {
-      value = value->input(0).node();
-    }
+    value = value->UnwrapIdentities();
     if (IsConstantNode(value->opcode())) {
       // No location assigned to constants.
       return;
@@ -6659,9 +6674,7 @@ template <typename Function>
 inline void VirtualObject::ForEachNestedRuntimeInput(
     VirtualObjectList virtual_objects, Function&& f) const {
   ForEachInput([&](ValueNode* value) {
-    if (value->Is<Identity>()) {
-      value = value->input(0).node();
-    }
+    value = value->UnwrapIdentities();
     if (IsConstantNode(value->opcode())) {
       // No location assigned to constants.
       return;
@@ -10233,16 +10246,6 @@ class Phi : public ValueNodeT<Phi> {
   friend base::ThreadedListTraits<Phi>;
 };
 
-void ValueNode::RecordUseReprHintIfPhi(UseRepresentation repr) {
-  RecordUseReprHintIfPhi(UseRepresentationSet{repr});
-}
-
-void ValueNode::RecordUseReprHintIfPhi(UseRepresentationSet repr_mask) {
-  if (Phi* phi = TryCast<Phi>()) {
-    phi->RecordUseReprHint(repr_mask);
-  }
-}
-
 class Call : public ValueNodeT<Call> {
   using Base = ValueNodeT<Call>;
 
@@ -10837,6 +10840,11 @@ class CallKnownJSFunction : public ValueNodeT<CallKnownJSFunction> {
 
   int expected_parameter_count() const { return expected_parameter_count_; }
 
+  void RecordUseReprHint(UseRepresentationSet repr_mask) {
+    uses_repr_hint_.Add(repr_mask);
+  }
+  UseRepresentationSet get_uses_repr_hints() { return uses_repr_hint_; }
+
  private:
 #ifdef V8_ENABLE_LEAPTIERING
   JSDispatchHandle dispatch_handle_;
@@ -10845,6 +10853,8 @@ class CallKnownJSFunction : public ValueNodeT<CallKnownJSFunction> {
   // Cache the expected parameter count so that we can access it in
   // MaxCallStackArgs without needing to unpark the local isolate.
   int expected_parameter_count_;
+
+  UseRepresentationSet uses_repr_hint_ = {};
 };
 
 class CallKnownApiFunction : public ValueNodeT<CallKnownApiFunction> {
@@ -10926,6 +10936,20 @@ class CallKnownApiFunction : public ValueNodeT<CallKnownApiFunction> {
   const compiler::FunctionTemplateInfoRef function_template_info_;
   const compiler::OptionalJSObjectRef api_holder_;
 };
+
+void ValueNode::MaybeRecordUseReprHint(UseRepresentation repr) {
+  MaybeRecordUseReprHint(UseRepresentationSet{repr});
+}
+
+void ValueNode::MaybeRecordUseReprHint(UseRepresentationSet repr_mask) {
+  if (Phi* phi = TryCast<Phi>()) {
+    phi->RecordUseReprHint(repr_mask);
+  }
+  if (CallKnownJSFunction* call = TryCast<CallKnownJSFunction>()) {
+    // std::cout << "Recording UseRepr hint for call : " << repr_mask << "\n";
+    call->RecordUseReprHint(repr_mask);
+  }
+}
 
 class ConstructWithSpread : public ValueNodeT<ConstructWithSpread> {
   using Base = ValueNodeT<ConstructWithSpread>;
