@@ -32,6 +32,7 @@ LargePageMetadata::LargePageMetadata(Heap* heap, BaseSpace* space,
   }
 
   list_node().Initialize();
+  set_is_large();
 }
 
 MemoryChunk::MainThreadFlags LargePageMetadata::InitialFlags(
