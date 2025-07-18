@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "f9c91043_49dd1a8c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1526357
+      },
+      "writtenOn": "2025-07-18T21:39:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "33dd49a8_dfdd4a6a",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 1
+      },
+      "revId": "6efbe254f8556316302309888355815ed4439e2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "bc682a92_ca755b29",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
@@ -37,6 +61,24 @@
       "writtenOn": "2025-07-18T21:29:25Z",
       "side": 1,
       "message": "lgtm with nits. Also, shouldn\u0027t `test262.status` file be updated if these fixes are related to some tests?",
+      "revId": "6efbe254f8556316302309888355815ed4439e2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c768d05_9f01ded8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1526357
+      },
+      "writtenOn": "2025-07-18T21:39:29Z",
+      "side": 1,
+      "message": "Temporal is still disabled on test262.status. I\u0027m planning on enabling it very soon, but it wasn\u0027t productive to have it enabled when half the suite was failing and the precise set of passing tests would involve interactions between different open CLs.\n\nI\u0027ve been tracking the failures locally while I make these fixes. I\u0027ll enable it in test262.status after the next temporal_rs update.",
+      "parentUuid": "bc682a92_ca755b29",
       "revId": "6efbe254f8556316302309888355815ed4439e2f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -54,6 +96,30 @@
       "writtenOn": "2025-07-18T21:29:25Z",
       "side": 1,
       "message": "nit (here and below): move to the next line for better readability. \nAlso, is 5 the correct step number? It seems to be step 3 according to the spec text.",
+      "range": {
+        "startLine": 5227,
+        "startChar": 40,
+        "endLine": 5227,
+        "endChar": 43
+      },
+      "revId": "6efbe254f8556316302309888355815ed4439e2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2d3c9f4_ed5e630c",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5227,
+      "author": {
+        "id": 1526357
+      },
+      "writtenOn": "2025-07-18T21:39:29Z",
+      "side": 1,
+      "message": "It\u0027s step 5 from DifferenceTemporalPlainYearMonth, what\u0027s why it\u0027s on the same line. I\u0027ll add an extra blank line to make that clearer",
+      "parentUuid": "8eb1ef8f_a5fbc827",
       "range": {
         "startLine": 5227,
         "startChar": 40,
