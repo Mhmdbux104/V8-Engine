@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "02154aeb_b1489a5c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-07-18T14:27:51Z",
+      "side": 1,
+      "message": "Meh, tests fail because they check for the exact output. I don\u0027t have time to fix them, so that\u0027ll wait until I\u0027m back :D",
+      "revId": "d269da1b8a9198242e01ae567568dfa7d5e6fd44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9f9085d1_3a0489de",
@@ -48,6 +65,30 @@
       "writtenOn": "2025-07-18T14:23:11Z",
       "side": 1,
       "message": "Inside Inlining we already print the graphs, but via --print-maglev-graphs. Should we do || trace_turbo_graph there?",
+      "range": {
+        "startLine": 6427,
+        "startChar": 0,
+        "endLine": 6429,
+        "endChar": 3
+      },
+      "revId": "d269da1b8a9198242e01ae567568dfa7d5e6fd44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a34d27f_6b6acfb1",
+        "filename": "src/compiler/turboshaft/turbolev-graph-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 6429,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-07-18T14:27:51Z",
+      "side": 1,
+      "message": "Ah yea, we should teach Maglev that the Turbofan flags control Turbolev tracing rather than the Maglev flags. But it\u0027s late, so I\u0027ll do this in September I guess :)",
+      "parentUuid": "9f9085d1_3a0489de",
       "range": {
         "startLine": 6427,
         "startChar": 0,
@@ -81,6 +122,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "18219c16_40d98f61",
+        "filename": "src/maglev/maglev-inlining.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-07-18T14:27:51Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "b86d65dd_0a2f83ea",
+      "range": {
+        "startLine": 116,
+        "startChar": 29,
+        "endLine": 116,
+        "endChar": 48
+      },
+      "revId": "d269da1b8a9198242e01ae567568dfa7d5e6fd44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "55b0022e_21e0d4dc",
@@ -104,6 +169,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3130a2ce_9b9103c6",
+        "filename": "src/maglev/maglev-inlining.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-07-18T14:27:51Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "55b0022e_21e0d4dc",
+      "range": {
+        "startLine": 128,
+        "startChar": 31,
+        "endLine": 128,
+        "endChar": 50
+      },
+      "revId": "d269da1b8a9198242e01ae567568dfa7d5e6fd44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "955e6e0f_af89eb6f",
@@ -117,6 +206,30 @@
       "writtenOn": "2025-07-18T14:23:11Z",
       "side": 1,
       "message": "and here",
+      "range": {
+        "startLine": 151,
+        "startChar": 27,
+        "endLine": 151,
+        "endChar": 46
+      },
+      "revId": "d269da1b8a9198242e01ae567568dfa7d5e6fd44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e294d71b_d2cce9a0",
+        "filename": "src/maglev/maglev-inlining.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-07-18T14:27:51Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "955e6e0f_af89eb6f",
       "range": {
         "startLine": 151,
         "startChar": 27,
