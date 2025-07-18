@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2653e8a_475c52be",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-07-18T14:16:27Z",
+      "side": 1,
+      "message": "PTAL! :)\n\n(also, note that when you review this, I\u0027ll be out, so please consider marking comment as \"solved\" if it\u0027s minor things, and I\u0027ll fix them in a subsequent CL when I\u0027m back in September :) )",
+      "revId": "b7f15a17340c442dbd75c23b25b0c431ffc16e16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
