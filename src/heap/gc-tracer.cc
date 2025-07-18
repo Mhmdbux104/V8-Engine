@@ -778,6 +778,51 @@ void GCTracer::Output(const char* format, ...) const {
   heap_->AddToRingBuffer(buffer.begin());
 }
 
+class JsonEmitter {
+ public:
+  JsonEmitter() = default;
+
+  JsonEmitter& object_start() {
+    out_ << "{";
+    first_ = true;
+    return *this;
+  }
+
+  JsonEmitter& object_end() {
+    out_ << "}";
+    return *this;
+  }
+
+  template <typename T>
+  JsonEmitter& p(const char* name, T value) {
+    if (!first_) out_ << ",";
+    emit_property_name(name);
+    emit_value(value);
+    first_ = false;
+    return *this;
+  }
+
+  void raw_append(const char* str) { out_ << str; }
+
+  std::string str() { return out_.str(); }
+
+ private:
+  void emit_property_name(const char* name) { out_ << "\"" << name << "\":"; }
+
+  void emit_value(bool b) { out_ << (b ? "true" : "false"); }
+  void emit_value(const char* value) { out_ << "\"" << value << "\""; }
+
+  template <typename T>
+  void emit_value(T value)
+    requires std::is_floating_point_v<T> || std::is_integral_v<T>
+  {
+    out_ << value;
+  }
+
+  std::stringstream out_;
+  bool first_ = false;
+};
+
 void GCTracer::Print() const {
   const base::TimeDelta duration = current_.end_time - current_.start_time;
   const size_t kIncrementalStatsSize = 128;
@@ -849,15 +894,18 @@ void GCTracer::PrintNVP() const {
   static constexpr size_t kBufferSize = 16 * KB;
   static char output_buffer[kBufferSize];
 
+  JsonEmitter json;
+
+  json.object_start()
+      .p("pause", duration.InMillisecondsF())
+      .p("mutator", spent_in_mutator.InMillisecondsF())
+      .p("gc", ToString(current_.type, true))
+      .p("reduce_memory", current_.reduce_memory);
+
   switch (current_.type) {
     case Event::Type::SCAVENGER:
       snprintf(
           output_buffer, kBufferSize,
-          "{"
-          "\"pause\": %.1f,"
-          "\"mutator\": %.1f,"
-          "\"gc\": \"%s\","
-          "\"reduce_memory\": %d,"
           "\"during_sweeping\": %d,"
           "\"time_to_safepoint\": %.2f,"
           "\"stack\": %s,"
@@ -911,8 +959,6 @@ void GCTracer::PrintNVP() const {
           "\"pool_shared_chunks\": %zu,"
           "\"pool_total_chunks\": %zu"
           "}",
-          duration.InMillisecondsF(), spent_in_mutator.InMillisecondsF(),
-          ToString(current_.type, true), current_.reduce_memory,
           young_gc_during_full_gc_sweeping_,
           current_.scopes[Scope::TIME_TO_SAFEPOINT].InMillisecondsF(),
           heap_->IsGCWithStack() ? "true" : "false",
@@ -964,11 +1010,6 @@ void GCTracer::PrintNVP() const {
     case Event::Type::MINOR_MARK_SWEEPER:
     case Event::Type::INCREMENTAL_MINOR_MARK_SWEEPER:
       snprintf(output_buffer, kBufferSize,
-               "{"
-               "\"pause\": %.1f,"
-               "\"mutator\": %.1f,"
-               "\"gc\": \"%s\","
-               "\"reduce_memory\": %d,"
                "\"minor_ms\": %.2f,"
                "\"time_to_safepoint\": %.2f,"
                "\"stack\": %s,"
@@ -1022,8 +1063,7 @@ void GCTracer::PrintNVP() const {
                "\"new_space_allocation_throughput\": %.1f,"
                "\"allocation_throughput\": %.1f"
                "}",
-               duration.InMillisecondsF(), spent_in_mutator.InMillisecondsF(),
-               "mms", current_.reduce_memory, current_scope(Scope::MINOR_MS),
+               current_scope(Scope::MINOR_MS),
                current_scope(Scope::TIME_TO_SAFEPOINT),
                heap_->IsGCWithStack() ? "true" : "false",
                ToString(current_.gc_reason),
@@ -1073,11 +1113,6 @@ void GCTracer::PrintNVP() const {
     case Event::Type::INCREMENTAL_MARK_COMPACTOR:
       snprintf(
           output_buffer, kBufferSize,
-          "{"
-          "\"pause\": %.1f,"
-          "\"mutator\": %.1f,"
-          "\"gc\": \"%s\","
-          "\"reduce_memory\": %d,"
           "\"time_to_safepoint\": %.2f,"
           "\"stack\": %s,"
           "\"reason\": \"%s\","
@@ -1180,8 +1215,6 @@ void GCTracer::PrintNVP() const {
           "\"pool_total_chunks\": %zu,"
           "\"compaction_speed\": %.1f"
           "}",
-          duration.InMillisecondsF(), spent_in_mutator.InMillisecondsF(),
-          ToString(current_.type, true), current_.reduce_memory,
           current_scope(Scope::TIME_TO_SAFEPOINT),
           heap_->IsGCWithStack() ? "true" : "false",
           ToString(current_.gc_reason), current_scope(Scope::HEAP_PROLOGUE),
@@ -1280,12 +1313,15 @@ void GCTracer::PrintNVP() const {
       break;
   }
 
-  heap_->isolate()->PrintWithTimestamp("GC: %s\n", output_buffer);
+  json.raw_append(output_buffer);
+
+  std::string json_str = json.str();
+  heap_->isolate()->PrintWithTimestamp("GC: %s\n", json_str.c_str());
 
 #if defined(V8_USE_PERFETTO)
   TRACE_EVENT_INSTANT1(TRACE_DISABLED_BY_DEFAULT("v8.gc"), "V8.GCTraceGCNVP",
                        TRACE_EVENT_SCOPE_THREAD, "value",
-                       TRACE_STR_COPY(output_buffer));
+                       TRACE_STR_COPY(json_str.c_str()));
 #endif
 }
 

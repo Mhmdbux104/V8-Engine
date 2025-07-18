@@ -2590,6 +2590,14 @@ Heap::LimitsCompuatationResult Heap::ComputeNewAllocationLimits(Heap* heap) {
   double v8_growing_factor = MemoryController<V8HeapTrait>::GrowingFactor(
       heap, heap->max_old_generation_size(), v8_gc_speed, v8_mutator_speed,
       mode);
+  if (v8_flags.trace_heap_growing) {
+    heap->isolate()->PrintWithTimestamp(
+        "[heap-growing] v8: gc_speed=%f mutator_speed=%f "
+        "max_old_generation_size=%zu growing_factor=%f\n",
+        v8_gc_speed.value_or(0.0), v8_mutator_speed,
+        heap->max_old_generation_size(), v8_growing_factor);
+  }
+
   std::optional<double> embedder_gc_speed =
       heap->tracer()->EmbedderSpeedInBytesPerMillisecond();
   double embedder_speed =
@@ -2600,6 +2608,13 @@ Heap::LimitsCompuatationResult Heap::ComputeNewAllocationLimits(Heap* heap) {
                 heap, heap->max_global_memory_size_, embedder_gc_speed,
                 embedder_speed, mode)
           : 0;
+  if (v8_flags.trace_heap_growing) {
+    heap->isolate()->PrintWithTimestamp(
+        "[heap-growing] embedder_gc_speed=%f embedder_allocation_throughput=%f "
+        "max_global_memory_size=%zu embedder_growing_factor=%f\n",
+        embedder_gc_speed.value_or(0.0), embedder_speed,
+        heap->max_global_memory_size_, embedder_growing_factor);
+  }
 
   size_t new_space_capacity = heap->NewSpaceTargetCapacity();
 
@@ -2609,26 +2624,52 @@ Heap::LimitsCompuatationResult Heap::ComputeNewAllocationLimits(Heap* heap) {
           heap->OldGenerationConsumedBytesAtLastGC() * v8_growing_factor,
           heap->min_old_generation_size_, heap->max_old_generation_size(),
           new_space_capacity, mode);
+  if (v8_flags.trace_heap_growing) {
+    heap->isolate()->PrintWithTimestamp(
+        "[heap-growing] new_old_generation_allocation_limit=%zu "
+        "current_old_generation_allocation_limit=%zu "
+        "old_generation_consumed_bytes_at_last_gc=%zu "
+        "min_old_generation_size=%zu max_old_generation_size=%zu "
+        "new_space_capacity=%zu mode=%s\n",
+        new_old_generation_allocation_limit,
+        heap->old_generation_allocation_limit(),
+        heap->OldGenerationConsumedBytesAtLastGC(),
+        heap->min_old_generation_size(), heap->max_old_generation_size(),
+        new_space_capacity, ToString(mode));
+  }
 
-  double global_growing_factor =
+  const double global_growing_factor =
       std::max(v8_growing_factor, embedder_growing_factor);
-  double external_growing_factor =
+  const double external_growing_factor =
       std::min(global_growing_factor,
                v8_flags.external_memory_max_growing_factor.value());
+  const double computed_new_global_allocation_limit =
+      (heap->OldGenerationConsumedBytesAtLastGC() +
+       heap->embedder_size_at_last_gc_) *
+      global_growing_factor;
+  const double computed_new_external_memory_allocation_limit =
+      (v8_flags.external_memory_accounted_in_global_limit
+           ? heap->external_memory_.low_since_mark_compact() *
+                 external_growing_factor
+           : 0);
   DCHECK_GT(global_growing_factor, 0);
   DCHECK_GT(external_growing_factor, 0);
   size_t new_global_allocation_limit =
       MemoryController<GlobalMemoryTrait>::BoundAllocationLimit(
           heap, heap->GlobalConsumedBytesAtLastGC(),
-          (heap->OldGenerationConsumedBytesAtLastGC() +
-           heap->embedder_size_at_last_gc_) *
-                  global_growing_factor +
-              (v8_flags.external_memory_accounted_in_global_limit
-                   ? heap->external_memory_.low_since_mark_compact() *
-                         external_growing_factor
-                   : 0),
+          computed_new_global_allocation_limit +
+              computed_new_external_memory_allocation_limit,
           heap->min_global_memory_size_, heap->max_global_memory_size_,
           new_space_capacity, mode);
+  if (v8_flags.trace_heap_growing) {
+    heap->isolate()->PrintWithTimestamp(
+        "[heap-growing] global_growing_factor=%f external_growing_factor=%f"
+        "global_consumed_bytes_at_last_gc=%zu min_global_memory_size=%zu "
+        "max_global_memory_size=%zu new_global_allocation_limit=%zu\n",
+        global_growing_factor, external_growing_factor,
+        heap->GlobalConsumedBytesAtLastGC(), heap->min_global_memory_size_,
+        heap->max_global_memory_size_, new_global_allocation_limit);
+  }
 
   return {new_old_generation_allocation_limit, new_global_allocation_limit};
 }

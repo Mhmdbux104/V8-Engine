@@ -2632,6 +2632,19 @@ class V8_NODISCARD AlwaysAllocateScope {
   Heap* heap_;
 };
 
+constexpr const char* ToString(Heap::HeapGrowingMode mode) {
+  switch (mode) {
+    case Heap::HeapGrowingMode::kConservative:
+      return "conservative";
+    case Heap::HeapGrowingMode::kDefault:
+      return "default";
+    case Heap::HeapGrowingMode::kMinimal:
+      return "minimal";
+    case Heap::HeapGrowingMode::kSlow:
+      return "slow";
+  }
+}
+
 class V8_NODISCARD GCCallbacksScope final {
  public:
   explicit GCCallbacksScope(Heap* heap);
