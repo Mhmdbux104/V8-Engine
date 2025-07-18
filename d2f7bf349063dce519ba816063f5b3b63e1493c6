@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44403cae_cc6fdc77",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-07-18T14:05:27Z",
+      "side": 1,
+      "message": "Simple moves. Leaving potentially performance critical ones out. We still need to find a nice naming/wrapper to signal unsafe uses.",
+      "revId": "d2f7bf349063dce519ba816063f5b3b63e1493c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
