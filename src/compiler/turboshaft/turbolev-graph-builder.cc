@@ -6424,6 +6424,10 @@ void RunMaglevOptimizations(PipelineData* data,
     sweep.ProcessGraph(maglev_graph);
   }
 
+  if (V8_UNLIKELY(data->info()->trace_turbo_graph())) {
+    PrintMaglevGraph(*data, maglev_graph, "After inlining");
+  }
+
   // Truncation pass.
   if (v8_flags.maglev_truncation) {
     maglev::GraphProcessor<maglev::MaglevTruncationProcessor> processor(
