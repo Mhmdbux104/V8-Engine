@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb1acba7_b222676c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1285172
+      },
+      "writtenOn": "2025-07-18T12:31:28Z",
+      "side": 1,
+      "message": "Hi Paolo and Emmanuel,\nI\u0027m looking for finding some way to use Wasm without jit on tvOS, as it doesn\u0027t support jit. And, we checked that the Wasm interpreter mode works with the switch options at runtime on tvOS. This CL tries to use the wasm interpreter mode, excluding jit at compile time. I\u0027m wondering if this approach makes sense and also if you have any suggestions to use the Wasm interpreter mode. Could you take a look?",
+      "revId": "3ce91fa4d9b8331fe9f39c1b8fbda643b9972660",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
