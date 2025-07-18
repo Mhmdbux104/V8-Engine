@@ -52,6 +52,41 @@
       "parentUuid": "69f592bf_2aaa3735",
       "revId": "479f5d4fd5cb7d8269d8685464633c7d0765bdf9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6d0e538_5e18475d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-07-18T09:39:17Z",
+      "side": 1,
+      "message": "Ok, let\u0027s try the bitpattern semantic. Theoretically it could lead to missed optimization opportunities in JS land, but I doubt they matter enough.",
+      "parentUuid": "38551f3e_b659e796",
+      "revId": "479f5d4fd5cb7d8269d8685464633c7d0765bdf9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc26c4c6_77a28108",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-07-18T09:39:17Z",
+      "side": 1,
+      "message": "thanks, lgtm",
+      "revId": "479f5d4fd5cb7d8269d8685464633c7d0765bdf9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
