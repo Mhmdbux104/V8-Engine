@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "971fb460_2e93677c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-07-18T13:15:01Z",
+      "side": 1,
+      "message": "Hi Julie, we are happy that the Wasm interpreter can be useful in your case.\nI think what you need to do is just to enable the `v8_enable_drumbrake` build flag and the `wasm_jitless` runtime flag in the tvOS builds, so this CL seems to go in the right direction. I see that there is already a macro `TARGET_OS_TV` which defines `V8_OS_TVOS`, maybe you can just enable these flags when `V8_OS_TVOS` is true?",
+      "parentUuid": "bb1acba7_b222676c",
+      "revId": "3ce91fa4d9b8331fe9f39c1b8fbda643b9972660",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1ac62eac_97c32d21",
