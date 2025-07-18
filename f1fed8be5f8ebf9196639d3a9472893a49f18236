@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0524dc87_86448a2e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1526357
+      },
+      "writtenOn": "2025-07-18T22:28:55Z",
+      "side": 1,
+      "message": "Note: https://chromium-review.googlesource.com/c/v8/v8/+/6764308 might require updating expectations again; it fixed a lot of things.",
+      "revId": "f1fed8be5f8ebf9196639d3a9472893a49f18236",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
