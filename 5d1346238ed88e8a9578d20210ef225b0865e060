@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "d935fdc4_8522561b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-07-18T08:11:37Z",
+      "side": 1,
+      "message": "On the contrary, pretenuring propagation is done in Turboshaft, but replacing StringConcat by NewConsString isn\u0027t.",
+      "range": {
+        "startLine": 10,
+        "startChar": 9,
+        "endLine": 10,
+        "endChar": 31
+      },
+      "revId": "5d1346238ed88e8a9578d20210ef225b0865e060",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "1a3b46dd_a02e15c6",
@@ -14,6 +37,69 @@
       "writtenOn": "2025-07-18T08:03:30Z",
       "side": 1,
       "message": "thanks! ptal again",
+      "revId": "5d1346238ed88e8a9578d20210ef225b0865e060",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bac27a71_3dc3907c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-07-18T08:11:37Z",
+      "side": 1,
+      "message": "LGTM % comments :)",
+      "revId": "5d1346238ed88e8a9578d20210ef225b0865e060",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c23ff74_1a13f98f",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 644,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-07-18T08:11:37Z",
+      "side": 1,
+      "message": "This returns a String. Move higher in the list close to StringConcat",
+      "range": {
+        "startLine": 644,
+        "startChar": 4,
+        "endLine": 644,
+        "endChar": 32
+      },
+      "revId": "5d1346238ed88e8a9578d20210ef225b0865e060",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d639a35c_2862d8cb",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 8182,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-07-18T08:11:37Z",
+      "side": 1,
+      "message": "Since Strings are immutable, NewConsString should actually be idempotent.",
+      "range": {
+        "startLine": 8182,
+        "startChar": 34,
+        "endLine": 8182,
+        "endChar": 66
+      },
       "revId": "5d1346238ed88e8a9578d20210ef225b0865e060",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
