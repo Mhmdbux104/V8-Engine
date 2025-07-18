@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "03fa7512_0a1fe51e",
+        "filename": "test/fuzzer/inspector-fuzzer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 647,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-07-18T11:48:35Z",
+      "side": 1,
+      "message": "As discussed offline, let\u0027s wait for clarification whether the \"dispose everything and reinitialize\" approach is something we want to support, and then split out a CL which either implements that (fixing any blockers in the code), or duplicates the initialization code into all fuzzers. I understand that there are different opinions about which solution would be nicer overall. The second is most likely easier to implement now, but the first might bring the system into a cleaner state overall.\n\nThis CL would get much smaller then in any case and only add new features to one fuzzer.",
+      "parentUuid": "62f755f3_fd1826bf",
+      "range": {
+        "startLine": 640,
+        "startChar": 0,
+        "endLine": 647,
+        "endChar": 20
+      },
+      "revId": "fc152c4dcdbbb5ee4f56dda124acf431dffb3fb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "eb080a47_d1917db0",
         "filename": "test/fuzzer/wasm/deopt.cc",
         "patchSetId": 7
