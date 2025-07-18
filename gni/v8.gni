@@ -308,6 +308,14 @@ if (!is_debug) {
     # Too much performance impact, unclear security benefit.
     "//build/config/compiler:default_init_stack_vars",
   ]
+
+  # ThinLTO. To enable, pass gn args:
+  #
+  #   thin_lto_enable_optimizations = true
+  #   use_thin_lto = true
+  #
+  v8_add_configs += [ "//build/config/compiler:thinlto_optimize_max" ]
+  v8_remove_configs += [ "//build/config/compiler:thinlto_optimize_default" ]
 }
 
 if (v8_symbol_level != symbol_level) {
