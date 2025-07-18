@@ -375,6 +375,8 @@ class MutablePageMetadata : public MemoryChunkMetadata {
 
   MarkingBitmap marking_bitmap_;
 
+  size_t trusted_flags_ = 0;
+
   // Possibly platform-dependent fields should go last. We depend on the marking
   // bitmap offset from generated code and assume that it's stable across 64-bit
   // platforms. In theory, there could be a difference between Linux and Android
