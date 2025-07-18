@@ -343,7 +343,7 @@ void MemoryAllocator::PreFreeMemory(MutablePageMetadata* chunk_metadata) {
   MemoryChunk* chunk = chunk_metadata->Chunk();
   DCHECK(!chunk_metadata->is_pre_freed());
   LOG(isolate_, DeleteEvent("MemoryChunk", chunk_metadata));
-  RecordMemoryChunkDestroyed(chunk);
+  RecordMemoryChunkDestroyed(chunk_metadata);
   UnregisterMutableMemoryChunk(chunk_metadata);
   isolate_->heap()->RememberUnmappedPage(
       reinterpret_cast<Address>(chunk_metadata),
@@ -483,7 +483,7 @@ PageMetadata* MemoryAllocator::AllocatePage(
 
   DCHECK(metadata->IsLivenessClear());
   space->InitializePage(metadata);
-  RecordMemoryChunkCreated(chunk);
+  RecordMemoryChunkCreated(metadata);
   return metadata;
 }
 
@@ -567,7 +567,7 @@ LargePageMetadata* MemoryAllocator::AllocateLargePage(LargeObjectSpace* space,
   if (chunk->executable()) RegisterExecutableMemoryChunk(metadata);
 #endif  // DEBUG
 
-  RecordMemoryChunkCreated(chunk);
+  RecordMemoryChunkCreated(metadata);
   return metadata;
 }
 
@@ -748,27 +748,29 @@ const MemoryChunk* MemoryAllocator::LookupChunkContainingAddressInSafepoint(
   return nullptr;
 }
 
-void MemoryAllocator::RecordMemoryChunkCreated(const MemoryChunk* chunk) {
+void MemoryAllocator::RecordMemoryChunkCreated(
+    const MemoryChunkMetadata* metadata) {
   base::MutexGuard guard(&chunks_mutex_);
-  if (chunk->IsLargePage()) {
-    auto result = large_pages_.insert(chunk);
+  if (metadata->is_large()) {
+    auto result = large_pages_.insert(metadata->Chunk());
     USE(result);
     DCHECK(result.second);
   } else {
-    auto result = normal_pages_.insert(chunk);
+    auto result = normal_pages_.insert(metadata->Chunk());
     USE(result);
     DCHECK(result.second);
   }
 }
 
-void MemoryAllocator::RecordMemoryChunkDestroyed(const MemoryChunk* chunk) {
+void MemoryAllocator::RecordMemoryChunkDestroyed(
+    const MemoryChunkMetadata* metadata) {
   base::MutexGuard guard(&chunks_mutex_);
-  if (chunk->IsLargePage()) {
-    auto size = large_pages_.erase(chunk);
+  if (metadata->is_large()) {
+    auto size = large_pages_.erase(metadata->Chunk());
     USE(size);
     DCHECK_EQ(1u, size);
   } else {
-    auto size = normal_pages_.erase(chunk);
+    auto size = normal_pages_.erase(metadata->Chunk());
     USE(size);
     DCHECK_EQ(1u, size);
   }
