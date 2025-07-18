@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f6a277d_3aaac74a",
+        "filename": "BUILD.gn",
+        "patchSetId": 6
+      },
+      "lineNbr": 6761,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-07-18T07:10:16Z",
+      "side": 1,
+      "message": "We could also consider just adding this to internal_config_base instead. That way, adding the lto gn args would apply lto to all targets, which seems like sane/expected behavior to me.",
+      "revId": "ce2c3990ec5f10234c378618a53ac70e3857dfd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
