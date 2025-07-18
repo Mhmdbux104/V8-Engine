@@ -87,6 +87,42 @@
       "message": "thanks, lgtm",
       "revId": "479f5d4fd5cb7d8269d8685464633c7d0765bdf9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c5c0c94_1d9d8702",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-07-18T09:56:08Z",
+      "side": 1,
+      "message": "Could you please press the button?\n(or type \"lgtm, thanks\" next time, and Gerrit will automatically do that)",
+      "parentUuid": "cc26c4c6_77a28108",
+      "revId": "479f5d4fd5cb7d8269d8685464633c7d0765bdf9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e858ea4c_b23b0981",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-07-18T09:56:08Z",
+      "side": 1,
+      "message": "Ack, that\u0027s my feeling as well.",
+      "parentUuid": "b6d0e538_5e18475d",
+      "revId": "479f5d4fd5cb7d8269d8685464633c7d0765bdf9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
