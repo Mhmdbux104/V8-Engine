@@ -13,10 +13,13 @@ namespace internal {
 
 PageMetadata::PageMetadata(Heap* heap, BaseSpace* space, size_t size,
                            Address area_start, Address area_end,
-                           VirtualMemory reservation)
+                           VirtualMemory reservation, Executability executable,
+                           MemoryChunk::MainThreadFlags* trusted_flags)
     : MutablePageMetadata(heap, space, size, area_start, area_end,
                           std::move(reservation), PageSize::kRegular) {
   DCHECK(!IsLargePage());
+  trusted_main_thread_flags_ = ComputeInitialFlags(executable);
+  *trusted_flags = trusted_main_thread_flags_;
 }
 
 void PageMetadata::AllocateFreeListCategories() {
