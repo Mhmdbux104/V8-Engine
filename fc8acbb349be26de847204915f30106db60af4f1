@@ -34,6 +34,24 @@
       "parentUuid": "551c1ac2_390b2a41",
       "revId": "fc8acbb349be26de847204915f30106db60af4f1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7903acf9_8eb66beb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2025-07-18T19:33:25Z",
+      "side": 1,
+      "message": "I think \"the cause of the original failure\" is you landed https://chromium-review.googlesource.com/c/v8/v8/+/6764307 before my cl",
+      "parentUuid": "923a0b91_3f9cb620",
+      "revId": "fc8acbb349be26de847204915f30106db60af4f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
