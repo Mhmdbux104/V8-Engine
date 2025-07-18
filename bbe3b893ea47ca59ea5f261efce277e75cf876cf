@@ -16,6 +16,138 @@
       "message": "PTAL",
       "revId": "bbe3b893ea47ca59ea5f261efce277e75cf876cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "165735c6_7a922543",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-07-18T11:33:14Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "bbe3b893ea47ca59ea5f261efce277e75cf876cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "158d6641_5d6766d7",
+        "filename": "src/heap/gc-tracer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 781,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-07-18T11:33:14Z",
+      "side": 1,
+      "message": "final",
+      "range": {
+        "startLine": 781,
+        "startChar": 24,
+        "endLine": 781,
+        "endChar": 25
+      },
+      "revId": "bbe3b893ea47ca59ea5f261efce277e75cf876cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "782d8008_bd890b7b",
+        "filename": "src/heap/gc-tracer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 781,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-07-18T11:33:14Z",
+      "side": 1,
+      "message": "Let\u0027s move this to its own file right away as you plan on using it more broadly.",
+      "range": {
+        "startLine": 781,
+        "startChar": 6,
+        "endLine": 781,
+        "endChar": 23
+      },
+      "revId": "bbe3b893ea47ca59ea5f261efce277e75cf876cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1c602f4_cbada6a5",
+        "filename": "src/heap/gc-tracer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 781,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-07-18T11:33:14Z",
+      "side": 1,
+      "message": "This needs a class comment saying that it must only be used on trusted input.",
+      "range": {
+        "startLine": 781,
+        "startChar": 0,
+        "endLine": 781,
+        "endChar": 5
+      },
+      "revId": "bbe3b893ea47ca59ea5f261efce277e75cf876cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f1a8d5d_340d7d13",
+        "filename": "src/heap/gc-tracer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 805,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-07-18T11:33:14Z",
+      "side": 1,
+      "message": "Is this needed?",
+      "range": {
+        "startLine": 805,
+        "startChar": 7,
+        "endLine": 805,
+        "endChar": 17
+      },
+      "revId": "bbe3b893ea47ca59ea5f261efce277e75cf876cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dadba4e7_7393ce21",
+        "filename": "src/heap/gc-tracer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1180,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-07-18T11:33:14Z",
+      "side": 1,
+      "message": "Maybe `ToString()` is a bit clerer?",
+      "range": {
+        "startLine": 1180,
+        "startChar": 43,
+        "endLine": 1180,
+        "endChar": 46
+      },
+      "revId": "bbe3b893ea47ca59ea5f261efce277e75cf876cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
