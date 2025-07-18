@@ -130,6 +130,21 @@ declare_args() {
     }
   }
 
+  # We use target_os == "ios" here because it isn't equivalent to is_ios
+  # (is_ios is based on host_os).
+  if (target_os == "ios") {
+    if (target_platform == "iphoneos") {
+      # iOS executable code pages is in 18.4 SDK.
+      # TODO(dtapuska): Change this to an assert.
+      v8_enable_lite_mode = ios_deployment_target != "18.4"
+    } else if (target_platform == "tvos") {
+      # tvOS runs in single process mode and is not allowed to use JIT.
+      # TODO(crbug.com/394710095): Enable the v8 lite mode to run v8 with the
+      # jitless mode on tvOS.
+      v8_enable_lite_mode = true
+    }
+  }
+
   # Enable the Turbofan compiler.
   # Sets -dV8_ENABLE_TURBOFAN.
   v8_enable_turbofan = ""
