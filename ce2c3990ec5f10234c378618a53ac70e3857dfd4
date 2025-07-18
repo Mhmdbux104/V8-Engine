@@ -52,6 +52,24 @@
       "parentUuid": "16a51f43_0171c4a4",
       "revId": "ce2c3990ec5f10234c378618a53ac70e3857dfd4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25763fa6_49e6fa8d",
+        "filename": "BUILD.gn",
+        "patchSetId": 6
+      },
+      "lineNbr": 6761,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-07-18T08:24:25Z",
+      "side": 1,
+      "message": "Actually, let me revert back to the per-target specification. Some of our targets do get rather slow with LTO\n\nLINK ./v8_unittests -\u003e \u003cnil\u003e 42.308760899s",
+      "parentUuid": "e977b13c_4dbd578a",
+      "revId": "ce2c3990ec5f10234c378618a53ac70e3857dfd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
