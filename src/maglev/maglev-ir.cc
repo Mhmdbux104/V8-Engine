@@ -641,6 +641,7 @@ NodeType ValueNode::GetStaticType(compiler::JSHeapBroker* broker) {
 #undef GENERATE_CASE
       UNREACHABLE();
     case Opcode::kCreateFastArrayElements:
+    case Opcode::kNewConsString:
     case Opcode::kTransitionElementsKind:
     // Unsorted value nodes. TODO(maglev): See which of these should return
     // something else than kUnknown.
