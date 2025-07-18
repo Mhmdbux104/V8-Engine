@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33cd2207_cdf69bd5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-07-18T06:03:40Z",
+      "side": 1,
+      "message": "ptal at this mini-CL (the next thing I wanted to add to this one turned out to be so unrelated that I put it into its own CL)",
+      "revId": "d103baebdd65d66bce13d2b4d062d35e076f366b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
