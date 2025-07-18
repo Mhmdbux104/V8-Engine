@@ -121,11 +121,6 @@ class V8_EXPORT_PRIVATE MemoryChunk final {
     // not yet been freed.
     UNREGISTERED = 1u << 19,
 
-    // The memory chunk is pinned in memory and can't be moved. This is likely
-    // because there exists a potential pointer to somewhere in the chunk which
-    // can't be updated.
-    PINNED = 1u << 20,
-
     // A Page with code objects.
     IS_EXECUTABLE = 1u << 21,
 
@@ -284,7 +279,6 @@ class V8_EXPORT_PRIVATE MemoryChunk final {
   bool InNewLargeObjectSpace() const {
     return InYoungGeneration() && IsLargePage();
   }
-  bool IsPinned() const { return IsFlagSet(PINNED); }
   bool IsOnlyOldOrMajorMarkingOn() const {
     return GetFlags() & kIsOnlyOldOrMajorGCInProgressMask;
   }

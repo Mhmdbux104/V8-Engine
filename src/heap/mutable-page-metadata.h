@@ -304,6 +304,13 @@ class MutablePageMetadata : public MemoryChunkMetadata {
     return active_system_pages_.get() == nullptr;
   }
 
+  bool is_pinned_for_testing() const {
+    return IsPinnedForTestingField::decode(trusted_flags_);
+  }
+  void set_is_pinned_for_testing(bool value) {
+    trusted_flags_ = IsPinnedForTestingField::update(trusted_flags_, value);
+  }
+
  protected:
   // Release all memory allocated by the chunk. Should be called when memory
   // chunk is about to be freed.
@@ -375,6 +382,8 @@ class MutablePageMetadata : public MemoryChunkMetadata {
 
   MarkingBitmap marking_bitmap_;
 
+  size_t trusted_flags_;
+
   // Possibly platform-dependent fields should go last. We depend on the marking
   // bitmap offset from generated code and assume that it's stable across 64-bit
   // platforms. In theory, there could be a difference between Linux and Android
@@ -384,6 +393,10 @@ class MutablePageMetadata : public MemoryChunkMetadata {
   base::Mutex object_mutex_;
 
  private:
+  // The memory chunk is pinned in memory and can't be moved. Only used for
+  // testing at this point.
+  using IsPinnedForTestingField = v8::base::BitField<bool, 0, 1, size_t>;
+
   V8_INLINE void SetFlagsUnlocked(
       MemoryChunk::MainThreadFlags flags,
       MemoryChunk::MainThreadFlags mask = MemoryChunk::kAllFlagsMask);
