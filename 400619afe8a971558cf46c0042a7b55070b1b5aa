@@ -89,6 +89,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "92a794b8_a58bdf20",
+        "filename": "src/maglev/maglev-graph-processor.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-07-21T08:41:42Z",
+      "side": 1,
+      "message": "I will do it in a follow up.",
+      "parentUuid": "f5188f83_e412bb5a",
+      "range": {
+        "startLine": 287,
+        "startChar": 4,
+        "endLine": 287,
+        "endChar": 21
+      },
+      "revId": "400619afe8a971558cf46c0042a7b55070b1b5aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4782389f_6c330738",
@@ -150,6 +174,30 @@
       "side": 1,
       "message": "idk, maybe we have blocks that are unreachable from the start but reachable from the end? Whatever we do here, we should do it for both forward and reverse I think.",
       "parentUuid": "8c439de2_ec58648a",
+      "range": {
+        "startLine": 291,
+        "startChar": 1,
+        "endLine": 296,
+        "endChar": 0
+      },
+      "revId": "400619afe8a971558cf46c0042a7b55070b1b5aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32711453_2128e560",
+        "filename": "src/maglev/maglev-graph-processor.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-07-21T08:41:42Z",
+      "side": 1,
+      "message": "Okay, let\u0027s do the same approach as forward and just do a reverse walk.",
+      "parentUuid": "54f058cf_2671e0ec",
       "range": {
         "startLine": 291,
         "startChar": 1,
@@ -231,6 +279,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1078c10_bd5e8ec7",
+        "filename": "src/maglev/maglev-graph-processor.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-07-21T08:41:42Z",
+      "side": 1,
+      "message": "You\u0027re absolutely right, my bad.",
+      "parentUuid": "3c1eca06_0f6124ad",
+      "range": {
+        "startLine": 297,
+        "startChar": 0,
+        "endLine": 300,
+        "endChar": 5
+      },
+      "revId": "400619afe8a971558cf46c0042a7b55070b1b5aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "35e42a7a_25413e23",
@@ -268,6 +340,30 @@
       "side": 1,
       "message": "I guess it makes more sense...",
       "parentUuid": "35e42a7a_25413e23",
+      "range": {
+        "startLine": 324,
+        "startChar": 18,
+        "endLine": 324,
+        "endChar": 19
+      },
+      "revId": "400619afe8a971558cf46c0042a7b55070b1b5aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "283f9b69_e8a0e61b",
+        "filename": "src/maglev/maglev-graph-processor.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-07-21T08:41:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6ca04a74_691a4d43",
       "range": {
         "startLine": 324,
         "startChar": 18,
