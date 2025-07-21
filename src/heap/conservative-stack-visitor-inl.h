@@ -68,6 +68,11 @@ Address ConservativeStackVisitorBase<ConcreteVisitor>::FindBasePtr(
 #ifdef V8_COMPRESS_POINTERS
   DCHECK(IsInterestingCage(cage_base));
 #endif  // V8_COMPRESS_POINTERS
+  if (!static_cast<const ConcreteVisitor*>(this)->FilterAddress(
+          maybe_inner_ptr)) {
+    return kNullAddress;
+  }
+
   // Check if the pointer is contained by a normal or large page owned by this
   // heap. Bail out if it is not.
   // TODO(379788114): Consider introducing a bloom filter for pages.
@@ -79,7 +84,7 @@ Address ConservativeStackVisitorBase<ConcreteVisitor>::FindBasePtr(
   const MemoryChunkMetadata* chunk_metadata = chunk->Metadata();
   DCHECK(chunk_metadata->Contains(maybe_inner_ptr));
 
-  if (!ConcreteVisitor::FilterPage(chunk)) {
+  if (!static_cast<const ConcreteVisitor*>(this)->FilterPage(chunk)) {
     return kNullAddress;
   }
 
@@ -90,7 +95,8 @@ Address ConservativeStackVisitorBase<ConcreteVisitor>::FindBasePtr(
     Tagged<HeapObject> obj(
         static_cast<const LargePageMetadata*>(chunk_metadata)->GetObject());
     MapWord map_word = obj->map_word(cage_base, kRelaxedLoad);
-    return (!ConcreteVisitor::FilterLargeObject(obj, map_word) ||
+    return (!static_cast<const ConcreteVisitor*>(this)->FilterLargeObject(
+                obj, map_word) ||
             InstanceTypeChecker::IsFreeSpaceOrFiller(map_word.ToMap()))
                ? kNullAddress
                : obj.address();
@@ -108,13 +114,15 @@ Address ConservativeStackVisitorBase<ConcreteVisitor>::FindBasePtr(
   while (true) {
     Tagged<HeapObject> obj(HeapObject::FromAddress(base_ptr));
     MapWord map_word = obj->map_word(cage_base, kRelaxedLoad);
-    if (!ConcreteVisitor::FilterNormalObject(obj, map_word, bitmap)) {
+    if (!static_cast<const ConcreteVisitor*>(this)->FilterNormalObject(
+            obj, map_word, bitmap)) {
       return kNullAddress;
     }
     const int size = obj->SizeFromMap(map_word.ToMap());
     DCHECK_LT(0, size);
     if (maybe_inner_ptr < base_ptr + size) {
-      ConcreteVisitor::HandleObjectFound(obj, size, bitmap);
+      static_cast<const ConcreteVisitor*>(this)->HandleObjectFound(obj, size,
+                                                                   bitmap);
       return IsFreeSpaceOrFiller(obj, cage_base) ? kNullAddress : base_ptr;
     }
     base_ptr += ALIGN_TO_ALLOCATION_ALIGNMENT(size);
