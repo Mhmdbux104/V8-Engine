@@ -3055,7 +3055,7 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       // We could add a register constraint to avoid this, but in this
       // case it's simpler to just copy the source into a scratch register.
       __ vmv_vv(kSimd128ScratchReg, src);
-      __ vmv_vv(dst, kSimd128RegZero);
+      __ vmv_vi(dst, 0);
 
       __ bind(&t);
       __ vmsne_vv(v0, kSimd128ScratchReg, kSimd128RegZero);
