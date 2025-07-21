@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1d1e3251_6cbd2bd3",
+        "filename": "src/maglev/maglev-graph-processor.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-07-21T08:09:04Z",
+      "side": 1,
+      "message": "I don\u0027t think it matters much. I was even thinking if we should add some template configuration to avoid visiting constants. We usually don\u0027t care much in optimizations/passes. Except maybe regalloc stuff.",
+      "parentUuid": "f984ebcd_50feb7f5",
+      "range": {
+        "startLine": 287,
+        "startChar": 4,
+        "endLine": 287,
+        "endChar": 21
+      },
+      "revId": "400619afe8a971558cf46c0042a7b55070b1b5aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4782389f_6c330738",
         "filename": "src/maglev/maglev-graph-processor.h",
         "patchSetId": 1
@@ -54,6 +78,30 @@
       "writtenOn": "2025-07-21T07:28:49Z",
       "side": 1,
       "message": "Why a worklist instead of visiting blocks in simple reverse order (same as the forward processor visits them in forward order)?",
+      "range": {
+        "startLine": 291,
+        "startChar": 1,
+        "endLine": 296,
+        "endChar": 0
+      },
+      "revId": "400619afe8a971558cf46c0042a7b55070b1b5aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c439de2_ec58648a",
+        "filename": "src/maglev/maglev-graph-processor.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-07-21T08:09:04Z",
+      "side": 1,
+      "message": "Avoid dead blocks. But I guess we might not care? Wdyt?",
+      "parentUuid": "4782389f_6c330738",
       "range": {
         "startLine": 291,
         "startChar": 1,
@@ -89,6 +137,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "25012f5f_f8169b56",
+        "filename": "src/maglev/maglev-graph-processor.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-07-21T08:09:04Z",
+      "side": 1,
+      "message": "Abort is a terminal block, so it can happen. If we have a single block that soft deopts.",
+      "parentUuid": "c1366cb7_f0df352f",
+      "range": {
+        "startLine": 297,
+        "startChar": 0,
+        "endLine": 300,
+        "endChar": 5
+      },
+      "revId": "400619afe8a971558cf46c0042a7b55070b1b5aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "35e42a7a_25413e23",
         "filename": "src/maglev/maglev-graph-processor.h",
         "patchSetId": 1
@@ -100,6 +172,30 @@
       "writtenOn": "2025-07-21T07:28:49Z",
       "side": 1,
       "message": "should phis be after the nodes?",
+      "range": {
+        "startLine": 324,
+        "startChar": 18,
+        "endLine": 324,
+        "endChar": 19
+      },
+      "revId": "400619afe8a971558cf46c0042a7b55070b1b5aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ca04a74_691a4d43",
+        "filename": "src/maglev/maglev-graph-processor.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-07-21T08:09:04Z",
+      "side": 1,
+      "message": "I guess it makes more sense...",
+      "parentUuid": "35e42a7a_25413e23",
       "range": {
         "startLine": 324,
         "startChar": 18,
