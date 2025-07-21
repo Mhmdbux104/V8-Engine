@@ -107,25 +107,49 @@ void MutablePageMetadata::SetFlagNonExecutable(MemoryChunk::Flag flag) {
 
 void MutablePageMetadata::SetFlagsUnlocked(MemoryChunk::MainThreadFlags flags,
                                            MemoryChunk::MainThreadFlags mask) {
-  auto& untrusted_main_thread_flags = Chunk()->untrusted_main_thread_flags_;
-  untrusted_main_thread_flags =
-      (untrusted_main_thread_flags & ~mask) | (flags & mask);
+  // Must copy out as the SBXCHECK() macros are not allowed to access the
+  // sandbox as that's racy. Copying out is okay as we merely want to shrink the
+  // time window here.
+  const auto untrusted_main_thread_flags =
+      Chunk()->untrusted_main_thread_flags_;
+  SBXCHECK_EQ(untrusted_main_thread_flags, trusted_main_thread_flags_);
+  trusted_main_thread_flags_ =
+      (trusted_main_thread_flags_ & ~mask) | (flags & mask);
+  Chunk()->untrusted_main_thread_flags_ = trusted_main_thread_flags_;
 }
 
 void MutablePageMetadata::ClearFlagsUnlocked(
     MemoryChunk::MainThreadFlags flags) {
-  auto& untrusted_main_thread_flags = Chunk()->untrusted_main_thread_flags_;
-  untrusted_main_thread_flags &= ~flags;
+  // Must copy out as the SBXCHECK() macros are not allowed to access the
+  // sandbox as that's racy. Copying out is okay as we merely want to shrink the
+  // time window here.
+  const auto untrusted_main_thread_flags =
+      Chunk()->untrusted_main_thread_flags_;
+  SBXCHECK_EQ(untrusted_main_thread_flags, trusted_main_thread_flags_);
+  trusted_main_thread_flags_ &= ~flags;
+  Chunk()->untrusted_main_thread_flags_ = trusted_main_thread_flags_;
 }
 
 void MutablePageMetadata::SetFlagUnlocked(MemoryChunk::Flag flag) {
-  auto& untrusted_main_thread_flags = Chunk()->untrusted_main_thread_flags_;
-  untrusted_main_thread_flags |= flag;
+  // Must copy out as the SBXCHECK() macros are not allowed to access the
+  // sandbox as that's racy. Copying out is okay as we merely want to shrink the
+  // time window here.
+  const auto untrusted_main_thread_flags =
+      Chunk()->untrusted_main_thread_flags_;
+  SBXCHECK_EQ(untrusted_main_thread_flags, trusted_main_thread_flags_);
+  trusted_main_thread_flags_ |= flag;
+  Chunk()->untrusted_main_thread_flags_ = trusted_main_thread_flags_;
 }
 
 void MutablePageMetadata::ClearFlagUnlocked(MemoryChunk::Flag flag) {
-  auto& untrusted_main_thread_flags = Chunk()->untrusted_main_thread_flags_;
-  untrusted_main_thread_flags = untrusted_main_thread_flags.without(flag);
+  // Must copy out as the SBXCHECK() macros are not allowed to access the
+  // sandbox as that's racy. Copying out is okay as we merely want to shrink the
+  // time window here.
+  const auto untrusted_main_thread_flags =
+      Chunk()->untrusted_main_thread_flags_;
+  SBXCHECK_EQ(untrusted_main_thread_flags, trusted_main_thread_flags_);
+  trusted_main_thread_flags_ = trusted_main_thread_flags_.without(flag);
+  Chunk()->untrusted_main_thread_flags_ = trusted_main_thread_flags_;
 }
 
 }  // namespace internal
