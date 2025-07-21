@@ -101,6 +101,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3d47955_40af9289",
+        "filename": "BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 619,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-07-21T15:53:30Z",
+      "side": 1,
+      "message": "Marked as resolved.",
+      "parentUuid": "c6484fee_1bd3ccb6",
+      "range": {
+        "startLine": 614,
+        "startChar": 0,
+        "endLine": 619,
+        "endChar": 149
+      },
+      "revId": "3ce91fa4d9b8331fe9f39c1b8fbda643b9972660",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e3644e05_12f1f96f",
