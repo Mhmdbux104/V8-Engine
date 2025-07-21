@@ -16,6 +16,24 @@
       "message": "I\u0027m not sure I understand the purpose of this, we pull in googletest and the subrepo (in src/) has a LICENSE file?",
       "revId": "b2a792979b6ff7dbfb54f29f295eab2efc6da793",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9aad77c4_afc5e66b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3388142
+      },
+      "writtenOn": "2025-07-21T01:54:14Z",
+      "side": 1,
+      "message": "Sorry, didn\u0027t realise this used DEPS. Thought it was missing.",
+      "parentUuid": "3da9b421_6f50b1f2",
+      "revId": "b2a792979b6ff7dbfb54f29f295eab2efc6da793",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
