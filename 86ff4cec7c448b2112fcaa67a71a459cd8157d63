@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58ef3b38_ce629db0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-07-21T08:36:32Z",
+      "side": 1,
+      "message": "Looks like a nice optimization anyway. LGTM!\nCould we even add `--depth\u003d1` to make it faster?",
+      "revId": "86ff4cec7c448b2112fcaa67a71a459cd8157d63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
