@@ -1535,7 +1535,7 @@ TNode<JSArray> StringBuiltinsAssembler::StringToArray(
     TNode<IntPtrT> length = SmiToIntPtr(length_smi);
 
     ToDirectStringAssembler to_direct(state(), subject_string);
-    to_direct.TryToDirect(&call_runtime);
+    to_direct.ToDirect();
 
     // The extracted direct string may be two-byte even though the wrapping
     // string is one-byte.
@@ -2062,7 +2062,7 @@ TNode<String> StringBuiltinsAssembler::SubString(TNode<String> string,
   // Deal with different string types: update the index if necessary
   // and extract the underlying string.
 
-  TNode<String> direct_string = to_direct.TryToDirect(&runtime);
+  TNode<String> direct_string = to_direct.ToDirect();
   TNode<IntPtrT> offset = IntPtrAdd(from, to_direct.offset());
   const TNode<BoolT> is_one_byte = to_direct.IsOneByte();
 
