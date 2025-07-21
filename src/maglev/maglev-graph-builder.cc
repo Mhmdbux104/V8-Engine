@@ -9021,6 +9021,68 @@ MaybeReduceResult MaglevGraphBuilder::TryReduceArrayPrototypeEntries(
   return BuildAndAllocateJSArrayIterator(receiver, IterationKind::kEntries);
 }
 
+MaybeReduceResult MaglevGraphBuilder::TryReduceArrayPrototypeSlice(
+    compiler::JSFunctionRef target, CallArguments& args) {
+  if (!CanSpeculateCall()) return {};
+  ValueNode* receiver = GetValueOrUndefined(args.receiver());
+  if (!CheckType(receiver, NodeType::kJSReceiver)) {
+    return {};
+  }
+
+  ValueNode* start = GetValueOrUndefined(args[0]);
+  ValueNode* end = GetValueOrUndefined(args[1]);
+
+  if (!CheckType(start, NodeType::kOddball) &&
+      !CheckType(start, NodeType::kNumber)) {
+    return {};
+  }
+
+  if (!CheckType(end, NodeType::kOddball)) {
+    return {};
+  }
+
+  auto start_value = TryGetConstant(start);
+
+  if (!start_value || !start_value->IsUndefined() ||
+      (start_value->IsSmi() && start_value->AsSmi() != 0)) {
+    return {};
+  }
+
+  auto end_value = TryGetConstant(end);
+
+  if (!end_value || !end_value->IsUndefined()) {
+    return {};
+  }
+
+  auto possible_maps = known_node_aspects().TryGetPossibleMaps(receiver);
+  if (!possible_maps) {
+    return {};
+  }
+  bool can_be_holey = false;
+  for (compiler::MapRef map : *possible_maps) {
+    if (!map.supports_fast_array_iteration(broker())) {
+      return {};
+    }
+
+    if (map.IsHoleMap()) {
+      can_be_holey = true;
+    }
+  }
+
+  if (!broker()->dependencies()->DependOnArraySpeciesProtector()) {
+    return {};
+  }
+
+  if (can_be_holey &&
+      !broker()->dependencies()->DependOnNoElementsProtector()) {
+    return {};
+  }
+
+  auto clone = BuildCallBuiltin<Builtin::kCloneFastJSArray>({receiver});
+
+  return clone;
+}
+
 MaybeReduceResult MaglevGraphBuilder::TryReduceArrayPrototypeKeys(
     compiler::JSFunctionRef target, CallArguments& args) {
   if (!CanSpeculateCall()) return {};
