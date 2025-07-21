@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c5c8cb0_2d59c24b",
+        "filename": "tools/release/create_release.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-07-21T13:10:22Z",
+      "side": 1,
+      "message": "The order didn\u0027t matter before. I assume we were on origin/main before and it was a noop. Now we are on main and need to switch before fetching.",
+      "range": {
+        "startLine": 14,
+        "startChar": 4,
+        "endLine": 14,
+        "endChar": 35
+      },
+      "revId": "d91cf27b1bbc937a37d84fc83c30c121feadec9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
