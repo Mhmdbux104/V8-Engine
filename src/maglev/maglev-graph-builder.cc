@@ -486,11 +486,12 @@ class V8_NODISCARD MaglevGraphBuilder::LazyDeoptFrameScope
  public:
   LazyDeoptFrameScope(MaglevGraphBuilder* builder, Builtin continuation,
                       compiler::OptionalJSFunctionRef maybe_js_target = {},
-                      base::Vector<ValueNode* const> parameters = {})
+                      base::Vector<ValueNode* const> parameters = {},
+                      compiler::ContinuationFrameStateMode frame_state_mode =
+                          compiler::ContinuationFrameStateMode::LAZY)
       : DeoptFrameScopeBase(builder, continuation, maybe_js_target, parameters),
         parent_(builder->current_lazy_deopt_scope_) {
-    DebugVerifyBuiltinDeoptFrame(data(),
-                                 compiler::ContinuationFrameStateMode::LAZY);
+    DebugVerifyBuiltinDeoptFrame(data(), frame_state_mode);
     builder->current_lazy_deopt_scope_ = this;
   }
 
@@ -11885,6 +11886,19 @@ MaybeReduceResult MaglevGraphBuilder::TryReduceConstructBuiltin(
       }
       break;
     }
+    case Builtin::kStringConstructor: {
+      ValueNode* value;
+      if (args.count() == 0) {
+        value = GetRootConstant(RootIndex::kempty_string);
+      } else {
+        LazyDeoptFrameScope deopt_continuation(
+            this, Builtin::kStringCreateLazyDeoptContinuation, builtin, {},
+            compiler::ContinuationFrameStateMode::LAZY_WITH_CATCH);
+        value = BuildToString(args[0], ToString::kThrowOnSymbol);
+      }
+      return BuildInlinedAllocation(CreateJSStringWrapper(value),
+                                    AllocationType::kYoung);
+    }
     default:
       break;
   }
@@ -13024,6 +13038,23 @@ ReduceResult MaglevGraphBuilder::CreateJSArray(compiler::MapRef map,
               GetRootConstant(RootIndex::kEmptyFixedArray));
   object->set(JSArray::kLengthOffset, length);
   object->ClearSlots(JSArray::kLengthOffset,
+                     GetRootConstant(RootIndex::kOnePointerFillerMap));
+  return object;
+}
+
+VirtualObject* MaglevGraphBuilder::CreateJSStringWrapper(ValueNode* value) {
+  compiler::MapRef map =
+      broker()->target_native_context().string_function(broker()).initial_map(
+          broker());
+  int slot_count = map.instance_size() / kTaggedSize;
+  SBXCHECK_GE(slot_count, 3);
+  VirtualObject* object = CreateVirtualObject(map, slot_count);
+  object->set(JSObject::kPropertiesOrHashOffset,
+              GetRootConstant(RootIndex::kEmptyFixedArray));
+  object->set(JSObject::kElementsOffset,
+              GetRootConstant(RootIndex::kEmptyFixedArray));
+  object->set(JSPrimitiveWrapper::kValueOffset, value);
+  object->ClearSlots(JSPrimitiveWrapper::kValueOffset,
                      GetRootConstant(RootIndex::kOnePointerFillerMap));
   return object;
 }
