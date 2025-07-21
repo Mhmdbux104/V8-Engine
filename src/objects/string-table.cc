@@ -95,10 +95,9 @@ class StringTable::Data {
 
   // Helper method for StringTable::TryStringToIndexOrLookupExisting.
   template <typename Char>
-  static Address TryStringToIndexOrLookupExisting(Isolate* isolate,
-                                                  Tagged<String> string,
-                                                  Tagged<String> source,
-                                                  size_t start);
+  static Address TryStringToIndexOrLookupExisting(
+      Isolate* isolate, Tagged<String> string, Tagged<String> source,
+      size_t start, const ConservativePinningScope& cp_scope);
 
   void IterateElements(RootVisitor* visitor) {
     table_.IterateElements(Root::kStringTable, visitor);
@@ -549,7 +548,7 @@ class CharBuffer {
 template <typename Char>
 Address StringTable::Data::TryStringToIndexOrLookupExisting(
     Isolate* isolate, Tagged<String> string, Tagged<String> source,
-    size_t start) {
+    size_t start, const ConservativePinningScope& cp_scope) {
   // TODO(leszeks): This method doesn't really belong on StringTable::Data.
   // Ideally it would be a free function in an anonymous namespace, but that
   // causes issues around method and class visibility.
@@ -581,7 +580,8 @@ Address StringTable::Data::TryStringToIndexOrLookupExisting(
   if (IsConsString(source, isolate)) {
     DCHECK(!source->IsFlat());
     buffer.Reset(length);
-    String::WriteToFlat(source, buffer.Data(), 0, length, access_guard);
+    String::WriteToFlat2(buffer.Data(), Cast<ConsString>(source), 0, length,
+                         access_guard, no_gc);
     chars = buffer.Data();
   } else {
     chars = source->GetDirectStringChars<Char>(no_gc, access_guard) + start;
@@ -590,6 +590,10 @@ Address StringTable::Data::TryStringToIndexOrLookupExisting(
   if (!Name::IsHashFieldComputed(raw_hash_field) || !is_source_hash_usable) {
     raw_hash_field =
         StringHasher::HashSequentialString<Char>(chars, length, seed);
+    string->set_raw_hash_field(raw_hash_field);
+    if (is_source_hash_usable) {
+      source->set_raw_hash_field(raw_hash_field);
+    }
   }
   // TODO(verwaest): Internalize to one-byte when possible.
   SequentialStringKey<Char> key(raw_hash_field,
@@ -606,34 +610,21 @@ Address StringTable::Data::TryStringToIndexOrLookupExisting(
     return Smi::FromInt(ResultSentinel::kUnsupported).ptr();
   }
 
-  Data* string_table_data =
-      isolate->string_table()->data_.load(std::memory_order_acquire);
-
-  InternalIndex entry =
-      string_table_data->table().FindEntry(isolate, &key, key.hash());
-  if (entry.is_not_found()) {
-    // A string that's not an array index, and not in the string table,
-    // cannot have been used as a property name before.
-    return Smi::FromInt(ResultSentinel::kNotFound).ptr();
+  AllowGarbageCollection yes_gc;
+  HandleScope handle_scope(isolate);
+  if (IsConsString(source, isolate)) {
+    auto internalized = *isolate->string_table()->LookupKey(isolate, &key);
+    return internalized.ptr();
   }
-
-  Tagged<String> internalized =
-      Cast<String>(string_table_data->table().GetKey(isolate, entry));
-  // string can be internalized here, if another thread internalized it.
-  // If we found and entry in the string table and string is not internalized,
-  // there is no way that it can transition to internalized later on. So a last
-  // check here is sufficient.
-  if (!IsInternalizedString(string)) {
-    SetInternalizedReference(isolate, string, internalized);
-  } else {
-    DCHECK(v8_flags.shared_string_table);
-  }
+  InternalizedStringKey ikey(direct_handle(string, isolate), raw_hash_field);
+  auto internalized = *isolate->string_table()->LookupKey(isolate, &ikey);
   return internalized.ptr();
 }
 
 // static
 Address StringTable::TryStringToIndexOrLookupExisting(Isolate* isolate,
                                                       Address raw_string) {
+  ConservativePinningScope cp_scope(isolate->heap());
   Tagged<String> string = Cast<String>(Tagged<Object>(raw_string));
   if (IsInternalizedString(string)) {
     // string could be internalized, if the string table is shared and another
@@ -667,10 +658,10 @@ Address StringTable::TryStringToIndexOrLookupExisting(Isolate* isolate,
 
   if (source->IsOneByteRepresentation()) {
     return StringTable::Data::TryStringToIndexOrLookupExisting<uint8_t>(
-        isolate, string, source, start);
+        isolate, string, source, start, cp_scope);
   }
   return StringTable::Data::TryStringToIndexOrLookupExisting<uint16_t>(
-      isolate, string, source, start);
+      isolate, string, source, start, cp_scope);
 }
 
 void StringTable::InsertForIsolateDeserialization(
