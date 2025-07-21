@@ -1681,7 +1681,7 @@ TF_BUILTIN(InstantiateAsmJs, CodeStubAssembler) {
   // On failure, tail call back to regular JavaScript by re-calling the given
   // function which has been reset to the compile lazy builtin.
 
-  TNode<Code> code = LoadJSFunctionCode(function);
+  TNode<Code> code = LoadCodeObjectFromJSDispatchTable(dispatch_handle);
   TailCallJSCode(code, context, function, new_target, arg_count,
                  dispatch_handle);
 }
