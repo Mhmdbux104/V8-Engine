@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0564febb_7360eb94",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-07-21T16:04:31Z",
+      "side": 1,
+      "message": "Fix in https://chromium-review.googlesource.com/c/v8/v8/+/6771658/1..4\n\nUnfortunately also required a rebase.",
+      "revId": "8e6a59c4f6ed927ad7f2904ea979e1783d76c217",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
