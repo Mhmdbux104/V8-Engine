@@ -195,12 +195,12 @@ class MemoryAllocator final {
 
   // Return the normal or large page that contains this address, if it is owned
   // by this heap, otherwise a nullptr.
-  V8_EXPORT_PRIVATE const MemoryChunk* LookupChunkContainingAddress(
-      Address addr) const;
+  V8_EXPORT_PRIVATE std::pair<const MemoryChunk*, const MutablePageMetadata*>
+  LookupChunkContainingAddress(Address addr) const;
   // This version can be used when all threads are either parked or in a
   // safepoint. In that case we can skip taking a mutex.
-  V8_EXPORT_PRIVATE const MemoryChunk* LookupChunkContainingAddressInSafepoint(
-      Address addr) const;
+  V8_EXPORT_PRIVATE std::pair<const MemoryChunk*, const MutablePageMetadata*>
+  LookupChunkContainingAddressInSafepoint(Address addr) const;
 
   // Returns the number of cached chunks for this isolate.
   V8_EXPORT_PRIVATE size_t GetPooledChunksCount();
@@ -304,8 +304,8 @@ class MemoryAllocator final {
                                   Executability executable);
 
   // Insert and remove normal and large pages that are owned by this allocator.
-  void RecordMemoryChunkCreated(const MemoryChunkMetadata* metadata);
-  void RecordMemoryChunkDestroyed(const MemoryChunkMetadata* metadata);
+  void RecordMemoryChunkCreated(const MutablePageMetadata* metadata);
+  void RecordMemoryChunkDestroyed(const MutablePageMetadata* metadata);
 
   // Performs all necessary bookkeeping to free the memory, but does not free
   // it.
@@ -376,9 +376,10 @@ class MemoryAllocator final {
 
   // Allocated normal and large pages are stored here, to be used during
   // conservative stack scanning.
-  std::unordered_set<const MemoryChunk*, base::hash<const MemoryChunk*>>
+  std::unordered_map<const MemoryChunk*, const MutablePageMetadata*,
+                     base::hash<const MemoryChunk*>>
       normal_pages_;
-  std::set<const MemoryChunk*> large_pages_;
+  std::map<const MemoryChunk*, const MutablePageMetadata*> large_pages_;
 
   mutable base::Mutex chunks_mutex_;
 
