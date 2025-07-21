@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e955599_8083a82d",
+        "filename": "src/compiler/backend/riscv/code-generator-riscv.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3061,
+      "author": {
+        "id": 1572588
+      },
+      "writtenOn": "2025-07-21T15:10:47Z",
+      "side": 0,
+      "message": "So how about the use of kSimd128RegZero in this case? Is it the same as the previous line?",
+      "revId": "e52eb9f1321506b20113fe56a953a207a502de30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
