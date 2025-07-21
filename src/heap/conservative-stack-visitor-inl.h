@@ -76,12 +76,14 @@ Address ConservativeStackVisitorBase<ConcreteVisitor>::FindBasePtr(
   // Check if the pointer is contained by a normal or large page owned by this
   // heap. Bail out if it is not.
   // TODO(379788114): Consider introducing a bloom filter for pages.
-  const MemoryChunk* chunk =
+  auto [chunk, chunk_metadata] =
       allocator_->LookupChunkContainingAddressInSafepoint(maybe_inner_ptr);
   if (chunk == nullptr) {
+    DCHECK_NULL(chunk_metadata);
     return kNullAddress;
   }
-  const MemoryChunkMetadata* chunk_metadata = chunk->Metadata();
+  DCHECK_EQ(chunk, chunk_metadata->Chunk());
+  DCHECK_EQ(chunk->Metadata(), chunk_metadata);
   DCHECK(chunk_metadata->Contains(maybe_inner_ptr));
 
   if (!static_cast<const ConcreteVisitor*>(this)->FilterPage(chunk)) {
@@ -192,7 +194,7 @@ void ConservativeStackVisitorBase<
   // Bail out immediately if the pointer is not in the space managed by the
   // allocator.
   if (allocator_->IsOutsideAllocatedSpace(address)) {
-    DCHECK_EQ(nullptr,
+    DCHECK_EQ(std::make_pair(nullptr, nullptr),
               allocator_->LookupChunkContainingAddressInSafepoint(address));
     return;
   }
