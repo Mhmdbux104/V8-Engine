@@ -195,8 +195,10 @@ void SandboxIsValidObjectAt(const v8::FunctionCallbackInfo<v8::Value>& info) {
   Sandbox* sandbox = Sandbox::current();
   Heap* heap = reinterpret_cast<Isolate*>(isolate)->heap();
   auto IsLocatedInMappedMemory = [&](Address address) {
-    if (heap->memory_allocator()->LookupChunkContainingAddress(address) !=
-        nullptr) {
+    auto [chunk, metadata] =
+        heap->memory_allocator()->LookupChunkContainingAddress(address);
+    if (chunk != nullptr) {
+      DCHECK_NOT_NULL(metadata);
       return true;
     }
     return heap->read_only_space()->ContainsSlow(address);
