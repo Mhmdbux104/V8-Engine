@@ -67,6 +67,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f5188f83_e412bb5a",
+        "filename": "src/maglev/maglev-graph-processor.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-07-21T08:19:42Z",
+      "side": 1,
+      "message": "Sounds reasonable to me, could be a flag on the node processors.",
+      "parentUuid": "1d1e3251_6cbd2bd3",
+      "range": {
+        "startLine": 287,
+        "startChar": 4,
+        "endLine": 287,
+        "endChar": 21
+      },
+      "revId": "400619afe8a971558cf46c0042a7b55070b1b5aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4782389f_6c330738",
         "filename": "src/maglev/maglev-graph-processor.h",
         "patchSetId": 1
@@ -114,6 +138,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "54f058cf_2671e0ec",
+        "filename": "src/maglev/maglev-graph-processor.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-07-21T08:19:42Z",
+      "side": 1,
+      "message": "idk, maybe we have blocks that are unreachable from the start but reachable from the end? Whatever we do here, we should do it for both forward and reverse I think.",
+      "parentUuid": "8c439de2_ec58648a",
+      "range": {
+        "startLine": 291,
+        "startChar": 1,
+        "endLine": 296,
+        "endChar": 0
+      },
+      "revId": "400619afe8a971558cf46c0042a7b55070b1b5aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c1366cb7_f0df352f",
         "filename": "src/maglev/maglev-graph-processor.h",
         "patchSetId": 1
@@ -149,6 +197,30 @@
       "side": 1,
       "message": "Abort is a terminal block, so it can happen. If we have a single block that soft deopts.",
       "parentUuid": "c1366cb7_f0df352f",
+      "range": {
+        "startLine": 297,
+        "startChar": 0,
+        "endLine": 300,
+        "endChar": 5
+      },
+      "revId": "400619afe8a971558cf46c0042a7b55070b1b5aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c1eca06_0f6124ad",
+        "filename": "src/maglev/maglev-graph-processor.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-07-21T08:19:42Z",
+      "side": 1,
+      "message": "Not sure I understand, Abort and Deopt are TerminalControlNodes so then the worklist wouldn\u0027t be empty?",
+      "parentUuid": "25012f5f_f8169b56",
       "range": {
         "startLine": 297,
         "startChar": 0,
