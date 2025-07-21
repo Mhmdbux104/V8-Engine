@@ -16,6 +16,24 @@
       "message": "Looks like a nice optimization anyway. LGTM!\nCould we even add `--depth\u003d1` to make it faster?",
       "revId": "86ff4cec7c448b2112fcaa67a71a459cd8157d63",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3687aa3_3c7259c6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-07-21T09:04:42Z",
+      "side": 1,
+      "message": "That seems to not work. For one, we also need to do a few log a..b comparisons to figure out what rolled when. Those commands rely on several commits being fetched.\n\nOn top of that, it\u0027s not actually faster, because we also need to fetch the tags.\nThe commands:\ngit clone https://chromium.googlesource.com/v8/v8\nfetch origin +refs/tags/*:refs/tags/*\nare faster than:\ngit clone https://chromium.googlesource.com/v8/v8 --depth\u003d1\nfetch origin +refs/tags/*:refs/tags/* --depth\u003d1\n\nI assume the first clone is optimized with packed refs or some other sort of snapshot download. While the second is not and fetching the tags takes ages.",
+      "parentUuid": "58ef3b38_ce629db0",
+      "revId": "86ff4cec7c448b2112fcaa67a71a459cd8157d63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
