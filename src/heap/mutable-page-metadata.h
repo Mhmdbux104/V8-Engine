@@ -95,10 +95,6 @@ class MutablePageMetadata : public MemoryChunkMetadata {
   static MemoryChunk::MainThreadFlags YoungGenerationPageFlags(
       MarkingMode marking_mode);
 
-  MutablePageMetadata(Heap* heap, BaseSpace* space, size_t size,
-                      Address area_start, Address area_end,
-                      VirtualMemory reservation, PageSize page_size);
-
   MemoryChunk::MainThreadFlags InitialFlags(Executability executable) const;
   void SetOldGenerationPageFlags(MarkingMode marking_mode);
   void SetYoungGenerationPageFlags(MarkingMode marking_mode);
@@ -298,6 +294,11 @@ class MutablePageMetadata : public MemoryChunkMetadata {
   bool IsLivenessClear() const;
 
  protected:
+  MutablePageMetadata(Heap* heap, BaseSpace* space, size_t size,
+                      Address area_start, Address area_end,
+                      VirtualMemory reservation, PageSize page_size,
+                      Executability executability);
+
   // Release all memory allocated by the chunk. Should be called when memory
   // chunk is about to be freed.
   void ReleaseAllAllocatedMemory();
