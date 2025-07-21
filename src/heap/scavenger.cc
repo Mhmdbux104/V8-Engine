@@ -382,7 +382,13 @@ class YoungGenerationConservativeStackVisitor
  public:
   YoungGenerationConservativeStackVisitor(Isolate* isolate,
                                           RootVisitor* root_visitor)
-      : ConservativeStackVisitorBase(isolate, root_visitor), isolate_(isolate) {
+      : ConservativeStackVisitorBase(isolate, root_visitor),
+        isolate_(isolate)
+#ifdef V8_COMPRESS_POINTERS
+        ,
+        bitmap_(isolate_->heap())
+#endif  // V8_COMPRESS_POINTERS
+  {
     DCHECK_NE(isolate->heap()->ConservativeStackScanningModeForMinorGC(),
               Heap::StackScanMode::kNone);
     DCHECK(!v8_flags.minor_ms);
@@ -417,17 +423,25 @@ class YoungGenerationConservativeStackVisitor
  private:
   static constexpr bool kOnlyVisitMainV8Cage [[maybe_unused]] = true;
 
-  static bool FilterPage(const MemoryChunk* chunk) {
-    return chunk->IsFromPage();
+  const MemoryChunk* FindPageForAddress(Address address) const {
+#ifdef V8_COMPRESS_POINTERS
+    if (!bitmap_.HasPageForAddress(address)) {
+      return nullptr;
+    }
+#endif  // V8_COMPRESS_POINTERS
+    const MemoryChunk* chunk =
+        allocator_->LookupChunkContainingAddressInSafepoint(address);
+    DCHECK(chunk->IsFromPage());
+    return chunk;
   }
 
-  static bool FilterLargeObject(Tagged<HeapObject> object, MapWord map_word) {
+  bool FilterLargeObject(Tagged<HeapObject> object, MapWord map_word) const {
     DCHECK_EQ(map_word, object->map_word(kRelaxedLoad));
     return !HeapLayout::IsSelfForwarded(object, map_word);
   }
 
-  static bool FilterNormalObject(Tagged<HeapObject> object, MapWord map_word,
-                                 MarkingBitmap* bitmap) {
+  bool FilterNormalObject(Tagged<HeapObject> object, MapWord map_word,
+                          MarkingBitmap* bitmap) const {
     DCHECK_EQ(map_word, object->map_word(kRelaxedLoad));
     if (map_word.IsForwardingAddress()) {
       DCHECK(HeapLayout::IsSelfForwarded(object));
@@ -440,8 +454,8 @@ class YoungGenerationConservativeStackVisitor
     return true;
   }
 
-  static void HandleObjectFound(Tagged<HeapObject> object, size_t object_size,
-                                MarkingBitmap* bitmap) {
+  void HandleObjectFound(Tagged<HeapObject> object, size_t object_size,
+                         MarkingBitmap* bitmap) const {
     DCHECK_EQ(object_size, object->Size());
     Address object_address = object->address();
     if (object_address + object_size <
@@ -452,6 +466,58 @@ class YoungGenerationConservativeStackVisitor
   }
 
   Isolate* const isolate_;
+
+#ifdef V8_COMPRESS_POINTERS
+  class ChunkBitmap {
+   public:
+    explicit ChunkBitmap(const Heap* heap) {
+      for (PageMetadata* normal_page :
+           heap->semi_space_new_space()->from_space()) {
+        AddPage(normal_page);
+      }
+      for (LargePageMetadata* large_page : *heap->new_lo_space()) {
+        AddPage(large_page);
+      }
+    }
+
+    bool HasPageForAddress(Address address) const {
+      auto [index, offset] = GetIndexAndOffset(address);
+      return pages_[index] & (1 << offset);
+    }
+
+   private:
+    using CellType = uint8_t;
+    static constexpr size_t CellSize = 8;
+    static_assert(sizeof(Tagged_t) < sizeof(size_t));
+    static constexpr size_t FilterSize =
+        (static_cast<size_t>(std::numeric_limits<Tagged_t>::max()) + 1) /
+        PageMetadata::kPageSize / CellSize;
+
+    static std::pair<size_t, size_t> GetIndexAndOffset(Address address) {
+      size_t page_index =
+          static_cast<Tagged_t>(address) / PageMetadata::kPageSize;
+      return {page_index / CellSize, page_index % CellSize};
+    }
+
+    void AddPage(PageMetadata* normal_page) {
+      auto [index, offset] = GetIndexAndOffset(normal_page->ChunkAddress());
+      pages_[index] |= 1 << offset;
+    }
+
+    void AddPage(LargePageMetadata* large_page) {
+      Address address = large_page->ChunkAddress();
+      Address end_address = large_page->area_end();
+      while (address < end_address) {
+        auto [index, offset] = GetIndexAndOffset(address);
+        pages_[index] |= 1 << offset;
+        address += PageMetadata::kPageSize;
+      }
+    }
+
+    std::array<CellType, FilterSize> pages_{0};
+  };
+  ChunkBitmap bitmap_;
+#endif  // V8_COMPRESS_POINTERS
 
   friend class ConservativeStackVisitorBase<
       YoungGenerationConservativeStackVisitor>;

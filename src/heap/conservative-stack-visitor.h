@@ -20,8 +20,9 @@ class MemoryAllocator;
 class RootVisitor;
 
 // `ConcreteVisitor` must implement the following methods:
-// 1) FilterPage(const MemoryChunk*) - returns true if a page may contain
-//    interesting objects for the GC (e.g. a young page in a young gen GC).
+// 1) FindPageForAddress(Address) - returns a MemoryChunk containing the given
+//    address. Return nullptr if no page is found or if the is irrelevant to
+//    the current GC cycle.
 // 2) FilterLargeObject(Tagged<HeapObject>, MapWord) - returns true if the
 //    object should be handled by conservative stack scanning.
 // 3) FilterNormalObject(Tagged<HeapObject>, MapWord, MarkingBitmap*) - returns
@@ -50,6 +51,9 @@ class V8_EXPORT_PRIVATE ConservativeStackVisitorBase
   Address FindBasePtr(Address maybe_inner_ptr,
                       PtrComprCageBase cage_base) const;
 
+ protected:
+  MemoryAllocator* const allocator_;
+
  private:
   void VisitConservativelyIfPointer(Address address);
   void VisitConservativelyIfPointer(Address address,
@@ -73,7 +77,6 @@ class V8_EXPORT_PRIVATE ConservativeStackVisitorBase
 #endif
 
   RootVisitor* const root_visitor_;
-  MemoryAllocator* const allocator_;
 };
 
 class V8_EXPORT_PRIVATE ConservativeStackVisitor
@@ -85,14 +88,12 @@ class V8_EXPORT_PRIVATE ConservativeStackVisitor
  private:
   static constexpr bool kOnlyVisitMainV8Cage = false;
 
-  static bool FilterPage(const MemoryChunk* chunk) {
-    return v8_flags.sticky_mark_bits || !chunk->IsFromPage();
-  }
-  static bool FilterLargeObject(Tagged<HeapObject>, MapWord) { return true; }
-  static bool FilterNormalObject(Tagged<HeapObject>, MapWord, MarkingBitmap*) {
+  V8_INLINE const MemoryChunk* FindPageForAddress(Address address) const;
+  bool FilterLargeObject(Tagged<HeapObject>, MapWord) const { return true; }
+  bool FilterNormalObject(Tagged<HeapObject>, MapWord, MarkingBitmap*) const {
     return true;
   }
-  static void HandleObjectFound(Tagged<HeapObject>, size_t, MarkingBitmap*) {}
+  void HandleObjectFound(Tagged<HeapObject>, size_t, MarkingBitmap*) const {}
 
   friend class ConservativeStackVisitorBase<ConservativeStackVisitor>;
 };

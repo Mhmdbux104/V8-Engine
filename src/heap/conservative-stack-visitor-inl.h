@@ -29,7 +29,8 @@ namespace internal {
 template <typename ConcreteVisitor>
 ConservativeStackVisitorBase<ConcreteVisitor>::ConservativeStackVisitorBase(
     Isolate* isolate, RootVisitor* root_visitor)
-    : cage_base_(isolate),
+    : allocator_(isolate->heap()->memory_allocator()),
+      cage_base_(isolate),
 #ifdef V8_EXTERNAL_CODE_SPACE
       code_cage_base_(isolate->code_cage_base()),
       code_address_region_(isolate->heap()->code_region()),
@@ -37,8 +38,7 @@ ConservativeStackVisitorBase<ConcreteVisitor>::ConservativeStackVisitorBase(
 #ifdef V8_ENABLE_SANDBOX
       trusted_cage_base_(isolate->isolate_data()->trusted_cage_base_address()),
 #endif
-      root_visitor_(root_visitor),
-      allocator_(isolate->heap()->memory_allocator()) {
+      root_visitor_(root_visitor) {
 }
 
 #ifdef V8_COMPRESS_POINTERS
@@ -72,16 +72,13 @@ Address ConservativeStackVisitorBase<ConcreteVisitor>::FindBasePtr(
   // heap. Bail out if it is not.
   // TODO(379788114): Consider introducing a bloom filter for pages.
   const MemoryChunk* chunk =
-      allocator_->LookupChunkContainingAddressInSafepoint(maybe_inner_ptr);
+      static_cast<const ConcreteVisitor*>(this)->FindPageForAddress(
+          maybe_inner_ptr);
   if (chunk == nullptr) {
     return kNullAddress;
   }
   const MemoryChunkMetadata* chunk_metadata = chunk->Metadata();
   DCHECK(chunk_metadata->Contains(maybe_inner_ptr));
-
-  if (!ConcreteVisitor::FilterPage(chunk)) {
-    return kNullAddress;
-  }
 
   // If it is contained in a large page, we want to mark the only object on it.
   if (chunk->IsLargePage()) {
@@ -90,7 +87,8 @@ Address ConservativeStackVisitorBase<ConcreteVisitor>::FindBasePtr(
     Tagged<HeapObject> obj(
         static_cast<const LargePageMetadata*>(chunk_metadata)->GetObject());
     MapWord map_word = obj->map_word(cage_base, kRelaxedLoad);
-    return (!ConcreteVisitor::FilterLargeObject(obj, map_word) ||
+    return (!static_cast<const ConcreteVisitor*>(this)->FilterLargeObject(
+                obj, map_word) ||
             InstanceTypeChecker::IsFreeSpaceOrFiller(map_word.ToMap()))
                ? kNullAddress
                : obj.address();
@@ -108,13 +106,15 @@ Address ConservativeStackVisitorBase<ConcreteVisitor>::FindBasePtr(
   while (true) {
     Tagged<HeapObject> obj(HeapObject::FromAddress(base_ptr));
     MapWord map_word = obj->map_word(cage_base, kRelaxedLoad);
-    if (!ConcreteVisitor::FilterNormalObject(obj, map_word, bitmap)) {
+    if (!static_cast<const ConcreteVisitor*>(this)->FilterNormalObject(
+            obj, map_word, bitmap)) {
       return kNullAddress;
     }
     const int size = obj->SizeFromMap(map_word.ToMap());
     DCHECK_LT(0, size);
     if (maybe_inner_ptr < base_ptr + size) {
-      ConcreteVisitor::HandleObjectFound(obj, size, bitmap);
+      static_cast<const ConcreteVisitor*>(this)->HandleObjectFound(obj, size,
+                                                                   bitmap);
       return IsFreeSpaceOrFiller(obj, cage_base) ? kNullAddress : base_ptr;
     }
     base_ptr += ALIGN_TO_ALLOCATION_ALIGNMENT(size);
@@ -200,6 +200,16 @@ void ConservativeStackVisitorBase<
                                   FullObjectSlot(&root));
   // Check that the root visitor did not modify the root slot.
   DCHECK_EQ(root, obj);
+}
+
+const MemoryChunk* ConservativeStackVisitor::FindPageForAddress(
+    Address address) const {
+  const MemoryChunk* chunk =
+      allocator_->LookupChunkContainingAddressInSafepoint(address);
+  if (!v8_flags.sticky_mark_bits && chunk->IsFromPage()) {
+    return nullptr;
+  }
+  return chunk;
 }
 
 }  // namespace internal

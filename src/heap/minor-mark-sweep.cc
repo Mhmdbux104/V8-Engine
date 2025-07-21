@@ -675,16 +675,22 @@ class MinorMSConservativeStackVisitor
  private:
   static constexpr bool kOnlyVisitMainV8Cage [[maybe_unused]] = true;
 
-  static bool FilterPage(const MemoryChunk* chunk) {
-    return v8_flags.sticky_mark_bits
-               ? !chunk->IsFlagSet(MemoryChunk::CONTAINS_ONLY_OLD)
-               : chunk->IsToPage();
+  const MemoryChunk* FindPageForAddress(Address address) const {
+    const MemoryChunk* chunk =
+        allocator_->LookupChunkContainingAddressInSafepoint(address);
+    if (v8_flags.sticky_mark_bits
+            ? chunk->IsFlagSet(MemoryChunk::CONTAINS_ONLY_OLD)
+            : !chunk->IsToPage()) {
+      return nullptr;
+    }
+    return chunk;
   }
-  static bool FilterLargeObject(Tagged<HeapObject>, MapWord) { return true; }
-  static bool FilterNormalObject(Tagged<HeapObject>, MapWord, MarkingBitmap*) {
+
+  bool FilterLargeObject(Tagged<HeapObject>, MapWord) const { return true; }
+  bool FilterNormalObject(Tagged<HeapObject>, MapWord, MarkingBitmap*) const {
     return true;
   }
-  static void HandleObjectFound(Tagged<HeapObject>, size_t, MarkingBitmap*) {}
+  void HandleObjectFound(Tagged<HeapObject>, size_t, MarkingBitmap*) const {}
 
   friend class ConservativeStackVisitorBase<MinorMSConservativeStackVisitor>;
 };
