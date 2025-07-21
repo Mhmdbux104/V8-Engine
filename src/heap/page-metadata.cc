@@ -13,9 +13,11 @@ namespace internal {
 
 PageMetadata::PageMetadata(Heap* heap, BaseSpace* space, size_t size,
                            Address area_start, Address area_end,
-                           VirtualMemory reservation)
+                           VirtualMemory reservation,
+                           Executability executability)
     : MutablePageMetadata(heap, space, size, area_start, area_end,
-                          std::move(reservation), PageSize::kRegular) {
+                          std::move(reservation), PageSize::kRegular,
+                          executability) {
   DCHECK(!IsLargePage());
 }
 

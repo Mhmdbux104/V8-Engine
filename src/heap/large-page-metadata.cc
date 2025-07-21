@@ -21,7 +21,8 @@ LargePageMetadata::LargePageMetadata(Heap* heap, BaseSpace* space,
                                      VirtualMemory reservation,
                                      Executability executable)
     : MutablePageMetadata(heap, space, chunk_size, area_start, area_end,
-                          std::move(reservation), PageSize::kLarge) {
+                          std::move(reservation), PageSize::kLarge,
+                          executable) {
   static_assert(LargePageMetadata::kMaxCodePageSize <=
                 TypedSlotSet::kMaxOffset);
 
