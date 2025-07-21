@@ -31,7 +31,8 @@ void LazyBuiltinsAssembler::GenerateTailCallToJSFunction(
   TNode<Code> code = LoadCodeObjectFromJSDispatchTable(dispatch_handle);
 #else
   auto dispatch_handle = InvalidDispatchHandleConstant();
-  TNode<Code> code = LoadJSFunctionCode(function);
+  TNode<Code> code =
+      LoadCodePointerFromObject(function, JSFunction::kCodeOffset);
 #endif
   TailCallJSCode(code, context, function, new_target, argc, dispatch_handle);
 }
