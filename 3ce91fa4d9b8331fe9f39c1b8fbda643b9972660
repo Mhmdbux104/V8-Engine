@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5cbf54ff_ef8bba58",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1285172
+      },
+      "writtenOn": "2025-07-21T10:41:07Z",
+      "side": 1,
+      "message": "Thanks Paolo for the comments. I used `V8_OS_TVOS` in the updated PS. PTAL.",
+      "parentUuid": "971fb460_2e93677c",
+      "revId": "3ce91fa4d9b8331fe9f39c1b8fbda643b9972660",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1ac62eac_97c32d21",
@@ -61,6 +79,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c6484fee_1bd3ccb6",
+        "filename": "BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 619,
+      "author": {
+        "id": 1285172
+      },
+      "writtenOn": "2025-07-21T10:41:07Z",
+      "side": 1,
+      "message": "`v8_enable_webassembly` is not allowed with `v8_jitless` at the compile time and this assert fails. So, I needed some message that `v8_enable_webassembly` works even on `v8_jitless` if `v8_enable_drumbrake` is enabled. WDYT?",
+      "parentUuid": "1ac62eac_97c32d21",
+      "range": {
+        "startLine": 614,
+        "startChar": 0,
+        "endLine": 619,
+        "endChar": 149
+      },
+      "revId": "3ce91fa4d9b8331fe9f39c1b8fbda643b9972660",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e3644e05_12f1f96f",
         "filename": "gni/v8.gni",
         "patchSetId": 3
@@ -72,6 +114,24 @@
       "writtenOn": "2025-07-18T18:24:12Z",
       "side": 1,
       "message": "This should be all ios.",
+      "revId": "3ce91fa4d9b8331fe9f39c1b8fbda643b9972660",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "46079cfe_898c1dd4",
+        "filename": "gni/v8.gni",
+        "patchSetId": 3
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1285172
+      },
+      "writtenOn": "2025-07-21T10:41:07Z",
+      "side": 1,
+      "message": "Thanks! Done.",
+      "parentUuid": "e3644e05_12f1f96f",
       "revId": "3ce91fa4d9b8331fe9f39c1b8fbda643b9972660",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
