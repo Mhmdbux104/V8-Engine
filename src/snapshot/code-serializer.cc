@@ -169,6 +169,9 @@ void CodeSerializer::SerializeObjectImpl(Handle<HeapObject> obj,
   } else if (InstanceTypeChecker::IsSharedFunctionInfo(instance_type)) {
     DirectHandle<DebugInfo> debug_info;
     CachedTieringDecision cached_tiering_decision;
+    CachedTieringDecisionBySerialization
+        cached_tiering_decision_by_serialization;
+    Tagged<HeapObject> feedback_data;
     bool restore_bytecode = false;
     {
       DisallowGarbageCollection no_gc;
@@ -196,6 +199,13 @@ void CodeSerializer::SerializeObjectImpl(Handle<HeapObject> obj,
               CachedTieringDecision::kEarlySparkplug);
         }
       }
+      cached_tiering_decision_by_serialization =
+          sfi->cached_tiering_decision_by_serialization();
+      sfi->set_cached_tiering_decision_by_serialization(
+          CachedTieringDecisionBySerialization::kPending);
+      feedback_data = sfi->feedback_data();
+      sfi->set_feedback_data(*isolate()->factory()->undefined_value(),
+                             kReleaseStore);
     }
     SerializeGeneric(obj, slot_type);
     DisallowGarbageCollection no_gc;
@@ -208,6 +218,9 @@ void CodeSerializer::SerializeObjectImpl(Handle<HeapObject> obj,
         cached_tiering_decision > CachedTieringDecision::kEarlySparkplug) {
       sfi->set_cached_tiering_decision(cached_tiering_decision);
     }
+    sfi->set_cached_tiering_decision_by_serialization(
+        cached_tiering_decision_by_serialization);
+    sfi->set_feedback_data(feedback_data, kReleaseStore);
     return;
   } else if (InstanceTypeChecker::IsUncompiledDataWithoutPreparseDataWithJob(
                  instance_type)) {

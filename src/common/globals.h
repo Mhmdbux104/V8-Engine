@@ -2588,6 +2588,13 @@ enum class CachedTieringDecision : int32_t {
   kNormal,
 };
 
+enum class CachedTieringDecisionBySerialization : int32_t {
+  kPending,
+  kRightNowOptimizePending,
+  kRightNowOptimize,
+  kNormal,
+};
+
 enum class SpeculationMode {
   kAllowSpeculation = 0,
   kDisallowBoundsCheckSpeculation = 1,

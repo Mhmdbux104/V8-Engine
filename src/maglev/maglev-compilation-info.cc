@@ -55,9 +55,6 @@ static bool SpecializeToFunctionContext(
   if (specialize_to_function_context_override.has_value()) {
     return specialize_to_function_context_override.value();
   }
-  if (function->shared()->function_context_independent_compiled()) {
-    return false;
-  }
   return function->raw_feedback_cell()->map() ==
          ReadOnlyRoots(isolate).one_closure_cell_map();
 }

@@ -214,6 +214,13 @@ bool SharedFunctionInfo::has_script(AcquireLoadTag tag) const {
   return IsScript(script(tag));
 }
 
+RELEASE_ACQUIRE_ACCESSORS(SharedFunctionInfo, feedback_data, Tagged<HeapObject>,
+                          kFeedbackDataOffset)
+
+DEF_GETTER(SharedFunctionInfo, feedback_data, Tagged<HeapObject>) {
+  return feedback_data(cage_base, kAcquireLoad);
+}
+
 RENAME_TORQUE_ACCESSORS(SharedFunctionInfo,
                         raw_outer_scope_info_or_feedback_metadata,
                         outer_scope_info_or_feedback_metadata,
@@ -380,12 +387,9 @@ BIT_FIELD_ACCESSORS(SharedFunctionInfo, flags2,
 BIT_FIELD_ACCESSORS(SharedFunctionInfo, flags2, is_sparkplug_compiling,
                     SharedFunctionInfo::IsSparkplugCompilingBit)
 
-BIT_FIELD_ACCESSORS(SharedFunctionInfo, flags2, maglev_compilation_failed,
+BIT_FIELD_ACCESSORS(SharedFunctionInfo, relaxed_flags,
+                    maglev_compilation_failed,
                     SharedFunctionInfo::MaglevCompilationFailedBit)
-
-BIT_FIELD_ACCESSORS(SharedFunctionInfo, flags2,
-                    function_context_independent_compiled,
-                    SharedFunctionInfo::FunctionContextIndependentCompiledBit)
 
 BIT_FIELD_ACCESSORS(SharedFunctionInfo, relaxed_flags, syntax_kind,
                     SharedFunctionInfo::FunctionSyntaxKindBits)

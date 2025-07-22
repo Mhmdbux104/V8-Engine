@@ -483,6 +483,138 @@ void FeedbackVector::reset_flags() {
       MaybeHasTurbofanOsrCodeBit::encode(false));
 }
 
+bool SerializeMap(Isolate* isolate, Tagged<Map> map, uint32_t* buffer,
+                  int buffer_index) {
+  Handle<NativeContext> native_context = isolate->native_context();
+  for (int i = 0, length = native_context->length(); i < length; i++) {
+    if (IsJSFunction(native_context->GetNoCell(i, kRelaxedLoad)) &&
+        Cast<JSFunction>(native_context->GetNoCell(i, kRelaxedLoad))
+            ->map()
+            ->has_prototype_slot() &&
+        map == Cast<JSFunction>(native_context->GetNoCell(i, kRelaxedLoad))
+                   ->initial_map()) {
+      buffer[buffer_index] = 1 << 31 | 0 << 24 | i;
+      return true;
+    }
+  }
+  return false;
+}
+
+Tagged<Map> DeserializeMap(Isolate* isolate, uint32_t feedback_data) {
+  DCHECK(IsJSFunction(isolate->native_context()->GetNoCell(
+      feedback_data & 0xFFFFFF, kRelaxedLoad)));
+  return Cast<JSFunction>(isolate->native_context()->GetNoCell(
+                              feedback_data & 0xFFFFFF, kRelaxedLoad))
+      ->initial_map();
+}
+
+bool FeedbackVector::Serialize(Isolate* isolate) {
+  if (length() > 256) return false;
+  uint32_t buffer[256];
+  FeedbackMetadataIterator iter(handle(metadata(), isolate));
+  while (iter.HasNext()) {
+    FeedbackSlot slot = iter.Next();
+    Tagged<MaybeObject> maybe_object = Get(slot);
+    Tagged<Smi> smi;
+    Tagged<HeapObject> heap_object;
+    if (iter.entry_size() == 2) {
+      if (maybe_object.IsCleared() || maybe_object.ToSmi(&smi)) return false;
+      FeedbackSlot extra_slot = slot.WithOffset(1);
+      Tagged<MaybeObject> extra_maybe_object = Get(extra_slot);
+      if (maybe_object.GetHeapObjectIfWeak(&heap_object)) {
+        if (!IsMap(heap_object)) return false;
+        if (!SerializeMap(isolate, Cast<Map>(heap_object), buffer,
+                          slot.ToInt())) {
+          return false;
+        }
+        if (extra_maybe_object.ToSmi(&smi)) {
+          buffer[extra_slot.ToInt()] = smi.value();
+        } else if (extra_maybe_object.GetHeapObjectIfStrong(&heap_object)) {
+          if (!IsCode(heap_object) || !Cast<Code>(heap_object)->is_builtin()) {
+            return false;
+          }
+          buffer[extra_slot.ToInt()] =
+              1 << 31 | 1 << 24 |
+              static_cast<int32_t>(Cast<Code>(heap_object)->builtin_id());
+        }
+      } else {
+        return false;
+      }
+    } else if (maybe_object.ToSmi(&smi)) {
+      buffer[slot.ToInt()] = smi.value();
+    } else if (maybe_object.IsCleared()) {
+      buffer[slot.ToInt()] = 1 << 31 | 2 << 24;
+    } else if (maybe_object.GetHeapObjectIfWeak(&heap_object)) {
+      if (!IsCodeWrapper(heap_object)) return false;
+      buffer[slot.ToInt()] = 1 << 31 | 3 << 24;
+    } else {
+      return false;
+    }
+  }
+  Handle<FixedUInt32Array> feedback_data;
+  if (shared_function_info()->feedback_data() ==
+      *isolate->factory()->undefined_value()) {
+    feedback_data = FixedUInt32Array::New(isolate, length() + 2);
+    shared_function_info()->set_feedback_data(*feedback_data, kReleaseStore);
+    feedback_data->set(0, 0);
+    feedback_data->set(1, 0);
+  } else {
+    feedback_data =
+        handle(Cast<FixedUInt32Array>(shared_function_info()->feedback_data()),
+               isolate);
+  }
+  for (int i = 0; i < length(); i++) {
+    feedback_data->set(i + 2, buffer[i]);
+  }
+  return true;
+}
+
+bool FeedbackVector::Deserialize(Isolate* isolate) {
+  Tagged<FixedUInt32Array> feedback_data =
+      Cast<FixedUInt32Array>(shared_function_info()->feedback_data());
+  int data_index = 2;
+  FeedbackMetadataIterator iter(handle(metadata(), isolate));
+  while (iter.HasNext()) {
+    FeedbackSlot slot = iter.Next();
+    FeedbackNexus nexus(isolate, *this, slot);
+    uint32_t slot_data = feedback_data->get(data_index++);
+    if (iter.entry_size() == 2) {
+      if (((slot_data >> 24) & 0x7F) == 0) {  // Map
+        Tagged<Map> map = DeserializeMap(isolate, slot_data);
+        uint32_t extra_slot_data = feedback_data->get(data_index++);
+        if (!(extra_slot_data >> 31)) {  // Smi
+          nexus.ConfigureMonomorphic(
+              Handle<Name>::null(), handle(map, isolate),
+              MaybeObjectDirectHandle(
+                  handle(Smi::FromInt(extra_slot_data), isolate)));
+        } else if (((extra_slot_data >> 24) & 0x7F) == 1) {  // Code
+          nexus.ConfigureMonomorphic(
+              Handle<Name>::null(), handle(map, isolate),
+              MaybeObjectDirectHandle(
+                  handle(isolate->builtins()->code(
+                             static_cast<Builtin>(extra_slot_data & 0xFFFFFF)),
+                         isolate)));
+        } else {
+          return false;
+        }
+      } else {
+        return false;
+      }
+    } else if (slot_data >> 31) {             // Single slot HeapObject
+      if (((slot_data >> 24) & 0x7F) == 2) {  // Cleared
+        continue;
+      } else if (((slot_data >> 24) & 0x7F) == 3) {  // CodeWrapper
+        continue;
+      } else {
+        return false;
+      }
+    } else {  // Smi
+      nexus.SetFeedback(Smi::FromInt(slot_data));
+    }
+  }
+  return true;
+}
+
 void FeedbackVector::SetOptimizedOsrCode(Isolate* isolate, FeedbackSlot slot,
                                          Tagged<Code> code) {
   DCHECK(CodeKindIsOptimizedJSFunction(code->kind()));

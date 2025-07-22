@@ -709,26 +709,45 @@ void JSFunction::CreateAndAttachFeedbackVector(
   DCHECK(function->raw_feedback_cell() !=
          *isolate->factory()->many_closures_cell());
   DCHECK_EQ(function->raw_feedback_cell()->value(), *feedback_vector);
+
+  if (function->shared()->cached_tiering_decision_by_serialization() ==
+      CachedTieringDecisionBySerialization::kRightNowOptimizePending) {
+    function->shared()->set_cached_tiering_decision_by_serialization(
+        CachedTieringDecisionBySerialization::kRightNowOptimize);
+  }
+  if (function->shared()->cached_tiering_decision_by_serialization() ==
+      CachedTieringDecisionBySerialization::kRightNowOptimize) {
+    if (feedback_vector->Deserialize(isolate)) {
+      Tagged<FixedUInt32Array> feedback_data =
+          Cast<FixedUInt32Array>(function->shared()->feedback_data());
+      uint32_t first_feedback_data = feedback_data->get(0);
+      if (first_feedback_data & 0x3) {
+        Compiler::CompileOptimized(
+            isolate, function, ConcurrencyMode::kConcurrent,
+            first_feedback_data & 2 ? CodeKind::TURBOFAN_JS : CodeKind::MAGLEV);
+      }
+      uint32_t second_feedback_data = feedback_data->get(1);
+      if (second_feedback_data != 0) {
+        DirectHandle<Code> result;
+        if (Compiler::CompileOptimizedOSR(
+                isolate, function, BytecodeOffset(second_feedback_data),
+                ConcurrencyMode::kConcurrent, CodeKind::MAGLEV)
+                .ToHandle(&result)) {
+        }
+      }
+    } else {
+      function->shared()->set_cached_tiering_decision_by_serialization(
+          CachedTieringDecisionBySerialization::kNormal);
+      function->shared()->set_feedback_data(
+          *isolate->factory()->undefined_value(), kReleaseStore);
+    }
+  }
   function->SetInterruptBudget(isolate, BudgetModification::kRaise);
 
 #ifndef V8_ENABLE_LEAPTIERING
   DCHECK_EQ(v8_flags.log_function_events,
             feedback_vector->log_next_execution());
 #endif
-
-  if (v8_flags.profile_guided_optimization &&
-      v8_flags.profile_guided_optimization_for_empty_feedback_vector &&
-      function->feedback_vector()->length() == 0) {
-    if (function->shared()->cached_tiering_decision() ==
-        CachedTieringDecision::kEarlyMaglev) {
-      function->RequestOptimization(isolate, CodeKind::MAGLEV,
-                                    ConcurrencyMode::kConcurrent);
-    } else if (function->shared()->cached_tiering_decision() ==
-               CachedTieringDecision::kEarlyTurbofan) {
-      function->RequestOptimization(isolate, CodeKind::TURBOFAN_JS,
-                                    ConcurrencyMode::kConcurrent);
-    }
-  }
 }
 
 // static

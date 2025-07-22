@@ -336,6 +336,9 @@ class FeedbackVector
   DECL_GETTER(metadata, Tagged<FeedbackMetadata>)
   DECL_ACQUIRE_GETTER(metadata, Tagged<FeedbackMetadata>)
 
+  bool Serialize(Isolate* isolate);
+  bool Deserialize(Isolate* isolate);
+
   // Forward declare the non-atomic accessors.
   using TorqueGeneratedFeedbackVector::invocation_count;
   using TorqueGeneratedFeedbackVector::set_invocation_count;
@@ -1071,10 +1074,11 @@ class V8_EXPORT_PRIVATE FeedbackNexus final {
   // Make sure we don't overflow the smi.
   static_assert(LEXICAL_MODE_BIT_FIELDS_Ranges::kBitsCount <= kSmiValueSize);
 
- private:
   template <typename FeedbackType>
   inline void SetFeedback(Tagged<FeedbackType> feedback,
                           WriteBarrierMode mode = UPDATE_WRITE_BARRIER);
+
+ private:
   template <typename FeedbackType, typename FeedbackExtraType>
   inline void SetFeedback(Tagged<FeedbackType> feedback, WriteBarrierMode mode,
                           Tagged<FeedbackExtraType> feedback_extra,

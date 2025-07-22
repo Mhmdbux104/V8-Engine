@@ -180,9 +180,15 @@ bool TiersUpToMaglev(std::optional<CodeKind> code_kind) {
 int InterruptBudgetFor(Isolate* isolate, std::optional<CodeKind> code_kind,
                        Tagged<JSFunction> function,
                        CachedTieringDecision cached_tiering_decision,
+                       CachedTieringDecisionBySerialization
+                           cached_tiering_decision_by_serialization,
                        int bytecode_length) {
   // Avoid interrupts while we're already tiering.
-  if (function->tiering_in_progress()) return INT_MAX / 2;
+  if (function->tiering_in_progress() ||
+      cached_tiering_decision_by_serialization ==
+          CachedTieringDecisionBySerialization::kRightNowOptimize) {
+    return INT_MAX / 2;
+  }
 
   const std::optional<CodeKind> existing_request =
       function->GetRequestedOptimizationIfAny(isolate);
@@ -247,7 +253,9 @@ int TieringManager::InterruptBudgetFor(
       isolate,
       override_active_tier ? override_active_tier
                            : function->GetActiveTier(isolate),
-      function, function->shared()->cached_tiering_decision(), bytecode_length);
+      function, function->shared()->cached_tiering_decision(),
+      function->shared()->cached_tiering_decision_by_serialization(),
+      bytecode_length);
 }
 
 namespace {

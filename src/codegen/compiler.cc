@@ -582,6 +582,22 @@ void TurbofanCompilationJob::RecordCompilationStats(ConcurrencyMode mode,
   counters->turbofan_ticks()->AddSample(static_cast<int>(
       compilation_info()->tick_counter().CurrentTicks() / 1000));
 
+  if (shared->cached_tiering_decision_by_serialization() <
+      CachedTieringDecisionBySerialization::kRightNowOptimize) {
+    if (compilation_info()->closure()->feedback_vector()->Serialize(isolate)) {
+      shared->set_cached_tiering_decision_by_serialization(
+          CachedTieringDecisionBySerialization::kRightNowOptimizePending);
+      Tagged<FixedUInt32Array> feedback_data =
+          Cast<FixedUInt32Array>(shared->feedback_data());
+      feedback_data->set(0, feedback_data->get(0) | 2);
+    } else {
+      shared->set_cached_tiering_decision_by_serialization(
+          CachedTieringDecisionBySerialization::kNormal);
+      shared->set_feedback_data(*isolate->factory()->undefined_value(),
+                                kReleaseStore);
+    }
+  }
+
   if (compilation_info()->is_osr()) {
     counters->turbofan_osr_prepare()->AddSample(
         static_cast<int>(time_taken_to_prepare_.InMicroseconds()));
@@ -1069,7 +1085,6 @@ class OptimizedCodeCache : public AllStatic {
       return;
     }
 
-    function->shared()->set_function_context_independent_compiled(true);
     feedback_vector->SetOptimizedCode(isolate, code);
 #endif  // V8_ENABLE_LEAPTIERING
   }
@@ -1378,7 +1393,9 @@ MaybeHandle<Code> GetOrCompileOptimized(
                       v8_flags.allow_natives_syntax) &&
           ManualOptimizationTable::IsMarkedForManualOptimization(isolate,
                                                                  *function)) &&
-        invocation_count < v8_flags.minimum_invocations_before_optimization) {
+        (shared->cached_tiering_decision_by_serialization() <
+             CachedTieringDecisionBySerialization::kRightNowOptimize &&
+         invocation_count < v8_flags.minimum_invocations_before_optimization)) {
       function->feedback_vector()->set_invocation_count(invocation_count + 1,
                                                         kRelaxedStore);
       return {};
@@ -4560,6 +4577,37 @@ void Compiler::FinalizeMaglevCompilationJob(maglev::MaglevCompilationJob* job,
         shared->cached_tiering_decision() <=
             CachedTieringDecision::kEarlySparkplug) {
       shared->set_cached_tiering_decision(CachedTieringDecision::kEarlyMaglev);
+    }
+    if (shared->cached_tiering_decision_by_serialization() <
+        CachedTieringDecisionBySerialization::kRightNowOptimize) {
+      if (function->feedback_vector()->Serialize(isolate)) {
+        shared->set_cached_tiering_decision_by_serialization(
+            CachedTieringDecisionBySerialization::kRightNowOptimizePending);
+        Tagged<FixedUInt32Array> feedback_data =
+            Cast<FixedUInt32Array>(shared->feedback_data());
+        if (job->is_osr()) {
+          // Record the bytecode offset of the first OSR
+          if (feedback_data->get(1) == 0) {
+            Handle<BytecodeArray> bytecode_array(
+                shared->GetBytecodeArray(isolate), isolate);
+            interpreter::BytecodeArrayIterator it(bytecode_array,
+                                                  osr_offset.ToInt());
+            for (; !it.done(); it.Advance()) {
+              if (it.current_bytecode() == interpreter::Bytecode::kJumpLoop &&
+                  it.GetImmediateOperand(1) == 0)
+                break;
+            }
+            feedback_data->set(1, it.current_offset());
+          }
+        } else {
+          feedback_data->set(0, feedback_data->get(0) | 1);
+        }
+      } else {
+        shared->set_cached_tiering_decision_by_serialization(
+            CachedTieringDecisionBySerialization::kNormal);
+        shared->set_feedback_data(*isolate->factory()->undefined_value(),
+                                  kReleaseStore);
+      }
     }
     CompilerTracer::TraceFinishMaglevCompile(
         isolate, function, job->is_osr(), job->prepare_in_ms(),

@@ -21,6 +21,8 @@ type FunctionKind extends uint8 constexpr 'FunctionKind';
 type FunctionSyntaxKind extends uint8 constexpr 'FunctionSyntaxKind';
 type BailoutReason extends uint8 constexpr 'BailoutReason';
 type CachedTieringDecision extends uint8 constexpr 'CachedTieringDecision';
+type CachedTieringDecisionBySerialization extends uint8
+    constexpr 'CachedTieringDecisionBySerialization';
 
 bitfield struct SharedFunctionInfoFlags extends uint32 {
   // Have FunctionKind first to make it cheaper to access.
@@ -41,6 +43,7 @@ bitfield struct SharedFunctionInfoFlags extends uint32 {
   is_top_level: bool: 1 bit;
   properties_are_final: bool: 1 bit;
   private_name_lookup_skips_outer_class: bool: 1 bit;
+  maglev_compilation_failed: bool: 1 bit;
 
   // TODO(crbug.com/401059828): remove once crashes are gone.
   live_edited: bool: 1 bit;
@@ -54,9 +57,9 @@ bitfield struct SharedFunctionInfoFlags2 extends uint8 {
   // function_context_independent_compiled into a SharedTieringState enum using
   // only 4 bits.
   is_sparkplug_compiling: bool: 1 bit;
-  maglev_compilation_failed: bool: 1 bit;
   cached_tiering_decision: CachedTieringDecision: 3 bit;
-  function_context_independent_compiled: bool: 1 bit;
+  cached_tiering_decision_by_serialization:
+      CachedTieringDecisionBySerialization: 2 bit;
 }
 
 extern class SharedFunctionInfo extends HeapObject {
@@ -79,6 +82,7 @@ extern class SharedFunctionInfo extends HeapObject {
   name_or_scope_info: String|NoSharedNameSentinel|ScopeInfo;
   outer_scope_info_or_feedback_metadata: HeapObject;
   script: Script|Undefined;
+  feedback_data: FixedUInt32Array|Undefined;
   // [length]: The function length - usually the number of declared parameters
   // (always without the receiver). The value is only reliable when the function
   // has been compiled.
