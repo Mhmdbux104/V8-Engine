@@ -4903,6 +4903,10 @@ ValueNode* MaglevGraphBuilder::BuildLoadFixedArrayElement(ValueNode* elements,
 
 ValueNode* MaglevGraphBuilder::BuildLoadFixedArrayElement(ValueNode* elements,
                                                           ValueNode* index) {
+  // We won't try to reason about the type of the elements array or the index
+  // and thus also cannot end up with an empty type for them.
+  CHECK(!IsEmptyNodeType(GetType(elements)));
+  CHECK(!IsEmptyNodeType(GetType(index)));
   if (auto constant = TryGetInt32Constant(index)) {
     return BuildLoadFixedArrayElement(elements, constant.value());
   }
@@ -4930,6 +4934,9 @@ ReduceResult MaglevGraphBuilder::BuildStoreFixedArrayElement(
 
 ValueNode* MaglevGraphBuilder::BuildLoadFixedDoubleArrayElement(
     ValueNode* elements, int index) {
+  // We won't try to reason about the type of the elements array and thus also
+  // cannot end up with an empty type for it.
+  CHECK(!IsEmptyNodeType(GetType(elements)));
   if (CanTrackObjectChanges(elements, TrackObjectMode::kLoad)) {
     VirtualObject* vobject =
         GetObjectFromAllocation(elements->Cast<InlinedAllocation>());
@@ -4950,6 +4957,10 @@ ValueNode* MaglevGraphBuilder::BuildLoadFixedDoubleArrayElement(
 
 ValueNode* MaglevGraphBuilder::BuildLoadFixedDoubleArrayElement(
     ValueNode* elements, ValueNode* index) {
+  // We won't try to reason about the type of the elements array or the index
+  // and thus also cannot end up with an empty type for them.
+  CHECK(!IsEmptyNodeType(GetType(elements)));
+  CHECK(!IsEmptyNodeType(GetType(index)));
   if (auto constant = TryGetInt32Constant(index)) {
     return BuildLoadFixedDoubleArrayElement(elements, constant.value());
   }
@@ -4958,6 +4969,11 @@ ValueNode* MaglevGraphBuilder::BuildLoadFixedDoubleArrayElement(
 
 ReduceResult MaglevGraphBuilder::BuildStoreFixedDoubleArrayElement(
     ValueNode* elements, ValueNode* index, ValueNode* value) {
+  // We won't try to reason about the type of the elements array or the index
+  // and thus also cannot end up with an empty type for them. The `value` might
+  // have an empty type though.
+  CHECK(!IsEmptyNodeType(GetType(elements)));
+  CHECK(!IsEmptyNodeType(GetType(index)));
   // TODO(victorgomes): Support storing double element to a virtual object.
   AddNewNode<StoreFixedDoubleArrayElement>({elements, index, value});
   return ReduceResult::Done();
@@ -4965,6 +4981,10 @@ ReduceResult MaglevGraphBuilder::BuildStoreFixedDoubleArrayElement(
 
 ValueNode* MaglevGraphBuilder::BuildLoadHoleyFixedDoubleArrayElement(
     ValueNode* elements, ValueNode* index, bool convert_hole) {
+  // We won't try to reason about the type of the elements array or the index
+  // and thus also cannot end up with an empty type for them.
+  CHECK(!IsEmptyNodeType(GetType(elements)));
+  CHECK(!IsEmptyNodeType(GetType(index)));
   if (convert_hole) {
     return AddNewNode<LoadHoleyFixedDoubleArrayElement>({elements, index});
   } else {
