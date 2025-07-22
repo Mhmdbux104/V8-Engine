@@ -946,8 +946,6 @@ HandleType<String>::MaybeType FactoryBase<Impl>::NewConsString(
   if (length < ConsString::kMinLength) {
     // Note that neither of the two inputs can be a slice because:
     static_assert(ConsString::kMinLength <= SlicedString::kMinLength);
-    DCHECK(left->IsFlat());
-    DCHECK(right->IsFlat());
 
     static_assert(ConsString::kMinLength <= String::kMaxLength);
     if (is_one_byte) {
@@ -956,18 +954,9 @@ HandleType<String>::MaybeType FactoryBase<Impl>::NewConsString(
       DisallowGarbageCollection no_gc;
       SharedStringAccessGuardIfNeeded access_guard(isolate());
       uint8_t* dest = result->GetChars(no_gc, access_guard);
-      // Copy left part.
-      {
-        const uint8_t* src =
-            left->template GetDirectStringChars<uint8_t>(no_gc, access_guard);
-        CopyChars(dest, src, left_length);
-      }
-      // Copy right part.
-      {
-        const uint8_t* src =
-            right->template GetDirectStringChars<uint8_t>(no_gc, access_guard);
-        CopyChars(dest + left_length, src, right_length);
-      }
+      String::WriteToFlat(*left, dest, 0, left_length, access_guard);
+      String::WriteToFlat(*right, dest + left_length, 0, right_length,
+                          access_guard);
       return result;
     }
 
