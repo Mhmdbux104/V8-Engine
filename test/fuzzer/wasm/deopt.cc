@@ -404,6 +404,11 @@ int FuzzIt(base::Vector<const uint8_t> data) {
 }  // anonymous namespace
 
 LLVM_FUZZER_INITIALIZE(int* argc, char*** argv) {
+  // shared_heap and shared_string_table are needed for
+  // shared-everything-threads fuzzing.
+  i::v8_flags.shared_heap = true;
+  i::v8_flags.shared_string_table = true;
+
   v8_fuzzer::FuzzerSupport::InitializeFuzzerSupport(argc, argv);
   return 0;
 }
