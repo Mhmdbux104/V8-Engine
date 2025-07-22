@@ -98,6 +98,30 @@
       },
       "revId": "5f89ee179577c54ebfcd1f8716f7c53bbc3554b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4105a1f_ff45c9dc",
+        "filename": "src/heap/gc-tracer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1824,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2025-07-22T15:13:24Z",
+      "side": 1,
+      "message": "omerkatz@ mentioned this might be RefineAllocatedBytesAfterSweeping\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/src/heap/paged-spaces.cc;l\u003d201?q\u003dRefineAllocatedBytesAfterSweeping\u0026ss\u003dchromium\n\nSo I think negative delta is WAI. w.r.t reporting either\n- we clamp the value -\u003e I\u0027m not really interested in negative deltas\n- we report negative value -\u003e this makes uma bucketing harder\nWe can also clamp on blink side, but clamping here seems more consistent with `bytes_freed` above.",
+      "parentUuid": "46988652_d844c211",
+      "range": {
+        "startLine": 1824,
+        "startChar": 12,
+        "endLine": 1824,
+        "endChar": 15
+      },
+      "revId": "5f89ee179577c54ebfcd1f8716f7c53bbc3554b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
