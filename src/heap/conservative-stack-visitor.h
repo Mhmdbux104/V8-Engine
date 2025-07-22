@@ -20,17 +20,19 @@ class MemoryAllocator;
 class RootVisitor;
 
 // `ConcreteVisitor` must implement the following methods:
-// 1) FilterPage(const MemoryChunk*) - returns true if a page may contain
+// 1) FilterAddress(Address address) - Quick bailout for addresses that don't
+// reside on any relevant page. 2) FilterPage(const MemoryChunk*) - returns true
+// if a page may contain
 //    interesting objects for the GC (e.g. a young page in a young gen GC).
-// 2) FilterLargeObject(Tagged<HeapObject>, MapWord) - returns true if the
+// 3) FilterLargeObject(Tagged<HeapObject>, MapWord) - returns true if the
 //    object should be handled by conservative stack scanning.
-// 3) FilterNormalObject(Tagged<HeapObject>, MapWord, MarkingBitmap*) - returns
+// 4) FilterNormalObject(Tagged<HeapObject>, MapWord, MarkingBitmap*) - returns
 // true if the
 //    object should be handled by conservative stack scanning.
-// 4) HandleObjectFound(Tagged<HeapObject>, size_t, MarkingBitmap*) - Callback
+// 5) HandleObjectFound(Tagged<HeapObject>, size_t, MarkingBitmap*) - Callback
 // whenever
 //    FindBasePtr finds a new object.
-// 5) OnlyScanMainV8Heap() - returns true if the visitor does not handle the
+// 6) OnlyScanMainV8Heap() - returns true if the visitor does not handle the
 // external code and trusted spaces.
 template <typename ConcreteVisitor>
 class V8_EXPORT_PRIVATE ConservativeStackVisitorBase
@@ -85,14 +87,15 @@ class V8_EXPORT_PRIVATE ConservativeStackVisitor
  private:
   static constexpr bool kOnlyVisitMainV8Cage = false;
 
-  static bool FilterPage(const MemoryChunk* chunk) {
+  bool FilterAddress(Address) const { return true; }
+  bool FilterPage(const MemoryChunk* chunk) const {
     return v8_flags.sticky_mark_bits || !chunk->IsFromPage();
   }
-  static bool FilterLargeObject(Tagged<HeapObject>, MapWord) { return true; }
-  static bool FilterNormalObject(Tagged<HeapObject>, MapWord, MarkingBitmap*) {
+  bool FilterLargeObject(Tagged<HeapObject>, MapWord) const { return true; }
+  bool FilterNormalObject(Tagged<HeapObject>, MapWord, MarkingBitmap*) const {
     return true;
   }
-  static void HandleObjectFound(Tagged<HeapObject>, size_t, MarkingBitmap*) {}
+  void HandleObjectFound(Tagged<HeapObject>, size_t, MarkingBitmap*) const {}
 
   friend class ConservativeStackVisitorBase<ConservativeStackVisitor>;
 };
