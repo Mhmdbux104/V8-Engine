@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "5f89ee179577c54ebfcd1f8716f7c53bbc3554b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aca2abe3_7f144d0e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-07-22T13:12:33Z",
+      "side": 1,
+      "message": "I\u0027m struggling with this CL. Looking at the code, I see that baseline is old gen size at the previous GC, and current is the size now. Given that, I would assume it\u0027s fine for growing_bytes to be negative if we shrink the heap. Why is that not the case?\nAlso:\n1) Can we maybe clarify the terminology more? I don\u0027t think it\u0027s clear from the name what baseline means.\n2) What is the intended use case for these histograms?",
+      "revId": "5f89ee179577c54ebfcd1f8716f7c53bbc3554b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
