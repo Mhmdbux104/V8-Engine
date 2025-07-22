@@ -16,6 +16,29 @@
       "message": "PTAL!",
       "revId": "6f666affcd74d51bfc95dfbfc9005bbfba676c8a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43c97594_0a405e5f",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1056,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-07-22T15:09:10Z",
+      "side": 1,
+      "message": "Why? What\u0027s wrong with lazy compilation - if the function is called, it will be compiled at that point. Do we expect to catch bugs which are triggered by compiling some functions (calling them not needed)? If we\u0027re --jit-fuzzing, I\u0027d also assume we jit those functions at some point, and for that they need to be called a couple of times.",
+      "range": {
+        "startLine": 1056,
+        "startChar": 0,
+        "endLine": 1056,
+        "endChar": 41
+      },
+      "revId": "6f666affcd74d51bfc95dfbfc9005bbfba676c8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
