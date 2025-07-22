@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "035e993e_ab5235cf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1526357
+      },
+      "writtenOn": "2025-07-22T18:43:02Z",
+      "side": 1,
+      "message": "Oops, sorry, was trying to upload a dependent CL; but it turns out Gerrit takes over the original CL when you do that.",
+      "revId": "af1b8aab9817642ae26b1c64d96032e9c2fb89b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
