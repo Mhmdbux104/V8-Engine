@@ -16,6 +16,24 @@
       "message": "Is it right way to check the value same with [1]?\nOr is there other way to do that?\n[1] https://source.chromium.org/chromium/chromium/src/+/main:v8/src/compiler/js-call-reducer.cc;l\u003d6545;drc\u003d7994d874b87ff7c6d60f5c53bb7d655f97a64f92",
       "revId": "529df83c8374d997dd60b6ea21741d2a9a28f622",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7187340_cef87696",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 9048,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-07-22T11:24:32Z",
+      "side": 1,
+      "message": "This approach looks legit.\n\nHowever, doesn\u0027t the \"!start_value-\u003eIsUndefined()\" always equal to true for smis, so the case (start_value-\u003eIsSmi() \u0026\u0026 start_value-\u003eAsSmi() !\u003d 0) never hits? Or...?",
+      "parentUuid": "53bf16c7_fc0b3a00",
+      "revId": "529df83c8374d997dd60b6ea21741d2a9a28f622",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
