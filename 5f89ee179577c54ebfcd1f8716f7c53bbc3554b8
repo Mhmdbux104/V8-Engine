@@ -33,6 +33,24 @@
       "message": "I\u0027m struggling with this CL. Looking at the code, I see that baseline is old gen size at the previous GC, and current is the size now. Given that, I would assume it\u0027s fine for growing_bytes to be negative if we shrink the heap. Why is that not the case?\nAlso:\n1) Can we maybe clarify the terminology more? I don\u0027t think it\u0027s clear from the name what baseline means.\n2) What is the intended use case for these histograms?",
       "revId": "5f89ee179577c54ebfcd1f8716f7c53bbc3554b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6aa0d4ca_cd742877",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2025-07-22T13:18:38Z",
+      "side": 1,
+      "message": "[OldGeneration/Global]ConsumedBytesAtLastGC() is used to compute the limit in ComputeNewAllocationLimits (limit \u003d grow_factor * baseline);\nIt\u0027s the amount of ConsumedBytes right after the previous GC -\u003e\nI would expect [OldGeneration/Global]ConsumedBytes() to grow over the baseline in between cycles, but apparently that\u0027s not always the case.\nI\u0027m mostly interested in reporting how much the heap grow before we trigger a GC (delta/factor metrics).",
+      "parentUuid": "aca2abe3_7f144d0e",
+      "revId": "5f89ee179577c54ebfcd1f8716f7c53bbc3554b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
