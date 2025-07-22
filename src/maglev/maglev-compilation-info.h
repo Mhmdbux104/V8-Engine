@@ -38,6 +38,9 @@ class MaglevGraphLabeller;
 class MaglevCodeGenerator;
 
 inline bool FlagsMightEnableMaglevTracing() {
+#ifdef OBJECT_PRINT
+  return true;
+#else
   return v8_flags.print_maglev_code || v8_flags.print_maglev_graph ||
          v8_flags.print_maglev_graphs || v8_flags.trace_maglev_graph_building ||
          v8_flags.trace_maglev_escape_analysis ||
@@ -45,6 +48,7 @@ inline bool FlagsMightEnableMaglevTracing() {
          v8_flags.trace_maglev_regalloc ||
          v8_flags.trace_maglev_object_tracking ||
          v8_flags.trace_maglev_truncation || v8_flags.code_comments;
+#endif
 }
 
 // A list of v8_flag values copied into the MaglevCompilationInfo for
