@@ -21,6 +21,8 @@ namespace internal {
 
 enum class NamedPropertyType : bool { kNotOwn, kOwn };
 
+enum class CallerFrameType : uint8_t { kAny, kBaseline };
+
 //
 // IC is the base class for LoadIC, StoreIC, KeyedLoadIC, and KeyedStoreIC.
 //
@@ -32,7 +34,8 @@ class IC {
   // Construct the IC structure with the given number of extra
   // JavaScript frames on the stack.
   IC(Isolate* isolate, Handle<FeedbackVector> vector, FeedbackSlot slot,
-     FeedbackSlotKind kind);
+     FeedbackSlotKind kind,
+     CallerFrameType caller_frame_type = CallerFrameType::kAny);
   virtual ~IC() = default;
 
   State state() const { return state_; }
@@ -63,6 +66,9 @@ class IC {
   }
 
   static inline bool IsHandler(Tagged<MaybeObject> object);
+
+  InlineCacheHint GetInlineCacheHintPolymorphic();
+  InlineCacheHint GetInlineCacheHintMegamorphic();
 
   // Notify the IC system that a feedback has changed.
   static void OnFeedbackChanged(Isolate* isolate, Tagged<FeedbackVector> vector,
@@ -108,17 +114,22 @@ class IC {
                        DirectHandle<Name> name);
   bool UpdateOneMapManyNamesIC(DirectHandle<Name> new_name);
   bool UpdatePolymorphicIC(DirectHandle<Name> name,
-                           const MaybeObjectDirectHandle& handler);
+                           const MaybeObjectDirectHandle& handler,
+                           InlineCacheHint* handler_hint);
   void UpdateMegamorphicCache(DirectHandle<Map> map, DirectHandle<Name> name,
                               const MaybeObjectDirectHandle& handler);
+
+  void MaybePatchCode(InlineCacheHint hint);
 
   StubCache* stub_cache();
 
   void CopyICToMegamorphicCache(DirectHandle<Name> name);
   bool IsTransitionOfMonomorphicTarget(Tagged<Map> source_map,
                                        Tagged<Map> target_map);
-  void SetCache(DirectHandle<Name> name, Handle<Object> handler);
-  void SetCache(DirectHandle<Name> name, const MaybeObjectHandle& handler);
+  void SetCache(DirectHandle<Name> name, Handle<Object> handler,
+                InlineCacheHint hint = InlineCacheHint::kNone);
+  void SetCache(DirectHandle<Name> name, const MaybeObjectHandle& handler,
+                InlineCacheHint hint = InlineCacheHint::kNone);
   FeedbackSlotKind kind() const { return kind_; }
   bool IsGlobalIC() const { return IsLoadGlobalIC() || IsStoreGlobalIC(); }
   bool IsLoadIC() const { return IsLoadICKind(kind_); }
@@ -157,6 +168,8 @@ class IC {
   const FeedbackNexus* nexus() const { return &nexus_; }
   FeedbackNexus* nexus() { return &nexus_; }
 
+  CallerFrameType caller_frame_type() const { return caller_frame_type_; }
+
  private:
   void FindTargetMaps() {
     if (target_maps_set_) return;
@@ -174,6 +187,7 @@ class IC {
   MaybeHandle<Object> accessor_;
   MapHandles target_maps_;
   bool target_maps_set_;
+  CallerFrameType caller_frame_type_;
 
   const char* slow_stub_reason_;
 
@@ -185,8 +199,9 @@ class IC {
 class LoadIC : public IC {
  public:
   LoadIC(Isolate* isolate, Handle<FeedbackVector> vector, FeedbackSlot slot,
-         FeedbackSlotKind kind)
-      : IC(isolate, vector, slot, kind) {
+         FeedbackSlotKind kind,
+         CallerFrameType caller_frame_type = CallerFrameType::kAny)
+      : IC(isolate, vector, slot, kind, caller_frame_type) {
     DCHECK(IsAnyLoad() || IsAnyHas());
   }
 
@@ -209,7 +224,8 @@ class LoadIC : public IC {
   void UpdateCaches(LookupIterator* lookup);
 
  private:
-  MaybeObjectHandle ComputeHandler(LookupIterator* lookup);
+  MaybeObjectHandle ComputeHandler(LookupIterator* lookup,
+                                   InlineCacheHint* hint);
 
   friend class IC;
   friend class NamedLoadHandlerCompiler;
