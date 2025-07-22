@@ -69,6 +69,24 @@
       "parentUuid": "aaab7ddb_6a9dba48",
       "revId": "7cdc735624a407a95c0a0bbea707e7d59fee5e25",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d26e6b13_25851aaf",
+        "filename": "src/builtins/builtins-internal-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1685,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-07-22T11:19:45Z",
+      "side": 1,
+      "message": "Ehm, ignore that alternative suggestion. We can\u0027t load the dispatch handle if there is no leaptiering.",
+      "parentUuid": "1c791221_d9575a0e",
+      "revId": "7cdc735624a407a95c0a0bbea707e7d59fee5e25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
