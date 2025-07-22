@@ -1,6 +1,115 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb7b122c_97f22add",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-07-22T11:26:08Z",
+      "side": 1,
+      "message": "Just some nits",
+      "revId": "2ea15e2c1bc34595b2cec76f5e428aff9411b580",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abfd2821_0b2f5d0c",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 9030,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-07-22T11:26:08Z",
+      "side": 1,
+      "message": "We don\u0027t actually need this, right? Since we will check receiver map.",
+      "range": {
+        "startLine": 9027,
+        "startChar": 0,
+        "endLine": 9030,
+        "endChar": 3
+      },
+      "revId": "2ea15e2c1bc34595b2cec76f5e428aff9411b580",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89ffc5d4_926ae2d1",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 9048,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-07-22T11:26:08Z",
+      "side": 1,
+      "message": "TryGetInt32Constant",
+      "range": {
+        "startLine": 9043,
+        "startChar": 0,
+        "endLine": 9048,
+        "endChar": 14
+      },
+      "revId": "2ea15e2c1bc34595b2cec76f5e428aff9411b580",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ea24705_c60703e6",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 9055,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-07-22T11:26:08Z",
+      "side": 1,
+      "message": "IsUndefinedValue(end_value)",
+      "range": {
+        "startLine": 9051,
+        "startChar": 0,
+        "endLine": 9055,
+        "endChar": 3
+      },
+      "revId": "2ea15e2c1bc34595b2cec76f5e428aff9411b580",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63ec5d30_d8371dd6",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 9081,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-07-22T11:26:08Z",
+      "side": 1,
+      "message": "Nit: Maybe adapt and add the comment about having CopySmiOrObjectElements/CopyDoubleElements and inlining the JSArray allocation.",
+      "range": {
+        "startLine": 9081,
+        "startChar": 0,
+        "endLine": 9081,
+        "endChar": 66
+      },
+      "revId": "2ea15e2c1bc34595b2cec76f5e428aff9411b580",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2b7b9184_bbfe889c",
