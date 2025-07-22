@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8042fa04_9a1162d7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-07-22T17:49:15Z",
+      "side": 1,
+      "message": "This is a follow-up to crrev.com/c/6760393: now that I know how the subclassing will actually work (see next CL in the chain), this reshuffles the existing code a bit to make that subclassing really straightforward.\n\nPTAL.",
+      "revId": "8c6a53953a6b2d4159a00ed8792c03077a3997be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1828a563_1042fb1b",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1311,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-07-22T17:49:15Z",
+      "side": 1,
+      "message": "This method is what was previously in the runtime function (see old lines 1476 and following).\n\nThe changes are cosmetic: previously we needed a bunch of `decoder.` which are now implicit, e.g. `decoder.ok()` became just `ok()`.\n\nAnd I\u0027ve snuck in one optimization: when setting up _many_ prototypes, line 1313 provides significant speedup compared to the previous simple `while (more())` loop, because it creates a fresh `HandleScope` every 1024 iterations, thereby preventing the accumulation of one supermassive HandleScope with several hundred thousand handles in it.",
+      "range": {
+        "startLine": 1311,
+        "startChar": 17,
+        "endLine": 1311,
+        "endChar": 32
+      },
+      "revId": "8c6a53953a6b2d4159a00ed8792c03077a3997be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
