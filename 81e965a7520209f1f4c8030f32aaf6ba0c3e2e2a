@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d130e3d_bee28e26",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 9035,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-07-22T13:09:51Z",
+      "side": 1,
+      "message": "This is also subsumed.\n\nWhy not something like:\n```\nif (auto start_value \u003d TryGetInt32Constant(start)) {\n  if (*start_value !\u003d 0) return {};\n} else if (!IsUndefinedValue(start)) {\n  return {};\n}\nif (!IsUndefinedValue(end)) {\n  return {};\n}\n```\n\nit should be enough.",
+      "range": {
+        "startLine": 9032,
+        "startChar": 0,
+        "endLine": 9035,
+        "endChar": 3
+      },
+      "revId": "81e965a7520209f1f4c8030f32aaf6ba0c3e2e2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a524f486_22379e0f",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 9039,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-07-22T13:09:51Z",
+      "side": 1,
+      "message": "this should be subsumed by the !IsUndefinedValue below, right?",
+      "range": {
+        "startLine": 9037,
+        "startChar": 0,
+        "endLine": 9039,
+        "endChar": 3
+      },
+      "revId": "81e965a7520209f1f4c8030f32aaf6ba0c3e2e2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
