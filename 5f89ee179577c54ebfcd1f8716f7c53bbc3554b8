@@ -74,6 +74,30 @@
       },
       "revId": "5f89ee179577c54ebfcd1f8716f7c53bbc3554b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46988652_d844c211",
+        "filename": "src/heap/gc-tracer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1824,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2025-07-22T14:31:58Z",
+      "side": 1,
+      "message": "\u003e Why are these cases happening?\n\nThis is easily reproducible with\n`out/Debug/blink_unittests --gtest_filter\u003dWebTransportTest.GarbageCollection`\n\nI added a check and got:\n`# Check failed: heap_-\u003eold_generation_size_at_last_gc_ \u003c\u003d heap_-\u003eOldGenerationSizeOfObjects() (379804 vs. 379788).`\n\nSo we get a small delta in OldGenerationSizeOfObjects\n\n\u003e there\u0027s a bug somewhere \n\nMaybe? I\u0027m still unclear on whether this is WAI.",
+      "parentUuid": "cd90eda0_3883f10b",
+      "range": {
+        "startLine": 1824,
+        "startChar": 12,
+        "endLine": 1824,
+        "endChar": 15
+      },
+      "revId": "5f89ee179577c54ebfcd1f8716f7c53bbc3554b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
