@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1653d2c_7f71d270",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-07-22T20:32:16Z",
+      "side": 1,
+      "message": "I saw this issue (https://github.com/simdutf/simdutf/issues/821) by chance. So I updated simdutf version (https://chromium-review.googlesource.com/c/chromium/src/+/6765991) and went to fix the reported bug. Our code had the correct behavior. But while changing the `test262.status` file, I found another failing test and fixed that. Please take a look, thanks!",
+      "revId": "2694d89392c22e65987aa351bfe442bb88978634",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
