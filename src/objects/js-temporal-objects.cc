@@ -5654,7 +5654,7 @@ MaybeDirectHandle<JSTemporalPlainTime> JSTemporalPlainTime::With(
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, partial_time,
       temporal::ToTemporalTimeRecord(isolate,
-                                     Cast<JSObject>(temporal_time_like_obj),
+                                     Cast<JSReceiver>(temporal_time_like_obj),
                                      method_name, kPartial));
 
   // Intervening steps handled by Rust, but are not externally observable
