@@ -51,6 +51,29 @@
       "message": "machenbach@ for //gni/v8.gni\ndlehmann@ for //BUILD.gn and src/flags/flag-definitions.h\n\nHello Daniel and Michael, could you take a look?",
       "revId": "c319d202800146ec62c04babbfca3cb421eeab7e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48d2a6e4_44d55791",
+        "filename": "BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 618,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-07-22T07:06:44Z",
+      "side": 1,
+      "message": "The expression is now less strict then before. E.g. the third or-part can evaluate to true, regardless of the state of v8_enable_sparkplug or v8_enable_maglev.\n\nI think the additional v8_jitless is redundant here, it\u0027s true already at this point. Also I don\u0027t know if the parentheses really help here. From a boolean-evaluation standpoint, I think no parens are needed at all in this expression. They don\u0027t add to better indentation either.\n\nFor better readability, maybe a local temp var would be helpful?",
+      "range": {
+        "startLine": 618,
+        "startChar": 37,
+        "endLine": 618,
+        "endChar": 47
+      },
+      "revId": "c319d202800146ec62c04babbfca3cb421eeab7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
