@@ -16,6 +16,98 @@
       "message": "PTAL!",
       "revId": "f48a99a3e1eb7102dda5bda2cff89a7b9386c37d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2e4d264_2db8b0c5",
+        "filename": "test/mjsunit/compiler/deopt-inlined-smi.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-07-22T15:14:56Z",
+      "side": 1,
+      "message": "Now that you\u0027re doing the swap, do these end up in Turbofan at all?\n\nLooks like we have \n\n```\nDEFINE_VALUE_IMPLICATION(jit_fuzzing, invocation_count_for_turbofan, 20)\n```\n\nso I\u0027m assuming they don\u0027t?\n\n\nShould we instead use --invocation-count-for-turbofan\u003d0 and would that make the tests end up in Turbofan?",
+      "range": {
+        "startLine": 28,
+        "startChar": 16,
+        "endLine": 28,
+        "endChar": 23
+      },
+      "revId": "f48a99a3e1eb7102dda5bda2cff89a7b9386c37d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99e28d1c_5bcd37f2",
+        "filename": "test/mjsunit/compiler/fast-api-annotations.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-07-22T15:14:56Z",
+      "side": 1,
+      "message": "This edit doesn\u0027t make sense, given the line below...?",
+      "range": {
+        "startLine": 8,
+        "startChar": 9,
+        "endLine": 8,
+        "endChar": 16
+      },
+      "revId": "f48a99a3e1eb7102dda5bda2cff89a7b9386c37d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e4c2316_fe77399d",
+        "filename": "test/mjsunit/regress/regress-366635361.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-07-22T15:14:56Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 6,
+        "startChar": 9,
+        "endLine": 6,
+        "endChar": 16
+      },
+      "revId": "f48a99a3e1eb7102dda5bda2cff89a7b9386c37d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9597a5f7_637e8589",
+        "filename": "test/mjsunit/regress/regress-367779587.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-07-22T15:14:56Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 6,
+        "startChar": 9,
+        "endLine": 6,
+        "endChar": 16
+      },
+      "revId": "f48a99a3e1eb7102dda5bda2cff89a7b9386c37d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
