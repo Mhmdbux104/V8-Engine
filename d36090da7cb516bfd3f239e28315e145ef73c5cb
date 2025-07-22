@@ -33,6 +33,23 @@
       "message": "Anton, gentle ping. I need two CR+1\u0027s due to not being a V8 committer.",
       "revId": "d36090da7cb516bfd3f239e28315e145ef73c5cb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70cca6b8_f9471b8a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2025-07-22T09:02:26Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "d36090da7cb516bfd3f239e28315e145ef73c5cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
