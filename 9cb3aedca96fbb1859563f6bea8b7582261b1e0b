@@ -16,6 +16,24 @@
       "message": "ok, I think this is sufficiently non-invasive that we don\u0027t need to hide it behind the isolate group build flag.",
       "revId": "9cb3aedca96fbb1859563f6bea8b7582261b1e0b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad9771e7_6ce543f9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3313062
+      },
+      "writtenOn": "2025-07-22T14:30:06Z",
+      "side": 1,
+      "message": "yeah, it fixes security issue for the shared-cage build not for the multi-cage",
+      "parentUuid": "06fad739_27a9af6c",
+      "revId": "9cb3aedca96fbb1859563f6bea8b7582261b1e0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
