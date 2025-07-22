@@ -16,6 +16,46 @@
       "message": "PTAL",
       "revId": "cdb89896410f93f98d5f6ef4c9db70a8eb33bb79",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea501b83_fa0a34b4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-07-22T16:12:15Z",
+      "side": 1,
+      "message": "Great, LGTM!",
+      "revId": "cdb89896410f93f98d5f6ef4c9db70a8eb33bb79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b48fa64_ab6bc693",
+        "filename": "test/fuzzer/wasm/fuzzer-common.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 470,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-07-22T16:12:15Z",
+      "side": 1,
+      "message": "Super tiny nit (feel free to ignore): This should be `isolate`.",
+      "range": {
+        "startLine": 470,
+        "startChar": 29,
+        "endLine": 470,
+        "endChar": 37
+      },
+      "revId": "cdb89896410f93f98d5f6ef4c9db70a8eb33bb79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
