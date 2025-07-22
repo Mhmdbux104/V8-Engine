@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "80e94693_7644cf4f",
+        "filename": "src/heap/new-spaces.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-07-22T12:22:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6599778e_4ab8675f",
+      "range": {
+        "startLine": 380,
+        "startChar": 5,
+        "endLine": 380,
+        "endChar": 7
+      },
+      "revId": "448b79a971a8ba5077ca948b33c3479d63ef451b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "190a27bc_82d0a157",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-07-22T12:13:57Z",
       "side": 1,
       "message": "Didn\u0027t this check also already move to the metadata?",
+      "range": {
+        "startLine": 390,
+        "startChar": 52,
+        "endLine": 390,
+        "endChar": 63
+      },
+      "revId": "448b79a971a8ba5077ca948b33c3479d63ef451b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "875e0ad8_dcb4b403",
+        "filename": "src/heap/scavenger-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-07-22T12:22:21Z",
+      "side": 1,
+      "message": "I am only moving stuff that\u0027s not likely to cause performance regressions. \n\nSeems like I judged IsLargePage() different from WILL_BE_PROMOTED...\n\nLets try keeping the metadata object here.",
+      "parentUuid": "190a27bc_82d0a157",
       "range": {
         "startLine": 390,
         "startChar": 52,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dfaa2548_df32fdff",
+        "filename": "src/heap/scavenger.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 502,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-07-22T12:22:21Z",
+      "side": 1,
+      "message": "The difference is not in shared vs non-shared but in how we get the Isolate. \n\nIf we don\u0027t provide it we get it from TLS which should be slower than reusing the getter here.",
+      "parentUuid": "66eaf10a_692466e6",
+      "range": {
+        "startLine": 502,
+        "startChar": 50,
+        "endLine": 502,
+        "endChar": 66
+      },
+      "revId": "448b79a971a8ba5077ca948b33c3479d63ef451b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "40a019bf_60e5dfbb",
@@ -83,6 +155,30 @@
       "writtenOn": "2025-07-22T12:13:57Z",
       "side": 1,
       "message": "Can we add `DCHECK(metadata-\u003eContains(object_address));` as a sanity check?",
+      "range": {
+        "startLine": 634,
+        "startChar": 4,
+        "endLine": 634,
+        "endChar": 10
+      },
+      "revId": "448b79a971a8ba5077ca948b33c3479d63ef451b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2761d9ff_3395eac4",
+        "filename": "src/heap/scavenger.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 634,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-07-22T12:22:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "40a019bf_60e5dfbb",
       "range": {
         "startLine": 634,
         "startChar": 4,
