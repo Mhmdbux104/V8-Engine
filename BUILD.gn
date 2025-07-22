@@ -611,9 +611,12 @@ if (v8_enable_maglev == "") {
 assert(v8_enable_turbofan || !v8_enable_maglev,
        "Maglev is not available when Turbofan is disabled.")
 
-assert(!v8_jitless || (!v8_enable_sparkplug && !v8_enable_maglev &&
-                           !v8_enable_turbofan && !v8_enable_webassembly),
-       "Sparkplug, Maglev, Turbofan and Wasm are not available in jitless mode")
+is_wasm_interpreter_mode_enabled = v8_enable_drumbrake && v8_enable_webassembly
+assert(
+    !v8_jitless || (!v8_enable_sparkplug && !v8_enable_maglev &&
+                        !v8_enable_turbofan && !v8_enable_webassembly) ||
+        is_wasm_interpreter_mode_enabled,
+    "Sparkplug, Maglev, Turbofan and Wasm are not available in jitless mode. But, if the Wasm interpreter mode is on, Wasm can work in jitless mode")
 
 if (v8_enable_single_generation == "") {
   v8_enable_single_generation = v8_disable_write_barriers
