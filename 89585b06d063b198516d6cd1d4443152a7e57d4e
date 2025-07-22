@@ -16,6 +16,24 @@
       "message": "You\u0027ll need to mark `intl402/Temporal/ZonedDateTime/from/argument-valid` as SKIP, it currently hits a debug assertion.",
       "revId": "89585b06d063b198516d6cd1d4443152a7e57d4e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e681eee_0adfdd16",
+        "filename": "test/test262/test262.status",
+        "patchSetId": 14
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1526357
+      },
+      "writtenOn": "2025-07-22T21:54:51Z",
+      "side": 1,
+      "message": "https://github.com/boa-dev/temporal/issues/438",
+      "parentUuid": "c1580a91_74547d18",
+      "revId": "89585b06d063b198516d6cd1d4443152a7e57d4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
