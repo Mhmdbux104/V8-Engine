@@ -88,6 +88,24 @@
       "parentUuid": "efd9bb52_f80a11a2",
       "revId": "529df83c8374d997dd60b6ea21741d2a9a28f622",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "595bd173_7ff07aff",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 9048,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2025-07-22T12:57:16Z",
+      "side": 1,
+      "message": "Oh oh!!!!, with change `TryGetInt32Constant` victor suggested, it is working i expected :). So both of the cases `slice()` and `slice(0)` is hit here",
+      "parentUuid": "ea08ae9f_6d7f558a",
+      "revId": "529df83c8374d997dd60b6ea21741d2a9a28f622",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

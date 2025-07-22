@@ -108,6 +108,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fc336cbf_c812bd02",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 9030,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2025-07-22T12:57:16Z",
+      "side": 1,
+      "message": "Removed it:) PTAL",
+      "parentUuid": "e66162d3_c4b9542c",
+      "range": {
+        "startLine": 9027,
+        "startChar": 0,
+        "endLine": 9030,
+        "endChar": 3
+      },
+      "revId": "2ea15e2c1bc34595b2cec76f5e428aff9411b580",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "89ffc5d4_926ae2d1",
         "filename": "src/maglev/maglev-graph-builder.cc",
         "patchSetId": 4
@@ -131,6 +155,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "560149fc_8e3e9ffe",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 9048,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2025-07-22T12:57:16Z",
+      "side": 1,
+      "message": "PTAL!",
+      "parentUuid": "89ffc5d4_926ae2d1",
+      "range": {
+        "startLine": 9043,
+        "startChar": 0,
+        "endLine": 9048,
+        "endChar": 14
+      },
+      "revId": "2ea15e2c1bc34595b2cec76f5e428aff9411b580",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2ea24705_c60703e6",
         "filename": "src/maglev/maglev-graph-builder.cc",
         "patchSetId": 4
@@ -142,6 +190,30 @@
       "writtenOn": "2025-07-22T11:26:08Z",
       "side": 1,
       "message": "IsUndefinedValue(end_value)",
+      "range": {
+        "startLine": 9051,
+        "startChar": 0,
+        "endLine": 9055,
+        "endChar": 3
+      },
+      "revId": "2ea15e2c1bc34595b2cec76f5e428aff9411b580",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b83600b3_fb1e2573",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 9055,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2025-07-22T12:57:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2ea24705_c60703e6",
       "range": {
         "startLine": 9051,
         "startChar": 0,
@@ -177,6 +249,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "199af4a1_5d8bc13e",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 9081,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2025-07-22T12:57:16Z",
+      "side": 1,
+      "message": "PTAL, I copied the comment here",
+      "parentUuid": "63ec5d30_d8371dd6",
+      "range": {
+        "startLine": 9081,
+        "startChar": 0,
+        "endLine": 9081,
+        "endChar": 66
+      },
+      "revId": "2ea15e2c1bc34595b2cec76f5e428aff9411b580",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2b7b9184_bbfe889c",
         "filename": "test/mjsunit/maglev/array-prototype.slice.js",
         "patchSetId": 4
@@ -188,6 +284,30 @@
       "writtenOn": "2025-07-22T11:24:32Z",
       "side": 1,
       "message": "You could add another case where start is 0. There you should expect your code to hit in (but I think it currently doesn\u0027t).\n\nYou could also add test cases where \"end\" is something more interesting.",
+      "range": {
+        "startLine": 9,
+        "startChar": 8,
+        "endLine": 9,
+        "endChar": 13
+      },
+      "revId": "2ea15e2c1bc34595b2cec76f5e428aff9411b580",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82165749_c90812a0",
+        "filename": "test/mjsunit/maglev/array-prototype.slice.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2025-07-22T12:57:16Z",
+      "side": 1,
+      "message": "Added the cases for slice(0) and slice(0, undefined) PTAL\n\nAnother perspective is to remove all cases except for slice(), slice(0), slice(0, undefined), which is hit target.",
+      "parentUuid": "2b7b9184_bbfe889c",
       "range": {
         "startLine": 9,
         "startChar": 8,
