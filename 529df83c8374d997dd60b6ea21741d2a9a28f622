@@ -52,6 +52,24 @@
       "parentUuid": "f7187340_cef87696",
       "revId": "529df83c8374d997dd60b6ea21741d2a9a28f622",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "efd9bb52_f80a11a2",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 9048,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-07-22T12:02:22Z",
+      "side": 1,
+      "message": "Umm, then the question is, does this optimization you\u0027re adding even ever hit? I assume you tested it? What\u0027s the case to make it hit?\n\n(Let me know if I\u0027m not understanding something...)",
+      "parentUuid": "8af19197_4059c3d4",
+      "revId": "529df83c8374d997dd60b6ea21741d2a9a28f622",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
