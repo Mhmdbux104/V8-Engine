@@ -122,6 +122,30 @@
       },
       "revId": "5f89ee179577c54ebfcd1f8716f7c53bbc3554b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4add5b2_45d5cba7",
+        "filename": "src/heap/gc-tracer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1824,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2025-07-22T15:30:32Z",
+      "side": 1,
+      "message": "Actually uma doesn\u0027t support negative values\nhttps://groups.google.com/a/google.com/g/uma-users/c/KaDyinUKVGs/m/e8e_dUm7AwAJ?e\u003d48417069\n\nSo reporting works either by offsetting, clamping, or reporting 2 separate histograms",
+      "parentUuid": "e4105a1f_ff45c9dc",
+      "range": {
+        "startLine": 1824,
+        "startChar": 12,
+        "endLine": 1824,
+        "endChar": 15
+      },
+      "revId": "5f89ee179577c54ebfcd1f8716f7c53bbc3554b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
