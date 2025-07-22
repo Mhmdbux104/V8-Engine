@@ -2,7 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-// Flags: --always-turbofan
+// Flags: --jit-fuzzing
 
 x = 1;
 print(eval("eval('var x = 2'); x;"));

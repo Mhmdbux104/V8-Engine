@@ -3,7 +3,7 @@
 // found in the LICENSE file.
 
 // Flags: --expose-gc --stress-flush-code
-// Flags: --always-turbofan --always-osr --osr-to-tierup=200
+// Flags: --jit-fuzzing --always-osr --osr-to-tierup=200
 
 function main() {
   function f0() {

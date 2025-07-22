@@ -2,7 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-// Flags: --always-turbofan
+// Flags: --jit-fuzzing
 
 var __v_3 = {};
 function __f_0() {

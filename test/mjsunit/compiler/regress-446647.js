@@ -2,7 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-// Flags: --always-turbofan --turbo-filter=* --allow-natives-syntax
+// Flags: --jit-fuzzing --turbo-filter=* --allow-natives-syntax
 
 function f(a,b) {
   a%b
