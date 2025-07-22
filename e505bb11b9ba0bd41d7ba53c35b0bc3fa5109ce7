@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be25fd54_263a53a1",
+        "filename": "test/fuzzer/fuzzer-support.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-07-22T17:13:19Z",
+      "side": 1,
+      "message": "Ah, thinking about it, now that we anyways needed the extra define, maybe that\u0027s the only define we should have? The comment should then move before line 17.\n\nAnd looking at it, we have `V8_DEBUGGING_EXPORT` which already does something very similar, so we could add `V8_SYMBOL_USED` in v8config.h and do full text replacement from `LLVM_FUZZER_INITIALIZE(int* argc, char*** argv) {` to\n```c++\nV8_SYMBOL_USED\nextern \"C\" int LLVMFuzzerInitialize() int* argc, char*** argv) {\n```\n?",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 0
+      },
+      "revId": "e505bb11b9ba0bd41d7ba53c35b0bc3fa5109ce7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
