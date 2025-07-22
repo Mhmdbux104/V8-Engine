@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee366744_b1acf58c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-07-22T17:50:29Z",
+      "side": 1,
+      "message": "This CL does the subclassing that the previous CL prepared.\nThere are no callers of the new builtin yet; those will follow in the next CL (already linked), which is large enough on its own.\n\nPTAL.",
+      "revId": "7ea0b7c84ca8c3cc6a607d1ae8f226e0bfd47225",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
