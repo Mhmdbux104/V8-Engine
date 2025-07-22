@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "253c108a_f2f24137",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-07-22T12:33:20Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "932b86ec50a0ec31cc97e3c14cbfbc9795d73ab4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9be0b123_c8499ed9",
+        "filename": "src/heap/scavenger-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-07-22T12:33:20Z",
+      "side": 1,
+      "message": "nit: You can inline `chunk` in the next line.",
+      "range": {
+        "startLine": 388,
+        "startChar": 19,
+        "endLine": 388,
+        "endChar": 24
+      },
+      "revId": "932b86ec50a0ec31cc97e3c14cbfbc9795d73ab4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
