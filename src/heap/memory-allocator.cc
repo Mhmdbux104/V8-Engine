@@ -483,7 +483,7 @@ PageMetadata* MemoryAllocator::AllocatePage(
 
   DCHECK(metadata->IsLivenessClear());
   space->InitializePage(metadata);
-  RecordMemoryChunkCreated(chunk);
+  RecordMemoryChunkCreated(chunk, metadata);
   return metadata;
 }
 
@@ -567,7 +567,7 @@ LargePageMetadata* MemoryAllocator::AllocateLargePage(LargeObjectSpace* space,
   if (chunk->executable()) RegisterExecutableMemoryChunk(metadata);
 #endif  // DEBUG
 
-  RecordMemoryChunkCreated(chunk);
+  RecordMemoryChunkCreated(chunk, metadata);
   return metadata;
 }
 
@@ -708,14 +708,14 @@ bool MemoryAllocator::SetPermissionsOnExecutableMemoryChunk(VirtualMemory* vm,
   }
 }
 
-const MemoryChunk* MemoryAllocator::LookupChunkContainingAddress(
-    Address addr) const {
+std::pair<const MemoryChunk*, const MutablePageMetadata*>
+MemoryAllocator::LookupChunkContainingAddress(Address addr) const {
   base::MutexGuard guard(&chunks_mutex_);
   return LookupChunkContainingAddressInSafepoint(addr);
 }
 
-const MemoryChunk* MemoryAllocator::LookupChunkContainingAddressInSafepoint(
-    Address addr) const {
+std::pair<const MemoryChunk*, const MutablePageMetadata*>
+MemoryAllocator::LookupChunkContainingAddressInSafepoint(Address addr) const {
   // All threads should be either parked or in a safepoint whenever this method
   // is called, thus pages cannot be allocated or freed at the same time and a
   // mutex is not required here.
@@ -727,35 +727,32 @@ const MemoryChunk* MemoryAllocator::LookupChunkContainingAddressInSafepoint(
       normal_page_it != normal_pages_.end()) {
     // The chunk is a normal page.
     // auto* normal_page = PageMetadata::cast(chunk);
-    DCHECK_LE((*normal_page_it)->address(), addr);
-    // This code can run from the shared heap isolate and the slot may point
-    // into a client heap isolate, so ignore the isolate check.
-    if (chunk->MetadataNoIsolateCheck()->Contains(addr)) return chunk;
+    DCHECK_LE((*normal_page_it).first->address(), addr);
+    if ((*normal_page_it).second->Contains(addr)) return *normal_page_it;
   } else if (auto large_page_it = large_pages_.upper_bound(chunk);
              large_page_it != large_pages_.begin()) {
     // The chunk could be inside a large page.
     DCHECK_IMPLIES(large_page_it != large_pages_.end(),
-                   addr < (*large_page_it)->address());
-    auto* large_page_chunk = *std::next(large_page_it, -1);
-    DCHECK_NOT_NULL(large_page_chunk);
-    DCHECK_LE(large_page_chunk->address(), addr);
-    // This code can run from the shared heap isolate and the slot may point
-    // into a client heap isolate, so ignore the isolate check.
-    if (large_page_chunk->MetadataNoIsolateCheck()->Contains(addr))
-      return large_page_chunk;
+                   addr < (*large_page_it).first->address());
+    auto result = *std::next(large_page_it, -1);
+    DCHECK_NOT_NULL(result.first);
+    DCHECK_LE(result.first->address(), addr);
+    DCHECK_NOT_NULL(result.second);
+    if (result.second->Contains(addr)) return result;
   }
   // Not found in any page.
-  return nullptr;
+  return {nullptr, nullptr};
 }
 
-void MemoryAllocator::RecordMemoryChunkCreated(const MemoryChunk* chunk) {
+void MemoryAllocator::RecordMemoryChunkCreated(
+    const MemoryChunk* chunk, const MutablePageMetadata* metadata) {
   base::MutexGuard guard(&chunks_mutex_);
   if (chunk->IsLargePage()) {
-    auto result = large_pages_.insert(chunk);
+    auto result = large_pages_.emplace(chunk, metadata);
     USE(result);
     DCHECK(result.second);
   } else {
-    auto result = normal_pages_.insert(chunk);
+    auto result = normal_pages_.emplace(chunk, metadata);
     USE(result);
     DCHECK(result.second);
   }
