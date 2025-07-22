@@ -1817,8 +1817,11 @@ void GCTracer::ReportFullCycleToRecorder() {
   event.old_generation_consumed.bytes_current =
       current_.old_generation_consumed_current;
   event.old_generation_consumed.growing_bytes =
-      current_.old_generation_consumed_current -
-      current_.old_generation_consumed_baseline;
+      current_.old_generation_consumed_current >
+              current_.old_generation_consumed_baseline
+          ? current_.old_generation_consumed_current -
+                current_.old_generation_consumed_baseline
+          : 0U;
   event.old_generation_consumed.growing_factor =
       current_.old_generation_consumed_baseline > 0
           ? static_cast<double>(event.old_generation_consumed.growing_bytes) /
@@ -1829,7 +1832,9 @@ void GCTracer::ReportFullCycleToRecorder() {
   event.global_consumed.bytes_limit = current_.global_consumed_limit;
   event.global_consumed.bytes_current = current_.global_consumed_current;
   event.global_consumed.growing_bytes =
-      current_.global_consumed_current - current_.global_consumed_baseline;
+      current_.global_consumed_current > current_.global_consumed_baseline
+          ? current_.global_consumed_current - current_.global_consumed_baseline
+          : 0U;
   event.global_consumed.growing_factor =
       current_.global_consumed_baseline > 0
           ? static_cast<double>(event.global_consumed.growing_bytes) /
