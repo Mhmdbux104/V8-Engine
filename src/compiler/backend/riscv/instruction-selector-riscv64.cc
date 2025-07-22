@@ -646,7 +646,26 @@ void InstructionSelector::VisitWord64Clz(OpIndex node) {
 }
 
 void InstructionSelector::VisitInt32Add(OpIndex node) {
-  VisitBinop<Int32BinopMatcher>(this, node, kRiscvAdd32, true, kRiscvAdd32);
+  const WordBinopOp& add = Cast<WordBinopOp>(node);
+  OpIndex left = add.left();
+  OpIndex right = add.right();
+  const Operation& left_op = this->Get(left);
+  const Operation& right_op = this->Get(right);
+  InstructionOperand inputs[2];
+  RiscvOperandGenerator g(this);
+  if (left_op.Is<Opmask::kTruncateWord64ToWord32>() &&
+      CanCover(node, left_op.input(0))) {
+    inputs[0] = g.UseRegister(left_op.input(0));
+  } else {
+    inputs[0] = g.UseRegister(left);
+  }
+  if (right_op.Is<Opmask::kTruncateWord64ToWord32>() &&
+      CanCover(node, right_op.input(0))) {
+    inputs[1] = g.UseRegister(right_op.input(0));
+  } else {
+    inputs[1] = g.UseOperand(right, kRiscvAdd32);
+  }
+  Emit(kRiscvAdd32, g.DefineAsRegister(node), inputs[0], inputs[1]);
 }
 
 void InstructionSelector::VisitInt64Add(OpIndex node) {
@@ -654,7 +673,26 @@ void InstructionSelector::VisitInt64Add(OpIndex node) {
 }
 
 void InstructionSelector::VisitInt32Sub(OpIndex node) {
-  VisitBinop<Int32BinopMatcher>(this, node, kRiscvSub32);
+  const WordBinopOp& add = Cast<WordBinopOp>(node);
+  OpIndex left = add.left();
+  OpIndex right = add.right();
+  const Operation& left_op = this->Get(left);
+  const Operation& right_op = this->Get(right);
+  InstructionOperand inputs[2];
+  RiscvOperandGenerator g(this);
+  if (left_op.Is<Opmask::kTruncateWord64ToWord32>() &&
+      CanCover(node, left_op.input(0))) {
+    inputs[0] = g.UseRegister(left_op.input(0));
+  } else {
+    inputs[0] = g.UseRegister(left);
+  }
+  if (right_op.Is<Opmask::kTruncateWord64ToWord32>() &&
+      CanCover(node, right_op.input(0))) {
+    inputs[1] = g.UseRegister(right_op.input(0));
+  } else {
+    inputs[1] = g.UseOperand(right, kRiscvSub32);
+  }
+  Emit(kRiscvSub32, g.DefineAsRegister(node), inputs[0], inputs[1]);
 }
 
 void InstructionSelector::VisitInt64Sub(OpIndex node) {
