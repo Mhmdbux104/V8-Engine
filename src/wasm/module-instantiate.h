@@ -106,11 +106,14 @@ MaybeDirectHandle<WasmInstanceObject> InstantiateToInstanceObject(
 // {instance}. If successful, returns the empty {Optional}, otherwise an
 // {Optional} that contains the error message. Exits early if the segment is
 // already initialized.
+// {precreate_external_functions} is a non-binding hint that it would be
+// beneficial for performance to create the corresponding WasmExportedFunctions
+// along with any internal funcrefs.
 std::optional<MessageTemplate> InitializeElementSegment(
     Zone* zone, Isolate* isolate,
     DirectHandle<WasmTrustedInstanceData> trusted_instance_data,
     DirectHandle<WasmTrustedInstanceData> shared_trusted_instance_data,
-    uint32_t segment_index);
+    uint32_t segment_index, bool precreate_external_functions = false);
 
 V8_EXPORT_PRIVATE void CreateMapForType(
     Isolate* isolate, const WasmModule* module, ModuleTypeIndex type_index,
