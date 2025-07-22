@@ -33,6 +33,24 @@
       "message": "Using `LazyBuiltinsAssembler::GenerateTailCallToJSFunction` might be the safer option here as it will allow this CL to be back-merged to configurations where disabling V8_ENABLE_LEAPTIERING was still supported (ie. before 138). Wdyt?",
       "revId": "7cdc735624a407a95c0a0bbea707e7d59fee5e25",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aaab7ddb_6a9dba48",
+        "filename": "src/builtins/builtins-internal-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1685,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-07-22T09:34:10Z",
+      "side": 1,
+      "message": "What\u0027s the idea of the `LazyBuiltinsAssembler`? Why are the methods not just defined on the `CodeStubAssembler`?\nThat class has zero comments unfortunately, so I am not sure if we should use it here.",
+      "parentUuid": "533b32ed_5d26c6b4",
+      "revId": "7cdc735624a407a95c0a0bbea707e7d59fee5e25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
