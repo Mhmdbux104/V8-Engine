@@ -16,6 +16,24 @@
       "message": "So how about the use of kSimd128RegZero in this case? Is it the same as the previous line?",
       "revId": "e52eb9f1321506b20113fe56a953a207a502de30",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85e57be4_3fd5cd9a",
+        "filename": "src/compiler/backend/riscv/code-generator-riscv.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3061,
+      "author": {
+        "id": 4161775
+      },
+      "writtenOn": "2025-07-22T09:38:07Z",
+      "side": 0,
+      "message": "Good catch. Thanks.\nDone",
+      "parentUuid": "8e955599_8083a82d",
+      "revId": "e52eb9f1321506b20113fe56a953a207a502de30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
