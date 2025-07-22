@@ -51,6 +51,29 @@
       "parentUuid": "aca2abe3_7f144d0e",
       "revId": "5f89ee179577c54ebfcd1f8716f7c53bbc3554b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd90eda0_3883f10b",
+        "filename": "src/heap/gc-tracer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1824,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-07-22T14:05:02Z",
+      "side": 1,
+      "message": "Why are these cases happening? IIUC there\u0027s a bug somewhere and we are just clamping this to 0?\n\nWho is going to fix this going forward?",
+      "range": {
+        "startLine": 1824,
+        "startChar": 12,
+        "endLine": 1824,
+        "endChar": 15
+      },
+      "revId": "5f89ee179577c54ebfcd1f8716f7c53bbc3554b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
