@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af6aefa8_4de8ef41",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-07-22T17:53:14Z",
+      "side": 1,
+      "message": "PTAL 😊\n\nTested with local microbenchmarking so far; I\u0027ll update the existing checked-in tests to use the new approach to prototype configuration as a follow-up CL.",
+      "revId": "565b668629700b55ee676d7d9935b9fef649a8e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
