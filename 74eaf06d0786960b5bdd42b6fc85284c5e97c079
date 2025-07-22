@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "86c7be56_bd23df29",
+        "filename": "src/compiler/backend/riscv/code-generator-riscv.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3442,
+      "author": {
+        "id": 4161775
+      },
+      "writtenOn": "2025-07-22T09:47:15Z",
+      "side": 1,
+      "message": "For some reason, I worked under the assumption that we are allowed to change inputs.\ndone.",
+      "parentUuid": "1397de3a_c33a08e9",
+      "revId": "74eaf06d0786960b5bdd42b6fc85284c5e97c079",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "720c217c_6e80be5a",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-07-22T02:08:16Z",
       "side": 1,
       "message": "The input register\u0027s value will be overwritten here.",
+      "revId": "74eaf06d0786960b5bdd42b6fc85284c5e97c079",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70c01f6e_f518568c",
+        "filename": "src/compiler/backend/riscv/code-generator-riscv.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3484,
+      "author": {
+        "id": 4161775
+      },
+      "writtenOn": "2025-07-22T09:47:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "720c217c_6e80be5a",
       "revId": "74eaf06d0786960b5bdd42b6fc85284c5e97c079",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
