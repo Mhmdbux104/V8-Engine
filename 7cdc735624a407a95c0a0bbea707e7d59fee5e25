@@ -51,6 +51,24 @@
       "parentUuid": "533b32ed_5d26c6b4",
       "revId": "7cdc735624a407a95c0a0bbea707e7d59fee5e25",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c791221_d9575a0e",
+        "filename": "src/builtins/builtins-internal-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1685,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-07-22T11:18:24Z",
+      "side": 1,
+      "message": "I don\u0027t actually know why we have these special assemblers. The alternative is to load the dispatch handle at line 1660. Still it feels like GenerateTailCallToJSFunction is the bottleneck we should be using here and which would have allowed us to fix the problem in just one place in the first place.",
+      "parentUuid": "aaab7ddb_6a9dba48",
+      "revId": "7cdc735624a407a95c0a0bbea707e7d59fee5e25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
