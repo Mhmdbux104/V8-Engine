@@ -14,6 +14,11 @@
 #include "include/v8-primitive.h"
 #include "test/fuzzer/fuzzer-support.h"
 
+LLVM_FUZZER_INITIALIZE(int* argc, char*** argv) {
+  v8_fuzzer::FuzzerSupport::InitializeFuzzerSupport(argc, argv);
+  return 0;
+}
+
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size) {
   // Ignore too long inputs as they tend to find OOM or timeouts, not real bugs.
   if (size > 16 * 1024) {

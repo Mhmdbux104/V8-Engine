@@ -375,6 +375,11 @@ void FuzzIt(base::Vector<const uint8_t> data) {
 
 }  // anonymous namespace
 
+LLVM_FUZZER_INITIALIZE(int* argc, char*** argv) {
+  v8_fuzzer::FuzzerSupport::InitializeFuzzerSupport(argc, argv);
+  return 0;
+}
+
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size) {
   FuzzIt({data, size});
   return 0;
