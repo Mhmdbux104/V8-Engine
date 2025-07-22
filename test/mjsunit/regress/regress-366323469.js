@@ -3,7 +3,7 @@
 // found in the LICENSE file.
 
 // Flags: --turbo-fast-api-calls --expose-fast-api --allow-natives-syntax --turbofan
-// --always-turbofan is disabled because we rely on particular feedback for
+// --jit-fuzzing is disabled because we rely on particular feedback for
 // optimizing to the fastest path.
 // Flags: --no-always-turbofan
 // The test relies on optimizing/deoptimizing at predictable moments, so
