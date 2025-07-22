@@ -22,6 +22,30 @@
       },
       "revId": "e505bb11b9ba0bd41d7ba53c35b0bc3fa5109ce7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3201c87_723ce6c5",
+        "filename": "test/fuzzer/fuzzer-support.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-07-22T17:14:29Z",
+      "side": 1,
+      "message": "Some typos, replace with\n```c++\nV8_SYMBOL_USED extern \"C\" int LLVMFuzzerInitialize(int* argc, char*** argv) {\n```",
+      "parentUuid": "be25fd54_263a53a1",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 0
+      },
+      "revId": "e505bb11b9ba0bd41d7ba53c35b0bc3fa5109ce7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
