@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92a1b3f7_d31f020f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-07-22T12:05:44Z",
+      "side": 1,
+      "message": "PTAL. Most of these startup serializer tests are very slow in most other variants than default. E.g.:\nhttps://logs.chromium.org/logs/v8/buildbucket/cr-buildbucket/8708656524655230353/+/u/Check_-_extra/slowest_tests\nhttps://logs.chromium.org/logs/v8/buildbucket/cr-buildbucket/8708656524655230353/+/u/Check/slowest_tests\n\nThis leads to occasional hangs of the test runner:\nhttps://ci.chromium.org/ui/p/v8/builders/ci/V8%20Linux64%20TSAN%20-%20debug/10867/overview\n\nBecause it also runs some of these tests sequentially, since they are also very heavy:\nhttps://logs.chromium.org/logs/v8/buildbucket/cr-buildbucket/8708656524655230353/+/u/Check/largest_tests__rss_\n\nTSAN and debug is already very niche testing, so a few tests less won\u0027t be missed.",
+      "revId": "e40f236ba1737eb8b14932b4f367f94bfe0af8f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
