@@ -1266,11 +1266,16 @@ class MaglevGraphBuilder {
   }
   ReduceResult GetInt32ElementIndex(ValueNode* index_object);
 
-  ReduceResult GetUint32ElementIndex(interpreter::Register reg) {
+  ReduceResult GetUint32ElementIndex(
+      interpreter::Register reg,
+      bool use_unsafe_int32_to_uint32_conversion = false) {
     ValueNode* index_object = current_interpreter_frame_.get(reg);
-    return GetUint32ElementIndex(index_object);
+    return GetUint32ElementIndex(index_object,
+                                 use_unsafe_int32_to_uint32_conversion);
   }
-  ReduceResult GetUint32ElementIndex(ValueNode* index_object);
+  ReduceResult GetUint32ElementIndex(
+      ValueNode* index_object,
+      bool use_unsafe_int32_to_uint32_conversion = false);
 
   bool CanTreatHoleAsUndefined(
       base::Vector<const compiler::MapRef> const& receiver_maps);

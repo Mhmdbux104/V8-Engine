@@ -5720,7 +5720,8 @@ ReduceResult MaglevGraphBuilder::GetInt32ElementIndex(ValueNode* object) {
 
 // TODO(victorgomes): Consider caching the values and adding an
 // uint32_alternative in node_info.
-ReduceResult MaglevGraphBuilder::GetUint32ElementIndex(ValueNode* object) {
+ReduceResult MaglevGraphBuilder::GetUint32ElementIndex(
+    ValueNode* object, bool use_unsafe_int32_to_uint32_conversion) {
   // Don't record a Uint32 Phi use here, since the tagged path goes via
   // GetInt32ElementIndex, making this an Int32 Phi use.
 
@@ -5738,6 +5739,9 @@ ReduceResult MaglevGraphBuilder::GetUint32ElementIndex(ValueNode* object) {
       }
       ValueNode* index;
       GET_VALUE_OR_ABORT(index, GetInt32ElementIndex(object));
+      if (use_unsafe_int32_to_uint32_conversion) {
+        return AddNewNodeNoInputConversion<UnsafeInt32ToUint32>({index});
+      }
       return AddNewNodeNoInputConversion<CheckedInt32ToUint32>({index});
     }
     case ValueRepresentation::kInt32:
@@ -5747,6 +5751,9 @@ ReduceResult MaglevGraphBuilder::GetUint32ElementIndex(ValueNode* object) {
           return EmitUnconditionalDeopt(DeoptimizeReason::kNotUint32);
         }
         return GetUint32Constant(value);
+      }
+      if (use_unsafe_int32_to_uint32_conversion) {
+        return AddNewNodeNoInputConversion<UnsafeInt32ToUint32>({object});
       }
       return AddNewNodeNoInputConversion<CheckedInt32ToUint32>({object});
     case ValueRepresentation::kUint32:
@@ -6147,7 +6154,12 @@ MaybeReduceResult MaglevGraphBuilder::TryBuildElementAccessOnTypedArray(
   }
   ValueNode* index;
   ValueNode* length;
-  GET_VALUE_OR_ABORT(index, GetUint32ElementIndex(index_object));
+  // Allow negative Int32s to be converted to large positive Uint32s without
+  // checks. The bounds check by CheckTypedArrayBounds can handle it.
+  constexpr bool kUseUnsafeInt32ToUint32Conversion = true;
+  GET_VALUE_OR_ABORT(
+      index,
+      GetUint32ElementIndex(index_object, kUseUnsafeInt32ToUint32Conversion));
   GET_VALUE_OR_ABORT(length, BuildLoadTypedArrayLength(object, elements_kind));
   AddNewNode<CheckTypedArrayBounds>({index, length});
   switch (keyed_mode.access_mode()) {
