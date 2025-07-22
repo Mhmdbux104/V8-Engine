@@ -372,13 +372,14 @@ void SemiSpace::AssertValidRange(Address start, Address end) {
 }
 #endif
 
-void SemiSpace::MoveQuarantinedPage(MemoryChunk* chunk) {
+void SemiSpace::MoveQuarantinedPage(PageMetadata* metadata) {
+  Memorychunk* chunk = metadata->Chunk();
   // Quarantining pages happens at the end of scavenge, after the semi spaces
   // have been swapped. Thus, the quarantined page originates from "from space"
   // to is moved to "to space" to keep pinned objects as live.
   DCHECK_EQ(kToSpace, id_);
   DCHECK(chunk->IsQuarantined());
-  DCHECK(!chunk->IsFlagSet(MemoryChunk::WILL_BE_PROMOTED));
+  DCHECK(!metadata->will_be_promoted());
   DCHECK(chunk->IsFromPage());
   PageMetadata* page = PageMetadata::cast(chunk->Metadata());
   SemiSpace& from_space = heap_->semi_space_new_space()->from_space();
@@ -818,8 +819,8 @@ AllocatorPolicy* SemiSpaceNewSpace::CreateAllocatorPolicy(
   return new SemiSpaceNewSpaceAllocatorPolicy(this, allocator);
 }
 
-void SemiSpaceNewSpace::MoveQuarantinedPage(MemoryChunk* chunk) {
-  to_space_.MoveQuarantinedPage(chunk);
+void SemiSpaceNewSpace::MoveQuarantinedPage(PageMetadata* metadata) {
+  to_space_.MoveQuarantinedPage(metadata);
 }
 
 // -----------------------------------------------------------------------------
