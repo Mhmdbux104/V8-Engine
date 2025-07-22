@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8dd484b7_8c7d8d88",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2025-07-22T11:53:43Z",
+      "side": 1,
+      "message": "I\u0027ll soon update the codes... leaved some comments!",
+      "revId": "2ea15e2c1bc34595b2cec76f5e428aff9411b580",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "abfd2821_0b2f5d0c",
@@ -31,6 +48,30 @@
       "writtenOn": "2025-07-22T11:26:08Z",
       "side": 1,
       "message": "We don\u0027t actually need this, right? Since we will check receiver map.",
+      "range": {
+        "startLine": 9027,
+        "startChar": 0,
+        "endLine": 9030,
+        "endChar": 3
+      },
+      "revId": "2ea15e2c1bc34595b2cec76f5e428aff9411b580",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f42d566_6415647b",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 9030,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2025-07-22T11:53:43Z",
+      "side": 1,
+      "message": "IIUC, if it is not receiver, `\n  auto possible_maps \u003d known_node_aspects().TryGetPossibleMaps(receiver);`  the possible map is expected to be false, so you mentioned this is not need? Please correct me :)",
+      "parentUuid": "abfd2821_0b2f5d0c",
       "range": {
         "startLine": 9027,
         "startChar": 0,

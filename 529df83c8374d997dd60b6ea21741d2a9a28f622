@@ -34,6 +34,24 @@
       "parentUuid": "53bf16c7_fc0b3a00",
       "revId": "529df83c8374d997dd60b6ea21741d2a9a28f622",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8af19197_4059c3d4",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 9048,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2025-07-22T11:53:43Z",
+      "side": 1,
+      "message": "As my local testing, via below\n\n```\nfunction foo() {\n  [1, 2, 3].slice(0)\n}\n\n%PrepareFunctionForOptimization(foo);\nfoo();\n%OptimizeFunctionOnNextCall(foo);\nfoo();\n```\n\n`start_value` is seems likely don\u0027t have data.  I found check failure when I just put  `std::cout\u003c\u003cstart_value-\u003eIsSmi()\u003c\u003c \"  -  \"  \u003c\u003c start_value-\u003eAsSmi() \u003c\u003c  \"\\n\";` above here.\n\n```\n#\n# Fatal error in ../../src/compiler/heap-refs.h, line 351\n# Debug check failed: has_value().\n#\n``` \n\nAt `-\u003e` operator, so.. it seems not contain the value. but weird thing is:\n\nWith this `std::cout\u003c\u003c \"type \u003d \" \u003c\u003c start-\u003eGetStaticType(broker());`, it printed `type \u003d Smi`.. So I leave this question.",
+      "parentUuid": "f7187340_cef87696",
+      "revId": "529df83c8374d997dd60b6ea21741d2a9a28f622",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
