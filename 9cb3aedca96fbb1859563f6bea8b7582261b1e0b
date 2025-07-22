@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06fad739_27a9af6c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-07-22T14:10:11Z",
+      "side": 1,
+      "message": "ok, I think this is sufficiently non-invasive that we don\u0027t need to hide it behind the isolate group build flag.",
+      "revId": "9cb3aedca96fbb1859563f6bea8b7582261b1e0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
