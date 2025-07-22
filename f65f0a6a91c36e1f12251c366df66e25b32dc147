@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "643fb4e0_d3b36879",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 3714,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-07-22T09:45:26Z",
+      "side": 1,
+      "message": "No, I haven\u0027t checked that. What would you suggest? Note that this is only for Float64Ops. Considering that these are small nodes (no deopt frames and only 2 inputs), I was thinking 16 bytes wouldn\u0027t be that much of a problem.",
+      "parentUuid": "b997b7a5_b949c6eb",
+      "range": {
+        "startLine": 3714,
+        "startChar": 2,
+        "endLine": 3714,
+        "endChar": 11
+      },
+      "revId": "f65f0a6a91c36e1f12251c366df66e25b32dc147",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "943b0c33_65055041",
         "filename": "src/maglev/maglev-reducer-inl.h",
         "patchSetId": 2
@@ -37,6 +61,30 @@
       "writtenOn": "2025-07-22T09:12:15Z",
       "side": 1,
       "message": "I don\u0027t think you can determine this in a forward pass, because of loop phis.",
+      "range": {
+        "startLine": 465,
+        "startChar": 22,
+        "endLine": 465,
+        "endChar": 40
+      },
+      "revId": "f65f0a6a91c36e1f12251c366df66e25b32dc147",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85ff9b91_9ae85a62",
+        "filename": "src/maglev/maglev-reducer-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 465,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-07-22T09:45:26Z",
+      "side": 1,
+      "message": "In general, I agree. But here it is safe, since we would return false. Phis are currently not tracked.",
+      "parentUuid": "943b0c33_65055041",
       "range": {
         "startLine": 465,
         "startChar": 22,
