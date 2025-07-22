@@ -208,6 +208,7 @@ INCOMPATIBLE_FLAGS_PER_VARIANT = {
         "--always-turbofan",
         "--stress-concurrent-inlining",
     ],
+    "jit_fuzzing": ["--max-lazy", "--lazy", "--flush-bytecode"],
     "stress_maglev_tests_with_turbofan": ["--jitless"],
     "always_sparkplug": ["--jitless", "--no-sparkplug"],
     "always_sparkplug_and_stress_regexp_jit": ["--jitless", "--no-sparkplug"],
@@ -296,6 +297,8 @@ INCOMPATIBLE_FLAGS_PER_BUILD_VARIABLE = {
 # The conflicts might be directly contradictory flags or be caused by the
 # implications defined in flag-definitions.h.
 INCOMPATIBLE_FLAGS_PER_EXTRA_FLAG = {
+    "--flush-bytecode": ["--jit-fuzzing"],
+    "--max-lazy": ["--jit-fuzzing"],
     "--concurrent-recompilation": [
         "--predictable", "--assert-types", "--turboshaft-assert-types",
         "--single-threaded"

@@ -17,7 +17,7 @@ function main() {
     return v2();
   }
   const v4 = v6 => {
-    const v7 = (%PrepareFunctionForOptimization(), f0(), %OptimizeFunctionOnNextCall(), f0(v6));
+    const v7 = (%PrepareFunctionForOptimization(f0), f0(), %OptimizeFunctionOnNextCall(f0), f0(v6));
       gc();
       v7();
   };
@@ -25,6 +25,7 @@ function main() {
     v4({});
   } catch (e) {}
 }
+%PrepareFunctionForOptimization(main);
 main();
 main();
 %OptimizeFunctionOnNextCall(main);
