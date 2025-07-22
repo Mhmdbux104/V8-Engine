@@ -940,6 +940,66 @@ InlineCacheState FeedbackNexus::ic_state() const {
   return InlineCacheState::UNINITIALIZED;
 }
 
+InlineCacheHint FeedbackNexus::ic_hint() const {
+  Tagged<MaybeObject> feedback, extra;
+  std::tie(feedback, extra) = GetFeedbackPair();
+
+  if (IsSmi(extra)) {
+    int handler = extra.ToSmi().value();
+    LoadHandler::Kind handler_kind = LoadHandler::KindBits::decode(handler);
+    // LoadField.
+    if (handler_kind == LoadHandler::Kind::kField) {
+      bool is_inobject = LoadHandler::IsInobjectBits::decode(handler);
+      bool is_double = LoadHandler::IsDoubleBits::decode(handler);
+      if (is_inobject && !is_double) {
+        int field_index = LoadHandler::FieldIndexBits::decode(handler);
+        int inobject_index = field_index - JSObject::kHeaderSize / kTaggedSize;
+        DCHECK_GE(inobject_index, 0);
+        if (inobject_index < 4) {
+#define ASSERT_CONSECUTIVE(a, b)                                 \
+  static_assert(static_cast<intptr_t>(InlineCacheHint::a) + 1 == \
+                static_cast<intptr_t>(InlineCacheHint::b));
+          ASSERT_CONSECUTIVE(kLoadICInObjectNonDoubleField,
+                             kLoadICInObjectNonDoubleField0)
+          ASSERT_CONSECUTIVE(kLoadICInObjectNonDoubleField0,
+                             kLoadICInObjectNonDoubleField1)
+          ASSERT_CONSECUTIVE(kLoadICInObjectNonDoubleField1,
+                             kLoadICInObjectNonDoubleField2)
+          ASSERT_CONSECUTIVE(kLoadICInObjectNonDoubleField2,
+                             kLoadICInObjectNonDoubleField3)
+#undef ASSERT_CONSECUTIVE
+          uint8_t hint_value =
+              static_cast<uint8_t>(
+                  InlineCacheHint::kLoadICInObjectNonDoubleField) +
+              static_cast<uint8_t>(inobject_index) + 1;
+          return static_cast<InlineCacheHint>(hint_value);
+        }
+        return InlineCacheHint::kLoadICInObjectNonDoubleField;
+      } else if (!is_inobject && !is_double) {
+        return InlineCacheHint::kLoadICOutOfObjectNonDoubleField;
+      }
+    }
+  } else {
+    Tagged<HeapObject> heap_object;
+    // LoadConstantFromPrototype.
+    if (extra.GetHeapObjectIfStrong(&heap_object) &&
+        IsDataHandler(heap_object)) {
+      Tagged<DataHandler> handler = Cast<DataHandler>(heap_object);
+      Tagged<UnionOf<Smi, Code>> smi_handler = handler->smi_handler();
+      if (IsSmi(smi_handler)) {
+        int value = smi_handler.ToSmi().value();
+        LoadHandler::Kind handler_kind = LoadHandler::KindBits::decode(value);
+        if (handler_kind == LoadHandler::Kind::kConstantFromPrototype) {
+          return InlineCacheHint::kLoadICConstantFromPrototype;
+        }
+      }
+    }
+  }
+  // ICs that are not specialized for a specific handler are considered generic.
+  DCHECK_EQ(kind(), FeedbackSlotKind::kLoadProperty);
+  return InlineCacheHint::kLoadICGeneric;
+}
+
 void FeedbackNexus::ConfigurePropertyCellMode(DirectHandle<PropertyCell> cell) {
   DCHECK(IsGlobalICKind(kind()));
   SetFeedback(MakeWeak(*cell), UPDATE_WRITE_BARRIER, UninitializedSentinel(),
