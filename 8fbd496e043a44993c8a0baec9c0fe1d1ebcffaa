@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2cc3d43b_4cb44a2f",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 7279,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-07-23T10:36:18Z",
+      "side": 1,
+      "message": "To make sure this doesn\u0027t happen again: Can we dispatch to our verification functions in slow debug modes? Or maybe otherwise use `WriteBarrier::IsRequired()`?",
+      "range": {
+        "startLine": 7279,
+        "startChar": 6,
+        "endLine": 7279,
+        "endChar": 22
+      },
+      "revId": "8fbd496e043a44993c8a0baec9c0fe1d1ebcffaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
