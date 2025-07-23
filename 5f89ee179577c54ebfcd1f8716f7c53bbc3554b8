@@ -146,6 +146,30 @@
       },
       "revId": "5f89ee179577c54ebfcd1f8716f7c53bbc3554b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d1e4400_a386aece",
+        "filename": "src/heap/gc-tracer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1824,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2025-07-23T14:44:45Z",
+      "side": 1,
+      "message": "Discussed offline, we don\u0027t plan to record this as histogram.\nIt will be recorded as ukm, but computation will happen on the blink side.",
+      "parentUuid": "b4add5b2_45d5cba7",
+      "range": {
+        "startLine": 1824,
+        "startChar": 12,
+        "endLine": 1824,
+        "endChar": 15
+      },
+      "revId": "5f89ee179577c54ebfcd1f8716f7c53bbc3554b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
