@@ -16,6 +16,23 @@
       "message": "Awesome, thanks for all the iterations on this!\n@clemensb@chromium.org: PTAL.",
       "revId": "1013f5f197e543af7c6610d4808e69789ff48ea3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "808e649c_a8698ab0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-07-23T10:34:17Z",
+      "side": 1,
+      "message": "@leszeks@chromium.org: Please component-review the changes in `include/v8config.h`.",
+      "revId": "1013f5f197e543af7c6610d4808e69789ff48ea3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
