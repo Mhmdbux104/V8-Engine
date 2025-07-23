@@ -1817,22 +1817,28 @@ void GCTracer::ReportFullCycleToRecorder() {
   event.old_generation_consumed.bytes_current =
       current_.old_generation_consumed_current;
   event.old_generation_consumed.growing_bytes =
-      current_.old_generation_consumed_current -
-      current_.old_generation_consumed_baseline;
+      current_.old_generation_consumed_current >
+              current_.old_generation_consumed_baseline
+          ? current_.old_generation_consumed_current -
+                current_.old_generation_consumed_baseline
+          : 0U;
   event.old_generation_consumed.growing_factor =
       current_.old_generation_consumed_baseline > 0
-          ? static_cast<double>(event.old_generation_consumed.growing_bytes) /
+          ? static_cast<double>(event.old_generation_consumed.bytes_current) /
                 current_.old_generation_consumed_baseline
           : 0.0;
   // Global Consumed Byes:
   event.global_consumed.bytes_baseline = current_.global_consumed_baseline;
   event.global_consumed.bytes_limit = current_.global_consumed_limit;
   event.global_consumed.bytes_current = current_.global_consumed_current;
+  // Negative values
   event.global_consumed.growing_bytes =
-      current_.global_consumed_current - current_.global_consumed_baseline;
+      current_.global_consumed_current > current_.global_consumed_baseline
+          ? current_.global_consumed_current - current_.global_consumed_baseline
+          : 0U;
   event.global_consumed.growing_factor =
       current_.global_consumed_baseline > 0
-          ? static_cast<double>(event.global_consumed.growing_bytes) /
+          ? static_cast<double>(event.global_consumed.bytes_current) /
                 current_.global_consumed_baseline
           : 0.0;
   // Collection Rate:
