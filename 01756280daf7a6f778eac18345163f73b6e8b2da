@@ -63,6 +63,30 @@
       },
       "revId": "01756280daf7a6f778eac18345163f73b6e8b2da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0dfaba1c_344b3ea3",
+        "filename": "src/compiler/turboshaft/turbolev-graph-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 6432,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-07-23T11:25:36Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "9b7c27fd_1e03b9c6",
+      "range": {
+        "startLine": 6432,
+        "startChar": 26,
+        "endLine": 6432,
+        "endChar": 44
+      },
+      "revId": "01756280daf7a6f778eac18345163f73b6e8b2da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

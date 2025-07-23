@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d0c9f8d_d2e69b83",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 3714,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-07-23T11:25:36Z",
+      "side": 1,
+      "message": "let\u0027s leave it for now and evaluate later.",
+      "parentUuid": "643fb4e0_d3b36879",
+      "range": {
+        "startLine": 3714,
+        "startChar": 2,
+        "endLine": 3714,
+        "endChar": 11
+      },
+      "revId": "f65f0a6a91c36e1f12251c366df66e25b32dc147",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "943b0c33_65055041",
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "In general, I agree. But here it is safe, since we would return false. Phis are currently not tracked.",
       "parentUuid": "943b0c33_65055041",
+      "range": {
+        "startLine": 465,
+        "startChar": 22,
+        "endLine": 465,
+        "endChar": 40
+      },
+      "revId": "f65f0a6a91c36e1f12251c366df66e25b32dc147",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5158f93e_8b2203a9",
+        "filename": "src/maglev/maglev-reducer-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 465,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-07-23T11:25:36Z",
+      "side": 1,
+      "message": "Hm, ok, let\u0027s make that explicit then in case someone adds Phi support here.",
+      "parentUuid": "85ff9b91_9ae85a62",
       "range": {
         "startLine": 465,
         "startChar": 22,
