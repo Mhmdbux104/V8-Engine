@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "851fa01b_ac8f933c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4022376
+      },
+      "writtenOn": "2025-07-23T10:49:48Z",
+      "side": 1,
+      "message": "Hi. This is a small change which provides good performance uplift (about 2% on a variety of Wasm workloads) and code size reduction for Wasm. JS does not seem to be affected by this patch at all, which I am investigating. I suspect as we disallow tagged bases.",
+      "revId": "5fe5bd32f862a4c8c9538980c622d2893e880cb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
