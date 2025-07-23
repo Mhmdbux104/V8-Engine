@@ -78,18 +78,9 @@ TF_BUILTIN(ReturnReceiver, CodeStubAssembler) {
   Return(receiver);
 }
 
-TF_BUILTIN(DebugBreakTrampoline, CodeStubAssembler) {
+TF_BUILTIN(DebugBreakTrampoline, LazyBuiltinsAssembler) {
   Label tailcall_to_shared(this);
   auto context = Parameter<Context>(Descriptor::kContext);
-  auto new_target = Parameter<Object>(Descriptor::kJSNewTarget);
-  auto arg_count =
-      UncheckedParameter<Int32T>(Descriptor::kJSActualArgumentsCount);
-#ifdef V8_JS_LINKAGE_INCLUDES_DISPATCH_HANDLE
-  auto dispatch_handle =
-      UncheckedParameter<JSDispatchHandleT>(Descriptor::kJSDispatchHandle);
-#else
-  auto dispatch_handle = InvalidDispatchHandleConstant();
-#endif
   auto function = Parameter<JSFunction>(Descriptor::kJSTarget);
 
   // Check break-at-entry flag on the debug info.
@@ -110,11 +101,7 @@ TF_BUILTIN(DebugBreakTrampoline, CodeStubAssembler) {
 
   BIND(&tailcall_to_shared);
   // Tail call into code object on the SharedFunctionInfo.
-  // TODO(saelo): this is not safe. We either need to validate the parameter
-  // count here or obtain the code from the dispatch table.
-  TNode<Code> code = GetSharedFunctionInfoCode(shared);
-  TailCallJSCode(code, context, function, new_target, arg_count,
-                 dispatch_handle);
+  GenerateTailCallToJSFunction(function);
 }
 
 class WriteBarrierCodeStubAssembler : public CodeStubAssembler {
