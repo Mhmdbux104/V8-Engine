@@ -39,6 +39,30 @@
       },
       "revId": "6f666affcd74d51bfc95dfbfc9005bbfba676c8a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a32c24a_3c226d85",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1056,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-07-23T07:32:45Z",
+      "side": 1,
+      "message": "Discussed offline. TLDR: We want to mimic some of the behaviour of --always-turbofan.",
+      "parentUuid": "43c97594_0a405e5f",
+      "range": {
+        "startLine": 1056,
+        "startChar": 0,
+        "endLine": 1056,
+        "endChar": 41
+      },
+      "revId": "6f666affcd74d51bfc95dfbfc9005bbfba676c8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
