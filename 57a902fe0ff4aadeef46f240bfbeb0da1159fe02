@@ -22,6 +22,30 @@
       },
       "revId": "57a902fe0ff4aadeef46f240bfbeb0da1159fe02",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1e22439_1d2b15fc",
+        "filename": "test/mjsunit/maglev/array-prototype.slice.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2025-07-23T11:07:50Z",
+      "side": 1,
+      "message": "Oh, thanks!!! It\u0027s strange to pass `mjsunit` locally... Done!",
+      "parentUuid": "f107e120_630f16d0",
+      "range": {
+        "startLine": 21,
+        "startChar": 73,
+        "endLine": 21,
+        "endChar": 75
+      },
+      "revId": "57a902fe0ff4aadeef46f240bfbeb0da1159fe02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
