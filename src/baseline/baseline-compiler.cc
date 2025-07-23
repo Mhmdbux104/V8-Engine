@@ -2443,7 +2443,11 @@ void BaselineCompiler::VisitResumeGenerator() {
       static_cast<int>(RegisterCount(2)));  // register_count
 }
 
-void BaselineCompiler::VisitForOfNext() { UNREACHABLE(); }
+void BaselineCompiler::VisitForOfNext() {
+  CallBuiltin<Builtin::kForOfNextBaseline>(RegisterOperand(0),   // object
+                                           RegisterOperand(1),   // next
+                                           RegisterOperand(2));  // value
+}
 
 void BaselineCompiler::VisitGetIterator() {
   CallBuiltin<Builtin::kGetIteratorBaseline>(RegisterOperand(0),  // receiver
