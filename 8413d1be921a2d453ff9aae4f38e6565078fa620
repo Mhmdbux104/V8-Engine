@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "de0a7a99_b9985e29",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-07-23T07:33:43Z",
+      "side": 1,
+      "message": "thanks, actually do you want to do the review 😊",
+      "parentUuid": "8ef28ceb_94a29e14",
+      "revId": "8413d1be921a2d453ff9aae4f38e6565078fa620",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f0ed892e_00534e3f",
@@ -54,6 +72,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "55193019_cd861ff3",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 750,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-07-23T07:33:43Z",
+      "side": 1,
+      "message": "I\u0027ll double check. I want to catch every flow.",
+      "parentUuid": "f0ed892e_00534e3f",
+      "revId": "8413d1be921a2d453ff9aae4f38e6565078fa620",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b659d6c0_45390771",
         "filename": "src/parsing/parser.cc",
         "patchSetId": 3
@@ -65,6 +101,30 @@
       "writtenOn": "2025-07-23T07:17:50Z",
       "side": 1,
       "message": "Are you sure you want to do this for functions too? A typical web page will have thousands of lazy function compilations going on.",
+      "range": {
+        "startLine": 1106,
+        "startChar": 15,
+        "endLine": 1106,
+        "endChar": 30
+      },
+      "revId": "8413d1be921a2d453ff9aae4f38e6565078fa620",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "552f5850_c61da6ae",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1106,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-07-23T07:33:43Z",
+      "side": 1,
+      "message": "Good question. If you think it will also have an impact on web vitals to slow down lazy compilation (which was my theory), then we should to get meaningful results.",
+      "parentUuid": "b659d6c0_45390771",
       "range": {
         "startLine": 1106,
         "startChar": 15,
