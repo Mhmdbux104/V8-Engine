@@ -2838,8 +2838,19 @@ ReduceResult MaglevGraphBuilder::VisitCompareOperation() {
     }
   };
 
-  FeedbackNexus nexus = FeedbackNexusForOperand(1);
-  switch (nexus.GetCompareOperationFeedback()) {
+  CompareOperationHint hint;
+  if (kOperation == Operation::kStrictEqual) {
+    hint = iterator_.GetEmbeddedCompareOperationHint();
+    if (v8_flags.trace_sparkplugplus) {
+      std::cout << "[maglev] Got embedded compare operation hint: " << hint
+                << std::endl;
+    }
+  } else {
+    auto nexus = FeedbackNexusForOperand(1);
+    hint = nexus.GetCompareOperationFeedback();
+  }
+
+  switch (hint) {
     case CompareOperationHint::kNone:
       return EmitUnconditionalDeopt(
           DeoptimizeReason::kInsufficientTypeFeedbackForCompareOperation);
@@ -2882,8 +2893,7 @@ ReduceResult MaglevGraphBuilder::VisitCompareOperation() {
                                                                  kOperation));
         return ReduceResult::Done();
       }
-      auto [allowed_input_type, conversion_type] =
-          GetConversionType(nexus.GetCompareOperationFeedback());
+      auto [allowed_input_type, conversion_type] = GetConversionType(hint);
       left = GetFloat64ForToNumber(left, allowed_input_type, conversion_type);
       right = GetFloat64ForToNumber(right, allowed_input_type, conversion_type);
       if (left->Is<Float64Constant>() && right->Is<Float64Constant>()) {
