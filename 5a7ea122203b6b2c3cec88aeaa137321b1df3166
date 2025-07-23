@@ -16,6 +16,23 @@
       "message": "Thanks for the review, machenbach@! @dlehmann@chromium.org, PTAL.",
       "revId": "5a7ea122203b6b2c3cec88aeaa137321b1df3166",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "91caca4b_03a8ea6c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-07-23T12:23:21Z",
+      "side": 1,
+      "message": "For the record, I\u0027d like to point out that the Google V8 team does not support Drumbrake at this time. As far as we can tell, it often doesn\u0027t even compile. Please be aware that it will be up to you to fix any Drumbrake-related issues (whether it\u0027s broken compilation, missing features, exploitable security bugs, or anything else).",
+      "revId": "5a7ea122203b6b2c3cec88aeaa137321b1df3166",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
