@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f107e120_630f16d0",
+        "filename": "test/mjsunit/maglev/array-prototype.slice.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-07-23T11:04:24Z",
+      "side": 1,
+      "message": "You need  \u0027;\u0027, otherwise the parser doesn\u0027t recognize the next %",
+      "range": {
+        "startLine": 21,
+        "startChar": 73,
+        "endLine": 21,
+        "endChar": 75
+      },
+      "revId": "57a902fe0ff4aadeef46f240bfbeb0da1159fe02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
