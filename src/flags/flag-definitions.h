@@ -1141,6 +1141,7 @@ DEFINE_BOOL(always_sparkplug, false, "directly tier up to Sparkplug code")
 #if V8_ENABLE_SPARKPLUG
 DEFINE_IMPLICATION(always_sparkplug, sparkplug)
 DEFINE_BOOL(baseline_batch_compilation, true, "batch compile Sparkplug code")
+DEFINE_BOOL(trace_sparkplugplus, false, "logging sparkplug+ effect")
 #if defined(V8_OS_DARWIN) && defined(V8_HOST_ARCH_ARM64) && \
     !V8_HEAP_USE_PTHREAD_JIT_WRITE_PROTECT &&               \
     !V8_HEAP_USE_BECORE_JIT_WRITE_PROTECT

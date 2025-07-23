@@ -930,7 +930,24 @@ constexpr int kGearboxGenericBuiltinIdOffset = -2;
                                                                                \
   /* Compare ops with feedback collection */                                   \
   TFC(Equal_Baseline, Compare_Baseline)                                        \
-  TFC(StrictEqual_Baseline, Compare_Baseline)                                  \
+                                                                               \
+  /* Typed StirctEqual baseline stubs */                                       \
+  TFC(StrictEqual_None_Baseline, Compare_WithTypeOffset)                       \
+  TFC(StrictEqual_Boolean_Baseline, Compare_WithTypeOffset)                    \
+  TFC(StrictEqual_NullOrUndefined_Baseline, Compare_WithTypeOffset)            \
+  TFC(StrictEqual_Oddball_Baseline, Compare_WithTypeOffset)                    \
+  TFC(StrictEqual_SignedSmall_Baseline, Compare_WithTypeOffset)                \
+  TFC(StrictEqual_Number_Baseline, Compare_WithTypeOffset)                     \
+  TFC(StrictEqual_InternalizedString_Baseline, Compare_WithTypeOffset)         \
+  TFC(StrictEqual_String_Baseline, Compare_WithTypeOffset)                     \
+  TFC(StrictEqual_StringOrOddball_Baseline, Compare_WithTypeOffset)            \
+  TFC(StrictEqual_Receiver_Baseline, Compare_WithTypeOffset)                   \
+  TFC(StrictEqual_ReceiverOrNullOrUndefined_Baseline, Compare_WithTypeOffset)  \
+  TFC(StrictEqual_BigInt64_Baseline, Compare_WithTypeOffset)                   \
+  TFC(StrictEqual_BigInt_Baseline, Compare_WithTypeOffset)                     \
+  TFC(StrictEqual_Symbol_Baseline, Compare_WithTypeOffset)                     \
+  TFC(StrictEqual_Any_Baseline, Compare_WithTypeOffset)                        \
+                                                                               \
   TFC(LessThan_Baseline, Compare_Baseline)                                     \
   TFC(GreaterThan_Baseline, Compare_Baseline)                                  \
   TFC(LessThanOrEqual_Baseline, Compare_Baseline)                              \

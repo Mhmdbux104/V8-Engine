@@ -21,6 +21,7 @@
 #include "src/compiler/graph-assembler.h"
 #include "src/compiler/js-graph.h"
 #include "src/compiler/js-heap-broker.h"
+#include "src/compiler/js-operator.h"
 #include "src/compiler/linkage.h"
 #include "src/compiler/node-matchers.h"
 #include "src/compiler/node-properties.h"
@@ -529,8 +530,17 @@ class JSBinopReduction final {
   }
 
   CompareOperationHint GetCompareOperationHint(Node* node) const {
-    const FeedbackParameter& p = FeedbackParameterOf(node->op());
-    return lowering_->broker()->GetFeedbackForCompareOperation(p.feedback());
+    if (node->opcode() == IrOpcode::kJSStrictEqual) {
+      const EmbeddedHintParameter& p = EmbeddedHintParameterOf(node->op());
+      if (v8_flags.trace_sparkplugplus) {
+        std::cout << "[JSTypedLowering] Got embedded compare operation hint: "
+                  << p.hint() << "\n";
+      }
+      return p.hint();
+    } else {
+      const FeedbackParameter& p = FeedbackParameterOf(node->op());
+      return lowering_->broker()->GetFeedbackForCompareOperation(p.feedback());
+    }
   }
 
   void update_effect(Node* effect) {
