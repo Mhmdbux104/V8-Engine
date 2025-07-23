@@ -46,6 +46,30 @@
       },
       "revId": "e505bb11b9ba0bd41d7ba53c35b0bc3fa5109ce7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2149ffe_5da866f5",
+        "filename": "test/fuzzer/fuzzer-support.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 4208972
+      },
+      "writtenOn": "2025-07-23T10:30:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d3201c87_723ce6c5",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 0
+      },
+      "revId": "e505bb11b9ba0bd41d7ba53c35b0bc3fa5109ce7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
