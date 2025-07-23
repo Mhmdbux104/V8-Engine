@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b70d73f_b0875add",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2025-07-23T08:53:53Z",
+      "side": 1,
+      "message": "PTAL! Context is that fuzzers recently got \"access\" to %DebugPrint so the printers should be somewhat robust :)",
+      "revId": "536ee9c138185e4521402c57997f9b2ed006516a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
