@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d86efef1_9855fd6a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1116284
+      },
+      "writtenOn": "2025-07-23T17:03:28Z",
+      "side": 1,
+      "message": "Olivier: PTAL as a second reviewer since I am not a committer. Thanks!",
+      "revId": "aa74f9ba64382671f040b60a21d47cc5e7bb1cb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
