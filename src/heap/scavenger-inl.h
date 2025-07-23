@@ -399,9 +399,10 @@ SlotCallbackResult Scavenger::ScavengeObject(THeapObjectSlot p,
     // addresses are set with relaxed atomics and before the object is actually
     // copied, it is unfortunately not safe to access `dest` to check whether it
     // is pinned or not.
-    DCHECK_IMPLIES(HeapLayout::InYoungGeneration(dest),
-                   Heap::InToPage(dest) || Heap::IsLargeObject(dest) ||
-                       MemoryChunk::FromHeapObject(dest)->IsQuarantined());
+    DCHECK_IMPLIES(
+        HeapLayout::InYoungGeneration(dest),
+        Heap::InToPage(dest) || Heap::IsLargeObject(dest) ||
+            MemoryChunkMetadata::FromHeapObject(dest)->is_quarantined());
 
     // This load forces us to have memory ordering for the map load above. We
     // need to have the page header properly initialized.
