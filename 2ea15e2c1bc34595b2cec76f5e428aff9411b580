@@ -412,6 +412,30 @@
       },
       "revId": "2ea15e2c1bc34595b2cec76f5e428aff9411b580",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9aea66d5_184a891b",
+        "filename": "test/mjsunit/maglev/array-prototype.slice.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-07-23T07:30:31Z",
+      "side": 1,
+      "message": "I think it\u0027s good to have both \"positive\" and \"negative\" cases in the test. More coverage is always good.\n\nThanks for working on this btw! The pinpoint job showed an improvement in one benchmark, so makes sense to have this in..",
+      "parentUuid": "3cec1fb2_a4f28efe",
+      "range": {
+        "startLine": 9,
+        "startChar": 8,
+        "endLine": 9,
+        "endChar": 13
+      },
+      "revId": "2ea15e2c1bc34595b2cec76f5e428aff9411b580",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
