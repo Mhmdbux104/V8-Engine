@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3000b27_b490dfbe",
+        "filename": "test/mjsunit/compiler/deopt-inlined-smi.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-07-23T09:28:55Z",
+      "side": 1,
+      "message": "Added PrepareFunctionForOptimization/OptimizeFunctionOnNextCall pair.",
+      "parentUuid": "76809eec_3af7506e",
+      "range": {
+        "startLine": 28,
+        "startChar": 16,
+        "endLine": 28,
+        "endChar": 23
+      },
+      "revId": "f48a99a3e1eb7102dda5bda2cff89a7b9386c37d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "99e28d1c_5bcd37f2",
@@ -78,6 +102,30 @@
       "writtenOn": "2025-07-22T15:14:56Z",
       "side": 1,
       "message": "This edit doesn\u0027t make sense, given the line below...?",
+      "range": {
+        "startLine": 8,
+        "startChar": 9,
+        "endLine": 8,
+        "endChar": 16
+      },
+      "revId": "f48a99a3e1eb7102dda5bda2cff89a7b9386c37d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c9bfceb_7e1ca51f",
+        "filename": "test/mjsunit/compiler/fast-api-annotations.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-07-23T09:28:55Z",
+      "side": 1,
+      "message": "No, this was bad grepping... Thanks!",
+      "parentUuid": "99e28d1c_5bcd37f2",
       "range": {
         "startLine": 8,
         "startChar": 9,
@@ -111,6 +159,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "206cd7d9_e65d431e",
+        "filename": "test/mjsunit/regress/regress-366635361.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-07-23T09:28:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2e4c2316_fe77399d",
+      "range": {
+        "startLine": 6,
+        "startChar": 9,
+        "endLine": 6,
+        "endChar": 16
+      },
+      "revId": "f48a99a3e1eb7102dda5bda2cff89a7b9386c37d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9597a5f7_637e8589",
@@ -124,6 +196,30 @@
       "writtenOn": "2025-07-22T15:14:56Z",
       "side": 1,
       "message": "ditto",
+      "range": {
+        "startLine": 6,
+        "startChar": 9,
+        "endLine": 6,
+        "endChar": 16
+      },
+      "revId": "f48a99a3e1eb7102dda5bda2cff89a7b9386c37d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4c611ac_df4f9855",
+        "filename": "test/mjsunit/regress/regress-367779587.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-07-23T09:28:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9597a5f7_637e8589",
       "range": {
         "startLine": 6,
         "startChar": 9,
