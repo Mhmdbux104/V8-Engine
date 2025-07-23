@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "103b0e2d_2e1d05f1",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 443,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-07-23T09:35:20Z",
+      "side": 0,
+      "message": "While I was here, I renamed this variable to match the macro\u0027s name.",
+      "range": {
+        "startLine": 443,
+        "startChar": 13,
+        "endLine": 443,
+        "endChar": 36
+      },
+      "revId": "32c19f4792837d78e2306a425c83bf61fd5d4e39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
