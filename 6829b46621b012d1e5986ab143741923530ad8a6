@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f8b73b2_805c3325",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4022376
+      },
+      "writtenOn": "2025-07-23T09:42:30Z",
+      "side": 1,
+      "message": "Hi. This is the second patch for I8x8 shuffles which adds codegen + ISel for Arm64 and makes some small changes to canonical half shuffle matching (added in the first patch 6681649).\n\nAlso, should I request another reviewer for register-arm64? I have requested only one code owner for these files, but I assume (as the changes to these are quite small) that it should be OK.",
+      "revId": "6829b46621b012d1e5986ab143741923530ad8a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
