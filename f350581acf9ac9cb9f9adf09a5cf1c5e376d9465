@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb847128_e6e4ab25",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-07-23T13:22:21Z",
+      "side": 1,
+      "message": "Please let me know what you think about this renaming.",
+      "revId": "f350581acf9ac9cb9f9adf09a5cf1c5e376d9465",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
