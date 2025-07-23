@@ -16,6 +16,155 @@
       "message": "ptal",
       "revId": "267111a9c9da0597b7fd3c3cfab674e95057bbbd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0443d00f_3e5f577b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-07-23T09:39:33Z",
+      "side": 1,
+      "message": "LGTM, just some nits...",
+      "revId": "267111a9c9da0597b7fd3c3cfab674e95057bbbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4826b273_da12510e",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 6938,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-07-23T09:39:33Z",
+      "side": 1,
+      "message": "Maybe a comment:\n`// Skip GetNamedProperty`",
+      "revId": "267111a9c9da0597b7fd3c3cfab674e95057bbbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dba694e4_8179bde9",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 6943,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-07-23T09:39:33Z",
+      "side": 1,
+      "message": "// Read REG into `loaded_property_register`",
+      "range": {
+        "startLine": 6943,
+        "startChar": 0,
+        "endLine": 6943,
+        "endChar": 41
+      },
+      "revId": "267111a9c9da0597b7fd3c3cfab674e95057bbbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f993c27_ad406874",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 6956,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-07-23T09:39:33Z",
+      "side": 1,
+      "message": "Add maybe a TODO to study the best limit here?",
+      "range": {
+        "startLine": 6956,
+        "startChar": 0,
+        "endLine": 6956,
+        "endChar": 17
+      },
+      "revId": "267111a9c9da0597b7fd3c3cfab674e95057bbbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "083d541f_3714bb42",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 6964,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-07-23T09:39:33Z",
+      "side": 1,
+      "message": "I think naming the macro with more meaning would be nicer when reading the code, ie, CALL_CASE.",
+      "range": {
+        "startLine": 6964,
+        "startChar": 0,
+        "endLine": 6964,
+        "endChar": 1
+      },
+      "revId": "267111a9c9da0597b7fd3c3cfab674e95057bbbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4f6e5d9_e19f3d94",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 6976,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-07-23T09:39:33Z",
+      "side": 1,
+      "message": "STA_CASE",
+      "range": {
+        "startLine": 6976,
+        "startChar": 8,
+        "endLine": 6976,
+        "endChar": 12
+      },
+      "revId": "267111a9c9da0597b7fd3c3cfab674e95057bbbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dcf0c932_5ecc4084",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 6994,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-07-23T09:39:33Z",
+      "side": 1,
+      "message": "CONTROL_NODE_CASE",
+      "range": {
+        "startLine": 6994,
+        "startChar": 8,
+        "endLine": 6994,
+        "endChar": 12
+      },
+      "revId": "267111a9c9da0597b7fd3c3cfab674e95057bbbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
