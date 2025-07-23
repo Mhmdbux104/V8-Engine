@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "032c1d75_b796133e",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 5106,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2025-07-23T12:21:58Z",
+      "side": 0,
+      "message": "Acknowledged",
+      "parentUuid": "ce2bc9b3_6c8cac71",
+      "range": {
+        "startLine": 5106,
+        "startChar": 8,
+        "endLine": 5106,
+        "endChar": 19
+      },
+      "revId": "be450da09fe70e47c59f06960a2307506dea1626",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "9e0fa9db_5e35769f",
         "filename": "src/heap/memory-chunk.h",
         "patchSetId": 5
