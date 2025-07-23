@@ -108,6 +108,24 @@
       "parentUuid": "4faea26f_1efd7b99",
       "revId": "1013f5f197e543af7c6610d4808e69789ff48ea3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6dd76b2_faf7f628",
+        "filename": "test/fuzzer/inspector-fuzzer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 640,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-07-23T10:50:35Z",
+      "side": 1,
+      "message": "Aha, makes sense, thanks!",
+      "parentUuid": "7c85a045_798c3c36",
+      "revId": "1013f5f197e543af7c6610d4808e69789ff48ea3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
