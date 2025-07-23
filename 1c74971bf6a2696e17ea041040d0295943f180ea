@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "94cc61cf_5b14e007",
+        "filename": "test/cctest/heap/test-heap.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 5698,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-07-23T14:23:27Z",
+      "side": 0,
+      "message": "Well caught! Thanks! I modified the test to compile with %Prepare/%optimize pattern.",
+      "parentUuid": "2926e496_5632ff56",
+      "range": {
+        "startLine": 5698,
+        "startChar": 11,
+        "endLine": 5698,
+        "endChar": 34
+      },
+      "revId": "1c74971bf6a2696e17ea041040d0295943f180ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f1c78fd2_b5657369",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a48995e5_126e0380",
+        "filename": "test/cctest/test-cpu-profiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2686,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-07-23T14:23:27Z",
+      "side": 0,
+      "message": "Thanks! I guess we can run with %Prepare/%Optimize pattern here.",
+      "parentUuid": "f1c78fd2_b5657369",
+      "range": {
+        "startLine": 2686,
+        "startChar": 14,
+        "endLine": 2686,
+        "endChar": 37
+      },
+      "revId": "1c74971bf6a2696e17ea041040d0295943f180ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cefd2da9_56b0015a",
@@ -60,6 +108,30 @@
       "writtenOn": "2025-07-23T13:28:22Z",
       "side": 0,
       "message": "this sets true",
+      "range": {
+        "startLine": 23,
+        "startChar": 29,
+        "endLine": 23,
+        "endChar": 33
+      },
+      "revId": "1c74971bf6a2696e17ea041040d0295943f180ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61fda94a_37defe86",
+        "filename": "test/unittests/compiler/run-unwinding-info-unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-07-23T14:23:27Z",
+      "side": 0,
+      "message": "I set jit_fuzzing \u003d true and triggered compilation by calling the function many times.",
+      "parentUuid": "cefd2da9_56b0015a",
       "range": {
         "startLine": 23,
         "startChar": 29,
