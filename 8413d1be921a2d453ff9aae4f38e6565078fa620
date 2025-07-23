@@ -16,6 +16,86 @@
       "message": "ptal",
       "revId": "8413d1be921a2d453ff9aae4f38e6565078fa620",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ef28ceb_94a29e14",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-07-23T07:17:50Z",
+      "side": 1,
+      "message": "ninja comments from the sidelines",
+      "revId": "8413d1be921a2d453ff9aae4f38e6565078fa620",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0ed892e_00534e3f",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 750,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-07-23T07:17:50Z",
+      "side": 1,
+      "message": "Do evals also flow here (iirc yes but not 100% sure anymore) and do you want to do this for evals too?",
+      "revId": "8413d1be921a2d453ff9aae4f38e6565078fa620",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b659d6c0_45390771",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1106,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-07-23T07:17:50Z",
+      "side": 1,
+      "message": "Are you sure you want to do this for functions too? A typical web page will have thousands of lazy function compilations going on.",
+      "range": {
+        "startLine": 1106,
+        "startChar": 15,
+        "endLine": 1106,
+        "endChar": 30
+      },
+      "revId": "8413d1be921a2d453ff9aae4f38e6565078fa620",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a21defd2_345631cc",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2988,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-07-23T07:17:50Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 2988,
+        "startChar": 15,
+        "endLine": 2988,
+        "endChar": 33
+      },
+      "revId": "8413d1be921a2d453ff9aae4f38e6565078fa620",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
