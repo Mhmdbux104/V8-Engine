@@ -16,6 +16,23 @@
       "message": "Matthias: PTAL. I didn\u0027t bother crafting a regression test as it would likely be slow and/or unreliable (depending on GC timing).\n\nMichael: FYI. Thanks for the analysis on the bug! That was so helpful, I didn\u0027t even need to run the reproducer myself 😊",
       "revId": "777b70a9e0e2892c9f093c3441c78230b4f973f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96b0a442_58060224",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-07-23T09:21:35Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "777b70a9e0e2892c9f093c3441c78230b4f973f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
