@@ -388,6 +388,30 @@
       },
       "revId": "2ea15e2c1bc34595b2cec76f5e428aff9411b580",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3cec1fb2_a4f28efe",
+        "filename": "test/mjsunit/maglev/array-prototype.slice.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2025-07-23T07:25:54Z",
+      "side": 1,
+      "message": "I see. Thanks for the clarification!\n\nAnd how would you think about removing unhitted cases e.g.,slice(-1)?",
+      "parentUuid": "7eb60f5e_f73247aa",
+      "range": {
+        "startLine": 9,
+        "startChar": 8,
+        "endLine": 9,
+        "endChar": 13
+      },
+      "revId": "2ea15e2c1bc34595b2cec76f5e428aff9411b580",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
