@@ -364,6 +364,30 @@
       },
       "revId": "2ea15e2c1bc34595b2cec76f5e428aff9411b580",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7eb60f5e_f73247aa",
+        "filename": "test/mjsunit/maglev/array-prototype.slice.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-07-23T07:13:03Z",
+      "side": 1,
+      "message": "Our working mode is that the code author (in this case, you) marks them as \"Done\" when they\u0027re reasonably confident they\u0027ve done what the comment requests. Of course if you need to ask clarifying questions about it or if the comment is wrong and you point that out, then you should not mark them as \"Done\". Or if you\u0027re not sure if you did what the comment requests you to do, then you can leave it open.",
+      "parentUuid": "e9c0f658_98845bc6",
+      "range": {
+        "startLine": 9,
+        "startChar": 8,
+        "endLine": 9,
+        "endChar": 13
+      },
+      "revId": "2ea15e2c1bc34595b2cec76f5e428aff9411b580",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
