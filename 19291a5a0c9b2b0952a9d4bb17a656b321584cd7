@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "666ecae1_9fe3673e",
+        "filename": "test/fuzzer/wasm/fuzzer-common.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 473,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-07-23T08:45:11Z",
+      "side": 1,
+      "message": "Done (in the reland)",
+      "parentUuid": "423e924c_103bbe53",
+      "range": {
+        "startLine": 473,
+        "startChar": 34,
+        "endLine": 473,
+        "endChar": 37
+      },
+      "revId": "19291a5a0c9b2b0952a9d4bb17a656b321584cd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ac6c142c_460bf9a1",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-07-23T06:29:16Z",
       "side": 1,
       "message": "Btw, is there a dependency path to V8\u0027s internal headers target in GN?",
+      "range": {
+        "startLine": 5,
+        "startChar": 9,
+        "endLine": 5,
+        "endChar": 54
+      },
+      "revId": "19291a5a0c9b2b0952a9d4bb17a656b321584cd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fae8fb32_153046ca",
+        "filename": "test/unittests/wasm/module-generation-fuzztest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-07-23T08:45:11Z",
+      "side": 1,
+      "message": "`gn gen --check` does not complain, so it must exist.\nLooking through the gn files, this target depends on \"wasm_fuzzer_common\", which depends on \":v8_internal_headers\" which includes this header.",
+      "parentUuid": "ac6c142c_460bf9a1",
       "range": {
         "startLine": 5,
         "startChar": 9,
@@ -78,6 +126,24 @@
       "side": 1,
       "message": "I think it makes sense to test the configuration that we ship? 😊\nWe already have the same issue with the libfuzzers, it shouldn\u0027t be a problem to exclude the fuzztest compile fuzzers in official builds.",
       "parentUuid": "33d5608a_b5da0054",
+      "revId": "19291a5a0c9b2b0952a9d4bb17a656b321584cd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa99bbeb_675de658",
+        "filename": "test/unittests/wasm/module-generation-fuzztest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-07-23T08:45:11Z",
+      "side": 1,
+      "message": "For now I\u0027ll just guard the new fuzztest behind the `v8_wasm_random_fuzzers` flag. For that I need to move that flag definition from `BUILD.gn` to `v8.gni`. See the reland: https://crrev.com/c/6779282",
+      "parentUuid": "c7d3ff43_e4160e2d",
       "revId": "19291a5a0c9b2b0952a9d4bb17a656b321584cd7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
