@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0615e181_63c4b338",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1526357
+      },
+      "writtenOn": "2025-07-23T00:14:31Z",
+      "side": 1,
+      "message": "This can\u0027t be landed until Frank\u0027s CL lands, but might as well get approval now.",
+      "revId": "c59218ab7d1e99268d2eee7c1015b94879ed578f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
