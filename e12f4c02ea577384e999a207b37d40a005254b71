@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d40245a_5fcebc05",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-07-23T15:37:15Z",
+      "side": 1,
+      "message": "LGTM from a code point of view. I can\u0027t judge the potential performance impact of looking up the `HandleScope`\u0027s block situation.",
+      "revId": "e12f4c02ea577384e999a207b37d40a005254b71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0695ad8f_13d51036",
