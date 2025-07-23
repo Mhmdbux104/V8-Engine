@@ -508,6 +508,30 @@
       },
       "revId": "2ea15e2c1bc34595b2cec76f5e428aff9411b580",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0110f15_c84ffd05",
+        "filename": "test/mjsunit/maglev/array-prototype.slice.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2025-07-23T07:32:35Z",
+      "side": 1,
+      "message": "Okay, then I\u0027ll leave it as-is! and I\u0027ll update the nits when I get home ;)",
+      "parentUuid": "9aea66d5_184a891b",
+      "range": {
+        "startLine": 9,
+        "startChar": 8,
+        "endLine": 9,
+        "endChar": 13
+      },
+      "revId": "2ea15e2c1bc34595b2cec76f5e428aff9411b580",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
