@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48f3fa24_3aa477b4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-07-23T10:31:07Z",
+      "side": 1,
+      "message": "PTAL again! FlagsMightEnableMaglevTracing disables concurrent Maglev. So it makes more sense to enable it directly if the flag is on.",
+      "revId": "6fb02e733d5dddf6ee2c710a0f0c304be46aeadf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
