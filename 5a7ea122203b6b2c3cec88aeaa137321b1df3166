@@ -33,6 +33,52 @@
       "message": "For the record, I\u0027d like to point out that the Google V8 team does not support Drumbrake at this time. As far as we can tell, it often doesn\u0027t even compile. Please be aware that it will be up to you to fix any Drumbrake-related issues (whether it\u0027s broken compilation, missing features, exploitable security bugs, or anything else).",
       "revId": "5a7ea122203b6b2c3cec88aeaa137321b1df3166",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3d3200a_4f1b4d30",
+        "filename": "BUILD.gn",
+        "patchSetId": 5
+      },
+      "lineNbr": 618,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-07-23T12:33:32Z",
+      "side": 1,
+      "message": "I think to maintain the strength of this assertion, the parentheses must be placed differently. IIUC there are three allowed configurations as of this CL:\n\n- !jitless\n- !sparkplug \u0026\u0026 !maglev \u0026\u0026 !turbofan \u0026\u0026 !webassembly\n- !sparkplug \u0026\u0026 !maglev \u0026\u0026 turbofan \u0026\u0026 webassembly \u0026\u0026 drumbrake\n\nSo the condition should be phrased to allow exactly these and no others. (Regarding turbofan \u0026\u0026 drumbrake, see also my comment on the other file -- it\u0027d be better, and probably possible, if turbofan wasn\u0027t required there.)",
+      "range": {
+        "startLine": 618,
+        "startChar": 8,
+        "endLine": 618,
+        "endChar": 40
+      },
+      "revId": "5a7ea122203b6b2c3cec88aeaa137321b1df3166",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0dabcd1f_bddc4c79",
+        "filename": "gni/v8.gni",
+        "patchSetId": 5
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-07-23T12:33:32Z",
+      "side": 1,
+      "message": "I haven\u0027t verified this, but I suppose there are two possibilities:\n\nEither there is no actual dependency of Drumbrake on Turbofan any more (thanks to generic wrappers), and you can eliminate this dependency of the build flags.\n\nOr Wasm execution does still need Turbofan, in which case you\u0027ll have a problem when trying to run in jitless mode, and hence a rather strong reason to eliminate the dependency.",
+      "range": {
+        "startLine": 152,
+        "startChar": 6,
+        "endLine": 153,
+        "endChar": 31
+      },
+      "revId": "5a7ea122203b6b2c3cec88aeaa137321b1df3166",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
