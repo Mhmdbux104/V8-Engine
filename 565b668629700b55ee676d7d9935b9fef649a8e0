@@ -16,6 +16,131 @@
       "message": "PTAL 😊\n\nTested with local microbenchmarking so far; I\u0027ll update the existing checked-in tests to use the new approach to prototype configuration as a follow-up CL.",
       "revId": "565b668629700b55ee676d7d9935b9fef649a8e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1fc79d57_1354d7ef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-07-23T09:59:59Z",
+      "side": 1,
+      "message": "LGTM with comments.",
+      "revId": "565b668629700b55ee676d7d9935b9fef649a8e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4db64050_9927a1ab",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 454,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-07-23T09:59:59Z",
+      "side": 1,
+      "message": "`DCHECK_LE(2, cache_state-\u003estack_height());`?",
+      "revId": "565b668629700b55ee676d7d9935b9fef649a8e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9aa5d8be_dad91e65",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 511,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-07-23T09:59:59Z",
+      "side": 1,
+      "message": "nit: These can all be `const`.",
+      "range": {
+        "startLine": 507,
+        "startChar": 0,
+        "endLine": 511,
+        "endChar": 70
+      },
+      "revId": "565b668629700b55ee676d7d9935b9fef649a8e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af67dc71_fdff2f7b",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 547,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-07-23T09:59:59Z",
+      "side": 1,
+      "message": "If you write this as `length \u003e segment_length - start` then you can skip the `length \u003e segment_length` check above and the lengthy comment (`segment_length - start` obviously cannot underflow after the `start \u003e segment_length` check).",
+      "revId": "565b668629700b55ee676d7d9935b9fef649a8e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab5e707f_5413426e",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 553,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-07-23T09:59:59Z",
+      "side": 1,
+      "message": "nit: if you want to save a tiny bit of runtime you could skip all those intermediate `ok()` checks (they are expected to pass anyway). The decoder can still be used after failures, it will just always return `0`.\nYou would then just do one final `ok()` check where the `DCHECK` currently is.",
+      "revId": "565b668629700b55ee676d7d9935b9fef649a8e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3359b17f_4af44194",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 7892,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-07-23T09:59:59Z",
+      "side": 1,
+      "message": "Why is this zone-allocated? Could it just be `ElseState else_state{zone_};`?",
+      "revId": "565b668629700b55ee676d7d9935b9fef649a8e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7302893_cffbc6d8",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 7909,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-07-23T09:59:59Z",
+      "side": 1,
+      "message": "Do you still feel that this serves any purpose? I am doubtful since a while already...\nShould we at least pick a better name, like \"merges_managed_manually\"?",
+      "revId": "565b668629700b55ee676d7d9935b9fef649a8e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
