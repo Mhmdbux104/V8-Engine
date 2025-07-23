@@ -222,6 +222,31 @@ HandleScope& HandleScope::operator=(HandleScope&& other) V8_NOEXCEPT {
   return *this;
 }
 
+void HandleScope::ResetIfBig() {
+  DCHECK_NOT_NULL(isolate_);
+  HandleScopeImplementer* impl = isolate_->handle_scope_implementer();
+  size_t num_blocks = impl->blocks()->size();
+  if (V8_UNLIKELY(num_blocks == 0)) return;
+  HandleScopeData* current = isolate_->handle_scope_data();
+  size_t num_handles_in_current_block = current->next - impl->blocks()->back();
+  // Check consistency with the number returned by `NumberOfHandles()`.
+  DCHECK((num_blocks == 1 && static_cast<int>(num_handles_in_current_block) ==
+                                 NumberOfHandles(isolate_)) ||
+         (num_blocks > 1 && static_cast<int>(num_handles_in_current_block) <
+                                NumberOfHandles(isolate_)));
+  if (V8_LIKELY(num_blocks == 1 &&
+                num_handles_in_current_block <= kHandleBlockSize / 4)) {
+    return;  // Enough room for more handles.
+  }
+
+  // Throw away all handles in the current scope.
+  CloseScope(isolate_, prev_next_, prev_limit_);
+  // Reinitialize the scope.
+  prev_next_ = current->next;
+  prev_limit_ = current->limit;
+  current->level++;
+}
+
 void HandleScope::CloseScope(Isolate* isolate, Address* prev_next,
                              Address* prev_limit) {
 #ifdef DEBUG

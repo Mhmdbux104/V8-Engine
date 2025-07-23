@@ -280,6 +280,13 @@ class V8_NODISCARD HandleScope {
 
   inline HandleScope& operator=(HandleScope&& other) V8_NOEXCEPT;
 
+  // Resets this handle Scope (equivalent to `*this = HandleScope{isolate_}`) if
+  // the number of currently allocated handles exceeds 1/4 of
+  // `kHandleBlockSize`.
+  // It can be useful to call this in a potentially long-running loop to avoid
+  // accumulating many handles across iterations.
+  inline void ResetIfBig();
+
   // Counts the number of allocated handles.
   V8_EXPORT_PRIVATE static int NumberOfHandles(Isolate* isolate);
 
