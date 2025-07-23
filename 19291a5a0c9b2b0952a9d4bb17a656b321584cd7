@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "423e924c_103bbe53",
+        "filename": "test/fuzzer/wasm/fuzzer-common.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 473,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-07-23T06:20:05Z",
+      "side": 1,
+      "message": "once\n```suggestion\n  // Call the constructor exactly once (per process!). The compiler will properly\n```",
+      "range": {
+        "startLine": 473,
+        "startChar": 34,
+        "endLine": 473,
+        "endChar": 37
+      },
+      "revId": "19291a5a0c9b2b0952a9d4bb17a656b321584cd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
