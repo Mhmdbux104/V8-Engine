@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce2bc9b3_6c8cac71",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 5106,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-07-23T09:47:31Z",
+      "side": 0,
+      "message": "Samuel: I don\u0027t think performance is a concern here for the CHECK. However, I\u0027d like to remove the comment and since the fuzzer should find it a DCHECK should suffice?",
+      "range": {
+        "startLine": 5106,
+        "startChar": 8,
+        "endLine": 5106,
+        "endChar": 19
+      },
+      "revId": "be450da09fe70e47c59f06960a2307506dea1626",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
