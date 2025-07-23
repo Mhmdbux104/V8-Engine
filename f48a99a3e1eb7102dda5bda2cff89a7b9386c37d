@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "76809eec_3af7506e",
+        "filename": "test/mjsunit/compiler/deopt-inlined-smi.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-07-23T06:56:03Z",
+      "side": 1,
+      "message": "Ah but that won\u0027t work either, since there\u0027s no feedback... I guess no other way than to set the threshold to 1 or so and make sure each test calls the func a couple of times?",
+      "parentUuid": "d2e4d264_2db8b0c5",
+      "range": {
+        "startLine": 28,
+        "startChar": 16,
+        "endLine": 28,
+        "endChar": 23
+      },
+      "revId": "f48a99a3e1eb7102dda5bda2cff89a7b9386c37d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "99e28d1c_5bcd37f2",
         "filename": "test/mjsunit/compiler/fast-api-annotations.js",
         "patchSetId": 2
