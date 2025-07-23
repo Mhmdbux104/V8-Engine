@@ -730,6 +730,25 @@ IGNITION_HANDLER(SetNamedProperty, InterpreterSetNamedPropertyAssembler) {
   SetNamedProperty(Builtin::kStoreIC, NamedPropertyType::kNotOwn);
 }
 
+void MergeProtoDef(int slot_operand_index, int name_operand_index,
+                   TypeofMode typeof_mode) {
+  // CreateObjectLiteral
+  // CreateClosure(s) if any
+  // SetPropertyName
+}
+
+// LdaGlobal <name_index> <slot>
+//
+// Load the global with name in constant pool entry <name_index> into the
+// accumulator using FeedBackVector slot <slot> outside of a typeof.
+IGNITION_HANDLER(MergeProtoDef, InterpreterLoadGlobalAssembler) {
+  static const int kNameOperandIndex = 0;
+  static const int kSlotOperandIndex = 1;
+
+  MergeProtoDef(kSlotOperandIndex, kNameOperandIndex, TypeofMode::kNotInside);
+  Dispatch();
+}
+
 // DefineNamedOwnProperty <object> <name_index> <slot>
 //
 // Calls the DefineNamedOwnIC at FeedBackVector slot <slot> for <object> and
