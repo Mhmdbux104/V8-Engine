@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "36b69741_7949f5c9",
+        "filename": "test/mjsunit/maglev/array-prototype.slice.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2025-07-23T10:47:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b439b6ab_05eaf7d9",
+      "range": {
+        "startLine": 24,
+        "startChar": 14,
+        "endLine": 24,
+        "endChar": 123
+      },
+      "revId": "718cbdc1698437f07cea0737d3c93fb036cda2d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "57ebaf9b_8d3fc688",
