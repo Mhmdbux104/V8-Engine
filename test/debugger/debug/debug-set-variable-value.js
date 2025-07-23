@@ -27,7 +27,6 @@
 
 // Flags: --noalways-turbofan
 
-// Flags: --no-always-turbofan
 
 var Debug = debug.Debug;
 
