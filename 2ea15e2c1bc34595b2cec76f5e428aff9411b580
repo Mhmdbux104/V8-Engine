@@ -316,6 +316,30 @@
       },
       "revId": "2ea15e2c1bc34595b2cec76f5e428aff9411b580",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d84e55d_97a3b992",
+        "filename": "test/mjsunit/maglev/array-prototype.slice.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-07-23T06:54:59Z",
+      "side": 1,
+      "message": "You can mark these comments as \"Done\" when you\u0027ve done them, to keep the view less cluttered. (I\u0027m now resolving this one.)",
+      "parentUuid": "82165749_c90812a0",
+      "range": {
+        "startLine": 9,
+        "startChar": 8,
+        "endLine": 9,
+        "endChar": 13
+      },
+      "revId": "2ea15e2c1bc34595b2cec76f5e428aff9411b580",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
