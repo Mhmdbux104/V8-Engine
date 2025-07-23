@@ -141,6 +141,30 @@
       },
       "revId": "f65f0a6a91c36e1f12251c366df66e25b32dc147",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ca2f7a2_9c71a822",
+        "filename": "src/maglev/maglev-reducer-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 465,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-07-23T11:33:21Z",
+      "side": 1,
+      "message": "Okay, I\u0027ve added a static assert!",
+      "parentUuid": "5158f93e_8b2203a9",
+      "range": {
+        "startLine": 465,
+        "startChar": 22,
+        "endLine": 465,
+        "endChar": 40
+      },
+      "revId": "f65f0a6a91c36e1f12251c366df66e25b32dc147",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
