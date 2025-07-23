@@ -16,6 +16,46 @@
       "message": "PTAL.",
       "revId": "c82a82ffcea37e5229bc57ac2e778b473fe0c510",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0e64f7b_618c8fca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-07-23T15:17:06Z",
+      "side": 1,
+      "message": "LGTM with nit.\nAnd can we add a regression test?",
+      "revId": "c82a82ffcea37e5229bc57ac2e778b473fe0c510",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b29e5896_bb3aec9e",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1229,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-07-23T15:17:06Z",
+      "side": 1,
+      "message": "nit: These fields (and probably a few more) could be `const`.",
+      "range": {
+        "startLine": 1228,
+        "startChar": 0,
+        "endLine": 1229,
+        "endChar": 42
+      },
+      "revId": "c82a82ffcea37e5229bc57ac2e778b473fe0c510",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
