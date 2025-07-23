@@ -62,6 +62,30 @@
       },
       "revId": "718cbdc1698437f07cea0737d3c93fb036cda2d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "46c2660a_33d1f035",
+        "filename": "test/mjsunit/maglev/array-prototype.slice.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-07-23T07:24:03Z",
+      "side": 1,
+      "message": "Actually, no, victorgomes@ just pointed out IRL that this is correct, so we get the Turbolev testing as well (and we get maglev testing via the bots which pass --optimize-function-optimizes-to-maglev)",
+      "parentUuid": "57ebaf9b_8d3fc688",
+      "range": {
+        "startLine": 29,
+        "startChar": 1,
+        "endLine": 29,
+        "endChar": 27
+      },
+      "revId": "718cbdc1698437f07cea0737d3c93fb036cda2d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
