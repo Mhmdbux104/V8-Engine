@@ -20,6 +20,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "2e57b9b9_6fe9deb2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-07-23T12:36:06Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "ca7e357839b5b7d36d3752254bbc453c312185ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "13f0b5dc_721af081",
         "filename": "src/heap/memory-chunk-metadata.h",
         "patchSetId": 5
@@ -54,6 +71,30 @@
       "writtenOn": "2025-07-23T09:47:31Z",
       "side": 1,
       "message": "This DCHECK and the corresponding change in `ConvertNewToOld()` are small semantic changes. Basically, the promotion requires the flag to be set _and_ does not take care of clearing it (because the GCs slightly deviate in when they want it cleared).",
+      "range": {
+        "startLine": 407,
+        "startChar": 2,
+        "endLine": 407,
+        "endChar": 8
+      },
+      "revId": "ca7e357839b5b7d36d3752254bbc453c312185ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de0fd681_98f46bb4",
+        "filename": "src/heap/new-spaces.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-07-23T12:36:06Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "6a6d2308_efd43c5b",
       "range": {
         "startLine": 407,
         "startChar": 2,
