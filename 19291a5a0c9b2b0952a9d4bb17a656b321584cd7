@@ -22,6 +22,46 @@
       },
       "revId": "19291a5a0c9b2b0952a9d4bb17a656b321584cd7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac6c142c_460bf9a1",
+        "filename": "test/unittests/wasm/module-generation-fuzztest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-07-23T06:29:16Z",
+      "side": 1,
+      "message": "Btw, is there a dependency path to V8\u0027s internal headers target in GN?",
+      "range": {
+        "startLine": 5,
+        "startChar": 9,
+        "endLine": 5,
+        "endChar": 54
+      },
+      "revId": "19291a5a0c9b2b0952a9d4bb17a656b321584cd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33d5608a_b5da0054",
+        "filename": "test/unittests/wasm/module-generation-fuzztest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-07-23T06:29:16Z",
+      "side": 1,
+      "message": "Looks like https://source.chromium.org/chromium/chromium/src/+/main:v8/BUILD.gn;l\u003d814?q\u003dwasm_fuzzer_common%20file:.gn switches this usage off in official builds.\n\nIt\u0027s debatable that we build unit tests at all on this official build bot. IMO, we could switch them all off in behind the official build flag. Otherwise, probably this file needs to be guarded by that flag.",
+      "revId": "19291a5a0c9b2b0952a9d4bb17a656b321584cd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
