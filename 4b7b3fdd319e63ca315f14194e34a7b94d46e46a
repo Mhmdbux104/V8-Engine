@@ -16,6 +16,24 @@
       "message": "ptal at this sketchy CL... i... *think* it\u0027s correct, wdyt?",
       "revId": "4b7b3fdd319e63ca315f14194e34a7b94d46e46a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83a9e58f_30cc78cf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-07-23T09:54:08Z",
+      "side": 1,
+      "message": "As discussed offline, I think we should propagate the Int32 to CheckTypedArrayBounds and do the unsigned check there.",
+      "parentUuid": "83eb08a8_394ce269",
+      "revId": "4b7b3fdd319e63ca315f14194e34a7b94d46e46a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
