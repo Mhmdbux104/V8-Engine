@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26a7fcfc_65359ed1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-07-24T09:46:52Z",
+      "side": 1,
+      "message": "PTAL",
+      "revId": "e07c72b7627ebac779d5290798916ee820dc5877",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af010010_fe68447c",
+        "filename": "src/regexp/regexp-bytecodes.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-07-24T09:46:52Z",
+      "side": 1,
+      "message": "Changes to BYTECODE_ITERATOR are only re-orderings (and changing IDs) for backwards-compatibility. The new list introduces some structure so I had to change the old codes.",
+      "range": {
+        "startLine": 273,
+        "startChar": 1,
+        "endLine": 273,
+        "endChar": 80
+      },
+      "revId": "e07c72b7627ebac779d5290798916ee820dc5877",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
