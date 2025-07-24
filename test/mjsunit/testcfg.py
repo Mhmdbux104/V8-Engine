@@ -28,9 +28,9 @@
 from collections import OrderedDict
 import itertools
 import os
+from pathlib import Path
 import re
 
-from testrunner.local import statusfile
 from testrunner.local import testsuite
 from testrunner.objects import testcase
 from testrunner.outproc import base as outproc
@@ -124,7 +124,10 @@ class TestCase(testcase.D8TestCase):
     return env
 
   def _get_source_flags(self):
-    return self._source_flags
+    flags = self._source_flags
+    if self.path_js.is_relative_to(Path('sandbox')):
+      flags += ['--sandbox-testing']
+    return flags
 
   def _get_files_params(self):
     files = []

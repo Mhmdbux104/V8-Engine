@@ -2,7 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-// Flags: --sandbox-testing --expose-gc
+// Flags: --expose-gc
 
 function workerFunc() {
   let memory = new DataView(new Sandbox.MemoryView(0, 0x100000000));

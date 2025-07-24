@@ -2,8 +2,6 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-// Flags: --sandbox-testing
-
 // Prepare corruption utilities.
 const kHeapObjectTag = 1;
 const kJSArrayBufferBackingStoreOffset = 0x24;

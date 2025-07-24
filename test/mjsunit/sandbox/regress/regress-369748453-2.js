@@ -1,8 +1,8 @@
 // Copyright 2024 the V8 project authors. All rights reserved.
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
-//
-// Flags: --expose-gc --expose-externalize-string --sandbox-testing
+
+// Flags: --expose-gc --expose-externalize-string
 
 const kConsStringType =
   Sandbox.getInstanceTypeIdFor("CONS_ONE_BYTE_STRING_TYPE");

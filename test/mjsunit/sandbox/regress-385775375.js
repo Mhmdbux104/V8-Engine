@@ -2,8 +2,6 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-// Flags: --sandbox-testing
-
 let sbx_memory = new DataView(new Sandbox.MemoryView(0, 0x100000000));
 let len = 0x20000;
 let ar = new Int32Array(

@@ -2,10 +2,6 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-// Flags: --sandbox-testing
-
-if (!Sandbox) throw new Error("not in sandbox testing mode");
-
 function optimize(func) {
     for (let i = 0; i < 10000; i++) {
         //Prevent the callsite from being optimized, otherwise inlining / OSR will mess things up
