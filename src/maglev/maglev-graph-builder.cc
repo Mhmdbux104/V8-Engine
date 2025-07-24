@@ -7493,6 +7493,45 @@ ReduceResult MaglevGraphBuilder::VisitSetNamedProperty() {
   return build_generic_access();
 }
 
+ReduceResult MaglevGraphBuilder::VisitMergeProtoDef() {
+  // VisitMergeProtoDef <name_index> <slot>
+  UNREACHABLE();
+  // return ReduceResult::Done();
+
+  // compiler::NameRef name = GetRefOperand<Name>(0);
+  // FeedbackSlot slot = GetSlotOperand(1);
+  // compiler::FeedbackSource feedback_source{feedback(), slot};
+
+  // const compiler::ProcessedFeedback& processed_feedback =
+  //     broker()->GetFeedbackForPropertyAccess(
+  //         feedback_source, compiler::AccessMode::kStore, name);
+
+  // auto build_generic_access = [this, &name, &feedback_source]() {
+  //   ValueNode* context = GetContext();
+  //   ValueNode* value = GetAccumulator();
+  //   AddNewNode<VisitMergeProtoDef>({context, value}, name, feedback_source);
+  //   return ReduceResult::Done();
+  // };
+
+  // switch (processed_feedback.kind()) {
+  //   case compiler::ProcessedFeedback::kInsufficient:
+  //     return EmitUnconditionalDeopt(
+  //         DeoptimizeReason::kInsufficientTypeFeedbackForGenericNamedAccess);
+
+  //   case compiler::ProcessedFeedback::kNamedAccess:
+  //     RETURN_IF_DONE(TryBuildNamedAccess(
+  //         object, object, processed_feedback.AsNamedAccess(),
+  //         feedback_source, compiler::AccessMode::kStore,
+  //         build_generic_access));
+  //     break;
+  //   default:
+  //     break;
+  // }
+
+  // // Create a generic store in the fallthrough.
+  // return build_generic_access();
+}
+
 ReduceResult MaglevGraphBuilder::VisitDefineNamedOwnProperty() {
   // DefineNamedOwnProperty <object> <name_index> <slot>
   ValueNode* object = LoadRegister(0);

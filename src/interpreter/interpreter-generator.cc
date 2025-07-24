@@ -2717,6 +2717,41 @@ IGNITION_HANDLER(CreateEmptyObjectLiteral, InterpreterAssembler) {
   Dispatch();
 }
 
+// MergeProtoDef <name_index> <slot>
+//
+// Merges the boilerpateObject at <name_index> into the prototype of the object
+// currently in accumulator
+IGNITION_HANDLER(MergeProtoDef, InterpreterLoadGlobalAssembler) {
+  TNode<Object> object = GetAccumulator();
+  TNode<HeapObject> maybe_vector = LoadFeedbackVector();
+  TNode<Context> context = GetContext();
+  TNode<TaggedIndex> slot = BytecodeOperandIdxTaggedIndex(1);
+
+  TNode<ObjectBoilerplateDescription> proto_boilerplate_description =
+      CAST(LoadConstantPoolEntryAtOperandIndex(0));
+  (void)object;
+  (void)proto_boilerplate_description;
+  (void)maybe_vector;
+  (void)context;
+  (void)slot;
+  // TNode<Object> result =
+  //     CallBuiltin(Builtin::kMergeProtoDef, context, object,
+  //                 proto_boilerplate_description, slot, maybe_vector);
+  // ??? SetAccumulator(result);
+
+  // TNode<Object> result = CallBuiltin( Builtin::kStoreIC, context, object,
+  // name, value,
+  //                                     slot, maybe_vector);
+
+  //   // Get Object Literal
+  //   TNode<JSObject> result = CAST(CallBuiltin(
+  //         Builtin::kCreateObjectFromSlowBoilerplate, context,
+  //         feedback_vector, slot, object_boilerplate_description, flags));
+  //     SetAccumulator(result);
+
+  Dispatch();
+}
+
 // CloneObject <source_idx> <flags> <feedback_slot>
 //
 // Allocates a new JSObject with each enumerable own property copied from
