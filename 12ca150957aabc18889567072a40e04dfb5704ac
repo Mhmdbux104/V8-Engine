@@ -46,6 +46,30 @@
       },
       "revId": "12ca150957aabc18889567072a40e04dfb5704ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a56937a7_3d75f430",
+        "filename": "src/heap/scavenger.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 662,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-07-24T12:07:32Z",
+      "side": 1,
+      "message": "Yeah, that duplication is not great. I moved now the clearing of both flags into the method and re-set the flag in mark compact with a comment why we set the flag twice.",
+      "parentUuid": "0fb83d67_e0cbf289",
+      "range": {
+        "startLine": 662,
+        "startChar": 6,
+        "endLine": 662,
+        "endChar": 18
+      },
+      "revId": "12ca150957aabc18889567072a40e04dfb5704ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
