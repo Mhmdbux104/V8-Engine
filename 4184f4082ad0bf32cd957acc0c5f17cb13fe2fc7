@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57f66132_a769afff",
+        "filename": "test/mjsunit/sandbox/memory-corruption-api.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2025-07-24T13:32:15Z",
+      "side": 0,
+      "message": "At least this test shouldn\u0027t run with --sandbox-testing but just with --expose-memory-corruption-api since we don\u0027t want to swallow any crashes generated here (so don\u0027t want the crash filter)",
+      "revId": "4184f4082ad0bf32cd957acc0c5f17cb13fe2fc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
