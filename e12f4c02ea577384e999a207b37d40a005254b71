@@ -63,6 +63,30 @@
       },
       "revId": "e12f4c02ea577384e999a207b37d40a005254b71",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c1adf7d_0b1561aa",
+        "filename": "src/handles/handles-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-07-24T08:45:45Z",
+      "side": 1,
+      "message": "Loads are the most expensive single thing a CPU can do, so I wouldn\u0027t dismiss them. I guess this is unlikely to show up in our larger benchmarks since they anyway avoid going into C++, maybe a microbenchmark of something that uses FOR_WITH_HANDLE_SCOPE?",
+      "parentUuid": "77581474_4cd34a9e",
+      "range": {
+        "startLine": 227,
+        "startChar": 0,
+        "endLine": 230,
+        "endChar": 59
+      },
+      "revId": "e12f4c02ea577384e999a207b37d40a005254b71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
