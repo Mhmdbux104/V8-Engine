@@ -157,7 +157,7 @@ class JSBinopReduction final {
   // minimum length.
   bool ShouldCreateConsString() {
     DCHECK_EQ(IrOpcode::kJSAdd, node_->opcode());
-    DCHECK(OneInputIs(Type::String()));
+    DCHECK(OneInputIs(Type::StringOrStringWrapper()));
     if (node_->InputAt(1)->opcode() == IrOpcode::kNewConsString) {
       // If the right hand side is a ConsString, then we can create a
       // ConsString. This doesn't work with the left hand side, since the right
@@ -166,7 +166,7 @@ class JSBinopReduction final {
       // that here.
       return true;
     }
-    if (BothInputsAre(Type::String()) ||
+    if (BothInputsAre(Type::StringOrStringWrapper()) ||
         GetBinaryOperationHint(node_) == BinaryOperationHint::kString) {
       HeapObjectBinopMatcher m(node_);
       JSHeapBroker* broker = lowering_->broker();
@@ -807,9 +807,11 @@ Reduction JSTypedLowering::ReduceJSAdd(Node* node) {
     // If the right hand side is a string wrapper, unwrap it.
     Node* right_string = UnwrapStringWrapper(r.right(), &effect, &control);
 
+    printf("can ccreate cons? %d\n", r.ShouldCreateConsString());
     // Generate the string addition.
     return GenerateStringAddition(node, left_string, right_string, context,
-                                  frame_state, &effect, &control, false);
+                                  frame_state, &effect, &control,
+                                  r.ShouldCreateConsString());
   }
 
   // We never get here when we had String feedback.
