@@ -419,7 +419,7 @@ class V8_EXPORT_PRIVATE BytecodeArrayBuilder final {
   BytecodeArrayBuilder& CompareUndetectable();
   BytecodeArrayBuilder& CompareUndefined();
   BytecodeArrayBuilder& CompareNull();
-  BytecodeArrayBuilder& CompareNil(Token::Value op, NilValue nil);
+  BytecodeArrayBuilder& CompareNil(Token::Value op, NilValue nil_value);
   BytecodeArrayBuilder& CompareTypeOf(
       TestTypeOfFlags::LiteralFlag literal_flag);
 
@@ -458,9 +458,9 @@ class V8_EXPORT_PRIVATE BytecodeArrayBuilder final {
   BytecodeArrayBuilder& JumpIfUndefinedOrNull(BytecodeLabel* label);
   BytecodeArrayBuilder& JumpIfNotUndefined(BytecodeLabel* label);
   BytecodeArrayBuilder& JumpIfNil(BytecodeLabel* label, Token::Value op,
-                                  NilValue nil);
+                                  NilValue nil_value);
   BytecodeArrayBuilder& JumpIfNotNil(BytecodeLabel* label, Token::Value op,
-                                     NilValue nil);
+                                     NilValue nil_value);
   BytecodeArrayBuilder& JumpIfForInDone(BytecodeLabel* label, Register index,
                                         Register cache_length);
 

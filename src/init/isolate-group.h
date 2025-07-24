@@ -125,7 +125,7 @@ class PABackedSandboxedArrayBufferAllocator
   void* AllocateInternal(size_t length);
 
   std::optional<partition_alloc::PartitionAllocator> partition_;
-  base::OnceType partition_init_ = V8_ONCE_INIT;
+  bool is_initialized_ = false;
 };
 #endif  // !defined(V8_USE_PA_BACKED_SANDBOX_FOR_ARRAY_BUFFER_ALLOCATOR)
 #endif  // V8_ENABLE_SANDBOX
