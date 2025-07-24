@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbe7add9_b26d0678",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-07-24T12:00:06Z",
+      "side": 1,
+      "message": "only new list, right?",
+      "range": {
+        "startLine": 17,
+        "startChar": 28,
+        "endLine": 17,
+        "endChar": 41
+      },
+      "revId": "e07c72b7627ebac779d5290798916ee820dc5877",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "26a7fcfc_65359ed1",
@@ -20,6 +43,324 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e5bdd0f6_60b1dd08",
+        "filename": "src/regexp/regexp-bytecodes-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-07-24T12:00:06Z",
+      "side": 1,
+      "message": "Please either comment that this weirdness is for BitTable, or split that one into a separate macro list. Since min/max doesn\u0027t make sense there, maybe just use 0 for both?",
+      "revId": "e07c72b7627ebac779d5290798916ee820dc5877",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e42cf32_cc0179e5",
+        "filename": "src/regexp/regexp-bytecodes-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-07-24T12:00:06Z",
+      "side": 1,
+      "message": "Please define a constant for 4. And maybe comment that this ensures operands are aligned (except short ops, when they don\u0027t cross alignment boundaries).",
+      "revId": "e07c72b7627ebac779d5290798916ee820dc5877",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03f386c8_4e83ee63",
+        "filename": "src/regexp/regexp-bytecodes-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-07-24T12:00:06Z",
+      "side": 1,
+      "message": "An ascii art example please.",
+      "revId": "e07c72b7627ebac779d5290798916ee820dc5877",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90b0375c_09cffd62",
+        "filename": "src/regexp/regexp-bytecodes-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-07-24T12:00:06Z",
+      "side": 1,
+      "message": "Is the second condition needed? Otherwise RoundDown would be a no-op, no?\n\nThe differences between here and above for size calc are a bit subtle, please comment. I particular, above would allow packing 1-2-1 into 4 bytes, but the condition here would not.",
+      "range": {
+        "startLine": 67,
+        "startChar": 36,
+        "endLine": 67,
+        "endChar": 57
+      },
+      "revId": "e07c72b7627ebac779d5290798916ee820dc5877",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d49a8b51_fd42d108",
+        "filename": "src/regexp/regexp-bytecodes-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-07-24T12:00:06Z",
+      "side": 1,
+      "message": "sizeof(RegExpBytecode)",
+      "range": {
+        "startLine": 77,
+        "startChar": 11,
+        "endLine": 77,
+        "endChar": 12
+      },
+      "revId": "e07c72b7627ebac779d5290798916ee820dc5877",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "160c14ca_05c56b26",
+        "filename": "src/regexp/regexp-bytecodes-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-07-24T12:00:06Z",
+      "side": 1,
+      "message": "You\u0027re starting to lose me here, comments please.",
+      "revId": "e07c72b7627ebac779d5290798916ee820dc5877",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a12dab35_b2ea4662",
+        "filename": "src/regexp/regexp-bytecodes-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-07-24T12:00:06Z",
+      "side": 1,
+      "message": "Shall we static_assert that the first offset is either 4 or 1?",
+      "revId": "e07c72b7627ebac779d5290798916ee820dc5877",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf60e079_220232d6",
+        "filename": "src/regexp/regexp-bytecodes-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-07-24T12:00:06Z",
+      "side": 1,
+      "message": "The naming RegExpBytecodeOperandTraits vs RegExpOperandTypeTraits is confusing. Isn\u0027t this one more a BytecodeTraits since it really describes the full bytecode layout?",
+      "revId": "e07c72b7627ebac779d5290798916ee820dc5877",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf830e45_1c74870c",
+        "filename": "src/regexp/regexp-bytecodes-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-07-24T12:00:06Z",
+      "side": 1,
+      "message": "Suggestion: consider spelling out operand since \u0027op\u0027 is a bit overloaded with \u0027operator\u0027 and \u0027operation\u0027. Same below.",
+      "revId": "e07c72b7627ebac779d5290798916ee820dc5877",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cdd26754_cdbe0faa",
+        "filename": "src/regexp/regexp-bytecodes-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-07-24T12:00:06Z",
+      "side": 1,
+      "message": "nit: no need for detail:: here",
+      "revId": "e07c72b7627ebac779d5290798916ee820dc5877",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5191693a_59acb46c",
+        "filename": "src/regexp/regexp-bytecodes-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-07-24T12:00:06Z",
+      "side": 1,
+      "message": "nit: maybe \u0027pc\u0027 or so? It\u0027s a bit unexpected that an inner pointer into the array is called just \u0027array\u0027.",
+      "revId": "e07c72b7627ebac779d5290798916ee820dc5877",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "098122cd_e880d305",
+        "filename": "src/regexp/regexp-bytecodes-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-07-24T12:00:06Z",
+      "side": 1,
+      "message": "Could you make the ctype `const uint8_t`?",
+      "revId": "e07c72b7627ebac779d5290798916ee820dc5877",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1aba5122_dcd667fd",
+        "filename": "src/regexp/regexp-bytecodes-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-07-24T12:00:06Z",
+      "side": 1,
+      "message": "Wrt code size it\u0027s better to create a metadata table and have these methods lookup there instead. See builtins.cc. Not super urgent but it does make a real difference.",
+      "revId": "e07c72b7627ebac779d5290798916ee820dc5877",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb2ef63a_52b27f23",
+        "filename": "src/regexp/regexp-bytecodes.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-07-24T12:00:06Z",
+      "side": 1,
+      "message": "nit: BYTECODE_OPERAND_TYPE_LIST",
+      "revId": "e07c72b7627ebac779d5290798916ee820dc5877",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "002710d5_40ab4a9e",
+        "filename": "src/regexp/regexp-bytecodes.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-07-24T12:00:06Z",
+      "side": 1,
+      "message": "This last one could use some explanation regarding the size/ctype.",
+      "revId": "e07c72b7627ebac779d5290798916ee820dc5877",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59fad42e_53a19b43",
+        "filename": "src/regexp/regexp-bytecodes.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-07-24T12:00:06Z",
+      "side": 1,
+      "message": "Hmm.. these names are getting a bit long. Wdyt about putting all this in a `v8::internal::regexp::interpreter` namespace and scrapping the `RegExpBytecode` prefix here and elsewhere?",
+      "revId": "e07c72b7627ebac779d5290798916ee820dc5877",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a28c8fb_261f56f1",
+        "filename": "src/regexp/regexp-bytecodes.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-07-24T12:00:06Z",
+      "side": 1,
+      "message": "It\u0027s shorter but looks messy. For a readable list we could perhaps have callers prepend OperandType:: (so the list would only contain \"kRegister, kLabel\"). Or, just use `OpType` as a shortened version instead.",
+      "revId": "e07c72b7627ebac779d5290798916ee820dc5877",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64069a17_c2468c37",
+        "filename": "src/regexp/regexp-bytecodes.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-07-24T12:00:06Z",
+      "side": 1,
+      "message": "nit: just BYTECODE_LIST?",
+      "revId": "e07c72b7627ebac779d5290798916ee820dc5877",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "af010010_fe68447c",
         "filename": "src/regexp/regexp-bytecodes.h",
         "patchSetId": 1
@@ -31,6 +372,30 @@
       "writtenOn": "2025-07-24T09:46:52Z",
       "side": 1,
       "message": "Changes to BYTECODE_ITERATOR are only re-orderings (and changing IDs) for backwards-compatibility. The new list introduces some structure so I had to change the old codes.",
+      "range": {
+        "startLine": 273,
+        "startChar": 1,
+        "endLine": 273,
+        "endChar": 80
+      },
+      "revId": "e07c72b7627ebac779d5290798916ee820dc5877",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2eeb9264_f9262eb3",
+        "filename": "src/regexp/regexp-bytecodes.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-07-24T12:00:06Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "af010010_fe68447c",
       "range": {
         "startLine": 273,
         "startChar": 1,
