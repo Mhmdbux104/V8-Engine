@@ -152,6 +152,30 @@
       },
       "revId": "e12f4c02ea577384e999a207b37d40a005254b71",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eeb3d41c_0d7e7021",
+        "filename": "src/handles/handles-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-07-24T13:56:37Z",
+      "side": 1,
+      "message": "As it turns out that resetting a HandleScope is just a matter of setting a single pointer (and checking if whole blocks need to be deallocated), I uploaded a simplified version which just always resets. I guess that for the vast majority of loops this is going to be good enough. For super short loops we could still decide to only call `Reset()` every `N` calls.\n\nCan you measure this version as well?",
+      "parentUuid": "3fd3c682_55a9efc2",
+      "range": {
+        "startLine": 227,
+        "startChar": 0,
+        "endLine": 230,
+        "endChar": 59
+      },
+      "revId": "e12f4c02ea577384e999a207b37d40a005254b71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
