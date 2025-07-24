@@ -617,15 +617,15 @@ BytecodeArrayBuilder& BytecodeArrayBuilder::CompareNull() {
 }
 
 BytecodeArrayBuilder& BytecodeArrayBuilder::CompareNil(Token::Value op,
-                                                       NilValue nil) {
+                                                       NilValue nil_value) {
   if (op == Token::kEq) {
     return CompareUndetectable();
   } else {
     DCHECK_EQ(Token::kEqStrict, op);
-    if (nil == kUndefinedValue) {
+    if (nil_value == kUndefinedValue) {
       return CompareUndefined();
     } else {
-      DCHECK_EQ(kNullValue, nil);
+      DCHECK_EQ(kNullValue, nil_value);
       return CompareNull();
     }
   }
@@ -1328,17 +1328,17 @@ BytecodeArrayBuilder& BytecodeArrayBuilder::JumpIfNotUndefined(
 
 BytecodeArrayBuilder& BytecodeArrayBuilder::JumpIfNil(BytecodeLabel* label,
                                                       Token::Value op,
-                                                      NilValue nil) {
+                                                      NilValue nil_value) {
   if (op == Token::kEq) {
     // TODO(rmcilroy): Implement JumpIfUndetectable.
     return CompareUndetectable().JumpIfTrue(ToBooleanMode::kAlreadyBoolean,
                                             label);
   } else {
     DCHECK_EQ(Token::kEqStrict, op);
-    if (nil == kUndefinedValue) {
+    if (nil_value == kUndefinedValue) {
       return JumpIfUndefined(label);
     } else {
-      DCHECK_EQ(kNullValue, nil);
+      DCHECK_EQ(kNullValue, nil_value);
       return JumpIfNull(label);
     }
   }
@@ -1346,17 +1346,17 @@ BytecodeArrayBuilder& BytecodeArrayBuilder::JumpIfNil(BytecodeLabel* label,
 
 BytecodeArrayBuilder& BytecodeArrayBuilder::JumpIfNotNil(BytecodeLabel* label,
                                                          Token::Value op,
-                                                         NilValue nil) {
+                                                         NilValue nil_value) {
   if (op == Token::kEq) {
     // TODO(rmcilroy): Implement JumpIfUndetectable.
     return CompareUndetectable().JumpIfFalse(ToBooleanMode::kAlreadyBoolean,
                                              label);
   } else {
     DCHECK_EQ(Token::kEqStrict, op);
-    if (nil == kUndefinedValue) {
+    if (nil_value == kUndefinedValue) {
       return JumpIfNotUndefined(label);
     } else {
-      DCHECK_EQ(kNullValue, nil);
+      DCHECK_EQ(kNullValue, nil_value);
       return JumpIfNotNull(label);
     }
   }
