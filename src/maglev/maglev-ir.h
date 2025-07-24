@@ -702,6 +702,14 @@ enum class ValueRepresentation : uint8_t {
   kNone,
 };
 
+inline constexpr bool IsInt64Representable(double value) {
+  constexpr double min =
+      static_cast<double>(std::numeric_limits<int64_t>::min());
+  constexpr double max =
+      static_cast<double>(std::numeric_limits<int64_t>::max());
+  return value >= min && value <= max;
+}
+
 inline constexpr bool IsSafeInteger(int64_t value) {
   return value >= kMinSafeInteger && value <= kMaxSafeInteger;
 }
@@ -1159,6 +1167,7 @@ struct RangeType {
         op(static_cast<double>(left.max()), static_cast<double>(right.max()));
     double min = *std::min_element(std::begin(results), std::end(results));
     double max = *std::max_element(std::begin(results), std::end(results));
+    if (!IsInt64Representable(min) || !IsInt64Representable(max)) return {};
     return RangeType(static_cast<int64_t>(min), static_cast<int64_t>(max));
   }
 
