@@ -199,6 +199,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "49c4612e_ba5df1b0",
+        "filename": "src/wasm/fuzzing/random-module-generation.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3207,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-07-24T12:45:17Z",
+      "side": 1,
+      "message": "It\u0027s not ideal, but we don\u0027t have a solution for that currently. So for now the code is fine IMO.",
+      "parentUuid": "428da602_5debad18",
+      "revId": "3437aa98e592278f4c5b8891e15a225ac5d719d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "927fd1ee_2ecd7315",
