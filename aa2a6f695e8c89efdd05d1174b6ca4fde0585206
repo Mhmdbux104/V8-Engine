@@ -63,6 +63,30 @@
       },
       "revId": "aa2a6f695e8c89efdd05d1174b6ca4fde0585206",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f751e65_6d28a1ce",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 2494,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-07-24T12:59:51Z",
+      "side": 1,
+      "message": "It implies it only when you start the GC. This snippet is from the end of the GC. During incremental marking, either the state could have changed, or the 7s deadline for loading could have passed.",
+      "parentUuid": "99bf8ac1_4748f71e",
+      "range": {
+        "startLine": 2494,
+        "startChar": 7,
+        "endLine": 2494,
+        "endChar": 33
+      },
+      "revId": "aa2a6f695e8c89efdd05d1174b6ca4fde0585206",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
