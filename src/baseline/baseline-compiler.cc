@@ -1010,6 +1010,8 @@ void BaselineCompiler::VisitStaModuleVariable() {
   __ StaModuleVariable(scratch, value, cell_index, depth);
 }
 
+void BaselineCompiler::VisitMergeProtoDef() { UNREACHABLE(); }
+
 void BaselineCompiler::VisitSetNamedProperty() {
   // StoreIC is currently a base class for multiple property store operations
   // and contains mixed logic for named and keyed, set and define operations,

@@ -1645,6 +1645,22 @@ TF_BUILTIN(ArrayConstructor, ArrayBuiltinsAssembler) {
                   argc, no_gc_site);
 }
 
+// void AccessorAssembler::GenerateStoreGlobalIC() {
+//   using Descriptor = StoreGlobalWithVectorDescriptor;
+
+//   auto name = Parameter<Object>(Descriptor::kName);
+//   auto value = Parameter<Object>(Descriptor::kValue);
+//   auto slot = Parameter<TaggedIndex>(Descriptor::kSlot);
+//   auto flags = std::nullopt;
+//   auto vector = Parameter<HeapObject>(Descriptor::kVector);
+//   auto context = Parameter<Context>(Descriptor::kContext);
+
+//   StoreICParameters p(context, std::nullopt, name, value, flags, slot,
+//   vector,
+//                       StoreICMode::kDefault);
+//   StoreGlobalIC(&p);
+// }
+
 void ArrayBuiltinsAssembler::TailCallArrayConstructorStub(
     const Callable& callable, TNode<Context> context, TNode<JSFunction> target,
     TNode<HeapObject> allocation_site_or_undefined, TNode<Int32T> argc) {
