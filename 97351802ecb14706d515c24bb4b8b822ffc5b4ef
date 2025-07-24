@@ -46,6 +46,30 @@
       },
       "revId": "97351802ecb14706d515c24bb4b8b822ffc5b4ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b844055_7d4a192e",
+        "filename": "src/handles/handles-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-07-24T16:19:14Z",
+      "side": 1,
+      "message": "\u003e Is that assumption justified?\n\nThe assumption that there was a good reason for not doing this before is justified in a Chesterton\u0027s fence way -- it\u0027s how it currently is, and there\u0027s presumably a reason for the way it currently is. If you want to change how it is, then you need to figure out why it was how it is. It could be that the original assumption that this is necessary was wrong, it could be that changes/optimizations of HandleScope have made it no longer needed, it could be that it is actually needed and the particular microbenchmark measuring this is not sufficient to detect that necessity.\n\n\u003e Destructing and constructing a `HandleScope` is significantly more expensive, now that `Reset()` is so cheap.\n\nNow I\u0027ll flip the question on you -- is this assumption justified? It\u0027s definitely more expensive, but significantly? How significantly compared to the cheapness of Reset? I tried a few variants in godbolt and I can\u0027t say I can call HandleScope creation+destruction _significantly_ more expensive than Reset, nor Reset cheap compared to an inner loop (https://godbolt.org/z/rqrnKc5je).",
+      "parentUuid": "27329d49_24552193",
+      "range": {
+        "startLine": 225,
+        "startChar": 0,
+        "endLine": 225,
+        "endChar": 27
+      },
+      "revId": "97351802ecb14706d515c24bb4b8b822ffc5b4ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
