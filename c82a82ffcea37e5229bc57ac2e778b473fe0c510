@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1657c5b_0b6845a6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-07-24T14:31:26Z",
+      "side": 1,
+      "message": "As discussed offline: the actual sandbox escape is so brittle (depends on the memory layout encountered by OOB accesses) that it probably doesn\u0027t have much long-term value. Triggering a DCHECK is easy, but not very meaningful after intentional in-sandbox corruption. So I\u0027ll go without checking in a regression test for now.",
+      "parentUuid": "c0e64f7b_618c8fca",
+      "revId": "c82a82ffcea37e5229bc57ac2e778b473fe0c510",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b29e5896_bb3aec9e",
@@ -48,6 +66,30 @@
       "writtenOn": "2025-07-23T15:17:06Z",
       "side": 1,
       "message": "nit: These fields (and probably a few more) could be `const`.",
+      "range": {
+        "startLine": 1228,
+        "startChar": 0,
+        "endLine": 1229,
+        "endChar": 42
+      },
+      "revId": "c82a82ffcea37e5229bc57ac2e778b473fe0c510",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee6dc9b6_d1e04c75",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1229,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-07-24T14:31:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b29e5896_bb3aec9e",
       "range": {
         "startLine": 1228,
         "startChar": 0,
