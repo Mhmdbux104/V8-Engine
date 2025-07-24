@@ -579,6 +579,17 @@ RUNTIME_FUNCTION(Runtime_CreateObjectLiteral) {
                    isolate, maybe_vector, literals_index, description, flags));
 }
 
+RUNTIME_FUNCTION(Runtime_MergeProtoDef) {
+  HandleScope scope(isolate);
+  DCHECK_EQ(2, args.length());
+  DirectHandle<Object> value = args.at(0);  // acc JS Object
+  Handle<ObjectBoilerplateDescription> description =
+      args.at<ObjectBoilerplateDescription>(1);
+
+  (void)description;
+  return *value;
+}
+
 RUNTIME_FUNCTION(Runtime_CreateArrayLiteral) {
   HandleScope scope(isolate);
   DCHECK_EQ(4, args.length());
