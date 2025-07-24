@@ -22,6 +22,30 @@
       },
       "revId": "773e2678779d56d61d59c07d860af5bd710db299",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "882f760e_3727f5a2",
+        "filename": "test/mjsunit/maglev/regress-432850005.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-07-24T09:55:11Z",
+      "side": 1,
+      "message": "I need a larger inline budget to trigger the bug. Updating the max flag instead.",
+      "parentUuid": "125525f5_a819a4b8",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 30
+      },
+      "revId": "773e2678779d56d61d59c07d860af5bd710db299",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
