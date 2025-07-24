@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28f2e732_7a90aba5",
+        "filename": "src/heap/scavenger.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 662,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-07-24T11:14:54Z",
+      "side": 1,
+      "message": "I realize this is not great. Basically moving a quarantined page (below) will clear the flags while promoting a page will not. Will think about how to make this a bit nicer.\n\n(This is a consequence of reusing the will_be_promoted() flag that has slightly differrent lifetimes in young and full GC)",
+      "range": {
+        "startLine": 662,
+        "startChar": 6,
+        "endLine": 662,
+        "endChar": 18
+      },
+      "revId": "12ca150957aabc18889567072a40e04dfb5704ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
