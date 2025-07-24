@@ -46,11 +46,6 @@
   /* V8 side owner: jkummerow */                                               \
   V(custom_descriptors, "custom descriptors", false)                           \
                                                                                \
-  /* Shared-Everything Threads proposal. */                                    \
-  /* https://github.com/WebAssembly/shared-everything-threads */               \
-  /* V8 side owner: manoskouk */                                               \
-  V(shared, "shared-everything threads", false)                                \
-                                                                               \
   /* FP16 proposal. */                                                         \
   /* https://github.com/WebAssembly/half-precision */                          \
   /* V8 side owner: irezvov */                                                 \
@@ -74,7 +69,13 @@
   /* Compilation hints */                                                      \
   /* https://github.com/WebAssembly/compilation-hints */                       \
   /* V8 side owner: ecmziegler, manoskouk */                                   \
-  V(compilation_hints, "compilation hints", false)
+  V(compilation_hints, "compilation hints", false)                             \
+                                                                               \
+  /* Shared-Everything Threads proposal. */                                    \
+  /* https://github.com/WebAssembly/shared-everything-threads */               \
+  /* V8 side owner: manoskouk */                                               \
+  /* Only the array and struct instructions are currently implemented */       \
+  V(shared, "shared-everything threads", false)
 
 // #############################################################################
 // Pre-staged features (disabled by default, but enabled via

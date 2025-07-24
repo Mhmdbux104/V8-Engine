@@ -12,6 +12,20 @@
 #include "include/v8-local-handle.h"
 #include "include/v8-persistent-handle.h"
 
+#if V8_OS_DARWIN
+#define LLVM_FUZZER_INITIALIZE_SYMBOL_USED \
+  __attribute__((used)) __attribute__((visibility("default")))
+#else
+#define LLVM_FUZZER_INITIALIZE_SYMBOL_USED
+#endif
+
+#define LLVM_FUZZER_INITIALIZE                                                 \
+  /* Explicitly specify some attributes to avoid issues with the linker dead-  \
+   stripping the following function on macOS, as it is not called directly     \
+   by fuzz target. LibFuzzer runtime uses dlsym() to resolve that function. */ \
+  LLVM_FUZZER_INITIALIZE_SYMBOL_USED                                           \
+  extern "C" int LLVMFuzzerInitialize
+
 namespace v8 {
 class Context;
 class Isolate;
