@@ -487,7 +487,7 @@ TNode<String> StringBuiltinsAssembler::StringAdd(
   CSA_DCHECK(this, IsZeroOrContext(context));
 
   TVARIABLE(String, result);
-  Label check_right(this), runtime(this, Label::kDeferred), cons(this),
+  Label check_right(this), throw_in_runtime(this, Label::kDeferred), cons(this),
       done(this, &result);
 
   TNode<Uint32T> left_length = LoadStringLengthAsWord32(left);
@@ -509,12 +509,12 @@ TNode<String> StringBuiltinsAssembler::StringAdd(
     // throw. Note: we also need to invalidate the string length protector, so
     // can't just throw here directly.
     GotoIf(Uint32GreaterThan(new_length, Uint32Constant(String::kMaxLength)),
-           &runtime);
+           &throw_in_runtime);
 
     TVARIABLE(String, var_left, left);
     TVARIABLE(String, var_right, right);
     Label non_cons(this, {&var_left, &var_right});
-    Label slow(this, Label::kDeferred);
+    Label runtime(this, Label::kDeferred), slow(this, Label::kDeferred);
     GotoIf(Uint32LessThan(new_length, Uint32Constant(ConsString::kMinLength)),
            &non_cons);
 
@@ -546,20 +546,27 @@ TNode<String> StringBuiltinsAssembler::StringAdd(
                                  Int32Constant(kStringEncodingMask)),
                        Int32Constant(kTwoByteStringTag)),
            &two_byte);
-    // One-byte sequential string case
-    result = AllocateNonEmptySeqOneByteString(new_length);
-    CopyStringCharacters(var_left.value(), result.value(), IntPtrConstant(0),
-                         IntPtrConstant(0), word_left_length,
-                         String::ONE_BYTE_ENCODING, String::ONE_BYTE_ENCODING);
-    CopyStringCharacters(var_right.value(), result.value(), IntPtrConstant(0),
-                         word_left_length, word_right_length,
-                         String::ONE_BYTE_ENCODING, String::ONE_BYTE_ENCODING);
-    Goto(&done);
+
+    {
+      // One-byte sequential string case.
+      result = AllocateNonEmptySeqOneByteString(new_length);
+
+      CopyStringCharacters(var_left.value(), result.value(), IntPtrConstant(0),
+                           IntPtrConstant(0), word_left_length,
+                           String::ONE_BYTE_ENCODING,
+                           String::ONE_BYTE_ENCODING);
+      CopyStringCharacters(var_right.value(), result.value(), IntPtrConstant(0),
+                           word_left_length, word_right_length,
+                           String::ONE_BYTE_ENCODING,
+                           String::ONE_BYTE_ENCODING);
+      Goto(&done);
+    }
 
     BIND(&two_byte);
     {
-      // Two-byte sequential string case
+      // Two-byte sequential string case.
       result = AllocateNonEmptySeqTwoByteString(new_length);
+
       CopyStringCharacters(var_left.value(), result.value(), IntPtrConstant(0),
                            IntPtrConstant(0), word_left_length,
                            String::TWO_BYTE_ENCODING,
@@ -578,8 +585,51 @@ TNode<String> StringBuiltinsAssembler::StringAdd(
                                 right_instance_type, &non_cons);
       Goto(&runtime);
     }
+
+    BIND(&runtime);
+    {
+      // Concat in runtime.
+      Label r_one_byte(this), r_two_byte(this);
+      TNode<Int32T> anded_instance_types =
+          Word32And(left_instance_type, right_instance_type);
+      Branch(Word32Equal(Word32And(anded_instance_types,
+                                   Int32Constant(kStringEncodingMask)),
+                         Int32Constant(kTwoByteStringTag)),
+             &r_two_byte, &r_one_byte);
+
+      BIND(&r_one_byte);
+      {
+        result = AllocateNonEmptySeqOneByteString(new_length);
+        auto function = ExternalConstant(
+            ExternalReference::string_concat_to_flat_one_byte());
+        CallCFunction(
+            function, std::nullopt,
+            std::make_pair(MachineType::AnyTagged(), result.value()),
+            std::make_pair(MachineType::AnyTagged(), var_left.value()),
+            std::make_pair(MachineType::Int32(), left_length),
+            std::make_pair(MachineType::AnyTagged(), var_right.value()),
+            std::make_pair(MachineType::Int32(), right_length));
+        Goto(&done);
+      }
+
+      BIND(&r_two_byte);
+      {
+        result = AllocateNonEmptySeqTwoByteString(new_length);
+        auto function = ExternalConstant(
+            ExternalReference::string_concat_to_flat_two_byte());
+        CallCFunction(
+            function, std::nullopt,
+            std::make_pair(MachineType::AnyTagged(), result.value()),
+            std::make_pair(MachineType::AnyTagged(), var_left.value()),
+            std::make_pair(MachineType::Int32(), left_length),
+            std::make_pair(MachineType::AnyTagged(), var_right.value()),
+            std::make_pair(MachineType::Int32(), right_length));
+        Goto(&done);
+      }
+    }
   }
-  BIND(&runtime);
+
+  BIND(&throw_in_runtime);
   {
     result = CAST(CallRuntime(Runtime::kStringAdd, context, left, right));
     Goto(&done);

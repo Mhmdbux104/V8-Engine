@@ -2262,6 +2262,14 @@ const uint8_t* String::AddressOfCharacterAt(
                    [&](Tagged<String> s) -> const uint8_t* { UNREACHABLE(); }});
 }
 
+// static
+Address String::FlattenRaw(Isolate* isolate, Address string_ptr) {
+  ConservativePinningScope cp_scope(isolate->heap());
+  Tagged<String> string(string_ptr);
+  string = Flatten(isolate, string, cp_scope, AllocationType::kYoung);
+  return string.ptr();
+}
+
 template EXPORT_TEMPLATE_DEFINE(V8_EXPORT_PRIVATE) void String::WriteToFlat(
     Tagged<String>, uint16_t*, uint32_t, uint32_t);
 template EXPORT_TEMPLATE_DEFINE(V8_EXPORT_PRIVATE) void String::WriteToFlat(

@@ -301,6 +301,15 @@ V8_OBJECT class String : public Name {
       LocalIsolate* isolate, HandleType<T> string,
       AllocationType allocation = AllocationType::kYoung);
 
+  static inline Tagged<String> SlowFlatten(
+      Isolate* isolate, Tagged<ConsString> cons,
+      const ConservativePinningScope& cp_scope, AllocationType allocation);
+  static inline Tagged<String> Flatten(
+      Isolate* isolate, Tagged<String> string,
+      const ConservativePinningScope& cp_scope,
+      AllocationType allocation = AllocationType::kYoung);
+  static Address FlattenRaw(Isolate* isolate, Address string_ptr);
+
   // Tries to return the content of a flat string as a structure holding either
   // a flat vector of char or of base::uc16.
   // If the string isn't flat, and therefore doesn't have flat content, the
@@ -1039,7 +1048,7 @@ V8_OBJECT class ConsString : public String {
   void PrintTree();
 
   // Minimum length for a cons string.
-  static const uint32_t kMinLength = 13;
+  static const uint32_t kMinLength = 1;
 
   DECL_VERIFIER(ConsString)
 
