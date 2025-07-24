@@ -16,6 +16,46 @@
       "message": "PTAL!",
       "revId": "dc29e395bdf6b7d221002caa9c5941cace2e6c2d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc28a2af_4c880c8c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-07-24T09:27:27Z",
+      "side": 1,
+      "message": "otherwise lgtm",
+      "revId": "dc29e395bdf6b7d221002caa9c5941cace2e6c2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa80887f_bbf8217f",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1166,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-07-24T09:27:27Z",
+      "side": 1,
+      "message": "As discussed offline, now we\u0027re in a slightly unintuitive situation that you can have non-safe-integer ranges but not join them",
+      "range": {
+        "startLine": 1166,
+        "startChar": 2,
+        "endLine": 1166,
+        "endChar": 29
+      },
+      "revId": "dc29e395bdf6b7d221002caa9c5941cace2e6c2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
