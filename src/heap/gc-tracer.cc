@@ -290,6 +290,7 @@ void GCTracer::StartCycle(GarbageCollector collector,
                      (v8_flags.minor_ms &&
                       collector == GarbageCollector::MINOR_MARK_SWEEPER));
       DCHECK(!IsInObservablePause());
+      current_.incremental_marking_reason = gc_reason;
       break;
   }
 
@@ -1674,6 +1675,8 @@ void GCTracer::ReportFullCycleToRecorder() {
 
   v8::metrics::GarbageCollectionFullCycle event;
   event.reason = static_cast<int>(current_.gc_reason);
+  event.incremental_marking_reason =
+      static_cast<int>(current_.incremental_marking_reason);
   event.priority = current_.priority;
 
   // Managed C++ heap statistics:
