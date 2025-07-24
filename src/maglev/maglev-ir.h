@@ -1159,6 +1159,7 @@ struct RangeType {
         op(static_cast<double>(left.max()), static_cast<double>(right.max()));
     double min = *std::min_element(std::begin(results), std::end(results));
     double max = *std::max_element(std::begin(results), std::end(results));
+    if (!IsSafeInteger(min) || !IsSafeInteger(max)) return {};
     return RangeType(static_cast<int64_t>(min), static_cast<int64_t>(max));
   }
 
