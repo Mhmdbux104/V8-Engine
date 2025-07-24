@@ -33,6 +33,23 @@
       "message": "I have some slight concerns about a change like this since there are other pieces of infrastructure where we expect the flags from `// Flags:` comments to be all that\u0027s required for a given .js file, e.g. http://cl/785830420. Of course we could mimic the same logic there though",
       "revId": "61611052474f1bac7aff65769c5cfeb1ef1d5dd2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f193c80_42533a7d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-07-24T13:44:57Z",
+      "side": 1,
+      "message": "Thinking twice, indeed also on Clusterfuzz we import tests and use the // Flags line to populate some flags. Probably only makes sense on actual sbx testing bots though.",
+      "revId": "61611052474f1bac7aff65769c5cfeb1ef1d5dd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
