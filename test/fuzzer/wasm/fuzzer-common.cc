@@ -293,6 +293,7 @@ int ExecuteAgainstReference(Isolate* isolate,
   if (is_wasm_jitless) {
     v8::internal::v8_flags.jitless = true;
     v8::internal::v8_flags.wasm_jitless = true;
+
     FlagList::EnforceFlagImplications();
     v8::internal::wasm::WasmInterpreterThread::Initialize();
     ClearJsToWasmWrappersForTesting(isolate);
@@ -458,6 +459,8 @@ void EnableExperimentalWasmFeatures(v8::Isolate* isolate) {
       // Fuzz revectorization, which is otherwise still considered experimental.
       v8_flags.experimental_wasm_revectorize = true;
 #endif  // V8_ENABLE_WASM_SIMD256_REVEC
+
+      v8_flags.experimental_wasm_shared = true;
 
       // Enforce implications from enabling features.
       FlagList::EnforceFlagImplications();
