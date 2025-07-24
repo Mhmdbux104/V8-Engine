@@ -16,6 +16,23 @@
       "message": "Please let me know what you think about this renaming.",
       "revId": "f350581acf9ac9cb9f9adf09a5cf1c5e376d9465",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2192c952_044eddb4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-07-24T13:31:06Z",
+      "side": 1,
+      "message": "I am not sure I would understand better what a JSInterfaceAssembler does. How about JSTrampolineAssembler? Or just merge the code straight up into the normal CSA?",
+      "revId": "f350581acf9ac9cb9f9adf09a5cf1c5e376d9465",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
