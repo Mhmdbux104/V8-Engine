@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "df4d8d29_d11c99dd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1285172
+      },
+      "writtenOn": "2025-07-24T13:48:23Z",
+      "side": 1,
+      "message": "Thanks for the comment. So far, we tested it on tvOS, it\u0027s the only way to support wasm on tvOS, and we concluded in using it. But, I\u0027ll double-check with the team.",
+      "parentUuid": "91caca4b_03a8ea6c",
+      "revId": "5a7ea122203b6b2c3cec88aeaa137321b1df3166",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d3d3200a_4f1b4d30",
@@ -58,6 +76,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b462fdd3_08af9e59",
+        "filename": "BUILD.gn",
+        "patchSetId": 5
+      },
+      "lineNbr": 618,
+      "author": {
+        "id": 1285172
+      },
+      "writtenOn": "2025-07-24T13:48:23Z",
+      "side": 1,
+      "message": "Thanks for the comment. I updated conditions for this assertion. PTAL.",
+      "parentUuid": "d3d3200a_4f1b4d30",
+      "range": {
+        "startLine": 618,
+        "startChar": 8,
+        "endLine": 618,
+        "endChar": 40
+      },
+      "revId": "5a7ea122203b6b2c3cec88aeaa137321b1df3166",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0dabcd1f_bddc4c79",
@@ -71,6 +113,30 @@
       "writtenOn": "2025-07-23T12:33:32Z",
       "side": 1,
       "message": "I haven\u0027t verified this, but I suppose there are two possibilities:\n\nEither there is no actual dependency of Drumbrake on Turbofan any more (thanks to generic wrappers), and you can eliminate this dependency of the build flags.\n\nOr Wasm execution does still need Turbofan, in which case you\u0027ll have a problem when trying to run in jitless mode, and hence a rather strong reason to eliminate the dependency.",
+      "range": {
+        "startLine": 152,
+        "startChar": 6,
+        "endLine": 153,
+        "endChar": 31
+      },
+      "revId": "5a7ea122203b6b2c3cec88aeaa137321b1df3166",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41c0a314_563a98fa",
+        "filename": "gni/v8.gni",
+        "patchSetId": 5
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1285172
+      },
+      "writtenOn": "2025-07-24T13:48:23Z",
+      "side": 1,
+      "message": "Thanks for the comment. It would be great if we just have Wasm without Turbofan. But, when I tried Drumbrake without Turbofan, it seemed that they are tightly coupled. I just removed setting `v8_enable_turbofan \u003d true` here and additional asserts. After that, it failed at linking time.\n\nIn BUILD.gn[1], `v8_compiler` includes `v8_compiler_sources` only when `v8_enable_turbofan` is enabled and `v8_compiler_sources` looks like having many code required for WebAssembly.\n\nI think for now, it needs still `v8_enable_turbofan`. WDYT?\n\n[1]https://source.chromium.org/chromium/chromium/src/+/main:v8/BUILD.gn;l\u003d5376",
+      "parentUuid": "0dabcd1f_bddc4c79",
       "range": {
         "startLine": 152,
         "startChar": 6,
