@@ -4,6 +4,7 @@
 
 // Flags: --fuzzing --allow-natives-syntax --wasm-staging
 // Flags: --wasm-allow-mixed-eh-for-testing
+// Flags: --experimental-wasm-shared
 
 const generated_module = %WasmGenerateRandomModule();
 if (typeof WebAssembly == "object") {
