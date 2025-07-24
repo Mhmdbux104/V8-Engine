@@ -519,34 +519,37 @@ void SandboxedArrayBufferAllocator::TearDown() {
 
 #if defined(V8_USE_PA_BACKED_SANDBOX_FOR_ARRAY_BUFFER_ALLOCATOR)
 void PABackedSandboxedArrayBufferAllocator::LazyInitialize(Sandbox* sandbox) {
-  base::CallOnce(&partition_init_, [sandbox] {
-    const size_t max_pool_size = partition_alloc::internal::
-        PartitionAddressSpace::ConfigurablePoolMaxSize();
-    const size_t min_pool_size = partition_alloc::internal::
-        PartitionAddressSpace::ConfigurablePoolMinSize();
-    size_t pool_size = max_pool_size;
-    // Try to reserve the maximum size of the pool at first, then keep halving
-    // the size on failure until it succeeds.
-    uintptr_t pool_base = 0;
-    while (!pool_base && pool_size >= min_pool_size) {
-      pool_base = sandbox->address_space()->AllocatePages(
-          VirtualAddressSpace::kNoHint, pool_size, pool_size,
-          v8::PagePermissions::kNoAccess);
-      if (!pool_base) {
-        pool_size /= 2;
-      }
+  if (is_initialized_) {
+    return;
+  }
+
+  const size_t max_pool_size = partition_alloc::internal::
+      PartitionAddressSpace::ConfigurablePoolMaxSize();
+  const size_t min_pool_size = partition_alloc::internal::
+      PartitionAddressSpace::ConfigurablePoolMinSize();
+  size_t pool_size = max_pool_size;
+  // Try to reserve the maximum size of the pool at first, then keep halving
+  // the size on failure until it succeeds.
+  uintptr_t pool_base = 0;
+  while (!pool_base && pool_size >= min_pool_size) {
+    pool_base = sandbox->address_space()->AllocatePages(
+        VirtualAddressSpace::kNoHint, pool_size, pool_size,
+        v8::PagePermissions::kNoAccess);
+    if (!pool_base) {
+      pool_size /= 2;
     }
-    // The V8 sandbox is guaranteed to be large enough to host the pool.
-    CHECK(pool_base);
-    partition_alloc::internal::PartitionAddressSpace::InitConfigurablePool(
-        pool_base, pool_size);
-  });
+  }
+  // The V8 sandbox is guaranteed to be large enough to host the pool.
+  CHECK(pool_base);
+  partition_alloc::internal::PartitionAddressSpace::InitConfigurablePool(
+      pool_base, pool_size);
 
   partition_alloc::PartitionOptions opts;
   opts.backup_ref_ptr = partition_alloc::PartitionOptions::kDisabled;
   opts.use_configurable_pool = partition_alloc::PartitionOptions::kAllowed;
-
   partition_.emplace(std::move(opts));
+
+  is_initialized_ = true;
 }
 
 void* PABackedSandboxedArrayBufferAllocator::Allocate(size_t length) {
