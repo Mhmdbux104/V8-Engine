@@ -4919,10 +4919,10 @@ class PrecisePagePinningVisitor final : public RootVisitor {
       // Young gen pages are not considered evacuation candidates. Pinning is
       // done by marking them as quarantined and promoting the page as is.
       DCHECK(v8_flags.minor_ms ? chunk->IsToPage() : chunk->IsFromPage());
-      if (chunk->IsQuarantined()) {
+      if (metadata->is_quarantined()) {
         return;
       }
-      metadata->SetFlagNonExecutable(MemoryChunk::IS_QUARANTINED);
+      metadata->set_is_quarantined(true);
       return;
     }
     if (!chunk->IsFlagSet(MemoryChunk::EVACUATION_CANDIDATE)) {
@@ -4979,7 +4979,7 @@ void MarkCompactCollector::EvacuatePagesInParallel() {
         heap_->ShouldReduceMemory() ? MemoryReductionMode::kShouldReduceMemory
                                     : MemoryReductionMode::kNone;
     if (ShouldMovePage(page, live_bytes_on_page, memory_reduction_mode) ||
-        force_page_promotion || page->Chunk()->IsQuarantined()) {
+        force_page_promotion || page->is_quarantined()) {
       page->set_will_be_promoted(true);
       EvacuateNewToOldSpacePageVisitor::Move(page);
       DCHECK_EQ(heap_->old_space(), page->owner());
