@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fd09d4b_7ae345aa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-07-24T12:46:00Z",
+      "side": 1,
+      "message": "lgtm % comment",
+      "revId": "aa2a6f695e8c89efdd05d1174b6ca4fde0585206",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9fa08f31_05db0cb3",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 2494,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-07-24T12:46:00Z",
+      "side": 1,
+      "message": "Could we merge this flag the new flag you added to the event?",
+      "range": {
+        "startLine": 2494,
+        "startChar": 7,
+        "endLine": 2494,
+        "endChar": 33
+      },
+      "revId": "aa2a6f695e8c89efdd05d1174b6ca4fde0585206",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
