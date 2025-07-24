@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "125525f5_a819a4b8",
+        "filename": "test/mjsunit/maglev/regress-432850005.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-07-24T09:41:10Z",
+      "side": 1,
+      "message": "You prob won\u0027t need this :) (seems to conflict with some bots passing --jitless)\n\n(I\u0027m a bit surprised that --maglev-no-eager-inlining doesn\u0027t imply --maglev. If it did, it would conflict the same way, too.)",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 30
+      },
+      "revId": "773e2678779d56d61d59c07d860af5bd710db299",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
