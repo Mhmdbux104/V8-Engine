@@ -16,6 +16,24 @@
       "message": "Why was the comment dropped now?",
       "revId": "1b6aefffb8877de38e467c3a3889d77da9c41e1e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47f72ac6_f1cfd9c4",
+        "filename": "test/unittests/compiler/turboshaft/load-store-address-hoisting-unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 4022376
+      },
+      "writtenOn": "2025-07-24T14:12:17Z",
+      "side": 1,
+      "message": "Sorry, this was an accident. Now added back.",
+      "parentUuid": "e4e112ff_0719bcb9",
+      "revId": "1b6aefffb8877de38e467c3a3889d77da9c41e1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
