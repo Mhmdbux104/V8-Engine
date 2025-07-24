@@ -216,6 +216,8 @@ void GCTracer::UpdateCurrentEvent(GarbageCollectionReason gc_reason,
          current_.type == Event::Type::INCREMENTAL_MINOR_MARK_SWEEPER);
   DCHECK_EQ(Event::State::ATOMIC, current_.state);
   DCHECK(IsInObservablePause());
+  DCHECK_NE(current_.incremental_marking_reason,
+            GarbageCollectionReason::kUnknown);
   current_.gc_reason = gc_reason;
   current_.collector_reason = collector_reason;
   // TODO(chromium:1154636): The start_time of the current event contains
@@ -290,6 +292,8 @@ void GCTracer::StartCycle(GarbageCollector collector,
                      (v8_flags.minor_ms &&
                       collector == GarbageCollector::MINOR_MARK_SWEEPER));
       DCHECK(!IsInObservablePause());
+      DCHECK_NE(gc_reason, GarbageCollectionReason::kUnknown);
+      current_.incremental_marking_reason = gc_reason;
       break;
   }
 
@@ -1674,6 +1678,8 @@ void GCTracer::ReportFullCycleToRecorder() {
 
   v8::metrics::GarbageCollectionFullCycle event;
   event.reason = static_cast<int>(current_.gc_reason);
+  event.incremental_marking_reason =
+      static_cast<int>(current_.incremental_marking_reason);
   event.priority = current_.priority;
 
   // Managed C++ heap statistics:
