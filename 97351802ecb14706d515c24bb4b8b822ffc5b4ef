@@ -22,6 +22,30 @@
       },
       "revId": "97351802ecb14706d515c24bb4b8b822ffc5b4ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27329d49_24552193",
+        "filename": "src/handles/handles-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-07-24T15:56:33Z",
+      "side": 1,
+      "message": "Is that assumption justified? There doesn\u0027t seem to be a good reason *now* to not reset the `HandleScope` often, as that\u0027s surprisingly cheap. Destructing and constructing a `HandleScope` is significantly more expensive, now that `Reset()` is so cheap.",
+      "parentUuid": "caec1962_8cb13ac2",
+      "range": {
+        "startLine": 225,
+        "startChar": 0,
+        "endLine": 225,
+        "endChar": 27
+      },
+      "revId": "97351802ecb14706d515c24bb4b8b822ffc5b4ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
