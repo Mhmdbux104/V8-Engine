@@ -87,6 +87,30 @@
       },
       "revId": "aa2a6f695e8c89efdd05d1174b6ca4fde0585206",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d248799_879b98cc",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 2494,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-07-24T13:09:04Z",
+      "side": 1,
+      "message": "Sorry, I misunderstood your comment.\nIIRC `MonotonicallyIncreasingTimeInMs` is relatively expensive, and since it\u0027s called from `ShouldOptimizeForLoadTime`, `is_full_gc_during_loading_` was used to avoid calling it when we know it\u0027s not needed. As long as you don\u0027t see a performance regression (I assume you likely won\u0027t) then I suppose it\u0027s ok to drop the flag.",
+      "parentUuid": "6f751e65_6d28a1ce",
+      "range": {
+        "startLine": 2494,
+        "startChar": 7,
+        "endLine": 2494,
+        "endChar": 33
+      },
+      "revId": "aa2a6f695e8c89efdd05d1174b6ca4fde0585206",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
