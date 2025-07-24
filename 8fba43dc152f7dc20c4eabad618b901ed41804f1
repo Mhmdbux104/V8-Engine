@@ -16,6 +16,40 @@
       "message": "As discussed over lunch. PTAL :)",
       "revId": "8fba43dc152f7dc20c4eabad618b901ed41804f1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53aafb41_b021c6c8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-07-24T13:25:13Z",
+      "side": 1,
+      "message": "Nice, thanks! I\u0027ve added 2 more trybots with some more one-off stuff. Let\u0027s see also what they say.",
+      "revId": "8fba43dc152f7dc20c4eabad618b901ed41804f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4920c0c1_f3d2f085",
+        "filename": "tools/testrunner/objects/testcase.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-07-24T13:25:13Z",
+      "side": 1,
+      "message": "Hmm, I have a hunch that this might not work if e.g. this comes out here: https://source.chromium.org/chromium/chromium/src/+/main:v8/test/mjsunit/testcfg.py;l\u003d129\n\nMaybe this isolate testing does not run in CQ by default? Or maybe is_cwd_relative(\u0027--isolate\u0027) returns forgivingly false and everything just works?",
+      "revId": "8fba43dc152f7dc20c4eabad618b901ed41804f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
