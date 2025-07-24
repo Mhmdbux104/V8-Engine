@@ -56,6 +56,30 @@
       },
       "revId": "dc29e395bdf6b7d221002caa9c5941cace2e6c2d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1197d8f6_c964ccf0",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1166,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-07-24T09:50:21Z",
+      "side": 1,
+      "message": "I decided to check if it is int64 representable.",
+      "parentUuid": "aa80887f_bbf8217f",
+      "range": {
+        "startLine": 1166,
+        "startChar": 2,
+        "endLine": 1166,
+        "endChar": 29
+      },
+      "revId": "dc29e395bdf6b7d221002caa9c5941cace2e6c2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
