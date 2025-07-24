@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d21484c4_689d2f9f",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 454,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-07-24T10:13:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4db64050_9927a1ab",
+      "revId": "565b668629700b55ee676d7d9935b9fef649a8e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9aa5d8be_dad91e65",
@@ -65,6 +83,30 @@
       "writtenOn": "2025-07-23T09:59:59Z",
       "side": 1,
       "message": "nit: These can all be `const`.",
+      "range": {
+        "startLine": 507,
+        "startChar": 0,
+        "endLine": 511,
+        "endChar": 70
+      },
+      "revId": "565b668629700b55ee676d7d9935b9fef649a8e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "053aa2e9_3101a0ec",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 511,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-07-24T10:13:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9aa5d8be_dad91e65",
       "range": {
         "startLine": 507,
         "startChar": 0,
@@ -92,6 +134,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "854d2f09_d91a001c",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 547,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-07-24T10:13:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "af67dc71_fdff2f7b",
+      "revId": "565b668629700b55ee676d7d9935b9fef649a8e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ab5e707f_5413426e",
@@ -105,6 +165,24 @@
       "writtenOn": "2025-07-23T09:59:59Z",
       "side": 1,
       "message": "nit: if you want to save a tiny bit of runtime you could skip all those intermediate `ok()` checks (they are expected to pass anyway). The decoder can still be used after failures, it will just always return `0`.\nYou would then just do one final `ok()` check where the `DCHECK` currently is.",
+      "revId": "565b668629700b55ee676d7d9935b9fef649a8e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28b1f98e_37f68f30",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 553,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-07-24T10:13:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ab5e707f_5413426e",
       "revId": "565b668629700b55ee676d7d9935b9fef649a8e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -126,6 +204,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "17406822_fe490013",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 7892,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-07-24T10:13:40Z",
+      "side": 1,
+      "message": "Done. (Was copied from elsewhere, where we do need to zone-allocate it.)",
+      "parentUuid": "3359b17f_4af44194",
+      "revId": "565b668629700b55ee676d7d9935b9fef649a8e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e7302893_cffbc6d8",
@@ -139,6 +235,24 @@
       "writtenOn": "2025-07-23T09:59:59Z",
       "side": 1,
       "message": "Do you still feel that this serves any purpose? I am doubtful since a while already...\nShould we at least pick a better name, like \"merges_managed_manually\"?",
+      "revId": "565b668629700b55ee676d7d9935b9fef649a8e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "12a5d613_41745821",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 7909,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-07-24T10:13:40Z",
+      "side": 1,
+      "message": "Renaming done.\n\nYes, I still think the requirement to freeze the state helps prevent a certain class of bugs. It would be very easy otherwise to accidentally write something like:\n\n```\n  Label done;\n  __ emit_cond_jump(FastPathTest..., \u0026done);\n  LiftoffRegister needed_for_slow_case \u003d __ GetUnusedRegister();\n  // handle complicated slow case...\n  \n  __ bind(\u0026done);\n```",
+      "parentUuid": "e7302893_cffbc6d8",
       "revId": "565b668629700b55ee676d7d9935b9fef649a8e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
