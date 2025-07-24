@@ -34,6 +34,24 @@
       "parentUuid": "57f66132_a769afff",
       "revId": "4184f4082ad0bf32cd957acc0c5f17cb13fe2fc7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1d77337_d12bff54",
+        "filename": "test/mjsunit/sandbox/memory-corruption-api.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2025-07-24T13:38:51Z",
+      "side": 0,
+      "message": "Alternatively I guess we could only force --sandbox-testing for the `sandbox/regress` tests and move the other regression tests into that directly.",
+      "parentUuid": "385bf1e7_afc7f62a",
+      "revId": "4184f4082ad0bf32cd957acc0c5f17cb13fe2fc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
