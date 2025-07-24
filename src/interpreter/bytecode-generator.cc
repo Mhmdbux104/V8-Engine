@@ -7411,24 +7411,24 @@ void BytecodeGenerator::VisitNaryOperation(NaryOperation* expr) {
 }
 
 void BytecodeGenerator::BuildLiteralCompareNil(
-    Token::Value op, BytecodeArrayBuilder::NilValue nil) {
+    Token::Value op, BytecodeArrayBuilder::NilValue nil_value) {
   if (execution_result()->IsTest()) {
     TestResultScope* test_result = execution_result()->AsTest();
     switch (test_result->fallthrough()) {
       case TestFallthrough::kThen:
-        builder()->JumpIfNotNil(test_result->NewElseLabel(), op, nil);
+        builder()->JumpIfNotNil(test_result->NewElseLabel(), op, nil_value);
         break;
       case TestFallthrough::kElse:
-        builder()->JumpIfNil(test_result->NewThenLabel(), op, nil);
+        builder()->JumpIfNil(test_result->NewThenLabel(), op, nil_value);
         break;
       case TestFallthrough::kNone:
         builder()
-            ->JumpIfNil(test_result->NewThenLabel(), op, nil)
+            ->JumpIfNil(test_result->NewThenLabel(), op, nil_value)
             .Jump(test_result->NewElseLabel());
     }
     test_result->SetResultConsumedByTest();
   } else {
-    builder()->CompareNil(op, nil);
+    builder()->CompareNil(op, nil_value);
   }
 }
 

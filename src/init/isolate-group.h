@@ -29,7 +29,7 @@
 #include "src/base/region-allocator.h"
 
 #ifdef V8_ENABLE_PARTITION_ALLOC
-#include <partition_alloc/shim/allocator_shim_default_dispatch_to_partition_alloc.h>
+#include <partition_alloc/partition_alloc.h>
 
 #if PA_BUILDFLAG(USE_PARTITION_ALLOC_AS_MALLOC)
 #define V8_USE_PA_BACKED_SANDBOX_FOR_ARRAY_BUFFER_ALLOCATOR 1
@@ -125,7 +125,7 @@ class PABackedSandboxedArrayBufferAllocator
   void* AllocateInternal(size_t length);
 
   std::optional<partition_alloc::PartitionAllocator> partition_;
-  base::OnceType partition_init_ = V8_ONCE_INIT;
+  bool is_initialized_ = false;
 };
 #endif  // !defined(V8_USE_PA_BACKED_SANDBOX_FOR_ARRAY_BUFFER_ALLOCATOR)
 #endif  // V8_ENABLE_SANDBOX

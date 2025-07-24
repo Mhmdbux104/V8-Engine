@@ -306,7 +306,7 @@ class BytecodeGenerator final : public AstVisitor<BytecodeGenerator> {
       Variable* variable, Token::Value op, HoleCheckMode hole_check_mode,
       LookupHoistingMode lookup_hoisting_mode = LookupHoistingMode::kNormal);
   void BuildLiteralCompareNil(Token::Value compare_op,
-                              BytecodeArrayBuilder::NilValue nil);
+                              BytecodeArrayBuilder::NilValue nil_value);
   void BuildLiteralStrictCompareBoolean(Literal* literal);
   void BuildReturn(int source_position);
   void BuildAsyncReturn(int source_position);
