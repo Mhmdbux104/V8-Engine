@@ -22,6 +22,30 @@
       },
       "revId": "12ca150957aabc18889567072a40e04dfb5704ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0fb83d67_e0cbf289",
+        "filename": "src/heap/scavenger.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 662,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-07-24T11:52:19Z",
+      "side": 1,
+      "message": "I think you\u0027re missing this clearing in `mark-compact.cc`.\nIf you move it into `NewSpace::PromotePageToOldSpace` you can avoid the explicit clearing here and fix you test failures at the same time.",
+      "parentUuid": "28f2e732_7a90aba5",
+      "range": {
+        "startLine": 662,
+        "startChar": 6,
+        "endLine": 662,
+        "endChar": 18
+      },
+      "revId": "12ca150957aabc18889567072a40e04dfb5704ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
