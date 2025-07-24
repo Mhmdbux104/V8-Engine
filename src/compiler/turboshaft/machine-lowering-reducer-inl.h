@@ -2540,14 +2540,57 @@ class MachineLoweringReducer : public Next {
         }
 
         if (BIND(cons_string)) {
-          V<String> second = __ template LoadField<String>(
-              receiver, AccessBuilder::ForConsStringSecond());
-          GOTO_IF_NOT(LIKELY(__ TaggedEqual(
-                          second, __ HeapConstant(factory_->empty_string()))),
-                      runtime);
-          receiver = __ template LoadField<String>(
+          Label<> descend_first(this), descend_second(this);
+          V<String> first = __ template LoadField<String>(
               receiver, AccessBuilder::ForConsStringFirst());
-          GOTO(loop);
+          V<Word32> first_length = __ template LoadField<Word32>(
+              first, AccessBuilder::ForStringLength());
+          V<Word32> pos_uint32 = __ TruncateWordPtrToWord32(position);
+          GOTO_IF(__ Uint32LessThan(pos_uint32, first_length), descend_first);
+          GOTO(descend_second);
+
+          if (BIND(descend_first)) {
+            V<Map> first_map = __ LoadMapField(first);
+#if V8_STATIC_ROOTS_BOOL
+            V<Word32> first_map_bits = __ TruncateWordPtrToWord32(
+                __ BitcastTaggedToWordPtr(first_map));
+
+            first_map_bits = __ Word32Sub(first_map_bits,
+                                          StringTypeRange::kConsString.first);
+            GOTO_IF(__ Uint32LessThanOrEqual(
+                        first_map_bits, StringTypeRange::kConsString.second -
+                                            StringTypeRange::kConsString.first),
+                    runtime);
+            receiver = first;
+#else
+#error nimpl
+#endif
+            GOTO(loop);
+          }
+
+          if (BIND(descend_second)) {
+            V<String> second = __ template LoadField<String>(
+                receiver, AccessBuilder::ForConsStringSecond());
+            V<Map> second_map = __ LoadMapField(second);
+#if V8_STATIC_ROOTS_BOOL
+            V<Word32> second_map_bits = __ TruncateWordPtrToWord32(
+                __ BitcastTaggedToWordPtr(second_map));
+
+            second_map_bits = __ Word32Sub(second_map_bits,
+                                           StringTypeRange::kConsString.first);
+            GOTO_IF(
+                __ Uint32LessThanOrEqual(
+                    second_map_bits, StringTypeRange::kConsString.second -
+                                         StringTypeRange::kConsString.first),
+                runtime);
+            position =
+                __ WordPtrSub(position, __ ChangeUint32ToUintPtr(first_length));
+            receiver = second;
+#else
+#error nimpl
+#endif
+            GOTO(loop);
+          }
         }
 
         if (BIND(sliced_string)) {
