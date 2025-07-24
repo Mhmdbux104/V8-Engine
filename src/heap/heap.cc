@@ -1779,6 +1779,7 @@ void Heap::CollectGarbage(AllocationSpace space,
   if ((collector == GarbageCollector::MARK_COMPACTOR) &&
       is_full_gc_during_loading_) {
     if (ShouldOptimizeForLoadTime()) {
+      CHECK(update_allocation_limits_after_loading_);
       update_allocation_limits_after_loading_ = true;
     }
     is_full_gc_during_loading_ = false;
