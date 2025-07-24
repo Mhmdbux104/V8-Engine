@@ -434,7 +434,7 @@ TEMPORAL_METHOD2(PlainMonthDay, From)
 
 TEMPORAL_GET_RUST(PlainMonthDay, month_day, CalendarId, calendarId,
                   calendar().identifier, CONVERT_ASCII_STRING)
-TEMPORAL_GET_RUST(PlainMonthDay, month_day, Day, day, iso_day, CONVERT_SMI)
+TEMPORAL_GET_RUST(PlainMonthDay, month_day, Day, day, day, CONVERT_SMI)
 TEMPORAL_GET_RUST(PlainMonthDay, month_day, MonthCode, monthCode, month_code,
                   CONVERT_ASCII_STRING)
 
