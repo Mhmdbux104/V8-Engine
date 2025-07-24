@@ -128,6 +128,30 @@
       },
       "revId": "e12f4c02ea577384e999a207b37d40a005254b71",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3fd3c682_55a9efc2",
+        "filename": "src/handles/handles-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-07-24T10:55:43Z",
+      "side": 1,
+      "message": "Having run it, I think my module instantiation microbenchmark is turning out to be unsuitable for assessing the performance impact of this. Each of the following numbers is the average of 10 runs, in milliseconds, sorted by time for easier comparing:\n\n```\nBaseline:   75.7 75.9 76.5 77.5 77.7 78.1\nPatchset 1: 75.9 76.8 77.0 77.4 77.5 78.8\nResetAt75%: 76.2 76.4 77.4 78.0 78.2 78.3\n```\n\n\"Baseline\" is patch set 4 of crrev.com/c/6779123 (currently in CQ, and prerequisite for my benchmark).\n\"Patchset 1\" is this CL.\n\"ResetAt75%\" is a local modification we discussed offline, resetting less often:\n\n```\n   if (V8_LIKELY(num_blocks \u003d\u003d 1 \u0026\u0026\n-                num_handles_in_current_block \u003c\u003d kHandleBlockSize / 4)) {\n+                num_handles_in_current_block \u003c\u003d kHandleBlockSize * 3 / 4)) {\n     return;  // Enough room for more handles.\n```\n\nDepending on how you squint or what you _want_ to see, I think that\u0027s either a tiny regression or statistically insignificant noise.\n\nMy gut feeling is that going by iteration count is preferable because it\u0027s cheaper and simpler. As long as we reset every N iterations such that N fits `kHandleBlockSize` well (e.g. `N \u003d (kHandleBlockSize / M) - 2` for some small M, avoiding an unlucky handle block extension for loops that create k * M handles per iteration), it\u0027s probably fine: what matters is that we have many medium-sized HandleScopes instead of one huge scope; it doesn\u0027t matter how large exactly they are. (The old macro didn\u0027t pick very carefully, yet had great impact nevertheless.)",
+      "parentUuid": "98b037ba_4f6a83f6",
+      "range": {
+        "startLine": 227,
+        "startChar": 0,
+        "endLine": 230,
+        "endChar": 59
+      },
+      "revId": "e12f4c02ea577384e999a207b37d40a005254b71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
