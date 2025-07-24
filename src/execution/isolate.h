@@ -424,32 +424,25 @@ class WaiterQueueNode;
   } while (false)
 
 // "..." is the loop body; this way of writing it allows commas to occur in it.
-#define FOR_WITH_HANDLE_SCOPE(isolate, loop_var_type, init, loop_var,      \
-                              limit_check, increment, ...)                 \
-  do {                                                                     \
-    loop_var_type init;                                                    \
-    loop_var_type for_with_handle_limit = loop_var;                        \
-    Isolate* for_with_handle_isolate = isolate;                            \
-    while (limit_check) {                                                  \
-      for_with_handle_limit += 1024;                                       \
-      HandleScope loop_scope(for_with_handle_isolate);                     \
-      for (; limit_check && loop_var < for_with_handle_limit; increment) { \
-        __VA_ARGS__                                                        \
-      }                                                                    \
-    }                                                                      \
+// TODO(433699863): Inline this macro in every use site.
+#define FOR_WITH_HANDLE_SCOPE(isolate, loop_var_type, init, loop_var, \
+                              limit_check, increment, ...)            \
+  do {                                                                \
+    HandleScope loop_scope{isolate};                                  \
+    for (loop_var_type init; limit_check; increment) {                \
+      loop_scope.Reset();                                             \
+      __VA_ARGS__                                                     \
+    }                                                                 \
   } while (false)
 
 // "..." is the loop body; this way of writing it allows commas to occur in it.
+// TODO(433699863): Inline this macro in every use site.
 #define WHILE_WITH_HANDLE_SCOPE(isolate, limit_check, ...) \
   do {                                                     \
-    Isolate* while_with_handle_isolate = isolate;          \
+    HandleScope loop_scope(isolate);                       \
     while (limit_check) {                                  \
-      HandleScope loop_scope(while_with_handle_isolate);   \
-      for (int while_with_handle_it = 0;                   \
-           limit_check && while_with_handle_it < 1024;     \
-           ++while_with_handle_it) {                       \
-        __VA_ARGS__                                        \
-      }                                                    \
+      loop_scope.Reset();                                  \
+      __VA_ARGS__                                          \
     }                                                      \
   } while (false)
 
