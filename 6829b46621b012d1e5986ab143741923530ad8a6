@@ -33,6 +33,23 @@
       "message": "Changed reviewer to Thibaud as they were a reviewer on the first I8x8 shuffle patch. Apologies, Deepti!",
       "revId": "6829b46621b012d1e5986ab143741923530ad8a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "286955b3_9f17a6cb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4022376
+      },
+      "writtenOn": "2025-07-24T10:14:57Z",
+      "side": 1,
+      "message": "It seems I need an owner of `register-arm64.\u003ccc/h\u003e`. Should I add another reviewer or switch someone out? Sorry about that!",
+      "revId": "6829b46621b012d1e5986ab143741923530ad8a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
