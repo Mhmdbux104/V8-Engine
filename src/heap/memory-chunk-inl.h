@@ -68,6 +68,11 @@ const MemoryChunkMetadata* MemoryChunk::MetadataNoIsolateCheck() const {
   return const_cast<MemoryChunk*>(this)->MetadataImpl<false>(nullptr);
 }
 
+bool MemoryChunk::IsEvacuationCandidate() const {
+  DCHECK((!Metadata()->never_evacuate() || !IsFlagSet(EVACUATION_CANDIDATE)));
+  return IsFlagSet(EVACUATION_CANDIDATE);
+}
+
 }  // namespace v8::internal
 
 #endif  // V8_HEAP_MEMORY_CHUNK_INL_H_
