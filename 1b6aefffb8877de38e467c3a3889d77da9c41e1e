@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4e112ff_0719bcb9",
+        "filename": "test/unittests/compiler/turboshaft/load-store-address-hoisting-unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-07-24T13:53:20Z",
+      "side": 1,
+      "message": "Why was the comment dropped now?",
+      "revId": "1b6aefffb8877de38e467c3a3889d77da9c41e1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
