@@ -223,6 +223,7 @@ void GCTracer::UpdateCurrentEvent(GarbageCollectionReason gc_reason,
   // reconsidered.
   current_.start_time = start_of_observable_pause_.value();
   current_.reduce_memory = heap_->ShouldReduceMemory();
+  current_.is_loading = heap_->IsLoading();
 }
 
 void GCTracer::StartCycle(GarbageCollector collector,
@@ -283,6 +284,7 @@ void GCTracer::StartCycle(GarbageCollector collector,
       // reconsidered.
       current_.start_time = start_of_observable_pause_.value();
       current_.reduce_memory = heap_->ShouldReduceMemory();
+      current_.is_loading = heap_->IsLoading();
       break;
     case MarkingType::kIncremental:
       // The current event will be updated later.
@@ -1675,6 +1677,8 @@ void GCTracer::ReportFullCycleToRecorder() {
   v8::metrics::GarbageCollectionFullCycle event;
   event.reason = static_cast<int>(current_.gc_reason);
   event.priority = current_.priority;
+  event.reduce_memory = current_.reduce_memory;
+  event.is_loading = current_.is_loading;
 
   // Managed C++ heap statistics:
   if (cpp_heap) {
