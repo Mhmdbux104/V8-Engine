@@ -16,6 +16,24 @@
       "message": "FYI, this does not work as the old code uses `Builtin_DebugBreakTrampoline_InterfaceDescriptor::kJSActualArgumentsCount` and `GenerateTailCallToJSFunction` uses `JSTrampolineDescriptor::kActualArgumentsCount`. They are not the same (1 vs 2).\n\nI guess we just have to drop this change.",
       "revId": "7b7ea9fde29ab1c46642baabb95c2cf81f4cc578",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b12d0d81_56df1060",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-07-24T13:35:18Z",
+      "side": 1,
+      "message": "Should we make it configurable? e.g. pass it as a parameter?",
+      "parentUuid": "1920ff89_b7a7dca4",
+      "revId": "7b7ea9fde29ab1c46642baabb95c2cf81f4cc578",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
