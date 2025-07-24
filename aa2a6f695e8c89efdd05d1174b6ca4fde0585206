@@ -39,6 +39,30 @@
       },
       "revId": "aa2a6f695e8c89efdd05d1174b6ca4fde0585206",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99bf8ac1_4748f71e",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 2494,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2025-07-24T12:56:37Z",
+      "side": 1,
+      "message": "hmm, the only place where is_full_gc_during_loading_ is read is:\n\n```\n  if ((collector \u003d\u003d GarbageCollector::MARK_COMPACTOR) \u0026\u0026\n      is_full_gc_during_loading_) {\n    if (ShouldOptimizeForLoadTime()) {\n      update_allocation_limits_after_loading_ \u003d true;\n    }\n    is_full_gc_during_loading_ \u003d false;\n  }\n```\n\nBut ShouldOptimizeForLoadTime() implies is_full_gc_during_loading_ AFAICT (not necessarily the other way around).\nSo it looks like we can remove is_full_gc_during_loading_ entirely.",
+      "parentUuid": "9fa08f31_05db0cb3",
+      "range": {
+        "startLine": 2494,
+        "startChar": 7,
+        "endLine": 2494,
+        "endChar": 33
+      },
+      "revId": "aa2a6f695e8c89efdd05d1174b6ca4fde0585206",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
