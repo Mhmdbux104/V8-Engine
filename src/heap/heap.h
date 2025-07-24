@@ -1993,6 +1993,7 @@ class Heap final {
   void NotifyBackgrounded();
 
   V8_EXPORT_PRIVATE bool ShouldOptimizeForLoadTime() const;
+  V8_EXPORT_PRIVATE bool IsLoading() const;
   void NotifyLoadingStarted();
   void NotifyLoadingEnded();
 
