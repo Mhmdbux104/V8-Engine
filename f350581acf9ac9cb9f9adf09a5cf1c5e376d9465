@@ -33,6 +33,24 @@
       "message": "I am not sure I would understand better what a JSInterfaceAssembler does. How about JSTrampolineAssembler? Or just merge the code straight up into the normal CSA?",
       "revId": "f350581acf9ac9cb9f9adf09a5cf1c5e376d9465",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f493935_dc80a9b6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-07-24T13:36:30Z",
+      "side": 1,
+      "message": "Merging into normal CSA sounds dangerous since this assembler makes assumptions about linkage that are not valid everywhere.\nI\u0027ll rename to `JSTrampolineAssembler` if you like that better. I was already considering renaming the `JSTrampolineDescriptor` since IIUC it\u0027s not only used for \"trampolines\" but for anything with JS linkage. But than again since is all not in components I\u0027m an expert in, so maybe I should just drop all this renaming and cleanup...",
+      "parentUuid": "2192c952_044eddb4",
+      "revId": "f350581acf9ac9cb9f9adf09a5cf1c5e376d9465",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
