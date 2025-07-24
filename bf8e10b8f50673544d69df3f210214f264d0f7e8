@@ -16,6 +16,23 @@
       "message": "+mlippautz@ for include/v8-metrics.h",
       "revId": "bf8e10b8f50673544d69df3f210214f264d0f7e8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f98f3133_1b271898",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-07-24T13:33:58Z",
+      "side": 1,
+      "message": "lgtm (stamp, no review)",
+      "revId": "bf8e10b8f50673544d69df3f210214f264d0f7e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
