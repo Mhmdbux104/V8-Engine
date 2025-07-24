@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "caec1962_8cb13ac2",
+        "filename": "src/handles/handles-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-07-24T14:08:18Z",
+      "side": 1,
+      "message": "this looks like it\u0027s almost exactly the same as creating a new handle scope per iteration of the loop; I\u0027m assuming there was a good reason for not doing this before?",
+      "range": {
+        "startLine": 225,
+        "startChar": 0,
+        "endLine": 225,
+        "endChar": 27
+      },
+      "revId": "97351802ecb14706d515c24bb4b8b822ffc5b4ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
