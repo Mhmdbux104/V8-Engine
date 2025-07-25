@@ -149,7 +149,9 @@ using Variable = SnapshotTable<OpIndex, VariableData>::Key;
   V(WasmAllocateStruct)                   \
   V(WasmRefFunc)                          \
   V(StringAsWtf16)                        \
-  V(StringPrepareForGetCodeUnit)
+  V(StringPrepareForGetCodeUnit)          \
+  V(WasmSuspend)                          \
+  V(WasmResume)
 
 #ifdef V8_ENABLE_WASM_DEINTERLEAVED_MEM_OPS
 #define TURBOSHAFT_DEINTERLEAVED_OPERATION_LIST(V) \
@@ -346,8 +348,7 @@ using Variable = SnapshotTable<OpIndex, VariableData>::Key;
   V(GenericUnop)                                 \
   V(ToNumberOrNumeric)
 
-#define TURBOSHAFT_JS_OPERATION_LIST(V)        \
-  TURBOSHAFT_JS_THROWING_OPERATION_LIST(V)
+#define TURBOSHAFT_JS_OPERATION_LIST(V) TURBOSHAFT_JS_THROWING_OPERATION_LIST(V)
 
 // These are operations that are not Machine operations and need to be lowered
 // before Instruction Selection, but they are not lowered during the
@@ -3288,7 +3289,6 @@ struct AtomicWord32PairOp : OperationT<AtomicWord32PairOp> {
                                           : V<Word32>::Invalid();
   }
 
-
   AtomicWord32PairOp(V<WordPtr> base, OptionalV<WordPtr> index,
                      OptionalV<Word32> value_low, OptionalV<Word32> value_high,
                      OptionalV<Word32> expected_low,
@@ -3377,7 +3377,6 @@ struct MemoryBarrierOp : FixedArityOperationT<0, MemoryBarrierOp> {
       ZoneVector<MaybeRegisterRepresentation>& storage) const {
     return {};
   }
-
 
   auto options() const { return std::tuple{memory_order}; }
   void PrintOptions(std::ostream& os) const;
@@ -3897,7 +3896,6 @@ struct WasmStackCheckOp : FixedArityOperationT<0, WasmStackCheckOp> {
     return {};
   }
 
-
   auto options() const { return std::tuple{kind}; }
 };
 
@@ -4065,6 +4063,62 @@ struct OsrValueOp : FixedArityOperationT<0, OsrValueOp> {
 
   explicit OsrValueOp(int32_t index) : Base(), index(index) {}
   auto options() const { return std::tuple{index}; }
+};
+
+struct WasmResumeOp : FixedArityOperationT<1, WasmResumeOp> {
+  static constexpr OpEffects effects = OpEffects().CanChangeControlFlow();
+
+  V<WasmContinuationObject> cont() const {
+    return input<WasmContinuationObject>(0);
+  }
+
+  explicit WasmResumeOp(V<WasmContinuationObject> cont) : Base(cont) {}
+
+  base::Vector<const RegisterRepresentation> outputs_rep() const {
+    return RepVector<RegisterRepresentation::Tagged()>();
+  }
+
+  base::Vector<const MaybeRegisterRepresentation> inputs_rep(
+      ZoneVector<MaybeRegisterRepresentation>& storage) const {
+    return {};
+  }
+
+  template <typename Fn, typename Mapper>
+  V8_INLINE auto Explode(Fn fn, Mapper& mapper) const {
+    V<WasmContinuationObject> mapped_cont = mapper.Map(cont());
+    return fn(mapped_cont);
+  }
+
+  V8_EXPORT_PRIVATE void Validate(const Graph& graph) {}
+
+  auto options() const { return std::tuple{}; }
+};
+
+struct WasmSuspendOp : FixedArityOperationT<1, WasmSuspendOp> {
+  static constexpr OpEffects effects = OpEffects().CanChangeControlFlow();
+
+  V<WasmTagObject> suspend_tag() const { return input<WasmTagObject>(0); }
+
+  explicit WasmSuspendOp(V<WasmTagObject> tag) : Base(tag) {}
+
+  base::Vector<const RegisterRepresentation> outputs_rep() const {
+    return RepVector<RegisterRepresentation::Tagged()>();
+  }
+
+  base::Vector<const MaybeRegisterRepresentation> inputs_rep(
+      ZoneVector<MaybeRegisterRepresentation>& storage) const {
+    return {};
+  }
+
+  template <typename Fn, typename Mapper>
+  V8_INLINE auto Explode(Fn fn, Mapper& mapper) const {
+    V<WasmTagObject> mapped_tag = mapper.Map(suspend_tag());
+    return fn(mapped_tag);
+  }
+
+  V8_EXPORT_PRIVATE void Validate(const Graph& graph) {}
+
+  auto options() const { return std::tuple{}; }
 };
 
 struct TSCallDescriptor : public NON_EXPORTED_BASE(ZoneObject) {
@@ -5257,7 +5311,6 @@ struct ConvertJSPrimitiveToObjectOp
                                ConvertReceiverMode mode)
       : Base(value, native_context, global_proxy), mode(mode) {}
 
-
   auto options() const { return std::tuple{mode}; }
 };
 
@@ -5514,7 +5567,6 @@ struct BigIntComparisonOp : FixedArityOperationT<2, BigIntComparisonOp> {
   BigIntComparisonOp(V<BigInt> left, V<BigInt> right, Kind kind)
       : Base(left, right), kind(kind) {}
 
-
   auto options() const { return std::tuple{kind}; }
 };
 V8_EXPORT_PRIVATE std::ostream& operator<<(std::ostream& os,
@@ -5545,7 +5597,6 @@ struct BigIntUnaryOp : FixedArityOperationT<1, BigIntUnaryOp> {
   V<BigInt> input() const { return Base::input<BigInt>(0); }
 
   BigIntUnaryOp(V<BigInt> input, Kind kind) : Base(input), kind(kind) {}
-
 
   auto options() const { return std::tuple{kind}; }
 };
@@ -5596,7 +5647,6 @@ struct StringAtOp : FixedArityOperationT<2, StringAtOp> {
   StringAtOp(V<String> string, V<WordPtr> position, Kind kind)
       : Base(string, position), kind(kind) {}
 
-
   auto options() const { return std::tuple{kind}; }
 };
 V8_EXPORT_PRIVATE std::ostream& operator<<(std::ostream& os,
@@ -5630,7 +5680,6 @@ struct StringToCaseIntlOp : FixedArityOperationT<1, StringToCaseIntlOp> {
 
   StringToCaseIntlOp(V<String> string, Kind kind) : Base(string), kind(kind) {}
 
-
   auto options() const { return std::tuple{kind}; }
 };
 V8_EXPORT_PRIVATE std::ostream& operator<<(std::ostream& os,
@@ -5655,7 +5704,6 @@ struct StringLengthOp : FixedArityOperationT<1, StringLengthOp> {
   V<String> string() const { return Base::input<String>(0); }
 
   explicit StringLengthOp(V<String> string) : Base(string) {}
-
 
   auto options() const { return std::tuple{}; }
 };
@@ -5715,7 +5763,6 @@ struct StringIndexOfOp : FixedArityOperationT<3, StringIndexOfOp> {
   StringIndexOfOp(V<String> string, V<String> search, V<Smi> position)
       : Base(string, search, position) {}
 
-
   auto options() const { return std::tuple{}; }
 };
 
@@ -5743,7 +5790,6 @@ struct StringFromCodePointAtOp
 
   StringFromCodePointAtOp(V<String> string, V<WordPtr> index)
       : Base(string, index) {}
-
 
   auto options() const { return std::tuple{}; }
 };
@@ -5774,7 +5820,6 @@ struct StringSubstringOp : FixedArityOperationT<3, StringSubstringOp> {
   StringSubstringOp(V<String> string, V<Word32> start, V<Word32> end)
       : Base(string, start, end) {}
 
-
   auto options() const { return std::tuple{}; }
 };
 
@@ -5803,7 +5848,6 @@ struct StringConcatOp : FixedArityOperationT<3, StringConcatOp> {
 
   StringConcatOp(V<Smi> length, V<String> left, V<String> right)
       : Base(length, left, right) {}
-
 
   auto options() const { return std::tuple{}; }
 };
@@ -5838,7 +5882,6 @@ struct StringComparisonOp : FixedArityOperationT<2, StringComparisonOp> {
 
   StringComparisonOp(V<String> left, V<String> right, Kind kind)
       : Base(left, right), kind(kind) {}
-
 
   auto options() const { return std::tuple{kind}; }
 };
@@ -5895,7 +5938,6 @@ struct ArgumentsLengthOp : FixedArityOperationT<0, ArgumentsLengthOp> {
     DCHECK_IMPLIES(kind == Kind::kArguments, formal_parameter_count == 0);
   }
 
-
   auto options() const { return std::tuple{kind, formal_parameter_count}; }
 };
 V8_EXPORT_PRIVATE std::ostream& operator<<(std::ostream& os,
@@ -5928,7 +5970,6 @@ struct NewArgumentsElementsOp
       : Base(arguments_count),
         type(type),
         formal_parameter_count(formal_parameter_count) {}
-
 
   auto options() const { return std::tuple{type, formal_parameter_count}; }
 };
@@ -5994,7 +6035,6 @@ struct LoadTypedElementOp : FixedArityOperationT<4, LoadTypedElementOp> {
                      OpIndex index, ExternalArrayType array_type)
       : Base(buffer, base, external, index), array_type(array_type) {}
 
-
   auto options() const { return std::tuple{array_type}; }
 };
 
@@ -6029,7 +6069,6 @@ struct LoadDataViewElementOp : FixedArityOperationT<4, LoadDataViewElementOp> {
       : Base(object, storage, index, is_little_endian),
         element_type(element_type) {}
 
-
   auto options() const { return std::tuple{element_type}; }
 };
 
@@ -6053,7 +6092,6 @@ struct LoadStackArgumentOp : FixedArityOperationT<2, LoadStackArgumentOp> {
   OpIndex index() const { return Base::input(1); }
 
   LoadStackArgumentOp(OpIndex base, OpIndex index) : Base(base, index) {}
-
 
   auto options() const { return std::tuple{}; }
 };
@@ -6089,7 +6127,6 @@ struct StoreTypedElementOp : FixedArityOperationT<5, StoreTypedElementOp> {
                       OpIndex index, OpIndex value,
                       ExternalArrayType array_type)
       : Base(buffer, base, external, index, value), array_type(array_type) {}
-
 
   auto options() const { return std::tuple{array_type}; }
 };
@@ -6128,7 +6165,6 @@ struct StoreDataViewElementOp
                          ExternalArrayType element_type)
       : Base(object, storage, index, value, is_little_endian),
         element_type(element_type) {}
-
 
   auto options() const { return std::tuple{element_type}; }
 };
@@ -6174,7 +6210,6 @@ struct TransitionAndStoreArrayElementOp
         kind(kind),
         fast_map(fast_map),
         double_map(double_map) {}
-
 
   RegisterRepresentation value_representation() const {
     switch (kind) {
@@ -6233,7 +6268,6 @@ struct CompareMapsOp : OperationT<CompareMapsOp> {
       input(1) = map.value();
     }
   }
-
 
   auto options() const { return std::tuple{maps}; }
   void PrintOptions(std::ostream& os) const;
@@ -6332,7 +6366,6 @@ struct AssumeMapOp : FixedArityOperationT<1, AssumeMapOp> {
   AssumeMapOp(V<HeapObject> heap_object, ZoneRefSet<Map> maps)
       : Base(heap_object), maps(std::move(maps)) {}
 
-
   auto options() const { return std::tuple{maps}; }
   void PrintOptions(std::ostream& os) const;
 };
@@ -6418,7 +6451,6 @@ struct LoadMessageOp : FixedArityOperationT<1, LoadMessageOp> {
 
   explicit LoadMessageOp(V<WordPtr> offset) : Base(offset) {}
 
-
   auto options() const { return std::tuple{}; }
 };
 
@@ -6440,7 +6472,6 @@ struct StoreMessageOp : FixedArityOperationT<2, StoreMessageOp> {
 
   explicit StoreMessageOp(V<WordPtr> offset, V<Object> object)
       : Base(offset, object) {}
-
 
   auto options() const { return std::tuple{}; }
 };
@@ -6472,7 +6503,6 @@ struct SameValueOp : FixedArityOperationT<2, SameValueOp> {
   SameValueOp(V<Object> left, V<Object> right, Mode mode)
       : Base(left, right), mode(mode) {}
 
-
   auto options() const { return std::tuple{mode}; }
 };
 V8_EXPORT_PRIVATE std::ostream& operator<<(std::ostream& os,
@@ -6494,7 +6524,6 @@ struct Float64SameValueOp : FixedArityOperationT<2, Float64SameValueOp> {
   V<Float64> right() const { return Base::input<Float64>(1); }
 
   Float64SameValueOp(V<Float64> left, V<Float64> right) : Base(left, right) {}
-
 
   auto options() const { return std::tuple{}; }
 };
@@ -6624,7 +6653,6 @@ struct FastApiCallOp : OperationT<FastApiCallOp> {
               base::VectorOf(mapped_arguments), parameters, out_reps);
   }
 
-
   static FastApiCallOp& New(
       Graph* graph, V<FrameState> frame_state, V<Object> data_argument,
       V<Context> context, base::Vector<const OpIndex> arguments,
@@ -6654,7 +6682,6 @@ struct RuntimeAbortOp : FixedArityOperationT<0, RuntimeAbortOp> {
 
   explicit RuntimeAbortOp(AbortReason reason) : reason(reason) {}
 
-
   auto options() const { return std::tuple{reason}; }
 };
 
@@ -6677,7 +6704,6 @@ struct EnsureWritableFastElementsOp
 
   EnsureWritableFastElementsOp(OpIndex object, OpIndex elements)
       : Base(object, elements) {}
-
 
   auto options() const { return std::tuple{}; }
 };
@@ -6739,7 +6765,6 @@ struct TransitionElementsKindOp
   TransitionElementsKindOp(OpIndex object, const ElementsTransition& transition)
       : Base(object), transition(transition) {}
 
-
   auto options() const { return std::tuple{transition}; }
 };
 
@@ -6761,7 +6786,6 @@ struct TransitionElementsKindOrCheckMapOp
       V<HeapObject> object, V<Map> map, V<FrameState> frame_state,
       const ElementsTransitionWithMultipleSources& transition)
       : Base(object, map, frame_state), transition(transition) {}
-
 
   auto options() const { return std::tuple{transition}; }
 };
@@ -6801,7 +6825,6 @@ struct FindOrderedHashEntryOp
 
   FindOrderedHashEntryOp(OpIndex data_structure, V<Word32> key, Kind kind)
       : Base(data_structure, key), kind(kind) {}
-
 
   auto options() const { return std::tuple{kind}; }
 };
@@ -6852,7 +6875,6 @@ struct GlobalGetOp : FixedArityOperationT<1, GlobalGetOp> {
       ZoneVector<MaybeRegisterRepresentation>& storage) const {
     return MaybeRepVector<MaybeRegisterRepresentation::Tagged()>();
   }
-
 
   auto options() const { return std::tuple{global}; }
 };
@@ -7082,7 +7104,6 @@ struct WasmTypeCheckOp : OperationT<WasmTypeCheckOp> {
                : MaybeRepVector<MaybeRegisterRepresentation::Tagged()>();
   }
 
-
   auto options() const { return std::tuple{config}; }
 
   static WasmTypeCheckOp& New(Graph* graph, V<Object> object,
@@ -7126,7 +7147,6 @@ struct WasmTypeCastOp : OperationT<WasmTypeCastOp> {
                                 MaybeRegisterRepresentation::Tagged()>()
                : MaybeRepVector<MaybeRegisterRepresentation::Tagged()>();
   }
-
 
   auto options() const { return std::tuple{config}; }
 
@@ -7206,7 +7226,6 @@ struct ExternConvertAnyOp : FixedArityOperationT<1, ExternConvertAnyOp> {
       ZoneVector<MaybeRegisterRepresentation>& storage) const {
     return MaybeRepVector<MaybeRegisterRepresentation::Tagged()>();
   }
-
 
   auto options() const { return std::tuple(); }
 };
@@ -7611,7 +7630,6 @@ struct ArrayLengthOp : FixedArityOperationT<1, ArrayLengthOp> {
     return MaybeRepVector<RegisterRepresentation::Tagged()>();
   }
 
-
   auto options() const { return std::tuple{null_check}; }
 };
 
@@ -7968,7 +7986,6 @@ struct Simd128BinopOp : FixedArityOperationT<2, Simd128BinopOp> {
   V<Simd128> left() const { return input<Simd128>(0); }
   V<Simd128> right() const { return input<Simd128>(1); }
 
-
   auto options() const { return std::tuple{kind}; }
 };
 V8_EXPORT_PRIVATE std::ostream& operator<<(std::ostream& os,
@@ -8084,7 +8101,6 @@ struct Simd128UnaryOp : FixedArityOperationT<1, Simd128UnaryOp> {
 
   V<Simd128> input() const { return Base::input<Simd128>(0); }
 
-
   auto options() const { return std::tuple{kind}; }
 };
 V8_EXPORT_PRIVATE std::ostream& operator<<(std::ostream& os,
@@ -8121,7 +8137,6 @@ struct Simd128ReduceOp : FixedArityOperationT<1, Simd128ReduceOp> {
   Simd128ReduceOp(V<Simd128> input, Kind kind) : Base(input), kind(kind) {}
 
   V<Simd128> input() const { return Base::input<Simd128>(0); }
-
 
   auto options() const { return std::tuple{kind}; }
 };
@@ -8169,7 +8184,6 @@ struct Simd128ShiftOp : FixedArityOperationT<2, Simd128ShiftOp> {
   V<Simd128> input() const { return Base::input<Simd128>(0); }
   V<Word32> shift() const { return Base::input<Word32>(1); }
 
-
   auto options() const { return std::tuple{kind}; }
 };
 V8_EXPORT_PRIVATE std::ostream& operator<<(std::ostream& os,
@@ -8209,7 +8223,6 @@ struct Simd128TestOp : FixedArityOperationT<1, Simd128TestOp> {
   Simd128TestOp(V<Simd128> input, Kind kind) : Base(input), kind(kind) {}
 
   V<Simd128> input() const { return Base::input<Simd128>(0); }
-
 
   auto options() const { return std::tuple{kind}; }
 };
@@ -8262,7 +8275,6 @@ struct Simd128SplatOp : FixedArityOperationT<1, Simd128SplatOp> {
   Simd128SplatOp(V<Any> input, Kind kind) : Base(input), kind(kind) {}
 
   V<Any> input() const { return Base::input<Any>(0); }
-
 
   auto options() const { return std::tuple{kind}; }
 };
@@ -8321,7 +8333,6 @@ struct Simd128TernaryOp : FixedArityOperationT<3, Simd128TernaryOp> {
   V<Simd128> first() const { return input<Simd128>(0); }
   V<Simd128> second() const { return input<Simd128>(1); }
   V<Simd128> third() const { return input<Simd128>(2); }
-
 
   auto options() const { return std::tuple{kind}; }
 };
@@ -8969,7 +8980,6 @@ struct Simd256UnaryOp : FixedArityOperationT<1, Simd256UnaryOp> {
 
   OpIndex input() const { return Base::input(0); }
 
-
   auto options() const { return std::tuple{kind}; }
 };
 std::ostream& operator<<(std::ostream& os, Simd256UnaryOp::Kind kind);
@@ -9114,7 +9124,6 @@ struct Simd256BinopOp : FixedArityOperationT<2, Simd256BinopOp> {
   OpIndex left() const { return input(0); }
   OpIndex right() const { return input(1); }
 
-
   auto options() const { return std::tuple{kind}; }
 };
 
@@ -9156,7 +9165,6 @@ struct Simd256ShiftOp : FixedArityOperationT<2, Simd256ShiftOp> {
 
   V<Simd256> input() const { return Base::input<Simd256>(0); }
   V<Word32> shift() const { return Base::input<Word32>(1); }
-
 
   auto options() const { return std::tuple{kind}; }
 };
@@ -9211,7 +9219,6 @@ struct Simd256TernaryOp : FixedArityOperationT<3, Simd256TernaryOp> {
   V<Simd256> second() const { return input<Simd256>(1); }
   V<Simd256> third() const { return input<Simd256>(2); }
 
-
   auto options() const { return std::tuple{kind}; }
 };
 std::ostream& operator<<(std::ostream& os, Simd256TernaryOp::Kind kind);
@@ -9259,7 +9266,6 @@ struct Simd256SplatOp : FixedArityOperationT<1, Simd256SplatOp> {
 
   OpIndex input() const { return Base::input(0); }
 
-
   auto options() const { return std::tuple{kind}; }
 };
 std::ostream& operator<<(std::ostream& os, Simd256SplatOp::Kind kind);
@@ -9302,7 +9308,6 @@ struct Simd256ShufdOp : FixedArityOperationT<1, Simd256ShufdOp> {
 
   V<Simd256> input() const { return Base::input<Simd256>(0); }
 
-
   auto options() const { return std::tuple{control}; }
 
   void PrintOptions(std::ostream& os) const;
@@ -9327,7 +9332,6 @@ struct Simd256ShufpsOp : FixedArityOperationT<2, Simd256ShufpsOp> {
 
   V<Simd256> left() const { return Base::input<Simd256>(0); }
   V<Simd256> right() const { return Base::input<Simd256>(1); }
-
 
   auto options() const { return std::tuple{control}; }
 
@@ -9361,7 +9365,6 @@ struct Simd256UnpackOp : FixedArityOperationT<2, Simd256UnpackOp> {
 
   V<Simd256> left() const { return Base::input<Simd256>(0); }
   V<Simd256> right() const { return Base::input<Simd256>(1); }
-
 
   auto options() const { return std::tuple{kind}; }
 };
@@ -9422,7 +9425,6 @@ struct GetContinuationPreservedEmbedderDataOp
 
   GetContinuationPreservedEmbedderDataOp() : Base() {}
 
-
   auto options() const { return std::tuple{}; }
 };
 
@@ -9439,7 +9441,6 @@ struct SetContinuationPreservedEmbedderDataOp
 
   explicit SetContinuationPreservedEmbedderDataOp(V<Object> value)
       : Base(value) {}
-
 
   auto options() const { return std::tuple{}; }
 };
