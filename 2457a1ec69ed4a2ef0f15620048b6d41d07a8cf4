@@ -16,6 +16,23 @@
       "message": "Matthias: PTAL.\n\nThomas: FYI. Thanks for reporting!",
       "revId": "2457a1ec69ed4a2ef0f15620048b6d41d07a8cf4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1f77ee5_6244a9d9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-07-25T14:22:18Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "2457a1ec69ed4a2ef0f15620048b6d41d07a8cf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
