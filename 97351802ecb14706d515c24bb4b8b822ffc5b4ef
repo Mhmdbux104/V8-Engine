@@ -166,6 +166,30 @@
       },
       "revId": "97351802ecb14706d515c24bb4b8b822ffc5b4ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "274f61af_62fb531f",
+        "filename": "src/handles/handles-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-07-25T15:51:08Z",
+      "side": 1,
+      "message": "Yup, x64 with 100 handles: 62, 144, 79, 140, 78, 78 (probably a 1-generation CPU difference compared to Leszek?).\n\nThe drawbacks of [one HS] would be amplified if the loop performed allocations and GC. They can also be highlighted by creating more handles, such as a million:\n\n```\n[one HS] 3.73 ms\n[HS each] 1.35 ms\n[Reset each] 0.71 ms\n[Realloc each] 1.31 ms\n[Reset 1024] 0.72 ms\n[Realloc 1024] 0.73 ms\n```\n\nI suppose the optimized `Reset()` is so fast that the \"are we at 1024 yet\" mask and branch is in comparison too slow to be worth doing.",
+      "parentUuid": "305ec74d_e258085c",
+      "range": {
+        "startLine": 225,
+        "startChar": 0,
+        "endLine": 225,
+        "endChar": 27
+      },
+      "revId": "97351802ecb14706d515c24bb4b8b822ffc5b4ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
