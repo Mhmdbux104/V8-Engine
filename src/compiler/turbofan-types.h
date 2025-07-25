@@ -190,6 +190,7 @@ namespace compiler {
   V(NumericOrString,              kNumeric | kString) \
   V(NumberOrUndefined,            kNumber | kUndefined) \
   V(NumberOrUndefinedOrHole,      kNumberOrUndefined | kHole) \
+  V(Signed31OrHole,               kSigned31 | kHole) \
   V(PlainPrimitive,               kNumber | kString | kBoolean | \
                                   kNullOrUndefined) \
   V(NonBigIntPrimitive,           kSymbol | kPlainPrimitive) \

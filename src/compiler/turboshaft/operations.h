@@ -5007,6 +5007,7 @@ struct ConvertJSPrimitiveToUntaggedOp
   enum class InputAssumptions : uint8_t {
     kBoolean,
     kSmi,
+    kSmiOrHole,
     kNumberOrOddball,
     kPlainPrimitive,
   };
