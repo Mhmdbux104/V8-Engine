@@ -142,6 +142,30 @@
       },
       "revId": "97351802ecb14706d515c24bb4b8b822ffc5b4ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "305ec74d_e258085c",
+        "filename": "src/handles/handles-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-07-25T15:27:07Z",
+      "side": 1,
+      "message": "fwiw I don\u0027t see that on my x64 workstation, for 100 handles I get:\n```\n[one HS]  min: 67.1, avg: 68.2 ns/loop\n[HS each iteration]  min: 152.5, avg: 155.0 ns/loop\n[Reset each iteration]  min: 84.3, avg: 86.1 ns/loop\n[Realloc each iteration]  min: 147.0, avg: 148.9 ns/loop\n[Reset every 1024]  min: 83.9, avg: 85.3 ns/loop\n[Realloc every 1024]  min: 83.8, avg: 85.2 ns/loop\n```\n(the numbers are otherwise shockingly close to the M3 numbers)",
+      "parentUuid": "8647ec8c_abc69085",
+      "range": {
+        "startLine": 225,
+        "startChar": 0,
+        "endLine": 225,
+        "endChar": 27
+      },
+      "revId": "97351802ecb14706d515c24bb4b8b822ffc5b4ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
