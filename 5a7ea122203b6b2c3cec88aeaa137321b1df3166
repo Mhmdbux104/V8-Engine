@@ -169,6 +169,30 @@
       },
       "revId": "5a7ea122203b6b2c3cec88aeaa137321b1df3166",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09b9bbc7_6f477e3e",
+        "filename": "gni/v8.gni",
+        "patchSetId": 5
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-07-25T19:40:45Z",
+      "side": 1,
+      "message": "Hi Julie, in Edge we run the browser in jitless mode, in some cases, by passing the flags `--jitless --wasm-jitless`. We ensured that no code is jitted, so TurboFan is never required at runtime. We use indeed generic JSToWasm and WasmToJS wrappers to avoid any compilation.\n\nHowever, we do not build with `v8_enable_turbofan \u003d false`, it might be that there is some compilation issue when that flag is off that might require some small refactoring, I don\u0027t know because we have never tried, but at runtime definitely no compilation happens.",
+      "parentUuid": "cd2d765a_af8c1e31",
+      "range": {
+        "startLine": 152,
+        "startChar": 6,
+        "endLine": 153,
+        "endChar": 31
+      },
+      "revId": "5a7ea122203b6b2c3cec88aeaa137321b1df3166",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
