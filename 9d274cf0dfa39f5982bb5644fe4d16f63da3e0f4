@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59caae4d_7350620b",
+        "filename": "test/test262/test262.status",
+        "patchSetId": 2
+      },
+      "lineNbr": 576,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-07-25T06:58:20Z",
+      "side": 1,
+      "message": "See these test skips in mjsunit:\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/test/mjsunit/mjsunit.status;l\u003d1529;drc\u003d1c74971bf6a2696e17ea041040d0295943f180ea\n\nMaybe you can create a similar separate config section for Android below, to skip the tests only there?",
+      "revId": "9d274cf0dfa39f5982bb5644fe4d16f63da3e0f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
