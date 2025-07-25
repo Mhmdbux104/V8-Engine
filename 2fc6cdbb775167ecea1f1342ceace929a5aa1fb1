@@ -63,6 +63,30 @@
       },
       "revId": "2fc6cdbb775167ecea1f1342ceace929a5aa1fb1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2322841_4d72bcbc",
+        "filename": "src/wasm/streaming-decoder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-07-25T15:00:25Z",
+      "side": 1,
+      "message": "Oh, and now this could just be `base::VectorOf(last_wire_byte_vector);`",
+      "parentUuid": "e23b02d0_1baa1849",
+      "range": {
+        "startLine": 269,
+        "startChar": 37,
+        "endLine": 269,
+        "endChar": 77
+      },
+      "revId": "2fc6cdbb775167ecea1f1342ceace929a5aa1fb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
