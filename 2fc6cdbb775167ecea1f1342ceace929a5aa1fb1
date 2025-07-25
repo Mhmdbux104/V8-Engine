@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e0a746a_1475b59f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-07-25T14:44:06Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "2fc6cdbb775167ecea1f1342ceace929a5aa1fb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6fe505ae_cbb878f3",
+        "filename": "src/wasm/streaming-decoder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-07-25T14:44:06Z",
+      "side": 1,
+      "message": "IIUC, this could also be `last_wire_byte_vector-\u003esize()`, right? (No preference, just checking.)",
+      "range": {
+        "startLine": 269,
+        "startChar": 37,
+        "endLine": 269,
+        "endChar": 77
+      },
+      "revId": "2fc6cdbb775167ecea1f1342ceace929a5aa1fb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
