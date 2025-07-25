@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d5974ea_6f3cccd1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-07-25T11:01:39Z",
+      "side": 1,
+      "message": "Nit:\n```suggestion\nBug: 403372470\nChange-Id: I7095a0301c3d11ed7bcafbabb37ad3387e2a9421\n```",
+      "revId": "b188e48756699a6e221f2eee1f618e1ee7dd5381",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "5e03c394_21ee1df9",
@@ -14,6 +31,69 @@
       "writtenOn": "2025-07-25T10:47:59Z",
       "side": 1,
       "message": "LGTM, thanks!",
+      "revId": "b188e48756699a6e221f2eee1f618e1ee7dd5381",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2583b3f0_93df672b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-07-25T11:01:39Z",
+      "side": 1,
+      "message": "LGTM with nits. 😊",
+      "revId": "b188e48756699a6e221f2eee1f618e1ee7dd5381",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba838159_16149e5a",
+        "filename": "test/mjsunit/wasm/custom-descriptors.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-07-25T11:01:39Z",
+      "side": 1,
+      "message": "The parameter is completely unused, maybe just drop it and only call the function once?",
+      "range": {
+        "startLine": 280,
+        "startChar": 0,
+        "endLine": 282,
+        "endChar": 57
+      },
+      "revId": "b188e48756699a6e221f2eee1f618e1ee7dd5381",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40690b82_446061a0",
+        "filename": "test/mjsunit/wasm/custom-descriptors.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-07-25T11:01:39Z",
+      "side": 1,
+      "message": "Nit: It\u0027s helpful to compile and assert parts of the error message, it\u0027s otherwise very easy for the test case to break and suddenly not test anything any more?",
+      "range": {
+        "startLine": 322,
+        "startChar": 19,
+        "endLine": 322,
+        "endChar": 54
+      },
       "revId": "b188e48756699a6e221f2eee1f618e1ee7dd5381",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
