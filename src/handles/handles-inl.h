@@ -222,6 +222,31 @@ HandleScope& HandleScope::operator=(HandleScope&& other) V8_NOEXCEPT {
   return *this;
 }
 
+void HandleScope::Reset() {
+  // TODO(clemensb): Before landing, fix this for `prev_next_` == nullptr (i.e.
+  // on construction there was not block in the isolate).
+  DCHECK_NOT_NULL(isolate_);
+  HandleScopeData* current = isolate_->handle_scope_data();
+
+  // Check if whole blocks need to be deleted.
+  if (V8_UNLIKELY(current->limit != prev_limit_)) {
+    current->limit = prev_limit_;
+    DeleteExtensions(isolate_);
+  }
+
+  // The memory range of previously allocated handles becomes invalid at this
+  // point.
+#ifdef ENABLE_LOCAL_HANDLE_ZAPPING
+  ZapRange(prev_next_, current->next);
+#endif
+  MSAN_ALLOCATED_UNINITIALIZED_MEMORY(
+      prev_next_, static_cast<size_t>(reinterpret_cast<Address>(current->next) -
+                                      reinterpret_cast<Address>(prev_next_)));
+
+  // Now actually reset the scope.
+  current->next = prev_next_;
+}
+
 void HandleScope::CloseScope(Isolate* isolate, Address* prev_next,
                              Address* prev_limit) {
 #ifdef DEBUG

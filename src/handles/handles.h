@@ -280,6 +280,11 @@ class V8_NODISCARD HandleScope {
 
   inline HandleScope& operator=(HandleScope&& other) V8_NOEXCEPT;
 
+  // Resets this HandleScope (equivalent to `*this = HandleScope{isolate_}`).
+  // It can be useful to call this periodically in a potentially long-running
+  // loop to avoid accumulating many handles across iterations.
+  inline void Reset();
+
   // Counts the number of allocated handles.
   V8_EXPORT_PRIVATE static int NumberOfHandles(Isolate* isolate);
 

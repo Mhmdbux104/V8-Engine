@@ -9,6 +9,7 @@
 #include <sys/stat.h>
 
 #include <algorithm>
+#include <chrono>
 #include <fstream>
 #include <iomanip>
 #include <iterator>
@@ -5032,6 +5033,106 @@ void Shell::WriteChars(const char* name, uint8_t* buffer, size_t buffer_size) {
   base::Fclose(file);
 }
 
+namespace {
+void MeasureHandleScopes(i::Isolate* isolate) {
+  // Create an outer handle scope with one handle to avoid the situation that we
+  // are allocating the first block globally.
+  i::HandleScope outer_scope{isolate};
+  i::HandleScope::CreateHandle(isolate, 0);
+
+  printf("\nMeasuring performance of HandleScopes...\n");
+  fflush(stdout);
+  auto Time = [](const char* name, std::function<void()> fn) {
+    printf("[%s]\n", name);
+    float min = 0;
+    float sum = 0;
+    for (int it = 0; it < 10; ++it) {
+      int num_runs = 0;
+      auto start = std::chrono::steady_clock::now();
+      auto end = start;
+      while (num_runs < 1000 * 1000 * 1000) {
+        num_runs += 1000;
+        for (int run = 0; run < 1000; ++run) {
+          fn();
+        }
+        end = std::chrono::steady_clock::now();
+        if (std::chrono::duration_cast<std::chrono::milliseconds>(end - start)
+                .count() > 1000) {
+          // Stop after 1 second.
+          break;
+        }
+      }
+      int us = static_cast<int>(
+          std::chrono::duration_cast<std::chrono::microseconds>(end - start)
+              .count());
+      float ns_per_loop = us * 1.e3 / num_runs;
+      printf("%s%.1f", it == 0 ? "" : ", ", ns_per_loop);
+      fflush(stdout);
+      sum += ns_per_loop;
+      min = it == 0 ? ns_per_loop : std::min(min, ns_per_loop);
+    }
+    printf(" --> min: %.1f, avg: %.1f ns/loop\n", min, sum * .1);
+  };
+  for (int num_handles : {0, 1, 100, 10000}) {
+    printf("\n");
+    printf("---------\n");
+    printf("--------- Num handles: %d\n", num_handles);
+    printf("---------\n");
+    // 1st experiment: One HandleScope.
+    Time("one HS", [isolate, num_handles] {
+      i::HandleScope handle_scope{isolate};
+      for (int i = 0; i < num_handles; ++i) {
+        i::HandleScope::CreateHandle(isolate, 0);
+      }
+    });
+
+    // 2nd experiment: New HandleScope in each iteration.
+    Time("HS each iteration", [isolate, num_handles] {
+      for (int i = 0; i < num_handles; ++i) {
+        i::HandleScope handle_scope{isolate};
+        i::HandleScope::CreateHandle(isolate, 0);
+      }
+    });
+
+    // 3rd experiment: Reset HandleScope in each iteration.
+    Time("Reset each iteration", [isolate, num_handles] {
+      i::HandleScope handle_scope{isolate};
+      for (int i = 0; i < num_handles; ++i) {
+        handle_scope.Reset();
+        i::HandleScope::CreateHandle(isolate, 0);
+      }
+    });
+
+    // 4th experiment: Reallocate HandleScope in each iteration.
+    Time("Realloc each iteration", [isolate, num_handles] {
+      std::optional<i::HandleScope> handle_scope;
+      for (int i = 0; i < num_handles; ++i) {
+        handle_scope.emplace(isolate);
+        i::HandleScope::CreateHandle(isolate, 0);
+      }
+    });
+
+    // 5th experiment: Reset HandleScope every 1024 iterations.
+    Time("Reset every 1024", [isolate, num_handles] {
+      i::HandleScope handle_scope{isolate};
+      for (int i = 0; i < num_handles; ++i) {
+        if ((i % 1024) == 0) handle_scope.Reset();
+        i::HandleScope::CreateHandle(isolate, 0);
+      }
+    });
+
+    // 6th experiment: Reallocate HandleScope every 1024 iterations.
+    Time("Realloc every 1024", [isolate, num_handles] {
+      std::optional<i::HandleScope> handle_scope;
+      for (int i = 0; i < num_handles; ++i) {
+        if ((i % 1024) == 0) handle_scope.emplace(isolate);
+        i::HandleScope::CreateHandle(isolate, 0);
+      }
+    });
+  }
+  base::OS::ExitProcess(0);
+}
+}  // namespace
 void Shell::RunShell(Isolate* isolate) {
   Global<Context> context;
   {
@@ -5040,6 +5141,7 @@ void Shell::RunShell(Isolate* isolate) {
   }
   PerIsolateData::RealmScope realm_scope(isolate, context);
   printf("V8 version %s\n", V8::GetVersion());
+  MeasureHandleScopes(reinterpret_cast<i::Isolate*>(isolate));
   while (true) {
     Global<Value> global_result;
     bool success;
