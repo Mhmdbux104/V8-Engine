@@ -46,6 +46,30 @@
       },
       "revId": "e99d9a5d17b141ef2644ec4f13e1c534141d39ab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67504762_0a551cc1",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3669,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-07-25T10:33:03Z",
+      "side": 1,
+      "message": "I think it would be healthier for `UpdateProtector` to make that decision, since it could be the case at some point that a particular protector is guarding against a particular attribute.\n\nWhat concrete performance problem are you resolving here anyway? Most of the protected names are pretty internal things, I wouldn\u0027t expect user code to ever set those values without changing them?",
+      "parentUuid": "83744409_fe14f006",
+      "range": {
+        "startLine": 3669,
+        "startChar": 2,
+        "endLine": 3669,
+        "endChar": 72
+      },
+      "revId": "e99d9a5d17b141ef2644ec4f13e1c534141d39ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
