@@ -16,6 +16,46 @@
       "message": "ptal",
       "revId": "f2003fcbb5daf516bba0aae5c0f5b5bb35e06d49",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8140fd1f_ebe4378d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-07-25T08:44:18Z",
+      "side": 1,
+      "message": "lgtm % checks (see comment)",
+      "revId": "f2003fcbb5daf516bba0aae5c0f5b5bb35e06d49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a279a69_e00ef677",
+        "filename": "src/heap/memory-chunk-inl.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-07-25T08:44:18Z",
+      "side": 1,
+      "message": "DCHECK here also that the trusted flag matches?\n\nWe should check in the HeapVerifier that they match. Heap verification after the GC should never see it set, but heap verification at the start of the atomic pause should have for some flag from incremental marking.",
+      "range": {
+        "startLine": 73,
+        "startChar": 19,
+        "endLine": 73,
+        "endChar": 39
+      },
+      "revId": "f2003fcbb5daf516bba0aae5c0f5b5bb35e06d49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
