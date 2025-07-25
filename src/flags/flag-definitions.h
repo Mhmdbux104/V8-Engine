@@ -1006,6 +1006,7 @@ DEFINE_INT(invocation_count_for_feedback_allocation, 8,
 #if defined(ANDROID)
 DEFINE_INT(invocation_count_for_maglev, 1000,
            "invocation count required for optimizing with Maglev")
+DEFINE_VALUE_IMPLICATION(high_end_android, invocation_count_for_maglev, 400)
 #else
 DEFINE_INT(invocation_count_for_maglev, 400,
            "invocation count required for optimizing with Maglev")
