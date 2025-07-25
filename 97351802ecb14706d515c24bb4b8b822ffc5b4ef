@@ -118,6 +118,30 @@
       },
       "revId": "97351802ecb14706d515c24bb4b8b822ffc5b4ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8647ec8c_abc69085",
+        "filename": "src/handles/handles-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-07-25T14:48:24Z",
+      "side": 1,
+      "message": "I created a little microbenchmark now, added in PS4.\n\nI see two trends (on my M3 max):\n- Resetting is ~twice as fast as destructing + reconstruction.\n- Resetting or reconstructing every 1024 iteration is the fastest (and both are equally fast).\n- Resetting in each iteration is measurably slower, but faster than all other variants.\n\nThere is one reproducible measurement that does not make sense to me though:\nFor 100 handles, I would expect config (5) and (6) do be identical to (1). (5) would reset once in the first iteration, (6) will allocate once. But for some reason both are significantly faster than (1).\nI\u0027ll take another look next week. Maybe someone spots the mistake.\n\nFor reference, my measurements for 100 handles were:\n95 / 151 / 84 / 159 / 61 / 62 ns/loop\n--\u003e reset / reconstruct every 1024 iterations is fastest, followed by reset in every iteration.",
+      "parentUuid": "84f56ec4_321e1f28",
+      "range": {
+        "startLine": 225,
+        "startChar": 0,
+        "endLine": 225,
+        "endChar": 27
+      },
+      "revId": "97351802ecb14706d515c24bb4b8b822ffc5b4ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
