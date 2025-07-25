@@ -22,6 +22,30 @@
       },
       "revId": "e99d9a5d17b141ef2644ec4f13e1c534141d39ab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83744409_fe14f006",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3669,
+      "author": {
+        "id": 4232364
+      },
+      "writtenOn": "2025-07-25T09:46:46Z",
+      "side": 1,
+      "message": "I think the change of enumerable should be taken into account, writable and configurable shouldn\u0027t",
+      "parentUuid": "4f48a296_88bc8577",
+      "range": {
+        "startLine": 3669,
+        "startChar": 2,
+        "endLine": 3669,
+        "endChar": 72
+      },
+      "revId": "e99d9a5d17b141ef2644ec4f13e1c534141d39ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
