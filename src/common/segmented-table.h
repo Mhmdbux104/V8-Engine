@@ -48,7 +48,7 @@ class V8_EXPORT_PRIVATE SegmentedTable {
   static constexpr bool kUseSegmentPool = false;
   static constexpr size_t kSegmentSize = 64 * KB;
 #else
-  static constexpr bool kUseSegmentPool = true;
+  static constexpr bool kUseSegmentPool = false;
   static constexpr size_t kSegmentSize = 16 * KB;
 #endif
 #else
