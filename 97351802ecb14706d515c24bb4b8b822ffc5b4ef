@@ -70,6 +70,30 @@
       },
       "revId": "97351802ecb14706d515c24bb4b8b822ffc5b4ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2940af6_b7d07219",
+        "filename": "src/handles/handles-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-07-25T10:34:45Z",
+      "side": 1,
+      "message": "The microbenchmark I used is definitely an example of a loop doing expensive work per iteration, where a couple of instructions of overhead per iteration wouldn\u0027t be expected to affect overall timing. (It did benefit significantly from reducing handle scope size by using the old macro, which is why it came up as possibly relevant.)\n\nMy admittedly vague recollection is that we tried the obvious approach of simply creating a fresh `HandleScope` on every iteration, found it to be too slow, and developed the `FOR_WITH_HANDLE_SCOPE` macro as a consequence of this observation. But as Leszek says, it could totally be that implementations and performances were different back then (as well as that I am misremembering).\n\nAs discussed offline, I would recommend to craft an additional microbenchmark that simulates a very cheap loop that doesn\u0027t do much more than creating a few handles per iteration.",
+      "parentUuid": "4b844055_7d4a192e",
+      "range": {
+        "startLine": 225,
+        "startChar": 0,
+        "endLine": 225,
+        "endChar": 27
+      },
+      "revId": "97351802ecb14706d515c24bb4b8b822ffc5b4ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
