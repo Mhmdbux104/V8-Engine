@@ -94,6 +94,30 @@
       },
       "revId": "97351802ecb14706d515c24bb4b8b822ffc5b4ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84f56ec4_321e1f28",
+        "filename": "src/handles/handles-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-07-25T10:52:06Z",
+      "side": 1,
+      "message": "Ack, thanks for challenging any unjustified assumption here! :) \nI\u0027ll write a microbenchmark to measure the overhead properly. It will never be fully representative for any real use case, but we should get an idea of the overhead.\n\nBut also note that this was never meant to be a performance improvement. It\u0027s a code health improvement, and I personally would be OK with paying a small price for that in terms of performance.",
+      "parentUuid": "a2940af6_b7d07219",
+      "range": {
+        "startLine": 225,
+        "startChar": 0,
+        "endLine": 225,
+        "endChar": 27
+      },
+      "revId": "97351802ecb14706d515c24bb4b8b822ffc5b4ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
