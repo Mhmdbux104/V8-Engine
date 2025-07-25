@@ -162,6 +162,30 @@
       },
       "revId": "b188e48756699a6e221f2eee1f618e1ee7dd5381",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbb8f974_d5ab785c",
+        "filename": "test/mjsunit/wasm/custom-descriptors.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1155467
+      },
+      "writtenOn": "2025-07-25T17:54:55Z",
+      "side": 1,
+      "message": "Marked as resolved.",
+      "parentUuid": "b9998f38_c2a2d785",
+      "range": {
+        "startLine": 322,
+        "startChar": 19,
+        "endLine": 322,
+        "endChar": 54
+      },
+      "revId": "b188e48756699a6e221f2eee1f618e1ee7dd5381",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
