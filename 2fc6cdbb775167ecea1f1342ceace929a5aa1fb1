@@ -39,6 +39,30 @@
       },
       "revId": "2fc6cdbb775167ecea1f1342ceace929a5aa1fb1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e23b02d0_1baa1849",
+        "filename": "src/wasm/streaming-decoder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-07-25T14:54:35Z",
+      "side": 1,
+      "message": "Right, that would be identical. And I find it slightly simpler, so changed to that.\nThat also makes the DCHECK below a bit less redundant.",
+      "parentUuid": "6fe505ae_cbb878f3",
+      "range": {
+        "startLine": 269,
+        "startChar": 37,
+        "endLine": 269,
+        "endChar": 77
+      },
+      "revId": "2fc6cdbb775167ecea1f1342ceace929a5aa1fb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
