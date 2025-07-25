@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "20a6ce0e_d32111c9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1155467
+      },
+      "writtenOn": "2025-07-25T17:54:25Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "8d5974ea_6f3cccd1",
+      "revId": "b188e48756699a6e221f2eee1f618e1ee7dd5381",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "5e03c394_21ee1df9",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 5
@@ -75,6 +93,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1d04d37_1676c4fd",
+        "filename": "test/mjsunit/wasm/custom-descriptors.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1155467
+      },
+      "writtenOn": "2025-07-25T17:54:25Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "ba838159_16149e5a",
+      "range": {
+        "startLine": 280,
+        "startChar": 0,
+        "endLine": 282,
+        "endChar": 57
+      },
+      "revId": "b188e48756699a6e221f2eee1f618e1ee7dd5381",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "40690b82_446061a0",
@@ -88,6 +130,30 @@
       "writtenOn": "2025-07-25T11:01:39Z",
       "side": 1,
       "message": "Nit: It\u0027s helpful to compile and assert parts of the error message, it\u0027s otherwise very easy for the test case to break and suddenly not test anything any more?",
+      "range": {
+        "startLine": 322,
+        "startChar": 19,
+        "endLine": 322,
+        "endChar": 54
+      },
+      "revId": "b188e48756699a6e221f2eee1f618e1ee7dd5381",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9998f38_c2a2d785",
+        "filename": "test/mjsunit/wasm/custom-descriptors.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1155467
+      },
+      "writtenOn": "2025-07-25T17:54:25Z",
+      "side": 1,
+      "message": "Good idea.",
+      "parentUuid": "40690b82_446061a0",
       "range": {
         "startLine": 322,
         "startChar": 19,
