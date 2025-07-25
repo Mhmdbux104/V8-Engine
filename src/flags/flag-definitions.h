@@ -1003,13 +1003,13 @@ DEFINE_INT(invocation_count_for_feedback_allocation, 8,
            "invocation count required for allocating feedback vectors")
 
 // Tiering: Maglev.
-#if defined(ANDROID)
-DEFINE_INT(invocation_count_for_maglev, 1000,
-           "invocation count required for optimizing with Maglev")
-#else
+#if V8_OS_ANDROID
+DEFINE_INT(
+    invocation_count_for_maglev_low_end, 1000,
+    "invocation count required for optimizing with Maglev on low end android")
+#endif  // V8_OS_ANDROID
 DEFINE_INT(invocation_count_for_maglev, 400,
            "invocation count required for optimizing with Maglev")
-#endif  // ANDROID
 DEFINE_INT(invocation_count_for_maglev_osr, 100,
            "invocation count required for maglev OSR")
 DEFINE_BOOL(osr_from_maglev, false,

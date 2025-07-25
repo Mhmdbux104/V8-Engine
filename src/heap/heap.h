@@ -332,6 +332,7 @@ class Heap final {
 
 #if V8_OS_ANDROID
   V8_EXPORT_PRIVATE static bool IsHighEndAndroid(uint64_t physical_memory);
+  inline bool IsHighEndAndroid() { return IsHighEndAndroid(physical_memory_); }
 #endif
   V8_EXPORT_PRIVATE static size_t HeapLimitMultiplier(uint64_t physical_memory);
 

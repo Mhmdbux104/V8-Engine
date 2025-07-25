@@ -128,6 +128,15 @@ void TraceRecompile(Isolate* isolate, Tagged<JSFunction> function,
   }
 }
 
+static int invocation_count_for_maglev(Isolate* isolate) {
+#if V8_OS_ANDROID
+  if (!v8_flags.high_end_android && !isolate->heap()->IsHighEndAndroid()) {
+    return v8_flags.invocation_count_for_maglev_low_end;
+  }
+#endif  // V8_OS_ANDROID
+  return v8_flags.invocation_count_for_maglev;
+}
+
 }  // namespace
 
 void TraceManualRecompile(Tagged<JSFunction> function, CodeKind code_kind,
@@ -199,8 +208,9 @@ int InterruptBudgetFor(Isolate* isolate, std::optional<CodeKind> code_kind,
     if (v8_flags.profile_guided_optimization) {
       switch (cached_tiering_decision) {
         case CachedTieringDecision::kDelayMaglev:
-          return (std::max(v8_flags.invocation_count_for_maglev,
-                           v8_flags.minimum_invocations_after_ic_update) +
+          return (std::max(invocation_count_for_maglev(isolate),
+                           static_cast<int>(
+                               v8_flags.minimum_invocations_after_ic_update)) +
                   v8_flags.invocation_count_for_maglev_with_delay) *
                  bytecode_length;
         case CachedTieringDecision::kEarlyMaglev:
@@ -210,14 +220,14 @@ int InterruptBudgetFor(Isolate* isolate, std::optional<CodeKind> code_kind,
         case CachedTieringDecision::kPending:
         case CachedTieringDecision::kEarlySparkplug:
         case CachedTieringDecision::kNormal:
-          return v8_flags.invocation_count_for_maglev * bytecode_length;
+          return invocation_count_for_maglev(isolate) * bytecode_length;
       }
       // The enum value is coming from inside the sandbox and while the switch
       // is exhaustive, it's not guaranteed that value is one of the declared
       // values.
       SBXCHECK(false);
     }
-    return v8_flags.invocation_count_for_maglev * bytecode_length;
+    return invocation_count_for_maglev(isolate) * bytecode_length;
   }
   return v8_flags.invocation_count_for_turbofan * bytecode_length;
 }
@@ -505,7 +515,7 @@ void TieringManager::NotifyICChanged(Tagged<FeedbackVector> vector) {
           // v8_flags.invocation_count_for_{maglev|turbofan} * bytecodes
           int total_consumed_budget =
               (maglev::IsMaglevEnabled()
-                   ? v8_flags.invocation_count_for_maglev
+                   ? invocation_count_for_maglev(isolate_)
                    : v8_flags.invocation_count_for_turbofan) *
                   bytecodes -
               current_budget;
