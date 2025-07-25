@@ -16,6 +16,23 @@
       "message": "Lost lgtm",
       "revId": "4cd0771a22554b7017b4cf351690e3828ea01cb3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26bd1073_cd9ae24d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-07-25T08:53:27Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "4cd0771a22554b7017b4cf351690e3828ea01cb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
