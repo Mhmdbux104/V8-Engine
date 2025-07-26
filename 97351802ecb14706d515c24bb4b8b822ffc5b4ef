@@ -190,6 +190,30 @@
       },
       "revId": "97351802ecb14706d515c24bb4b8b822ffc5b4ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77eda0d8_3dffe413",
+        "filename": "src/handles/handles-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-07-26T15:09:06Z",
+      "side": 1,
+      "message": "However, comparing against an inner loop up to 1024 (the original code), the inner loop is measurably faster than even the modulus check:\n\n```\nNum handles: 100\n\n[Reset each iteration]\nmin: 78.0, avg: 79.1 ns/loop\n[Realloc each iteration]\nmin: 146.6, avg: 148.1 ns/loop\n[Reset every 1024 with %]\nmin: 83.2, avg: 84.6 ns/loop\n[Realloc every 1024 with %]\nmin: 84.2, avg: 86.3 ns/loop\n[Reset every 1024 with inner loop]\nmin: 65.2, avg: 65.8 ns/loop\n[Realloc every 1024 with inner loop]\nmin: 71.1, avg: 72.0 ns/loop\n\nNum handles: 10000\n\n[one HS]\nmin: 6707.5, avg: 6796.7 ns/loop\n[HS each iteration]\nmin: 14490.2, avg: 14647.1 ns/loop\n[Reset each iteration]\nmin: 6998.3, avg: 7074.5 ns/loop\n[Realloc each iteration]\nmin: 14107.2, avg: 14299.7 ns/loop\n[Reset every 1024 with %]\nmin: 7769.2, avg: 7839.8 ns/loop\n[Realloc every 1024 with %]\nmin: 7869.5, avg: 8048.7 ns/loop\n[Reset every 1024 with inner loop]\nmin: 6600.9, avg: 6681.2 ns/loop\n[Realloc every 1024 with inner loop]\nmin: 6635.5, avg: 6688.5 ns/loop\n```",
+      "parentUuid": "274f61af_62fb531f",
+      "range": {
+        "startLine": 225,
+        "startChar": 0,
+        "endLine": 225,
+        "endChar": 27
+      },
+      "revId": "97351802ecb14706d515c24bb4b8b822ffc5b4ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
