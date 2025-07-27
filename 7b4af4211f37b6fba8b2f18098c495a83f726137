@@ -16,6 +16,23 @@
       "message": "pretty simple change, lgtm",
       "revId": "7b4af4211f37b6fba8b2f18098c495a83f726137",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "400f9174_25869668",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1572588
+      },
+      "writtenOn": "2025-07-27T05:08:53Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "7b4af4211f37b6fba8b2f18098c495a83f726137",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
