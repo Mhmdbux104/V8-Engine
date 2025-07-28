@@ -2825,8 +2825,8 @@ void Heap::MarkCompactPrologue() {
   RegExpResultsCache_MatchGlobalAtom::Clear(this);
 
   // Flush the number to string caches.
-  smi_string_cache()->Clear();
-  double_string_cache()->Clear();
+  // smi_string_cache()->Clear();
+  // double_string_cache()->Clear();
 }
 
 void Heap::Scavenge() {
