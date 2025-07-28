@@ -56,6 +56,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "963e36d5_308eac8b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1155467
+      },
+      "writtenOn": "2025-07-28T16:55:54Z",
+      "side": 1,
+      "message": "Hmm, I applied it using the Gerrit UI. Maybe my subsequent `git cl upload` overwrote it? What is the expected workflow here?\n\nAnyway I just tried to update it manually from the UI. Hopefully it sticks.",
+      "parentUuid": "63efa708_f2b4d0b2",
+      "revId": "b188e48756699a6e221f2eee1f618e1ee7dd5381",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "5e03c394_21ee1df9",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 5
