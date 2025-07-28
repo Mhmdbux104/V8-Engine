@@ -125,7 +125,8 @@ namespace internal {
 #define COMPRESS_POINTERS_IN_MULTIPLE_CAGES_BOOL false
 #endif
 
-#ifndef V8_DISABLE_WRITE_BARRIERS
+#if !defined(V8_DISABLE_WRITE_BARRIERS) && \
+    defined(V8_ATOMIC_OBJECT_FIELD_WRITES)
 #define V8_CAN_CREATE_SHARED_HEAP_BOOL true
 #else
 #define V8_CAN_CREATE_SHARED_HEAP_BOOL false
