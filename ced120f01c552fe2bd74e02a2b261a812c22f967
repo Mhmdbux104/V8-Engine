@@ -16,6 +16,40 @@
       "message": "@jkummerow@chromium.org: PTAL as second reviewer.",
       "revId": "ced120f01c552fe2bd74e02a2b261a812c22f967",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "670ffc82_4c41cb33",
+        "filename": "src/wasm/fuzzing/random-module-generation.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2025,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-07-28T13:55:45Z",
+      "side": 1,
+      "message": "Ah, wait, this doesn\u0027t work, if you don\u0027t generate this, nobody removes the inputs from the wasm value stack.",
+      "revId": "ced120f01c552fe2bd74e02a2b261a812c22f967",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88a1a7b0_9f55f63d",
+        "filename": "src/wasm/fuzzing/random-module-generation.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2551,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-07-28T13:55:45Z",
+      "side": 1,
+      "message": "Same as above.",
+      "revId": "ced120f01c552fe2bd74e02a2b261a812c22f967",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
