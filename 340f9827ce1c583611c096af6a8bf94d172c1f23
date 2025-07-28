@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e42a405c_b5de626d",
+        "filename": "test/test262/test262.status",
+        "patchSetId": 5
+      },
+      "lineNbr": 1006,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-07-28T07:32:47Z",
+      "side": 1,
+      "message": "Seems like one test failure escaped here:\nhttps://ci.chromium.org/ui/p/v8/builders/ci/V8%20Android%20Arm64%20-%20P7/3659/overview\n\ntest262/intl402/Temporal/PlainYearMonth/prototype/toLocaleString/dateStyle",
+      "revId": "340f9827ce1c583611c096af6a8bf94d172c1f23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
