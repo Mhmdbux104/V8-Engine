@@ -2482,7 +2482,6 @@
   # TODO(42204563): These tests rely on the shared heap which is incompatible
   # with single generation.
   'wasm/custom-descriptors-validity': [SKIP],
-  'wasm/shared-everything/*': [SKIP],
   'wasm/subtyping-invalid': [SKIP],
   'wasm/generate-random-module': [SKIP],
   'wasm/generate-random-module-no-staging': [SKIP],
@@ -2630,6 +2629,7 @@
 # Tests that cannot run without JS shared memory
 ['not js_shared_memory', {
   'shared-memory/*': [SKIP],
+  'wasm/shared-everything/*': [SKIP],
 }],  # 'not js_shared_memory'
 
 ##############################################################################
