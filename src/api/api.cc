@@ -970,6 +970,41 @@ void* Context::SlowGetAlignedPointerFromEmbedderData(int index) {
   return result;
 }
 
+void* Context::SlowGetAlignedPointerFromEmbedderData(
+    int index, internal::ExternalPointerTag tag) {
+  DCHECK_LE(internal::kFirstEmbedderContextDataTag, tag);
+  DCHECK_GT(internal::kLastEmbedderContextDataTag, tag);
+  const char* location = "v8::Context::GetAlignedPointerFromEmbedderData()";
+  i::Isolate* i_isolate = i::Isolate::Current();
+  i::HandleScope handle_scope(i_isolate);
+  i::DirectHandle<i::EmbedderDataArray> data =
+      EmbedderDataFor(this, index, false, location);
+  if (data.is_null()) return nullptr;
+  void* result;
+  Utils::ApiCheck(i::EmbedderDataSlot(*data, index)
+                      .ToAlignedPointer(i_isolate, &result, tag),
+                  location, "Pointer is not aligned");
+  return result;
+}
+
+void Context::SetAlignedPointerInEmbedderData(int index, void* value,
+                                              v8::EmbedderContextDataTag tag) {
+  const char* location = "v8::Context::SetAlignedPointerInEmbedderData()";
+  i::Isolate* i_isolate = i::Isolate::Current();
+  i::DirectHandle<i::EmbedderDataArray> data =
+      EmbedderDataFor(this, index, true, location);
+  internal::ExternalPointerTag internal_tag =
+      static_cast<internal::ExternalPointerTag>(
+          static_cast<uint16_t>(internal::kFirstEmbedderContextDataTag) +
+          static_cast<uint16_t>(tag));
+  DCHECK_GE(internal_tag, internal::kFirstEmbedderContextDataTag);
+  DCHECK_LT(internal_tag, internal::kLastEmbedderContextDataTag);
+  bool ok = i::EmbedderDataSlot(*data, index)
+                .store_aligned_pointer(i_isolate, *data, value, internal_tag);
+  Utils::ApiCheck(ok, location, "Pointer is not aligned");
+  DCHECK_EQ(value, GetAlignedPointerFromEmbedderData(index, tag));
+}
+
 void Context::SetAlignedPointerInEmbedderData(int index, void* value) {
   const char* location = "v8::Context::SetAlignedPointerInEmbedderData()";
   i::Isolate* i_isolate = i::Isolate::Current();
@@ -5146,6 +5181,56 @@ Local<v8::Context> v8::Object::GetCreationContextChecked() {
 namespace {
 V8_INLINE void* GetAlignedPointerFromEmbedderDataInCreationContextImpl(
     i::DirectHandle<i::JSReceiver> object,
+    i::IsolateForSandbox i_isolate_for_sandbox, int index,
+    i::ExternalPointerTag tag) {
+  const char* location =
+      "v8::Object::GetAlignedPointerFromEmbedderDataInCreationContext()";
+  auto maybe_context = object->GetCreationContext();
+  i::Tagged<i::NativeContext> native_context;
+  if (maybe_context.has_value()) {
+    native_context = maybe_context.value();
+  } else {
+    // This happens when we're accessing a global property but passed its (now
+    // detached) global proxy as holder. If the global proxy is detached because
+    // of navigation, it won't have a context-specific metamap anymore (it gets
+    // cleared on Detach to avoid leaks). Since we're doing a global proxy
+    // access though, the Isolate's current native context must be the native
+    // context we care about.
+    i::Isolate* isolate = i::Isolate::Current();
+    i::Tagged<i::Context> context = isolate->context();
+    CHECK_EQ(context->global_proxy(), *object);
+    native_context = context->native_context();
+  }
+
+  // The code below mostly mimics Context::GetAlignedPointerFromEmbedderData()
+  // but it doesn't try to expand the EmbedderDataArray instance.
+  i::DisallowGarbageCollection no_gc;
+
+  // This macro requires a real Isolate while |i_isolate_for_sandbox| might be
+  // nullptr if the V8 sandbox is not enabled.
+  i::DisallowJavascriptExecutionDebugOnly no_execution;
+  i::DisallowExceptionsDebugOnly no_exceptions;
+
+  // TODO(ishell): remove cast once embedder_data slot has a proper type.
+  i::Tagged<i::EmbedderDataArray> data =
+      i::Cast<i::EmbedderDataArray>(native_context->embedder_data());
+  if (V8_LIKELY(static_cast<unsigned>(index) <
+                static_cast<unsigned>(data->length()))) {
+    void* result;
+    Utils::ApiCheck(i::EmbedderDataSlot(data, index)
+                        .ToAlignedPointer(i_isolate_for_sandbox, &result, tag),
+                    location, "Pointer is not aligned");
+    return result;
+  }
+  // Bad index, report an API error.
+  Utils::ApiCheck(index >= 0, location, "Negative index");
+  Utils::ApiCheck(index < i::EmbedderDataArray::kMaxLength, location,
+                  "Index too large");
+  return nullptr;
+}
+
+V8_INLINE void* GetAlignedPointerFromEmbedderDataInCreationContextImpl(
+    i::DirectHandle<i::JSReceiver> object,
     i::IsolateForSandbox i_isolate_for_sandbox, int index) {
   const char* location =
       "v8::Object::GetAlignedPointerFromEmbedderDataInCreationContext()";
@@ -5208,6 +5293,28 @@ void* v8::Object::GetAlignedPointerFromEmbedderDataInCreationContext(
   i::IsolateForSandbox isolate = i::GetCurrentIsolateForSandbox();
   return GetAlignedPointerFromEmbedderDataInCreationContextImpl(self, isolate,
                                                                 index);
+}
+
+void* v8::Object::GetAlignedPointerFromEmbedderDataInCreationContext(
+    v8::Isolate* isolate, int index, v8::EmbedderContextDataTag tag) {
+  auto self = Utils::OpenDirectHandle(this);
+  auto i_isolate = reinterpret_cast<i::Isolate*>(isolate);
+  i::ExternalPointerTag internal_tag = static_cast<i::ExternalPointerTag>(
+      static_cast<uint16_t>(i::kFirstEmbedderContextDataTag) +
+      static_cast<uint16_t>(tag));
+  return GetAlignedPointerFromEmbedderDataInCreationContextImpl(
+      self, i_isolate, index, internal_tag);
+}
+
+void* v8::Object::GetAlignedPointerFromEmbedderDataInCreationContext(
+    int index, v8::EmbedderContextDataTag tag) {
+  auto self = Utils::OpenDirectHandle(this);
+  i::IsolateForSandbox isolate = i::GetCurrentIsolateForSandbox();
+  i::ExternalPointerTag internal_tag = static_cast<i::ExternalPointerTag>(
+      static_cast<uint16_t>(i::kFirstEmbedderContextDataTag) +
+      static_cast<uint16_t>(tag));
+  return GetAlignedPointerFromEmbedderDataInCreationContextImpl(
+      self, isolate, index, internal_tag);
 }
 
 int v8::Object::GetIdentityHash() {
