@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9eec191c_dab74c0e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-07-28T13:56:36Z",
+      "side": 1,
+      "message": "Please ignore the noise. 😊",
+      "revId": "ced120f01c552fe2bd74e02a2b261a812c22f967",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "670ffc82_4c41cb33",
@@ -35,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "87d1b3fe_90783860",
+        "filename": "src/wasm/fuzzing/random-module-generation.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2025,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-07-28T13:56:36Z",
+      "side": 1,
+      "message": "Oh, I\u0027m stupid, I don\u0027t know how the fuzzer works.",
+      "parentUuid": "670ffc82_4c41cb33",
+      "revId": "ced120f01c552fe2bd74e02a2b261a812c22f967",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "88a1a7b0_9f55f63d",
@@ -48,6 +83,24 @@
       "writtenOn": "2025-07-28T13:55:45Z",
       "side": 1,
       "message": "Same as above.",
+      "revId": "ced120f01c552fe2bd74e02a2b261a812c22f967",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8e8aceb_f6a6dc6c",
+        "filename": "src/wasm/fuzzing/random-module-generation.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2551,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-07-28T13:56:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "88a1a7b0_9f55f63d",
       "revId": "ced120f01c552fe2bd74e02a2b261a812c22f967",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
