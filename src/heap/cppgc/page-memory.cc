@@ -4,6 +4,8 @@
 
 #include "src/heap/cppgc/page-memory.h"
 
+#include <sys/mman.h>
+
 #include <algorithm>
 #include <cstddef>
 #include <optional>
@@ -120,7 +122,9 @@ void NormalPageMemoryPool::Add(PageMemoryRegion* pmr) {
     void* base = pmr->region().base();
     const size_t size = pmr->region().size();
     AsanUnpoisonScope unpoison_for_memset(base, size);
-    std::memset(base, 0, size);
+    if (madvise(base, size, MADV_ZERO) != 0) {
+      std::memset(base, 0, size);
+    }
   }
   pool_.emplace_back(PooledPageMemoryRegion(pmr));
 }
