@@ -147,6 +147,7 @@ class DiscardingFreeHandler : public FreeHandlerBase {
 
   void FreeFreeList(std::vector<FreeList::Block>& unfinalized_free_list) final {
     for (auto entry : unfinalized_free_list) {
+      SetMemoryInaccessible(entry.address, entry.size);
       Free(std::move(entry));
     }
   }
@@ -167,6 +168,7 @@ class RegularFreeHandler : public FreeHandlerBase {
 
   void FreeFreeList(std::vector<FreeList::Block>& unfinalized_free_list) final {
     for (auto entry : unfinalized_free_list) {
+      SetMemoryInaccessible(entry.address, entry.size);
       Free(std::move(entry));
     }
   }
@@ -290,7 +292,8 @@ class DeferredFinalizationBuilder final : public FreeHandler {
   using ResultType = SweepingState::SweptPageState;
 
   DeferredFinalizationBuilder(BasePage& page, PageAllocator& page_allocator)
-      : FreeHandler(page_allocator, result_.cached_free_list, page) {
+      : FreeHandler(page_allocator, result_.cached_free_list, page),
+        page_allocator_(page_allocator) {
     result_.page = &page;
   }
 
@@ -310,7 +313,8 @@ class DeferredFinalizationBuilder final : public FreeHandler {
 #endif  // !defined(CPPGC_CAGED_HEAP)
       found_finalizer_ = true;
     } else {
-      SetMemoryInaccessible(header, size);
+      // We coalesce `SetMemoryInaccessible()` calls in `AddFreeListEntry()`
+      // below.
     }
   }
 
@@ -318,6 +322,48 @@ class DeferredFinalizationBuilder final : public FreeHandler {
     if (found_finalizer_) {
       result_.unfinalized_free_list.push_back({start, size});
     } else {
+#if defined(V8_USE_MEMORY_SANITIZER) || defined(V8_USE_ADDRESS_SANITIZER) || \
+    DEBUG
+      // It is okay to make already in-accessible free list entries
+      // in-accessible again.
+      SetMemoryInaccessible(start, size);
+#else
+      // On release build we merely need to zero the memory.
+      // #if defined(MADV_ZERO)
+      if (V8_UNLIKELY(size > 16 * 1024)) {
+        uintptr_t real_start = reinterpret_cast<uintptr_t>(start);
+        uintptr_t real_end = real_start + size;
+        // For large blocks we can try to use `madvise()` for zeroing memory.
+        uintptr_t aligned_start = RoundUp(reinterpret_cast<uintptr_t>(start),
+                                          page_allocator_.CommitPageSize());
+
+        uintptr_t aligned_end =
+            RoundDown(reinterpret_cast<uintptr_t>(start) + size,
+                      page_allocator_.CommitPageSize());
+        if (aligned_start >= real_end || aligned_end <= real_start ||
+            aligned_start == aligned_end) {
+          SetMemoryInaccessible(start, size);
+        } else {
+          if (aligned_start != real_start) {
+            std::memset(reinterpret_cast<void*>(real_start), 0,
+                        aligned_start - real_start);
+          }
+          const size_t aligned_size = aligned_end - aligned_start;
+          // if (madvise(aligned_start, aligned_size, MADV_ZERO) != 0) {
+          //   std::memset(reinterpret_cast<void*>(aligned_start), 0,
+          //               aligned_size);
+          // }
+          std::memset(reinterpret_cast<void*>(aligned_start), 0, aligned_size);
+          if (aligned_start + aligned_size != real_end) {
+            std::memset(reinterpret_cast<void*>(aligned_start + aligned_size),
+                        0, real_end - (aligned_start + aligned_size));
+          }
+        }
+      }
+// #else
+//       SetMemoryInaccessible(start, size);
+// #endif
+#endif
       FreeHandler::Free({start, size});
     }
     result_.largest_new_free_list_entry =
@@ -333,6 +379,7 @@ class DeferredFinalizationBuilder final : public FreeHandler {
  private:
   ResultType result_;
   HeapObjectHeader* current_unfinalized_ = nullptr;
+  PageAllocator& page_allocator_;
   bool found_finalizer_ = false;
 };
 
@@ -554,6 +601,8 @@ class SweepFinalizer final {
       }
 
       page_state->cached_free_list.Clear();
+      SetMemoryInaccessible(normal_page->PayloadStart(),
+                            normal_page->PayloadSize());
       page_state->cached_free_list.Add(
           {normal_page->PayloadStart(), normal_page->PayloadSize()});
 
