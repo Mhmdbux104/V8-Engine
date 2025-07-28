@@ -40,9 +40,7 @@ DirectHandle<EmbedderDataArray> EmbedderDataArray::EnsureCapacity(
     EmbedderDataSlot dest(*new_array, i);
     ExternalPointerHandle src_handle = LoadExternalPointerHandle(src);
     if (src_handle != kNullExternalPointerHandle) {
-      void* value;
-      CHECK(src.ToAlignedPointer(isolate, &value));
-      CHECK(dest.store_aligned_pointer(isolate, *new_array, value));
+      dest.store_raw({isolate}, src.load_raw({isolate}, no_gc), no_gc);
     } else {
       StoreTaggedWithoutBarrier(dest, src.load_tagged());
     }
