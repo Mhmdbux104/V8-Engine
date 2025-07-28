@@ -1542,7 +1542,11 @@ DEFINE_BOOL_READONLY(turbo_rewrite_far_jumps, false,
 DEFINE_BOOL(
     stress_gc_during_compilation, false,
     "simulate GC/compiler thread race related to https://crbug.com/v8/8520")
+#ifdef V8_ENABLE_TURBOFAN
 DEFINE_BOOL(turbo_fast_api_calls, true, "enable fast API calls from TurboFan")
+#else
+DEFINE_BOOL(turbo_fast_api_calls, false, "enable fast API calls from TurboFan")
+#endif
 
 DEFINE_BOOL(fast_api_allow_float_in_sim, false,
             "allow float parameters to be passed in simulator mode")
@@ -1798,8 +1802,13 @@ DEFINE_VALUE_IMPLICATION(experimental_wasm_growable_stacks,
                          wasm_stack_switching_stack_size, 1)
 DEFINE_BOOL(liftoff, true,
             "enable Liftoff, the baseline compiler for WebAssembly")
+#ifdef V8_ENABLE_TURBOFAN
 DEFINE_BOOL(liftoff_only, false,
             "disallow TurboFan compilation for WebAssembly (for testing)")
+#else
+DEFINE_BOOL(liftoff_only, true,
+            "disallow TurboFan compilation for WebAssembly (for testing)")
+#endif
 DEFINE_IMPLICATION(liftoff_only, liftoff)
 DEFINE_NEG_IMPLICATION(liftoff_only, wasm_tier_up)
 DEFINE_NEG_IMPLICATION(liftoff_only, wasm_dynamic_tiering)
@@ -2072,8 +2081,13 @@ DEFINE_BOOL_READONLY(wasm_memory64_trap_handling, false,
 
 #ifdef V8_ENABLE_DRUMBRAKE
 // DrumBrake flags.
+#ifdef V8_OS_TVOS
+// Enable wasm_jitless on tvOS where jit is not available.
+DEFINE_BOOL(wasm_jitless, true, "Execute all wasm code in the Wasm interpreter")
+#else
 DEFINE_EXPERIMENTAL_FEATURE(wasm_jitless,
                             "Execute all wasm code in the Wasm interpreter")
+#endif
 DEFINE_BOOL(wasm_jitless_if_available_for_testing, false,
             "Enables the Wasm interpreter, for testing, but only if "
             "the 'v8_enable_drumbrake' flag is set.")

@@ -133,6 +133,7 @@ WasmCompilationResult WasmCompilationUnit::ExecuteCompilation(
       [[fallthrough]];
     }
     case ExecutionTier::kTurbofan: {
+#ifdef V8_ENABLE_TURBOFAN
       compiler::WasmCompilationData data(func_body);
       data.func_index = func_index_;
       data.wire_bytes_storage = wire_bytes_storage;
@@ -144,6 +145,7 @@ WasmCompilationResult WasmCompilationUnit::ExecuteCompilation(
       // set. In that case we set the for_debugging field for the TurboFan
       // result to match the requested for_debugging_.
       result.for_debugging = for_debugging_;
+#endif
       break;
     }
   }
@@ -200,10 +202,14 @@ JSToWasmWrapperCompilationUnit::JSToWasmWrapperCompilationUnit(
     : isolate_(isolate),
       sig_(sig),
       sig_index_(sig_index),
-      receiver_is_first_param_(receiver_is_first_param),
+      receiver_is_first_param_(receiver_is_first_param)
+#ifdef V8_ENABLE_TURBOFAN
+      ,
       job_(v8_flags.wasm_jitless ? nullptr
                                  : compiler::NewJSToWasmCompilationJob(
-                                       isolate, sig, receiver_is_first_param)) {
+                                       isolate, sig, receiver_is_first_param))
+#endif
+{
   if (!v8_flags.wasm_jitless) {
     OptimizedCompilationInfo* info =
         static_cast<compiler::turboshaft::TurboshaftCompilationJob*>(job_.get())

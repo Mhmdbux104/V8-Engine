@@ -317,14 +317,22 @@ std::shared_ptr<WasmImportWrapperHandle> WasmImportWrapperCache::CompileWrapper(
     case ImportCallKind::kJSFunction:
     case ImportCallKind::kUseCallBuiltin:
     case ImportCallKind::kRuntimeTypeError:
+#ifdef V8_ENABLE_TURBOFAN
       result = compiler::CompileWasmImportCallWrapper(
           cache_key.kind, sig, cache_key.expected_arity, cache_key.suspend);
       code_kind = WasmCode::Kind::kWasmToJsWrapper;
       break;
+#else
+      UNREACHABLE();
+#endif
     case ImportCallKind::kWasmToCapi:
+#ifdef V8_ENABLE_TURBOFAN
       result = compiler::CompileWasmCapiCallWrapper(sig);
       code_kind = wasm::WasmCode::Kind::kWasmToCapiWrapper;
       break;
+#else
+      UNREACHABLE();
+#endif
   }
 
   WasmCode* wasm_code;
@@ -370,6 +378,7 @@ std::shared_ptr<WasmImportWrapperHandle> WasmImportWrapperCache::CompileWrapper(
   return wrapper_handle;
 }
 
+#ifdef V8_ENABLE_TURBOFAN
 std::shared_ptr<WasmImportWrapperHandle>
 WasmImportWrapperCache::CompileWasmJsFastCallWrapper(
     Isolate* isolate, DirectHandle<JSReceiver> callable,
@@ -403,6 +412,7 @@ WasmImportWrapperCache::CompileWasmJsFastCallWrapper(
 
   return wrapper_handle;
 }
+#endif
 
 WasmCode* WasmImportWrapperCache::Lookup(Address pc) const {
   // This can be called from the disassembler via `code->MaybePrint()` in
