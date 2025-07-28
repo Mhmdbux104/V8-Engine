@@ -38,6 +38,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "63efa708_f2b4d0b2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-07-28T09:09:11Z",
+      "side": 1,
+      "message": "I don\u0027t see it. 😄\nIf you changed it locally in your commit and used `git cl upload`, that doesn\u0027t update the gerrit description (which is by design, some people including me might have multiple commits on a single branch that is used for a single gerrit change.)",
+      "parentUuid": "20a6ce0e_d32111c9",
+      "revId": "b188e48756699a6e221f2eee1f618e1ee7dd5381",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "5e03c394_21ee1df9",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 5
