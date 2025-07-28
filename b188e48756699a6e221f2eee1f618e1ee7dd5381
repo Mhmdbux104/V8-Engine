@@ -74,6 +74,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "e3d2ff38_b63ab4a4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-07-28T17:02:43Z",
+      "side": 1,
+      "message": "There isn\u0027t any patch set for it. If you used the `Edit` directly in the commit message, then it should create a new patchset when clicking on `Save`. If you used the `Edit` on the top right which allows touching all files, I think you have to \"Publish\" the changes as a new patch set. `git cl upload` should never update the description after the first patch set afaik.\n\nThanks for adding it again. 😊",
+      "parentUuid": "963e36d5_308eac8b",
+      "revId": "b188e48756699a6e221f2eee1f618e1ee7dd5381",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "5e03c394_21ee1df9",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 5
