@@ -99,13 +99,41 @@ bool EmbedderDataSlot::ToAlignedPointer(IsolateForSandbox isolate,
                                         void** out_pointer) const {
   // We don't care about atomicity of access here because embedder slots
   // are accessed this way only from the main thread via API during "mutator"
-  // phase which is propely synched with GC (concurrent marker may still look
+  // phase which is properly synched with GC (concurrent marker may still look
   // at the tagged part of the embedder slot but read-only access is ok).
 #ifdef V8_ENABLE_SANDBOX
   // The raw part must always contain a valid external pointer table index.
   *out_pointer = reinterpret_cast<void*>(
       ReadExternalPointerField<kEmbedderDataSlotPayloadTag>(
           address() + kExternalPointerOffset, isolate));
+  return true;
+#else
+  Address raw_value;
+  if (COMPRESS_POINTERS_BOOL) {
+    // TODO(ishell, v8:8875): When pointer compression is enabled 8-byte size
+    // fields (external pointers, doubles and BigInt data) are only kTaggedSize
+    // aligned so we have to use unaligned pointer friendly way of accessing
+    // them in order to avoid undefined behavior in C++ code.
+    raw_value = base::ReadUnalignedValue<Address>(address());
+  } else {
+    raw_value = *location();
+  }
+  *out_pointer = reinterpret_cast<void*>(raw_value);
+  return HAS_SMI_TAG(raw_value);
+#endif  // V8_ENABLE_SANDBOX
+}
+
+bool EmbedderDataSlot::ToAlignedPointer(IsolateForSandbox isolate,
+                                        void** out_pointer,
+                                        ExternalPointerTag tag) const {
+  // We don't care about atomicity of access here because embedder slots
+  // are accessed this way only from the main thread via API during "mutator"
+  // phase which is properly synched with GC (concurrent marker may still look
+  // at the tagged part of the embedder slot but read-only access is ok).
+#ifdef V8_ENABLE_SANDBOX
+  // The raw part must always contain a valid external pointer table index.
+  *out_pointer = reinterpret_cast<void*>(ReadExternalPointerField(
+      address() + kExternalPointerOffset, isolate, tag));
   return true;
 #else
   Address raw_value;
@@ -141,6 +169,26 @@ bool EmbedderDataSlot::store_aligned_pointer(IsolateForSandbox isolate,
   size_t offset = address() - host.address() + kExternalPointerOffset;
   host->WriteLazilyInitializedExternalPointerField<kEmbedderDataSlotPayloadTag>(
       offset, isolate, value);
+  ObjectSlot(address() + kTaggedPayloadOffset).Relaxed_Store(Smi::zero());
+  return true;
+#else
+  gc_safe_store(isolate, value);
+  return true;
+#endif  // V8_ENABLE_SANDBOX
+}
+
+bool EmbedderDataSlot::store_aligned_pointer(IsolateForSandbox isolate,
+                                             Tagged<HeapObject> host, void* ptr,
+                                             ExternalPointerTag tag) {
+  Address value = reinterpret_cast<Address>(ptr);
+  if (!HAS_SMI_TAG(value)) return false;
+#ifdef V8_ENABLE_SANDBOX
+  // When the sandbox is enabled, the external pointer handles in
+  // EmbedderDataSlots are lazily initialized: initially they contain the null
+  // external pointer handle (see EmbedderDataSlot::Initialize), and only once
+  // an external pointer is stored in them are they properly initialized.
+  size_t offset = address() - host.address() + kExternalPointerOffset;
+  host->WriteLazilyInitializedExternalPointerField(offset, isolate, value, tag);
   ObjectSlot(address() + kTaggedPayloadOffset).Relaxed_Store(Smi::zero());
   return true;
 #else

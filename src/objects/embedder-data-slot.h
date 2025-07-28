@@ -121,10 +121,17 @@ class EmbedderDataSlot
   V8_INLINE bool ToAlignedPointer(IsolateForSandbox isolate,
                                   void** out_result) const;
 
+  V8_INLINE bool ToAlignedPointer(IsolateForSandbox isolate, void** out_result,
+                                  ExternalPointerTag tag) const;
+
   // Returns true if the pointer was successfully stored or false it the pointer
   // was improperly aligned.
   V8_INLINE V8_WARN_UNUSED_RESULT bool store_aligned_pointer(
       IsolateForSandbox isolate, Tagged<HeapObject> host, void* ptr);
+
+  V8_INLINE V8_WARN_UNUSED_RESULT bool store_aligned_pointer(
+      IsolateForSandbox isolate, Tagged<HeapObject> host, void* ptr,
+      ExternalPointerTag tag);
 
   V8_INLINE bool MustClearDuringSerialization(
       const DisallowGarbageCollection& no_gc);
