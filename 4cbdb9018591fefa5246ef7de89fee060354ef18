@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "967a29b5_a34eadae",
+        "filename": "tools/clusterfuzz/foozzie/v8_commands.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-07-28T13:42:36Z",
+      "side": 1,
+      "message": "OK, the v8_presubmit seems to indicate that this doesn\u0027t work. Let\u0027s remove it for now as with the changes in the module generator this shouldn\u0027t be needed any more.",
+      "revId": "4cbdb9018591fefa5246ef7de89fee060354ef18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
