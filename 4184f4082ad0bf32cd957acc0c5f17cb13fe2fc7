@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "4184f4082ad0bf32cd957acc0c5f17cb13fe2fc7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b35975c_618fa88e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2025-07-28T09:51:35Z",
+      "side": 1,
+      "message": "Reading the discussion in the issue, my understanding is that a similar corruption can be achieved without using the WasmSuspendingObject. I\u0027m ok with landing this as a workaround for this specific exploit (% comment below) but it sounds like we should follow up on that.",
+      "revId": "4184f4082ad0bf32cd957acc0c5f17cb13fe2fc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
