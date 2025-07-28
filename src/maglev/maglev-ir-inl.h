@@ -129,6 +129,25 @@ void NodeBase::OverwriteWithIdentityTo(ValueNode* node) {
   set_input(0, node);
 }
 
+void NodeBase::OverwriteWithReturnValue(ValueNode* node) {
+  DCHECK_EQ(opcode(), Opcode::kCallKnownJSFunction);
+  if (node->is_tagged()) {
+    return OverwriteWithIdentityTo(node);
+  }
+  DCHECK_GE(input_count(), 1);
+  // Remove use of all inputs first.
+  OverwriteWithIdentityTo(node);
+  for (Input& input : *this) {
+    input.clear();
+  }
+  // Unfortunately we cannot remove uses from deopt frames, since these could be
+  // shared with other nodes.
+  set_opcode(Opcode::kReturnValueInlinedCall);
+  set_properties(StaticPropertiesForOpcode(Opcode::kReturnValueInlinedCall));
+  bitfield_ = InputCountField::update(bitfield_, 1);
+  set_input(0, node);
+}
+
 }  // namespace maglev
 }  // namespace internal
 }  // namespace v8

@@ -54,6 +54,16 @@ class DeoptInfoVisitor {
     VisitSingleFrame(frame, f);
   }
 
+  ValueNode* RemoveIdentities(ValueNode*& node) {
+    while (node->Is<Identity>() || node->Is<ReturnValueInlinedCall>()) {
+      node->remove_use();
+      node = node->input(0).node();
+      // TODO(victorgomes): AddDeoptUse instead if InlinedAllocation.
+      node->add_use();
+    }
+    return node;
+  }
+
   template <bool skip_frame_result = false, typename Function>
   void VisitSingleFrame(DeoptFrameT& frame, Function&& f) {
     auto updated_f = [&](ValueNodeT node) {
@@ -61,7 +71,8 @@ class DeoptInfoVisitor {
       if (std::is_same_v<ValueNodeT, ValueNode*&>) {
         // We modify the deopt frame to bypass the Identity node, we update the
         // use_count for consistency.
-        while (node->template Is<Identity>()) {
+        while (node->template Is<Identity>() ||
+               node->template Is<ReturnValueInlinedCall>()) {
           node->remove_use();
           node = node->input(0).node();
           node->add_use();
