@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de3399c3_de8e7671",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 1546,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-07-28T14:54:41Z",
+      "side": 1,
+      "message": "No need to duplicate the entire flag definition, just use `V8_ENABLE_TURBOFAN_BOOL` as the default value.",
+      "range": {
+        "startLine": 1546,
+        "startChar": 34,
+        "endLine": 1546,
+        "endChar": 38
+      },
+      "revId": "931f53fafbf8cc88f8780c7c2aa8fae717a05311",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69597ddb_744bdbf6",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 1806,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-07-28T14:54:41Z",
+      "side": 1,
+      "message": "To keep implication chains shorter, I\u0027d prefer to keep this flag as it is, and instead use `V8_ENABLE_TURBOFAN_BOOL` as the default for `wasm_tier_up` and `wasm_dynamic_tiering`. That should have the same effect.",
+      "range": {
+        "startLine": 1806,
+        "startChar": 12,
+        "endLine": 1806,
+        "endChar": 24
+      },
+      "revId": "931f53fafbf8cc88f8780c7c2aa8fae717a05311",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b542bbbf_dfffc392",
+        "filename": "src/wasm/function-compiler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-07-28T14:54:41Z",
+      "side": 1,
+      "message": "Instead of this unsightly `#ifdef`, this would be a great opportunity to put a `NewJSToWasmCompilationJob` dummy into `turbofan-disabled.cc`, which would have the nice side effect of being able to assert that this code is actually unreachable when Turbofan support is compiled out (see the existing example in that file).",
+      "range": {
+        "startLine": 206,
+        "startChar": 0,
+        "endLine": 206,
+        "endChar": 25
+      },
+      "revId": "931f53fafbf8cc88f8780c7c2aa8fae717a05311",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "084ffabc_f1849e2b",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-07-28T14:54:41Z",
+      "side": 1,
+      "message": "This can move up to right before line 149.",
+      "range": {
+        "startLine": 190,
+        "startChar": 0,
+        "endLine": 190,
+        "endChar": 25
+      },
+      "revId": "931f53fafbf8cc88f8780c7c2aa8fae717a05311",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04be5dcd_1fa260e5",
+        "filename": "src/wasm/wasm-import-wrapper-cache.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-07-28T14:54:41Z",
+      "side": 1,
+      "message": "You can widen the scope here: just put\n```\n#if !V8_ENABLE_TURBOFAN\n  UNREACHABLE();\n#else\n```\nbefore line 310, and the closing `#endif` at the end of the function.\n\n(Arguably this entire file and its header should just be excluded from no-tf builds via BUILD.gn, but that\u0027s perhaps a bigger change, and frankly I don\u0027t want to review a bigger change; I don\u0027t want to spend any time on unsupported configurations at all.)",
+      "range": {
+        "startLine": 320,
+        "startChar": 0,
+        "endLine": 320,
+        "endChar": 25
+      },
+      "revId": "931f53fafbf8cc88f8780c7c2aa8fae717a05311",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec7f2ba0_4bf25a61",
+        "filename": "src/wasm/wrappers.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 840,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-07-28T14:54:41Z",
+      "side": 1,
+      "message": "How does any of this even compile without `src/compiler/*`? Are the `#ifdef`s below even necessary?",
+      "range": {
+        "startLine": 840,
+        "startChar": 4,
+        "endLine": 840,
+        "endChar": 13
+      },
+      "revId": "931f53fafbf8cc88f8780c7c2aa8fae717a05311",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
