@@ -16,6 +16,40 @@
       "message": "Emanuel, PTAL.",
       "revId": "bb23e5c6c63440f46180384e5759957975c65171",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da5f52cf_14f12c5b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2025-07-28T12:46:47Z",
+      "side": 1,
+      "message": "See my comment on the the valid value range. Looks good otherwise, thanks!",
+      "revId": "bb23e5c6c63440f46180384e5759957975c65171",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34891cc4_362aec4b",
+        "filename": "src/wasm/module-decoder-impl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1829,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2025-07-28T12:46:47Z",
+      "side": 1,
+      "message": "While it\u0027s allowed to use up to 32 bits for the optimization priority, only values from 0-127 have a semantic meaning assigned. So if we encounter a priority larger than that, we should ignore it.",
+      "revId": "bb23e5c6c63440f46180384e5759957975c65171",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
