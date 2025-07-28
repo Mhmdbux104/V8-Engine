@@ -1775,6 +1775,10 @@ class BodyGen {
   }
 
   bool array_atomic_get_helper(ValueType value_type, DataRange* data) {
+    if (!v8_flags.experimental_wasm_shared) {
+      return false;
+    }
+
     WasmModuleBuilder* builder = builder_->builder();
 
     std::optional<ModuleTypeIndex> matching_array =
@@ -1821,6 +1825,10 @@ class BodyGen {
 
   bool array_atomic_rmw_helper(WasmOpcode opcode, ValueType value_type,
                                DataRange* data) {
+    if (!v8_flags.experimental_wasm_shared) {
+      return false;
+    }
+
     std::optional<ModuleTypeIndex> matching_array =
         find_suitable_array(value_type, false, data);
     if (!matching_array) {
@@ -2129,6 +2137,10 @@ class BodyGen {
   }
 
   bool struct_atomic_get_helper(ValueType value_type, DataRange* data) {
+    if (!v8_flags.experimental_wasm_shared) {
+      return false;
+    }
+
     WasmModuleBuilder* builder = builder_->builder();
 
     std::optional<std::pair<ModuleTypeIndex, uint32_t>> field =
@@ -2174,6 +2186,9 @@ class BodyGen {
 
   bool struct_atomic_rmw_helper(WasmOpcode opcode, ValueType value_type,
                                 DataRange* data) {
+    if (!v8_flags.experimental_wasm_shared) {
+      return false;
+    }
     std::optional<std::pair<ModuleTypeIndex, uint32_t>> field =
         find_suitable_struct_and_field(value_type, true, data);
 
