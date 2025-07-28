@@ -3,6 +3,40 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b3a91c7b_cccf313d",
+        "filename": "gni/v8.gni",
+        "patchSetId": 7
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-07-28T15:46:12Z",
+      "side": 1,
+      "message": "Outdated comment, add \"tvOS\". Also, two high-level questions to clarify:\n- This CL aims to make Drumbrake compatible only for tvOS, not iOS generally, right?\n- The Windows, Linux and MacOS version of Drumbrake are supported by Microsoft. Who will be responsible for tvOS; how is this tested? As Jakob already said, we won\u0027t be.",
+      "revId": "931f53fafbf8cc88f8780c7c2aa8fae717a05311",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0cf0162_3a8bad42",
+        "filename": "gni/v8.gni",
+        "patchSetId": 7
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-07-28T15:46:12Z",
+      "side": 1,
+      "message": "nit, strengthen/clarify the statement: \"WebAssembly requires Turbofan or Drumbrake.\" or \"WebAssembly is only available with Turbofan or Drumbrake.\"",
+      "revId": "931f53fafbf8cc88f8780c7c2aa8fae717a05311",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "de3399c3_de8e7671",
         "filename": "src/flags/flag-definitions.h",
         "patchSetId": 7
@@ -43,6 +77,23 @@
         "endLine": 1806,
         "endChar": 24
       },
+      "revId": "931f53fafbf8cc88f8780c7c2aa8fae717a05311",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58d53e01_e444912b",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 2086,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-07-28T15:46:12Z",
+      "side": 1,
+      "message": "Why do we have to make this non-experimental? I would strongly prefer not to, given that Google\u0027s V8 team is not supporting this configuration.",
       "revId": "931f53fafbf8cc88f8780c7c2aa8fae717a05311",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
