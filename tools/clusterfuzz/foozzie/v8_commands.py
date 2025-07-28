@@ -28,6 +28,7 @@ DEFAULT_FLAGS = [
     # and 64-bit builds.
     '--wasm-max-mem-pages=32767',
     '--suppress-asm-messages',
+    '--experimental-fuzzing',
 ]
 
 BASE_PATH = Path(__file__).parent.resolve()
