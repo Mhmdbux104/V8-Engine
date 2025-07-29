@@ -3863,7 +3863,22 @@ void BytecodeGraphBuilder::VisitForInStep() {
   environment()->BindRegister(index_reg, index, Environment::kAttachFrameState);
 }
 
-void BytecodeGraphBuilder::VisitForOfNext() { UNREACHABLE(); }
+void BytecodeGraphBuilder::VisitForOfNext() {
+  // ForOfNext <iterator> <next> <value_out>
+  Node* iterator =
+      environment()->LookupRegister(bytecode_iterator().GetRegisterOperand(0));
+  Node* next_method =
+      environment()->LookupRegister(bytecode_iterator().GetRegisterOperand(1));
+  interpreter::Register value_out = bytecode_iterator().GetRegisterOperand(2);
+
+  Node* result_pair = NewNode(javascript()->ForOfNext(), iterator, next_method);
+
+  Node* done = NewNode(common()->Projection(0), result_pair);
+  Node* value = NewNode(common()->Projection(1), result_pair);
+
+  environment()->BindAccumulator(done);
+  environment()->BindRegister(value_out, value);
+}
 
 void BytecodeGraphBuilder::VisitGetIterator() {
   PrepareEagerCheckpoint();

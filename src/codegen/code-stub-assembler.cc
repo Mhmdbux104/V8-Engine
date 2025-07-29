@@ -17308,6 +17308,7 @@ ForOfNextResult CodeStubAssembler::ForOfNextHelper(TNode<Context> context,
 
   // Fast path for JSArrayIterator.
   {
+    Print("We are here----");
     TNode<JSArrayIterator> array_iterator = CAST(object);
     TNode<JSArray> iterated_array = CAST(LoadObjectField(
         array_iterator, JSArrayIterator::kIteratedObjectOffset));

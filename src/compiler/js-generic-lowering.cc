@@ -5,6 +5,7 @@
 #include "src/compiler/js-generic-lowering.h"
 
 #include "src/ast/ast.h"
+#include "src/base/logging.h"
 #include "src/builtins/builtins-constructor.h"
 #include "src/codegen/code-factory.h"
 #include "src/codegen/interface-descriptors-inl.h"
@@ -1107,7 +1108,8 @@ void JSGenericLowering::LowerJSForInNext(Node* node) {
 }
 
 void JSGenericLowering::LowerJSForOfNext(Node* node) {
-  UNREACHABLE();  // Eliminated in typed lowering.
+  UNREACHABLE();
+  // or ReplaceWithBuiltinCall(node, Builtin::kForOfNextBaseline);
 }
 
 void JSGenericLowering::LowerJSLoadMessage(Node* node) {

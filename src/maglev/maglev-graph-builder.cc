@@ -15404,7 +15404,23 @@ ReduceResult MaglevGraphBuilder::VisitGetIterator() {
   return ReduceResult::Done();
 }
 
-ReduceResult MaglevGraphBuilder::VisitForOfNext() { UNREACHABLE(); }
+ReduceResult MaglevGraphBuilder::VisitForOfNext() {
+  // ForOfNext <iterator> <next> <value_out>
+  ValueNode* iterator = LoadRegister(0);
+  ValueNode* next_method = LoadRegister(1);
+  interpreter::Register value_out = iterator_.GetRegisterOperand(2);
+
+  CallBuiltin* result =
+      BuildCallBuiltin<Builtin::kForOfNextBaseline>({iterator, next_method});
+
+  ValueNode* done = result;
+  ValueNode* value = GetSecondValue(result);
+
+  SetAccumulator(done);
+  StoreRegister(value_out, value);
+
+  return ReduceResult::Done();
+}
 
 ReduceResult MaglevGraphBuilder::VisitDebugger() {
   return BuildCallRuntime(Runtime::kHandleDebuggerStatement, {});
