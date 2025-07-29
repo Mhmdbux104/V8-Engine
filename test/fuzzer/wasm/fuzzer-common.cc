@@ -40,6 +40,218 @@ namespace v8::internal::wasm::fuzzing {
 
 namespace {
 
+bool ValuesMatch(const WasmValue& a, const WasmValue& b) {
+  DisallowGarbageCollection no_gc;
+
+  std::vector<std::pair<WasmValue, WasmValue>> comparison_stack = {{a, b}};
+
+  using ObjectPtr = decltype(Tagged<Object>().ptr());
+
+  // Map of lhs objects we have already seen to their rhs object on the first
+  // visit. This is needed to ensure a reasonable runtime for the check.
+  // Example:
+  //   (array.new $myArray 10 (array.new_default $myArray 10))
+  // This creates a nested array where each outer array element is the same
+  // inner array. Without memorizing the inner array, we'd end up performing
+  // 100+ comparisons.
+  std::unordered_map<ObjectPtr, ObjectPtr> seen_lhs_objects;
+
+  while (!comparison_stack.empty()) {
+    const auto [lhs, rhs] = comparison_stack.back();
+    comparison_stack.pop_back();
+
+    if (lhs.type() != rhs.type()) return false;
+
+    switch (lhs.type().kind()) {
+      case ValueKind::kF32:
+      case ValueKind::kF64:
+      case ValueKind::kI8:
+      case ValueKind::kI16:
+      case ValueKind::kI32:
+      case ValueKind::kI64:
+      case ValueKind::kS128:
+        if (lhs != rhs) return false;
+        break;
+
+      case ValueKind::kRef:
+      case ValueKind::kRefNull: {
+        Tagged<Object> lhs_ref = *lhs.to_ref();
+        Tagged<Object> rhs_ref = *rhs.to_ref();
+
+        if (lhs_ref == rhs_ref) break;
+
+        if (IsNull(lhs_ref) != IsNull(rhs_ref)) return false;
+        if (IsWasmNull(lhs_ref) != IsWasmNull(rhs_ref)) return false;
+
+        if (IsSmi(lhs_ref) || IsWasmFuncRef(lhs_ref)) {
+          // not compared for now
+          break;
+        }
+
+        auto [it, inserted] =
+            seen_lhs_objects.try_emplace(lhs_ref.ptr(), rhs_ref.ptr());
+
+        if (!inserted) {
+          // lhs already seen, check if rhs matches
+          if (it->second != rhs_ref.ptr()) return false;
+          continue;
+        }
+
+        if (IsWasmStruct(lhs_ref)) {
+          if (!IsWasmStruct(rhs_ref)) return false;
+          Tagged<WasmStruct> lhs_struct = Cast<WasmStruct>(lhs_ref);
+          Tagged<WasmStruct> rhs_struct = Cast<WasmStruct>(rhs_ref);
+
+          if (lhs_struct->map() != rhs_struct->map()) return false;
+
+          const CanonicalStructType* type =
+              GetTypeCanonicalizer()->LookupStruct(
+                  lhs_struct->map()->wasm_type_info()->type_index());
+          uint32_t field_count = type->field_count();
+
+          comparison_stack.reserve(comparison_stack.size() + field_count);
+          for (uint32_t i = 0; i < field_count; ++i) {
+            comparison_stack.emplace_back(lhs_struct->GetFieldValue(i),
+                                          rhs_struct->GetFieldValue(i));
+          }
+        } else if (IsWasmArray(lhs_ref)) {
+          if (!IsWasmArray(rhs_ref)) return false;
+          Tagged<WasmArray> lhs_array = Cast<WasmArray>(lhs_ref);
+          Tagged<WasmArray> rhs_array = Cast<WasmArray>(rhs_ref);
+
+          if (lhs_array->map() != rhs_array->map()) return false;
+          if (lhs_array->length() != rhs_array->length()) return false;
+
+          comparison_stack.reserve(comparison_stack.size() +
+                                   lhs_array->length());
+          for (uint32_t i = 0; i < lhs_array->length(); ++i) {
+            comparison_stack.emplace_back(lhs_array->GetElement(i),
+                                          rhs_array->GetElement(i));
+          }
+        } else {
+          return false;
+        }
+        break;
+      }
+      default:
+        return false;
+    }
+  }
+
+  return true;
+}
+
+void PrintValue(std::ostream& os, const WasmValue& value) {
+  enum class PrintSymbol {
+    kStructOpen,
+    kStructClose,
+    kArrayOpen,
+    kArrayClose,
+    kComma,
+    kCycle,
+  };
+
+  using PrintTask = std::variant<WasmValue, PrintSymbol>;
+  using ObjectPtr = decltype(Tagged<Object>().ptr());
+
+  std::vector<PrintTask> print_stack = {value};
+  std::unordered_set<ObjectPtr> seen_objects;
+
+  while (!print_stack.empty()) {
+    PrintTask task = print_stack.back();
+    print_stack.pop_back();
+
+    if (PrintSymbol* symbol = std::get_if<PrintSymbol>(&task)) {
+      switch (*symbol) {
+        case PrintSymbol::kStructOpen:
+          os << "{";
+          break;
+        case PrintSymbol::kStructClose:
+          os << "}";
+          break;
+        case PrintSymbol::kArrayOpen:
+          os << "[";
+          break;
+        case PrintSymbol::kArrayClose:
+          os << "]";
+          break;
+        case PrintSymbol::kComma:
+          os << ", ";
+          break;
+        case PrintSymbol::kCycle:
+          os << "<cycle>";
+          break;
+      }
+    } else {
+      WasmValue current_val = std::get<WasmValue>(task);
+      switch (current_val.type().kind()) {
+        case ValueKind::kI8:
+        case ValueKind::kI16:
+        case ValueKind::kI32:
+        case ValueKind::kI64:
+        case ValueKind::kF32:
+        case ValueKind::kF64:
+        case ValueKind::kS128:
+          os << current_val.to_string();
+          break;
+        case ValueKind::kRef:
+        case ValueKind::kRefNull: {
+          Tagged<Object> ref = *current_val.to_ref();
+          if (IsNull(ref) || IsWasmNull(ref)) {
+            os << "null";
+            break;
+          }
+
+          if (IsSmi(ref) || IsWasmFuncRef(ref)) {
+            os << "<" << current_val.to_string() << ">";
+            break;
+          }
+
+          if (seen_objects.count(ref.ptr())) {
+            print_stack.push_back(PrintSymbol::kCycle);
+            break;
+          }
+          seen_objects.insert(ref.ptr());
+
+          if (IsWasmStruct(ref)) {
+            Tagged<WasmStruct> struct_ref = Cast<WasmStruct>(ref);
+            const auto* type = GetTypeCanonicalizer()->LookupStruct(
+                struct_ref->map()->wasm_type_info()->type_index());
+            uint32_t count = type->field_count();
+
+            print_stack.push_back(PrintSymbol::kStructClose);
+            for (int i = count - 1; i >= 0; --i) {
+              print_stack.push_back(struct_ref->GetFieldValue(i));
+              if (i > 0) {
+                print_stack.push_back(PrintSymbol::kComma);
+              }
+            }
+            print_stack.push_back(PrintSymbol::kStructOpen);
+          } else if (IsWasmArray(ref)) {
+            Tagged<WasmArray> array_ref = Cast<WasmArray>(ref);
+            uint32_t len = array_ref->length();
+
+            print_stack.push_back(PrintSymbol::kArrayClose);
+            for (int i = len - 1; i >= 0; --i) {
+              print_stack.push_back(array_ref->GetElement(i));
+              if (i > 0) {
+                print_stack.push_back(PrintSymbol::kComma);
+              }
+            }
+            print_stack.push_back(PrintSymbol::kArrayOpen);
+          } else {
+            os << "<" << current_val.to_string() << ">";
+          }
+          break;
+        }
+        default:
+          os << "?";
+          break;
+      }
+    }
+  }
+}
+
 void CompileAllFunctionsForReferenceExecution(NativeModule* native_module,
                                               int32_t* max_steps) {
   const WasmModule* module = native_module->module();
@@ -143,6 +355,7 @@ struct ReferenceExecutionResult {
   int result = -1;
   std::unique_ptr<const char[]> exception;
   bool should_execute_non_reference = false;
+  DirectHandle<WasmInstanceObject> instance;
 };
 
 ReferenceExecutionResult ExecuteReferenceRun(
@@ -155,7 +368,6 @@ ReferenceExecutionResult ExecuteReferenceRun(
 
   int32_t max_steps = max_executed_instructions;
 
-  HandleScope handle_scope(isolate);  // Avoid leaking handles.
   Zone reference_module_zone(isolate->allocator(), "wasm reference module");
   DirectHandle<WasmModuleObject> module_ref =
       CompileReferenceModule(isolate, wire_bytes, &max_steps);
@@ -251,7 +463,7 @@ ReferenceExecutionResult ExecuteReferenceRun(
     return {};
   }
 
-  return {result_ref, std::move(exception), true};
+  return {result_ref, std::move(exception), true, instance_ref};
 }
 
 int FindExportedMainFunction(const WasmModule* module,
@@ -267,6 +479,114 @@ int FindExportedMainFunction(const WasmModule* module,
   return -1;
 }
 
+void CheckGlobalsMatch(Isolate* isolate, const WasmModule* module,
+                       Tagged<WasmTrustedInstanceData> instance_data,
+                       Tagged<WasmTrustedInstanceData> ref_instance_data) {
+  size_t globals_count = module->globals.size() / 2;
+
+  int global_mismatches = 0;
+  for (size_t i = 0; i < globals_count; ++i) {
+    const WasmGlobal& global = module->globals[i];
+    WasmValue value = instance_data->GetGlobalValue(isolate, global);
+    WasmValue ref_value = ref_instance_data->GetGlobalValue(isolate, global);
+
+    if (!ValuesMatch(value, ref_value)) {
+      std::cerr << "Error: Global variables at index " << i
+                << " have different values!\n";
+      std::cerr << "  - Reference: ";
+      PrintValue(std::cerr, ref_value);
+      std::cerr << "\n  - Actual: ";
+      PrintValue(std::cerr, value);
+      std::cerr << std::endl;
+
+      global_mismatches++;
+    }
+  }
+
+  DCHECK_EQ(0, global_mismatches);
+}
+
+void CheckMemoriesMatch(Isolate* isolate, const WasmModule* module,
+                        Tagged<WasmTrustedInstanceData> instance_data,
+                        Tagged<WasmTrustedInstanceData> ref_instance_data) {
+  int memory_mismatches = 0;
+  size_t memories_count = module->memories.size();
+  for (size_t i = 0; i < memories_count; ++i) {
+    int memory_index = module->memories[i].index;
+    Tagged<WasmMemoryObject> memory =
+        instance_data->memory_object(memory_index);
+    Tagged<WasmMemoryObject> ref_memory =
+        ref_instance_data->memory_object(memory_index);
+
+    auto buffer = memory->array_buffer();
+    auto ref_buffer = ref_memory->array_buffer();
+
+    size_t memory_size = buffer->byte_length();
+    size_t ref_memory_size = ref_buffer->byte_length();
+
+    if (ref_memory_size != memory_size) {
+      std::cerr << "Error: Memories at index " << i
+                << " have different sizes!\n";
+      std::cerr << "  - Reference: " << ref_memory_size << " bytes\n;";
+      std::cerr << "  - Actual:    " << memory_size << " bytes" << std::endl;
+      continue;
+    }
+
+    uint8_t* data = static_cast<uint8_t*>(buffer->backing_store());
+    uint8_t* ref_data = static_cast<uint8_t*>(ref_buffer->backing_store());
+
+    if (memcmp(ref_data, data, memory_size) == 0) {
+      continue;
+    }
+
+    memory_mismatches++;
+
+    constexpr int block_size = 16;
+    if (data) {
+      for (size_t j = 0; j < memory_size; j += block_size) {
+        if (memcmp(ref_data + j, data + j, block_size) != 0) {
+          std::cerr << "Error: Memory difference found in range " << j << "-"
+                    << (j + block_size) << "!\n"
+                    << std::hex;
+
+          std::cerr << "  - Reference: ";
+          for (size_t k = 0; k < block_size; ++k) {
+            std::cerr << std::setw(2) << std::setfill('0')
+                      << static_cast<uint32_t>(ref_data[j + k]) << " ";
+            if ((k + 1) % 4 == 0) {
+              std::cerr << " ";
+            }
+          }
+          std::cerr << "\n  - Actual:    ";
+
+          for (size_t k = 0; k < block_size; ++k) {
+            std::cerr << std::setw(2) << std::setfill('0')
+                      << static_cast<uint32_t>(data[j + k]) << " ";
+            if ((k + 1) % 4 == 0) {
+              std::cerr << " ";
+            }
+          }
+          std::cerr << "\n               ";
+
+          for (size_t k = 0; k < block_size; ++k) {
+            if (ref_data[j + k] != data[j + k]) {
+              std::cerr << "^^ ";
+            } else {
+              std::cerr << "   ";
+            }
+            if ((k + 1) % 4 == 0) {
+              std::cerr << " ";
+            }
+          }
+          std::cerr << "\n" << std::dec;
+        }
+      }
+    }
+  }
+
+  DCHECK_EQ(0, memory_mismatches);
+}
+
 int ExecuteAgainstReference(Isolate* isolate,
                             DirectHandle<WasmModuleObject> module_object,
                             int32_t max_executed_instructions
@@ -275,6 +595,8 @@ int ExecuteAgainstReference(Isolate* isolate,
                             bool is_wasm_jitless
 #endif  // V8_ENABLE_DRUMBRAKE
 ) {
+  HandleScope handle_scope(isolate);
+
   NativeModule* native_module = module_object->native_module();
   const WasmModule* module = native_module->module();
   const base::Vector<const uint8_t> wire_bytes = native_module->wire_bytes();
@@ -359,6 +681,14 @@ int ExecuteAgainstReference(Isolate* isolate,
   if (!exception) {
     CHECK_EQ(ref_result.result, result);
   }
+
+  Tagged<WasmTrustedInstanceData> instance_data =
+      instance->trusted_data(isolate);
+  Tagged<WasmTrustedInstanceData> ref_instance_data =
+      ref_result.instance->trusted_data(isolate);
+
+  CheckGlobalsMatch(isolate, module, instance_data, ref_instance_data);
+  CheckMemoriesMatch(isolate, module, instance_data, ref_instance_data);
 
   return 0;
 }
