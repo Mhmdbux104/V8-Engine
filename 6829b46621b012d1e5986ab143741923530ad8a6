@@ -235,6 +235,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "afa34c54_10db7ec9",
+        "filename": "test/mjsunit/wasm/half-shuffles.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-07-29T09:44:55Z",
+      "side": 1,
+      "message": "Sorry, that\u0027s a misunderstanding, just remove this line. 😊\nWhat I was saying is that this test case doesn\u0027t need to specify this flag, we\u0027ll anyways test both Liftoff and Turbofan and the test should run in both configurations. With `--no-liftoff` we don\u0027t run this in the liftoff configuration.",
+      "parentUuid": "5b2e972d_7a3a64b8",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 22
+      },
+      "revId": "6829b46621b012d1e5986ab143741923530ad8a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f9e2989a_6718a4a3",
         "filename": "test/mjsunit/wasm/half-shuffles.js",
         "patchSetId": 1
@@ -270,6 +294,30 @@
       "side": 1,
       "message": "`CanonicalShuffle::kIdentity` has no explicit size, so I put it under `64x1`.\n\nFor the other shuffles, the name refers to the canonical shuffle being tested. Where the shuffle is a full-width shuffle, `_LowerHalf` is added to the end of the name. Note that reverses are always full-width, with the size prefix referring to the chunk size being reversed rather than the size of the input/output.\n\nI have added a sentence about above the test helper. Please resolve if this is OK!",
       "parentUuid": "f9e2989a_6718a4a3",
+      "range": {
+        "startLine": 62,
+        "startChar": 11,
+        "endLine": 62,
+        "endChar": 23
+      },
+      "revId": "6829b46621b012d1e5986ab143741923530ad8a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "979646f1_a4669525",
+        "filename": "test/mjsunit/wasm/half-shuffles.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-07-29T09:44:55Z",
+      "side": 1,
+      "message": "Works for me, thanks.",
+      "parentUuid": "4a026a3d_973c3848",
       "range": {
         "startLine": 62,
         "startChar": 11,
