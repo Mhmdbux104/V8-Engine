@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ab50b2dc_f09dd3f4",
+        "filename": "gni/v8.gni",
+        "patchSetId": 7
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1285172
+      },
+      "writtenOn": "2025-07-29T15:51:52Z",
+      "side": 1,
+      "message": "\u003e This CL aims to make Drumbrake compatible only for tvOS, not iOS generally, right?\n\nYes. Since iOS with iphoneos can support JIT, it doesn\u0027t require Drumbrake neccessarily.\n\n\u003e Who will be responsible for tvOS; how is this tested?\n\nIgalia team who works on tvOS, we are working on enabling Drumbrake to use Wasm in a single process on tvOS. It seems that it doesn\u0027t have something specific to platforms but we will work on keeping it green on tvOS. The current chromium code, content shell, works on tvOS and it also has a bot, https://ci.chromium.org/ui/p/chromium/builders/try/tvos-rel-fyi.",
+      "parentUuid": "b3a91c7b_cccf313d",
+      "revId": "931f53fafbf8cc88f8780c7c2aa8fae717a05311",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d0cf0162_3a8bad42",
         "filename": "gni/v8.gni",
         "patchSetId": 7
@@ -31,6 +49,24 @@
       "writtenOn": "2025-07-28T15:46:12Z",
       "side": 1,
       "message": "nit, strengthen/clarify the statement: \"WebAssembly requires Turbofan or Drumbrake.\" or \"WebAssembly is only available with Turbofan or Drumbrake.\"",
+      "revId": "931f53fafbf8cc88f8780c7c2aa8fae717a05311",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d21f006_adcb09b9",
+        "filename": "gni/v8.gni",
+        "patchSetId": 7
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1285172
+      },
+      "writtenOn": "2025-07-29T15:51:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d0cf0162_3a8bad42",
       "revId": "931f53fafbf8cc88f8780c7c2aa8fae717a05311",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -48,6 +84,30 @@
       "writtenOn": "2025-07-28T14:54:41Z",
       "side": 1,
       "message": "No need to duplicate the entire flag definition, just use `V8_ENABLE_TURBOFAN_BOOL` as the default value.",
+      "range": {
+        "startLine": 1546,
+        "startChar": 34,
+        "endLine": 1546,
+        "endChar": 38
+      },
+      "revId": "931f53fafbf8cc88f8780c7c2aa8fae717a05311",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29077c7c_d18713f9",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 1546,
+      "author": {
+        "id": 1285172
+      },
+      "writtenOn": "2025-07-29T15:51:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "de3399c3_de8e7671",
       "range": {
         "startLine": 1546,
         "startChar": 34,
@@ -81,6 +141,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "165ddbcc_35f664c7",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 1806,
+      "author": {
+        "id": 1285172
+      },
+      "writtenOn": "2025-07-29T15:51:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "69597ddb_744bdbf6",
+      "range": {
+        "startLine": 1806,
+        "startChar": 12,
+        "endLine": 1806,
+        "endChar": 24
+      },
+      "revId": "931f53fafbf8cc88f8780c7c2aa8fae717a05311",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "58d53e01_e444912b",
@@ -98,6 +182,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "35b917c4_7c78bbeb",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 2086,
+      "author": {
+        "id": 1285172
+      },
+      "writtenOn": "2025-07-29T15:51:52Z",
+      "side": 1,
+      "message": "Thanks. Done.",
+      "parentUuid": "58d53e01_e444912b",
+      "revId": "931f53fafbf8cc88f8780c7c2aa8fae717a05311",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b542bbbf_dfffc392",
@@ -111,6 +213,30 @@
       "writtenOn": "2025-07-28T14:54:41Z",
       "side": 1,
       "message": "Instead of this unsightly `#ifdef`, this would be a great opportunity to put a `NewJSToWasmCompilationJob` dummy into `turbofan-disabled.cc`, which would have the nice side effect of being able to assert that this code is actually unreachable when Turbofan support is compiled out (see the existing example in that file).",
+      "range": {
+        "startLine": 206,
+        "startChar": 0,
+        "endLine": 206,
+        "endChar": 25
+      },
+      "revId": "931f53fafbf8cc88f8780c7c2aa8fae717a05311",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74df98cd_934c7b60",
+        "filename": "src/wasm/function-compiler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1285172
+      },
+      "writtenOn": "2025-07-29T15:51:52Z",
+      "side": 1,
+      "message": "Indeed! Done.",
+      "parentUuid": "b542bbbf_dfffc392",
       "range": {
         "startLine": 206,
         "startChar": 0,
@@ -144,6 +270,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "41771547_024b10f1",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1285172
+      },
+      "writtenOn": "2025-07-29T15:51:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "084ffabc_f1849e2b",
+      "range": {
+        "startLine": 190,
+        "startChar": 0,
+        "endLine": 190,
+        "endChar": 25
+      },
+      "revId": "931f53fafbf8cc88f8780c7c2aa8fae717a05311",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "04be5dcd_1fa260e5",
@@ -167,6 +317,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "04eefdde_f3fa9099",
+        "filename": "src/wasm/wasm-import-wrapper-cache.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1285172
+      },
+      "writtenOn": "2025-07-29T15:51:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "04be5dcd_1fa260e5",
+      "range": {
+        "startLine": 320,
+        "startChar": 0,
+        "endLine": 320,
+        "endChar": 25
+      },
+      "revId": "931f53fafbf8cc88f8780c7c2aa8fae717a05311",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ec7f2ba0_4bf25a61",
@@ -180,6 +354,30 @@
       "writtenOn": "2025-07-28T14:54:41Z",
       "side": 1,
       "message": "How does any of this even compile without `src/compiler/*`? Are the `#ifdef`s below even necessary?",
+      "range": {
+        "startLine": 840,
+        "startChar": 4,
+        "endLine": 840,
+        "endChar": 13
+      },
+      "revId": "931f53fafbf8cc88f8780c7c2aa8fae717a05311",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8603b4f4_80a8ade0",
+        "filename": "src/wasm/wrappers.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 840,
+      "author": {
+        "id": 1285172
+      },
+      "writtenOn": "2025-07-29T15:51:52Z",
+      "side": 1,
+      "message": "Indeed. I\u0027m not sure how it passed linking. I tested it on tvOS like building and checking wasm working but it worked. With the updated PS, I tested it on Linux either and found that there are linking errors. I moved some files to v8_compiler. \n\nRegarding `#ifdef`s below, since `call_descriptors()` is blocked with `#ifdef V8_ENABLE_TURBOFAN` I think it\u0027s still needed for `v8_compiler_for_mksnapshot_source_set` that includes `v8_compiler_sources`. WDYT?",
+      "parentUuid": "ec7f2ba0_4bf25a61",
       "range": {
         "startLine": 840,
         "startChar": 4,

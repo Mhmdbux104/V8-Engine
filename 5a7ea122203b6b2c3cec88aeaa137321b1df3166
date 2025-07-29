@@ -277,6 +277,30 @@
       },
       "revId": "5a7ea122203b6b2c3cec88aeaa137321b1df3166",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "014efb8e_6944b3af",
+        "filename": "gni/v8.gni",
+        "patchSetId": 5
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1285172
+      },
+      "writtenOn": "2025-07-29T15:51:52Z",
+      "side": 1,
+      "message": "Thanks for the comment, Paolo. With PS#7, I\u0027m not sure how it happens but my environment didn\u0027t show me these linking errors while I built and ran ContentShell on tvOS. I tried to build with same combinations on Linux and found that these errors and fixed with the PS#9. On my environment with Linux, it worked. Could you take a look at the updated PS?",
+      "parentUuid": "cc26aa9f_0a9208be",
+      "range": {
+        "startLine": 152,
+        "startChar": 6,
+        "endLine": 153,
+        "endChar": 31
+      },
+      "revId": "5a7ea122203b6b2c3cec88aeaa137321b1df3166",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
