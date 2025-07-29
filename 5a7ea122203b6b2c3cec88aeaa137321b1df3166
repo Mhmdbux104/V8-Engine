@@ -253,6 +253,30 @@
       },
       "revId": "5a7ea122203b6b2c3cec88aeaa137321b1df3166",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc26aa9f_0a9208be",
+        "filename": "gni/v8.gni",
+        "patchSetId": 5
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-07-29T14:15:35Z",
+      "side": 1,
+      "message": "Hi Julie, I built with your PS#7 and I still have a lot of linking errors. lld-link only emits the first 20, but I suspect they might be hundreds.\n\nWhat I think is happening is that `v8_enable_webassembly\u003dtrue` compiles all the code under src/wasm/*, (which is obviously required by `v8_enable_drumbrake`) and this code includes a lot of classes from src/compiler, src/compiler/turboshaft, ... which are not compiled with `v8_enable_turbofan\u003dfalse`. A lot of this code is required even when there is no actual just-in-time compilation.\n\nIt would be certainly possible to move this code around so that it compiles even when `v8_enable_turbofan\u003dfalse`, but I suspect this might require quite a large refactoring (maybe some Google experts in the Wasm and compiler code can be more precise here).\n\nI wonder if this is really necessary. You can be sure that the Wasm interpreter works with no memory page allocated for execution - this is its _raison d\u0027etre_ after all. Probably you can disable JIT compilation in the tvOS environment (or, if I have understood correctly, it is already always disabled by default) and then you can verify that the interpreter still works without JIT even when compiling with `v8_enable_turbofan\u003dtrue`. As long as you launch the renderer process with the flags `--js-flags\u003d\"--jitless --wasm-jitless` you can be sure that TurboFan will be disabled for that process. This is what we do in Edge when we want that a process runs in jitless mode.\n\nSo, my advise would be to relax the requirement that `v8_enable_turbofan\u003dfalse` but still enforce the jitless mode with the `--jitless` flag.\nWhat do you think?",
+      "parentUuid": "f33ada1f_c49f1c35",
+      "range": {
+        "startLine": 152,
+        "startChar": 6,
+        "endLine": 153,
+        "endChar": 31
+      },
+      "revId": "5a7ea122203b6b2c3cec88aeaa137321b1df3166",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
