@@ -110,6 +110,63 @@ class ObjectStartBitmapVerifier final
   HeapObjectHeader* prev_ = nullptr;
 };
 
+namespace {
+
+// Custom version of `SetMemoryInaccessible()` providing speedups when used with
+// large sizes.
+void SetMemoryInaccessibleMaybeLarge(Address start, size_t size,
+                                     PageAllocator& page_allocator) {
+#if defined(MADV_ZERO)
+  constexpr bool kHasMadvZero = true;
+#else   // !defined(MADV_ZERO)
+  constexpr bool kHasMadvZero = false;
+#endif  // !defined(MADV_ZERO)
+
+  // Only large size benefit from optimizations.
+  constexpr size_t kMinSizeForFastHandling = 16 * kKB;
+  if constexpr (HasCustomInaccessibleMemory() || !kHasMadvZero) {
+    SetMemoryInaccessible(start, size);
+    return;
+  }
+  if (size < kMinSizeForFastHandling) {
+    SetMemoryInaccessible(start, size);
+    return;
+  }
+  const size_t page_size = page_allocator.CommitPageSize();
+  uintptr_t current_address = reinterpret_cast<uintptr_t>(start);
+  size_t remaining_size = size;
+  const size_t misaligned_size = current_address % page_size;
+  if (misaligned_size) {
+    const size_t prefix_size =
+        std::min(page_size - misaligned_size, remaining_size);
+    std::memset(start, 0, prefix_size);
+    remaining_size -= prefix_size;
+    current_address += prefix_size;
+  }
+  const size_t multiple_of_pages_size =
+      (remaining_size / page_size) * page_size;
+  if (multiple_of_pages_size) {
+    const bool success =
+#if defined(MADV_ZERO)
+        madvise(reinterpret_cast<void*>(current_address),
+                multiple_of_pages_size, MADV_ZERO) != 0;
+#else
+        false;
+#endif  // !defined(MADV_ZERO)
+    if (!success) {
+      std::memset(reinterpret_cast<void*>(current_address), 0,
+                  multiple_of_pages_size);
+    }
+    remaining_size -= multiple_of_pages_size;
+    current_address += multiple_of_pages_size;
+  }
+  if (remaining_size) {
+    std::memset(reinterpret_cast<void*>(current_address), 0, remaining_size);
+  }
+}
+
+}  // namespace
+
 class FreeHandlerBase {
  public:
   virtual ~FreeHandlerBase() = default;
@@ -147,6 +204,8 @@ class DiscardingFreeHandler : public FreeHandlerBase {
 
   void FreeFreeList(std::vector<FreeList::Block>& unfinalized_free_list) final {
     for (auto entry : unfinalized_free_list) {
+      SetMemoryInaccessibleMaybeLarge(reinterpret_cast<Address>(entry.address),
+                                      entry.size, page_allocator_);
       Free(std::move(entry));
     }
   }
@@ -161,17 +220,20 @@ class RegularFreeHandler : public FreeHandlerBase {
  public:
   RegularFreeHandler(PageAllocator& page_allocator, FreeList& free_list,
                      BasePage& page)
-      : free_list_(free_list) {}
+      : page_allocator_(page_allocator), free_list_(free_list) {}
 
   void Free(FreeList::Block block) { free_list_.Add(std::move(block)); }
 
   void FreeFreeList(std::vector<FreeList::Block>& unfinalized_free_list) final {
     for (auto entry : unfinalized_free_list) {
+      SetMemoryInaccessibleMaybeLarge(reinterpret_cast<Address>(entry.address),
+                                      entry.size, page_allocator_);
       Free(std::move(entry));
     }
   }
 
  private:
+  PageAllocator& page_allocator_;
   FreeList& free_list_;
 };
 
@@ -224,7 +286,11 @@ struct SweepingState {
 #else   // !defined(CPPGC_CAGED_HEAP)
     std::vector<HeapObjectHeader*> unfinalized_objects;
 #endif  // !defined(CPPGC_CAGED_HEAP)
+    // A cached free list that is ready to be merged into the regular space's
+    // free list. Entries are already marked as in-accessible.
     FreeList cached_free_list;
+    // A free list that where each entry still contains unfinalized objects.
+    // Entries in this free list are not yet set as in-accessible.
     std::vector<FreeList::Block> unfinalized_free_list;
     bool is_empty = false;
     size_t largest_new_free_list_entry = 0;
@@ -264,11 +330,13 @@ class InlinedFinalizationBuilder final : public InlinedFinalizationBuilderBase,
  public:
   InlinedFinalizationBuilder(BasePage& page, PageAllocator& page_allocator)
       : FreeHandler(page_allocator,
-                    NormalPageSpace::From(page.space()).free_list(), page) {}
+                    NormalPageSpace::From(page.space()).free_list(), page),
+        page_allocator_(page_allocator) {}
 
   void AddFinalizer(HeapObjectHeader* header, size_t size) {
     header->Finalize();
-    SetMemoryInaccessible(header, size);
+    SetMemoryInaccessibleMaybeLarge(reinterpret_cast<Address>(header), size,
+                                    page_allocator_);
   }
 
   void AddFreeListEntry(Address start, size_t size) {
@@ -281,6 +349,9 @@ class InlinedFinalizationBuilder final : public InlinedFinalizationBuilderBase,
     result_.is_empty = is_empty;
     return std::move(result_);
   }
+
+ private:
+  PageAllocator& page_allocator_;
 };
 
 // Builder that produces results for deferred processing.
@@ -290,34 +361,35 @@ class DeferredFinalizationBuilder final : public FreeHandler {
   using ResultType = SweepingState::SweptPageState;
 
   DeferredFinalizationBuilder(BasePage& page, PageAllocator& page_allocator)
-      : FreeHandler(page_allocator, result_.cached_free_list, page) {
+      : FreeHandler(page_allocator, result_.cached_free_list, page),
+        page_allocator_(page_allocator) {
     result_.page = &page;
   }
 
   void AddFinalizer(HeapObjectHeader* header, size_t size) {
-    if (header->IsFinalizable()) {
-#if defined(CPPGC_CAGED_HEAP)
-      if (!current_unfinalized_) {
-        DCHECK_NULL(result_.unfinalized_objects_head);
-        current_unfinalized_ = header;
-        result_.unfinalized_objects_head = header;
-      } else {
-        current_unfinalized_->SetNextUnfinalized(header);
-        current_unfinalized_ = header;
-      }
-#else   // !defined(CPPGC_CAGED_HEAP)
-      result_.unfinalized_objects.push_back({header});
-#endif  // !defined(CPPGC_CAGED_HEAP)
-      found_finalizer_ = true;
-    } else {
-      SetMemoryInaccessible(header, size);
+    if (!header->IsFinalizable()) {
+      return;
     }
+#if defined(CPPGC_CAGED_HEAP)
+    if (!current_unfinalized_) {
+      DCHECK_NULL(result_.unfinalized_objects_head);
+      current_unfinalized_ = header;
+      result_.unfinalized_objects_head = header;
+    } else {
+      current_unfinalized_->SetNextUnfinalized(header);
+      current_unfinalized_ = header;
+    }
+#else   // !defined(CPPGC_CAGED_HEAP)
+    result_.unfinalized_objects.push_back({header});
+#endif  // !defined(CPPGC_CAGED_HEAP)
+    found_finalizer_ = true;
   }
 
   void AddFreeListEntry(Address start, size_t size) {
     if (found_finalizer_) {
       result_.unfinalized_free_list.push_back({start, size});
     } else {
+      SetMemoryInaccessibleMaybeLarge(start, size, page_allocator_);
       FreeHandler::Free({start, size});
     }
     result_.largest_new_free_list_entry =
@@ -333,6 +405,7 @@ class DeferredFinalizationBuilder final : public FreeHandler {
  private:
   ResultType result_;
   HeapObjectHeader* current_unfinalized_ = nullptr;
+  PageAllocator& page_allocator_;
   bool found_finalizer_ = false;
 };
 
@@ -554,6 +627,8 @@ class SweepFinalizer final {
       }
 
       page_state->cached_free_list.Clear();
+      SetMemoryInaccessible(normal_page->PayloadStart(),
+                            normal_page->PayloadSize());
       page_state->cached_free_list.Add(
           {normal_page->PayloadStart(), normal_page->PayloadSize()});
 

@@ -46,6 +46,7 @@ V8_INLINE void CheckMemoryIsZero(const void* address, size_t size) {
 #if defined(V8_USE_MEMORY_SANITIZER) || defined(V8_USE_ADDRESS_SANITIZER) || \
     DEBUG
 
+constexpr bool HasCustomInaccessibleMemory() { return true; }
 void SetMemoryAccessible(void* address, size_t size);
 void SetMemoryInaccessible(void* address, size_t size);
 void CheckMemoryIsInaccessible(const void* address, size_t size);
@@ -68,6 +69,7 @@ constexpr bool CheckMemoryIsInaccessibleIsNoop() {
 
 #else
 
+constexpr bool HasCustomInaccessibleMemory() { return false; }
 // Nothing to be done for release builds.
 V8_INLINE void SetMemoryAccessible(void* address, size_t size) {}
 V8_INLINE void CheckMemoryIsInaccessible(const void* address, size_t size) {}
