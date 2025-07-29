@@ -301,6 +301,30 @@
       },
       "revId": "5a7ea122203b6b2c3cec88aeaa137321b1df3166",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9101f6c1_8a48ed1f",
+        "filename": "gni/v8.gni",
+        "patchSetId": 5
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-07-29T16:31:55Z",
+      "side": 1,
+      "message": "You are right Julie, I verified with PS#9 and it builds correctly with `v8_enable_turbofan \u003d false`. My fault, I was thinking it would have been more complicated! :-)",
+      "parentUuid": "014efb8e_6944b3af",
+      "range": {
+        "startLine": 152,
+        "startChar": 6,
+        "endLine": 153,
+        "endChar": 31
+      },
+      "revId": "5a7ea122203b6b2c3cec88aeaa137321b1df3166",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
