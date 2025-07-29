@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e247d7f_30c68469",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-07-29T08:26:20Z",
+      "side": 1,
+      "message": "thanks!",
+      "revId": "ddcf78f56cca29ba5d9ff52c75e97d30515328ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "031baaf5_168725ba",
@@ -31,6 +48,30 @@
       "writtenOn": "2025-07-29T08:22:43Z",
       "side": 1,
       "message": "I guess this register should also be merged at the end. Maybe it is fine because it ended up somehow always dead after the call?\n\nShould we check the liveness here? And bail if alive after the call?\n\n(This could be a follow up CL)",
+      "range": {
+        "startLine": 6930,
+        "startChar": 0,
+        "endLine": 6930,
+        "endChar": 12
+      },
+      "revId": "ddcf78f56cca29ba5d9ff52c75e97d30515328ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d5d80c6_cb854e31",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 6930,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-07-29T08:26:20Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "031baaf5_168725ba",
       "range": {
         "startLine": 6930,
         "startChar": 0,
