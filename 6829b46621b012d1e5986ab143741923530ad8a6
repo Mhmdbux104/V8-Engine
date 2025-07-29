@@ -257,6 +257,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c87ee8f_94a7851f",
+        "filename": "test/mjsunit/wasm/half-shuffles.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 4022376
+      },
+      "writtenOn": "2025-07-29T09:51:28Z",
+      "side": 1,
+      "message": "Ah, I see.\n\nDone.",
+      "parentUuid": "afa34c54_10db7ec9",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 22
+      },
+      "revId": "6829b46621b012d1e5986ab143741923530ad8a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f9e2989a_6718a4a3",
