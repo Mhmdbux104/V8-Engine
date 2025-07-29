@@ -22,6 +22,30 @@
       },
       "revId": "3253fa710f0197b22557e3038a63c8d5c4270575",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3e5810a_cfcb9fcf",
+        "filename": "src/wasm/simd-shuffle.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 4022376
+      },
+      "writtenOn": "2025-07-29T09:40:42Z",
+      "side": 0,
+      "message": "Some lower half-width shuffles are identical to the lower halves of certain full-width shuffles (`InterleaveLowHalves`, `TransposeEven`, `TransposeOdd`). In these cases, we can use the full-width canonical shuffles as they\u0027ll shuffle the lower halves identically. The half-width variants of `InterleaveHighHalves`, `Even` and `Odd` are preserved as their shuffle arrays are different to the lower halves of their full-width variants.",
+      "parentUuid": "488b70b6_c9a823ba",
+      "range": {
+        "startLine": 284,
+        "startChar": 0,
+        "endLine": 287,
+        "endChar": 23
+      },
+      "revId": "3253fa710f0197b22557e3038a63c8d5c4270575",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

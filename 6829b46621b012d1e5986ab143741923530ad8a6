@@ -162,6 +162,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b6e3a46_683e87e4",
+        "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5605,
+      "author": {
+        "id": 4022376
+      },
+      "writtenOn": "2025-07-29T09:40:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "11746f3c_44c4e73a",
+      "range": {
+        "startLine": 5605,
+        "startChar": 6,
+        "endLine": 5605,
+        "endChar": 10
+      },
+      "revId": "6829b46621b012d1e5986ab143741923530ad8a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "09d3b1bf_c9a178c0",
@@ -175,6 +199,30 @@
       "writtenOn": "2025-07-29T08:42:56Z",
       "side": 1,
       "message": "Remove, these test cases should also pass on liftoff.\nThe turbofan code is covered with `--variants\u003dstress`.",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 22
+      },
+      "revId": "6829b46621b012d1e5986ab143741923530ad8a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b2e972d_7a3a64b8",
+        "filename": "test/mjsunit/wasm/half-shuffles.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 4022376
+      },
+      "writtenOn": "2025-07-29T09:40:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "09d3b1bf_c9a178c0",
       "range": {
         "startLine": 5,
         "startChar": 0,
@@ -210,6 +258,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4a026a3d_973c3848",
+        "filename": "test/mjsunit/wasm/half-shuffles.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 4022376
+      },
+      "writtenOn": "2025-07-29T09:40:42Z",
+      "side": 1,
+      "message": "`CanonicalShuffle::kIdentity` has no explicit size, so I put it under `64x1`.\n\nFor the other shuffles, the name refers to the canonical shuffle being tested. Where the shuffle is a full-width shuffle, `_LowerHalf` is added to the end of the name. Note that reverses are always full-width, with the size prefix referring to the chunk size being reversed rather than the size of the input/output.\n\nI have added a sentence about above the test helper. Please resolve if this is OK!",
+      "parentUuid": "f9e2989a_6718a4a3",
+      "range": {
+        "startLine": 62,
+        "startChar": 11,
+        "endLine": 62,
+        "endChar": 23
+      },
+      "revId": "6829b46621b012d1e5986ab143741923530ad8a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a36d2c45_6fb14c27",
         "filename": "test/mjsunit/wasm/half-shuffles.js",
         "patchSetId": 1
@@ -221,6 +293,30 @@
       "writtenOn": "2025-07-29T08:42:56Z",
       "side": 1,
       "message": "Same as above, I don\u0027t really understand the names. 😊",
+      "range": {
+        "startLine": 118,
+        "startChar": 11,
+        "endLine": 118,
+        "endChar": 32
+      },
+      "revId": "6829b46621b012d1e5986ab143741923530ad8a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0bc36db_268136b6",
+        "filename": "test/mjsunit/wasm/half-shuffles.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 4022376
+      },
+      "writtenOn": "2025-07-29T09:40:42Z",
+      "side": 1,
+      "message": "See answer to above comment.",
+      "parentUuid": "a36d2c45_6fb14c27",
       "range": {
         "startLine": 118,
         "startChar": 11,
@@ -244,6 +340,30 @@
       "writtenOn": "2025-07-29T08:42:56Z",
       "side": 1,
       "message": "Why is it not\n```suggestion\n    shuffle: [0, 1, 4, 5, 8, 9, 12, 13],\n```",
+      "range": {
+        "startLine": 160,
+        "startChar": 20,
+        "endLine": 160,
+        "endChar": 24
+      },
+      "revId": "6829b46621b012d1e5986ab143741923530ad8a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "edeefc4e_17539e2a",
+        "filename": "test/mjsunit/wasm/half-shuffles.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 4022376
+      },
+      "writtenOn": "2025-07-29T09:40:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4f0d5fcb_54669e87",
       "range": {
         "startLine": 160,
         "startChar": 20,
