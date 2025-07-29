@@ -2396,7 +2396,8 @@ size_t MaglevGraphBuilder::StringLengthStaticLowerBound(ValueNode* string,
 }
 
 MaybeReduceResult MaglevGraphBuilder::TryBuildNewConsString(
-    ValueNode* left, ValueNode* right, AllocationType allocation_type) {
+    ValueNode* left, size_t left_min_length, ValueNode* right,
+    size_t right_min_length, AllocationType allocation_type) {
   if (!v8_flags.maglev_cons_string_elision) {
     return ReduceResult::Fail();
   }
@@ -2404,12 +2405,9 @@ MaybeReduceResult MaglevGraphBuilder::TryBuildNewConsString(
   DCHECK(NodeTypeIs(GetType(left), NodeType::kString));
   DCHECK(NodeTypeIs(GetType(right), NodeType::kString));
 
-  size_t left_min_length = StringLengthStaticLowerBound(left);
-  size_t right_min_length = StringLengthStaticLowerBound(right);
   bool result_is_cons_string =
       left_min_length + right_min_length >= ConsString::kMinLength;
 
-  // TODO(olivf): Support the fast case with a non-cons string fallback.
   if (!result_is_cons_string) {
     return MaybeReduceResult::Fail();
   }
@@ -2417,33 +2415,50 @@ MaybeReduceResult MaglevGraphBuilder::TryBuildNewConsString(
   ValueNode* left_length = BuildLoadStringLength(left);
   ValueNode* right_length = BuildLoadStringLength(right);
 
-  auto BuildConsString = [&]() -> ReduceResult {
-    ValueNode* new_length;
-    MaybeReduceResult folded =
-        reducer_.TryFoldInt32BinaryOperation<Operation::kAdd>(left_length,
-                                                              right_length);
-    if (folded.HasValue()) {
-      new_length = folded.value();
-    } else {
-      new_length =
-          AddNewNode<Int32AddWithOverflow>({left_length, right_length});
-    }
+  ValueNode* new_length;
+  MaybeReduceResult folded =
+      reducer_.TryFoldInt32BinaryOperation<Operation::kAdd>(left_length,
+                                                            right_length);
+  if (folded.HasValue()) {
+    new_length = folded.value();
+  } else {
+    new_length = AddNewNode<Int32AddWithOverflow>({left_length, right_length});
+  }
+  RETURN_IF_ABORT(TryBuildCheckInt32Condition(
+      new_length, GetInt32Constant(String::kMaxLength),
+      AssertCondition::kUnsignedLessThanEqual,
+      DeoptimizeReason::kStringTooLarge));
 
-    RETURN_IF_ABORT(TryBuildCheckInt32Condition(
-        new_length, GetInt32Constant(String::kMaxLength),
-        AssertCondition::kUnsignedLessThanEqual,
-        DeoptimizeReason::kStringTooLarge));
+  return BuildNewConsString(left, left_length, left_min_length, right,
+                            right_length, right_min_length, new_length,
+                            allocation_type);
+}
 
+ReduceResult MaglevGraphBuilder::BuildNewConsString(
+    ValueNode* left, ValueNode* left_length, size_t left_min_length,
+    ValueNode* right, ValueNode* right_length, size_t right_min_length,
+    ValueNode* length, AllocationType allocation_type) {
+  DCHECK(v8_flags.maglev_cons_string_elision);
+
+  DCHECK(NodeTypeIs(GetType(left), NodeType::kString));
+  DCHECK(NodeTypeIs(GetType(right), NodeType::kString));
+
+  // The caller must already have checked `length <= String::kMaxLength`
+  // and `length >= ConsString::kMinLength`.
+
+  // Finally, we check cases where either side is the empty string. If neither,
+  // allocate a new ConsString.
+
+  auto BuildAllocateConsString = [&]() -> ReduceResult {
     if (is_turbolev()) {
       // TODO(dmercadier): This can be removed once the Turbolev escape
       // analysis can handle VirtualConsStrings.
-      return AddNewNode<NewConsString>({new_length, left, right});
+      return AddNewNode<NewConsString>({length, left, right});
     }
 
     ValueNode* new_map;
     GET_VALUE_OR_ABORT(new_map, BuildNewConsStringMap(left, right));
-    VirtualObject* cons_string =
-        CreateConsString(new_map, new_length, left, right);
+    VirtualObject* cons_string = CreateConsString(new_map, length, left, right);
     ValueNode* allocation =
         BuildInlinedAllocation(cons_string, allocation_type);
 
@@ -2456,17 +2471,7 @@ MaybeReduceResult MaglevGraphBuilder::TryBuildNewConsString(
         return BuildBranchIfInt32Compare(builder, Operation::kEqual,
                                          left_length, GetInt32Constant(0));
       },
-      [&] { return right; },
-      [&] {
-        return SelectReduction(
-            [&](BranchBuilder& builder) {
-              if (right_min_length > 0) return BranchResult::kAlwaysFalse;
-              return BuildBranchIfInt32Compare(builder, Operation::kEqual,
-                                               right_length,
-                                               GetInt32Constant(0));
-            },
-            [&] { return left; }, [&] { return BuildConsString(); });
-      });
+      [&] { return right; }, [&] { return BuildAllocateConsString(); });
 }
 
 ReduceResult MaglevGraphBuilder::BuildUnwrapStringWrapper(ValueNode* input) {
@@ -2477,6 +2482,7 @@ ReduceResult MaglevGraphBuilder::BuildUnwrapStringWrapper(ValueNode* input) {
 
 ReduceResult MaglevGraphBuilder::BuildStringConcat(ValueNode* left,
                                                    ValueNode* right) {
+  // Handle constant operands first.
   if (RootConstant* root_constant = left->TryCast<RootConstant>()) {
     if (root_constant->index() == RootIndex::kempty_string) {
       RETURN_IF_ABORT(BuildCheckString(right));
@@ -2505,11 +2511,56 @@ ReduceResult MaglevGraphBuilder::BuildStringConcat(ValueNode* left,
       return ReduceResult::Done();
     }
   }
-  RETURN_IF_ABORT(BuildCheckString(left));
-  RETURN_IF_ABORT(BuildCheckString(right));
-  PROCESS_AND_RETURN_IF_DONE(TryBuildNewConsString(left, right),
-                             SetAccumulator);
-  SetAccumulator(AddNewNode<StringConcat>({left, right}));
+
+  // Type checks if needed.
+  if (!NodeTypeIs(GetType(left), NodeType::kString)) {
+    RETURN_IF_ABORT(BuildCheckString(left));
+  }
+  if (!NodeTypeIs(GetType(right), NodeType::kString)) {
+    RETURN_IF_ABORT(BuildCheckString(right));
+  }
+
+  // If we statically know the result is a cons string, emit that.
+  size_t left_min_length = StringLengthStaticLowerBound(left);
+  size_t right_min_length = StringLengthStaticLowerBound(right);
+  PROCESS_AND_RETURN_IF_DONE(
+      TryBuildNewConsString(left, left_min_length, right, right_min_length),
+      SetAccumulator);
+
+  // Otherwise branch on the result length at runtime.
+  ValueNode* left_length = BuildLoadStringLength(left);
+  ValueNode* right_length = BuildLoadStringLength(right);
+
+  ValueNode* new_length;
+  {
+    MaybeReduceResult folded =
+        reducer_.TryFoldInt32BinaryOperation<Operation::kAdd>(left_length,
+                                                              right_length);
+    if (folded.HasValue()) {
+      new_length = folded.value();
+    } else {
+      new_length =
+          AddNewNode<Int32AddWithOverflow>({left_length, right_length});
+    }
+    RETURN_IF_ABORT(TryBuildCheckInt32Condition(
+        new_length, GetInt32Constant(String::kMaxLength),
+        AssertCondition::kUnsignedLessThanEqual,
+        DeoptimizeReason::kStringTooLarge));
+  }
+
+  auto result = SelectReduction(
+      [&](BranchBuilder& builder) {
+        return BuildBranchIfInt32Compare(
+            builder, Operation::kGreaterThanOrEqual, new_length,
+            GetInt32Constant(ConsString::kMinLength));
+      },
+      [&] {
+        return BuildNewConsString(left, left_length, left_min_length, right,
+                                  right_length, right_min_length, new_length,
+                                  AllocationType::kYoung);
+      },
+      [&] { return AddNewNode<StringConcat>({left, right}); });
+  SetAccumulator(result.value());
   return ReduceResult::Done();
 }
 
@@ -2572,6 +2623,31 @@ ReduceResult MaglevGraphBuilder::VisitBinaryOperation() {
       // Fallback to generic node.
       break;
   }
+
+  if constexpr (kOperation == Operation::kAdd) {
+    // Since feedback describes both operands, it is only set to a value if
+    // both operands fulfill the condition (e.g. if both are strings).
+    // But we can do better for strings, since only one operand must be a
+    // string to result in a string-add operation.
+    DCHECK_NE(feedback_hint, BinaryOperationHint::kString);
+    ValueNode* left = LoadRegister(0);
+    ValueNode* right = GetAccumulator();
+    // TODO(jgruber): Getting these types right is important for avoiding the
+    // builtin call.
+    if (NodeTypeIs(GetType(left), NodeType::kString)) {
+      if (!NodeTypeIs(GetType(right), NodeType::kString)) {
+        right = BuildToString(right, ToString::kThrowOnSymbol);
+      }
+      return BuildStringConcat(left, right);
+    }
+    if (NodeTypeIs(GetType(right), NodeType::kString)) {
+      if (!NodeTypeIs(GetType(left), NodeType::kString)) {
+        left = BuildToString(left, ToString::kThrowOnSymbol);
+      }
+      return BuildStringConcat(left, right);
+    }
+  }
+
   return BuildGenericBinaryOperationNode<kOperation>();
 }
 

@@ -1597,7 +1597,13 @@ class MaglevGraphBuilder {
   ReduceResult BuildNewConsStringMap(ValueNode* left, ValueNode* right);
   size_t StringLengthStaticLowerBound(ValueNode* string, int max_depth = 2);
   MaybeReduceResult TryBuildNewConsString(
-      ValueNode* left, ValueNode* right,
+      ValueNode* left, size_t left_min_length, ValueNode* right,
+      size_t right_min_length,
+      AllocationType allocation_type = AllocationType::kYoung);
+  ReduceResult BuildNewConsString(
+      ValueNode* left, ValueNode* left_length, size_t left_min_length,
+      ValueNode* right, ValueNode* right_length, size_t right_min_length,
+      ValueNode* length,
       AllocationType allocation_type = AllocationType::kYoung);
 
   template <Operation kOperation>
