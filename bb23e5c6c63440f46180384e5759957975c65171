@@ -50,6 +50,24 @@
       "message": "While it\u0027s allowed to use up to 32 bits for the optimization priority, only values from 0-127 have a semantic meaning assigned. So if we encounter a priority larger than that, we should ignore it.",
       "revId": "bb23e5c6c63440f46180384e5759957975c65171",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a1edf3a_4e34eb0a",
+        "filename": "src/wasm/module-decoder-impl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1829,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2025-07-29T14:43:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "34891cc4_362aec4b",
+      "revId": "bb23e5c6c63440f46180384e5759957975c65171",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
