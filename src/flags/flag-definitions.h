@@ -1190,7 +1190,7 @@ DEFINE_SIZE_T(
     "max size of the shared heap (in Mbytes); "
     "other heap size flags (e.g. max_shared_heap_size) take precedence")
 
-DEFINE_BOOL(concurrent_builtin_generation, false,
+DEFINE_BOOL(concurrent_builtin_generation, true,
             "generate builtins concurrently on separate threads in mksnapshot")
 
 // Flags for concurrent recompilation.

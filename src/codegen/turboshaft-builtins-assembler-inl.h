@@ -400,7 +400,7 @@ class BuiltinsReducer : public Next {
     }
     // TODO(nicohartmann): CSA tracks some debug information here.
     // Emit stack check.
-    if (Builtins::KindOf(builtin_id) == Builtins::TSJ) {
+    if (Builtins::KindOf(builtin_id) == Builtins::TFJ_TSA) {
       __ PerformStackCheck(__ JSContextParameter());
     }
   }

@@ -99,6 +99,8 @@ bool HandleBase::IsDereferenceAllowed() const {
 
   // Local heap can't access handles when parked
   if (!local_heap->IsHandleDereferenceAllowed()) {
+    std::cout << "Local heap that doesn't allow dereference: " << std::hex
+              << local_heap << std::dec << std::endl;
     StdoutStream{} << "Cannot dereference handle owned by "
                    << "non-running local heap\n";
     return false;
@@ -109,8 +111,13 @@ bool HandleBase::IsDereferenceAllowed() const {
   // persistent handles.
   if (!local_heap->is_main_thread()) {
     // The current thread owns the handle and thus can dereference it.
-    return local_heap->ContainsPersistentHandle(location_) ||
-           local_heap->ContainsLocalHandle(location_);
+    if (local_heap->ContainsPersistentHandle(location_) ||
+        local_heap->ContainsLocalHandle(location_))
+      return true;
+    std::cout << "Cannot dereference handle because local_heap " << std::hex
+              << local_heap << std::dec << " doesn't own the handle"
+              << std::endl;
+    return false;
   }
   // If LocalHeap::Current() is null, we're on the main thread -- if we were to
   // check main thread HandleScopes here, we should additionally check the
