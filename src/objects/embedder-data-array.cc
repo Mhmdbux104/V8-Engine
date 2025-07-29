@@ -17,11 +17,6 @@ ExternalPointerHandle LoadExternalPointerHandle(const EmbedderDataSlot& slot) {
   return ExternalPointerSlot(loc, kAnyExternalPointerTagRange)
       .Relaxed_LoadHandle();
 }
-void StoreTaggedWithoutBarrier(const EmbedderDataSlot& slot,
-                               Tagged<Object> value) {
-  Address loc = slot.address() + EmbedderDataSlot::kTaggedPayloadOffset;
-  ObjectSlot(loc).Relaxed_Store(value);
-}
 }  // namespace
 #endif
 
@@ -40,11 +35,9 @@ DirectHandle<EmbedderDataArray> EmbedderDataArray::EnsureCapacity(
     EmbedderDataSlot dest(*new_array, i);
     ExternalPointerHandle src_handle = LoadExternalPointerHandle(src);
     if (src_handle != kNullExternalPointerHandle) {
-      void* value;
-      CHECK(src.ToAlignedPointer(isolate, &value));
-      CHECK(dest.store_aligned_pointer(isolate, *new_array, value));
+      dest.store_raw({isolate}, src.load_raw({isolate}, no_gc), no_gc);
     } else {
-      StoreTaggedWithoutBarrier(dest, src.load_tagged());
+      EmbedderDataSlot::store_tagged(*new_array, i, src.load_tagged());
     }
   }
 #else
