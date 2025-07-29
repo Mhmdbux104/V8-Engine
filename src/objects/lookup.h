@@ -261,10 +261,16 @@ class V8_EXPORT_PRIVATE LookupIterator final {
   DirectHandle<Object> CompareAndSwapDataValue(DirectHandle<Object> expected,
                                                DirectHandle<Object> value,
                                                SeqCstAccessTag tag);
-  inline void UpdateProtector();
-  static inline void UpdateProtector(Isolate* isolate,
-                                     DirectHandle<JSAny> receiver,
-                                     DirectHandle<Name> name);
+  inline void UpdateProtector(MaybeDirectHandle<Object> value = {},
+                              Maybe<PropertyAttributes> attributes = {},
+                              MaybeDirectHandle<Object> old_value = {},
+                              Maybe<PropertyAttributes> old_attributes = {});
+  static inline void UpdateProtector(
+      Isolate* isolate, DirectHandle<JSAny> receiver, DirectHandle<Name> name,
+      MaybeDirectHandle<Object> value = {},
+      Maybe<PropertyAttributes> attributes = {},
+      MaybeDirectHandle<Object> old_value = {},
+      Maybe<PropertyAttributes> old_attributes = {});
 
   // Lookup a 'cached' private property for an accessor.
   // If not found returns false and leaves the LookupIterator unmodified.
@@ -293,9 +299,12 @@ class V8_EXPORT_PRIVATE LookupIterator final {
                         DirectHandle<JSAny> receiver, DirectHandle<Symbol> name,
                         DirectHandle<JSAny> lookup_start_object);
 
-  static void InternalUpdateProtector(Isolate* isolate,
-                                      DirectHandle<JSAny> receiver,
-                                      DirectHandle<Name> name);
+  static void InternalUpdateProtector(
+      Isolate* isolate, DirectHandle<JSAny> receiver, DirectHandle<Name> name,
+      MaybeDirectHandle<Object> value = {},
+      Maybe<PropertyAttributes> attributes = {},
+      MaybeDirectHandle<Object> old_value = {},
+      Maybe<PropertyAttributes> old_attributes = {});
 
   enum class InterceptorState {
     kUninitialized,
