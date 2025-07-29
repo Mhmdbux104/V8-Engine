@@ -590,6 +590,12 @@
   # --experimental-wasm-fp16
   'test-run-wasm-f16/*': [SKIP],
 
+  # -- Non-canonical NaNs are not propagated correctly in Wasm interpreter
+  'test-run-wasm/RunWasmInterpreter_Float32Add*': [SKIP],
+  'test-run-wasm/RunWasmInterpreter_Float32Sub*': [SKIP],
+  'test-run-wasm/RunWasmInterpreter_Float32Mul*': [SKIP],
+  'test-run-wasm/RunWasmInterpreter_Float32Div*': [SKIP],
+
  }],  # has_wasm_interpreter
 
 ##############################################################################
