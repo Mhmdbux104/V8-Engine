@@ -216,10 +216,12 @@ void PrintInputs(std::ostream& os, const NodeBase* node) {
 void PrintResult(std::ostream& os, const NodeBase* node) {}
 
 void PrintResult(std::ostream& os, const ValueNode* node) {
-  os << " → " << node->result().operand();
-  if (node->result().operand().IsAllocated() && node->is_spilled() &&
-      node->spill_slot() != node->result().operand()) {
-    os << " (spilled: " << node->spill_slot() << ")";
+  os << " → " << node->regalloc_info()->result().operand();
+  if (node->regalloc_info()->result().operand().IsAllocated() &&
+      node->regalloc_info()->is_spilled() &&
+      node->regalloc_info()->spill_slot() !=
+          node->regalloc_info()->result().operand()) {
+    os << " (spilled: " << node->regalloc_info()->spill_slot() << ")";
   }
   if (node->has_valid_live_range()) {
     os << ", live range: [" << node->live_range().start << "-"
@@ -480,10 +482,11 @@ void NodeBase::Print() const {
 }
 
 void ValueNode::SetHint(compiler::InstructionOperand hint) {
-  if (!hint_.IsInvalid()) return;
-  hint_ = hint;
-  if (result_.operand().IsUnallocated()) {
-    auto operand = compiler::UnallocatedOperand::cast(result_.operand());
+  if (regalloc_info()->has_hint()) return;
+  regalloc_info()->set_hint(hint);
+  if (regalloc_info()->result().operand().IsUnallocated()) {
+    auto operand =
+        compiler::UnallocatedOperand::cast(regalloc_info()->result().operand());
     if (operand.HasSameAsInputPolicy()) {
       input(operand.input_index()).node()->SetHint(hint);
     }
@@ -495,24 +498,6 @@ void ValueNode::SetHint(compiler::InstructionOperand hint) {
       }
     }
   }
-}
-
-void ValueNode::SetNoSpill() {
-  DCHECK(!IsConstantNode(opcode()));
-#ifdef DEBUG
-  state_ = kSpill;
-#endif  // DEBUG
-  spill_ = compiler::InstructionOperand();
-}
-
-void ValueNode::SetConstantLocation() {
-  DCHECK(IsConstantNode(opcode()));
-#ifdef DEBUG
-  state_ = kSpill;
-#endif  // DEBUG
-  spill_ = compiler::ConstantOperand(
-      compiler::UnallocatedOperand::cast(result().operand())
-          .virtual_register());
 }
 
 compiler::OptionalHeapObjectRef ValueNode::TryGetConstant(
@@ -1328,17 +1313,17 @@ void ValueNode::LoadToRegister(MaglevAssembler* masm, DoubleRegister reg) {
 }
 
 void ValueNode::DoLoadToRegister(MaglevAssembler* masm, Register reg) {
-  DCHECK(is_spilled());
+  DCHECK(regalloc_info()->is_spilled());
   DCHECK(!use_double_register());
-  __ Move(reg,
-          masm->GetStackSlot(compiler::AllocatedOperand::cast(spill_slot())));
+  __ Move(reg, masm->GetStackSlot(compiler::AllocatedOperand::cast(
+                   regalloc_info()->spill_slot())));
 }
 
 void ValueNode::DoLoadToRegister(MaglevAssembler* masm, DoubleRegister reg) {
-  DCHECK(is_spilled());
+  DCHECK(regalloc_info()->is_spilled());
   DCHECK(use_double_register());
-  __ LoadFloat64(
-      reg, masm->GetStackSlot(compiler::AllocatedOperand::cast(spill_slot())));
+  __ LoadFloat64(reg, masm->GetStackSlot(compiler::AllocatedOperand::cast(
+                          regalloc_info()->spill_slot())));
 }
 
 void SmiConstant::DoLoadToRegister(MaglevAssembler* masm, Register reg) {
@@ -8247,7 +8232,7 @@ void AbstractLoadTaggedField<T>::PrintParams(std::ostream& os) const {
   os << "(0x" << std::hex << offset() << std::dec;
   // Print compression status only after the result is allocated, since that's
   // when we do decompression marking.
-  if (!result().operand().IsUnallocated()) {
+  if (!ValueNode::regalloc_info()->result().operand().IsUnallocated()) {
     if (decompresses_tagged_result()) {
       os << ", decompressed";
     } else {
@@ -8276,7 +8261,7 @@ void LoadInt32::PrintParams(std::ostream& os) const {
 void LoadFixedArrayElement::PrintParams(std::ostream& os) const {
   // Print compression status only after the result is allocated, since that's
   // when we do decompression marking.
-  if (!result().operand().IsUnallocated()) {
+  if (!regalloc_info()->result().operand().IsUnallocated()) {
     if (decompresses_tagged_result()) {
       os << "(decompressed)";
     } else {

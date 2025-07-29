@@ -176,7 +176,7 @@ bool MaglevCompiler::Compile(LocalIsolate* local_isolate,
   }
 
   {
-    RegallocInfo regalloc_info;
+    RegallocBlockInfo regalloc_info;
     {
       // Preprocessing for register allocation and code gen:
       //   - Remove dead nodes
@@ -187,10 +187,10 @@ bool MaglevCompiler::Compile(LocalIsolate* local_isolate,
       TRACE_EVENT0(TRACE_DISABLED_BY_DEFAULT("v8.compile"),
                    "V8.Maglev.NodeProcessing");
       UnparkedScopeIfOnBackground unparked_scope(local_isolate->heap());
-      GraphMultiProcessor<DeadNodeSweepingProcessor,
-                          ValueLocationConstraintProcessor,
-                          MaxCallDepthProcessor, LiveRangeAndNextUseProcessor,
-                          DecompressedUseMarkingProcessor>
+      GraphMultiProcessor<
+          DeadNodeSweepingProcessor, RegallocNodeInfoAllocationProcessor,
+          ValueLocationConstraintProcessor, MaxCallDepthProcessor,
+          LiveRangeAndNextUseProcessor, DecompressedUseMarkingProcessor>
           processor(LiveRangeAndNextUseProcessor{compilation_info, graph,
                                                  &regalloc_info});
       processor.ProcessGraph(graph);
