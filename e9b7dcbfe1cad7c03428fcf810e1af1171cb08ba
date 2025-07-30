@@ -16,6 +16,24 @@
       "message": "This is a CL from 2023 that I never sent out for review. Before I abandon it: Do you think this CL would improve things?",
       "revId": "e9b7dcbfe1cad7c03428fcf810e1af1171cb08ba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53f56100_7bc8a8f1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2025-07-30T12:54:29Z",
+      "side": 1,
+      "message": "I would be in favor of landing this CL. The benefits are not high, it\u0027s mostly about future a refactoring going wrong, but at the same time this CL does not introduce any costs. I mean, I think it would not be worth writing this CL, but since you already have it, we can also land it. I would say the added complexity is negligible, it still easy to understand and self explanatory.",
+      "parentUuid": "2aeb4ed0_4d548dc3",
+      "revId": "e9b7dcbfe1cad7c03428fcf810e1af1171cb08ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
