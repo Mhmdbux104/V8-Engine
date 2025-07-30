@@ -16,6 +16,29 @@
       "message": "PTAL, thanks",
       "revId": "be54866f358043fe24128cf8885e0bde938f8c4b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "feec89d6_f9549ea5",
+        "filename": "src/compiler/turboshaft/machine-lowering-reducer-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 3909,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-07-30T11:57:10Z",
+      "side": 1,
+      "message": "Why do we check for heap-number and boolean map when the case is `kNumberOrUndefined`?",
+      "range": {
+        "startLine": 3909,
+        "startChar": 60,
+        "endLine": 3909,
+        "endChar": 71
+      },
+      "revId": "be54866f358043fe24128cf8885e0bde938f8c4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
