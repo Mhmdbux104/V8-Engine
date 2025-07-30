@@ -117,6 +117,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c010be7a_4a45db3a",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1029,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2025-07-30T15:54:08Z",
+      "side": 1,
+      "message": "We certainly don\u0027t want to go to Turbofan for the functions that are marked as executed only once. Whether we want to rely on lazy compilation or eager compilation for Liftoff for these functions needs to be decided. This was mostly meant for large initialization functions that get executed once during initialization and then never again. This would imply eager compilation. I\u0027m fine keeping it like this for now and relying on lazy compilation. Perhaps the hint needs to be refined for these.",
+      "parentUuid": "1029e5c4_c816af07",
+      "revId": "83732e35a98812cce0c608eba57aba3fc1ad1796",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "03cb4647_63a51b07",
         "filename": "src/wasm/module-compiler.cc",
         "patchSetId": 6
