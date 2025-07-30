@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "373f7f6c_4c1087b2",
+        "filename": "include/v8-profiler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 976,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2025-07-30T09:31:56Z",
+      "side": 1,
+      "message": "I feel that it might be useful for the returned vector to include not just the retainer but also the name of the edge (otherwise developers need to figure out exactly what property is creating that reference).\n\nIt would also be helpful for the header to explain what this does and what will be returned. The current API limits it to just JSReceiver which is okay as initial implementation but I can see for example, it would be useful to see the JSModuleNamespace \u003c-\u003e SourceTextModule references when debugging a memory leak involving modules, the former can be casted into v8::Object and the latter is v8::Module and both are v8::Data.",
+      "revId": "42ba3fe25d5bf4c4640161bb8569af8902cfacac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
