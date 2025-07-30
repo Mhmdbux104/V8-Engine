@@ -20,6 +20,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "9735c674_b3b4535c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-07-30T18:15:02Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "38832453f7a514b683fadf1fecc1837b0d2a9263",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "c1346042_e6f31eec",
         "filename": "test/mjsunit/regress/wasm/regress-433809112.js",
         "patchSetId": 1
@@ -31,6 +48,24 @@
       "writtenOn": "2025-07-30T12:48:30Z",
       "side": 1,
       "message": "Not sure if it makes sense to add this regression test, since we don\u0027t install such a property any more now, but adding it does not cost much...",
+      "revId": "38832453f7a514b683fadf1fecc1837b0d2a9263",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f11ce755_b27f2934",
+        "filename": "test/mjsunit/regress/wasm/regress-433809112.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-07-30T18:15:02Z",
+      "side": 1,
+      "message": "Yeah; I\u0027d probably just drop the test but I don\u0027t mind either way.",
+      "parentUuid": "c1346042_e6f31eec",
       "revId": "38832453f7a514b683fadf1fecc1837b0d2a9263",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
