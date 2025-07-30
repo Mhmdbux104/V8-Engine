@@ -548,30 +548,42 @@ class MaglevGraphBuilder::MaglevSubGraphBuilder::Variable {
 
 class MaglevGraphBuilder::MaglevSubGraphBuilder::Label {
  public:
-  Label(MaglevSubGraphBuilder* sub_builder, int predecessor_count)
-      : predecessor_count_(predecessor_count),
-        liveness_(
-            sub_builder->builder_->zone()->New<compiler::BytecodeLivenessState>(
-                sub_builder->compilation_unit_->register_count(),
-                sub_builder->builder_->zone())) {}
   Label(MaglevSubGraphBuilder* sub_builder, int predecessor_count,
-        std::initializer_list<Variable*> vars)
-      : Label(sub_builder, predecessor_count) {
+        std::optional<int> future_bind_offset = std::nullopt)
+      : predecessor_count_(predecessor_count),
+        pseudo_liveness_(
+            sub_builder->builder_->zone()->New<compiler::BytecodeLivenessState>(
+                sub_builder->pseudo_compilation_unit_->register_count(),
+                sub_builder->builder_->zone())),
+        future_bind_offset_(future_bind_offset) {}
+  Label(MaglevSubGraphBuilder* sub_builder, int predecessor_count,
+        std::initializer_list<Variable*> vars,
+        std::optional<int> future_bind_offset = std::nullopt)
+      : Label(sub_builder, predecessor_count, future_bind_offset) {
     for (Variable* var : vars) {
-      liveness_->MarkRegisterLive(var->pseudo_register_.index());
+      pseudo_liveness_->MarkRegisterLive(var->pseudo_register_.index());
     }
   }
 
- private:
-  explicit Label(MergePointInterpreterFrameState* merge_state,
-                 BasicBlock* basic_block)
-      : merge_state_(merge_state), ref_(basic_block) {}
+  bool ShouldTrackRealInterpreterFrameState() const {
+    return future_bind_offset_.has_value();
+  }
 
+ private:
   friend class MaglevSubGraphBuilder;
   friend class BranchBuilder;
-  MergePointInterpreterFrameState* merge_state_ = nullptr;
   int predecessor_count_ = -1;
-  compiler::BytecodeLivenessState* liveness_ = nullptr;
+
+  // These are for merging into pseudo_frame_.
+  MergePointInterpreterFrameState* pseudo_merge_state_ = nullptr;
+  compiler::BytecodeLivenessState* pseudo_liveness_ = nullptr;
+
+  // These are for merging into the real frame.
+  // Set the future_bind_offset to the bytecode offset where the "bind" for this
+  // label will be to enable tracking.
+  std::optional<int> future_bind_offset_;
+  MergePointInterpreterFrameState* real_merge_state_ = nullptr;
+
   BasicBlockRef ref_;
 };
 
@@ -700,9 +712,9 @@ MaglevGraphBuilder::BranchResult MaglevGraphBuilder::BranchBuilder::Build(
 MaglevGraphBuilder::MaglevSubGraphBuilder::MaglevSubGraphBuilder(
     MaglevGraphBuilder* builder, int variable_count)
     : builder_(builder),
-      compilation_unit_(MaglevCompilationUnit::NewDummy(
+      pseudo_compilation_unit_(MaglevCompilationUnit::NewDummy(
           builder->zone(), builder->compilation_unit(), variable_count, 0, 0)),
-      pseudo_frame_(*compilation_unit_, nullptr, VirtualObjectList()) {
+      pseudo_frame_(*pseudo_compilation_unit_, nullptr, VirtualObjectList()) {
   // We need to set a context, since this is unconditional in the frame state,
   // so set it to the real context.
   pseudo_frame_.set(interpreter::Register::current_context(),
@@ -718,10 +730,10 @@ MaglevGraphBuilder::MaglevSubGraphBuilder::BeginLoop(
   // set to be live and assigned inside the loop.
   compiler::BytecodeLivenessState* loop_header_liveness =
       builder_->zone()->New<compiler::BytecodeLivenessState>(
-          compilation_unit_->register_count(), builder_->zone());
+          pseudo_compilation_unit_->register_count(), builder_->zone());
   compiler::LoopInfo* loop_info = builder_->zone()->New<compiler::LoopInfo>(
-      -1, 0, kMaxInt, compilation_unit_->parameter_count(),
-      compilation_unit_->register_count(), builder_->zone());
+      -1, 0, kMaxInt, pseudo_compilation_unit_->parameter_count(),
+      pseudo_compilation_unit_->register_count(), builder_->zone());
   for (Variable* var : loop_vars) {
     loop_header_liveness->MarkRegisterLive(var->pseudo_register_.index());
     loop_info->assignments().Add(var->pseudo_register_);
@@ -736,18 +748,18 @@ MaglevGraphBuilder::MaglevSubGraphBuilder::BeginLoop(
   // and the back edge), and initialise with the current state.
   MergePointInterpreterFrameState* loop_state =
       MergePointInterpreterFrameState::NewForLoop(
-          pseudo_frame_, builder_->graph(), *compilation_unit_, 0, 2,
+          pseudo_frame_, builder_->graph(), *pseudo_compilation_unit_, 0, 2,
           loop_header_liveness, loop_info);
 
   {
     BorrowParentKnownNodeAspectsAndVOs borrow(this);
-    loop_state->Merge(builder_, *compilation_unit_, pseudo_frame_,
+    loop_state->Merge(builder_, *pseudo_compilation_unit_, pseudo_frame_,
                       loop_predecessor);
   }
 
   // Start a new basic block for the loop.
   DCHECK_NULL(pseudo_frame_.known_node_aspects());
-  pseudo_frame_.CopyFrom(*compilation_unit_, *loop_state);
+  pseudo_frame_.CopyFrom(*pseudo_compilation_unit_, *loop_state);
   MoveKnownNodeAspectsAndVOsToParent();
 
   builder_->ProcessMergePointPredecessors(*loop_state, loop_header_ref);
@@ -815,14 +827,18 @@ void MaglevGraphBuilder::MaglevSubGraphBuilder::ReducePredecessorCount(
     return;
   }
   label->predecessor_count_ -= num;
-  if (label->merge_state_ != nullptr) {
-    label->merge_state_->MergeDead(*compilation_unit_, num);
+  if (label->pseudo_merge_state_ != nullptr) {
+    label->pseudo_merge_state_->MergeDead(*pseudo_compilation_unit_, num);
+    if (label->ShouldTrackRealInterpreterFrameState()) {
+      DCHECK_NOT_NULL(label->real_merge_state_);
+      label->real_merge_state_->MergeDead(*real_compilation_unit(), num);
+    }
   }
 }
 
 void MaglevGraphBuilder::MaglevSubGraphBuilder::EndLoop(LoopLabel* loop_label) {
   if (builder_->current_block() == nullptr) {
-    loop_label->merge_state_->MergeDeadLoop(*compilation_unit_);
+    loop_label->merge_state_->MergeDeadLoop(*pseudo_compilation_unit_);
     return;
   }
 
@@ -830,7 +846,7 @@ void MaglevGraphBuilder::MaglevSubGraphBuilder::EndLoop(LoopLabel* loop_label) {
       builder_->FinishBlock<JumpLoop>({}, loop_label->loop_header_);
   {
     BorrowParentKnownNodeAspectsAndVOs borrow(this);
-    loop_label->merge_state_->MergeLoop(builder_, *compilation_unit_,
+    loop_label->merge_state_->MergeLoop(builder_, *pseudo_compilation_unit_,
                                         pseudo_frame_, block);
   }
   block->set_predecessor_id(loop_label->merge_state_->predecessor_count() - 1);
@@ -838,9 +854,16 @@ void MaglevGraphBuilder::MaglevSubGraphBuilder::EndLoop(LoopLabel* loop_label) {
 
 ReduceResult MaglevGraphBuilder::MaglevSubGraphBuilder::TrimPredecessorsAndBind(
     Label* label) {
-  int predecessors_so_far = label->merge_state_ == nullptr
-                                ? 0
-                                : label->merge_state_->predecessors_so_far();
+  int predecessors_so_far =
+      label->pseudo_merge_state_ == nullptr
+          ? 0
+          : label->pseudo_merge_state_->predecessors_so_far();
+  if (label->ShouldTrackRealInterpreterFrameState()) {
+    DCHECK_EQ(predecessors_so_far,
+              label->real_merge_state_ == nullptr
+                  ? 0
+                  : label->real_merge_state_->predecessors_so_far());
+  }
   DCHECK_LE(predecessors_so_far, label->predecessor_count_);
   builder_->set_current_block(nullptr);
   ReducePredecessorCount(label,
@@ -854,14 +877,26 @@ void MaglevGraphBuilder::MaglevSubGraphBuilder::Bind(Label* label) {
   DCHECK_NULL(builder_->current_block());
 
   DCHECK_NULL(pseudo_frame_.known_node_aspects());
-  pseudo_frame_.CopyFrom(*compilation_unit_, *label->merge_state_);
+  pseudo_frame_.CopyFrom(*pseudo_compilation_unit_,
+                         *label->pseudo_merge_state_);
+
+  if (label->ShouldTrackRealInterpreterFrameState()) {
+    builder_->current_interpreter_frame_.CopyFrom(*real_compilation_unit(),
+                                                  *label->real_merge_state_);
+  }
+
   MoveKnownNodeAspectsAndVOsToParent();
 
-  CHECK_EQ(label->merge_state_->predecessors_so_far(),
+  CHECK_EQ(label->pseudo_merge_state_->predecessors_so_far(),
            label->predecessor_count_);
+  if (label->ShouldTrackRealInterpreterFrameState()) {
+    DCHECK_EQ(label->real_merge_state_->predecessors_so_far(),
+              label->predecessor_count_);
+  }
 
-  builder_->ProcessMergePointPredecessors(*label->merge_state_, label->ref_);
-  builder_->StartNewBlock(nullptr, label->merge_state_, label->ref_);
+  builder_->ProcessMergePointPredecessors(*label->pseudo_merge_state_,
+                                          label->ref_);
+  builder_->StartNewBlock(nullptr, label->pseudo_merge_state_, label->ref_);
 }
 
 void MaglevGraphBuilder::MaglevSubGraphBuilder::set(Variable& var,
@@ -996,16 +1031,28 @@ void MaglevGraphBuilder::MaglevSubGraphBuilder::
 void MaglevGraphBuilder::MaglevSubGraphBuilder::MergeIntoLabel(
     Label* label, BasicBlock* predecessor) {
   BorrowParentKnownNodeAspectsAndVOs borrow(this);
-
-  if (label->merge_state_ == nullptr) {
+  if (label->pseudo_merge_state_ == nullptr) {
     // If there's no merge state, allocate a new one.
-    label->merge_state_ = MergePointInterpreterFrameState::New(
-        *compilation_unit_, pseudo_frame_, 0, label->predecessor_count_,
-        predecessor, label->liveness_);
+    DCHECK_NULL(label->real_merge_state_);
+    label->pseudo_merge_state_ = MergePointInterpreterFrameState::New(
+        *pseudo_compilation_unit_, pseudo_frame_, 0, label->predecessor_count_,
+        predecessor, label->pseudo_liveness_);
+    if (label->ShouldTrackRealInterpreterFrameState()) {
+      label->real_merge_state_ = MergePointInterpreterFrameState::New(
+          *real_compilation_unit(), builder_->current_interpreter_frame_, 0,
+          label->predecessor_count_, predecessor,
+          builder_->GetInLivenessFor(*label->future_bind_offset_));
+    }
   } else {
     // If there already is a frame state, merge.
-    label->merge_state_->Merge(builder_, *compilation_unit_, pseudo_frame_,
-                               predecessor);
+    label->pseudo_merge_state_->Merge(builder_, *pseudo_compilation_unit_,
+                                      pseudo_frame_, predecessor);
+    if (label->ShouldTrackRealInterpreterFrameState()) {
+      DCHECK_NOT_NULL(label->real_merge_state_);
+      label->real_merge_state_->Merge(builder_, *real_compilation_unit(),
+                                      builder_->current_interpreter_frame_,
+                                      predecessor);
+    }
   }
 }
 
@@ -4554,7 +4601,8 @@ ReduceResult MaglevGraphBuilder::BuildTransitionElementsKindOrCheckMap(
 ReduceResult MaglevGraphBuilder::BuildCompareMaps(
     ValueNode* heap_object, ValueNode* object_map,
     base::Vector<const compiler::MapRef> maps, MaglevSubGraphBuilder* sub_graph,
-    std::optional<MaglevSubGraphBuilder::Label>& if_not_matched) {
+    std::optional<MaglevSubGraphBuilder::Label>& if_not_matched,
+    std::optional<int> future_bind_offset) {
   GetOrCreateInfoFor(heap_object);
   KnownMapsMerger merger(broker(), zone(), maps);
   merger.IntersectWithKnownNodeAspects(heap_object, known_node_aspects());
@@ -4577,7 +4625,7 @@ ReduceResult MaglevGraphBuilder::BuildCompareMaps(
           {object_map, GetConstant(relevant_maps.at(map_index))});
     }
   }
-  if_not_matched.emplace(sub_graph, 1);
+  if_not_matched.emplace(sub_graph, 1, future_bind_offset);
   sub_graph->GotoIfFalse<BranchIfReferenceEqual>(
       &*if_not_matched, {object_map, GetConstant(relevant_maps.at(0))});
   if (map_matched.has_value()) {
@@ -6697,6 +6745,15 @@ MaybeReduceResult MaglevGraphBuilder::TryBuildPolymorphicPropertyAccess(
     }
   }
 
+  int start_offset = iterator_.current_offset();
+  SourcePositionTableIterator::IndexAndPositionState
+      start_source_position_iterator_state =
+          source_position_iterator_.GetState();
+  std::optional<ContinuationOffsets> continuation;
+  if (!is_any_store) {
+    continuation = FindContinuationForPolymorphicPropertyLoad();
+  }
+
   // Stores don't return a value, so we don't need a variable for the result.
   MaglevSubGraphBuilder sub_graph(this, is_any_store ? 0 : 1);
   std::optional<MaglevSubGraphBuilder::Variable> ret_val;
@@ -6705,7 +6762,9 @@ MaybeReduceResult MaglevGraphBuilder::TryBuildPolymorphicPropertyAccess(
   std::optional<MaglevSubGraphBuilder::Label> generic_access;
 
   if (number_map_index_for_smi >= 0) {
-    is_number.emplace(&sub_graph, 2);
+    std::optional<int> future_bind_offset;
+    if (continuation) future_bind_offset = iterator_.current_offset();
+    is_number.emplace(&sub_graph, 2, future_bind_offset);
     sub_graph.GotoIfTrue<BranchIfSmi>(&*is_number, {lookup_start_object});
   } else {
     RETURN_IF_ABORT(BuildCheckHeapObject(lookup_start_object));
@@ -6719,15 +6778,6 @@ MaybeReduceResult MaglevGraphBuilder::TryBuildPolymorphicPropertyAccess(
     // migration) a control node (like switch).
     lookup_start_object_map = AddNewNode<MigrateMapIfNeeded>(
         {lookup_start_object_map, lookup_start_object});
-  }
-
-  int start_offset = iterator_.current_offset();
-  SourcePositionTableIterator::IndexAndPositionState
-      start_source_position_iterator_state =
-          source_position_iterator_.GetState();
-  std::optional<ContinuationOffsets> continuation;
-  if (!is_any_store) {
-    continuation = FindContinuationForPolymorphicPropertyLoad();
   }
 
   for (int i = 0; i < access_info_count; i++) {
@@ -6747,9 +6797,11 @@ MaybeReduceResult MaglevGraphBuilder::TryBuildPolymorphicPropertyAccess(
           lookup_start_object, base::VectorOf(maps), {},
           has_deprecated_map_without_migration_target, needs_migration);
     } else {
-      map_check_result =
-          BuildCompareMaps(lookup_start_object, lookup_start_object_map,
-                           base::VectorOf(maps), &sub_graph, check_next_map);
+      std::optional<int> future_bind_offset;
+      if (continuation) future_bind_offset = iterator_.current_offset();
+      map_check_result = BuildCompareMaps(
+          lookup_start_object, lookup_start_object_map, base::VectorOf(maps),
+          &sub_graph, check_next_map, future_bind_offset);
     }
     if (map_check_result.IsDoneWithAbort()) {
       DCHECK_NE(i, number_map_index_for_smi);
@@ -6789,10 +6841,14 @@ MaybeReduceResult MaglevGraphBuilder::TryBuildPolymorphicPropertyAccess(
             done.emplace(&sub_graph, possible_predecessors);
           } else {
             ret_val.emplace(0);
+            std::optional<int> future_bind_offset;
+            if (continuation)
+              future_bind_offset = continuation->after_continuation;
             done.emplace(
                 &sub_graph, possible_predecessors,
                 std::initializer_list<MaglevSubGraphBuilder::Variable*>{
-                    &*ret_val});
+                    &*ret_val},
+                future_bind_offset);
           }
         }
         if (is_any_store) {
@@ -6826,6 +6882,8 @@ MaybeReduceResult MaglevGraphBuilder::TryBuildPolymorphicPropertyAccess(
         break;
       case MaybeReduceResult::kFail:
         if (!generic_access.has_value()) {
+          std::optional<int> future_bind_offset;
+          if (continuation) future_bind_offset = iterator_.current_offset();
           // Conservatively assume that all remaining branches can go into the
           // generic path, as we have to initialize the predecessors upfront.
           // TODO(pthier): Find a better way to do that.
@@ -6901,16 +6959,23 @@ MaglevGraphBuilder::FindContinuationForPolymorphicPropertyLoad() {
   interpreter::Register loaded_property_register =
       interpreter::Register::virtual_accumulator();
 
-  // For now, we only generate the continuation for this pattern:
-  // GeNamedProperty ...
+  // We generate continuations for this pattern:
+  // GetNamedProperty ...
   // Sta-REG
+  // <Allowed bytecodes>
   // CallProperty REG ...
+  // Where <allowed bytecodes> are:
+  // - not affecting control flow
+  // - not storing into REG
+  // and the continuation is limited in length.
 
+  // Skip GetnamedProperty.
   iterator_.Advance();
   if (IsOffsetAMergePointOrLoopHeapder(iterator_.current_offset())) {
     return {};
   }
 
+  // Handle Sta-REG and read REG into loaded_property_register.
   switch (iterator_.current_bytecode()) {
 #define CASE(Name, ...)                                                       \
   case interpreter::Bytecode::k##Name:                                        \
@@ -6924,13 +6989,16 @@ MaglevGraphBuilder::FindContinuationForPolymorphicPropertyLoad() {
       return {};
   }
 
-  iterator_.Advance();
-  if (IsOffsetAMergePointOrLoopHeapder(iterator_.current_offset())) {
-    return {};
-  }
+  // TODO(marja): Find out a good limit.
+  int limit = 20;
+  while (--limit > 0) {
+    iterator_.Advance();
+    if (IsOffsetAMergePointOrLoopHeapder(iterator_.current_offset())) {
+      return {};
+    }
 
-  switch (iterator_.current_bytecode()) {
-#define CASE(Name, ...)                                                \
+    switch (iterator_.current_bytecode()) {
+#define CALL_CASE(Name, ...)                                           \
   case interpreter::Bytecode::k##Name:                                 \
     if (iterator_.GetRegisterOperand(0) == loaded_property_register) { \
       return ContinuationOffsets{iterator_.current_offset(),           \
@@ -6938,11 +7006,42 @@ MaglevGraphBuilder::FindContinuationForPolymorphicPropertyLoad() {
     }                                                                  \
     break;
 
-    CALL_PROPERTY_BYTECODES(CASE)
-#undef CASE
+      // Call bytecodes (if they call the loaded property) end the continuation.
+      CALL_PROPERTY_BYTECODES(CALL_CASE)
+#undef CALL_CASE
 
-    default:
-      break;
+#define STA_CASE(Name, ...)                                                \
+  case interpreter::Bytecode::k##Name:                                     \
+    if (interpreter::Register::FromShortStar(                              \
+            interpreter::Bytecode::k##Name) == loaded_property_register) { \
+      return {};                                                           \
+    }                                                                      \
+    break;
+
+      // Sta bytecodes might clobber the register we loaded into.
+      SHORT_STAR_BYTECODE_LIST(STA_CASE)
+#undef STA_CASE
+
+      case interpreter::Bytecode::kStar:
+        if (iterator_.GetRegisterOperand(0) == loaded_property_register) {
+          return {};
+        }
+        break;
+
+#define CONTROL_NODE_CASE(Name, ...)   \
+  case interpreter::Bytecode::k##Name: \
+    return {};
+
+        // The continuation cannot extend beyond control flow altering
+        // bytecodes.
+        JUMP_BYTECODE_LIST(CONTROL_NODE_CASE)
+        RETURN_BYTECODE_LIST(CONTROL_NODE_CASE)
+        UNCONDITIONAL_THROW_BYTECODE_LIST(CONTROL_NODE_CASE)
+#undef CONTROL_NODE_CASE
+
+      default:
+        break;
+    }
   }
   return {};
 
