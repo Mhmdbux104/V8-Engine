@@ -22,6 +22,30 @@
       },
       "revId": "9dfb69a9139206337199e552e46a036a5d904a5d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f81466a9_4df7833b",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1517,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2025-07-30T09:50:13Z",
+      "side": 1,
+      "message": "I was wondering, why don\u0027t we have to visit the map for new space objects. Would be good to have it uniform here.\n\nIf it\u0027s not needed, we could if (dest !\u003d NEW_SPACE)",
+      "parentUuid": "43a6e8b2_2c0ac408",
+      "range": {
+        "startLine": 1517,
+        "startChar": 29,
+        "endLine": 1517,
+        "endChar": 34
+      },
+      "revId": "9dfb69a9139206337199e552e46a036a5d904a5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
