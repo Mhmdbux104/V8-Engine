@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "78f7ebbd_ada10f74",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 2320,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2025-07-30T10:44:26Z",
+      "side": 1,
+      "message": "Yes, I had performance in mind. There are only a few possible scenarios and it is always known at the call site, so I thought we might as well avoid the runtime checks.\nIt probably does not make a huge difference (maybe none if the function is inlined and the checks are optimized away), but it also does not hurt readability too much I think.",
+      "parentUuid": "02e53e37_53e8fc9c",
+      "revId": "66f1a535ca2b5fa473a17a1d43ec9abad0b0f0c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c0a3317d_f27dba08",
         "filename": "src/wasm/turboshaft-graph-interface.cc",
         "patchSetId": 9
@@ -48,6 +66,24 @@
       "writtenOn": "2025-07-30T10:25:33Z",
       "side": 1,
       "message": "Similar to the comment below, but your choice if you find it more readable. In this case it\u0027s OK since all params and returns have the same type anyway.",
+      "revId": "66f1a535ca2b5fa473a17a1d43ec9abad0b0f0c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d89f6912_a7d45690",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2025-07-30T10:44:26Z",
+      "side": 1,
+      "message": "Done, I do prefer the FixedSizeSignature helper!",
+      "parentUuid": "c0a3317d_f27dba08",
       "revId": "66f1a535ca2b5fa473a17a1d43ec9abad0b0f0c7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -65,6 +101,30 @@
       "writtenOn": "2025-07-30T10:25:33Z",
       "side": 1,
       "message": "Why are there two elements in `reps` if there are `0` returns and `1` param?\nIt might make sense to use the `FixedSizeSignature` helper here: `auto sig \u003d FixedSizeSignature\u003cMachineType\u003e::Params(MachineType::Pointer());`.",
+      "range": {
+        "startLine": 370,
+        "startChar": 0,
+        "endLine": 371,
+        "endChar": 35
+      },
+      "revId": "66f1a535ca2b5fa473a17a1d43ec9abad0b0f0c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae45ad3e_5bf504da",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2025-07-30T10:44:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cc33349e_389b4a40",
       "range": {
         "startLine": 370,
         "startChar": 0,
