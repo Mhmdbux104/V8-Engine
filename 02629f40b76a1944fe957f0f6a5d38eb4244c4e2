@@ -39,6 +39,30 @@
       },
       "revId": "02629f40b76a1944fe957f0f6a5d38eb4244c4e2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a04bc465_fa72f6e2",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 793,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-07-30T14:50:51Z",
+      "side": 1,
+      "message": "The shared heap is disabled by default and most tests don\u0027t enable it, so most tests should be fine.\n\nTo maintain as much coverage as possible for shared heap tests as well, I only bail out if `RunIfCanAvoidGlobalSafepoint` couldn\u0027t get the lock, which would be either if the main Isolate is requesting a global safepoint or if adding/removing local heaps. Both of these cases should be rare, so I think we not bail out most of the time.",
+      "parentUuid": "795f09e5_a2813b00",
+      "range": {
+        "startLine": 793,
+        "startChar": 4,
+        "endLine": 793,
+        "endChar": 10
+      },
+      "revId": "02629f40b76a1944fe957f0f6a5d38eb4244c4e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
