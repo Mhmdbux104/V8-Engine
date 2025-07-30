@@ -92,7 +92,7 @@ vars = {
   # Three lines of non-changing comments so that
   # the commit queue can handle CLs rolling partition_alloc_version
   # and whatever else without interference from each other.
-  'partition_alloc_version': 'aee60823002b0e80d96e76e56951446ce0eb58b2',
+  'partition_alloc_version': 'f5c8626fa2949908146d00fdc3a182b16e5c32b5',
 
   # Three lines of non-changing comments so that
   # the commit queue can handle CLs rolling android_sdk_build-tools_version
@@ -130,9 +130,9 @@ vars = {
 
 deps = {
   'build':
-    Var('chromium_url') + '/chromium/src/build.git' + '@' + '7fa8b9a547bab950d7b8b1c58561dedb35e4326d',
+    Var('chromium_url') + '/chromium/src/build.git' + '@' + '04caa6a1ff657766aa3b66ee5672cf6141c9d054',
   'buildtools':
-    Var('chromium_url') + '/chromium/src/buildtools.git' + '@' + 'bbc0003050ac106fd0ad6303e00390e39bfb0e93',
+    Var('chromium_url') + '/chromium/src/buildtools.git' + '@' + 'ea47cf7cad0ada72cd2bf767e1e85a73c99b29b8',
   'buildtools/linux64': {
     'packages': [
       {
@@ -246,7 +246,7 @@ deps = {
     'condition': 'checkout_android',
   },
   'third_party/depot_tools':
-    Var('chromium_url') + '/chromium/tools/depot_tools.git' + '@' + '6d019469b47bf20f564f6c1b2d7a1283a7d51efa',
+    Var('chromium_url') + '/chromium/tools/depot_tools.git' + '@' + 'e473b90df1020c5d938bb363c6ab91ef4fca896b',
   'third_party/dragonbox/src':
     Var('chromium_url') + '/external/github.com/jk-jeon/dragonbox.git' + '@' + '6c7c925b571d54486b9ffae8d9d18a822801cbda',
   'third_party/fp16/src':
