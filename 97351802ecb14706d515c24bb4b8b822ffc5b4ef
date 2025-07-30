@@ -214,6 +214,30 @@
       },
       "revId": "97351802ecb14706d515c24bb4b8b822ffc5b4ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ffee4606_43321ae5",
+        "filename": "src/handles/handles-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-07-30T12:30:31Z",
+      "side": 1,
+      "message": "I read this overall discussion as \"performance is more important than readability and maintainability [in this case]\", and since we can\u0027t make the new code as efficient as the old code I\u0027ll close this CL.",
+      "parentUuid": "77eda0d8_3dffe413",
+      "range": {
+        "startLine": 225,
+        "startChar": 0,
+        "endLine": 225,
+        "endChar": 27
+      },
+      "revId": "97351802ecb14706d515c24bb4b8b822ffc5b4ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
