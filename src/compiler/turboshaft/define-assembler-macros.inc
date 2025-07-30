@@ -83,50 +83,31 @@
 #define GOTO_IF_NOT(cond, label, ...)                           \
   Asm().ControlFlowHelper_GotoIfNot(cond, label, {__VA_ARGS__})
 
-// Clang/GCC helpfully warn us about dangling else in nested if statements. This
-// dangling is intentional for the way these macros work, so suppress the
-// warning with Pragmas. Clang and GCC helpfully disagree on where the warning
-// is (on the if or the else), so they need separate macros.
+#define NO_SHADOW                                                  \
+  _Pragma("GCC diagnostic push") _Pragma("GCC diagnostic ignored " \
+                                         "\"-Wshadow\"")
+#define RE_SHADOW _Pragma("GCC diagnostic pop")
+
 #if defined(__clang__)
 // TODO(chromium:377144577): re-enable force-unrolling once this has been fixed
 // in LLVM.
 #define FORCE_UNROLL_LOOP
-#define SUPPRESSED_DANGLING_ELSE_WARNING_IF(...) if (__VA_ARGS__)
-#define SUPPRESSED_DANGLING_ELSE_WARNING_ELSE                             \
-  _Pragma("GCC diagnostic push")                                          \
-      _Pragma("GCC diagnostic ignored \"-Wdangling-else\"") else _Pragma( \
-          "GCC diagnostic pop")
-#elif defined(__GNUC__)
-#define FORCE_UNROLL_LOOP
-#define SUPPRESSED_DANGLING_ELSE_WARNING_IF(...)                             \
-  _Pragma("GCC diagnostic push")                                             \
-      _Pragma("GCC diagnostic ignored \"-Wdangling-else\"") if (__VA_ARGS__) \
-          _Pragma("GCC diagnostic pop")
-#define SUPPRESSED_DANGLING_ELSE_WARNING_ELSE else
 #else
 #define FORCE_UNROLL_LOOP
-#define SUPPRESSED_DANGLING_ELSE_WARNING_IF(...) if (__VA_ARGS__)
-#define SUPPRESSED_DANGLING_ELSE_WARNING_ELSE else
 #endif
-
-#define NO_SHADOW                \
-  _Pragma("GCC diagnostic push") \
-      _Pragma("GCC diagnostic ignored \"-Wshadow\"")
-#define RE_SHADOW _Pragma("GCC diagnostic pop")
 
 // IF/ELSE macros. These expand to a real C++ if-else, so that we can get
 // similar block syntax behaviour (with an optional `ELSE`). Since C++ will only
 // evaluate one side of the if-else, wrap it in a for loop that executes the
 // if-else three times: once for each side of the branch, and once to close the
 // if. Each iteration also emits a goto-end if the corresponding branch target
-// was bound. An if around the for loop encapsulates the state -- this is
-// outside the for loop to make it easier for the compiler to unroll the three
-// loop iterations.
+// was bound. A SCOPED_VARIABLE around the for loop encapsulates the state --
+// this is outside the for loop to make it easier for the compiler to unroll the
+// three loop iterations.
 #define IF(...)                                                                \
   NO_SHADOW                                                                    \
-  SUPPRESSED_DANGLING_ELSE_WARNING_IF(                                         \
-      typename std::decay_t<decltype(Asm())>::ControlFlowHelper_IfState state; \
-      true)                                                                    \
+  SCOPED_VARIABLE(                                                             \
+      typename std::decay_t<decltype(Asm())>::ControlFlowHelper_IfState state) \
   FORCE_UNROLL_LOOP                                                            \
   for (int iteration = 0, bound = false; iteration < 3;                        \
        (bound ? Asm().ControlFlowHelper_FinishIfBlock(&state) : (void)0),      \
@@ -141,9 +122,8 @@
 
 #define IF_NOT(...)                                                            \
   NO_SHADOW                                                                    \
-  SUPPRESSED_DANGLING_ELSE_WARNING_IF(                                         \
-      typename std::decay_t<decltype(Asm())>::ControlFlowHelper_IfState state; \
-      true)                                                                    \
+  SCOPED_VARIABLE(                                                             \
+      typename std::decay_t<decltype(Asm())>::ControlFlowHelper_IfState state) \
   FORCE_UNROLL_LOOP                                                            \
   for (int iteration = 0, bound = false; iteration < 3;                        \
        (bound ? Asm().ControlFlowHelper_FinishIfBlock(&state) : (void)0),      \
