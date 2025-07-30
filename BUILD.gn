@@ -2784,6 +2784,9 @@ if (v8_verify_builtins_compatibility) {
   }
 }
 
+supports_shared_heap =
+    !v8_disable_write_barriers && v8_enable_atomic_object_field_writes
+
 action("v8_dump_build_config") {
   script = "tools/testrunner/utils/dump_build_config.py"
   outputs = [ "$root_out_dir/v8_build_config.json" ]
@@ -2801,7 +2804,6 @@ action("v8_dump_build_config") {
     mips_use_msa_var = mips_use_msa
   }
 
-  js_shared_memory = !v8_disable_write_barriers
   simd_mips = mips_arch_variant_var == "r6" && mips_use_msa
   simulator_run = target_cpu != v8_target_cpu
   use_sanitizer = is_asan || is_cfi || is_msan || is_tsan || is_ubsan
@@ -2849,7 +2851,7 @@ action("v8_dump_build_config") {
     "temporal=$v8_enable_temporal_support",
     "is_android=$is_android",
     "is_ios=$is_ios",
-    "js_shared_memory=$js_shared_memory",
+    "supports_shared_heap=$supports_shared_heap",
     "lite_mode=$v8_enable_lite_mode",
     "local_off_stack_check=$v8_enable_local_off_stack_check",
     "mips_arch_variant=\"$mips_arch_variant_var\"",
@@ -7713,14 +7715,18 @@ group("v8_fuzzers") {
   if (v8_enable_webassembly) {
     if (v8_wasm_random_fuzzers) {
       data_deps += [
-        ":v8_simple_wasm_compile_all_fuzzer",
         ":v8_simple_wasm_compile_fuzzer",
         ":v8_simple_wasm_compile_revec_fuzzer",
         ":v8_simple_wasm_compile_simd_fuzzer",
-        ":v8_simple_wasm_compile_wasmgc_fuzzer",
-        ":v8_simple_wasm_deopt_fuzzer",
         ":v8_simple_wasm_init_expr_fuzzer",
       ]
+      if (supports_shared_heap) {
+        data_deps += [
+          ":v8_simple_wasm_compile_all_fuzzer",
+          ":v8_simple_wasm_compile_wasmgc_fuzzer",
+          ":v8_simple_wasm_deopt_fuzzer",
+        ]
+      }
     }
     data_deps += [
       ":v8_simple_multi_return_fuzzer",
@@ -8245,13 +8251,6 @@ if (v8_enable_webassembly) {
   }
 
   if (v8_wasm_random_fuzzers) {
-    v8_wasm_fuzzer("wasm_compile_all_fuzzer") {
-      sources = [
-        "test/common/wasm/test-signatures.h",
-        "test/fuzzer/wasm/compile-all.cc",
-      ]
-    }
-
     v8_wasm_fuzzer("wasm_compile_fuzzer") {
       sources = [
         "test/common/wasm/test-signatures.h",
@@ -8273,19 +8272,30 @@ if (v8_enable_webassembly) {
       ]
     }
 
-    v8_wasm_fuzzer("wasm_compile_wasmgc_fuzzer") {
-      sources = [
-        "test/common/wasm/test-signatures.h",
-        "test/fuzzer/wasm/compile-wasmgc.cc",
-      ]
-    }
-
     v8_wasm_fuzzer("wasm_init_expr_fuzzer") {
       sources = [ "test/fuzzer/wasm/init-expr.cc" ]
     }
 
-    v8_wasm_fuzzer("wasm_deopt_fuzzer") {
-      sources = [ "test/fuzzer/wasm/deopt.cc" ]
+    if (supports_shared_heap) {
+      # The following 3 fuzzers requires shared heap.
+
+      v8_wasm_fuzzer("wasm_compile_all_fuzzer") {
+        sources = [
+          "test/common/wasm/test-signatures.h",
+          "test/fuzzer/wasm/compile-all.cc",
+        ]
+      }
+
+      v8_wasm_fuzzer("wasm_compile_wasmgc_fuzzer") {
+        sources = [
+          "test/common/wasm/test-signatures.h",
+          "test/fuzzer/wasm/compile-wasmgc.cc",
+        ]
+      }
+
+      v8_wasm_fuzzer("wasm_deopt_fuzzer") {
+        sources = [ "test/fuzzer/wasm/deopt.cc" ]
+      }
     }
   }  # v8_wasm_random_fuzzers
 }

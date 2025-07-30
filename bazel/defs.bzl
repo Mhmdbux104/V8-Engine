@@ -571,7 +571,7 @@ def build_config_content(cpu, icu):
         ("i18n", icu),
         ("is_android", "false"),
         ("is_ios", "false"),
-        ("js_shared_memory", "false"),
+        ("supports_shared_heap", "false"),
         ("leaptiering", "true"),
         ("lite_mode", "false"),
         ("local_off_stack_check", "false"),

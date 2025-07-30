@@ -19,13 +19,11 @@
   'wasm-pause': [SKIP],
 }],  # variant == jitless
 
-['single_generation', {
-  # TODO(42204563): These tests rely on the shared heap which is incompatible
-  # with single generation.
+['not supports_shared_heap', {
   'wasm-pause': [SKIP],
-}], # single_generation
+}], # not supports_shared_heap
 
 ['not has_webassembly', {
   'wasm-pause': [SKIP],
-}], # single_generation
+}], # not has_webassembly
 ]

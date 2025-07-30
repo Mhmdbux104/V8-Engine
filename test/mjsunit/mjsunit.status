@@ -2445,7 +2445,6 @@
   # These tests rely on allocation site tracking which only works in the young generation.
   'array-constructor-feedback': [SKIP],
   'wasm/generic-wrapper': [SKIP],
-  'wasm/gc-casts-invalid': [SKIP],
   'regress/regress-trap-allocation-memento': [SKIP],
   'regress/regress-crbug-1151890': [SKIP],
   'regress/regress-crbug-1163184': [SKIP],
@@ -2481,9 +2480,6 @@
 
   # TODO(42204563): These tests rely on the shared heap which is incompatible
   # with single generation.
-  'wasm/custom-descriptors-validity': [SKIP],
-  'wasm/shared-everything/*': [SKIP],
-  'wasm/subtyping-invalid': [SKIP],
   'wasm/generate-random-module': [SKIP],
   'wasm/generate-random-module-no-staging': [SKIP],
   'regress/wasm/regress-369652650': [SKIP],
@@ -2628,9 +2624,14 @@
 }], # variant == google3_nociu
 
 # Tests that cannot run without JS shared memory
-['not js_shared_memory', {
+['not supports_shared_heap', {
+  'turboshaft/maglev-frontend/instanceof': [SKIP],
   'shared-memory/*': [SKIP],
-}],  # 'not js_shared_memory'
+  'wasm/custom-descriptors-validity': [SKIP],
+  'wasm/gc-casts-invalid': [SKIP],
+  'wasm/shared-everything/*': [SKIP],
+  'wasm/subtyping-invalid': [SKIP],
+}],  # 'not supports_shared_heap'
 
 ##############################################################################
 ['variant == always_sparkplug or variant == always_sparkplug_and_stress_regexp_jit', {
