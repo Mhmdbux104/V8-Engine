@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d6c2f73_6aa187e7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-07-30T18:10:44Z",
+      "side": 1,
+      "message": "PTAL.\nThis will get test coverage later (along with test coverage for that fast path in general); for now I\u0027d like to get the fix in so the bug doesn\u0027t get in the way of experimentation.",
+      "revId": "f9796bd1ba1a131ec4031f7a5a6676253b6927f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
