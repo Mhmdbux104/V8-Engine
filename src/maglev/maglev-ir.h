@@ -2352,7 +2352,7 @@ class NodeBase : public ZoneObject {
     DCHECK_EQ(state_, kRegallocInfo);
     return regalloc_info_->id() != kInvalidNodeId;
   }
-  constexpr NodeIdT id() const {
+  NodeIdT id() const {
     DCHECK_EQ(state_, kRegallocInfo);
     return regalloc_info()->id();
   }
