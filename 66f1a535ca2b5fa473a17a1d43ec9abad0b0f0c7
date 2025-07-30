@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "16b22f49_75aa58df",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 2320,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-07-30T15:31:35Z",
+      "side": 1,
+      "message": "A template declared in a header with specialization defined in the CC file isn\u0027t the most simple construct, I would say, but if you prefer this over arguments then it\u0027s fine with me.",
+      "parentUuid": "78f7ebbd_ada10f74",
+      "revId": "66f1a535ca2b5fa473a17a1d43ec9abad0b0f0c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c0a3317d_f27dba08",
         "filename": "src/wasm/turboshaft-graph-interface.cc",
         "patchSetId": 9
