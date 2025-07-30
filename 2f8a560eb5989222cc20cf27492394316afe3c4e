@@ -39,6 +39,30 @@
       },
       "revId": "2f8a560eb5989222cc20cf27492394316afe3c4e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0fd237c8_85e0703a",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 783,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-07-30T11:49:56Z",
+      "side": 1,
+      "message": "Yeah. We can either have false positive races, or crashes (e.g. by replacing the CHECK with a DCHECK). Do you prefer the crashes? This configuration is only used on one bot afaict, so we should be able to disable the failing tests in the status files.\n\nI previously tried gating shared heap behind atomic field writes. That also works, but is equivalent to having a CHECK here, also requires skipping tests, and is more complicated (crrev.com/c/6791311).",
+      "parentUuid": "dfa15793_3625b379",
+      "range": {
+        "startLine": 783,
+        "startChar": 9,
+        "endLine": 783,
+        "endChar": 16
+      },
+      "revId": "2f8a560eb5989222cc20cf27492394316afe3c4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
