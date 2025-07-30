@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ac7c19e_cb353996",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-07-30T19:27:39Z",
+      "side": 1,
+      "message": "PTAL again.\nI changed quite a bit. To give you an overview, this is what changed per Patchset:\nPS2: Rename Basic Bytecodes to match the MacroAssembler function name.\nPS3: Fix PS2\nPS4: Address most of the comments (except regarding CalculatePackedOffsets, which is redesigned in PS5 and the metadata table suggestion).\nPS5: Biggest real change: Added an explicit padding OperandType for layout backwards compatibility and streamlined offset calculation.\nPS6: Use tables for Name/Size",
+      "revId": "813b7e50264ae8facd8d5b764f3418b015ea5f35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

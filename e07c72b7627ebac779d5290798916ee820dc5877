@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "ffeb3e86_a43d4540",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-07-30T19:27:39Z",
+      "side": 1,
+      "message": "Also the enum, structures, etc.. So I think \"new bytecode list\" is not accurate.",
+      "parentUuid": "fbe7add9_b26d0678",
+      "range": {
+        "startLine": 17,
+        "startChar": 28,
+        "endLine": 17,
+        "endChar": 41
+      },
+      "revId": "e07c72b7627ebac779d5290798916ee820dc5877",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "26a7fcfc_65359ed1",
@@ -60,6 +84,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "331bc84d_ae05124d",
+        "filename": "src/regexp/regexp-bytecodes-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-07-30T19:27:39Z",
+      "side": 1,
+      "message": "Splitted of as you suggested.\nI also completely removed `kIsSigned`, `kMinValue` and `kMaxValue` now. We can re-add it if we want to add `DCHECK`s to setters. But I think it\u0027s better to just use the correct C-types everywhere for type safety instead.",
+      "parentUuid": "e5bdd0f6_60b1dd08",
+      "revId": "e07c72b7627ebac779d5290798916ee820dc5877",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5e42cf32_cc0179e5",
         "filename": "src/regexp/regexp-bytecodes-inl.h",
         "patchSetId": 1
@@ -71,6 +113,24 @@
       "writtenOn": "2025-07-24T12:00:06Z",
       "side": 1,
       "message": "Please define a constant for 4. And maybe comment that this ensures operands are aligned (except short ops, when they don\u0027t cross alignment boundaries).",
+      "revId": "e07c72b7627ebac779d5290798916ee820dc5877",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61141863_27335638",
+        "filename": "src/regexp/regexp-bytecodes-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-07-30T19:27:39Z",
+      "side": 1,
+      "message": "I have redesigned this completely.\nI introduced an explicit (temporary) padding `OperandType`. This makes the offset computation vastly simpler and also easier to understand the current layout diffs.",
+      "parentUuid": "5e42cf32_cc0179e5",
       "revId": "e07c72b7627ebac779d5290798916ee820dc5877",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -92,6 +152,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8b6ecf0_a73d9df2",
+        "filename": "src/regexp/regexp-bytecodes-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-07-30T19:27:39Z",
+      "side": 1,
+      "message": "Obsolete",
+      "parentUuid": "03f386c8_4e83ee63",
+      "revId": "e07c72b7627ebac779d5290798916ee820dc5877",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "90b0375c_09cffd62",
@@ -105,6 +183,30 @@
       "writtenOn": "2025-07-24T12:00:06Z",
       "side": 1,
       "message": "Is the second condition needed? Otherwise RoundDown would be a no-op, no?\n\nThe differences between here and above for size calc are a bit subtle, please comment. I particular, above would allow packing 1-2-1 into 4 bytes, but the condition here would not.",
+      "range": {
+        "startLine": 67,
+        "startChar": 36,
+        "endLine": 67,
+        "endChar": 57
+      },
+      "revId": "e07c72b7627ebac779d5290798916ee820dc5877",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27d37fec_83d36857",
+        "filename": "src/regexp/regexp-bytecodes-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-07-30T19:27:39Z",
+      "side": 1,
+      "message": "Obsolete",
+      "parentUuid": "90b0375c_09cffd62",
       "range": {
         "startLine": 67,
         "startChar": 36,
@@ -138,6 +240,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7864d840_ab17efb7",
+        "filename": "src/regexp/regexp-bytecodes-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-07-30T19:27:39Z",
+      "side": 1,
+      "message": "Obsolete",
+      "parentUuid": "d49a8b51_fd42d108",
+      "range": {
+        "startLine": 77,
+        "startChar": 11,
+        "endLine": 77,
+        "endChar": 12
+      },
+      "revId": "e07c72b7627ebac779d5290798916ee820dc5877",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "160c14ca_05c56b26",
@@ -151,6 +277,24 @@
       "writtenOn": "2025-07-24T12:00:06Z",
       "side": 1,
       "message": "You\u0027re starting to lose me here, comments please.",
+      "revId": "e07c72b7627ebac779d5290798916ee820dc5877",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee09535a_269d44d8",
+        "filename": "src/regexp/regexp-bytecodes-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-07-30T19:27:39Z",
+      "side": 1,
+      "message": "Obsolete",
+      "parentUuid": "160c14ca_05c56b26",
       "revId": "e07c72b7627ebac779d5290798916ee820dc5877",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -174,6 +318,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2546fba7_489566fe",
+        "filename": "src/regexp/regexp-bytecodes-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-07-30T19:27:39Z",
+      "side": 1,
+      "message": "We can\u0027t. While the method is `consteval`, `offsets` is not `constexpr` (and can\u0027t be). We can also not `DCHECK` as we can\u0027t use `DCHECK` in consteval.\nThis is only temporary anyways. Once we got rid of the old layout, all offsets should simply be aligned and there is no special case for the first offset anymore.",
+      "parentUuid": "a12dab35_b2ea4662",
+      "revId": "e07c72b7627ebac779d5290798916ee820dc5877",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bf60e079_220232d6",
         "filename": "src/regexp/regexp-bytecodes-inl.h",
         "patchSetId": 1
@@ -185,6 +347,24 @@
       "writtenOn": "2025-07-24T12:00:06Z",
       "side": 1,
       "message": "The naming RegExpBytecodeOperandTraits vs RegExpOperandTypeTraits is confusing. Isn\u0027t this one more a BytecodeTraits since it really describes the full bytecode layout?",
+      "revId": "e07c72b7627ebac779d5290798916ee820dc5877",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "094b04c4_064c2d9a",
+        "filename": "src/regexp/regexp-bytecodes-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-07-30T19:27:39Z",
+      "side": 1,
+      "message": "It doesn\u0027t really contain anything that\u0027s specific to a bytecode, but just a list of operand types. A more precise name would be `RegExpBytecodeOperandsTraits` (operand plural).\nThe distinction is: `RegExpOperandTypeTraits` is about types of operands, whereas this is for a list of operands.",
+      "parentUuid": "bf60e079_220232d6",
       "revId": "e07c72b7627ebac779d5290798916ee820dc5877",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -206,6 +386,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "236cc641_bd97acbe",
+        "filename": "src/regexp/regexp-bytecodes-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-07-30T19:27:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bf830e45_1c74870c",
+      "revId": "e07c72b7627ebac779d5290798916ee820dc5877",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cdd26754_cdbe0faa",
@@ -223,6 +421,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "041bd35e_2055afb6",
+        "filename": "src/regexp/regexp-bytecodes-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-07-30T19:27:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cdd26754_cdbe0faa",
+      "revId": "e07c72b7627ebac779d5290798916ee820dc5877",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5191693a_59acb46c",
@@ -236,6 +452,24 @@
       "writtenOn": "2025-07-24T12:00:06Z",
       "side": 1,
       "message": "nit: maybe \u0027pc\u0027 or so? It\u0027s a bit unexpected that an inner pointer into the array is called just \u0027array\u0027.",
+      "revId": "e07c72b7627ebac779d5290798916ee820dc5877",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7325d71b_b1620360",
+        "filename": "src/regexp/regexp-bytecodes-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-07-30T19:27:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5191693a_59acb46c",
       "revId": "e07c72b7627ebac779d5290798916ee820dc5877",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -259,6 +493,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6aeac2ac_464d9670",
+        "filename": "src/regexp/regexp-bytecodes-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-07-30T19:27:39Z",
+      "side": 1,
+      "message": "Not sure about that yet. It depends on whether we want to use the same CType for Setters as well (or have a separate type).\nBut this hack is gone now that I separated the operand types into basic and special.",
+      "parentUuid": "098122cd_e880d305",
+      "revId": "e07c72b7627ebac779d5290798916ee820dc5877",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1aba5122_dcd667fd",
         "filename": "src/regexp/regexp-bytecodes-inl.h",
         "patchSetId": 1
@@ -270,6 +522,24 @@
       "writtenOn": "2025-07-24T12:00:06Z",
       "side": 1,
       "message": "Wrt code size it\u0027s better to create a metadata table and have these methods lookup there instead. See builtins.cc. Not super urgent but it does make a real difference.",
+      "revId": "e07c72b7627ebac779d5290798916ee820dc5877",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5b8adc6_fefd2bd9",
+        "filename": "src/regexp/regexp-bytecodes-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-07-30T19:27:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1aba5122_dcd667fd",
       "revId": "e07c72b7627ebac779d5290798916ee820dc5877",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -287,6 +557,24 @@
       "writtenOn": "2025-07-24T12:00:06Z",
       "side": 1,
       "message": "nit: BYTECODE_OPERAND_TYPE_LIST",
+      "revId": "e07c72b7627ebac779d5290798916ee820dc5877",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a396f703_5a1bc9d7",
+        "filename": "src/regexp/regexp-bytecodes.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-07-30T19:27:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bb2ef63a_52b27f23",
       "revId": "e07c72b7627ebac779d5290798916ee820dc5877",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -310,6 +598,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0a5fda5a_1a167fed",
+        "filename": "src/regexp/regexp-bytecodes.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-07-30T19:27:39Z",
+      "side": 1,
+      "message": "Splitted this off into it\u0027s own \"special\" declaration now. \"special\" operand types don\u0027t have a clear mapping to a C-type.\nThe idea behind this is that we can auto-generate getters/setters for all \"basic\" types and need to manually specialize \"special\" types.",
+      "parentUuid": "002710d5_40ab4a9e",
+      "revId": "e07c72b7627ebac779d5290798916ee820dc5877",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "59fad42e_53a19b43",
         "filename": "src/regexp/regexp-bytecodes.h",
         "patchSetId": 1
@@ -321,6 +627,24 @@
       "writtenOn": "2025-07-24T12:00:06Z",
       "side": 1,
       "message": "Hmm.. these names are getting a bit long. Wdyt about putting all this in a `v8::internal::regexp::interpreter` namespace and scrapping the `RegExpBytecode` prefix here and elsewhere?",
+      "revId": "e07c72b7627ebac779d5290798916ee820dc5877",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35990456_362f0274",
+        "filename": "src/regexp/regexp-bytecodes.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-07-30T19:27:39Z",
+      "side": 1,
+      "message": "Sounds good, but I think we should move everything RegExp related into `v8::internal::regexp` then. Would like to do this in a separate CL as a follow-up.",
+      "parentUuid": "59fad42e_53a19b43",
       "revId": "e07c72b7627ebac779d5290798916ee820dc5877",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -344,6 +668,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9146b464_35e00f78",
+        "filename": "src/regexp/regexp-bytecodes.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-07-30T19:27:39Z",
+      "side": 1,
+      "message": "We need to prepent it manually as they are passed to (type-safe) variadic templates directly. But with moving all of this to it\u0027s own namespace (in a follow-up) I think it will look better (preferred solution).\n\nAlternatively we could wrap them all into another macro that resolves to the prefix. E.g. `(OP(Register), OP(Offset))`.\n\nI don\u0027t like just `OpType` in a header, but that will be the goto solution once everything moved into its own namespace.",
+      "parentUuid": "0a28c8fb_261f56f1",
+      "revId": "e07c72b7627ebac779d5290798916ee820dc5877",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "64069a17_c2468c37",
         "filename": "src/regexp/regexp-bytecodes.h",
         "patchSetId": 1
@@ -355,6 +697,24 @@
       "writtenOn": "2025-07-24T12:00:06Z",
       "side": 1,
       "message": "nit: just BYTECODE_LIST?",
+      "revId": "e07c72b7627ebac779d5290798916ee820dc5877",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb4c6f0e_91b202c4",
+        "filename": "src/regexp/regexp-bytecodes.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-07-30T19:27:39Z",
+      "side": 1,
+      "message": "No. Both ignition bytecodes and regexp bytecodes list definition are global (not undefed), so this would clash with ignitions bytecode list.",
+      "parentUuid": "64069a17_c2468c37",
       "revId": "e07c72b7627ebac779d5290798916ee820dc5877",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
