@@ -780,9 +780,10 @@ void IncrementalMarking::Step(v8::base::TimeDelta max_duration,
     DCHECK(!v8_flags.concurrent_marking);
     // Ensure that the isolate has no shared heap. Otherwise a shared GC might
     // happen when trying to enter the safepoint.
-    DCHECK(!isolate()->has_shared_space());
-    AllowGarbageCollection allow_gc;
-    safepoint_scope.emplace(isolate(), SafepointKind::kIsolate);
+    if (!isolate()->has_shared_space()) {
+      AllowGarbageCollection allow_gc;
+      safepoint_scope.emplace(isolate(), SafepointKind::kIsolate);
+    }
   }
 #endif
 
