@@ -94,6 +94,30 @@
       },
       "revId": "1023605505b69565bf693fd3aa5867e044ab083d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1133ae8_82c578ce",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 712,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2025-07-30T16:06:56Z",
+      "side": 1,
+      "message": "Ah, of course, thanks for clarifying. IIUC the pointer itself cannot be corrupted since it is already stored outside of the sandbox (in `ResolvedWasmImport::callable_`), but the content of the object itself can be corrupted to achieve a similar effect.",
+      "parentUuid": "d08c7a29_ead24fee",
+      "range": {
+        "startLine": 712,
+        "startChar": 0,
+        "endLine": 712,
+        "endChar": 70
+      },
+      "revId": "1023605505b69565bf693fd3aa5867e044ab083d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
