@@ -16,6 +16,23 @@
       "message": "PTAL.\nThis will get test coverage later (along with test coverage for that fast path in general); for now I\u0027d like to get the fix in so the bug doesn\u0027t get in the way of experimentation.",
       "revId": "f9796bd1ba1a131ec4031f7a5a6676253b6927f2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13e6c8e8_510351e7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-07-30T18:27:45Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "f9796bd1ba1a131ec4031f7a5a6676253b6927f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
