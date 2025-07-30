@@ -46,6 +46,30 @@
       },
       "revId": "1023605505b69565bf693fd3aa5867e044ab083d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8aad9f2f_187d281a",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 712,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2025-07-30T13:07:18Z",
+      "side": 1,
+      "message": "What is the next moment? Resolving the import call kind and installing the callable in the dispatch table both happen during module instantiation, so I don\u0027t see where the malicious code could be injected to still exploit this issue.",
+      "parentUuid": "2ff3cfa0_437f3e10",
+      "range": {
+        "startLine": 712,
+        "startChar": 0,
+        "endLine": 712,
+        "endChar": 70
+      },
+      "revId": "1023605505b69565bf693fd3aa5867e044ab083d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
