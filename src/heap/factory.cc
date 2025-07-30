@@ -491,7 +491,7 @@ DirectHandle<EmbedderDataArray> Factory::NewEmbedderDataArray(int length) {
   int size = EmbedderDataArray::SizeFor(length);
   Tagged<EmbedderDataArray> array =
       Cast<EmbedderDataArray>(AllocateRawWithImmortalMap(
-          size, AllocationType::kYoung, *embedder_data_array_map()));
+          size, AllocationType::kOld, *embedder_data_array_map()));
   DisallowGarbageCollection no_gc;
   array->set_length(length);
 

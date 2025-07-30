@@ -17,11 +17,6 @@ ExternalPointerHandle LoadExternalPointerHandle(const EmbedderDataSlot& slot) {
   return ExternalPointerSlot(loc, kAnyExternalPointerTagRange)
       .Relaxed_LoadHandle();
 }
-void StoreTaggedWithoutBarrier(const EmbedderDataSlot& slot,
-                               Tagged<Object> value) {
-  Address loc = slot.address() + EmbedderDataSlot::kTaggedPayloadOffset;
-  ObjectSlot(loc).Relaxed_Store(value);
-}
 }  // namespace
 #endif
 
@@ -33,25 +28,28 @@ DirectHandle<EmbedderDataArray> EmbedderDataArray::EnsureCapacity(
   DirectHandle<EmbedderDataArray> new_array =
       isolate->factory()->NewEmbedderDataArray(index + 1);
   DisallowGarbageCollection no_gc;
-  // Last new space allocation does not require any write barriers.
-#ifdef V8_ENABLE_SANDBOX
   for (int i = 0; i < array->length(); i++) {
     EmbedderDataSlot src(*array, i);
     EmbedderDataSlot dest(*new_array, i);
+#ifdef V8_ENABLE_SANDBOX
     ExternalPointerHandle src_handle = LoadExternalPointerHandle(src);
     if (src_handle != kNullExternalPointerHandle) {
-      void* value;
-      CHECK(src.ToAlignedPointer(isolate, &value));
-      CHECK(dest.store_aligned_pointer(isolate, *new_array, value));
+      dest.store_raw({isolate}, src.load_raw({isolate}, no_gc), no_gc);
+      src.store_raw({isolate}, 0, no_gc);
     } else {
-      StoreTaggedWithoutBarrier(dest, src.load_tagged());
+      EmbedderDataSlot::store_tagged(*new_array, i, src.load_tagged());
     }
-  }
 #else
-  size_t size = array->length() * kEmbedderDataSlotSize;
-  MemCopy(reinterpret_cast<void*>(new_array->slots_start()),
-          reinterpret_cast<void*>(array->slots_start()), size);
+    // Check if the LSB is 0, in which case it is either a Smi or an aligned
+    // pointer. In both cases, no write barrier is needed.
+    EmbedderDataSlot::RawData src_data = src.load_raw({isolate}, no_gc);
+    if ((src_data & 0x1) == 0) {
+      dest.store_raw({isolate}, src.load_raw({isolate}, no_gc), no_gc);
+    } else {
+      EmbedderDataSlot::store_tagged(*new_array, i, src.load_tagged());
+    }
 #endif  // V8_ENABLE_SANDBOX
+  }
   return new_array;
 }
 

@@ -26,6 +26,16 @@ template <typename T>
 class PropertyCallbackInfo;
 
 /**
+ * A tag for embedder data. This is used to distinguish between different
+ * types of embedder data stored in a context. The tag is an integer between
+ * kFirstTag and kLastTag.
+ */
+enum class EmbedderContextDataTag : uint16_t {
+  kFirstTag = 0,
+  kLastTag = kFirstTag + 5,
+};
+
+/**
  * A private symbol
  *
  * This is an experimental feature. Use at your own risk.
@@ -807,7 +817,11 @@ class V8_EXPORT Object : public Value {
    */
   void* GetAlignedPointerFromEmbedderDataInCreationContext(v8::Isolate* isolate,
                                                            int index);
+  void* GetAlignedPointerFromEmbedderDataInCreationContext(
+      v8::Isolate* isolate, int index, v8::EmbedderContextDataTag tag);
   void* GetAlignedPointerFromEmbedderDataInCreationContext(int index);
+  void* GetAlignedPointerFromEmbedderDataInCreationContext(
+      int index, v8::EmbedderContextDataTag tag);
 
   /**
    * Checks whether a callback is set by the
