@@ -36,7 +36,9 @@ d8.file.execute("test/mjsunit/wasm/wasm-module-builder.js");
     instance.exports.export2();
   }
   function import2() {
-    return Promise.resolve(0);
+    // SuspendError should be raised before calling so we should never execute
+    // import2
+    assertUnreachable();
   }
   import2 = new WebAssembly.Suspending(import2);
   instance = builder.instantiate(
