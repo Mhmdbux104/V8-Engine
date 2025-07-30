@@ -46,6 +46,30 @@
       },
       "revId": "9dfb69a9139206337199e552e46a036a5d904a5d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d96f1dc8_83ae0e37",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1517,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-07-30T11:49:02Z",
+      "side": 1,
+      "message": "We don\u0027t record slots on new space objects and evacuation candidates which is why don\u0027t need to visit them here. The pointers updating phase later on takes care of that.",
+      "parentUuid": "f81466a9_4df7833b",
+      "range": {
+        "startLine": 1517,
+        "startChar": 29,
+        "endLine": 1517,
+        "endChar": 34
+      },
+      "revId": "9dfb69a9139206337199e552e46a036a5d904a5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
