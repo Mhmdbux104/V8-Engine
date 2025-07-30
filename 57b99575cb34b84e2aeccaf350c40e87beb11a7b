@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed315726_df7687b7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-07-30T17:05:05Z",
+      "side": 1,
+      "message": "Nico, PTAL as macro magician.\n\nClemens, Jakob, FYI since we talked about this -- this goes in the opposite direction we wanted when it comes to the complexity of the macro definition, but removing the footguns is IMO worth it. We can still simplify in the future.",
+      "revId": "57b99575cb34b84e2aeccaf350c40e87beb11a7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
