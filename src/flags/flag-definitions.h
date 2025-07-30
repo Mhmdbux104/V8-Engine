@@ -2072,8 +2072,10 @@ DEFINE_BOOL_READONLY(wasm_memory64_trap_handling, false,
 
 #ifdef V8_ENABLE_DRUMBRAKE
 // DrumBrake flags.
-DEFINE_EXPERIMENTAL_FEATURE(wasm_jitless,
-                            "Execute all wasm code in the Wasm interpreter")
+// Temporarily enable the Wasm interpreter, for testing.
+DEFINE_BOOL(wasm_jitless, true, "Execute all wasm code in the Wasm interpreter")
+// DEFINE_EXPERIMENTAL_FEATURE(wasm_jitless,
+//                             "Execute all wasm code in the Wasm interpreter")
 DEFINE_BOOL(wasm_jitless_if_available_for_testing, false,
             "Enables the Wasm interpreter, for testing, but only if "
             "the 'v8_enable_drumbrake' flag is set.")
@@ -2166,6 +2168,8 @@ DEFINE_BOOL_READONLY(wasm_code_coverage, false, "enable Wasm code coverage")
         // V8_TARGET_ARCH_IA32
 DEFINE_NEG_IMPLICATION(wasm_code_coverage, wasm_loop_unrolling)
 DEFINE_NEG_IMPLICATION(wasm_code_coverage, wasm_inlining)
+// Wasm code coverage is not supported by the Wasm interpreter.
+DEFINE_NEG_IMPLICATION(wasm_code_coverage, wasm_jitless)
 // --wasm-code-coverage relies on the WasmOptimizePhase phase (which only runs
 // when --wasm-opt is true) to lower the WasmIncCoverageCounter operations that
 // it introduces.
