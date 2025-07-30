@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc59cc8e_e5ab6981",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-07-30T12:21:07Z",
+      "side": 1,
+      "message": "LGTM with nit/question",
+      "revId": "f87cbe241874bed6a85c97b26ae7eaabe5707240",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d8ae5a0_80c3ed34",
+        "filename": "src/runtime/runtime-test-wasm.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-07-30T12:21:07Z",
+      "side": 1,
+      "message": "nit: could be `isolate-\u003efactory()-\u003efalse_value()`",
+      "revId": "f87cbe241874bed6a85c97b26ae7eaabe5707240",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "650fbd8e_4cd84c6b",
+        "filename": "test/cctest/cctest.status",
+        "patchSetId": 4
+      },
+      "lineNbr": 593,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-07-30T12:21:07Z",
+      "side": 1,
+      "message": "Just out of interest: are there plans to fix this? Possibly add a TODO with a bug ID here.",
+      "revId": "f87cbe241874bed6a85c97b26ae7eaabe5707240",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
