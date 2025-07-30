@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a952bd7a_bdeab803",
+        "filename": "gni/v8.gni",
+        "patchSetId": 7
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-07-30T08:56:06Z",
+      "side": 1,
+      "message": "Thanks, ACK.",
+      "parentUuid": "ab50b2dc_f09dd3f4",
+      "revId": "931f53fafbf8cc88f8780c7c2aa8fae717a05311",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d0cf0162_3a8bad42",
