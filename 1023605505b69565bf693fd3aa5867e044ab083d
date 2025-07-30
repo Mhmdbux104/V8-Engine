@@ -22,6 +22,30 @@
       },
       "revId": "1023605505b69565bf693fd3aa5867e044ab083d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ff3cfa0_437f3e10",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 712,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-07-30T12:34:40Z",
+      "side": 1,
+      "message": "This `SBXCHECK` wouldn\u0027t help, since in the next moment it could be swapped out by an attacker. But I\u0027ll certainly look into hardening our representation of `WasmInternalFunction` to avoid the confusion between imported and Wasm functions, and what the stored function index actually means.",
+      "parentUuid": "25b6443d_e9e91af9",
+      "range": {
+        "startLine": 712,
+        "startChar": 0,
+        "endLine": 712,
+        "endChar": 70
+      },
+      "revId": "1023605505b69565bf693fd3aa5867e044ab083d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

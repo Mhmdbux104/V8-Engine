@@ -33,6 +33,24 @@
       "message": "Reading the discussion in the issue, my understanding is that a similar corruption can be achieved without using the WasmSuspendingObject. I\u0027m ok with landing this as a workaround for this specific exploit (% comment below) but it sounds like we should follow up on that.",
       "revId": "4184f4082ad0bf32cd957acc0c5f17cb13fe2fc7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45e7d59c_c3537cf0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-07-30T12:34:40Z",
+      "side": 1,
+      "message": "Yes, this does not fully fix the problem yet, but is a reasonable step in the right direction IMO.\nI still need to look into the general confusion within the `WasmInternalFunction` (if that\u0027s where it all starts) and think about refactorings / fixes there to make it more robust.",
+      "parentUuid": "3b35975c_618fa88e",
+      "revId": "4184f4082ad0bf32cd957acc0c5f17cb13fe2fc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
