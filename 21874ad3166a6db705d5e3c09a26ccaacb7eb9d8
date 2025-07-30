@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "3690f4b8_22a7cc73",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2025-07-30T16:24:59Z",
+      "side": 1,
+      "message": "nit: can you please add `Bug: 42202153` here? (this is the main JSPI tracking bug).",
+      "revId": "21874ad3166a6db705d5e3c09a26ccaacb7eb9d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "c612aecb_3219799d",
@@ -14,6 +31,40 @@
       "writtenOn": "2025-07-30T14:56:44Z",
       "side": 1,
       "message": "See discussion here:\nhttps://github.com/WebAssembly/js-promise-integration/issues/29#issuecomment-3135807399",
+      "revId": "21874ad3166a6db705d5e3c09a26ccaacb7eb9d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de069102_d8abda74",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2025-07-30T16:24:59Z",
+      "side": 1,
+      "message": "Hi, I just saw the discussion on GitHub. Thanks for preparing the fix already! I only expected a bug report. :D Adding myself as reviewer. LGTM with minor comments.",
+      "revId": "21874ad3166a6db705d5e3c09a26ccaacb7eb9d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd30c06f_4a9dc9c3",
+        "filename": "test/mjsunit/wasm/stack-switching-no-stress.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2025-07-30T16:24:59Z",
+      "side": 1,
+      "message": "Just a small suggestion: you could also check that this does not get executed by having an `assertUnreachable()` in the function.",
       "revId": "21874ad3166a6db705d5e3c09a26ccaacb7eb9d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
