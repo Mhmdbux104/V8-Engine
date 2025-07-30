@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4cf3045_da8da14c",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2025-07-30T10:04:24Z",
+      "side": 1,
+      "message": "This could cause some performance regressions. The C call was inlined specifically for performance reasons, although it was unclear whether this had any real-world impact.",
+      "range": {
+        "startLine": 300,
+        "startChar": 0,
+        "endLine": 302,
+        "endChar": 0
+      },
+      "revId": "06c4c068f0c053a4e298eff5cda6c292c9c0d7e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
