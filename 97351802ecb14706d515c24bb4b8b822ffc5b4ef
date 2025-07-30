@@ -238,6 +238,30 @@
       },
       "revId": "97351802ecb14706d515c24bb4b8b822ffc5b4ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c52ea25f_bef91f7a",
+        "filename": "src/handles/handles-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-07-30T12:40:31Z",
+      "side": 1,
+      "message": "A bit reductive, I\u0027d rather state is as \"the performance regression (if any) doesn\u0027t balance out the readability/maintainability improvement (if any) combined with a bias towards the status quo\".",
+      "parentUuid": "ffee4606_43321ae5",
+      "range": {
+        "startLine": 225,
+        "startChar": 0,
+        "endLine": 225,
+        "endChar": 27
+      },
+      "revId": "97351802ecb14706d515c24bb4b8b822ffc5b4ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
