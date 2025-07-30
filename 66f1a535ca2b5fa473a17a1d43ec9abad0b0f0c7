@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8055bac0_753fd290",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-07-30T10:25:33Z",
+      "side": 1,
+      "message": "Nice, LGTM with comments.",
+      "revId": "66f1a535ca2b5fa473a17a1d43ec9abad0b0f0c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02e53e37_53e8fc9c",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 2320,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-07-30T10:25:33Z",
+      "side": 1,
+      "message": "Why a template? For performance?\nI don\u0027t think that this adds security, so we could also make the template arguments additional parameters.",
+      "revId": "66f1a535ca2b5fa473a17a1d43ec9abad0b0f0c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0a3317d_f27dba08",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-07-30T10:25:33Z",
+      "side": 1,
+      "message": "Similar to the comment below, but your choice if you find it more readable. In this case it\u0027s OK since all params and returns have the same type anyway.",
+      "revId": "66f1a535ca2b5fa473a17a1d43ec9abad0b0f0c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc33349e_389b4a40",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-07-30T10:25:33Z",
+      "side": 1,
+      "message": "Why are there two elements in `reps` if there are `0` returns and `1` param?\nIt might make sense to use the `FixedSizeSignature` helper here: `auto sig \u003d FixedSizeSignature\u003cMachineType\u003e::Params(MachineType::Pointer());`.",
+      "range": {
+        "startLine": 370,
+        "startChar": 0,
+        "endLine": 371,
+        "endChar": 35
+      },
+      "revId": "66f1a535ca2b5fa473a17a1d43ec9abad0b0f0c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
