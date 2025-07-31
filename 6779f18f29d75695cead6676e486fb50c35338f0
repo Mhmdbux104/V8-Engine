@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5dc944b6_bf4cab36",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2025-07-31T11:58:02Z",
+      "side": 1,
+      "message": "PTAL. The missing safepoint entry was already added in Liftoff, but it was still missing in Turboshaft.",
+      "revId": "6779f18f29d75695cead6676e486fb50c35338f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
