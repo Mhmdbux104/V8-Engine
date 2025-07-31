@@ -279,6 +279,7 @@ void StackFrameIterator::Reset(ThreadLocalTop* top) {
         isolate_->isolate_data()->fast_c_call_caller_pc_address();
     type = GetStateForFastCCallCallerFP(isolate_, fast_c_call_caller_fp,
                                         caller_pc, caller_pc_address, &state);
+    type = ComputeStackFrameType(&state);
   } else {
     type = ExitFrame::GetStateForFramePointer(Isolate::c_entry_fp(top), &state);
   }
@@ -898,7 +899,7 @@ StackFrame::Type StackFrameIterator::ComputeStackFrameType(
   }
 #endif
 
-  const Address pc = StackFrame::ReadPC(state->pc_address);
+  const Address pc = StackFrame::unauthenticated_pc(state->pc_address);
 
 #if V8_ENABLE_WEBASSEMBLY
   // If the {pc} does not point into WebAssembly code we can rely on the
@@ -2046,12 +2047,12 @@ void TypedFrame::Iterate(RootVisitor* v) const {
   FullObjectSlot parameters_limit(frame_header_base.address() -
                                   spill_slots_size);
 #endif
-  FullObjectSlot parameters_base(&Memory<Address>(sp()));
   FullObjectSlot spill_slots_end(frame_header_base.address() -
                                  spill_slots_size);
 
   // Visit the rest of the parameters.
-  if (HasTaggedOutgoingParams(code)) {
+  if (!InFastCCall() && HasTaggedOutgoingParams(code)) {
+    FullObjectSlot parameters_base(&Memory<Address>(sp()));
     v->VisitRootPointers(Root::kStackRoots, nullptr, parameters_base,
                          parameters_limit);
   }

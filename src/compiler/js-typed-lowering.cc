@@ -157,38 +157,8 @@ class JSBinopReduction final {
   // minimum length.
   bool ShouldCreateConsString() {
     DCHECK_EQ(IrOpcode::kJSAdd, node_->opcode());
-    DCHECK(OneInputIs(Type::StringOrStringWrapper()));
-    if (node_->InputAt(1)->opcode() == IrOpcode::kNewConsString) {
-      // If the right hand side is a ConsString, then we can create a
-      // ConsString. This doesn't work with the left hand side, since the right
-      // hand side of a ConsString cannot be the empty string except when the
-      // left hand side is a SeqString or External string, but we don't know
-      // that here.
-      return true;
-    }
-    // We don't look inside JSStringWrappers, but if the other side is a long
-    // enough string, that's enough to trigger cons string creation.
-    if (BothInputsAre(Type::StringOrStringWrapper()) ||
-        GetBinaryOperationHint(node_) == BinaryOperationHint::kString) {
-      HeapObjectBinopMatcher m(node_);
-      JSHeapBroker* broker = lowering_->broker();
-      if (m.right().HasResolvedValue() && m.right().Ref(broker).IsString()) {
-        StringRef right_string = m.right().Ref(broker).AsString();
-        if (right_string.length() >= ConsString::kMinLength) return true;
-      }
-      if (m.left().HasResolvedValue() && m.left().Ref(broker).IsString()) {
-        StringRef left_string = m.left().Ref(broker).AsString();
-        if (left_string.length() >= ConsString::kMinLength) {
-          // The invariant for ConsString requires the left hand side to be
-          // a sequential or external string if the right hand side is the
-          // empty string. Since we don't know anything about the right hand
-          // side here, we must ensure that the left hand side satisfy the
-          // constraints independent of the right hand side.
-          return left_string.IsSeqString() || left_string.IsExternalString();
-        }
-      }
-    }
-    return false;
+    DCHECK(OneInputIs(Type::String()));
+    return true;
   }
 
   // Inserts a CheckReceiver for the left input.

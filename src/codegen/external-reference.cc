@@ -1341,6 +1341,50 @@ void StringWriteToFlatTwoByte(Address source, uint16_t* sink, int32_t start,
                                        sink, start, length);
 }
 
+void StringConcatToFlatOneByte(Address sink_string, Address left_string,
+                               uint32_t left_length, Address right_string,
+                               uint32_t right_length) {
+  DisallowGarbageCollection no_gc;
+  auto isolate = Isolate::Current();
+  ConservativePinningScope cp_scope(isolate->heap());
+  auto sink = Cast<SeqOneByteString>(Tagged<Object>(sink_string));
+  auto left = Cast<String>(Tagged<Object>(left_string));
+  if (IsConsString(left) && left_length < ConsString::kMinLength) {
+    left = String::SlowFlatten(isolate, Cast<ConsString>(left), cp_scope,
+                               AllocationType::kYoung);
+  }
+  auto right = Cast<String>(Tagged<Object>(right_string));
+  if (IsConsString(right) && right_length < ConsString::kMinLength) {
+    right = String::SlowFlatten(isolate, Cast<ConsString>(right), cp_scope,
+                                AllocationType::kYoung);
+  }
+  uint8_t* sink_ptr = sink->GetChars(no_gc);
+  String::WriteToFlat<uint8_t>(left, sink_ptr, 0, left_length);
+  String::WriteToFlat<uint8_t>(right, sink_ptr + left_length, 0, right_length);
+}
+
+void StringConcatToFlatTwoByte(Address sink_string, Address left_string,
+                               uint32_t left_length, Address right_string,
+                               uint32_t right_length) {
+  DisallowGarbageCollection no_gc;
+  auto isolate = Isolate::Current();
+  ConservativePinningScope cp_scope(isolate->heap());
+  auto sink = Cast<SeqTwoByteString>(Tagged<Object>(sink_string));
+  auto left = Cast<String>(Tagged<Object>(left_string));
+  if (IsConsString(left)) {
+    left = String::SlowFlatten(isolate, Cast<ConsString>(left), cp_scope,
+                               AllocationType::kYoung);
+  }
+  auto right = Cast<String>(Tagged<Object>(right_string));
+  if (IsConsString(right)) {
+    right = String::SlowFlatten(isolate, Cast<ConsString>(right), cp_scope,
+                                AllocationType::kYoung);
+  }
+  uint16_t* sink_ptr = sink->GetChars(no_gc);
+  String::WriteToFlat<uint16_t>(left, sink_ptr, 0, left_length);
+  String::WriteToFlat<uint16_t>(right, sink_ptr + left_length, 0, right_length);
+}
+
 const uint8_t* ExternalOneByteStringGetChars(Address string) {
   // The following CHECK is a workaround to prevent a CFI bug where
   // ExternalOneByteStringGetChars() and ExternalTwoByteStringGetChars() are
@@ -1364,6 +1408,9 @@ const uint16_t* ExternalTwoByteStringGetChars(Address string) {
 
 FUNCTION_REFERENCE(string_write_to_flat_one_byte, StringWriteToFlatOneByte)
 FUNCTION_REFERENCE(string_write_to_flat_two_byte, StringWriteToFlatTwoByte)
+
+FUNCTION_REFERENCE(string_concat_to_flat_one_byte, StringConcatToFlatOneByte)
+FUNCTION_REFERENCE(string_concat_to_flat_two_byte, StringConcatToFlatTwoByte)
 
 FUNCTION_REFERENCE(external_one_byte_string_get_chars,
                    ExternalOneByteStringGetChars)
@@ -1490,6 +1537,7 @@ FUNCTION_REFERENCE(string_from_forward_table,
 FUNCTION_REFERENCE(raw_hash_from_forward_table,
                    StringForwardingTable::GetRawHashStatic)
 FUNCTION_REFERENCE(string_to_array_index_function, String::ToArrayIndex)
+FUNCTION_REFERENCE(string_flatten_function, String::FlattenRaw)
 FUNCTION_REFERENCE(array_indexof_includes_smi_or_object,
                    ArrayIndexOfIncludesSmiOrObject)
 FUNCTION_REFERENCE(array_indexof_includes_double, ArrayIndexOfIncludesDouble)

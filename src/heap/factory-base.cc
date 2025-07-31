@@ -872,6 +872,32 @@ MaybeHandle<SeqStringT> FactoryBase<Impl>::NewRawStringWithMap(
 }
 
 template <typename Impl>
+template <typename SeqStringT>
+Tagged<SeqStringT> FactoryBase<Impl>::NewRawStringWithMap(
+    int length, Tagged<Map> map, const ConservativePinningScope& cp_scope,
+    AllocationType allocation, AllocationHint hint) {
+  DCHECK(SeqStringT::IsCompatibleMap(map, read_only_roots()));
+  DCHECK_IMPLIES(!StringShape(map).IsShared(),
+                 RefineAllocationTypeForInPlaceInternalizableString(
+                     allocation, map) == allocation);
+  if (length < 0 || static_cast<uint32_t>(length) > String::kMaxLength) {
+    THROW_NEW_ERROR_RETURN_VALUE(isolate(), NewInvalidStringLengthError(), {});
+  }
+  DCHECK_GT(length, 0);  // Use Factory::empty_string() instead.
+  int size = SeqStringT::SizeFor(length);
+  DCHECK_GE(ObjectTraits<SeqStringT>::kMaxSize, size);
+
+  Tagged<SeqStringT> string = Cast<SeqStringT>(AllocateRawWithImmortalMap(
+      size, allocation, map, AllocationAlignment::kTaggedAligned, hint));
+  DisallowGarbageCollection no_gc;
+  string->clear_padding_destructively(length);
+  string->set_length(length);
+  string->set_raw_hash_field(String::kEmptyHashField);
+  DCHECK_EQ(size, string->Size());
+  return string;
+}
+
+template <typename Impl>
 MaybeHandle<SeqOneByteString> FactoryBase<Impl>::NewRawOneByteString(
     int length, AllocationType allocation, AllocationHint hint) {
   Tagged<Map> map = read_only_roots().seq_one_byte_string_map();
@@ -887,6 +913,28 @@ MaybeHandle<SeqTwoByteString> FactoryBase<Impl>::NewRawTwoByteString(
   Tagged<Map> map = read_only_roots().seq_two_byte_string_map();
   return NewRawStringWithMap<SeqTwoByteString>(
       length, map,
+      RefineAllocationTypeForInPlaceInternalizableString(allocation, map),
+      hint);
+}
+
+template <typename Impl>
+std::optional<Tagged<SeqOneByteString>> FactoryBase<Impl>::NewRawOneByteString(
+    int length, const ConservativePinningScope& cp_scope,
+    AllocationType allocation, AllocationHint hint) {
+  Tagged<Map> map = read_only_roots().seq_one_byte_string_map();
+  return NewRawStringWithMap<SeqOneByteString>(
+      length, map, cp_scope,
+      RefineAllocationTypeForInPlaceInternalizableString(allocation, map),
+      hint);
+}
+
+template <typename Impl>
+std::optional<Tagged<SeqTwoByteString>> FactoryBase<Impl>::NewRawTwoByteString(
+    int length, const ConservativePinningScope& cp_scope,
+    AllocationType allocation, AllocationHint hint) {
+  Tagged<Map> map = read_only_roots().seq_two_byte_string_map();
+  return NewRawStringWithMap<SeqTwoByteString>(
+      length, map, cp_scope,
       RefineAllocationTypeForInPlaceInternalizableString(allocation, map),
       hint);
 }
@@ -946,8 +994,9 @@ HandleType<String>::MaybeType FactoryBase<Impl>::NewConsString(
   if (length < ConsString::kMinLength) {
     // Note that neither of the two inputs can be a slice because:
     static_assert(ConsString::kMinLength <= SlicedString::kMinLength);
-    DCHECK(left->IsFlat());
-    DCHECK(right->IsFlat());
+
+    left = String::Flatten(isolate(), left);
+    right = String::Flatten(isolate(), right);
 
     static_assert(ConsString::kMinLength <= String::kMaxLength);
     if (is_one_byte) {
@@ -956,18 +1005,9 @@ HandleType<String>::MaybeType FactoryBase<Impl>::NewConsString(
       DisallowGarbageCollection no_gc;
       SharedStringAccessGuardIfNeeded access_guard(isolate());
       uint8_t* dest = result->GetChars(no_gc, access_guard);
-      // Copy left part.
-      {
-        const uint8_t* src =
-            left->template GetDirectStringChars<uint8_t>(no_gc, access_guard);
-        CopyChars(dest, src, left_length);
-      }
-      // Copy right part.
-      {
-        const uint8_t* src =
-            right->template GetDirectStringChars<uint8_t>(no_gc, access_guard);
-        CopyChars(dest + left_length, src, right_length);
-      }
+      String::WriteToFlat(*left, dest, 0, left_length, access_guard);
+      String::WriteToFlat(*right, dest + left_length, 0, right_length,
+                          access_guard);
       return result;
     }
 

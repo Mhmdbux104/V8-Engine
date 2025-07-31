@@ -24,6 +24,7 @@ class ArrayBoilerplateDescription;
 class BytecodeArray;
 class ClassPositions;
 class CoverageInfo;
+class ConservativePinningScope;
 class DeoptimizationLiteralArray;
 class DeoptimizationFrameTranslation;
 class FixedArray;
@@ -346,6 +347,14 @@ class FactoryBase : public TorqueGeneratedFactory<Impl> {
   V8_WARN_UNUSED_RESULT MaybeHandle<SeqTwoByteString> NewRawTwoByteString(
       int length, AllocationType allocation = AllocationType::kYoung,
       AllocationHint hint = AllocationHint());
+  V8_WARN_UNUSED_RESULT std::optional<Tagged<SeqOneByteString>>
+  NewRawOneByteString(int length, const ConservativePinningScope& cp_scope,
+                      AllocationType allocation = AllocationType::kYoung,
+                      AllocationHint hint = AllocationHint());
+  V8_WARN_UNUSED_RESULT std::optional<Tagged<SeqTwoByteString>>
+  NewRawTwoByteString(int length, const ConservativePinningScope& cp_scope,
+                      AllocationType allocation = AllocationType::kYoung,
+                      AllocationHint hint = AllocationHint());
   // Create a new cons string object which consists of a pair of strings.
   template <template <typename> typename HandleType>
     requires(std::is_convertible_v<HandleType<String>, DirectHandle<String>>)
@@ -450,6 +459,10 @@ class FactoryBase : public TorqueGeneratedFactory<Impl> {
   MaybeHandle<SeqStringT> NewRawStringWithMap(
       int length, Tagged<Map> map, AllocationType allocation,
       AllocationHint hint = AllocationHint());
+  template <typename SeqStringT>
+  Tagged<SeqStringT> NewRawStringWithMap(
+      int length, Tagged<Map> map, const ConservativePinningScope& cp_scope,
+      AllocationType allocation, AllocationHint hint = AllocationHint());
 
  private:
   Impl* impl() { return static_cast<Impl*>(this); }

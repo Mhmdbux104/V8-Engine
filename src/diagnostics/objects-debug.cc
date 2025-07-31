@@ -1254,7 +1254,6 @@ void String::StringVerify(Isolate* isolate) {
 void ConsString::ConsStringVerify(Isolate* isolate) {
   StringVerify(isolate);
   CHECK(IsConsString(this, isolate));
-  CHECK_GE(length(), ConsString::kMinLength);
   CHECK(length() == first()->length() + second()->length());
   if (IsFlat()) {
     // A flat cons can only be created by String::SlowFlatten.

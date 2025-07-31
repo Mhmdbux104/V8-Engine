@@ -527,6 +527,13 @@ RUNTIME_FUNCTION(Runtime_FlattenString) {
   return *String::Flatten(isolate, str);
 }
 
+RUNTIME_FUNCTION(Runtime_FlattenString_CSS) {
+  DCHECK_EQ(1, args.length());
+  auto str = Cast<String>(args[0]);
+  ConservativePinningScope cp_scope(isolate->heap());
+  return String::Flatten(isolate, str, cp_scope);
+}
+
 RUNTIME_FUNCTION(Runtime_StringMaxLength) {
   SealHandleScope shs(isolate);
   return Smi::FromInt(String::kMaxLength);

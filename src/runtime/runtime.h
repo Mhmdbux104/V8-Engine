@@ -506,6 +506,7 @@ constexpr bool CanTriggerGC(T... properties) {
 
 #define FOR_EACH_INTRINSIC_STRINGS(F, I)             \
   F(FlattenString, 1, 1)                             \
+  F(FlattenString_CSS, 1, 1)                         \
   F(GetSubstitution, 5, 1)                           \
   F(InternalizeString, 1, 1)                         \
   F(StringAdd, 2, 1)                                 \

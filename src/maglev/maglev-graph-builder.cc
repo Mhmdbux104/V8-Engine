@@ -2404,13 +2404,6 @@ MaybeReduceResult MaglevGraphBuilder::TryBuildNewConsString(
 
   size_t left_min_length = StringLengthStaticLowerBound(left);
   size_t right_min_length = StringLengthStaticLowerBound(right);
-  bool result_is_cons_string =
-      left_min_length + right_min_length >= ConsString::kMinLength;
-
-  // TODO(olivf): Support the fast case with a non-cons string fallback.
-  if (!result_is_cons_string) {
-    return MaybeReduceResult::Fail();
-  }
 
   ValueNode* left_length = BuildLoadStringLength(left);
   ValueNode* right_length = BuildLoadStringLength(right);

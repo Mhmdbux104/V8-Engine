@@ -992,6 +992,112 @@ HandleType<String> String::Flatten(LocalIsolate* isolate, HandleType<T> string,
 }
 
 // static
+Tagged<String> String::SlowFlatten(Isolate* isolate, Tagged<ConsString> cons,
+                                   const ConservativePinningScope& cp_scope,
+                                   AllocationType allocation) {
+  DCHECK(!cons->IsFlat());
+  DCHECK_NE(cons->second()->length(), 0);  // Equivalent to !IsFlat.
+  DCHECK(!HeapLayout::InAnySharedSpace(cons));
+
+  AllowGarbageCollection yes_gc;
+  bool is_one_byte_representation;
+  uint32_t length;
+
+  {
+    // TurboFan can create cons strings with empty first parts. Make sure the
+    // cons shape is canonicalized by the end of this function (either here, if
+    // returning early, or below). Note this case is very rare in practice.
+    if (V8_UNLIKELY(cons->first()->length() == 0)) {
+      Tagged<String> second = cons->second();
+      if (StringShape{second}.IsSequential()) {
+        cons->set_first(second);
+        cons->set_second(ReadOnlyRoots(isolate).empty_string());
+        DCHECK(cons->IsFlat());
+        return second;
+      }
+      // Note that the remaining subtree may still be non-flat and we thus
+      // need to continue below.
+    }
+
+    if (V8_LIKELY(allocation != AllocationType::kSharedOld)) {
+      if (!HeapLayout::InYoungGeneration(cons)) {
+        allocation = AllocationType::kOld;
+      }
+    }
+    length = cons->length();
+    is_one_byte_representation = cons->IsOneByteRepresentation();
+  }
+
+  DCHECK_EQ(length, cons->length());
+  DCHECK_EQ(is_one_byte_representation, cons->IsOneByteRepresentation());
+
+  Tagged<SeqString> result;
+  if (is_one_byte_representation) {
+    Tagged<SeqOneByteString> flat =
+        isolate->factory()
+            ->NewRawOneByteString(length, cp_scope, allocation)
+            .value();
+    // When the ConsString had a forwarding index, it is possible that it was
+    // transitioned to a ThinString (and eventually shortcutted to
+    // InternalizedString) during GC.
+    if constexpr (v8_flags.always_use_string_forwarding_table.value()) {
+      if (!IsConsString(cons)) {
+        DCHECK(IsInternalizedString(cons) || IsThinString(cons));
+        return String::Flatten(isolate, cons, cp_scope, allocation);
+      }
+    }
+    DisallowGarbageCollection no_gc;
+    WriteToFlat2(flat->GetChars(no_gc), cons, 0, length,
+                 SharedStringAccessGuardIfNeeded::NotNeeded(), no_gc);
+    cons->set_first(flat);
+    cons->set_second(ReadOnlyRoots(isolate).empty_string());
+    result = flat;
+  } else {
+    Tagged<SeqTwoByteString> flat =
+        isolate->factory()
+            ->NewRawTwoByteString(length, cp_scope, allocation)
+            .value();
+    // When the ConsString had a forwarding index, it is possible that it was
+    // transitioned to a ThinString (and eventually shortcutted to
+    // InternalizedString) during GC.
+    if constexpr (v8_flags.always_use_string_forwarding_table.value()) {
+      if (!IsConsString(cons)) {
+        DCHECK(IsInternalizedString(cons) || IsThinString(cons));
+        return String::Flatten(isolate, cons, cp_scope, allocation);
+      }
+    }
+    DisallowGarbageCollection no_gc;
+    WriteToFlat2(flat->GetChars(no_gc), cons, 0, length,
+                 SharedStringAccessGuardIfNeeded::NotNeeded(), no_gc);
+    cons->set_first(flat);
+    cons->set_second(ReadOnlyRoots(isolate).empty_string());
+    result = flat;
+  }
+  DCHECK(result->IsFlat());
+  DCHECK(cons->IsFlat());
+  return result;
+}
+
+// static
+Tagged<String> String::Flatten(Isolate* isolate, Tagged<String> string,
+                               const ConservativePinningScope& cp_scope,
+                               AllocationType allocation) {
+  Tagged<String> s = string;
+  StringShape shape(s);
+
+  DCHECK(!shape.IsDirect());
+  DCHECK(shape.IsCons());
+  DCHECK(!HeapLayout::InAnySharedSpace(s));
+
+  Tagged<ConsString> cons = Cast<ConsString>(s);
+  DCHECK(!cons->IsFlat());
+  Tagged<String> result = SlowFlatten(isolate, cons, cp_scope, allocation);
+  DCHECK(result->IsFlat());
+  DCHECK(string->IsFlat());  // In-place flattened.
+  return result;
+}
+
+// static
 std::optional<String::FlatContent> String::TryGetFlatContentFromDirectString(
     const DisallowGarbageCollection& no_gc, Tagged<String> string,
     uint32_t offset, uint32_t length,
