@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "03f4583a_063240cf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2025-07-31T05:13:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ae6d36a_311791db",
+      "range": {
+        "startLine": 11,
+        "startChar": 28,
+        "endLine": 11,
+        "endChar": 41
+      },
+      "revId": "83732e35a98812cce0c608eba57aba3fc1ad1796",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "f77ac082_05468008",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 6
@@ -75,6 +99,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "45f3cf6a_7197f851",
+        "filename": "src/wasm/function-compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2025-07-31T05:13:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f1c82120_73cda6a9",
+      "revId": "83732e35a98812cce0c608eba57aba3fc1ad1796",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d39b2709_a48fff30",
@@ -88,6 +130,30 @@
       "writtenOn": "2025-07-30T15:21:57Z",
       "side": 1,
       "message": "Should we extract this into a `GetCompilationPriority` method on the `WasmModule`, which returns a `std::optional\u003cCompilationPriority\u003e`?",
+      "range": {
+        "startLine": 1022,
+        "startChar": 0,
+        "endLine": 1025,
+        "endChar": 39
+      },
+      "revId": "83732e35a98812cce0c608eba57aba3fc1ad1796",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df94281f_d8aab4d6",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1025,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2025-07-31T05:13:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d39b2709_a48fff30",
       "range": {
         "startLine": 1022,
         "startChar": 0,
@@ -135,6 +201,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "72597a86_e4d26ab4",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1029,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2025-07-31T05:13:28Z",
+      "side": 1,
+      "message": "Generally larger optimization priority values mean less probability to encounter that function on the stack, so less desire to tier-up. That said, the values are capped to that sentinel (the code got modified to reflect this). In the specific case of this sentinel we do not want to tier-up. I assume this is the correct value to use here?",
+      "parentUuid": "1029e5c4_c816af07",
+      "revId": "83732e35a98812cce0c608eba57aba3fc1ad1796",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "03cb4647_63a51b07",
         "filename": "src/wasm/module-compiler.cc",
         "patchSetId": 6
@@ -146,6 +230,30 @@
       "writtenOn": "2025-07-30T15:21:57Z",
       "side": 1,
       "message": "Again, this could use a comment. The logic before was: If the top tier for this function is bigger than the baseline tier, then trigger tiering in the background now.\nWhy don\u0027t we do this if we have any compilation priority? Because we triggered it eagerly already?",
+      "range": {
+        "startLine": 1201,
+        "startChar": 0,
+        "endLine": 1202,
+        "endChar": 63
+      },
+      "revId": "83732e35a98812cce0c608eba57aba3fc1ad1796",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e121c689_75b4cd06",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1202,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2025-07-31T05:13:28Z",
+      "side": 1,
+      "message": "Let\u0027s reconsider this.\nWe are at a state where lazy compilation has been triggered because an uncompiled function was called. Since functions with compilation hints all get compiled eagerly, this means the condition is always true, right?",
+      "parentUuid": "03cb4647_63a51b07",
       "range": {
         "startLine": 1201,
         "startChar": 0,
@@ -175,6 +283,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5cda3db9_121c57d0",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3607,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2025-07-31T05:13:28Z",
+      "side": 1,
+      "message": "My understanding is that this is blocking. Do we have a way to compile in the background and gracefully handle the case where the function is called before background compilation is complete? This is different than background tier-up where we already have a version of the code.",
+      "parentUuid": "d6395164_1ab86d11",
+      "revId": "83732e35a98812cce0c608eba57aba3fc1ad1796",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "218fabf1_c635478d",
         "filename": "test/mjsunit/wasm/compilation-hints/compilation-priority.js",
         "patchSetId": 6
@@ -186,6 +312,30 @@
       "writtenOn": "2025-07-30T15:21:57Z",
       "side": 1,
       "message": "nit: \"Liftoff\" and \"TurboFan\" are names, we should capitalize them properly.",
+      "range": {
+        "startLine": 30,
+        "startChar": 46,
+        "endLine": 30,
+        "endChar": 53
+      },
+      "revId": "83732e35a98812cce0c608eba57aba3fc1ad1796",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2240d46_4fe55858",
+        "filename": "test/mjsunit/wasm/compilation-hints/compilation-priority.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2025-07-31T05:13:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "218fabf1_c635478d",
       "range": {
         "startLine": 30,
         "startChar": 46,
@@ -213,6 +363,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d40665a5_ea233a42",
+        "filename": "test/mjsunit/wasm/wasm-module-builder.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 2277,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2025-07-31T05:13:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8158b489_af48b583",
+      "revId": "83732e35a98812cce0c608eba57aba3fc1ad1796",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5049bea6_6f0ebc0e",
@@ -226,6 +394,24 @@
       "writtenOn": "2025-07-30T15:21:57Z",
       "side": 1,
       "message": "`Binary` allocates a new `Uint8Array`, which is pretty expensive. If we eventually have tests with thousands of functions (maybe regression tests), we should try to avoid allocating a new `Binary` for every single function.\nMaybe use the `wasmUnsignedLeb` function which returns a JS array?",
+      "revId": "83732e35a98812cce0c608eba57aba3fc1ad1796",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae34df15_8c628c03",
+        "filename": "test/mjsunit/wasm/wasm-module-builder.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 2278,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2025-07-31T05:13:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5049bea6_6f0ebc0e",
       "revId": "83732e35a98812cce0c608eba57aba3fc1ad1796",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
