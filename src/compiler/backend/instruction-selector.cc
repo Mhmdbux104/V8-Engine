@@ -1246,6 +1246,14 @@ void InstructionSelector::InitializeCallBuffer(
       break;
     }
     case CallDescriptor::kCallJSFunction:
+#ifdef V8_TARGET_ARCH_64_BIT
+      if (this->IsHeapConstant(callee)) {
+        // TODO(olivf): Implement the required CallJSDispatchEntry on 32bits
+        // architectures.
+        buffer->instruction_args.push_back(g.UseImmediate(callee));
+        break;
+      }
+#endif
       buffer->instruction_args.push_back(
           g.UseLocation(callee, buffer->descriptor->GetInputLocation(0)));
       break;
