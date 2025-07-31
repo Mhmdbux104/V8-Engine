@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "853421d8_81c69a7e",
+        "filename": "src/runtime/runtime-test-wasm.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-07-31T11:54:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6d8ae5a0_80c3ed34",
+      "revId": "f87cbe241874bed6a85c97b26ae7eaabe5707240",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "650fbd8e_4cd84c6b",
@@ -48,6 +66,24 @@
       "writtenOn": "2025-07-30T12:21:07Z",
       "side": 1,
       "message": "Just out of interest: are there plans to fix this? Possibly add a TODO with a bug ID here.",
+      "revId": "f87cbe241874bed6a85c97b26ae7eaabe5707240",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c75670d8_ef9861e1",
+        "filename": "test/cctest/cctest.status",
+        "patchSetId": 4
+      },
+      "lineNbr": 593,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-07-31T11:54:05Z",
+      "side": 1,
+      "message": "There was an Edge bug, but you are right. Created bug https://issues.chromium.org/issues/435317720 to track the issue.",
+      "parentUuid": "650fbd8e_4cd84c6b",
       "revId": "f87cbe241874bed6a85c97b26ae7eaabe5707240",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
