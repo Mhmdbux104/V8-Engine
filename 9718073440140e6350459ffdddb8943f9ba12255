@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66b1caab_d278d956",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-07-31T13:29:39Z",
+      "side": 1,
+      "message": "lgtm % comments",
+      "revId": "9718073440140e6350459ffdddb8943f9ba12255",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d64764c_39124576",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2585,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-07-31T13:29:39Z",
+      "side": 1,
+      "message": "as discussed offline, here we can do a tighter check \"if right might be a StringWrapper\"",
+      "range": {
+        "startLine": 2585,
+        "startChar": 11,
+        "endLine": 2585,
+        "endChar": 21
+      },
+      "revId": "9718073440140e6350459ffdddb8943f9ba12255",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd7320af_6bd4699a",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2586,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-07-31T13:29:39Z",
+      "side": 1,
+      "message": "as discussed offline, would make sense to leave a comment here regarding why the BuildToString is not correct for js primitive wrappers",
+      "range": {
+        "startLine": 2586,
+        "startChar": 12,
+        "endLine": 2586,
+        "endChar": 18
+      },
+      "revId": "9718073440140e6350459ffdddb8943f9ba12255",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
