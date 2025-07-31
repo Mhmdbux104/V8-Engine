@@ -77,6 +77,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "eaa1cd5c_8b289d94",
+        "filename": "src/compiler/turboshaft/define-assembler-macros.inc",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2025-07-31T10:28:33Z",
+      "side": 1,
+      "message": "The way it is used in the for loop has caused the problem:\n```\nfor (NO_SHADOW auto [CONCAT(run_loop_, __LINE__), ...\n```\nWe are in the process of experimenting and transitioning to Calng on ppc64/s390x so essentially disabled it on gcc here for now.",
+      "parentUuid": "04220767_9491b344",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 17
+      },
+      "revId": "57820f8f16eaa2365cd355a79b125c99344f7d39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "494bb602_2b7ab907",
         "filename": "src/maglev/maglev-ir.h",
         "patchSetId": 2
