@@ -34,6 +34,24 @@
       "parentUuid": "61a09355_97213308",
       "revId": "f6090808924deb1ee7b3a7059736448345d2763e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aaf84ec4_611046ea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-07-31T11:57:49Z",
+      "side": 1,
+      "message": "Yeah, like discussed offline, I\u0027m not necessarily against simplifying long-term beyond an overabundance of care to not tear down existing fences; but, I want to remove the footgun(s) here whether we end up simplifying or not.",
+      "parentUuid": "fd44c281_d929ce5b",
+      "revId": "f6090808924deb1ee7b3a7059736448345d2763e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
