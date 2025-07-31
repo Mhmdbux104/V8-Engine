@@ -16,6 +16,40 @@
       "message": "PTAL. The missing safepoint entry was already added in Liftoff, but it was still missing in Turboshaft.",
       "revId": "6779f18f29d75695cead6676e486fb50c35338f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30c49ae6_18288914",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-07-31T13:11:44Z",
+      "side": 1,
+      "message": "LGTM, but I think I\u0027m not an owner here.\nOne suggestion, potentially for a follow-up.",
+      "revId": "6779f18f29d75695cead6676e486fb50c35338f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8856f036_151eff70",
+        "filename": "src/compiler/backend/arm/code-generator-arm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3905,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-07-31T13:11:44Z",
+      "side": 1,
+      "message": "There is a nice comment below, explaining why we just define an empty safepoint here. We could copy this here, or add a little helper function with a descriptive name, like `RecordSafepointForNonReturningCall()` or something like that.",
+      "revId": "6779f18f29d75695cead6676e486fb50c35338f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
