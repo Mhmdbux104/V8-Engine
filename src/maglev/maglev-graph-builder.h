@@ -361,8 +361,12 @@ class MaglevGraphBuilder {
     void TakeKnownNodeAspectsAndVOsFromParent();
     void MoveKnownNodeAspectsAndVOsToParent();
 
+    MaglevCompilationUnit* real_compilation_unit() const {
+      return builder_->compilation_unit();
+    }
+
     MaglevGraphBuilder* builder_;
-    MaglevCompilationUnit* compilation_unit_;
+    MaglevCompilationUnit* pseudo_compilation_unit_;
     InterpreterFrameState pseudo_frame_;
   };
 
@@ -1200,7 +1204,8 @@ class MaglevGraphBuilder {
       ValueNode* heap_object, ValueNode* object_map,
       base::Vector<const compiler::MapRef> maps,
       MaglevSubGraphBuilder* sub_graph,
-      std::optional<MaglevSubGraphBuilder::Label>& if_not_matched);
+      std::optional<MaglevSubGraphBuilder::Label>& if_not_matched,
+      std::optional<int> future_bind_offset = std::nullopt);
   ReduceResult BuildTransitionElementsKindAndCompareMaps(
       ValueNode* heap_object, ValueNode* object_map,
       const ZoneVector<compiler::MapRef>& transition_sources,
