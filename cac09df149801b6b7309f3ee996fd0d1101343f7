@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "451e0e7a_c89b33aa",
+        "filename": "test/fuzzer/wasm/fuzzer-common.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-07-31T14:44:18Z",
+      "side": 1,
+      "message": "Did you touch anything else when moving it? 😊\nJust to clarify, the better option would\u0027ve been to first only move it and then merge it in a second step, so that the changes are visible for the reviewer.",
+      "range": {
+        "startLine": 186,
+        "startChar": 0,
+        "endLine": 191,
+        "endChar": 18
+      },
+      "revId": "cac09df149801b6b7309f3ee996fd0d1101343f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a63010c0_e7e7ced8",
+        "filename": "test/fuzzer/wasm/init-expr.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-07-31T14:44:18Z",
+      "side": 1,
+      "message": "Nit: I don\u0027t think this needs to start with a new line.",
+      "range": {
+        "startLine": 223,
+        "startChar": 22,
+        "endLine": 223,
+        "endChar": 24
+      },
+      "revId": "cac09df149801b6b7309f3ee996fd0d1101343f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

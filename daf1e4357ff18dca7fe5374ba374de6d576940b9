@@ -290,6 +290,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "01d32504_d4546f44",
+        "filename": "test/fuzzer/wasm/fuzzer-common.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 545,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-07-31T14:44:18Z",
+      "side": 1,
+      "message": "Then let\u0027s change it to\n```suggestion\n    if (memory_size !\u003d 0) {\n      CHECK_NOT_NULL(data);\n      CHECK_NOT_NULL(ref_data);\n```",
+      "parentUuid": "b6295243_d5bf01a4",
+      "range": {
+        "startLine": 545,
+        "startChar": 4,
+        "endLine": 545,
+        "endChar": 15
+      },
+      "revId": "daf1e4357ff18dca7fe5374ba374de6d576940b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fa895ab8_44f86680",
         "filename": "test/fuzzer/wasm/fuzzer-common.cc",
         "patchSetId": 2
