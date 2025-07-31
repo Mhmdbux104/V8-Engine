@@ -88,9 +88,10 @@ void BodyDescriptorBase::IterateJSObjectBodyImpl(Tagged<Map> map,
          offset += kEmbedderDataSlotSize) {
       IteratePointer(obj, offset + EmbedderDataSlot::kTaggedPayloadOffset, v);
       v->VisitExternalPointer(
-          obj, obj->RawExternalPointerField(
-                   offset + EmbedderDataSlot::kExternalPointerOffset,
-                   kEmbedderDataSlotPayloadTag));
+          obj,
+          obj->RawExternalPointerField(
+              offset + EmbedderDataSlot::kExternalPointerOffset,
+              {kFirstEmbedderContextDataTag, kLastEmbedderContextDataTag}));
     }
     // Proceed processing inobject properties.
     start_offset = inobject_fields_start_offset;
@@ -1456,9 +1457,10 @@ class EmbedderDataArray::BodyDescriptor final : public BodyDescriptorBase {
          offset < object_size; offset += kEmbedderDataSlotSize) {
       IteratePointer(obj, offset + EmbedderDataSlot::kTaggedPayloadOffset, v);
       v->VisitExternalPointer(
-          obj, obj->RawExternalPointerField(
-                   offset + EmbedderDataSlot::kExternalPointerOffset,
-                   kEmbedderDataSlotPayloadTag));
+          obj,
+          obj->RawExternalPointerField(
+              offset + EmbedderDataSlot::kExternalPointerOffset,
+              {kFirstEmbedderContextDataTag, kLastEmbedderContextDataTag}));
     }
 
 #else
