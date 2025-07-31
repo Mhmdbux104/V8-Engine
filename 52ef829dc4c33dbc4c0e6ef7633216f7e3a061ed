@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "efb7be05_2d4468a7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1526357
+      },
+      "writtenOn": "2025-07-31T05:06:42Z",
+      "side": 1,
+      "message": "This doesn\u0027t fix any tests on main, but it does fix tests on my local checkout which has other temporal_rs patches applied. We\u0027ll get the benefit of the tests when I land another temporal_rs sync, which I\u0027m not in a rush for.",
+      "revId": "52ef829dc4c33dbc4c0e6ef7633216f7e3a061ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
