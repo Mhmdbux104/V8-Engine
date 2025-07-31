@@ -117,6 +117,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f86377ba_3de420dd",
+        "filename": "src/compiler/turboshaft/define-assembler-macros.inc",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2025-07-31T12:13:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eaa1cd5c_8b289d94",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 17
+      },
+      "revId": "57820f8f16eaa2365cd355a79b125c99344f7d39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "494bb602_2b7ab907",
@@ -130,6 +154,30 @@
       "writtenOn": "2025-07-31T07:22:05Z",
       "side": 1,
       "message": "What about here? Shouldn\u0027t be the same issue as bellow?",
+      "range": {
+        "startLine": 2351,
+        "startChar": 2,
+        "endLine": 2351,
+        "endChar": 11
+      },
+      "revId": "57820f8f16eaa2365cd355a79b125c99344f7d39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70c7a220_746f196d",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 2351,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2025-07-31T12:13:00Z",
+      "side": 1,
+      "message": "It wasn\u0027t complaining (maybe it was unused?) but I\u0027ve also changed it here, thanks.",
+      "parentUuid": "494bb602_2b7ab907",
       "range": {
         "startLine": 2351,
         "startChar": 2,
