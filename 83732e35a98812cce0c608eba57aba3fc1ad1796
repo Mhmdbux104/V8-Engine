@@ -217,6 +217,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "48b67f84_2b8b6a2c",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1029,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-07-31T08:40:27Z",
+      "side": 1,
+      "message": "Ah, right, I missed that the priority is \"inverted\". Makes sense then. Thanks for adding the comment!",
+      "parentUuid": "72597a86_e4d26ab4",
+      "revId": "83732e35a98812cce0c608eba57aba3fc1ad1796",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "03cb4647_63a51b07",
@@ -266,6 +284,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4ee9ce8d_cc4b1cf3",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1202,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-07-31T08:40:27Z",
+      "side": 1,
+      "message": "If it\u0027s always true then let\u0027s make this a DCHECK instead of a condition.",
+      "parentUuid": "e121c689_75b4cd06",
+      "range": {
+        "startLine": 1201,
+        "startChar": 0,
+        "endLine": 1202,
+        "endChar": 63
+      },
+      "revId": "83732e35a98812cce0c608eba57aba3fc1ad1796",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d6395164_1ab86d11",
         "filename": "src/wasm/module-compiler.cc",
         "patchSetId": 6
@@ -295,6 +337,24 @@
       "side": 1,
       "message": "My understanding is that this is blocking. Do we have a way to compile in the background and gracefully handle the case where the function is called before background compilation is complete? This is different than background tier-up where we already have a version of the code.",
       "parentUuid": "d6395164_1ab86d11",
+      "revId": "83732e35a98812cce0c608eba57aba3fc1ad1796",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a1037dd_b6722b3d",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3607,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-07-31T08:40:27Z",
+      "side": 1,
+      "message": "Triggering compilation in the background and still executing lazy compilation if we need it before it finished *should* already work. You just have to return the right tiers from `GetDefaultTiersPerModule`. For eager compilation we use the tiers returned for `lazy_module \u003d true` (\"baseline\" means blocking compilation, \"top tier\" is what we trigger in the background). For lazy compilation we use the baseline tier returned for `lazy_module \u003d false`.\n\nIf you want eager background compilation to TurboFan and lazy compilation to TurboFan, you would have to return `{kNone, kTurboFan}` for lazy and `{kTurboFan, kTurboFan}` for non-lazy IIUC. But please test this.",
+      "parentUuid": "5cda3db9_121c57d0",
       "revId": "83732e35a98812cce0c608eba57aba3fc1ad1796",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -360,6 +420,30 @@
       "side": 1,
       "message": "Just to add my own nit: the correct capitalization is Turbofan because that is one word in English, so there should be no camel case: see https://en.wikipedia.org/wiki/Turbofan",
       "parentUuid": "e2240d46_4fe55858",
+      "range": {
+        "startLine": 30,
+        "startChar": 46,
+        "endLine": 30,
+        "endChar": 53
+      },
+      "revId": "83732e35a98812cce0c608eba57aba3fc1ad1796",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "762e62ed_d1b78dcb",
+        "filename": "test/mjsunit/wasm/compilation-hints/compilation-priority.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-07-31T08:40:27Z",
+      "side": 1,
+      "message": "In the meaning you are citing yes, but in V8 it\u0027s indeed officially called \"TurboFan\", see https://v8.dev/docs/turbofan.",
+      "parentUuid": "7854b025_5d542436",
       "range": {
         "startLine": 30,
         "startChar": 46,
