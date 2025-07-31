@@ -11,6 +11,7 @@
 #include <limits>
 #include <memory>
 #include <optional>
+#include <source_location>
 #include <type_traits>
 #include <utility>
 
@@ -391,6 +392,17 @@ class LabelBase {
 
   LabelBase(const LabelBase&) = delete;
   LabelBase& operator=(const LabelBase&) = delete;
+  ~LabelBase() {
+#ifdef DEBUG
+    // Did you forget to BIND this Label?
+    if (has_incoming_jump_ && !data_.block->IsBound()) {
+      const std::source_location& l = data_.def_location;
+      V8_Fatal(l.file_name(), l.line(),
+               "TSA: Label defined here has incoming control flow but is never "
+               "bound.");
+    }
+#endif
+  }
 
  public:
   static constexpr bool is_loop = loop;
@@ -439,9 +451,21 @@ class LabelBase {
   }
 
   template <typename A>
-  base::prepend_tuple_type<bool, values_t> Bind(A& assembler) {
+  base::prepend_tuple_type<bool, values_t> Bind(
+      A& assembler
+#ifdef DEBUG
+      ,
+      const std::source_location& bind_location =
+          std::source_location::current()
+#endif
+  ) {
     DCHECK(!data_.block->IsBound());
-    if (!assembler.Bind(data_.block)) {
+    if (!assembler.Bind(data_.block
+#ifdef DEBUG
+                        ,
+                        bind_location
+#endif
+                        )) {
       return std::tuple_cat(std::tuple{false}, values_t{});
     }
     DCHECK_EQ(data_.block, assembler.current_block());
@@ -453,17 +477,33 @@ class LabelBase {
     Block* block;
     base::SmallVector<Block*, 4> predecessors;
     recorded_values_t recorded_values;
+#ifdef DEBUG
+    std::source_location def_location;
+
+    explicit BlockData(Block* block, const std::source_location& def_location)
+        : block(block), def_location(def_location) {}
+#else
 
     explicit BlockData(Block* block) : block(block) {}
+#endif  // DEBUG
   };
 
+#ifdef DEBUG
+  explicit LabelBase(Block* block, const std::source_location& def_location)
+      : data_(block, def_location) {
+    DCHECK_NOT_NULL(data_.block);
+  }
+#else
   explicit LabelBase(Block* block) : data_(block) {
     DCHECK_NOT_NULL(data_.block);
   }
+#endif  // DEBUG
 
   LabelBase(LabelBase&& other) V8_NOEXCEPT
       : data_(std::move(other.data_)),
-        has_incoming_jump_(other.has_incoming_jump_) {}
+        has_incoming_jump_(other.has_incoming_jump_) {
+    other.has_incoming_jump_ = false;
+  }
 
   static void RecordValues(Block* source, BlockData& data,
                            const values_t& values) {
@@ -536,8 +576,15 @@ class Label : public LabelBase<false, Ts...> {
   Label& operator=(const Label&) = delete;
 
  public:
+#ifdef DEBUG
+  template <typename Reducer>
+  explicit Label(Reducer* reducer, const std::source_location& l =
+                                       std::source_location::current())
+      : super(reducer->Asm().NewBlock(), l) {}
+#else
   template <typename Reducer>
   explicit Label(Reducer* reducer) : super(reducer->Asm().NewBlock()) {}
+#endif
 
   Label(Label&& other) V8_NOEXCEPT : super(std::move(other)) {}
 };
@@ -552,10 +599,19 @@ class LoopLabel : public LabelBase<true, Ts...> {
 
  public:
   using values_t = typename super::values_t;
+
+#ifdef DEBUG
   template <typename Reducer>
+  explicit LoopLabel(Reducer* reducer,
+                     const std::source_location& def_location =
+                         std::source_location::current())
+      : super(reducer->Asm().NewBlock(), def_location),
+        loop_header_data_{reducer->Asm().NewLoopHeader(), def_location} {}
+#else
   explicit LoopLabel(Reducer* reducer)
       : super(reducer->Asm().NewBlock()),
         loop_header_data_{reducer->Asm().NewLoopHeader()} {}
+#endif  // DEBUG
 
   LoopLabel(LoopLabel&& other) V8_NOEXCEPT
       : super(std::move(other)),
@@ -626,14 +682,26 @@ class LoopLabel : public LabelBase<true, Ts...> {
 
   template <typename A>
   base::prepend_tuple_type<bool, values_t> Bind(A& assembler) {
-    // LoopLabels must not be bound  using `Bind`, but with `Loop`.
+    // LoopLabels must not be bound using `Bind`, but with `BindLoop`.
     UNREACHABLE();
   }
 
   template <typename A>
-  base::prepend_tuple_type<bool, values_t> BindLoop(A& assembler) {
+  base::prepend_tuple_type<bool, values_t> BindLoop(
+      A& assembler
+#ifdef DEBUG
+      ,
+      const std::source_location& bind_location =
+          std::source_location::current()
+#endif
+  ) {
     DCHECK(!loop_header_data_.block->IsBound());
-    if (!assembler.Bind(loop_header_data_.block)) {
+    if (!assembler.Bind(loop_header_data_.block
+#ifdef DEBUG
+                        ,
+                        bind_location
+#endif
+                        )) {
       return std::tuple_cat(std::tuple{false}, values_t{});
     }
     DCHECK_EQ(loop_header_data_.block, assembler.current_block());
@@ -1356,19 +1424,41 @@ class GenericAssemblerOpInterface {
   // These methods are used by the assembler macros (BIND, BIND_LOOP, GOTO,
   // GOTO_IF).
   template <typename L>
-  auto ControlFlowHelper_Bind(L& label)
+  auto ControlFlowHelper_Bind(L& label
+#ifdef DEBUG
+                              ,
+                              const std::source_location& bind_location =
+                                  std::source_location::current()
+#endif
+                                  )
       -> base::prepend_tuple_type<bool, typename L::values_t> {
     // LoopLabels need to be bound with `BIND_LOOP` instead of `BIND`.
     static_assert(!L::is_loop);
-    return label.Bind(Asm());
+    return label.Bind(Asm()
+#ifdef DEBUG
+                          ,
+                      bind_location
+#endif
+    );
   }
 
   template <typename L>
-  auto ControlFlowHelper_BindLoop(L& label)
+  auto ControlFlowHelper_BindLoop(L& label
+#ifdef DEBUG
+                                  ,
+                                  const std::source_location& bind_location =
+                                      std::source_location::current()
+#endif
+                                      )
       -> base::prepend_tuple_type<bool, typename L::values_t> {
     // Only LoopLabels can be bound with `BIND_LOOP`. Otherwise use `BIND`.
     static_assert(L::is_loop);
-    return label.BindLoop(Asm());
+    return label.BindLoop(Asm()
+#ifdef DEBUG
+                              ,
+                          bind_location
+#endif
+    );
   }
 
   template <typename L>
@@ -2120,6 +2210,11 @@ class TurboshaftAssemblerOpInterface
   DECL_OBJECT_IS(Symbol)
   DECL_OBJECT_IS(Undetectable)
 #undef DECL_OBJECT_IS
+
+  V<Word32> HeapObjectIsNumber(V<HeapObject> heap_object) {
+    return ObjectIs(heap_object, ObjectIsOp::Kind::kNumber,
+                    ObjectIsOp::InputAssumptions::kHeapObject);
+  }
 
   V<Word32> Float64Is(V<Float64> input, NumericKind kind) {
     return ReduceIfReachableFloat64Is(input, kind);
@@ -5290,22 +5385,28 @@ class TurboshaftAssemblerOpInterface
 
  private:
 #ifdef DEBUG
-#define REDUCE_OP(Op)                                                    \
-  template <class... Args>                                               \
-  V8_INLINE OpIndex ReduceIfReachable##Op(Args... args) {                \
-    if (V8_UNLIKELY(Asm().generating_unreachable_operations())) {        \
-      DCHECK(Asm().conceptually_in_a_block());                           \
-      return OpIndex::Invalid();                                         \
-    }                                                                    \
-    OpIndex result = Asm().Reduce##Op(args...);                          \
-    if constexpr (!IsBlockTerminator(Opcode::k##Op)) {                   \
-      if (Asm().current_block() == nullptr) {                            \
-        /* The input operation was not a block terminator, but a reducer \
-         * lowered it into a block terminator. */                        \
-        Asm().set_conceptually_in_a_block(true);                         \
-      }                                                                  \
-    }                                                                    \
-    return result;                                                       \
+#define REDUCE_OP(Op)                                                        \
+  template <class... Args>                                                   \
+  V8_INLINE OpIndex ReduceIfReachable##Op(Args... args) {                    \
+    if (V8_UNLIKELY(Asm().generating_unreachable_operations())) {            \
+      if (V8_UNLIKELY(!Asm().conceptually_in_a_block())) {                   \
+        const auto location = std::source_location::current();               \
+        V8_Fatal(location.file_name(), location.line(),                      \
+                 "TSA: Trying to emit an operation while no Block/Label is " \
+                 "bound. Most likely you are missing to Bind/BIND a new "    \
+                 "Block/Label after an unconditional jump.");                \
+      }                                                                      \
+      return OpIndex::Invalid();                                             \
+    }                                                                        \
+    OpIndex result = Asm().Reduce##Op(args...);                              \
+    if constexpr (!IsBlockTerminator(Opcode::k##Op)) {                       \
+      if (Asm().current_block() == nullptr) {                                \
+        /* The input operation was not a block terminator, but a reducer     \
+         * lowered it into a block terminator. */                            \
+        Asm().set_conceptually_in_a_block(true);                             \
+      }                                                                      \
+    }                                                                        \
+    return result;                                                           \
   }
 #else
 #define REDUCE_OP(Op)                                                        \
@@ -5452,9 +5553,12 @@ class Assembler : public AssemblerData,
 #if defined(__clang__) || !defined(V8_CC_GNU)
   V8_INLINE
 #endif
-  bool Bind(Block* block) {
 #ifdef DEBUG
+  bool Bind(Block* block, const std::source_location& bind_location =
+                              std::source_location::current()) {
     set_conceptually_in_a_block(true);
+#else
+  bool Bind(Block* block) {
 #endif
 
     if (block->IsLoop() && block->single_loop_predecessor()) {
@@ -5471,6 +5575,16 @@ class Assembler : public AssemblerData,
     if (!this->output_graph().Add(block)) {
       return false;
     }
+#ifdef DEBUG
+    // Did you forget to terminate the previous block?
+    if (V8_UNLIKELY(current_block_ != nullptr)) {
+      V8_Fatal(
+          bind_location.file_name(), bind_location.line(),
+          "TSA: Cannot bind a new Block/Label without terminating the previous "
+          "block. Most likely you are missing an unconditional Goto/GOTO.");
+    }
+#endif
+
     DCHECK_NULL(current_block_);
     current_block_ = block;
     Stack::Bind(block);
