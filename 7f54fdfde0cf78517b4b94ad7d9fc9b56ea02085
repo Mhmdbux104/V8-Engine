@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a86da66_c1a65227",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1526357
+      },
+      "writtenOn": "2025-07-31T09:35:58Z",
+      "side": 1,
+      "message": "(I shall wait to submit this until temporal_rs approves my upstream PR)",
+      "revId": "7f54fdfde0cf78517b4b94ad7d9fc9b56ea02085",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
