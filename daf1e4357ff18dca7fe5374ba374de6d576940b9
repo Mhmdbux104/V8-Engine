@@ -1,0 +1,176 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b347dfb1_05b5cac2",
+        "filename": "src/wasm/wasm-value.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-07-31T10:05:36Z",
+      "side": 1,
+      "message": "I found the CL that introduced this: https://chromium-review.googlesource.com/c/v8/v8/+/4503229\nCould you also undo the following comment change as a quick fix: https://chromium-review.googlesource.com/c/v8/v8/+/4503229/3/src/wasm/wasm-debug.cc\n\n```suggestion\n        for (uint8_t byte : bit_pattern_) {\n```",
+      "revId": "daf1e4357ff18dca7fe5374ba374de6d576940b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f8ba12b_0c9949ea",
+        "filename": "test/fuzzer/wasm/fuzzer-common.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-07-31T10:05:36Z",
+      "side": 1,
+      "message": "I don\u0027t need an unordered_map to know that I\u0027ve seen this piece of code before.\nCould we figure out a way of integrating this with the logic in the `init-expr.cc` instead of duplicating it?\nYou can pass in an extra argument `expectFunctionEquality` or something like that to handle the two different cases there for now.\nPlease add a TODO though to lookup the function index on the FuncRef and assert their equality.",
+      "revId": "daf1e4357ff18dca7fe5374ba374de6d576940b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "640ffb6a_b7839f86",
+        "filename": "test/fuzzer/wasm/fuzzer-common.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-07-31T10:05:36Z",
+      "side": 1,
+      "message": "Why would we not simply print it?\n```suggestion\n            os \u003c\u003c \"\u003ccycle\u003e;\n```",
+      "range": {
+        "startLine": 211,
+        "startChar": 12,
+        "endLine": 211,
+        "endChar": 55
+      },
+      "revId": "daf1e4357ff18dca7fe5374ba374de6d576940b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17d23de4_708a0cc5",
+        "filename": "test/fuzzer/wasm/fuzzer-common.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-07-31T10:05:36Z",
+      "side": 1,
+      "message": "Same as above.",
+      "range": {
+        "startLine": 229,
+        "startChar": 0,
+        "endLine": 229,
+        "endChar": 60
+      },
+      "revId": "daf1e4357ff18dca7fe5374ba374de6d576940b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1482ecda_1bd65a5d",
+        "filename": "test/fuzzer/wasm/fuzzer-common.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-07-31T10:05:36Z",
+      "side": 1,
+      "message": "Same as above.",
+      "range": {
+        "startLine": 241,
+        "startChar": 0,
+        "endLine": 241,
+        "endChar": 59
+      },
+      "revId": "daf1e4357ff18dca7fe5374ba374de6d576940b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b4abc55_123ede48",
+        "filename": "test/fuzzer/wasm/fuzzer-common.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 485,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-07-31T10:05:36Z",
+      "side": 1,
+      "message": "Why do we divide this by 2?",
+      "range": {
+        "startLine": 485,
+        "startChar": 48,
+        "endLine": 485,
+        "endChar": 52
+      },
+      "revId": "daf1e4357ff18dca7fe5374ba374de6d576940b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "483ae0da_ab869663",
+        "filename": "test/fuzzer/wasm/fuzzer-common.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 545,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-07-31T10:05:36Z",
+      "side": 1,
+      "message": "When can this be null?",
+      "range": {
+        "startLine": 545,
+        "startChar": 4,
+        "endLine": 545,
+        "endChar": 15
+      },
+      "revId": "daf1e4357ff18dca7fe5374ba374de6d576940b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa895ab8_44f86680",
+        "filename": "test/fuzzer/wasm/fuzzer-common.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 568,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-07-31T10:05:36Z",
+      "side": 1,
+      "message": "Nit: I think this could be a small helper to remove the duplication.",
+      "range": {
+        "startLine": 562,
+        "startChar": 0,
+        "endLine": 568,
+        "endChar": 11
+      },
+      "revId": "daf1e4357ff18dca7fe5374ba374de6d576940b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
