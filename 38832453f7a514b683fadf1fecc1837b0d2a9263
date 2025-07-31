@@ -68,6 +68,24 @@
       "parentUuid": "c1346042_e6f31eec",
       "revId": "38832453f7a514b683fadf1fecc1837b0d2a9263",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25306eda_47d4f867",
+        "filename": "test/mjsunit/regress/wasm/regress-433809112.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-07-31T09:49:10Z",
+      "side": 1,
+      "message": "Then let\u0027s keep it, the general pattern of setting properties on the `Instance` prototype before instantiating an asm.js module might be interesting to fuzzers.",
+      "parentUuid": "f11ce755_b27f2934",
+      "revId": "38832453f7a514b683fadf1fecc1837b0d2a9263",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
