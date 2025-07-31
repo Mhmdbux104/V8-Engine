@@ -2572,6 +2572,41 @@ ReduceResult MaglevGraphBuilder::VisitBinaryOperation() {
       // Fallback to generic node.
       break;
   }
+
+  if constexpr (kOperation == Operation::kAdd) {
+    // Since feedback describes both operands, it is only set to a value if
+    // both operands fulfill the condition (e.g. if both are strings).
+    // But we can do better for strings, since only one operand must be a
+    // string to result in a string-add operation.
+    DCHECK_NE(feedback_hint, BinaryOperationHint::kString);
+    ValueNode* left = LoadRegister(0);
+    ValueNode* right = GetAccumulator();
+    if (NodeTypeIs(GetType(left), NodeType::kString)) {
+      if (!NodeTypeIs(GetType(right), NodeType::kString)) {
+        if (broker()
+                ->dependencies()
+                ->DependOnStringWrapperToPrimitiveProtector()) {
+          right = BuildToString(right, ToString::kThrowOnSymbol);
+          return BuildStringConcat(left, right);
+        }
+      } else {
+        return BuildStringConcat(left, right);
+      }
+    }
+    if (NodeTypeIs(GetType(right), NodeType::kString)) {
+      if (!NodeTypeIs(GetType(left), NodeType::kString)) {
+        if (broker()
+                ->dependencies()
+                ->DependOnStringWrapperToPrimitiveProtector()) {
+          left = BuildToString(left, ToString::kThrowOnSymbol);
+          return BuildStringConcat(left, right);
+        }
+      } else {
+        return BuildStringConcat(left, right);
+      }
+    }
+  }
+
   return BuildGenericBinaryOperationNode<kOperation>();
 }
 
