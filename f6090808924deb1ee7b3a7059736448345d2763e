@@ -89,6 +89,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8ebdcc4_9963662f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-07-31T12:31:49Z",
+      "side": 1,
+      "message": "Thanks 😊. Let\u0027s revisit the simplification later then.",
+      "parentUuid": "06b85d04_8ec47a56",
+      "revId": "f6090808924deb1ee7b3a7059736448345d2763e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ddf97c83_c3dfeac9",
@@ -102,6 +120,30 @@
       "writtenOn": "2025-07-31T12:27:26Z",
       "side": 1,
       "message": "Do we need to reuse the `loop_var` to count the inner iterations? If we would introduce a separate variable we wouldn\u0027t need the additional `loop_var` argument in the macro I think and the arguments would match the `for` loop more closely.",
+      "range": {
+        "startLine": 442,
+        "startChar": 10,
+        "endLine": 442,
+        "endChar": 42
+      },
+      "revId": "f6090808924deb1ee7b3a7059736448345d2763e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5dc0f8ac_bc62f3a4",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 442,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-07-31T12:31:49Z",
+      "side": 1,
+      "message": "\"need\" is relative -- I\u0027m preserving the old behaviour as a status quo bias, but it\u0027s possible that avoiding the second variable here is unfounded as a performance reason.",
+      "parentUuid": "ddf97c83_c3dfeac9",
       "range": {
         "startLine": 442,
         "startChar": 10,
