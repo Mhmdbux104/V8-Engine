@@ -50,6 +50,24 @@
       "message": "There is a nice comment below, explaining why we just define an empty safepoint here. We could copy this here, or add a little helper function with a descriptive name, like `RecordSafepointForNonReturningCall()` or something like that.",
       "revId": "6779f18f29d75695cead6676e486fb50c35338f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be632e5e_d0a8ffee",
+        "filename": "src/compiler/backend/arm/code-generator-arm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3905,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2025-07-31T14:05:56Z",
+      "side": 1,
+      "message": "I added a comment. I had to be a bit more precise than the comment below because this call *can* return if it successfully grows the stack. But in this case it should not trigger any GC, so it should still be ok to have an empty safepoint.",
+      "parentUuid": "8856f036_151eff70",
+      "revId": "6779f18f29d75695cead6676e486fb50c35338f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
