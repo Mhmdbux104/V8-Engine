@@ -911,12 +911,10 @@ void MacroAssembler::LoadEntrypointFromJSDispatchTable(
                             JSDispatchEntry::kEntrypointOffset));
 }
 
-void MacroAssembler::LoadEntrypointFromJSDispatchTable(
+void MacroAssembler::LoadStaticEntrypointFromThisIsolateGroupsJSDispatchTable(
     Register destination, JSDispatchHandle dispatch_handle) {
   DCHECK(!AreAliased(destination, kScratchRegister));
-  CHECK(root_array_available());
-  movq(kScratchRegister,
-       ExternalReferenceAsOperand(IsolateFieldId::kJSDispatchTable));
+  Move(kScratchRegister, ExternalReference::js_dispatch_table_address());
   // WARNING: This offset calculation is only safe if we have already stored a
   // RelocInfo for the dispatch handle, e.g. in CallJSDispatchEntry, (thus
   // keeping the dispatch entry alive) _and_ because the entrypoints are not
@@ -3600,8 +3598,8 @@ void MacroAssembler::CallJSFunction(Register function_object,
 }
 
 #if V8_ENABLE_LEAPTIERING
-void MacroAssembler::CallJSDispatchEntry(JSDispatchHandle dispatch_handle,
-                                         uint16_t argument_count) {
+void MacroAssembler::CallStaticJSDispatchEntryFromThisIsolateGroup(
+    JSDispatchHandle dispatch_handle, uint16_t argument_count) {
   static_assert(kJavaScriptCallCodeStartRegister == rcx, "ABI mismatch");
   static_assert(kJavaScriptCallDispatchHandleRegister == r15, "ABI mismatch");
   movl(kJavaScriptCallDispatchHandleRegister,
@@ -3613,7 +3611,8 @@ void MacroAssembler::CallJSDispatchEntry(JSDispatchHandle dispatch_handle,
   // invalidated by a compaction).
   // TODO(leszeks): Make this less of a footgun.
   static_assert(!JSDispatchTable::kSupportsCompaction);
-  LoadEntrypointFromJSDispatchTable(rcx, dispatch_handle);
+  LoadStaticEntrypointFromThisIsolateGroupsJSDispatchTable(rcx,
+                                                           dispatch_handle);
   CHECK_EQ(argument_count,
            IsolateGroup::current()->js_dispatch_table()->GetParameterCount(
                dispatch_handle));

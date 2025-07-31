@@ -2628,8 +2628,8 @@ void MacroAssembler::CallJSFunction(Register function_object,
 }
 
 #if V8_ENABLE_LEAPTIERING
-void MacroAssembler::CallJSDispatchEntry(JSDispatchHandle dispatch_handle,
-                                         uint16_t argument_count) {
+void MacroAssembler::CallStaticJSDispatchEntryFromThisIsolateGroup(
+    JSDispatchHandle dispatch_handle, uint16_t argument_count) {
   Register code = kJavaScriptCallCodeStartRegister;
   Register scratch = x21;
   Mov(kJavaScriptCallDispatchHandleRegister.W(),
@@ -2641,7 +2641,8 @@ void MacroAssembler::CallJSDispatchEntry(JSDispatchHandle dispatch_handle,
   // invalidated by a compaction).
   // TODO(leszeks): Make this less of a footgun.
   static_assert(!JSDispatchTable::kSupportsCompaction);
-  LoadEntrypointFromJSDispatchTable(code, dispatch_handle, scratch);
+  LoadStaticEntrypointFromThisIsolateGroupsJSDispatchTable(
+      code, dispatch_handle, scratch);
   CHECK_EQ(argument_count,
            IsolateGroup::current()->js_dispatch_table()->GetParameterCount(
                dispatch_handle));
@@ -4190,7 +4191,7 @@ void MacroAssembler::LoadEntrypointFromJSDispatchTable(Register destination,
   Ldr(destination, MemOperand(scratch, JSDispatchEntry::kEntrypointOffset));
 }
 
-void MacroAssembler::LoadEntrypointFromJSDispatchTable(
+void MacroAssembler::LoadStaticEntrypointFromThisIsolateGroupsJSDispatchTable(
     Register destination, JSDispatchHandle dispatch_handle, Register scratch) {
   DCHECK(!AreAliased(destination, scratch));
   ASM_CODE_COMMENT(this);

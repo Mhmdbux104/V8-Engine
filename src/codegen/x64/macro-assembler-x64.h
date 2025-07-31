@@ -549,8 +549,8 @@ class V8_EXPORT_PRIVATE MacroAssembler
   void JumpJSFunction(Register function_object,
                       JumpMode jump_mode = JumpMode::kJump);
 #ifdef V8_ENABLE_LEAPTIERING
-  void CallJSDispatchEntry(JSDispatchHandle dispatch_handle,
-                           uint16_t argument_count);
+  void CallStaticJSDispatchEntryFromThisIsolateGroup(
+      JSDispatchHandle dispatch_handle, uint16_t argument_count);
 #endif
 #ifdef V8_ENABLE_WEBASSEMBLY
   void CallWasmCodePointer(Register target, uint64_t signature_hash,
@@ -895,12 +895,14 @@ class V8_EXPORT_PRIVATE MacroAssembler
 #ifdef V8_ENABLE_LEAPTIERING
   void LoadEntrypointFromJSDispatchTable(Register destination,
                                          Register dispatch_handle);
-  void LoadEntrypointFromJSDispatchTable(Register destination,
-                                         JSDispatchHandle dispatch_handle);
   void LoadParameterCountFromJSDispatchTable(Register destination,
                                              Register dispatch_handle);
   void LoadEntrypointAndParameterCountFromJSDispatchTable(
       Register entrypoint, Register parameter_count, Register dispatch_handle);
+  // The following is only valid in context dependent code since there can be
+  // multiple dispatch tables with isolate groups.
+  void LoadStaticEntrypointFromThisIsolateGroupsJSDispatchTable(
+      Register destination, JSDispatchHandle dispatch_handle);
 #endif  // V8_ENABLE_LEAPTIERING
 
   void LoadProtectedPointerField(Register destination, Operand field_operand);
