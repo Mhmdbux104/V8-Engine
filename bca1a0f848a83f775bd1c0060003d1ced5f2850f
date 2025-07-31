@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "daf5a437_ee47a75a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2025-07-31T13:39:03Z",
+      "side": 1,
+      "message": "PTAL, my AI CL to duplicate EPT entries.",
+      "revId": "bca1a0f848a83f775bd1c0060003d1ced5f2850f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
