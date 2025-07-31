@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a608c45_b40a9212",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 558,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-07-31T07:03:28Z",
+      "side": 1,
+      "message": "I think this future_bind_offset_ is a bit confusing... and definitely  either deserves a change on the API or at least a good comment...\n\nMaybe we can have a static function instead as constructor?\nlike `LabelForImplicitInterpreterFrameStateChange()` (or similar)?\n\nYet another idea: they seem to work so differently, that I wonder if we should not have a different type altogether. Maybe a `IFSTrackingLabel`? So we can reimplement the `Bind(IFSTrackingLabel)` and `MergeIntoLabel(IFTrackingLabel, BasicBlock*)` separately?",
+      "range": {
+        "startLine": 558,
+        "startChar": 0,
+        "endLine": 558,
+        "endChar": 50
+      },
+      "revId": "380192174bec669e4613b9849c6d951baa1b4b33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31b7a14d_9d0572c7",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 583,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-07-31T07:03:28Z",
+      "side": 1,
+      "message": "I guess we need to mention something about tracking the registers value from the parent frame?",
+      "range": {
+        "startLine": 582,
+        "startChar": 0,
+        "endLine": 583,
+        "endChar": 76
+      },
+      "revId": "380192174bec669e4613b9849c6d951baa1b4b33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20f8c01d_2c1dd421",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 583,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-07-31T07:03:28Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by Spellchecker: \"intepreter\" is a possible misspelling of \"interpreter\".\n\nTo bypass Spellchecker...\n\n\"intepreter\" is a possible misspelling of \"interpreter\".\n\nTo bypass Spellchecker, add a footer with DISABLE_SPELLCHECKER",
+      "range": {
+        "startLine": 583,
+        "startChar": 5,
+        "endLine": 583,
+        "endChar": 15
+      },
+      "revId": "380192174bec669e4613b9849c6d951baa1b4b33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4453e94_50282977",
+        "filename": "src/maglev/maglev-graph-builder.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-07-31T07:03:28Z",
+      "side": 1,
+      "message": "`parent_compilation_unit`?\nI am not fan of real/pseudo..",
+      "range": {
+        "startLine": 364,
+        "startChar": 27,
+        "endLine": 364,
+        "endChar": 48
+      },
+      "revId": "380192174bec669e4613b9849c6d951baa1b4b33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a633666c_4446bda9",
+        "filename": "src/maglev/maglev-graph-builder.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-07-31T07:03:28Z",
+      "side": 1,
+      "message": "subgrap_compilation_unit_?",
+      "range": {
+        "startLine": 369,
+        "startChar": 27,
+        "endLine": 369,
+        "endChar": 51
+      },
+      "revId": "380192174bec669e4613b9849c6d951baa1b4b33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
