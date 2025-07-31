@@ -92,12 +92,16 @@ class Driver(object):
       skip_if_missing: Keeps silent about missing files when set. Otherwise logs
           error.
     """
+    print(
+        "push_file; host_dir={}, file_name={}, target_rel={}, skip_if_missing={}"
+        .format(host_dir, file_name, target_rel, skip_if_missing))
     # TODO(sergiyb): Implement this method using self.device.PushChangedFiles to
     # avoid accessing low-level self.device.adb.
     file_on_host = os.path.join(host_dir, file_name)
 
     # Only push files not yet pushed in one execution.
     if file_on_host in self.pushed:
+      print("-> already pushed")
       return
 
     file_on_device_tmp = os.path.join(DEVICE_DIR, '_tmp_', file_name)
@@ -106,6 +110,7 @@ class Driver(object):
 
     # Only attempt to push files that exist.
     if not os.path.exists(file_on_host):
+      print("-> file does not exist: {}".format(file_on_host))
       if not skip_if_missing:
         logging.critical('Missing file on host: %s' % file_on_host)
       return
@@ -137,6 +142,8 @@ class Driver(object):
           devices' base dir for testing).
       binary: Name of the binary to push.
     """
+    print("push_executable; shell_dir={}, target_dir={}, binary={}".format(
+        shell_dir, target_dir, binary))
     self.push_file(shell_dir, binary, target_dir)
 
     # Push external startup data. Backwards compatible for revisions where
