@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7fa4f6a5_66a96415",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2025-07-31T14:52:07Z",
+      "side": 1,
+      "message": "I see that you have already uploaded a new patch set so I\u0027ll go ahead and close the previous comments.\nOne more nit, and adding a second reviewer so that this can be submitted.",
+      "revId": "fd1fc4d46554c21b994208b01d4b1d82134a30d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0b556e1_90cc811d",
+        "filename": "AUTHORS",
+        "patchSetId": 3
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2025-07-31T14:52:07Z",
+      "side": 1,
+      "message": "nit: these two lines should be swapped to keep this in lexicographical order.",
+      "range": {
+        "startLine": 151,
+        "startChar": 0,
+        "endLine": 153,
+        "endChar": 0
+      },
+      "revId": "fd1fc4d46554c21b994208b01d4b1d82134a30d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
