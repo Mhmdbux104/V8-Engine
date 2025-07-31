@@ -75,7 +75,13 @@ vars = {
   'build_with_chromium': False,
 
   # GN CIPD package version.
+<<<<<<< PATCH SET (9603674e4937740928ab1e952c2bf1aa9dbcb107 Set up operations for ContNew, WasmSuspend, WasmResume.)
+  'gn_version': 'git_revision:c9ed4b171ce3f2a1fe4bdd7cd0eb95607cbdb708',
+||||||| BASE      (fac1db5a3b68f6fee8159d6354c6f96945dd1aa0 [turbolev] Disable inline API calls)
+  'gn_version': 'git_revision:4cfb717bbd5ecfcf63af3cb4487da5ea4777ef67',
+=======
   'gn_version': 'git_revision:3a4f5cea73eca32e9586e8145f97b04cbd4a1aee',
+>>>>>>> BASE      (2525a7c3f6435f5dc4a3bd131cdc6c5923ed1a59 PPC/s390: [wasm][growable-stacks] Record missing safepoint e)
 
   # ninja CIPD package version
   # https://chrome-infra-packages.appspot.com/p/infra/3pp/tools/ninja
@@ -92,7 +98,13 @@ vars = {
   # Three lines of non-changing comments so that
   # the commit queue can handle CLs rolling partition_alloc_version
   # and whatever else without interference from each other.
+<<<<<<< PATCH SET (9603674e4937740928ab1e952c2bf1aa9dbcb107 Set up operations for ContNew, WasmSuspend, WasmResume.)
+  'partition_alloc_version': 'aee60823002b0e80d96e76e56951446ce0eb58b2',
+||||||| BASE      (fac1db5a3b68f6fee8159d6354c6f96945dd1aa0 [turbolev] Disable inline API calls)
+  'partition_alloc_version': '828b52630e80e619f057deba245c83644a4066c6',
+=======
   'partition_alloc_version': 'f5c8626fa2949908146d00fdc3a182b16e5c32b5',
+>>>>>>> BASE      (2525a7c3f6435f5dc4a3bd131cdc6c5923ed1a59 PPC/s390: [wasm][growable-stacks] Record missing safepoint e)
 
   # Three lines of non-changing comments so that
   # the commit queue can handle CLs rolling android_sdk_build-tools_version
@@ -130,9 +142,21 @@ vars = {
 
 deps = {
   'build':
+<<<<<<< PATCH SET (9603674e4937740928ab1e952c2bf1aa9dbcb107 Set up operations for ContNew, WasmSuspend, WasmResume.)
+    Var('chromium_url') + '/chromium/src/build.git' + '@' + '3ef8a8b9b2d9ae1d46ecd1d077beb614936edc61',
+||||||| BASE      (fac1db5a3b68f6fee8159d6354c6f96945dd1aa0 [turbolev] Disable inline API calls)
+    Var('chromium_url') + '/chromium/src/build.git' + '@' + '8fb290429be6fb3fcdbde2af922df764bb3cfc3b',
+=======
     Var('chromium_url') + '/chromium/src/build.git' + '@' + '38265dc9620be22c42da758e534deca1a8af1fbd',
+>>>>>>> BASE      (2525a7c3f6435f5dc4a3bd131cdc6c5923ed1a59 PPC/s390: [wasm][growable-stacks] Record missing safepoint e)
   'buildtools':
+<<<<<<< PATCH SET (9603674e4937740928ab1e952c2bf1aa9dbcb107 Set up operations for ContNew, WasmSuspend, WasmResume.)
+    Var('chromium_url') + '/chromium/src/buildtools.git' + '@' + 'b535aa903bf6e5a7726695179d4a2141d2383027',
+||||||| BASE      (fac1db5a3b68f6fee8159d6354c6f96945dd1aa0 [turbolev] Disable inline API calls)
+    Var('chromium_url') + '/chromium/src/buildtools.git' + '@' + '9c179c04d33f8a6efd026d25e2253f7cc40567cf',
+=======
     Var('chromium_url') + '/chromium/src/buildtools.git' + '@' + '05da82cda10201561dfb10b2cd400a7292dc46bf',
+>>>>>>> BASE      (2525a7c3f6435f5dc4a3bd131cdc6c5923ed1a59 PPC/s390: [wasm][growable-stacks] Record missing safepoint e)
   'buildtools/linux64': {
     'packages': [
       {
@@ -232,7 +256,13 @@ deps = {
     'dep_type': 'cipd',
   },
   'third_party/catapult': {
+<<<<<<< PATCH SET (9603674e4937740928ab1e952c2bf1aa9dbcb107 Set up operations for ContNew, WasmSuspend, WasmResume.)
+    'url': Var('chromium_url') + '/catapult.git' + '@' + 'daf42e3671a72fa6ea1ba1ef380b8fb40d7d0fe2',
+||||||| BASE      (fac1db5a3b68f6fee8159d6354c6f96945dd1aa0 [turbolev] Disable inline API calls)
+    'url': Var('chromium_url') + '/catapult.git' + '@' + '1addc95539476f179b854ae82c1ae6aa7bdffcbc',
+=======
     'url': Var('chromium_url') + '/catapult.git' + '@' + '4e4076a0d7a836b779a094989e911a65b2a3c1ee',
+>>>>>>> BASE      (2525a7c3f6435f5dc4a3bd131cdc6c5923ed1a59 PPC/s390: [wasm][growable-stacks] Record missing safepoint e)
     'condition': 'checkout_android',
   },
   'third_party/clang-format/script':
@@ -548,7 +578,13 @@ deps = {
   'third_party/zlib':
     Var('chromium_url') + '/chromium/src/third_party/zlib.git'+ '@' + '363a126ed293970f3df97ee5f760cba29a29e193',
   'tools/clang':
+<<<<<<< PATCH SET (9603674e4937740928ab1e952c2bf1aa9dbcb107 Set up operations for ContNew, WasmSuspend, WasmResume.)
+    Var('chromium_url') + '/chromium/src/tools/clang.git' + '@' + '969d8a9f1717fd295a6b9e0101ede0570eba3810',
+||||||| BASE      (fac1db5a3b68f6fee8159d6354c6f96945dd1aa0 [turbolev] Disable inline API calls)
+    Var('chromium_url') + '/chromium/src/tools/clang.git' + '@' + 'c5dc33144006a2218ee1952e6caf5ca282252d22',
+=======
     Var('chromium_url') + '/chromium/src/tools/clang.git' + '@' + '094a12c2b1338e4af17d3ebfae8c7206228a3630',
+>>>>>>> BASE      (2525a7c3f6435f5dc4a3bd131cdc6c5923ed1a59 PPC/s390: [wasm][growable-stacks] Record missing safepoint e)
   'tools/protoc_wrapper':
     Var('chromium_url') + '/chromium/src/tools/protoc_wrapper.git' + '@' + '3438d4183bfc7c0d6850e8b970204cc8189f0323',
   'third_party/abseil-cpp': {
