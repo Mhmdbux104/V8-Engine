@@ -16,6 +16,24 @@
       "message": "Nico, PTAL as macro magician.\n\nClemens, Jakob, FYI since we talked about this -- this goes in the opposite direction we wanted when it comes to the complexity of the macro definition, but removing the footguns is IMO worth it. We can still simplify in the future.",
       "revId": "f6090808924deb1ee7b3a7059736448345d2763e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd44c281_d929ce5b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-07-31T11:47:10Z",
+      "side": 1,
+      "message": "Yeah, I still think this goes in the wrong direction. I\u0027m strongly in favor of simplifying this (https://crrev.com/c/6780626 in case other reviewers haven\u0027t seen it yet) instead of making this all more complex. I am not convinced that we need this last bit of performance, and if we need it at very specific call sites we can *still* introduce two nested loops there and only reset the HandleScope in the outer loop. And it will be much easier to see what actually happens compared to this macro.",
+      "parentUuid": "61a09355_97213308",
+      "revId": "f6090808924deb1ee7b3a7059736448345d2763e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
