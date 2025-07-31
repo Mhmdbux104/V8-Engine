@@ -34,6 +34,24 @@
       "parentUuid": "ed315726_df7687b7",
       "revId": "57b99575cb34b84e2aeccaf350c40e87beb11a7b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ddf989b0_9334e8fe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-07-31T11:38:09Z",
+      "side": 1,
+      "message": "yeah I also saw that bots were red.",
+      "parentUuid": "a264fe46_bcd1c4bb",
+      "revId": "57b99575cb34b84e2aeccaf350c40e87beb11a7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
