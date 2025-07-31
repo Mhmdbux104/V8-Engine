@@ -16,6 +16,57 @@
       "message": "PTAL again.\nI changed quite a bit. To give you an overview, this is what changed per Patchset:\nPS2: Rename Basic Bytecodes to match the MacroAssembler function name.\nPS3: Fix PS2\nPS4: Address most of the comments (except regarding CalculatePackedOffsets, which is redesigned in PS5 and the metadata table suggestion).\nPS5: Biggest real change: Added an explicit padding OperandType for layout backwards compatibility and streamlined offset calculation.\nPS6: Use tables for Name/Size",
       "revId": "813b7e50264ae8facd8d5b764f3418b015ea5f35",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebff1446_4b888a23",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-07-31T06:57:08Z",
+      "side": 1,
+      "message": "Super nice, lgtm with minor comments.",
+      "revId": "813b7e50264ae8facd8d5b764f3418b015ea5f35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf53aefd_514b2a57",
+        "filename": "src/regexp/regexp-bytecodes-inl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-07-31T06:57:08Z",
+      "side": 1,
+      "message": "suggestion: `using OperandTraits...\u0027 in this class?",
+      "revId": "813b7e50264ae8facd8d5b764f3418b015ea5f35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84939b1c_dd8ecde4",
+        "filename": "src/regexp/regexp-bytecodes-inl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-07-31T06:57:08Z",
+      "side": 1,
+      "message": "Suggestion: just `pc + 0`?",
+      "revId": "813b7e50264ae8facd8d5b764f3418b015ea5f35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

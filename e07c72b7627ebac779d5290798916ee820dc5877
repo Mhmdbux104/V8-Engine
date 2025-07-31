@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "520d0dbb_17667645",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-07-31T06:57:08Z",
+      "side": 1,
+      "message": "Sure but I meant it doesn\u0027t introduce new bytecode values, instead new bytecode datastructures.",
+      "parentUuid": "ffeb3e86_a43d4540",
+      "range": {
+        "startLine": 17,
+        "startChar": 28,
+        "endLine": 17,
+        "endChar": 41
+      },
+      "revId": "e07c72b7627ebac779d5290798916ee820dc5877",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "26a7fcfc_65359ed1",
@@ -100,6 +124,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "450ced91_6fe46fdd",
+        "filename": "src/regexp/regexp-bytecodes-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-07-31T06:57:08Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "331bc84d_ae05124d",
+      "revId": "e07c72b7627ebac779d5290798916ee820dc5877",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5e42cf32_cc0179e5",
@@ -131,6 +173,24 @@
       "side": 1,
       "message": "I have redesigned this completely.\nI introduced an explicit (temporary) padding `OperandType`. This makes the offset computation vastly simpler and also easier to understand the current layout diffs.",
       "parentUuid": "5e42cf32_cc0179e5",
+      "revId": "e07c72b7627ebac779d5290798916ee820dc5877",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f97fd53_9120f3b5",
+        "filename": "src/regexp/regexp-bytecodes-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-07-31T06:57:08Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "61141863_27335638",
       "revId": "e07c72b7627ebac779d5290798916ee820dc5877",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -334,6 +394,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b52f1ee_b19bdc9a",
+        "filename": "src/regexp/regexp-bytecodes-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-07-31T06:57:08Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "2546fba7_489566fe",
+      "revId": "e07c72b7627ebac779d5290798916ee820dc5877",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bf60e079_220232d6",
@@ -365,6 +443,24 @@
       "side": 1,
       "message": "It doesn\u0027t really contain anything that\u0027s specific to a bytecode, but just a list of operand types. A more precise name would be `RegExpBytecodeOperandsTraits` (operand plural).\nThe distinction is: `RegExpOperandTypeTraits` is about types of operands, whereas this is for a list of operands.",
       "parentUuid": "bf60e079_220232d6",
+      "revId": "e07c72b7627ebac779d5290798916ee820dc5877",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e9089f1_2c0fc21d",
+        "filename": "src/regexp/regexp-bytecodes-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-07-31T06:57:08Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "094b04c4_064c2d9a",
       "revId": "e07c72b7627ebac779d5290798916ee820dc5877",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -509,6 +605,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5100cb0c_fc81e1af",
+        "filename": "src/regexp/regexp-bytecodes-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-07-31T06:57:08Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "6aeac2ac_464d9670",
+      "revId": "e07c72b7627ebac779d5290798916ee820dc5877",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1aba5122_dcd667fd",
@@ -614,6 +728,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9dc3973e_2d98caea",
+        "filename": "src/regexp/regexp-bytecodes.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-07-31T06:57:08Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "0a5fda5a_1a167fed",
+      "revId": "e07c72b7627ebac779d5290798916ee820dc5877",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "59fad42e_53a19b43",
@@ -645,6 +777,24 @@
       "side": 1,
       "message": "Sounds good, but I think we should move everything RegExp related into `v8::internal::regexp` then. Would like to do this in a separate CL as a follow-up.",
       "parentUuid": "59fad42e_53a19b43",
+      "revId": "e07c72b7627ebac779d5290798916ee820dc5877",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df471a7b_ae808683",
+        "filename": "src/regexp/regexp-bytecodes.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-07-31T06:57:08Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "35990456_362f0274",
       "revId": "e07c72b7627ebac779d5290798916ee820dc5877",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -686,6 +836,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "41875e0c_70220c95",
+        "filename": "src/regexp/regexp-bytecodes.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-07-31T06:57:08Z",
+      "side": 1,
+      "message": "Yeah.. I think these somewhat generic names in a header are fine here since other src dirs are not allowed to include this file anyway. ..or is it somehow transitively included in regexp.h?\n\nAnyways, followup sg.",
+      "parentUuid": "9146b464_35e00f78",
+      "revId": "e07c72b7627ebac779d5290798916ee820dc5877",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "64069a17_c2468c37",
         "filename": "src/regexp/regexp-bytecodes.h",
         "patchSetId": 1
@@ -715,6 +883,24 @@
       "side": 1,
       "message": "No. Both ignition bytecodes and regexp bytecodes list definition are global (not undefed), so this would clash with ignitions bytecode list.",
       "parentUuid": "64069a17_c2468c37",
+      "revId": "e07c72b7627ebac779d5290798916ee820dc5877",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a00cef7a_34844305",
+        "filename": "src/regexp/regexp-bytecodes.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-07-31T06:57:08Z",
+      "side": 1,
+      "message": "As above, I we should be able to assume that no file sees both interpreter and regexp-interpreter headers. But whatever name you pick sgtm.",
+      "parentUuid": "fb4c6f0e_91b202c4",
       "revId": "e07c72b7627ebac779d5290798916ee820dc5877",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
