@@ -346,6 +346,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7854b025_5d542436",
+        "filename": "test/mjsunit/wasm/compilation-hints/compilation-priority.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2025-07-31T08:26:46Z",
+      "side": 1,
+      "message": "Just to add my own nit: the correct capitalization is Turbofan because that is one word in English, so there should be no camel case: see https://en.wikipedia.org/wiki/Turbofan",
+      "parentUuid": "e2240d46_4fe55858",
+      "range": {
+        "startLine": 30,
+        "startChar": 46,
+        "endLine": 30,
+        "endChar": 53
+      },
+      "revId": "83732e35a98812cce0c608eba57aba3fc1ad1796",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8158b489_af48b583",
