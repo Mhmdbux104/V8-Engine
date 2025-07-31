@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "99167cad_804bd6f0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-07-31T13:04:29Z",
+      "side": 1,
+      "message": "Is there a design doc for this new API?",
+      "revId": "42ba3fe25d5bf4c4640161bb8569af8902cfacac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "373f7f6c_4c1087b2",
