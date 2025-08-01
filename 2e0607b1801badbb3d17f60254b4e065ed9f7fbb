@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1068c5b_ab54c57e",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-08-01T08:42:27Z",
+      "side": 1,
+      "message": "Even though this is the last `case`, we should add a `break` statement.",
+      "revId": "2e0607b1801badbb3d17f60254b4e065ed9f7fbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
