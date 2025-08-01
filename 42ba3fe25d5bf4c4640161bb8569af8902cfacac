@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d487c1bd_e017d338",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2025-08-01T14:52:28Z",
+      "side": 1,
+      "message": "Joyee has discussed this with the Devtools team and presumably whoever was TL at the time, maybe with feedback from some other members of the team as well -- but I haven\u0027t written a formal design document yet. I\u0027ll put something together.",
+      "parentUuid": "99167cad_804bd6f0",
+      "revId": "42ba3fe25d5bf4c4640161bb8569af8902cfacac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "373f7f6c_4c1087b2",
