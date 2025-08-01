@@ -1031,7 +1031,7 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
             __ output_graph().Replace<compiler::turboshaft::PhiOp>(
                 replaced,
                 base::VectorOf(
-                    {pending_phi.first(), (*block->br_merge())[i].op}),
+                    {pending_phi.first(), (*block -> br_merge())[i].op}),
                 pending_phi.rep);
           }
         }
@@ -2246,8 +2246,7 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
         __ LoadRootRegister(), LoadOp::Kind::RawAligned(),
         MemoryRepresentation::UintPtr(), IsolateData::exception_offset());
 
-    IF_NOT (LIKELY(
-                __ TaggedEqual(exception, LOAD_ROOT(TheHoleValue)))) {
+    IF_NOT (LIKELY(__ TaggedEqual(exception, LOAD_ROOT(TheHoleValue)))) {
       CallBuiltinThroughJumptable<
           BuiltinCallDescriptor::WasmPropagateException>(
           decoder, {}, CheckForException::kCatchInThisFrame);
@@ -2881,7 +2880,7 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
           if (use_deopt_slowpath && is_last_feedback_case) {
             DeoptIfNot(decoder, __ Word32Equal(target, inlined_target),
                        frame_state);
-            } else {
+          } else {
             TSBlock* inline_block = __ NewBlock();
             BranchHint hint =
                 is_last_feedback_case ? BranchHint::kTrue : BranchHint::kNone;
@@ -2943,7 +2942,7 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
 
         return;
       }  // should_inline
-    }    // v8_flags.wasm_inlining_call_indirect
+    }  // v8_flags.wasm_inlining_call_indirect
 
     // Didn't inline.
     V<WordPtr> index_wordptr = TableAddressToUintPtrOrOOBTrap(
@@ -3054,7 +3053,7 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
 
         __ Bind(no_inline_block);
       }  // should_inline
-    }    // v8_flags.wasm_inlining_call_indirect
+    }  // v8_flags.wasm_inlining_call_indirect
 
     // Didn't inline.
     V<WordPtr> index_wordptr = TableAddressToUintPtrOrOOBTrap(
@@ -3485,7 +3484,7 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
         V<compiler::turboshaft::Simd128>::Cast(args[1].op),     \
         compiler::turboshaft::Simd128TernaryOp::Kind::k##kind); \
     break;
-      FOREACH_SIMD_128_TERNARY_MASK_OPCODE(HANDLE_TERNARY_MASK_OPCODE)
+        FOREACH_SIMD_128_TERNARY_MASK_OPCODE(HANDLE_TERNARY_MASK_OPCODE)
 #undef HANDLE_TERNARY_MASK_OPCODE
 
 #define HANDLE_TERNARY_OTHER_OPCODE(kind)                       \
@@ -3496,7 +3495,7 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
         V<compiler::turboshaft::Simd128>::Cast(args[2].op),     \
         compiler::turboshaft::Simd128TernaryOp::Kind::k##kind); \
     break;
-      FOREACH_SIMD_128_TERNARY_OTHER_OPCODE(HANDLE_TERNARY_OTHER_OPCODE)
+        FOREACH_SIMD_128_TERNARY_OTHER_OPCODE(HANDLE_TERNARY_OTHER_OPCODE)
 #undef HANDLE_TERNARY_OTHER_OPCODE
 
 #define HANDLE_F16X8_TERN_OPCODE(kind, extern_ref)                          \
@@ -3977,7 +3976,9 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
 
   void ContNew(FullDecoder* decoder, const ContIndexImmediate& imm,
                const Value& func_ref, Value* result) {
-    UNIMPLEMENTED();
+    V<CallTarget> cont_fun = V<CallTarget>::Cast(func_ref.op);
+    const ContType* cont_type = imm.cont_type;
+    result->op = __ WasmContNew(cont_fun, cont_type);
   }
 
   void ContBind(FullDecoder* decoder, const ContIndexImmediate& orig_imm,
@@ -3989,7 +3990,11 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
   void Resume(FullDecoder* decoder, const ContIndexImmediate& imm,
               base::Vector<HandlerCase> handlers, const Value& cont_ref,
               const Value args[], Value returns[]) {
-    UNIMPLEMENTED();
+    V<WasmContinuationObject> cont =
+        V<WasmContinuationObject>::Cast(cont_ref.op);
+    // TODO(fgm): may not need imm
+    // TODO(fgm): implement args & returns
+    __ WasmResume(cont);
   }
 
   void ResumeThrow(FullDecoder* decoder,
@@ -4007,8 +4012,14 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
   }
 
   void Suspend(FullDecoder* decoder, const TagIndexImmediate& imm,
-               const Value args[], const Value returns[]) {
-    UNIMPLEMENTED();
+               const Value args[], Value returns[]) {
+    V<FixedArray> instance_tags =
+        LOAD_IMMUTABLE_INSTANCE_FIELD(trusted_instance_data(false), TagsTable,
+                                      MemoryRepresentation::TaggedPointer());
+    auto tag = V<WasmTagObject>::Cast(
+        __ LoadFixedArrayElement(instance_tags, imm.index));
+
+    returns[0].op = __ WasmSuspend(tag);
   }
 
   void AtomicNotify(FullDecoder* decoder, const MemoryAccessImmediate& imm,
@@ -6218,7 +6229,7 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
    public:
     // Ctor for regular blocks.
     V8_INLINE BlockPhis(FullDecoder* decoder, Merge<Value>* merge)
-        : incoming_exceptions_(decoder -> zone()) {
+        : incoming_exceptions_(decoder->zone()) {
       // Allocate space and initialize the types of all phis.
       uint32_t num_locals = decoder->num_locals();
       uint32_t merge_arity = merge != nullptr ? merge->arity : 0;

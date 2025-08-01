@@ -143,6 +143,22 @@ class TestingModuleBuilder {
     return ModuleTypeIndex{static_cast<uint32_t>(size - 1)};
   }
 
+  ModuleTypeIndex AddCont(const FunctionSig* sig) {
+    const bool is_final = true;
+    const bool is_shared = false;
+    ModuleTypeIndex funIndex = AddSignature(sig);
+    test_module_->AddContTypeForTesting(
+        test_module_->signature_zone.New<ContType>(funIndex), kNoSuperType,
+        is_final, is_shared);
+    GetTypeCanonicalizer()->AddRecursiveSingletonGroup(test_module_.get());
+    size_t size = test_module_->types.size();
+    // The {ModuleTypeIndex} can handle more, but users of this class
+    // often assume that each generated index fits into a byte, so
+    // ensure that here.
+    CHECK_GT(127, size);
+    return ModuleTypeIndex{static_cast<uint32_t>(size - 1)};
+  }
+
   uint32_t mem_size() const {
     CHECK_EQ(1, test_module_->memories.size());
     return mem0_size_;

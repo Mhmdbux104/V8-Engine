@@ -5073,6 +5073,19 @@ class TurboshaftAssemblerOpInterface
     return ReduceIfReachableWasmRefFunc(wasm_instance, function_index);
   }
 
+  V<WasmContinuationObject> WasmContNew(V<CallTarget> func_ref,
+                                        const wasm::ContType* cont_type) {
+    return ReduceIfReachableWasmContNew(func_ref, cont_type);
+  }
+
+  V<Any> WasmSuspend(V<WasmTagObject> tag) {
+    return ReduceIfReachableWasmSuspend(tag);
+  }
+
+  V<Any> WasmResume(V<WasmContinuationObject> cont) {
+    return ReduceIfReachableWasmResume(cont);
+  }
+
   V<String> StringAsWtf16(V<String> string) {
     return ReduceIfReachableStringAsWtf16(string);
   }
