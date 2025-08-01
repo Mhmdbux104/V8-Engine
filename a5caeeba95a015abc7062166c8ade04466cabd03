@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8bae8401_e5148204",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2025-08-01T13:16:28Z",
+      "side": 1,
+      "message": "Still LGTM, but you have a merge conflict now (presumably because of my recent CL where I renamed the stack switching tests, sorry about that).",
+      "revId": "a5caeeba95a015abc7062166c8ade04466cabd03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
