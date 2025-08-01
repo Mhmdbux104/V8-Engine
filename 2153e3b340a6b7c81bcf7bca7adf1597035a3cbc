@@ -16,6 +16,23 @@
       "message": "Hey,\n\nI have proposition for change a little bit V8InspectorClient::consoleAPIMessage function.\n\nThis change will help with identifying frame from which console log was sned.",
       "revId": "2153e3b340a6b7c81bcf7bca7adf1597035a3cbc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb33806a_ccf99ca1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-08-01T16:26:40Z",
+      "side": 1,
+      "message": "I don\u0027t have a strong opinion on the API itself, but since this is a change of the public API, it would need to go through a deprecation process (with an intermediate consoleAPIMessage2 method or similar).",
+      "revId": "2153e3b340a6b7c81bcf7bca7adf1597035a3cbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
