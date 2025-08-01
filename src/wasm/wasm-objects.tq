@@ -88,11 +88,13 @@ extern class WasmInternalFunction extends ExposedTrustedObject {
   // For imported JS functions: the function index in the importing module;
   // {protected_implicit_arg} is a {WasmImportData} describing this module.
   // For WasmJSFunctions and WasmCapiFunctions: -1.
+  // TODO(clemensb): What is this still used for? Can we remove it?
   function_index: Smi;
   // The call target, stored as a WasmCodePointer in this trusted object.
   raw_call_target: WasmCodePointer;
   @if(WASM_CODE_POINTER_NEEDS_PADDING) optional_padding: uint32;
   @ifnot(WASM_CODE_POINTER_NEEDS_PADDING) optional_padding: void;
+  sig: RawFunctionSigPtr;
 }
 
 extern operator '.implicit_arg' macro LoadImplicitArgFromWasmInternalFunction(
@@ -133,7 +135,6 @@ extern class WasmExportedFunctionData extends WasmFunctionData {
   function_index: Smi;
   // Contains a Smi; boxed so that generated code can update the value.
   wrapper_budget: Cell;
-  canonical_type_index: Smi;
 
   // Experimental: set this to non-zero to let the JS-side receiver be passed
   // as Wasm-side first parameter.
@@ -144,8 +145,6 @@ extern class WasmExportedFunctionData extends WasmFunctionData {
   // present or neither.
   packed_args_size: Smi;
   c_wrapper_code: TrustedPointer<Code>;
-
-  sig: RawFunctionSigPtr;
 }
 
 extern operator '.instance_data' macro
@@ -153,16 +152,12 @@ extern operator '.instance_data' macro
         WasmExportedFunctionData): WasmTrustedInstanceData;
 
 extern class WasmJSFunctionData extends WasmFunctionData {
-  canonical_sig_index: Smi;
   protected_offheap_data:
       ProtectedPointer<TrustedManagedWasmJSFunctionOffheapData>;
 }
 
 extern class WasmCapiFunctionData extends WasmFunctionData {
-  // TODO(jkummerow): Move {canonical_sig_index} into {WasmFunctionData}.
-  canonical_sig_index: Smi;
   embedder_data: Foreign;  // Managed<wasm::FuncData>
-  sig: RawFunctionSigPtr;
 }
 
 extern class WasmResumeData extends HeapObject {
