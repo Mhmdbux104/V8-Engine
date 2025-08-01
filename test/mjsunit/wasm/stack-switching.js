@@ -31,6 +31,6 @@ builder.addFunction("main", kSig_i_i)
         kExprI32Const, kSuspended,
     ]).exportFunc();
 assertTrue(WebAssembly.validate(builder.toBuffer()));
-// let instance = builder.instantiate();
+let instance = builder.instantiate();
 // assertEquals(kReturned, instance.exports.main(0));
 // assertEquals(kSuspended, instance.exports.main(1));
