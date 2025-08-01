@@ -674,7 +674,8 @@ InstructionBlock::InstructionBlock(Zone* zone, RpoNumber rpo_number,
       deferred_(deferred),
       handler_(handler),
       table_switch_target_(false),
-      code_target_alignment_(false),
+      switch_target_alignment_(false),
+      branch_target_alignment_(false),
       loop_header_alignment_(false),
       needs_frame_(!v8_flags.turbo_elide_frames),
       must_construct_frame_(false),
@@ -939,7 +940,7 @@ void InstructionSequence::ComputeAssemblyOrder() {
     }
     if (block->loop_header().IsValid()) {
       if (block->IsTableSwitchTarget()) {
-        block->set_code_target_alignment(true);
+        block->set_switch_target_alignment(true);
       } else {
         // If this block has no fallthrough predecessors then it can only be
         // accessed via a jump.
@@ -949,7 +950,7 @@ void InstructionSequence::ComputeAssemblyOrder() {
                          [&ao_pred_block](RpoNumber pred) {
                            return pred == ao_pred_block;
                          })) {
-          block->set_code_target_alignment(true);
+          block->set_branch_target_alignment(true);
         }
       }
     }

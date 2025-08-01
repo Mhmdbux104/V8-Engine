@@ -1763,7 +1763,12 @@ class V8_EXPORT_PRIVATE InstructionBlock final
   }
   inline bool IsLoopHeader() const { return loop_end_.IsValid(); }
   inline bool IsTableSwitchTarget() const { return table_switch_target_; }
-  inline bool ShouldAlignCodeTarget() const { return code_target_alignment_; }
+  inline bool ShouldAlignSwitchTarget() const {
+    return switch_target_alignment_;
+  }
+  inline bool ShouldAlignBranchTarget() const {
+    return branch_target_alignment_;
+  }
   inline bool ShouldAlignLoopHeader() const { return loop_header_alignment_; }
   inline bool IsLoopHeaderInAssemblyOrder() const {
     return loop_header_alignment_;
@@ -1792,7 +1797,8 @@ class V8_EXPORT_PRIVATE InstructionBlock final
 
   void set_ao_number(RpoNumber ao_number) { ao_number_ = ao_number; }
 
-  void set_code_target_alignment(bool val) { code_target_alignment_ = val; }
+  void set_switch_target_alignment(bool val) { switch_target_alignment_ = val; }
+  void set_branch_target_alignment(bool val) { branch_target_alignment_ = val; }
   void set_loop_header_alignment(bool val) { loop_header_alignment_ = val; }
 
   void set_table_switch_target(bool val) { table_switch_target_ = val; }
@@ -1822,8 +1828,10 @@ class V8_EXPORT_PRIVATE InstructionBlock final
   bool handler_ : 1;         // Block is a handler entry point.
   bool table_switch_target_ : 1;  // Block is a table switch target, implying an
                                   //  indirect jump.
-  bool code_target_alignment_ : 1;  // insert code target alignment before this
-                                    // block
+  bool switch_target_alignment_ : 1;  // insert switch target alignment before
+                                      // this block
+  bool branch_target_alignment_ : 1;  // insert branch target alignment before
+                                      // this block
   bool loop_header_alignment_ : 1;  // insert loop header alignment before this
                                     // block
   bool needs_frame_ : 1;
