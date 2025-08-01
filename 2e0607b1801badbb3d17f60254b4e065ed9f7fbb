@@ -16,6 +16,24 @@
       "message": "Even though this is the last `case`, we should add a `break` statement.",
       "revId": "2e0607b1801badbb3d17f60254b4e065ed9f7fbb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "471a4704_557bf75a",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2025-08-01T08:54:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c1068c5b_ab54c57e",
+      "revId": "2e0607b1801badbb3d17f60254b4e065ed9f7fbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
