@@ -130,9 +130,9 @@ vars = {
 
 deps = {
   'build':
-    Var('chromium_url') + '/chromium/src/build.git' + '@' + '5aa72841882c9df27ba6fdfb92c4659e1c273396',
+    Var('chromium_url') + '/chromium/src/build.git' + '@' + '85917ab732be7431ac062366b39c302ad6cddee5',
   'buildtools':
-    Var('chromium_url') + '/chromium/src/buildtools.git' + '@' + '40f96b0b4abe41bacb0838d723afdad715f89a8e',
+    Var('chromium_url') + '/chromium/src/buildtools.git' + '@' + '8568004b4e759305f35b88819e04bda3750aa13e',
   'buildtools/linux64': {
     'packages': [
       {
@@ -308,7 +308,7 @@ deps = {
   'third_party/libunwind/src':
     Var('chromium_url') + '/external/github.com/llvm/llvm-project/libunwind.git' + '@' + '84c5262b57147e9934c0a8f2302d989b44ec7093',
   'third_party/llvm-libc/src':
-    Var('chromium_url') + '/external/github.com/llvm/llvm-project/libc.git' + '@' + '866857ce9ca0e6fc6b37fbd1725c3c70c98b0837',
+    Var('chromium_url') + '/external/github.com/llvm/llvm-project/libc.git' + '@' + 'cea0dc141166d386feed85d2fada56dbbf7ca858',
   'third_party/llvm-build/Release+Asserts': {
     'dep_type': 'gcs',
     'bucket': 'chromium-browser-clang',
