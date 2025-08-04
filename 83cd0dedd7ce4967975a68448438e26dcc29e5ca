@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1bd1555_09d189bd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-08-04T15:26:02Z",
+      "side": 1,
+      "message": "Is it useful to print the handle? I assume printing the raw pointer let you, relatively easily, find and the object. Is that still possible with the handle? Do we have a debug printer for the EPT as well so that you could find the relevant object?",
+      "range": {
+        "startLine": 7,
+        "startChar": 14,
+        "endLine": 7,
+        "endChar": 20
+      },
+      "revId": "83cd0dedd7ce4967975a68448438e26dcc29e5ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "bfe26abd_bd4d4189",
