@@ -15,6 +15,7 @@
 #include "src/handles/handles-inl.h"
 #include "src/objects/objects-inl.h"
 #include "src/objects/template-objects.h"
+#include "src/objects/type-hints.h"
 
 #if DEBUG && V8_ENABLE_WEBASSEMBLY
 #include "src/wasm/canonical-types.h"
@@ -272,6 +273,29 @@ FeedbackParameter const& FeedbackParameterOf(const Operator* op) {
          op->opcode() == IrOpcode::kJSDefineKeyedOwnPropertyInLiteral ||
          op->opcode() == IrOpcode::kJSStoreInArrayLiteral);
   return OpParameter<FeedbackParameter>(op);
+}
+
+bool operator==(EmbeddedHintParameter const& lhs,
+                EmbeddedHintParameter const& rhs) {
+  return lhs.hint() == rhs.hint();
+}
+
+bool operator!=(EmbeddedHintParameter const& lhs,
+                EmbeddedHintParameter const& rhs) {
+  return !(lhs == rhs);
+}
+
+size_t hash_value(EmbeddedHintParameter const& p) {
+  return static_cast<size_t>(p.hint());
+}
+
+std::ostream& operator<<(std::ostream& os, EmbeddedHintParameter const& p) {
+  return os << p.hint();
+}
+
+EmbeddedHintParameter const& EmbeddedHintParameterOf(const Operator* op) {
+  DCHECK(op->opcode() == IrOpcode::kJSStrictEqual);
+  return OpParameter<EmbeddedHintParameter>(op);
 }
 
 bool operator==(NamedAccess const& lhs, NamedAccess const& rhs) {
@@ -851,6 +875,15 @@ JS_UNOP_WITH_FEEDBACK(UNARY_OP)
   }
 JS_BINOP_WITH_FEEDBACK(BINARY_OP)
 #undef BINARY_OP
+
+const Operator* JSOperatorBuilder::StrictEqual(
+    const CompareOperationHint feedback) {
+  static constexpr auto kProperties = BinopProperties(IrOpcode::kJSStrictEqual);
+  EmbeddedHintParameter hint_parameter(feedback);
+  return zone()->New<Operator1<EmbeddedHintParameter>>(
+      IrOpcode::kJSStrictEqual, kProperties, "JSStrictEqual", 2, 1, 1, 1, 1,
+      Operator::ZeroIfNoThrow(kProperties), hint_parameter);
+}
 
 const Operator* JSOperatorBuilder::DefineKeyedOwnPropertyInLiteral(
     const FeedbackSource& feedback) {

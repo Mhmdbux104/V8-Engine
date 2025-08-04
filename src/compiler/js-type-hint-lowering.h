@@ -111,6 +111,10 @@ class JSTypeHintLowering {
                                        Node* right, Node* effect, Node* control,
                                        FeedbackSlot slot) const;
 
+  LoweringResult ReduceBinaryOperationWithEmbeddedHint(
+      const Operator* op, Node* left, Node* right, Node* effect, Node* control,
+      const CompareOperationHint hint) const;
+
   // Potential reduction to for..in operations
   LoweringResult ReduceForInNextOperation(Node* receiver, Node* cache_array,
                                           Node* cache_type, Node* index,
