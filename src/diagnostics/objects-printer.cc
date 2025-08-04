@@ -732,10 +732,23 @@ void PrintEmbedderData(IsolateForSandbox isolate, std::ostream& os,
   DisallowGarbageCollection no_gc;
   Tagged<Object> value = slot.load_tagged();
   os << Brief(value);
+#ifdef V8_ENABLE_SANDBOX
+  // The handle is stored in the raw part of the embedder slot.
+  auto* handle_location = reinterpret_cast<ExternalPointerHandle*>(
+      slot.address() + EmbedderDataSlot::kExternalPointerOffset);
+  ExternalPointerHandle handle =
+      base::AsAtomic32::Relaxed_Load(handle_location);
+  if (handle == kNullExternalPointerHandle) {
+    os << ", aligned pointer: " << nullptr;
+  } else {
+    os << ", external pointer handle: " << handle;
+  }
+#else
   void* raw_pointer;
   if (slot.ToAlignedPointer(isolate, &raw_pointer)) {
     os << ", aligned pointer: " << raw_pointer;
   }
+#endif
 }
 
 }  // namespace
