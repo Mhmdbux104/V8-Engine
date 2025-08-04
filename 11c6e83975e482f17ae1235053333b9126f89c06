@@ -88,6 +88,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aac537ba_db503f93",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-08-04T06:13:54Z",
+      "side": 1,
+      "message": "Thank you for the feedback, @verwaest@chromium.org and @victorgomes@chromium.org! I\u0027ll abandon this first attempt and cook up an alternative that takes your suggestions into account. That way, I also don\u0027t have to resolve those pesky merge conflicts that got introduced over summer 😊",
+      "revId": "11c6e83975e482f17ae1235053333b9126f89c06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "83a2da83_352e53db",
