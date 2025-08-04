@@ -16,6 +16,69 @@
       "message": "@mliedtke@chromium.org could you take a look at src/compiler please?",
       "revId": "10b2c1ac8d24d617f6c74e61556376f45933211c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2965e0b_c5edc583",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-08-04T09:47:27Z",
+      "side": 1,
+      "message": "LGTM with comments",
+      "revId": "10b2c1ac8d24d617f6c74e61556376f45933211c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37fdf6c3_37846e51",
+        "filename": "src/codegen/ia32/assembler-ia32.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 491,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-08-04T09:47:27Z",
+      "side": 1,
+      "message": "So what this CL does is it disables branch target alignment for everything but arm64 again, correct?\n\nCan we please include this crucial information in the CL description? 😊",
+      "range": {
+        "startLine": 491,
+        "startChar": 0,
+        "endLine": 491,
+        "endChar": 29
+      },
+      "revId": "10b2c1ac8d24d617f6c74e61556376f45933211c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24ae84a8_1b36da22",
+        "filename": "src/compiler/backend/instruction.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1836,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-08-04T09:47:27Z",
+      "side": 1,
+      "message": "Nit: I\u0027d prefer if they were renamed to `align_switch_targets_` etc. otherwise we might eventually end up with code that implicitly casts this to an integer and uses the value as alignment.",
+      "range": {
+        "startLine": 1831,
+        "startChar": 0,
+        "endLine": 1836,
+        "endChar": 44
+      },
+      "revId": "10b2c1ac8d24d617f6c74e61556376f45933211c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
