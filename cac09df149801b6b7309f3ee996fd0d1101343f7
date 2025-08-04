@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2c139a1b_97e38ab7",
+        "filename": "test/fuzzer/wasm/fuzzer-common.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 4208972
+      },
+      "writtenOn": "2025-08-04T09:05:51Z",
+      "side": 1,
+      "message": "I replaced the function I had to compare values with the one from init-expr, and just replaced the DCHECKs with a boolean return value.",
+      "parentUuid": "451e0e7a_c89b33aa",
+      "range": {
+        "startLine": 186,
+        "startChar": 0,
+        "endLine": 191,
+        "endChar": 18
+      },
+      "revId": "cac09df149801b6b7309f3ee996fd0d1101343f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a63010c0_e7e7ced8",
         "filename": "test/fuzzer/wasm/init-expr.cc",
         "patchSetId": 3
@@ -37,6 +61,30 @@
       "writtenOn": "2025-07-31T14:44:18Z",
       "side": 1,
       "message": "Nit: I don\u0027t think this needs to start with a new line.",
+      "range": {
+        "startLine": 223,
+        "startChar": 22,
+        "endLine": 223,
+        "endChar": 24
+      },
+      "revId": "cac09df149801b6b7309f3ee996fd0d1101343f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f52bdeaa_ce137677",
+        "filename": "test/fuzzer/wasm/init-expr.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 4208972
+      },
+      "writtenOn": "2025-08-04T09:05:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a63010c0_e7e7ced8",
       "range": {
         "startLine": 223,
         "startChar": 22,
