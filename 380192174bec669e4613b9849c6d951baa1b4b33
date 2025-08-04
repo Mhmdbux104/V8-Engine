@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c1f49832_b4c32e7c",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 558,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-08-04T07:21:08Z",
+      "side": 1,
+      "message": "Discussed this with Leszek.. it\u0027s tricky, since we have these:\n\n```\n  std::optional\u003cMaglevSubGraphBuilder::Label\u003e done;\n  std::optional\u003cMaglevSubGraphBuilder::Label\u003e is_number;\n  std::optional\u003cMaglevSubGraphBuilder::Label\u003e generic_access;\n```\n\nand we\u0027d need to replace them with something that can hold the two different label types as needed. Having them share a superclass and then Zone-allocating them would be an option there, but Mr. Swirski was not very excited about that one.\n\nIn addition, Labels are currently not movable, and I cannot make them movable, because they contain a BasicBlockRef:\n\n```\n  // Refs can\u0027t be copied or moved, since they are referenced by `this` pointer\n  // in the ref list.\n  BasicBlockRef(const BasicBlockRef\u0026) \u003d delete;\n  BasicBlockRef(BasicBlockRef\u0026\u0026) \u003d delete;\n  BasicBlockRef\u0026 operator\u003d(const BasicBlockRef\u0026) \u003d delete;\n  BasicBlockRef\u0026 operator\u003d(BasicBlockRef\u0026\u0026) \u003d delete;\n```\n\nSo I cannot make this work (without Zone-allocating Labels) either:\n```\nsome_label \u003d Label::ForTrackingInterpreterFrameState(...);\n```\n\nLeszek suggested adding an intermediate class just for holding the ctor params, so we can have stuff like\n```\n    if_not_matched.emplace(\n        MaglevSubGraphBuilder::LabelForTrackingInterpreterFrameState(\n            sub_graph, 1, *future_bind_offset));\n```",
+      "parentUuid": "e868ac4a_0fac87b4",
+      "range": {
+        "startLine": 558,
+        "startChar": 0,
+        "endLine": 558,
+        "endChar": 50
+      },
+      "revId": "380192174bec669e4613b9849c6d951baa1b4b33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "31b7a14d_9d0572c7",
         "filename": "src/maglev/maglev-graph-builder.cc",
         "patchSetId": 6
@@ -84,6 +108,30 @@
       "writtenOn": "2025-07-31T07:03:28Z",
       "side": 1,
       "message": "Please fix this WARNING reported by Spellchecker: \"intepreter\" is a possible misspelling of \"interpreter\".\n\nTo bypass Spellchecker...\n\n\"intepreter\" is a possible misspelling of \"interpreter\".\n\nTo bypass Spellchecker, add a footer with DISABLE_SPELLCHECKER",
+      "range": {
+        "startLine": 583,
+        "startChar": 5,
+        "endLine": 583,
+        "endChar": 15
+      },
+      "revId": "380192174bec669e4613b9849c6d951baa1b4b33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7644639_1e58327c",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 583,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-08-04T07:21:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "20f8c01d_2c1dd421",
       "range": {
         "startLine": 583,
         "startChar": 5,
