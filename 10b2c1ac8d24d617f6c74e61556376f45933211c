@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3553884e_bcc3c3c6",
+        "filename": "src/codegen/ia32/assembler-ia32.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 491,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-08-04T09:54:53Z",
+      "side": 1,
+      "message": "Sorry, I somehow missed the half sentence, that was mentioning this.",
+      "parentUuid": "37fdf6c3_37846e51",
+      "range": {
+        "startLine": 491,
+        "startChar": 0,
+        "endLine": 491,
+        "endChar": 29
+      },
+      "revId": "10b2c1ac8d24d617f6c74e61556376f45933211c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "24ae84a8_1b36da22",
