@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c428f97c_92493d2d",
+        "filename": "test/cctest/test-assembler-riscv64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2140,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-08-04T09:54:01Z",
+      "side": 0,
+      "message": "This was the problematic alignment that would sometimes generate an unforeseen nop in the trampoline block scope.",
+      "revId": "a3f6f358705f5c2378c2d543b8d2ccdfc5e0730a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
