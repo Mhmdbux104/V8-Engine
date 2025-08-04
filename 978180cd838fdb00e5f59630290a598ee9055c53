@@ -22,6 +22,30 @@
       },
       "revId": "978180cd838fdb00e5f59630290a598ee9055c53",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8114868_4aba9d4a",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1526357
+      },
+      "writtenOn": "2025-08-04T10:23:18Z",
+      "side": 1,
+      "message": "Yes, because all of these things get called only after we\u0027ve done a ToIntegerType call.\n\nI could add a second DCHECK for that in the followup CL I\u0027m working on that does this for the date types.",
+      "parentUuid": "5a51b6a0_9b5a494f",
+      "range": {
+        "startLine": 253,
+        "startChar": 9,
+        "endLine": 253,
+        "endChar": 20
+      },
+      "revId": "978180cd838fdb00e5f59630290a598ee9055c53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
