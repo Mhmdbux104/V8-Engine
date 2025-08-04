@@ -233,6 +233,11 @@ v8_flag(
     default = False,
 )
 
+v8_flag(
+    name = "v8_use_perfetto",
+    default = False,
+)
+
 selects.config_setting_group(
     name = "enable_drumbrake_x64",
     match_all = [
@@ -507,6 +512,7 @@ v8_config(
         "v8_enable_drumbrake_tracing": "V8_ENABLE_DRUMBRAKE_TRACING",
         "v8_jitless": "V8_JITLESS",
         "v8_enable_vtunejit": "ENABLE_VTUNE_JIT_INTERFACE",
+        "v8_use_perfetto": "V8_USE_PERFETTO",
     },
     defines = [
         "GOOGLE3",
