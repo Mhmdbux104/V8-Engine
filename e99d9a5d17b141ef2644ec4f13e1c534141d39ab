@@ -118,6 +118,30 @@
       },
       "revId": "e99d9a5d17b141ef2644ec4f13e1c534141d39ab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16bb4afe_6a65b7e4",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3669,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-08-04T10:16:56Z",
+      "side": 1,
+      "message": "This makes sense, thanks. We should probably rename this protector then, to something narrower which better encapsulates what promises the protector makes and what it doesn\u0027t -- something like `ArrayIterationHasNoObservableEffectsProtector`.",
+      "parentUuid": "06d3821c_9d5db1d2",
+      "range": {
+        "startLine": 3669,
+        "startChar": 2,
+        "endLine": 3669,
+        "endChar": 72
+      },
+      "revId": "e99d9a5d17b141ef2644ec4f13e1c534141d39ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
