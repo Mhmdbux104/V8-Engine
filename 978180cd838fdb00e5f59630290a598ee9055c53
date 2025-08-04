@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a51b6a0_9b5a494f",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-08-04T10:21:46Z",
+      "side": 1,
+      "message": "is the rounding here ok? you may want to look at `src/base/numerics/safe_conversions.h` for some relevant helpers",
+      "range": {
+        "startLine": 253,
+        "startChar": 9,
+        "endLine": 253,
+        "endChar": 20
+      },
+      "revId": "978180cd838fdb00e5f59630290a598ee9055c53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
