@@ -5,6 +5,7 @@
 #include "src/builtins/builtins-utils-gen.h"
 #include "src/builtins/builtins.h"
 #include "src/codegen/code-stub-assembler-inl.h"
+#include "src/common/globals.h"
 #include "src/ic/binary-op-assembler.h"
 #include "src/ic/unary-op-assembler.h"
 
@@ -350,18 +351,399 @@ TF_BUILTIN(Equal_Baseline, CodeStubAssembler) {
   }
 }
 
-TF_BUILTIN(StrictEqual_Baseline, CodeStubAssembler) {
+TF_BUILTIN(StrictEqual_None_Baseline, CodeStubAssembler) {
   auto lhs = Parameter<Object>(Descriptor::kLeft);
   auto rhs = Parameter<Object>(Descriptor::kRight);
-  auto slot = UncheckedParameter<UintPtrT>(Descriptor::kSlot);
+  auto feedback_offset =
+      UncheckedParameter<UintPtrT>(Descriptor::kFeedbackOffset);
 
-  TVARIABLE(Smi, var_type_feedback);
-  TNode<Boolean> result = StrictEqual(lhs, rhs, &var_type_feedback);
-  auto feedback_vector = LoadFeedbackVectorFromBaseline();
-  UpdateFeedback(var_type_feedback.value(), feedback_vector, slot);
+  GenerateStrictEqualAndTryPatchCode(
+      lhs, rhs,
+      SmiConstant(static_cast<int>(CompareOperationFeedback::Type::kNone)),
+      feedback_offset);
+}
 
+TF_BUILTIN(StrictEqual_Any_Baseline, CodeStubAssembler) {
+  auto lhs = Parameter<Object>(Descriptor::kLeft);
+  auto rhs = Parameter<Object>(Descriptor::kRight);
+
+  TNode<Boolean> result = StrictEqual(lhs, rhs);
   Return(result);
 }
+
+#define DEF_STRICTEQUAL_TYPED_OBJECT_STUB(StubType, TypeChecker)              \
+  TF_BUILTIN(StrictEqual_##StubType##_Baseline, CodeStubAssembler) {          \
+    auto lhs = Parameter<Object>(Descriptor::kLeft);                          \
+    auto rhs = Parameter<Object>(Descriptor::kRight);                         \
+    auto feedback_offset =                                                    \
+        UncheckedParameter<UintPtrT>(Descriptor::kFeedbackOffset);            \
+                                                                              \
+    Label fallback(this), if_notequal(this), if_equal(this), end(this);       \
+    TVARIABLE(Boolean, result);                                               \
+                                                                              \
+    GotoIf(TaggedIsSmi(lhs), &fallback);                                      \
+    GotoIf(TaggedIsSmi(rhs), &fallback);                                      \
+    TNode<HeapObject> lhs_heapobject = CAST(lhs);                             \
+    GotoIfNot(TypeChecker(lhs_heapobject), &fallback);                        \
+                                                                              \
+    Branch(TaggedEqual(lhs, rhs), &if_equal, &if_notequal);                   \
+    BIND(&if_equal);                                                          \
+    {                                                                         \
+      result = TrueConstant();                                                \
+      Goto(&end);                                                             \
+    }                                                                         \
+                                                                              \
+    BIND(&if_notequal);                                                       \
+    {                                                                         \
+      TNode<HeapObject> rhs_heapobject = CAST(rhs);                           \
+      GotoIfNot(TypeChecker(rhs_heapobject), &fallback);                      \
+                                                                              \
+      result = FalseConstant();                                               \
+      Goto(&end);                                                             \
+    }                                                                         \
+                                                                              \
+    BIND(&end);                                                               \
+    {                                                                         \
+      Return(FalseConstant());                                                \
+    }                                                                         \
+                                                                              \
+    BIND(&fallback);                                                          \
+    {                                                                         \
+      GenerateStrictEqualAndTryPatchCode(                                     \
+          lhs, rhs,                                                           \
+          SmiConstant(                                                        \
+              static_cast<int>(CompareOperationFeedback::Type::k##StubType)), \
+          feedback_offset);                                                   \
+    }                                                                         \
+  }
+DEF_STRICTEQUAL_TYPED_OBJECT_STUB(Boolean, IsBoolean)
+DEF_STRICTEQUAL_TYPED_OBJECT_STUB(NullOrUndefined, IsNullOrUndefined)
+DEF_STRICTEQUAL_TYPED_OBJECT_STUB(Oddball, IsOddball)
+DEF_STRICTEQUAL_TYPED_OBJECT_STUB(Symbol, IsSymbol)
+DEF_STRICTEQUAL_TYPED_OBJECT_STUB(Receiver, IsJSReceiver)
+#undef DEF_STRICTEQUAL_ODDBALL_STUB
+
+TF_BUILTIN(StrictEqual_SignedSmall_Baseline, CodeStubAssembler) {
+  auto lhs = Parameter<Object>(Descriptor::kLeft);
+  auto rhs = Parameter<Object>(Descriptor::kRight);
+  auto feedback_offset =
+      UncheckedParameter<UintPtrT>(Descriptor::kFeedbackOffset);
+
+  Label fallback(this), if_equal(this), if_notequal(this), end(this);
+  TVARIABLE(Boolean, result);
+
+  GotoIfNot(TaggedIsSmi(lhs), &fallback);
+  Branch(TaggedEqual(lhs, rhs), &if_equal, &if_notequal);
+
+  BIND(&if_notequal);
+  {
+    GotoIfNot(TaggedIsSmi(rhs), &fallback);
+    result = FalseConstant();
+    Goto(&end);
+  }
+
+  BIND(&if_equal);
+  {
+    result = TrueConstant();
+    Goto(&end);
+  }
+
+  BIND(&end);
+  {
+    Return(result.value());
+  }
+
+  BIND(&fallback);
+  {
+    GenerateStrictEqualAndTryPatchCode(
+        lhs, rhs,
+        SmiConstant(
+            static_cast<int>(CompareOperationFeedback::Type::kSignedSmall)),
+        feedback_offset);
+  }
+}
+
+TF_BUILTIN(StrictEqual_Number_Baseline, CodeStubAssembler) {
+  auto lhs = Parameter<Object>(Descriptor::kLeft);
+  auto rhs = Parameter<Object>(Descriptor::kRight);
+  auto feedback_offset =
+      UncheckedParameter<UintPtrT>(Descriptor::kFeedbackOffset);
+
+  Label fallback(this), if_ref_equal(this), if_ref_notequal(this),
+      if_notequal(this), if_equal(this), end(this);
+  TVARIABLE(Boolean, result);
+
+  Branch(TaggedEqual(lhs, rhs), &if_ref_equal, &if_ref_notequal);
+
+  BIND(&if_ref_equal);
+  {
+    GotoIf(TaggedIsSmi(lhs), &if_equal);
+    GotoIfNot(IsHeapNumber(CAST(lhs)), &fallback);
+
+    // check for NaN values because they are not considered equal, even if both
+    // the left and the right hand side reference exactly the same value.
+    TNode<Float64T> value = LoadHeapNumberValue(CAST(lhs));
+    BranchIfFloat64IsNaN(value, &if_equal, &if_notequal);
+  }
+
+  BIND(&if_ref_notequal);
+  {
+    Label lhs_is_smi(this), lhs_is_notsmi(this);
+    Branch(TaggedIsSmi(lhs), &lhs_is_smi, &lhs_is_notsmi);
+
+    BIND(&lhs_is_smi);
+    {
+      GotoIf(TaggedIsSmi(rhs), &if_notequal);
+      GotoIfNot(IsHeapNumber(CAST(rhs)), &fallback);
+      TNode<Float64T> l_value = SmiToFloat64(CAST(lhs));
+      TNode<Float64T> r_value = LoadHeapNumberValue(CAST(rhs));
+      Branch(Float64Equal(l_value, r_value), &if_equal, &if_notequal);
+    }
+
+    BIND(&lhs_is_notsmi);
+    {
+      GotoIfNot(IsHeapNumber(CAST(lhs)), &fallback);
+      Label rhs_is_smi(this), rhs_is_notsmi(this);
+      Branch(TaggedIsSmi(rhs), &rhs_is_smi, &rhs_is_notsmi);
+
+      BIND(&rhs_is_smi);
+      {
+        TNode<Float64T> l_value = LoadHeapNumberValue(CAST(lhs));
+        TNode<Float64T> r_value = SmiToFloat64(CAST(rhs));
+        Branch(Float64Equal(l_value, r_value), &if_equal, &if_notequal);
+      }
+
+      BIND(&rhs_is_notsmi);
+      {
+        GotoIfNot(IsHeapNumber(CAST(rhs)), &fallback);
+        TNode<Float64T> l_value = LoadHeapNumberValue(CAST(rhs));
+        TNode<Float64T> r_value = LoadHeapNumberValue(CAST(rhs));
+        Branch(Float64Equal(l_value, r_value), &if_equal, &if_notequal);
+      }
+    }
+  }
+
+  BIND(&if_equal);
+  {
+    result = TrueConstant();
+    Goto(&end);
+  }
+
+  BIND(&if_notequal);
+  {
+    result = FalseConstant();
+    Goto(&end);
+  }
+
+  BIND(&end);
+  {
+    Return(result.value());
+  }
+
+  BIND(&fallback);
+  {
+    GenerateStrictEqualAndTryPatchCode(
+        lhs, rhs,
+        SmiConstant(static_cast<int>(CompareOperationFeedback::Type::kNumber)),
+        feedback_offset);
+  }
+}
+
+TF_BUILTIN(StrictEqual_InternalizedString_Baseline, CodeStubAssembler) {
+  auto lhs = Parameter<Object>(Descriptor::kLeft);
+  auto rhs = Parameter<Object>(Descriptor::kRight);
+  auto feedback_offset =
+      UncheckedParameter<UintPtrT>(Descriptor::kFeedbackOffset);
+
+  Label fallback(this), if_notequal(this), if_equal(this), end(this);
+  TVARIABLE(Boolean, result);
+
+  GotoIf(TaggedIsSmi(lhs), &fallback);
+  GotoIf(TaggedIsSmi(rhs), &fallback);
+  GotoIfNot(IsInternalizedStringInstanceType(LoadInstanceType(CAST(lhs))),
+            &fallback);
+  Branch(TaggedEqual(lhs, rhs), &if_equal, &if_notequal);
+
+  BIND(&if_notequal);
+  {
+    GotoIfNot(IsInternalizedStringInstanceType(LoadInstanceType(CAST(rhs))),
+              &fallback);
+    result = FalseConstant();
+    Goto(&end);
+  }
+
+  BIND(&if_equal);
+  {
+    result = TrueConstant();
+    Goto(&end);
+  }
+
+  BIND(&end);
+  {
+    Return(result.value());
+  }
+
+  BIND(&fallback);
+  {
+    GenerateStrictEqualAndTryPatchCode(
+        lhs, rhs,
+        SmiConstant(static_cast<int>(
+            CompareOperationFeedback::Type::kInternalizedString)),
+        feedback_offset);
+  }
+}
+
+TF_BUILTIN(StrictEqual_String_Baseline, CodeStubAssembler) {
+  auto lhs = Parameter<Object>(Descriptor::kLeft);
+  auto rhs = Parameter<Object>(Descriptor::kRight);
+  auto feedback_offset =
+      UncheckedParameter<UintPtrT>(Descriptor::kFeedbackOffset);
+
+  Label fallback(this), if_ref_equal(this), if_ref_notequal(this),
+      if_string_notsame(this), if_string_same(this), end(this);
+  TVARIABLE(Boolean, result);
+
+  GotoIf(TaggedIsSmi(lhs), &fallback);
+  GotoIf(TaggedIsSmi(rhs), &fallback);
+  GotoIfNot(IsStringInstanceType(LoadInstanceType(CAST(lhs))), &fallback);
+  Branch(TaggedEqual(lhs, rhs), &if_ref_equal, &if_ref_notequal);
+
+  BIND(&if_ref_equal);
+  {
+    result = TrueConstant();
+    Goto(&end);
+  }
+
+  BIND(&if_ref_notequal);
+  {
+    GotoIfNot(IsStringInstanceType(LoadInstanceType(CAST(rhs))), &fallback);
+    BranchIfStringEqual(CAST(lhs), CAST(lhs), &end, &end, &result);
+  }
+
+  BIND(&end);
+  {
+    Return(result.value());
+  }
+
+  BIND(&fallback);
+  {
+    GenerateStrictEqualAndTryPatchCode(
+        lhs, rhs,
+        SmiConstant(static_cast<int>(CompareOperationFeedback::Type::kString)),
+        feedback_offset);
+  }
+}
+
+TF_BUILTIN(StrictEqual_BigInt64_Baseline, CodeStubAssembler) {
+  auto lhs = Parameter<Object>(Descriptor::kLeft);
+  auto rhs = Parameter<Object>(Descriptor::kRight);
+  auto feedback_offset =
+      UncheckedParameter<UintPtrT>(Descriptor::kFeedbackOffset);
+
+  Label fallback(this), if_ref_notequal(this), if_equal(this),
+      if_notequal(this), end(this);
+  TVARIABLE(Boolean, result);
+
+  GotoIf(TaggedIsSmi(lhs), &fallback);
+  GotoIf(TaggedIsSmi(rhs), &fallback);
+  GotoIfNot(IsBigInt(CAST(lhs)), &fallback);
+  GotoIfLargeBigInt(CAST(lhs), &fallback);
+  Branch(TaggedEqual(lhs, rhs), &if_equal, &if_ref_notequal);
+
+  BIND(&if_ref_notequal);
+  {
+    GotoIfNot(IsBigInt(CAST(rhs)), &fallback);
+    GotoIfLargeBigInt(CAST(rhs), &fallback);
+    BigInt64Comparison(Operation::kStrictEqual, lhs, rhs, &if_equal,
+                       &if_notequal);
+  }
+
+  BIND(&if_equal);
+  {
+    result = TrueConstant();
+    Goto(&end);
+  }
+
+  BIND(&if_notequal);
+  {
+    result = FalseConstant();
+    Goto(&end);
+  }
+
+  BIND(&end);
+  {
+    Return(result.value());
+  }
+
+  BIND(&fallback);
+  {
+    GenerateStrictEqualAndTryPatchCode(
+        lhs, rhs,
+        SmiConstant(
+            static_cast<int>(CompareOperationFeedback::Type::kBigInt64)),
+        feedback_offset);
+  }
+}
+
+TF_BUILTIN(StrictEqual_BigInt_Baseline, CodeStubAssembler) {
+  auto lhs = Parameter<Object>(Descriptor::kLeft);
+  auto rhs = Parameter<Object>(Descriptor::kRight);
+  auto feedback_offset =
+      UncheckedParameter<UintPtrT>(Descriptor::kFeedbackOffset);
+
+  Label fallback(this), if_equal(this), if_notequal(this), end(this);
+  TVARIABLE(Boolean, result);
+
+  GotoIf(TaggedIsSmi(lhs), &fallback);
+  GotoIf(TaggedIsSmi(rhs), &fallback);
+  GotoIfNot(IsBigInt(CAST(lhs)), &fallback);
+  Branch(TaggedEqual(lhs, rhs), &if_equal, &if_notequal);
+
+  BIND(&if_notequal);
+  {
+    GotoIfNot(IsBigInt(CAST(rhs)), &fallback);
+    result =
+        CAST(CallBuiltin(Builtin::kBigIntEqual, NoContextConstant(), lhs, rhs));
+    Goto(&end);
+  }
+
+  BIND(&if_equal);
+  {
+    result = TrueConstant();
+    Goto(&end);
+  }
+
+  BIND(&end);
+  {
+    Return(result.value());
+  }
+
+  BIND(&fallback);
+  {
+    GenerateStrictEqualAndTryPatchCode(
+        lhs, rhs,
+        SmiConstant(static_cast<int>(CompareOperationFeedback::Type::kBigInt)),
+        feedback_offset);
+  }
+}
+
+// types that currently have no specific implementation but needed by
+// CompareOperationHint
+#define DEF_STRICTEQUAL_GENERAL_STUB(StubType)                              \
+  TF_BUILTIN(StrictEqual_##StubType##_Baseline, CodeStubAssembler) {        \
+    auto lhs = Parameter<Object>(Descriptor::kLeft);                        \
+    auto rhs = Parameter<Object>(Descriptor::kRight);                       \
+    auto feedback_offset =                                                  \
+        UncheckedParameter<UintPtrT>(Descriptor::kFeedbackOffset);          \
+    GenerateStrictEqualAndTryPatchCode(                                     \
+        lhs, rhs,                                                           \
+        SmiConstant(                                                        \
+            static_cast<int>(CompareOperationFeedback::Type::k##StubType)), \
+        feedback_offset);                                                   \
+  }
+DEF_STRICTEQUAL_GENERAL_STUB(StringOrOddball)
+DEF_STRICTEQUAL_GENERAL_STUB(ReceiverOrNullOrUndefined)
+#undef DEF_STRICTEQUAL_GENERAL_STUB
 
 #include "src/codegen/undef-code-stub-assembler-macros.inc"
 

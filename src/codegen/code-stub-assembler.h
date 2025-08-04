@@ -2822,6 +2822,7 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
   TNode<BoolT> IsHashTable(TNode<HeapObject> object);
   TNode<BoolT> IsEphemeronHashTable(TNode<HeapObject> object);
   TNode<BoolT> IsHeapNumberInstanceType(TNode<Int32T> instance_type);
+  TNode<BoolT> IsHeapNumber(TNode<HeapObject> object);
   // We only want to check for any hole in a negated way. For regular hole
   // checks, we should check for a specific hole kind instead.
   TNode<BoolT> IsNotAnyHole(TNode<Object> object);
@@ -2891,6 +2892,7 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
   TNode<BoolT> IsNameInstanceType(TNode<Int32T> instance_type);
   TNode<BoolT> IsNullOrJSReceiver(TNode<HeapObject> object);
   TNode<BoolT> IsNullOrUndefined(TNode<Object> object);
+  TNode<BoolT> IsBooleanConstant(TNode<Object> object);
   TNode<BoolT> IsNumberDictionary(TNode<HeapObject> object);
   TNode<BoolT> IsOneByteStringInstanceType(TNode<Int32T> instance_type);
   TNode<BoolT> IsSeqOneByteStringInstanceType(TNode<Int32T> instance_type);
@@ -2931,6 +2933,7 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
   TNode<BoolT> IsOneByteStringMap(TNode<Map> map);
 
   TNode<BoolT> IsSymbolInstanceType(TNode<Int32T> instance_type);
+  TNode<BoolT> IsSymbol(TNode<HeapObject> object);
   TNode<BoolT> IsInternalizedStringInstanceType(TNode<Int32T> instance_type);
   TNode<BoolT> IsSharedStringInstanceType(TNode<Int32T> instance_type);
 #ifdef V8_TEMPORAL_SUPPORT
@@ -4075,6 +4078,10 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
   void GotoIfNumberGreaterThanOrEqual(TNode<Number> left, TNode<Number> right,
                                       Label* if_false);
 
+  void GenerateStrictEqualAndTryPatchCode(TNode<Object> lhs, TNode<Object> rhs,
+                                          TNode<Smi> current_type_feedback,
+                                          TNode<UintPtrT> feedback_slot_offset);
+
   TNode<Boolean> Equal(TNode<Object> lhs, TNode<Object> rhs,
                        TNode<Context> context,
                        TVariable<Smi>* var_type_feedback = nullptr) {
@@ -4087,6 +4094,9 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
 
   TNode<Boolean> StrictEqual(TNode<Object> lhs, TNode<Object> rhs,
                              TVariable<Smi>* var_type_feedback = nullptr);
+
+  TNode<Boolean> StrictEqual_General(TNode<Object> lhs, TNode<Object> rhs,
+                                     TVariable<Smi>* var_type_feedback);
 
   void GotoIfStringEqual(TNode<String> lhs, TNode<IntPtrT> lhs_length,
                          TNode<String> rhs, Label* if_true) {
@@ -4706,12 +4716,12 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
     return WordEqual(WordAnd(flags, IntPtrConstant(mask)), IntPtrConstant(0));
   }
 
- private:
-  friend class CodeStubArguments;
-
   void BigInt64Comparison(Operation op, TNode<Object>& left,
                           TNode<Object>& right, Label* return_true,
                           Label* return_false);
+
+ private:
+  friend class CodeStubArguments;
 
   void HandleBreakOnNode();
 
