@@ -16,6 +16,46 @@
       "message": "ptal",
       "revId": "2cd55b1af4e30851af21ed7ac8d010f368c9337f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9853866f_3dc16af3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-08-04T08:45:21Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "2cd55b1af4e30851af21ed7ac8d010f368c9337f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bdae3d04_e2f25f90",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 6796,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-08-04T08:45:21Z",
+      "side": 1,
+      "message": "To think if worth it in a follow up: I wonder if we want to have a `TryBuildPolymorphicCall()` and avoid this spaghetti controlled by `continuation`, even though we would pay the price of some duplication. This would also allowed us to use a different Label type altogether.",
+      "range": {
+        "startLine": 6796,
+        "startChar": 4,
+        "endLine": 6796,
+        "endChar": 16
+      },
+      "revId": "2cd55b1af4e30851af21ed7ac8d010f368c9337f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
