@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd3ecfb4_22dd7ff4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-08-04T05:28:54Z",
+      "side": 1,
+      "message": "Looks good. Where do we use `kSimd128RegZero`?",
+      "revId": "69b4ed60e0bc963d3b489851d519c75b8a7dde21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
