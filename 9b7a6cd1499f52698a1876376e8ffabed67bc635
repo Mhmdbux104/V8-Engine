@@ -1,0 +1,169 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7974a9a3_e95c5df9",
+        "filename": "src/compiler/backend/riscv/code-generator-riscv.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 4125,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-08-04T05:03:10Z",
+      "side": 1,
+      "message": "Maybe change this to `imm \u003e 0` and avoid doing any work if imm is zero? Also this really is `imm \u003c 0`, so the negative case is at true (1) and the positive case is at false (0).",
+      "revId": "9b7a6cd1499f52698a1876376e8ffabed67bc635",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6bd1d37e_3f4e9353",
+        "filename": "src/compiler/backend/riscv/code-generator-riscv.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 4125,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-08-04T05:03:10Z",
+      "side": 1,
+      "message": "Nit: I\u0027d prefer to terminate comments with . consistently, and maybe change this to something slightly more prose-like.\n\n```suggestion\n      // Define mapping from {is_add, imm \u003c 0, is_overflow} to branch condition.\n```",
+      "revId": "9b7a6cd1499f52698a1876376e8ffabed67bc635",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38a1aac1_cea2bba3",
+        "filename": "src/compiler/backend/riscv/code-generator-riscv.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 4137,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-08-04T05:03:10Z",
+      "side": 1,
+      "message": "I\u0027d use `is_overflow` to make the naming consistent with `is_add`.",
+      "revId": "9b7a6cd1499f52698a1876376e8ffabed67bc635",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f213c3d_64f26a6a",
+        "filename": "src/compiler/backend/riscv/code-generator-riscv.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 4138,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-08-04T05:03:10Z",
+      "side": 1,
+      "message": "```suggestion\n      Condition cc \u003d cond_map[is_add][imm \u003c 0][overflow_cond];\n```",
+      "revId": "9b7a6cd1499f52698a1876376e8ffabed67bc635",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ef19790_38b5e931",
+        "filename": "src/compiler/backend/riscv/code-generator-riscv.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 4345,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-08-04T05:03:10Z",
+      "side": 1,
+      "message": "Avoid doing any work if imm is zero?",
+      "revId": "9b7a6cd1499f52698a1876376e8ffabed67bc635",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf9e8de5_10d105cd",
+        "filename": "src/compiler/backend/riscv/code-generator-riscv.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 4351,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-08-04T05:03:10Z",
+      "side": 1,
+      "message": "Avoid doing any work if imm is zero?",
+      "revId": "9b7a6cd1499f52698a1876376e8ffabed67bc635",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e210578f_9ca4bdca",
+        "filename": "src/compiler/backend/riscv/code-generator-riscv.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 4358,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-08-04T05:03:10Z",
+      "side": 1,
+      "message": "```suggestion\n      // Toggle result for not overflow.\n      if (condition \u003d\u003d kNotOverflow) {\n        __ Xor(result, result, 1);\n      }\n```",
+      "range": {
+        "startLine": 4357,
+        "startChar": 6,
+        "endLine": 4358,
+        "endChar": 34
+      },
+      "revId": "9b7a6cd1499f52698a1876376e8ffabed67bc635",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6db3ca3c_986853d3",
+        "filename": "src/compiler/backend/riscv/code-generator-riscv.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 4366,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-08-04T05:03:10Z",
+      "side": 1,
+      "message": "```suggestion\n      // Toggle result for not overflow.\n      if (condition \u003d\u003d kNotOverflow) {\n        __ Xor(result, result, 1);\n      }\n```",
+      "range": {
+        "startLine": 4365,
+        "startChar": 6,
+        "endLine": 4366,
+        "endChar": 34
+      },
+      "revId": "9b7a6cd1499f52698a1876376e8ffabed67bc635",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a70f5051_782b355a",
+        "filename": "src/compiler/backend/riscv/instruction-selector-riscv.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-08-04T05:03:10Z",
+      "side": 1,
+      "message": "The comment confuses me a bit. Do we guarantee that left is not the same as result by using `UseUniqueRegister`? Hope seems like a dangerous strategy 😊\n\n```suggestion\n    // If right node is an immediate, we will use left to check overflow\n```",
+      "revId": "9b7a6cd1499f52698a1876376e8ffabed67bc635",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
