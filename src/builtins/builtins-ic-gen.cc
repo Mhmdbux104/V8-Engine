@@ -35,6 +35,101 @@ void Builtins::Generate_LoadICBaseline(compiler::CodeAssemblerState* state) {
   AccessorAssembler assembler(state);
   assembler.GenerateLoadICBaseline();
 }
+void Builtins::Generate_LoadICDoubleFieldBaseline(
+    compiler::CodeAssemblerState* state) {
+  AccessorAssembler assembler(state);
+  assembler.GenerateLoadICDoubleFieldBaseline();
+}
+void Builtins::Generate_LoadICMonomorphicBaseline(
+    compiler::CodeAssemblerState* state) {
+  AccessorAssembler assembler(state);
+  assembler.GenerateLoadICMonomorphicBaseline();
+}
+void Builtins::Generate_LoadICPolymorphicBaseline(
+    compiler::CodeAssemblerState* state) {
+  AccessorAssembler assembler(state);
+  assembler.GenerateLoadICPolymorphicBaseline();
+}
+void Builtins::Generate_LoadICInObjectNonDoubleFieldBaseline(
+    compiler::CodeAssemblerState* state) {
+  AccessorAssembler assembler(state);
+  assembler.GenerateLoadICInObjectNonDoubleFieldBaseline();
+}
+void Builtins::Generate_LoadICInObjectNonDoubleField0Baseline(
+    compiler::CodeAssemblerState* state) {
+  AccessorAssembler assembler(state);
+  assembler.GenerateLoadICInObjectNonDoubleField0Baseline();
+}
+void Builtins::Generate_LoadICInObjectNonDoubleField1Baseline(
+    compiler::CodeAssemblerState* state) {
+  AccessorAssembler assembler(state);
+  assembler.GenerateLoadICInObjectNonDoubleField1Baseline();
+}
+void Builtins::Generate_LoadICInObjectNonDoubleField2Baseline(
+    compiler::CodeAssemblerState* state) {
+  AccessorAssembler assembler(state);
+  assembler.GenerateLoadICInObjectNonDoubleField2Baseline();
+}
+void Builtins::Generate_LoadICInObjectNonDoubleField3Baseline(
+    compiler::CodeAssemblerState* state) {
+  AccessorAssembler assembler(state);
+  assembler.GenerateLoadICInObjectNonDoubleField3Baseline();
+}
+void Builtins::Generate_LoadICInObjectNonDoubleField4Baseline(
+    compiler::CodeAssemblerState* state) {
+  AccessorAssembler assembler(state);
+  assembler.GenerateLoadICInObjectNonDoubleField4Baseline();
+}
+void Builtins::Generate_LoadICInObjectNonDoubleField5Baseline(
+    compiler::CodeAssemblerState* state) {
+  AccessorAssembler assembler(state);
+  assembler.GenerateLoadICInObjectNonDoubleField5Baseline();
+}
+void Builtins::Generate_LoadICInObjectNonDoubleField6Baseline(
+    compiler::CodeAssemblerState* state) {
+  AccessorAssembler assembler(state);
+  assembler.GenerateLoadICInObjectNonDoubleField6Baseline();
+}
+void Builtins::Generate_LoadICInObjectNonDoubleField7Baseline(
+    compiler::CodeAssemblerState* state) {
+  AccessorAssembler assembler(state);
+  assembler.GenerateLoadICInObjectNonDoubleField7Baseline();
+}
+void Builtins::Generate_LoadICOutOfObjectNonDoubleFieldBaseline(
+    compiler::CodeAssemblerState* state) {
+  AccessorAssembler assembler(state);
+  assembler.GenerateLoadICOutOfObjectNonDoubleFieldBaseline();
+}
+void Builtins::Generate_LoadICOutOfObjectNonDoubleField0Baseline(
+    compiler::CodeAssemblerState* state) {
+  AccessorAssembler assembler(state);
+  assembler.GenerateLoadICOutOfObjectNonDoubleField0Baseline();
+}
+void Builtins::Generate_LoadICOutOfObjectNonDoubleField1Baseline(
+    compiler::CodeAssemblerState* state) {
+  AccessorAssembler assembler(state);
+  assembler.GenerateLoadICOutOfObjectNonDoubleField1Baseline();
+}
+void Builtins::Generate_LoadICOutOfObjectNonDoubleField2Baseline(
+    compiler::CodeAssemblerState* state) {
+  AccessorAssembler assembler(state);
+  assembler.GenerateLoadICOutOfObjectNonDoubleField2Baseline();
+}
+void Builtins::Generate_LoadICOutOfObjectNonDoubleField3Baseline(
+    compiler::CodeAssemblerState* state) {
+  AccessorAssembler assembler(state);
+  assembler.GenerateLoadICOutOfObjectNonDoubleField3Baseline();
+}
+void Builtins::Generate_LoadICConstantFromPrototypeBaseline(
+    compiler::CodeAssemblerState* state) {
+  AccessorAssembler assembler(state);
+  assembler.GenerateLoadICConstantFromPrototypeBaseline();
+}
+void Builtins::Generate_LoadICGenericBaseline(
+    compiler::CodeAssemblerState* state) {
+  AccessorAssembler assembler(state);
+  assembler.GenerateLoadICGenericBaseline();
+}
 void Builtins::Generate_LoadICTrampoline_Megamorphic(
     compiler::CodeAssemblerState* state) {
   AccessorAssembler assembler(state);

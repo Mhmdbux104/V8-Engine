@@ -959,6 +959,7 @@ class V8_EXPORT_PRIVATE FeedbackNexus final {
   }
 
   InlineCacheState ic_state() const;
+  InlineCacheHint ic_hint() const;
   bool IsUninitialized() const {
     return ic_state() == InlineCacheState::UNINITIALIZED;
   }
