@@ -94,6 +94,30 @@
       },
       "revId": "e99d9a5d17b141ef2644ec4f13e1c534141d39ab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06d3821c_9d5db1d2",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3669,
+      "author": {
+        "id": 4232364
+      },
+      "writtenOn": "2025-08-04T09:43:42Z",
+      "side": 1,
+      "message": "I have narrowed down the modification to `ArrayIterator`.\n\nThe functions that will be affected by this modification is listed as follows.\n\n`bool Object::IterationHasObservableEffects`:\n- `CopyAndConvertArrayToCppBuffer`\n\n`CompilationDependencies::DependOnArrayIteratorProtector`:\n- `ReduceCallOrConstructWithArrayLikeOrSpreadOfCreateArguments`\n- `ReduceCallOrConstructWithArrayLikeOrSpread`\n- `ReduceJSGetSuperConstructor`\n- `TryBuildFindNonDefaultConstructorOrConstruct`\n\nI think the modification will not change the behavior of the engine.\n\nI am looking forward to your reply. 😊",
+      "parentUuid": "e60146d6_c0eaa323",
+      "range": {
+        "startLine": 3669,
+        "startChar": 2,
+        "endLine": 3669,
+        "endChar": 72
+      },
+      "revId": "e99d9a5d17b141ef2644ec4f13e1c534141d39ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
