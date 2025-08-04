@@ -16,6 +16,40 @@
       "message": "PTAL",
       "revId": "379fa069f3741a727e6a774ad6e65cde02790c9e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66b32904_203b37be",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-08-04T15:52:47Z",
+      "side": 1,
+      "message": "LGTM with a nit about the type of check. Not super important though.",
+      "revId": "379fa069f3741a727e6a774ad6e65cde02790c9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47fe08dc_acb0887c",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 683,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-08-04T15:52:47Z",
+      "side": 1,
+      "message": "As discussed, I think this shouldn\u0027t be an `SBXCHECK`. I would vote for making it a `DCHECK`, or (if you prefer) a `CHECK`.",
+      "revId": "379fa069f3741a727e6a774ad6e65cde02790c9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
