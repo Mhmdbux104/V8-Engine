@@ -142,6 +142,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e94e56d4_6b7c3986",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 583,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-08-04T08:20:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "31b7a14d_9d0572c7",
+      "range": {
+        "startLine": 582,
+        "startChar": 0,
+        "endLine": 583,
+        "endChar": 76
+      },
+      "revId": "380192174bec669e4613b9849c6d951baa1b4b33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b4453e94_50282977",
@@ -165,6 +189,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0aa51cce_819cae8a",
+        "filename": "src/maglev/maglev-graph-builder.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-08-04T08:20:40Z",
+      "side": 1,
+      "message": "Renamed as discussed offline",
+      "parentUuid": "b4453e94_50282977",
+      "range": {
+        "startLine": 364,
+        "startChar": 27,
+        "endLine": 364,
+        "endChar": 48
+      },
+      "revId": "380192174bec669e4613b9849c6d951baa1b4b33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a633666c_4446bda9",
@@ -178,6 +226,30 @@
       "writtenOn": "2025-07-31T07:03:28Z",
       "side": 1,
       "message": "subgrap_compilation_unit_?",
+      "range": {
+        "startLine": 369,
+        "startChar": 27,
+        "endLine": 369,
+        "endChar": 51
+      },
+      "revId": "380192174bec669e4613b9849c6d951baa1b4b33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "849127d0_d588f35e",
+        "filename": "src/maglev/maglev-graph-builder.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-08-04T08:20:40Z",
+      "side": 1,
+      "message": "As discussed, renamed stuff to variable_compilation_unit_ etc",
+      "parentUuid": "a633666c_4446bda9",
       "range": {
         "startLine": 369,
         "startChar": 27,
