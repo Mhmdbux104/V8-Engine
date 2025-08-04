@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c2999a5_1a4c7d99",
+        "filename": "gni/v8.gni",
+        "patchSetId": 7
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1285172
+      },
+      "writtenOn": "2025-08-04T05:00:54Z",
+      "side": 1,
+      "message": "Thank for taking a look!",
+      "parentUuid": "a952bd7a_bdeab803",
+      "revId": "931f53fafbf8cc88f8780c7c2aa8fae717a05311",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d0cf0162_3a8bad42",
@@ -420,6 +438,30 @@
       "side": 1,
       "message": "Well, now that you have moved `wrappers.cc` in `BUILD.gn`, I would assume that the `#ifdef`s in this file are no longer necessary, as the entire file isn\u0027t built without Turbofan. But if `mksnapshot` gets in the way of that or something, fine, keep them.",
       "parentUuid": "8603b4f4_80a8ade0",
+      "range": {
+        "startLine": 840,
+        "startChar": 4,
+        "endLine": 840,
+        "endChar": 13
+      },
+      "revId": "931f53fafbf8cc88f8780c7c2aa8fae717a05311",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71cbe8f3_82c80c41",
+        "filename": "src/wasm/wrappers.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 840,
+      "author": {
+        "id": 1285172
+      },
+      "writtenOn": "2025-08-04T05:00:54Z",
+      "side": 1,
+      "message": "Thank for the review!",
+      "parentUuid": "28fc2252_aab8065c",
       "range": {
         "startLine": 840,
         "startChar": 4,
