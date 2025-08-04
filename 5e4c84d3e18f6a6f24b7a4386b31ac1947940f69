@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1682c686_d2caf43b",
+        "filename": "src/compiler/backend/riscv/code-generator-riscv.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3776,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-08-04T05:17:15Z",
+      "side": 1,
+      "message": "Maybe we could have a helper for this can-be-used-as-register-group check? It needs to be a `constexpr` helper, I guess.",
+      "revId": "5e4c84d3e18f6a6f24b7a4386b31ac1947940f69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
