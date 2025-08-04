@@ -6046,6 +6046,7 @@ v8_source_set("v8_base_without_compiler") {
       "src/wasm/wasm-subtyping.cc",
       "src/wasm/well-known-imports.cc",
       "src/wasm/wrappers.cc",
+      "src/wasm/wrappers.h",
     ]
     if (v8_wasm_random_fuzzers) {
       sources += [

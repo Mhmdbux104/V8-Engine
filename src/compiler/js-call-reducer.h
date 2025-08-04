@@ -36,6 +36,8 @@ class MapInference;
 class NodeProperties;
 class SimplifiedOperatorBuilder;
 
+bool CanInlineJSToWasmCall(const wasm::CanonicalSig* wasm_signature);
+
 // Performs strength reduction on {JSConstruct} and {JSCall} nodes,
 // which might allow inlining or other optimizations to be performed afterwards.
 class V8_EXPORT_PRIVATE JSCallReducer final : public AdvancedReducer {
