@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06c1c6bf_6ef19c6b",
+        "filename": "src/codegen/x64/assembler-x64.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 664,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-08-04T13:59:49Z",
+      "side": 1,
+      "message": "Anecdote: Today I was looking at an example Wasm code snippet implementing bubblesort and the generated x86-64 code contained a large amount of nops. Fetching this change significantly reduced that bringing the function size down from `0x24f` to `0x21f`.\n\nSo I think besides any potential runtime-regression, it is a good call to undo this change on x64 where the `CodeTargetAlign()` uses 16 Bytes alignment.",
+      "revId": "38819396587ba82c496ba082b898037024d49c0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
