@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9688ea4e_314c1667",
+        "filename": "include/v8-persistent-handle.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 494,
+      "author": {
+        "id": 1158669
+      },
+      "writtenOn": "2025-08-04T15:58:29Z",
+      "side": 1,
+      "message": "I think it would be better to change this to suppress `-Wcast-function-type` like I did in https://github.com/nodejs/node/commit/effe81f712ce343aba606c5e5c9ea30c6e1ed63c\nIt should work on all Clang versions. Otherwise we\u0027ll still see the warning in versions \u003c19",
+      "revId": "43100e0f0505d1476e5ecad4b468dd124480727b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
