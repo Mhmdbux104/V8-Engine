@@ -22,6 +22,30 @@
       },
       "revId": "0f57b2b672f7eddea798530f4909d8fb46d8ab02",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "baf32a78_bf4e8328",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1526357
+      },
+      "writtenOn": "2025-08-04T11:50:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2ad21c6d_917c6775",
+      "range": {
+        "startLine": 256,
+        "startChar": 2,
+        "endLine": 256,
+        "endChar": 8
+      },
+      "revId": "0f57b2b672f7eddea798530f4909d8fb46d8ab02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
