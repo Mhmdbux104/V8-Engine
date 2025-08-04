@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c0a6377_5f413526",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-08-04T05:13:00Z",
+      "side": 1,
+      "message": "Post merge review.",
+      "revId": "3f7ae316feb8067b32286fbf56b54f06c1c1ebb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33ca69d6_467071be",
+        "filename": "src/compiler/backend/riscv/instruction-selector-riscv64.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 649,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-08-04T05:13:00Z",
+      "side": 1,
+      "message": "Can we share more of this code with the equivalent code in `VisitInt32Sub`? Also, it would be nice with a comment that briefly explains what we\u0027re doing with the inputs to optimize the output. It looks great that we\u0027re able to drop the truncation on both sides!",
+      "revId": "3f7ae316feb8067b32286fbf56b54f06c1c1ebb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f798044e_36c3cbd6",
+        "filename": "src/compiler/backend/riscv/instruction-selector-riscv64.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 1057,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-08-04T05:13:00Z",
+      "side": 1,
+      "message": "```suggestion\n  return op.Is\u003cOpmask::kWord32Add\u003e() || op.Is\u003cOpmask::kWord32Sub\u003e() ||\n         op.Is\u003cOpmask::kWord32ShiftLeft\u003e() ||\n         op.Is\u003cOpmask::kWord32ShiftRightArithmetic\u003e() ||\n         op.Is\u003cOpmask::kWord32ShiftRightArithmeticShiftOutZeros\u003e() ||\n         op.Is\u003cOpmask::kWord32ShiftRightLogical\u003e();\n```",
+      "range": {
+        "startLine": 1050,
+        "startChar": 2,
+        "endLine": 1057,
+        "endChar": 15
+      },
+      "revId": "3f7ae316feb8067b32286fbf56b54f06c1c1ebb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80570e4d_788311a8",
+        "filename": "src/compiler/backend/riscv/instruction-selector-riscv64.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 1092,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-08-04T05:13:00Z",
+      "side": 1,
+      "message": "I\u0027d add a comment here that explains why we don\u0027t need to do anything in this case. I assume that is the purpose with the nop emitting. Maybe also explain why we need to emit anything?",
+      "revId": "3f7ae316feb8067b32286fbf56b54f06c1c1ebb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
