@@ -32,6 +32,25 @@ class V8_EXPORT_PRIVATE AccessorAssembler : public CodeStubAssembler {
   void GenerateLoadGlobalIC_NoFeedback();
   void GenerateLoadICTrampoline();
   void GenerateLoadICBaseline();
+  void GenerateLoadICInObjectNonDoubleFieldBaseline();
+  void GenerateLoadICInObjectNonDoubleField0Baseline();
+  void GenerateLoadICInObjectNonDoubleField1Baseline();
+  void GenerateLoadICInObjectNonDoubleField2Baseline();
+  void GenerateLoadICInObjectNonDoubleField3Baseline();
+  void GenerateLoadICInObjectNonDoubleField4Baseline();
+  void GenerateLoadICInObjectNonDoubleField5Baseline();
+  void GenerateLoadICInObjectNonDoubleField6Baseline();
+  void GenerateLoadICInObjectNonDoubleField7Baseline();
+  void GenerateLoadICOutOfObjectNonDoubleFieldBaseline();
+  void GenerateLoadICOutOfObjectNonDoubleField0Baseline();
+  void GenerateLoadICOutOfObjectNonDoubleField1Baseline();
+  void GenerateLoadICOutOfObjectNonDoubleField2Baseline();
+  void GenerateLoadICOutOfObjectNonDoubleField3Baseline();
+  void GenerateLoadICDoubleFieldBaseline();
+  void GenerateLoadICConstantFromPrototypeBaseline();
+  void GenerateLoadICMonomorphicBaseline();
+  void GenerateLoadICPolymorphicBaseline();
+  void GenerateLoadICGenericBaseline();
   void GenerateLoadICTrampoline_Megamorphic();
   void GenerateLoadSuperIC();
   void GenerateLoadSuperICBaseline();
@@ -289,6 +308,7 @@ class V8_EXPORT_PRIVATE AccessorAssembler : public CodeStubAssembler {
 
   enum class LoadAccessMode { kLoad, kHas };
   enum class ICMode { kNonGlobalIC, kGlobalIC };
+  enum class PatchableLoadICMode { kNone, kMono, kMonoOrPoly };
   enum ElementSupport { kOnlyProperties, kSupportElements };
   void HandleStoreICHandlerCase(
       const StoreICParameters* p, TNode<MaybeObject> handler, Label* miss,
@@ -341,7 +361,8 @@ class V8_EXPORT_PRIVATE AccessorAssembler : public CodeStubAssembler {
 
   // LoadIC contains the full LoadIC logic, while LoadIC_Noninlined contains
   // logic not inlined into Ignition bytecode handlers.
-  void LoadIC(const LoadICParameters* p);
+  void LoadIC(const LoadICParameters* p,
+              PatchableLoadICMode mode = PatchableLoadICMode::kNone);
 
   // Can be used in the receiver != lookup_start_object case.
   void LoadIC_Noninlined(const LoadICParameters* p,
