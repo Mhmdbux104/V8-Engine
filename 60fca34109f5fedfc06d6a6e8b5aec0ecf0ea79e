@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d6f75f7_e4b3494e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3397972
+      },
+      "writtenOn": "2025-08-05T08:58:54Z",
+      "side": 1,
+      "message": "Hi Camillo, would you mind taking a look at this CL? Thank you!",
+      "revId": "60fca34109f5fedfc06d6a6e8b5aec0ecf0ea79e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
