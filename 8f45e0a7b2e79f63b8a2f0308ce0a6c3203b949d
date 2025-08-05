@@ -16,6 +16,103 @@
       "message": "Still LGTM, -Clemens who is ooo, +Matthias as second reviewer.\nSide note for next time: please reply to comments to notify reviewers when they have been resolved. In case you missed it, you have to click \"Reply\" and then \"Send\" to send draft comments in batch.",
       "revId": "8f45e0a7b2e79f63b8a2f0308ce0a6c3203b949d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fcdc478e_3f10a8da",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-08-05T15:21:57Z",
+      "side": 1,
+      "message": "I am not very familiar with the stack-switching mechanism, so I have a bunch of questions. @thibaudm@chromium.org: Could you please help resolving them? 😊",
+      "revId": "8f45e0a7b2e79f63b8a2f0308ce0a6c3203b949d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e4c0729_4df3d490",
+        "filename": "src/wasm/wrappers.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 549,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-08-05T15:21:57Z",
+      "side": 1,
+      "message": "I know this was only moved, but why do we throw an error if `--stress-wasm-stack-switching` is enabled if the value is undefined? Can that only happen with the stress mode? Or is it otherwise completely fine if the suspender is undefined?",
+      "range": {
+        "startLine": 549,
+        "startChar": 12,
+        "endLine": 549,
+        "endChar": 39
+      },
+      "revId": "8f45e0a7b2e79f63b8a2f0308ce0a6c3203b949d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6ab1db2_5ff6b6c1",
+        "filename": "src/wasm/wrappers.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 568,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-08-05T15:21:57Z",
+      "side": 1,
+      "message": "This looks like it is the same block as lines 540 - 544? Would it make sense to add the `has_js_frames` condition to the condition of that block and make this an `else` branch that we only execute when `suspend !\u003d kSuspend`, so we don\u0027t generate the same call twice to reduce binary size?\n(This would be a follow-up, maybe we should add a `TODO` here?)",
+      "range": {
+        "startLine": 564,
+        "startChar": 0,
+        "endLine": 568,
+        "endChar": 25
+      },
+      "revId": "8f45e0a7b2e79f63b8a2f0308ce0a6c3203b949d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "438674fa_d9dc070c",
+        "filename": "src/wasm/wrappers.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 641,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-08-05T15:21:57Z",
+      "side": 1,
+      "message": "There is some implicit dependency between this code block being in sync with the initialization of `suspender` above.\nCan we add a `DCHECK` here to catch any kind of bug where this might get out of sync in the future?\n\n\n```suggestion\n      DCHECK_IMPLIES(suspender.is_valid() || __ generating_unreachable_operations());\n      call \u003d BuildSuspend(call, ref, suspender, \u0026old_sp, old_limit);\n```",
+      "revId": "8f45e0a7b2e79f63b8a2f0308ce0a6c3203b949d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c468f90_8a103e3c",
+        "filename": "test/mjsunit/wasm/jspi-no-stress.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-08-05T15:21:57Z",
+      "side": 1,
+      "message": "Nit: In theory we could throw the `assertUnreachable` and the wrapper could accidentally drop the error and replace it with the `WebAssembly.SuspendError`.\nTo be very safe, we could introduce a variable, modify it inside `import2` before the `assertUnreachable` and check after line 52 that the variable wasn\u0027t modified.",
+      "revId": "8f45e0a7b2e79f63b8a2f0308ce0a6c3203b949d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
