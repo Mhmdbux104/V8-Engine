@@ -153,7 +153,7 @@ class FunctionContextSpecialization final : public AllStatic {
 
 ValueNode* MaglevGraphBuilder::TryGetParentContext(ValueNode* node) {
   if (CreateFunctionContext* n = node->TryCast<CreateFunctionContext>()) {
-    return n->context().node();
+    return n->input_node(CreateFunctionContext::kContextIndex);
   }
 
   if (InlinedAllocation* alloc = node->TryCast<InlinedAllocation>()) {
@@ -166,7 +166,7 @@ ValueNode* MaglevGraphBuilder::TryGetParentContext(ValueNode* node) {
       case Runtime::kPushBlockContext:
       case Runtime::kPushCatchContext:
       case Runtime::kNewFunctionContext:
-        return n->context().node();
+        return n->input_node(CallRuntime::kContextIndex);
       default:
         break;
     }
@@ -3609,16 +3609,15 @@ MaglevGraphBuilder::BranchResult MaglevGraphBuilder::BuildBranchIfUndetectable(
 #ifdef V8_ENABLE_EXPERIMENTAL_UNDEFINED_DOUBLE
     case Opcode::kHoleyFloat64IsUndefinedOrHole:
       return BuildBranchIfFloat64IsUndefinedOrHole(
-          builder,
-          result->Cast<HoleyFloat64IsUndefinedOrHole>()->input().node());
+          builder, result->Cast<HoleyFloat64IsUndefinedOrHole>()->input_node());
 #else
     case Opcode::kHoleyFloat64IsHole:
       return BuildBranchIfFloat64IsHole(
-          builder, result->Cast<HoleyFloat64IsHole>()->input().node());
+          builder, result->Cast<HoleyFloat64IsHole>()->input_node());
 #endif  // V8_ENABLE_EXPERIMENTAL_UNDEFINED_DOUBLE
     case Opcode::kTestUndetectable:
       return builder.Build<BranchIfUndetectable>(
-          {result->Cast<TestUndetectable>()->value().node()},
+          {result->Cast<TestUndetectable>()->input_node()},
           result->Cast<TestUndetectable>()->check_type());
     default:
       UNREACHABLE();
@@ -11443,7 +11442,8 @@ ReduceResult MaglevGraphBuilder::ReduceCall(
   if (FastCreateClosure* fast_create_closure =
           target_node->TryCast<FastCreateClosure>()) {
     MaybeReduceResult result = TryReduceCallForNewClosure(
-        fast_create_closure, fast_create_closure->context().node(),
+        fast_create_closure,
+        fast_create_closure->input_node(FastCreateClosure::kContextIndex),
 #ifdef V8_ENABLE_LEAPTIERING
         fast_create_closure->feedback_cell().dispatch_handle(),
 #endif
@@ -11453,7 +11453,8 @@ ReduceResult MaglevGraphBuilder::ReduceCall(
   } else if (CreateClosure* create_closure =
                  target_node->TryCast<CreateClosure>()) {
     MaybeReduceResult result = TryReduceCallForNewClosure(
-        create_closure, create_closure->context().node(),
+        create_closure,
+        create_closure->input_node(CreateClosure::kContextIndex),
 #ifdef V8_ENABLE_LEAPTIERING
         create_closure->feedback_cell().dispatch_handle(),
 #endif
@@ -14467,7 +14468,7 @@ MaglevGraphBuilder::BranchResult MaglevGraphBuilder::BuildBranchIfRootConstant(
   while (LogicalNot* logical_not = node->TryCast<LogicalNot>()) {
     // Bypassing logical not(s) on the input and swapping true/false
     // destinations.
-    node = logical_not->value().node();
+    node = logical_not->input_node();
     builder.SwapTargets();
   }
 
@@ -14491,54 +14492,58 @@ MaglevGraphBuilder::BranchResult MaglevGraphBuilder::BuildBranchIfRootConstant(
   switch (node->opcode()) {
     case Opcode::kTaggedEqual:
       return BuildBranchIfReferenceEqual(
-          builder, node->Cast<TaggedEqual>()->lhs().node(),
-          node->Cast<TaggedEqual>()->rhs().node());
+          builder,
+          node->Cast<TaggedEqual>()->input_node(TaggedEqual::kLeftIndex),
+          node->Cast<TaggedEqual>()->input_node(TaggedEqual::kRightIndex));
     case Opcode::kTaggedNotEqual:
       // Swapped true and false targets.
       builder.SwapTargets();
       return BuildBranchIfReferenceEqual(
-          builder, node->Cast<TaggedNotEqual>()->lhs().node(),
-          node->Cast<TaggedNotEqual>()->rhs().node());
+          builder,
+          node->Cast<TaggedNotEqual>()->input_node(TaggedNotEqual::kLeftIndex),
+          node->Cast<TaggedNotEqual>()->input_node(
+              TaggedNotEqual::kRightIndex));
     case Opcode::kInt32Compare:
       return builder.Build<BranchIfInt32Compare>(
-          {node->Cast<Int32Compare>()->left_input().node(),
-           node->Cast<Int32Compare>()->right_input().node()},
+          {node->Cast<Int32Compare>()->input_node(Int32Compare::kLeftIndex),
+           node->Cast<Int32Compare>()->input_node(Int32Compare::kRightIndex)},
           node->Cast<Int32Compare>()->operation());
     case Opcode::kFloat64Compare:
       return builder.Build<BranchIfFloat64Compare>(
-          {node->Cast<Float64Compare>()->left_input().node(),
-           node->Cast<Float64Compare>()->right_input().node()},
+          {node->Cast<Float64Compare>()->input_node(Float64Compare::kLeftIndex),
+           node->Cast<Float64Compare>()->input_node(
+               Float64Compare::kRightIndex)},
           node->Cast<Float64Compare>()->operation());
     case Opcode::kInt32ToBoolean:
       if (node->Cast<Int32ToBoolean>()->flip()) {
         builder.SwapTargets();
       }
       return builder.Build<BranchIfInt32ToBooleanTrue>(
-          {node->Cast<Int32ToBoolean>()->value().node()});
+          {node->Cast<Int32ToBoolean>()->input_node()});
     case Opcode::kIntPtrToBoolean:
       if (node->Cast<IntPtrToBoolean>()->flip()) {
         builder.SwapTargets();
       }
       return builder.Build<BranchIfIntPtrToBooleanTrue>(
-          {node->Cast<IntPtrToBoolean>()->value().node()});
+          {node->Cast<IntPtrToBoolean>()->input_node()});
     case Opcode::kFloat64ToBoolean:
       if (node->Cast<Float64ToBoolean>()->flip()) {
         builder.SwapTargets();
       }
       return builder.Build<BranchIfFloat64ToBooleanTrue>(
-          {node->Cast<Float64ToBoolean>()->value().node()});
+          {node->Cast<Float64ToBoolean>()->input_node()});
     case Opcode::kTestUndetectable:
       return builder.Build<BranchIfUndetectable>(
-          {node->Cast<TestUndetectable>()->value().node()},
+          {node->Cast<TestUndetectable>()->input_node()},
           node->Cast<TestUndetectable>()->check_type());
 #ifdef V8_ENABLE_EXPERIMENTAL_UNDEFINED_DOUBLE
     case Opcode::kHoleyFloat64IsUndefinedOrHole:
       return builder.Build<BranchIfFloat64IsUndefinedOrHole>(
-          {node->Cast<HoleyFloat64IsUndefinedOrHole>()->input().node()});
+          {node->Cast<HoleyFloat64IsUndefinedOrHole>()->input_node()});
 #else
     case Opcode::kHoleyFloat64IsHole:
       return builder.Build<BranchIfFloat64IsHole>(
-          {node->Cast<HoleyFloat64IsHole>()->input().node()});
+          {node->Cast<HoleyFloat64IsHole>()->input_node()});
 #endif  // V8_ENABLE_EXPERIMENTAL_UNDEFINED_DOUBLE
     default:
       return builder.Build<BranchIfRootConstant>({node}, RootIndex::kTrueValue);
@@ -14963,7 +14968,8 @@ ReduceResult MaglevGraphBuilder::VisitForInNext() {
       current_for_in_state.receiver = receiver;
       if (ToObject* to_object =
               current_for_in_state.receiver->TryCast<ToObject>()) {
-        current_for_in_state.receiver = to_object->value_input().node();
+        current_for_in_state.receiver =
+            to_object->input_node(ToObject::kValueIndex);
       }
       current_for_in_state.receiver_needs_map_check = false;
       current_for_in_state.cache_type = cache_type;
