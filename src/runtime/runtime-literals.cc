@@ -11,6 +11,9 @@
 #include "src/objects/heap-number-inl.h"
 #include "src/objects/js-regexp-inl.h"
 #include "src/objects/literal-objects-inl.h"
+#include "src/objects/property-descriptor-object.h"
+#include "src/objects/property-descriptor.h"
+#include "src/objects/property-details.h"
 #include "src/runtime/runtime.h"
 
 namespace v8 {
@@ -577,6 +580,128 @@ RUNTIME_FUNCTION(Runtime_CreateObjectLiteral) {
   RETURN_RESULT_OR_FAILURE(
       isolate, CreateLiteral<ObjectLiteralHelper>(
                    isolate, maybe_vector, literals_index, description, flags));
+}
+
+// enum class PrivateMemberType {
+//   kPrivateField,
+//   kPrivateAccessor,
+//   kPrivateMethod,
+// };
+
+// struct PrivateMember {
+//   PrivateMemberType type;
+//   // It's the class constructor for static methods/accessors,
+//   // the brand symbol for instance methods/accessors,
+//   // and the private name symbol for fields.
+//   Handle<Object> brand_or_field_symbol;
+//   Handle<Object> value;
+// };
+
+RUNTIME_FUNCTION(Runtime_MergeProtoDef) {
+  HandleScope scope(isolate);
+  DCHECK_EQ(2, args.length());
+  DirectHandle<Context> context(isolate->context(), isolate);
+  DirectHandle<JSObject> acc_obj = args.at<JSObject>(0);  // acc JS Object
+  Handle<ObjectBoilerplateDescription> object_boilerplate_description =
+      args.at<ObjectBoilerplateDescription>(1);
+
+  bool slow_path = false;
+
+  // Proxy and any non-function not welcome
+  if (!IsJSFunction(*acc_obj) || IsJSProxy(*acc_obj) ||
+      IsJSGlobalProxy(*acc_obj) || !IsJSReceiver(*acc_obj)) {
+    slow_path = true;
+    (void)slow_path;
+  }
+
+  DirectHandle<JSFunction> acc_fun = Cast<JSFunction>(acc_obj);
+
+  // There is a property "prototype" on the JSFunction prototype chain in the
+  // accumulator and it is NOT and accessor, but a raw object
+  {
+    PropertyDescriptor desc;
+    DirectHandle<Object> proto_key = isolate->factory()->prototype_string();
+    PropertyKey lookup_key(isolate, proto_key);
+    LookupIterator it(isolate, acc_fun, lookup_key,
+                      LookupIterator::PROTOTYPE_CHAIN_SKIP_INTERCEPTOR);
+    Maybe<bool> property_found =
+        JSAccessorPropertyDescriptor::GetOwnPropertyDescriptor(&it, &desc);
+
+    if (!property_found.IsJust() || !property_found.FromJust() ||
+        PropertyDescriptor::IsAccessorDescriptor(&desc)) {
+      slow_path = true;
+      (void)slow_path;
+    }
+  }
+
+  DirectHandle<Object> prototype =
+      JSFunction::GetFunctionPrototype(isolate, acc_fun);
+
+  // Make sure None of the keys we are writting are setters
+  int length = object_boilerplate_description->boilerplate_properties_count();
+
+  for (int index = 0; index < length; index++) {
+    PropertyDescriptor desc;
+    DirectHandle<Object> key(object_boilerplate_description->name(index),
+                             isolate);
+    PropertyKey lookup_key(isolate, key);
+    LookupIterator it(isolate, Cast<JSObject>(prototype), lookup_key,
+                      LookupIterator::PROTOTYPE_CHAIN_SKIP_INTERCEPTOR);
+    Maybe<bool> property_found =
+        JSAccessorPropertyDescriptor::GetOwnPropertyDescriptor(&it, &desc);
+
+    if (property_found.IsJust() && property_found.FromJust() &&
+        PropertyDescriptor::IsAccessorDescriptor(&desc)) {
+      slow_path = true;
+      (void)slow_path;
+    }
+  }
+
+  // It should now be safe to perform a fast merge
+  for (int index = 0; index < length; index++) {
+    DirectHandle<Object> key(object_boilerplate_description->name(index),
+                             isolate);
+    Handle<Object> value(object_boilerplate_description->value(index), isolate);
+
+    if (IsHeapObject(*value)) {
+      if (IsArrayBoilerplateDescription(Cast<HeapObject>(*value), isolate)) {
+        auto array_boilerplate = Cast<ArrayBoilerplateDescription>(value);
+        value = CreateArrayLiteral(isolate, array_boilerplate,
+                                   AllocationType::kMap);
+
+      } else if (IsObjectBoilerplateDescription(Cast<HeapObject>(*value),
+                                                isolate)) {
+        auto object_boilerplate = Cast<ObjectBoilerplateDescription>(value);
+        value = CreateObjectLiteral(isolate, object_boilerplate,
+                                    object_boilerplate->flags(),
+                                    AllocationType::kMap);
+      } else if (IsSharedFunctionInfo(Cast<HeapObject>(*value), isolate)) {
+        auto shared = Cast<SharedFunctionInfo>(value);
+        value = Factory::JSFunctionBuilder{isolate, shared, context}
+                    .set_allocation_type(AllocationType::kYoung)
+                    .Build();
+      }
+    }
+
+    uint32_t element_index = 0;
+    if (Object::ToArrayIndex(*key, &element_index)) {
+      // Array index (uint32).
+      if (IsUninitialized(*value, isolate)) {
+        value = handle(Smi::zero(), isolate);
+      }
+      JSObject::SetOwnElementIgnoreAttributes(Cast<JSObject>(prototype),
+                                              element_index, value, NONE)
+          .Check();
+    } else {
+      DirectHandle<String> name = Cast<String>(key);
+      DCHECK(!name->AsArrayIndex(&element_index));
+      JSObject::SetOwnPropertyIgnoreAttributes(Cast<JSObject>(prototype), name,
+                                               value, NONE)
+          .Check();
+    }
+  }
+
+  return *acc_obj;
 }
 
 RUNTIME_FUNCTION(Runtime_CreateArrayLiteral) {
