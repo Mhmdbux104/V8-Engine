@@ -131,6 +131,17 @@ class V8_EXPORT_PRIVATE Operator : public NON_EXPORTED_BASE(ZoneObject) {
 
   void PrintPropsTo(std::ostream& os) const;
 
+#ifdef DEBUG
+  // Tag for checking whether the subclass matches when downcasting. Each
+  // subclass (which are mostly template specializations of Operator1) can
+  // define a static ClassTag which will have a per-class pointer identity.
+  struct ClassTag_t {};
+  virtual const ClassTag_t* ClassTag() const {
+    static constexpr ClassTag_t kCanonicalClassTag = {};
+    return &kCanonicalClassTag;
+  }
+#endif
+
  protected:
   virtual void PrintToImpl(std::ostream& os, PrintVerbosity verbose) const;
 
@@ -153,19 +164,22 @@ V8_EXPORT_PRIVATE std::ostream& operator<<(std::ostream& os,
 
 // Default equality function for below Operator1<*> class.
 template <typename T>
-struct OpEqualTo : public std::equal_to<T> {};
-
+V8_EXPORT_PRIVATE struct OpEqualTo : public std::equal_to<T> {};
 
 // Default hashing function for below Operator1<*> class.
 template <typename T>
-struct OpHash : public base::hash<T> {};
-
+V8_EXPORT_PRIVATE struct OpHash : public base::hash<T> {};
 
 // A templatized implementation of Operator that has one static parameter of
 // type {T} with the proper default equality and hashing functions.
 template <typename T, typename Pred = OpEqualTo<T>, typename Hash = OpHash<T>>
 class Operator1 : public Operator {
  public:
+  static const Operator1* Cast(const Operator* op) {
+    DCHECK_EQ(op->ClassTag(), &kCanonicalClassTag);
+    return static_cast<const Operator1*>(op);
+  }
+
   Operator1(Opcode opcode, Properties properties, const char* mnemonic,
             size_t value_in, size_t effect_in, size_t control_in,
             size_t value_out, size_t effect_out, size_t control_out,
@@ -202,7 +216,15 @@ class Operator1 : public Operator {
     PrintParameter(os, verbose);
   }
 
+#ifdef DEBUG
+  const ClassTag_t* ClassTag() const final { return &kCanonicalClassTag; }
+#endif
+
  private:
+#ifdef DEBUG
+  V8_EXPORT_PRIVATE static constexpr ClassTag_t kCanonicalClassTag = {};
+#endif
+
   T const parameter_;
   Pred const pred_;
   Hash const hash_;
@@ -212,8 +234,7 @@ class Operator1 : public Operator {
 // Helper to extract parameters from Operator1<*> operator.
 template <typename T>
 inline T const& OpParameter(const Operator* op) {
-  return reinterpret_cast<const Operator1<T, OpEqualTo<T>, OpHash<T>>*>(op)
-      ->parameter();
+  return Operator1<T>::Cast(op)->parameter();
 }
 
 
