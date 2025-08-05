@@ -327,9 +327,12 @@ bool LookupIterator::IsCacheableTransition() {
 }
 
 // static
-void LookupIterator::UpdateProtector(Isolate* isolate,
-                                     DirectHandle<JSAny> receiver,
-                                     DirectHandle<Name> name) {
+void LookupIterator::UpdateProtector(
+    Isolate* isolate, DirectHandle<JSAny> receiver, DirectHandle<Name> name,
+    MaybeDirectHandle<Object> value,
+    std::optional<PropertyAttributes> attributes,
+    MaybeDirectHandle<Object> old_value,
+    std::optional<PropertyAttributes> old_attributes) {
   RCS_SCOPE(isolate, RuntimeCallCounterId::kUpdateProtector);
   DCHECK(IsInternalizedString(*name) || IsSymbol(*name));
 
@@ -351,13 +354,19 @@ void LookupIterator::UpdateProtector(Isolate* isolate,
 #endif  // DEBUG
 
   if (maybe_protector) {
-    InternalUpdateProtector(isolate, receiver, name);
+    InternalUpdateProtector(isolate, receiver, name, value, attributes,
+                            old_value, old_attributes);
   }
 }
 
-void LookupIterator::UpdateProtector() {
+void LookupIterator::UpdateProtector(
+    MaybeDirectHandle<Object> value,
+    std::optional<PropertyAttributes> attributes,
+    MaybeDirectHandle<Object> old_value,
+    std::optional<PropertyAttributes> old_attributes) {
   if (IsElement()) return;
-  UpdateProtector(isolate_, receiver_, name_);
+  UpdateProtector(isolate_, receiver_, name_, value, attributes, old_value,
+                  old_attributes);
 }
 
 InternalIndex LookupIterator::descriptor_number() const {
