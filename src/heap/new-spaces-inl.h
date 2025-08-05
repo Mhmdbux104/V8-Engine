@@ -16,6 +16,7 @@
 #include "src/objects/objects-inl.h"
 #include "src/objects/tagged-impl.h"
 #include "src/objects/tagged.h"
+#include "src/sandbox/check.h"
 
 namespace v8 {
 namespace internal {
@@ -76,6 +77,8 @@ Tagged<HeapObject> SemiSpaceObjectIterator::Next() {
     }
     Tagged<HeapObject> object = HeapObject::FromAddress(current_);
     current_ += ALIGN_TO_ALLOCATION_ALIGNMENT(object->Size());
+    // Check that object iteration doesn't exceed the current page.
+    SBXCHECK(PageMetadata::FromHeapObject(object)->ContainsLimit(current_));
     if (!IsFreeSpaceOrFiller(object)) return object;
   }
 }
