@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be8d932f_2acc8505",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-08-05T06:58:06Z",
+      "side": 1,
+      "message": "LGTM (with comment), if we can also land https://crrev.com/i/8479740.\n\n+Camillo to confirm that we can use the other bots as well. I wasn\u0027t sure what the Linux Android bot is doing. I assume it\u0027s not actually using any Android devices, since it also seemingly just used a GCE bot in the flex pool?",
+      "revId": "04993fcb04ad0a5371779a9b2a9db00225d64b67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed4ca537_6c3bdd02",
+        "filename": "builders/crossbench.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-08-05T06:58:06Z",
+      "side": 1,
+      "message": "Please set one more dimension in V8 pools: host_class: default\n\nhttps://chromium-swarm.appspot.com/botlist?c\u003did\u0026c\u003dtask\u0026c\u003dos\u0026c\u003dstatus\u0026d\u003dasc\u0026f\u003dhost_class%3Adefault\u0026f\u003dpool%3Aluci.v8.try\u0026s\u003did\n\nOtherwise it can grab unsuited 1-core bots or beefy bots.",
+      "revId": "04993fcb04ad0a5371779a9b2a9db00225d64b67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
