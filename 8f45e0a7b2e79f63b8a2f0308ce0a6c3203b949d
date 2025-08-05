@@ -245,6 +245,24 @@
       "message": "Nit: In theory we could throw the `assertUnreachable` and the wrapper could accidentally drop the error and replace it with the `WebAssembly.SuspendError`.\nTo be very safe, we could introduce a variable, modify it inside `import2` before the `assertUnreachable` and check after line 52 that the variable wasn\u0027t modified.",
       "revId": "8f45e0a7b2e79f63b8a2f0308ce0a6c3203b949d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d0665d8_a9be45d5",
+        "filename": "test/mjsunit/wasm/jspi-no-stress.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2025-08-05T16:04:28Z",
+      "side": 1,
+      "message": "Ah, well, this is more or less how @robert.hood.chatham@gmail.com initially wrote the test, and I was the one to suggest using `assertUnreachable()` instead since this seemed simpler...\nThe wrapper does not have any exception handler so I don\u0027t think this is something we actually have to worry about, but I don\u0027t mind reverting to the old variable-based test if we want to be extra careful.",
+      "parentUuid": "7c468f90_8a103e3c",
+      "revId": "8f45e0a7b2e79f63b8a2f0308ce0a6c3203b949d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
