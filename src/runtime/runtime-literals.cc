@@ -579,6 +579,71 @@ RUNTIME_FUNCTION(Runtime_CreateObjectLiteral) {
                    isolate, maybe_vector, literals_index, description, flags));
 }
 
+RUNTIME_FUNCTION(Runtime_MergeProtoDef) {
+  HandleScope scope(isolate);
+  DCHECK_EQ(2, args.length());
+  DirectHandle<Context> context(isolate->context(), isolate);
+  DirectHandle<JSFunction> acc_obj = args.at<JSFunction>(0);  // acc JS Object
+  Handle<ObjectBoilerplateDescription> object_boilerplate_description =
+      args.at<ObjectBoilerplateDescription>(1);
+
+  // PrototypeIterator iter(isolate, acc_obj, kStartAtReceiver);
+  // iter.Advance();
+  // DirectHandle<Object> prototype = PrototypeIterator::GetCurrent(iter);
+  // if (IsNull(*prototype, isolate)) {
+  //   return nullptr;
+  // }
+
+  DirectHandle<Object> prototype =
+      JSFunction::GetFunctionPrototype(isolate, acc_obj);
+
+  int length = object_boilerplate_description->boilerplate_properties_count();
+  for (int index = 0; index < length; index++) {
+    DirectHandle<Object> key(object_boilerplate_description->name(index),
+                             isolate);
+    Handle<Object> value(object_boilerplate_description->value(index), isolate);
+
+    if (IsHeapObject(*value)) {
+      if (IsArrayBoilerplateDescription(Cast<HeapObject>(*value), isolate)) {
+        auto array_boilerplate = Cast<ArrayBoilerplateDescription>(value);
+        value = CreateArrayLiteral(isolate, array_boilerplate,
+                                   AllocationType::kMap);
+
+      } else if (IsObjectBoilerplateDescription(Cast<HeapObject>(*value),
+                                                isolate)) {
+        auto object_boilerplate = Cast<ObjectBoilerplateDescription>(value);
+        value = CreateObjectLiteral(isolate, object_boilerplate,
+                                    object_boilerplate->flags(),
+                                    AllocationType::kMap);
+      } else if (IsSharedFunctionInfo(Cast<HeapObject>(*value), isolate)) {
+        auto shared = Cast<SharedFunctionInfo>(value);
+        value = Factory::JSFunctionBuilder{isolate, shared, context}
+                    .set_allocation_type(AllocationType::kYoung)
+                    .Build();
+      }
+    }
+
+    uint32_t element_index = 0;
+    if (Object::ToArrayIndex(*key, &element_index)) {
+      // Array index (uint32).
+      if (IsUninitialized(*value, isolate)) {
+        value = handle(Smi::zero(), isolate);
+      }
+      JSObject::SetOwnElementIgnoreAttributes(Cast<JSObject>(prototype),
+                                              element_index, value, NONE)
+          .Check();
+    } else {
+      DirectHandle<String> name = Cast<String>(key);
+      DCHECK(!name->AsArrayIndex(&element_index));
+      JSObject::SetOwnPropertyIgnoreAttributes(Cast<JSObject>(prototype), name,
+                                               value, NONE)
+          .Check();
+    }
+  }
+
+  return *acc_obj;
+}
+
 RUNTIME_FUNCTION(Runtime_CreateArrayLiteral) {
   HandleScope scope(isolate);
   DCHECK_EQ(4, args.length());

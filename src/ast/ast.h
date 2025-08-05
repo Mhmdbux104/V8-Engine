@@ -1288,6 +1288,49 @@ class ObjectLiteralProperty final : public LiteralProperty {
   bool emit_store_;
 };
 
+class ProtoAssignmentSeqBuilder final : public LiteralBoilerplateBuilder {
+ public:
+  explicit ProtoAssignmentSeqBuilder(
+      const std::vector<std::pair<Property*, Expression*>>& properties)
+      : properties_(properties) {}
+
+  ~ProtoAssignmentSeqBuilder() = default;
+
+  ProtoAssignmentSeqBuilder(const ProtoAssignmentSeqBuilder& other) = delete;
+  ProtoAssignmentSeqBuilder(ProtoAssignmentSeqBuilder&& other)
+      V8_NOEXCEPT = delete;
+  ProtoAssignmentSeqBuilder& operator=(const ProtoAssignmentSeqBuilder& other)
+      V8_NOEXCEPT = delete;
+  ProtoAssignmentSeqBuilder& operator=(ProtoAssignmentSeqBuilder&& other)
+      V8_NOEXCEPT = delete;
+
+  // Populate the boilerplate description.
+  template <typename IsolateT>
+  void BuildBoilerplateDescription(IsolateT* isolate);
+
+  // Get the boilerplate description, populating it if necessary.
+  template <typename IsolateT>
+  Handle<ObjectBoilerplateDescription> GetOrBuildBoilerplateDescription(
+      IsolateT* isolate) {
+    if (boilerplate_description_.is_null()) {
+      BuildBoilerplateDescription(isolate);
+    }
+    return boilerplate_description_;
+  }
+
+  DirectHandle<ObjectBoilerplateDescription> boilerplate_description() const {
+    DCHECK(!boilerplate_description_.is_null());
+    return boilerplate_description_;
+  }
+  template <typename IsolateT>
+  static DirectHandle<Object> GetBoilerplateValue(Expression* expression,
+                                                  IsolateT* isolate);
+
+ private:
+  std::vector<std::pair<Property*, Expression*>> properties_;
+  IndirectHandle<ObjectBoilerplateDescription> boilerplate_description_;
+};
+
 // class for build object boilerplate
 class ObjectLiteralBoilerplateBuilder final : public LiteralBoilerplateBuilder {
  public:
@@ -1307,6 +1350,7 @@ class ObjectLiteralBoilerplateBuilder final : public LiteralBoilerplateBuilder {
     DCHECK(!boilerplate_description_.is_null());
     return boilerplate_description_;
   }
+
   // Determines whether the {CreateShallowArrayLiteral} builtin can be used.
   bool IsFastCloningSupported() const;
 
@@ -1879,7 +1923,6 @@ class CallRuntime final : public Expression {
   ZonePtrList<Expression> arguments_;
 };
 
-
 class UnaryOperation final : public Expression {
  public:
   Token::Value op() const { return OperatorField::decode(bit_field_); }
@@ -1899,7 +1942,6 @@ class UnaryOperation final : public Expression {
 
   using OperatorField = Expression::NextBitField<Token::Value, 7>;
 };
-
 
 class BinaryOperation final : public Expression {
  public:
@@ -2020,7 +2062,6 @@ class CountOperation final : public Expression {
   Expression* expression_;
 };
 
-
 class CompareOperation final : public Expression {
  public:
   Token::Value op() const { return OperatorField::decode(bit_field_); }
@@ -2049,7 +2090,6 @@ class CompareOperation final : public Expression {
 
   using OperatorField = Expression::NextBitField<Token::Value, 7>;
 };
-
 
 class Spread final : public Expression {
  public:
@@ -2103,10 +2143,11 @@ class ConditionalChain : public Expression {
   }
 
   // Conditional Chain Expression stores the conditional chain entries out of
-  // line, along with their operation's position. The else expression is stored
-  // inline. This Expression is reserved for ternary operations that have more
-  // than one conditional chain entry. For ternary operations with only one
-  // conditional chain entry, the Conditional Expression is used instead.
+  // line, along with their operation's position. The else expression is
+  // stored inline. This Expression is reserved for ternary operations that
+  // have more than one conditional chain entry. For ternary operations with
+  // only one conditional chain entry, the Conditional Expression is used
+  // instead.
   //
   // So an conditional chain:
   //
@@ -2218,16 +2259,16 @@ class CompoundAssignment final : public Assignment {
 // YieldStar
 // Await
 //
-// Our Yield is different from the JS yield in that it "returns" its argument as
-// is, without wrapping it in an iterator result object.  Such wrapping, if
+// Our Yield is different from the JS yield in that it "returns" its argument
+// as is, without wrapping it in an iterator result object.  Such wrapping, if
 // desired, must be done beforehand (see the parser).
 class Suspend : public Expression {
  public:
   // With {kNoControl}, the {Suspend} behaves like yield, except that it never
   // throws and never causes the current generator to return. This is used to
   // desugar yield*.
-  // TODO(caitp): remove once yield* desugaring for async generators is handled
-  // in BytecodeGenerator.
+  // TODO(caitp): remove once yield* desugaring for async generators is
+  // handled in BytecodeGenerator.
   enum OnAbruptResume { kOnExceptionThrow, kNoControl };
 
   Expression* expression() const { return expression_; }
@@ -2292,7 +2333,6 @@ class Throw final : public Expression {
 
   Expression* exception_;
 };
-
 
 class FunctionLiteral final : public Expression {
  public:
@@ -2793,7 +2833,6 @@ class NativeFunctionLiteral final : public Expression {
   v8::Extension* extension_;
 };
 
-
 class SuperPropertyReference final : public Expression {
  public:
   VariableProxy* home_object() const { return home_object_; }
@@ -2807,7 +2846,6 @@ class SuperPropertyReference final : public Expression {
 
   VariableProxy* home_object_;
 };
-
 
 class SuperCallReference final : public Expression {
  public:
