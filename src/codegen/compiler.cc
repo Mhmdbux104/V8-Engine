@@ -1990,9 +1990,9 @@ void BackgroundCompileTask::Run(
   // Update the character stream's runtime call stats.
   info.character_stream()->set_runtime_call_stats(info.runtime_call_stats());
 
-  Parser parser(isolate, &info);
+  std::unique_ptr<Parser> parser = std::make_unique<Parser>(isolate, &info);
   if (flags().is_toplevel()) {
-    parser.InitializeEmptyScopeChain(&info);
+    parser->InitializeEmptyScopeChain(&info);
   } else {
     // TODO(leszeks): Consider keeping Scope zones alive between compile tasks
     // and passing the Scope for the FunctionLiteral through here directly
@@ -2004,14 +2004,14 @@ void BackgroundCompileTask::Run(
       maybe_outer_scope_info =
           direct_handle(shared_info->GetOuterScopeInfo(), isolate);
     }
-    parser.DeserializeScopeChain(
+    parser->DeserializeScopeChain(
         isolate, &info, maybe_outer_scope_info,
         Scope::DeserializationMode::kIncludingVariables);
   }
 
-  parser.ParseOnBackground(isolate, &info, script_, start_position_,
-                           end_position_, function_literal_id_);
-  parser.UpdateStatistics(script_, &use_counts_, &total_preparse_skipped_);
+  parser->ParseOnBackground(isolate, &info, script_, start_position_,
+                            end_position_, function_literal_id_);
+  parser->UpdateStatistics(script_, &use_counts_, &total_preparse_skipped_);
 
   TRACE_EVENT0(TRACE_DISABLED_BY_DEFAULT("v8.compile"),
                "V8.CompileCodeBackground");
