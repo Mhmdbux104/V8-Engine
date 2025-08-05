@@ -82,6 +82,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9bff3db7_0afefc84",
+        "filename": "src/wasm/wrappers.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 549,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-08-05T16:02:16Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "7e457a47_9dd0d956",
+      "range": {
+        "startLine": 549,
+        "startChar": 12,
+        "endLine": 549,
+        "endChar": 39
+      },
+      "revId": "8f45e0a7b2e79f63b8a2f0308ce0a6c3203b949d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c6ab1db2_5ff6b6c1",
@@ -129,6 +153,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4fdf1f12_8fe532a5",
+        "filename": "src/wasm/wrappers.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 568,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-08-05T16:02:16Z",
+      "side": 1,
+      "message": "Ah, I didn\u0027t notice that, right, then let\u0027s keep it simple here.",
+      "parentUuid": "3a0b024e_62729958",
+      "range": {
+        "startLine": 564,
+        "startChar": 0,
+        "endLine": 568,
+        "endChar": 25
+      },
+      "revId": "8f45e0a7b2e79f63b8a2f0308ce0a6c3203b949d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "438674fa_d9dc070c",
@@ -160,6 +208,24 @@
       "side": 1,
       "message": "nit (s/||/,/):\n```suggestion\n      DCHECK_IMPLIES(!suspender.is_valid(), __ generating_unreachable_operations());\n      call \u003d BuildSuspend(call, ref, suspender, \u0026old_sp, old_limit);\n```\nBut otherwise SGTM.",
       "parentUuid": "438674fa_d9dc070c",
+      "revId": "8f45e0a7b2e79f63b8a2f0308ce0a6c3203b949d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49cfb7c5_29b643e1",
+        "filename": "src/wasm/wrappers.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 641,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-08-05T16:02:16Z",
+      "side": 1,
+      "message": "Oops, I started with a `DCHECK_IMPLIES` and then changed it to `DCHECK` but forgot to update the name. 😊",
+      "parentUuid": "10760991_e44c2b9b",
       "revId": "8f45e0a7b2e79f63b8a2f0308ce0a6c3203b949d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
