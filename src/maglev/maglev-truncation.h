@@ -122,8 +122,8 @@ class PropagateTruncationProcessor {
     if constexpr (std::is_same_v<NodeT, ReturnedValue>) {
       return;
     }
-    for (Input& input : *node) {
-      DCHECK_NE(input.node()->value_representation(),
+    for (int i = 0; i < node->input_count(); i++) {
+      DCHECK_NE(node->input_node(i)->value_representation(),
                 ValueRepresentation::kFloat64);
     }
 #endif  // DEBUG

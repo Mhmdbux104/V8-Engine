@@ -109,7 +109,7 @@ MaglevPhiRepresentationSelector::ProcessPhi(Phi* node) {
 
   bool has_tagged_phi_input = false;
   for (int i = 0; i < node->input_count(); i++) {
-    ValueNode* input = node->input(i).node();
+    ValueNode* input = node->input_node(i);
     if (input->Is<SmiConstant>()) {
       // Could be any representation. We treat such inputs as Int32, since we
       // later allow ourselves to promote Int32 to Float64 if needed (but we
@@ -133,7 +133,7 @@ MaglevPhiRepresentationSelector::ProcessPhi(Phi* node) {
       // If we want to untag {node}, then we'll drop the conversion and use its
       // input instead.
       input_reprs.Add(
-          input->input(0).node()->properties().value_representation());
+          input->input_node(0)->properties().value_representation());
     } else if (Phi* input_phi = input->TryCast<Phi>()) {
       if (!input_phi->is_tagged()) {
         input_reprs.Add(input_phi->value_representation());
@@ -351,7 +351,7 @@ void MaglevPhiRepresentationSelector::EnsurePhiInputsTagged(Phi* phi) {
 
   const int skip_backedge = phi->is_loop_phi() ? 1 : 0;
   for (int i = 0; i < phi->input_count() - skip_backedge; i++) {
-    ValueNode* input = phi->input(i).node();
+    ValueNode* input = phi->input_node(i);
     if (Phi* phi_input = input->TryCast<Phi>()) {
       phi->change_input(i,
                         EnsurePhiTagged(phi_input, phi->predecessor_at(i),
@@ -470,7 +470,7 @@ void MaglevPhiRepresentationSelector::ConvertTaggedPhiTo(
   phi->change_representation(repr);
 
   for (int input_index = 0; input_index < phi->input_count(); input_index++) {
-    ValueNode* input = phi->input(input_index).node();
+    ValueNode* input = phi->input_node(input_index);
 #define TRACE_INPUT_LABEL \
   "    @ Input " << input_index << " (" << PrintNodeLabel(input) << ")"
 
@@ -508,7 +508,7 @@ void MaglevPhiRepresentationSelector::ConvertTaggedPhiTo(
       // Unwrapping the conversion.
       DCHECK_EQ(input->value_representation(), ValueRepresentation::kTagged);
       // Needs to insert a new conversion.
-      ValueNode* bypassed_input = input->input(0).node();
+      ValueNode* bypassed_input = input->input_node(0);
       ValueRepresentation from_repr = bypassed_input->value_representation();
       ValueNode* new_input;
       if (from_repr == repr) {
@@ -708,16 +708,16 @@ ValueNode* MaglevPhiRepresentationSelector::GetReplacementForPhiInputConversion(
                   << ": Replacing old conversion with a "
                   << OpcodeToString(NodeBase::opcode_of<NodeT>));
   return AddNewNodeNoInputConversionAtBlockEnd<NodeT>(
-      phi->predecessor_at(input_index), {input->input(0).node()});
+      phi->predecessor_at(input_index), {input->input_node(0)});
 }
 
 ProcessResult MaglevPhiRepresentationSelector::UpdateUntaggingOfPhi(
     Phi* phi, ValueNode* old_untagging) {
   DCHECK_EQ(old_untagging->input_count(), 1);
-  DCHECK(old_untagging->input(0).node()->Is<Phi>());
+  DCHECK(old_untagging->input_node(0)->Is<Phi>());
 
   ValueRepresentation from_repr =
-      old_untagging->input(0).node()->value_representation();
+      old_untagging->input_node(0)->value_representation();
   ValueRepresentation to_repr = old_untagging->value_representation();
 
   // Since initially Phis are tagged, it would make not sense for
@@ -1051,7 +1051,7 @@ void MaglevPhiRepresentationSelector::FixLoopPhisBackedge(BasicBlock* block) {
   if (!block->has_phi()) return;
   for (Phi* phi : *block->phis()) {
     int last_input_idx = phi->input_count() - 1;
-    ValueNode* backedge = phi->input(last_input_idx).node();
+    ValueNode* backedge = phi->input_node(last_input_idx);
     if (phi->value_representation() == ValueRepresentation::kTagged) {
       // If the backedge is a Phi that was untagged, but {phi} is tagged, then
       // we need to retag the backedge.
@@ -1079,9 +1079,9 @@ void MaglevPhiRepresentationSelector::FixLoopPhisBackedge(BasicBlock* block) {
         // {backedge} should have the same representation as {phi}, although if
         // {phi} has HoleyFloat64 representation, the backedge is allowed to
         // have Float64 representation rather than HoleyFloat64.
-        DCHECK((backedge->input(0).node()->value_representation() ==
+        DCHECK((backedge->input_node(0)->value_representation() ==
                 phi->value_representation()) ||
-               (backedge->input(0).node()->value_representation() ==
+               (backedge->input_node(0)->value_representation() ==
                     ValueRepresentation::kFloat64 &&
                 phi->value_representation() ==
                     ValueRepresentation::kHoleyFloat64));

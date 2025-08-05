@@ -123,7 +123,7 @@ class V8_EXPORT_PRIVATE MaglevAssembler : public MacroAssembler {
 
   inline MemOperand GetStackSlot(const compiler::AllocatedOperand& operand);
   inline MemOperand ToMemOperand(const compiler::InstructionOperand& operand);
-  inline MemOperand ToMemOperand(const ValueLocation& location);
+  inline MemOperand ToMemOperand(const Input& location);
 
   inline Register GetFramePointer();
 

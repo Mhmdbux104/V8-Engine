@@ -490,8 +490,9 @@ inline bool ClobberedBy(RegList written_registers, RootIndex index) {
   return false;
 }
 inline bool ClobberedBy(RegList written_registers, const Input& input) {
-  if (!input.IsGeneralRegister()) return false;
-  return ClobberedBy(written_registers, input.AssignedGeneralRegister());
+  if (!input.input_location()->IsGeneralRegister()) return false;
+  return ClobberedBy(written_registers,
+                     input.input_location()->AssignedGeneralRegister());
 }
 
 inline bool ClobberedBy(DoubleRegList written_registers, Register reg) {
@@ -518,8 +519,9 @@ inline bool ClobberedBy(DoubleRegList written_registers, RootIndex index) {
   return false;
 }
 inline bool ClobberedBy(DoubleRegList written_registers, const Input& input) {
-  if (!input.IsDoubleRegister()) return false;
-  return ClobberedBy(written_registers, input.AssignedDoubleRegister());
+  if (!input.input_location()->IsDoubleRegister()) return false;
+  return ClobberedBy(written_registers,
+                     input.input_location()->AssignedDoubleRegister());
 }
 
 // We don't know what's inside machine registers or operands, so assume they
@@ -554,7 +556,7 @@ inline bool MachineTypeMatches(MachineType type, int32_t imm) {
 inline bool MachineTypeMatches(MachineType type, RootIndex index) {
   return type.IsTagged() && !type.IsTaggedSigned();
 }
-inline bool MachineTypeMatches(MachineType type, const Input& input) {
+inline bool MachineTypeMatches(MachineType type, Input input) {
   if (type.representation() == input.node()->GetMachineRepresentation()) {
     return true;
   }
@@ -562,6 +564,17 @@ inline bool MachineTypeMatches(MachineType type, const Input& input) {
     return input.node()->is_tagged();
   }
   return false;
+}
+
+template <typename Descriptor, typename T>
+  requires std::ranges::range<T>
+void CheckArg(MaglevAssembler* masm, T& range, int& i) {
+  for (auto it = range.begin(), end = range.end(); it != end; ++it, ++i) {
+    if (i >= Descriptor::GetParameterCount()) {
+      CHECK(Descriptor::AllowVarArgs());
+    }
+    CHECK(MachineTypeMatches(Descriptor::GetParameterType(i), *it));
+  }
 }
 
 template <typename Descriptor, typename Arg>
@@ -572,6 +585,15 @@ void CheckArg(MaglevAssembler* masm, Arg& arg, int& i) {
   CHECK(MachineTypeMatches(Descriptor::GetParameterType(i), arg));
   ++i;
 }
+
+// template <typename Descriptor, typename Arg>
+// void CheckArg(MaglevAssembler* masm, Arg arg, int& i) {
+//   if (i >= Descriptor::GetParameterCount()) {
+//     CHECK(Descriptor::AllowVarArgs());
+//   }
+//   CHECK(MachineTypeMatches(Descriptor::GetParameterType(i), arg));
+//   ++i;
+// }
 
 template <typename Descriptor, typename Iterator>
 void CheckArg(MaglevAssembler* masm,
@@ -715,7 +737,7 @@ void MoveArgumentsForBuiltin(MaglevAssembler* masm, Args&&... args) {
     } else {
       Register target = Descriptor::GetRegisterParameter(index);
       if constexpr (std::is_same_v<Input, std::decay_t<Arg>>) {
-        DCHECK_EQ(target, arg.AssignedGeneralRegister());
+        DCHECK_EQ(target, arg.input_location()->AssignedGeneralRegister());
         USE(target);
       } else {
         masm->Move(target, std::forward<Arg>(arg));
@@ -737,7 +759,7 @@ void MoveArgumentsForBuiltin(MaglevAssembler* masm, Args&&... args) {
 
     if constexpr (std::is_same_v<Input, std::decay_t<decltype(context)>>) {
       DCHECK_EQ(Descriptor::ContextRegister(),
-                context.AssignedGeneralRegister());
+                context.input_location()->AssignedGeneralRegister());
     } else {
       // Don't allow raw Register here, force materialisation from a constant.
       // This is because setting parameters could have clobbered the register.

@@ -74,7 +74,7 @@ class MaglevGraphLabeller {
 
     if (node->Is<Identity>()) {
       os << ":ID[";
-      PrintNodeLabel(os, node->input(0).node(), has_regalloc_data);
+      PrintNodeLabel(os, node->input_node(0), has_regalloc_data);
       os << "]";
       return;
     }
