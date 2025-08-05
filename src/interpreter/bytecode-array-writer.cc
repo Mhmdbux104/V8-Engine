@@ -82,6 +82,20 @@ template EXPORT_TEMPLATE_DEFINE(V8_EXPORT_PRIVATE)
 
 #ifdef DEBUG
 int BytecodeArrayWriter::CheckBytecodeMatches(Tagged<BytecodeArray> bytecode) {
+  OperandScale current_operand_scale = OperandScale::kSingle;
+  int has_prefix = 0;
+  auto update_operand_scale = [&current_operand_scale, &has_prefix,
+                               &bytecode](int current_offset) {
+    if (Bytecodes::IsPrefixScalingBytecode(
+            Bytecodes::FromByte(bytecode->get(current_offset)))) {
+      current_operand_scale = OperandScale::kQuadruple;
+      has_prefix = 1;
+    } else {
+      current_operand_scale = OperandScale::kSingle;
+      has_prefix = 0;
+    }
+  };
+
   int mismatches = false;
   int bytecode_size = static_cast<int>(bytecodes()->size());
   const uint8_t* bytecode_ptr = &bytecodes()->front();
@@ -89,13 +103,39 @@ int BytecodeArrayWriter::CheckBytecodeMatches(Tagged<BytecodeArray> bytecode) {
 
   // If there's a mismatch only in the length of the bytecode (very unlikely)
   // then the first mismatch will be the first extra bytecode.
+  int current_offset = 0;
   int first_mismatch = std::min(bytecode_size, bytecode->length());
-  for (int i = 0; i < first_mismatch; ++i) {
-    if (bytecode_ptr[i] != bytecode->get(i)) {
+  while (current_offset < first_mismatch) {
+    update_operand_scale(current_offset);
+    current_offset += has_prefix;
+
+    Bytecode current_bytecode =
+        Bytecodes::FromByte(bytecode->get(current_offset));
+    if (current_bytecode != Bytecodes::FromByte(bytecode_ptr[current_offset])) {
       mismatches = true;
-      first_mismatch = i;
+      first_mismatch = current_offset;
       break;
     }
+
+    int bytecode_size_without_prefix =
+        Bytecodes::Size(current_bytecode, current_operand_scale);
+    int bytes_need_to_check = bytecode_size_without_prefix;
+    if (current_bytecode == Bytecode::kTestEqualStrict) {
+      // skip check of embedded feedback value.
+      bytes_need_to_check -= static_cast<int>(Bytecodes::GetOperandSize(
+          current_bytecode, 2, current_operand_scale));
+    }
+
+    for (int idx = current_offset; idx < current_offset + bytes_need_to_check;
+         idx++) {
+      if (bytecode_ptr[idx] != bytecode->get(idx)) {
+        mismatches = true;
+        first_mismatch = idx;
+        break;
+      }
+    }
+    if (mismatches) break;
+    current_offset += bytecode_size_without_prefix;
   }
 
   if (mismatches) {

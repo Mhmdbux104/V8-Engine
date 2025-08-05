@@ -1606,8 +1606,13 @@ void BaselineCompiler::VisitTestEqual() {
 }
 
 void BaselineCompiler::VisitTestEqualStrict() {
-  CallBuiltin<Builtin::kStrictEqual_Baseline>(
-      RegisterOperand(0), kInterpreterAccumulatorRegister, Index(1));
+  auto feedback_slot_offset = BytecodeArray::kHeaderSize - kHeapObjectTag +
+                              iterator().current_offset() +
+                              iterator().current_operand_offset(2);
+
+  CallBuiltin<Builtin::kStrictEqual_None_Baseline>(
+      RegisterOperand(0), kInterpreterAccumulatorRegister, Index(1),
+      feedback_slot_offset);
 }
 
 void BaselineCompiler::VisitTestLessThan() {
