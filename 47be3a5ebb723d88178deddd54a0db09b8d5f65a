@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7fb8a51b_e883ef2f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-08-05T09:14:46Z",
+      "side": 1,
+      "message": "Igor, can I get a second pair of eyes on this?",
+      "revId": "47be3a5ebb723d88178deddd54a0db09b8d5f65a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "379aa4e0_90901d04",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1710,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-08-05T09:14:46Z",
+      "side": 1,
+      "message": "`current-\u003eToAttributes()`",
+      "range": {
+        "startLine": 1707,
+        "startChar": 10,
+        "endLine": 1710,
+        "endChar": 55
+      },
+      "revId": "47be3a5ebb723d88178deddd54a0db09b8d5f65a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
