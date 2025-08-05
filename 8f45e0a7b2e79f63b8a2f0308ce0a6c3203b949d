@@ -60,6 +60,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7e457a47_9dd0d956",
+        "filename": "src/wasm/wrappers.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 549,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2025-08-05T15:55:05Z",
+      "side": 1,
+      "message": "Yes, this is set to undefined under the stress mode specifically to signal that we don\u0027t want to suspend in this case (otherwise this could affect the behavior of some tests). This is admittedly not obvious here, but this is documented when we set the value in js-to-wasm.tq:\n\n```\n      // In case we have a non-JSPI test where an import returns a Promise,\n      // we don\u0027t want the import to try and suspend the wasm stack. Clear the\n      // \"resume\" field as a way to signal this to the import.\n```",
+      "parentUuid": "9e4c0729_4df3d490",
+      "range": {
+        "startLine": 549,
+        "startChar": 12,
+        "endLine": 549,
+        "endChar": 39
+      },
+      "revId": "8f45e0a7b2e79f63b8a2f0308ce0a6c3203b949d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c6ab1db2_5ff6b6c1",
         "filename": "src/wasm/wrappers.cc",
         "patchSetId": 5
@@ -83,6 +107,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3a0b024e_62729958",
+        "filename": "src/wasm/wrappers.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 568,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2025-08-05T15:55:05Z",
+      "side": 1,
+      "message": "Note that the two blocks have a different error message. Maybe we can still factorize the call itself though, since only the argument changes.",
+      "parentUuid": "c6ab1db2_5ff6b6c1",
+      "range": {
+        "startLine": 564,
+        "startChar": 0,
+        "endLine": 568,
+        "endChar": 25
+      },
+      "revId": "8f45e0a7b2e79f63b8a2f0308ce0a6c3203b949d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "438674fa_d9dc070c",
         "filename": "src/wasm/wrappers.cc",
         "patchSetId": 5
@@ -94,6 +142,24 @@
       "writtenOn": "2025-08-05T15:21:57Z",
       "side": 1,
       "message": "There is some implicit dependency between this code block being in sync with the initialization of `suspender` above.\nCan we add a `DCHECK` here to catch any kind of bug where this might get out of sync in the future?\n\n\n```suggestion\n      DCHECK_IMPLIES(suspender.is_valid() || __ generating_unreachable_operations());\n      call \u003d BuildSuspend(call, ref, suspender, \u0026old_sp, old_limit);\n```",
+      "revId": "8f45e0a7b2e79f63b8a2f0308ce0a6c3203b949d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10760991_e44c2b9b",
+        "filename": "src/wasm/wrappers.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 641,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2025-08-05T15:55:05Z",
+      "side": 1,
+      "message": "nit (s/||/,/):\n```suggestion\n      DCHECK_IMPLIES(!suspender.is_valid(), __ generating_unreachable_operations());\n      call \u003d BuildSuspend(call, ref, suspender, \u0026old_sp, old_limit);\n```\nBut otherwise SGTM.",
+      "parentUuid": "438674fa_d9dc070c",
       "revId": "8f45e0a7b2e79f63b8a2f0308ce0a6c3203b949d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
