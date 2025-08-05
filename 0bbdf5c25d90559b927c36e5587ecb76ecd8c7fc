@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1307755d_151d99cf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1526357
+      },
+      "writtenOn": "2025-08-05T02:00:32Z",
+      "side": 1,
+      "message": "I don\u0027t know what happens when the DEPS roll fails: I know it happens at 9 AM/PM PT every day, which unfortunately means the next roll is outside work hours for most V8 committers, but I hope the upstream CLs are not reverted due to failing CI.",
+      "revId": "0bbdf5c25d90559b927c36e5587ecb76ecd8c7fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
