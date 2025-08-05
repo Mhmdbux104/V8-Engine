@@ -16,6 +16,24 @@
       "message": "I don\u0027t know what happens when the DEPS roll fails: I know it happens at 9 AM/PM PT every day, which unfortunately means the next roll is outside work hours for most V8 committers, but I hope the upstream CLs are not reverted due to failing CI.",
       "revId": "0bbdf5c25d90559b927c36e5587ecb76ecd8c7fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a5da7ff_7a372e81",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-08-05T06:17:36Z",
+      "side": 1,
+      "message": "If it fails in CQ, like it does here now (https://chromium-review.googlesource.com/c/v8/v8/+/6817861), it\u0027ll stay stuck until someone fixes it. The rolls are retried twice per day. Once this lands, the next roll will abandon the old automatically and probably pass.",
+      "parentUuid": "1307755d_151d99cf",
+      "revId": "0bbdf5c25d90559b927c36e5587ecb76ecd8c7fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
