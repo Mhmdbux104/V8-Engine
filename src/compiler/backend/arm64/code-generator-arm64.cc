@@ -3468,6 +3468,42 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       __ Ext(dst.V16B(), dst.V16B(), dst.V16B(), 8);
       break;
     }
+    case kArm64S128Deinterleave4_0: {
+      VectorFormat f = VectorFormatFillQ(LaneSizeField::decode(opcode));
+      Simd128Register dst = i.OutputSimd128Register().Format(f);
+      // even, even lanes
+      __ Uzp1(dst, i.InputSimd128Register(0).Format(f),
+              i.InputSimd128Register(1).Format(f));
+      __ Uzp1(dst, dst, dst);
+      break;
+    }
+    case kArm64S128Deinterleave4_1: {
+      VectorFormat f = VectorFormatFillQ(LaneSizeField::decode(opcode));
+      Simd128Register dst = i.OutputSimd128Register().Format(f);
+      // odd, even lanes
+      __ Uzp2(dst, i.InputSimd128Register(0).Format(f),
+              i.InputSimd128Register(1).Format(f));
+      __ Uzp1(dst, dst, dst);
+      break;
+    }
+    case kArm64S128Deinterleave4_2: {
+      VectorFormat f = VectorFormatFillQ(LaneSizeField::decode(opcode));
+      Simd128Register dst = i.OutputSimd128Register().Format(f);
+      // even, odd lanes
+      __ Uzp1(dst, i.InputSimd128Register(0).Format(f),
+              i.InputSimd128Register(1).Format(f));
+      __ Uzp2(dst, dst, dst);
+      break;
+    }
+    case kArm64S128Deinterleave4_3: {
+      VectorFormat f = VectorFormatFillQ(LaneSizeField::decode(opcode));
+      Simd128Register dst = i.OutputSimd128Register().Format(f);
+      // odd, odd lanes
+      __ Uzp2(dst, i.InputSimd128Register(0).Format(f),
+              i.InputSimd128Register(1).Format(f));
+      __ Uzp2(dst, dst, dst);
+      break;
+    }
       SIMD_UNOP_LANE_SIZE_CASE(kArm64S128Rev16, Rev16);
       SIMD_UNOP_LANE_SIZE_CASE(kArm64S128Rev32, Rev32);
       SIMD_UNOP_LANE_SIZE_CASE(kArm64S128Rev64, Rev64);
