@@ -56,6 +56,30 @@
       },
       "revId": "484d3944d06e245c222e2cad9b3559e0c95283ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4311da8_c7cdeaca",
+        "filename": "src/compiler/operator.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-08-05T08:54:31Z",
+      "side": 1,
+      "message": "`static_cast` is better, thanks. `dynamic_cast` unfortunately indeed requires RTTI, where I\u0027m basically implementing a form of RTTI here by hand.",
+      "parentUuid": "ea4348d2_06e021cb",
+      "range": {
+        "startLine": 182,
+        "startChar": 11,
+        "endLine": 182,
+        "endChar": 27
+      },
+      "revId": "484d3944d06e245c222e2cad9b3559e0c95283ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
