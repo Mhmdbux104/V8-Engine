@@ -52,6 +52,91 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc83876f_1b323efc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-08-06T14:09:46Z",
+      "side": 1,
+      "message": "Thanks, LGTM",
+      "revId": "02629f40b76a1944fe957f0f6a5d38eb4244c4e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff21d670_3968e14f",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 786,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-08-06T14:09:46Z",
+      "side": 1,
+      "message": "Note for me: I was thinking whether we need a global safepoint here for the shared space isolate. It would be consistent with incremental marking start and it may be required to avoid TSAN races. But I am not sure whether this is actually needed and I think this would increase complexity quite a lot. So we should probably leave it as-is and fix it later should it become an issue.",
+      "revId": "02629f40b76a1944fe957f0f6a5d38eb4244c4e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c91e5b5_ae6008bd",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 788,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-08-06T14:09:46Z",
+      "side": 1,
+      "message": "I just learned that we don\u0027t run these DCHECKs at all. They seem useful though. Should we turn them into CHECKs instead? I think it makes sense because the conditions are relatively cheap and it is non-production code.",
+      "revId": "02629f40b76a1944fe957f0f6a5d38eb4244c4e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc47ad3b_d8b543a7",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 789,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-08-06T14:09:46Z",
+      "side": 1,
+      "message": "Alternatively we could also check `!safepoint_scope.has_value()`. This would also subsume the DCHECK below. But either way is fine.",
+      "revId": "02629f40b76a1944fe957f0f6a5d38eb4244c4e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a918634_b308a7c1",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 792,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-08-06T14:09:46Z",
+      "side": 1,
+      "message": "I think this should be `safepoint_scope`. I suppose this miscompiles but we don\u0027t have a debug build with `!V8_ATOMIC_OBJECT_FIELD_WRITES`.",
+      "revId": "02629f40b76a1944fe957f0f6a5d38eb4244c4e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "795f09e5_a2813b00",
