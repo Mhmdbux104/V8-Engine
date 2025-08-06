@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75d9ea0b_c10e8e43",
+        "filename": "src/compiler/backend/arm64/code-generator-arm64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3474,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-08-06T17:11:38Z",
+      "side": 1,
+      "message": "1) Is there any reason why the instructions are called `_0` - `_3` instead of e.g. `kArm64S128Deinterleave4EvenEven`?\n2) I still have trouble parsing what this instruction does semantically. It\u0027s some kind of binary operation. Let\u0027s say we use it with a 32x4 lane size, does it do the following?\n```\n// Inputs:\na \u003d [A1, A2, A3, A4];\nb \u003d [B1, B2, B3, B4];\n// Uzp1(a, b):\ndst \u003d [A2, A4, B2, B4];\n// Uzp1(dst, dst):\ndst \u003d [A4, B4, A4, B4]\n```\nFor which lane sizes does it exist? Given my example, I\u0027d assume for `64x2` it doesn\u0027t make any sense but for anything below it might make sense though it\u0027s very unclear to me if these are very specific patterns that we care about or given the 4 variants it\u0027s just a \"let\u0027s have an instruction for some of these variants for which we know a nicer sequence of machine instructions to express it\"? So are there some known algorithms (some reduction etc.) for which these specific patterns are relevant?",
+      "range": {
+        "startLine": 3474,
+        "startChar": 6,
+        "endLine": 3474,
+        "endChar": 25
+      },
+      "revId": "7ac165fa90d0eb2d2509a5c348000578d543d575",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1fc7e6e5_91c3fd21",
+        "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5585,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-08-06T17:11:38Z",
+      "side": 1,
+      "message": "Seems like this could just be a constant here?",
+      "range": {
+        "startLine": 5585,
+        "startChar": 48,
+        "endLine": 5585,
+        "endChar": 57
+      },
+      "revId": "7ac165fa90d0eb2d2509a5c348000578d543d575",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aef66bc8_8d13accd",
+        "filename": "test/mjsunit/wasm/redundant-shuffle-lanes.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 602,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-08-06T17:11:38Z",
+      "side": 1,
+      "message": "Thanks for simplifying the test, though given the nature of \"we should make sure that all lane indices are exactly correct\", the 4 values ideally would be different.\n\nSo maybe this would be better for test coverage without making the test case overly complicated?\n```suggestion\n  for (let i \u003d 0; i \u003c int8_array.length - 3; ++i) {\n      let args \u003d int8_array.slice(i, i + 3);\n      assertEquals(wasm.simd(...args),\n                   wasm.scalar(...args));\n    }\n  }\n```\n(I haven\u0027t tested it, it might not even be valid JS right now. 😊)\n\nWe should then probably do something similar for the other modified cases below.",
+      "range": {
+        "startLine": 597,
+        "startChar": 0,
+        "endLine": 602,
+        "endChar": 3
+      },
+      "revId": "7ac165fa90d0eb2d2509a5c348000578d543d575",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65111495_0f125755",
+        "filename": "test/mjsunit/wasm/redundant-shuffle-lanes.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 641,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-08-06T17:11:38Z",
+      "side": 1,
+      "message": "Where do these values come from?",
+      "range": {
+        "startLine": 641,
+        "startChar": 7,
+        "endLine": 641,
+        "endChar": 57
+      },
+      "revId": "7ac165fa90d0eb2d2509a5c348000578d543d575",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "522342c9_52c68a3e",
+        "filename": "test/mjsunit/wasm/redundant-shuffle-lanes.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 648,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-08-06T17:11:38Z",
+      "side": 1,
+      "message": "Same as above and then the same for the things below, I don\u0027t know where to take this information from. 😊",
+      "range": {
+        "startLine": 648,
+        "startChar": 62,
+        "endLine": 648,
+        "endChar": 75
+      },
+      "revId": "7ac165fa90d0eb2d2509a5c348000578d543d575",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
