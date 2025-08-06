@@ -16,6 +16,24 @@
       "message": "@robert.hood.chatham@gmail.com See the last presubmit error message, it seems that you used a different spelling of your email address in the AUTHORS file than the one you are contributing with.",
       "revId": "f52c5d1953e8aab300a0f871fed7afd531a33a9c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b8f4899_20169995",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4246677
+      },
+      "writtenOn": "2025-08-06T14:02:17Z",
+      "side": 1,
+      "message": "Hmm the issue is the chromium-review account has the dots but my local git does not and the authors entry does not. It seems I also have a chromium-review account without the dots because if I try to remove them it gives an error saying that an account with that email already exists...",
+      "parentUuid": "a88cd182_b799b815",
+      "revId": "f52c5d1953e8aab300a0f871fed7afd531a33a9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
