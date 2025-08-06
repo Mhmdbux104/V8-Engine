@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c8c9d4e_b5d14d54",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-08-06T15:52:33Z",
+      "side": 1,
+      "message": "This is the result of my first pass reviewing the revectorizer code. I\u0027ve addressed superficial changes myself, and added a couple of comments for somewhat bigger action items. I haven\u0027t understood the algorithm in enough depth yet to be confident that it is correct.\n\nYolanda: please look for occurrences of `// REVIEW:` in this CL and take care of those comments. You may either adopt this CL by uploading new patch sets to it, or you can prepare one or more follow-ups. You can use `git cl patch -f 6818594` to patch this into your local current git branch, then use `git new-branch --upstream_current my-branch-name` to create a dependent branch which you can upload separately. Feel free to loop in more of your team as needed, of course.\n\nMatthias: please review this (aside from the `// REVIEW:` comments). The behavior of the code is intended to be the same before and after.",
+      "revId": "06d45eaf9cfceb357d616e7eabf8902f27d0efe7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f51b2962_de273054",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-08-06T15:52:33Z",
+      "side": 1,
+      "message": "I\u0027m a bit on the fence about this accessor. There\u0027s quite a bit of code that hardcodes the assumption that there are exactly two nodes in a `NodeGroup`; and IIUC it\u0027s not particularly likely that we\u0027ll have a Simd512 revectorizer any time soon.\nSo I\u0027m inclined to request that we drop this, and replace several `DCHECK_EQ(node_group.size(), 2)` with `static_assert(NodeGroup::kSize \u003d\u003d 2)`, but I could be convinced otherwise if you insist that preparing a bit of future flexibility is sufficiently valuable today.",
+      "range": {
+        "startLine": 224,
+        "startChar": 2,
+        "endLine": 224,
+        "endChar": 39
+      },
+      "revId": "06d45eaf9cfceb357d616e7eabf8902f27d0efe7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25847d66_838aff9d",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-08-06T15:52:33Z",
+      "side": 1,
+      "message": "Saving some memory. It\u0027s just in the `phase_zone_`, but still, why not.",
+      "range": {
+        "startLine": 251,
+        "startChar": 16,
+        "endLine": 251,
+        "endChar": 25
+      },
+      "revId": "06d45eaf9cfceb357d616e7eabf8902f27d0efe7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

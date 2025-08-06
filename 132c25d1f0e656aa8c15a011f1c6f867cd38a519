@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0250041_845bb1d8",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-08-06T15:52:33Z",
+      "side": 0,
+      "message": "This was unused.",
+      "range": {
+        "startLine": 205,
+        "startChar": 5,
+        "endLine": 205,
+        "endChar": 22
+      },
+      "revId": "132c25d1f0e656aa8c15a011f1c6f867cd38a519",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57819f3c_35dfd774",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 916,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-08-06T15:52:33Z",
+      "side": 0,
+      "message": "Inlining this function into its single call site removes the need for these duplicate computations (and is neutral or positive for readability, I\u0027d say).",
+      "range": {
+        "startLine": 913,
+        "startChar": 2,
+        "endLine": 916,
+        "endChar": 37
+      },
+      "revId": "132c25d1f0e656aa8c15a011f1c6f867cd38a519",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "826875e5_5f89ca9d",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 959,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-08-06T15:52:33Z",
+      "side": 0,
+      "message": "Inlining this (and the next function) is more efficient and gives more context at the use site.",
+      "range": {
+        "startLine": 959,
+        "startChar": 5,
+        "endLine": 959,
+        "endChar": 17
+      },
+      "revId": "132c25d1f0e656aa8c15a011f1c6f867cd38a519",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7340306a_6575c0f8",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-08-06T15:52:33Z",
+      "side": 0,
+      "message": "Outlining these allows replacing `reinterpret_cast` with `static_cast`.",
+      "range": {
+        "startLine": 289,
+        "startChar": 11,
+        "endLine": 289,
+        "endChar": 27
+      },
+      "revId": "132c25d1f0e656aa8c15a011f1c6f867cd38a519",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
