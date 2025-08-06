@@ -23,6 +23,13 @@
 
 namespace v8::internal {
 
+#define ASSERT_HINT_CONSECUTIVE(a, b, index)                             \
+  static_assert(static_cast<intptr_t>(InlineCacheHint::a) + 1 + index == \
+                static_cast<intptr_t>(InlineCacheHint::b));
+
+#define ASSERT_HINT_CONSECUTIVE_N(name, index) \
+  ASSERT_HINT_CONSECUTIVE(name, name##index, index)
+
 FeedbackSlot FeedbackVectorSpec::AddSlot(FeedbackSlotKind kind) {
   int slot = slot_count();
   int entries_per_slot = FeedbackMetadata::GetSlotSize(kind);
@@ -940,6 +947,80 @@ InlineCacheState FeedbackNexus::ic_state() const {
   return InlineCacheState::UNINITIALIZED;
 }
 
+InlineCacheHint FeedbackNexus::ic_hint() const {
+  Tagged<MaybeObject> feedback, extra;
+  std::tie(feedback, extra) = GetFeedbackPair();
+
+  if (IsSmi(extra)) {
+    int handler = extra.ToSmi().value();
+    LoadHandler::Kind handler_kind = LoadHandler::KindBits::decode(handler);
+    // LoadField.
+    if (handler_kind == LoadHandler::Kind::kField) {
+      bool is_inobject = LoadHandler::IsInobjectBits::decode(handler);
+      bool is_double = LoadHandler::IsDoubleBits::decode(handler);
+      if (is_inobject && !is_double) {
+        int field_index = LoadHandler::FieldIndexBits::decode(handler);
+        int in_object_index = field_index - JSObject::kHeaderSize / kTaggedSize;
+        DCHECK_GE(in_object_index, 0);
+        if (in_object_index < 8) {
+          ASSERT_HINT_CONSECUTIVE_N(kLoadICInObjectNonDoubleField, 0)
+          ASSERT_HINT_CONSECUTIVE_N(kLoadICInObjectNonDoubleField, 1)
+          ASSERT_HINT_CONSECUTIVE_N(kLoadICInObjectNonDoubleField, 2)
+          ASSERT_HINT_CONSECUTIVE_N(kLoadICInObjectNonDoubleField, 3)
+          ASSERT_HINT_CONSECUTIVE_N(kLoadICInObjectNonDoubleField, 4)
+          ASSERT_HINT_CONSECUTIVE_N(kLoadICInObjectNonDoubleField, 5)
+          ASSERT_HINT_CONSECUTIVE_N(kLoadICInObjectNonDoubleField, 6)
+          ASSERT_HINT_CONSECUTIVE_N(kLoadICInObjectNonDoubleField, 7)
+          uint8_t hint_value =
+              static_cast<uint8_t>(
+                  InlineCacheHint::kLoadICInObjectNonDoubleField) +
+              static_cast<uint8_t>(in_object_index) + 1;
+          return static_cast<InlineCacheHint>(hint_value);
+        }
+        return InlineCacheHint::kLoadICInObjectNonDoubleField;
+      } else if (!is_inobject && !is_double) {
+        int field_index = LoadHandler::FieldIndexBits::decode(handler);
+        int out_of_object_index =
+            field_index - OFFSET_OF_DATA_START(FixedArray) / kTaggedSize;
+        DCHECK_GE(out_of_object_index, 0);
+        if (out_of_object_index < 4) {
+          ASSERT_HINT_CONSECUTIVE_N(kLoadICOutOfObjectNonDoubleField, 0)
+          ASSERT_HINT_CONSECUTIVE_N(kLoadICOutOfObjectNonDoubleField, 1)
+          ASSERT_HINT_CONSECUTIVE_N(kLoadICOutOfObjectNonDoubleField, 2)
+          ASSERT_HINT_CONSECUTIVE_N(kLoadICOutOfObjectNonDoubleField, 3)
+          uint8_t hint_value =
+              static_cast<uint8_t>(
+                  InlineCacheHint::kLoadICOutOfObjectNonDoubleField) +
+              static_cast<uint8_t>(out_of_object_index) + 1;
+          return static_cast<InlineCacheHint>(hint_value);
+        }
+        return InlineCacheHint::kLoadICOutOfObjectNonDoubleField;
+      } else if (is_double) {
+        return InlineCacheHint::kLoadICDoubleField;
+      }
+    }
+  } else {
+    Tagged<HeapObject> heap_object;
+    // LoadConstantFromPrototype.
+    if (extra.GetHeapObjectIfStrong(&heap_object) &&
+        IsDataHandler(heap_object)) {
+      Tagged<DataHandler> handler = Cast<DataHandler>(heap_object);
+      Tagged<UnionOf<Smi, Code>> smi_handler = handler->smi_handler();
+      if (IsSmi(smi_handler)) {
+        int value = smi_handler.ToSmi().value();
+        LoadHandler::Kind handler_kind = LoadHandler::KindBits::decode(value);
+        if (handler_kind == LoadHandler::Kind::kConstantFromPrototype) {
+          return InlineCacheHint::kLoadICConstantFromPrototype;
+        }
+      }
+    }
+  }
+
+  // ICs that are not specialized for a specific handler are considered generic.
+  DCHECK_EQ(kind(), FeedbackSlotKind::kLoadProperty);
+  return InlineCacheHint::kLoadICGeneric;
+}
+
 void FeedbackNexus::ConfigurePropertyCellMode(DirectHandle<PropertyCell> cell) {
   DCHECK(IsGlobalICKind(kind()));
   SetFeedback(MakeWeak(*cell), UPDATE_WRITE_BARRIER, UninitializedSentinel(),
@@ -1524,4 +1605,8 @@ void FeedbackIterator::AdvancePolymorphic() {
   CHECK_EQ(index_, length);
   done_ = true;
 }
+
+#undef ASSERT_HINT_CONSECUTIVE
+#undef ASSERT_HINT_CONSECUTIVE_N
+
 }  // namespace v8::internal
