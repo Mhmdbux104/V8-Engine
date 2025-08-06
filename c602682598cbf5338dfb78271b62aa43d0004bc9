@@ -1,0 +1,135 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "881f95a8_593776c2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-08-06T15:04:10Z",
+      "side": 1,
+      "message": "looks good, just nits",
+      "revId": "c602682598cbf5338dfb78271b62aa43d0004bc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb4fe9b4_20aeb220",
+        "filename": "src/common/ptr-compr-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-08-06T15:04:10Z",
+      "side": 1,
+      "message": "IIUC this should be behind `#ifdef V8_ENABLE_SANDBOX`.",
+      "revId": "c602682598cbf5338dfb78271b62aa43d0004bc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "695a6f8a_41fcac4c",
+        "filename": "src/common/ptr-compr-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-08-06T15:04:10Z",
+      "side": 1,
+      "message": "Ditto.",
+      "revId": "c602682598cbf5338dfb78271b62aa43d0004bc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e70b3716_14292faa",
+        "filename": "src/heap/memory-chunk.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-08-06T15:04:10Z",
+      "side": 1,
+      "message": "I think we can use the same trick as for the main-cage check above but for `TrustedSpaceCompressionScheme`.",
+      "revId": "c602682598cbf5338dfb78271b62aa43d0004bc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1dd7477_8660a741",
+        "filename": "src/init/isolate-group.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-08-06T15:04:10Z",
+      "side": 1,
+      "message": "`#ifdef V8_ENABLE_SANDBOX` to avoid overwriting the main cage\u0027s base.",
+      "revId": "c602682598cbf5338dfb78271b62aa43d0004bc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1bf4ede5_0902c09b",
+        "filename": "test/unittests/heap/heap-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-08-06T15:04:10Z",
+      "side": 1,
+      "message": "GetTrustedPtrComprCageBase()",
+      "range": {
+        "startLine": 226,
+        "startChar": 36,
+        "endLine": 226,
+        "endChar": 68
+      },
+      "revId": "c602682598cbf5338dfb78271b62aa43d0004bc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e36001a5_8afdeb09",
+        "filename": "test/unittests/heap/spaces-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 432,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-08-06T15:04:10Z",
+      "side": 1,
+      "message": "GetTrustedPtrComprCageBase()",
+      "range": {
+        "startLine": 432,
+        "startChar": 36,
+        "endLine": 432,
+        "endChar": 68
+      },
+      "revId": "c602682598cbf5338dfb78271b62aa43d0004bc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
