@@ -29,7 +29,7 @@ namespace maglev {
 // ---
 
 void InlinedAllocation::SetValueLocationConstraints() {
-  UseRegister(allocation_block_input());
+  UseRegister(input(kAllocationBlockIndex));
   if (offset() == 0) {
     DefineSameAsFirst(this);
   } else {
@@ -41,7 +41,7 @@ void InlinedAllocation::GenerateCode(MaglevAssembler* masm,
                                      const ProcessingState& state) {
   if (offset() != 0) {
     __ leaq(ToRegister(result()),
-            Operand(ToRegister(allocation_block_input()), offset()));
+            Operand(ToRegister(input(kAllocationBlockIndex)), offset()));
   }
 }
 
@@ -69,12 +69,12 @@ void RestLength::GenerateCode(MaglevAssembler* masm,
 }
 
 void LoadTypedArrayLength::SetValueLocationConstraints() {
-  UseRegister(receiver_input());
+  UseRegister(input());
   DefineAsRegister(this);
 }
 void LoadTypedArrayLength::GenerateCode(MaglevAssembler* masm,
                                         const ProcessingState& state) {
-  Register object = ToRegister(receiver_input());
+  Register object = ToRegister(input());
   Register result_register = ToRegister(result());
   if (v8_flags.debug_code) {
     __ AssertNotSmi(object);
@@ -92,13 +92,13 @@ void LoadTypedArrayLength::GenerateCode(MaglevAssembler* masm,
 }
 
 void CheckJSDataViewBounds::SetValueLocationConstraints() {
-  UseRegister(receiver_input());
-  UseRegister(index_input());
+  UseRegister(input(kReceiverIndex));
+  UseRegister(input(kIndexIndex));
 }
 void CheckJSDataViewBounds::GenerateCode(MaglevAssembler* masm,
                                          const ProcessingState& state) {
-  Register object = ToRegister(receiver_input());
-  Register index = ToRegister(index_input());
+  Register object = ToRegister(input(kReceiverIndex));
+  Register index = ToRegister(input(kIndexIndex));
   Register byte_length = kScratchRegister;
   if (v8_flags.debug_code) {
     __ AssertNotSmi(object);
@@ -139,14 +139,14 @@ void CheckedIntPtrToInt32::GenerateCode(MaglevAssembler* masm,
 }
 
 void CheckFloat64SameValue::SetValueLocationConstraints() {
-  UseRegister(target_input());
+  UseRegister(input(kTargetIndex));
 }
 void CheckFloat64SameValue::GenerateCode(MaglevAssembler* masm,
                                          const ProcessingState& state) {
   Label* fail = __ GetDeoptLabel(this, deoptimize_reason());
   MaglevAssembler::TemporaryRegisterScope temps(masm);
   DoubleRegister double_scratch = temps.AcquireScratchDouble();
-  DoubleRegister target = ToDoubleRegister(target_input());
+  DoubleRegister target = ToDoubleRegister(input(kTargetIndex));
   if (value().is_nan()) {
     __ JumpIfNotNan(target, fail);
   } else {
@@ -165,10 +165,10 @@ int BuiltinStringFromCharCode::MaxCallStackArgs() const {
   return AllocateDescriptor::GetStackParameterCount();
 }
 void BuiltinStringFromCharCode::SetValueLocationConstraints() {
-  if (code_input().node()->Is<Int32Constant>()) {
-    UseAny(code_input());
+  if (input().node()->Is<Int32Constant>()) {
+    UseAny(input());
   } else {
-    UseAndClobberRegister(code_input());
+    UseAndClobberRegister(input());
     set_temporaries_needed(1);
   }
   DefineAsRegister(this);
@@ -176,7 +176,7 @@ void BuiltinStringFromCharCode::SetValueLocationConstraints() {
 void BuiltinStringFromCharCode::GenerateCode(MaglevAssembler* masm,
                                              const ProcessingState& state) {
   Register result_string = ToRegister(result());
-  if (Int32Constant* constant = code_input().node()->TryCast<Int32Constant>()) {
+  if (Int32Constant* constant = input().node()->TryCast<Int32Constant>()) {
     int32_t char_code = constant->value() & 0xFFFF;
     if (0 <= char_code && char_code < String::kMaxOneByteCharCode) {
       __ LoadSingleCharacterString(result_string, char_code);
@@ -189,7 +189,7 @@ void BuiltinStringFromCharCode::GenerateCode(MaglevAssembler* masm,
   } else {
     MaglevAssembler::TemporaryRegisterScope temps(masm);
     Register scratch = temps.Acquire();
-    Register char_code = ToRegister(code_input());
+    Register char_code = ToRegister(input());
     __ StringFromCharCode(register_snapshot(), nullptr, result_string,
                           char_code, scratch,
                           MaglevAssembler::CharCodeMaskMode::kMustApplyMask);
@@ -197,83 +197,83 @@ void BuiltinStringFromCharCode::GenerateCode(MaglevAssembler* masm,
 }
 
 void Int32Add::SetValueLocationConstraints() {
-  UseRegister(left_input());
+  UseRegister(input(kLeftIndex));
   if (TryGetInt32ConstantInput(kRightIndex)) {
-    UseAny(right_input());
+    UseAny(input(kRightIndex));
   } else {
-    UseRegister(right_input());
+    UseRegister(input(kRightIndex));
   }
   DefineSameAsFirst(this);
 }
 
 void Int32Add::GenerateCode(MaglevAssembler* masm,
                             const ProcessingState& state) {
-  Register left = ToRegister(left_input());
-  if (!right_input().operand().IsRegister()) {
+  Register left = ToRegister(input(kLeftIndex));
+  if (!input(kRightIndex).operand().IsRegister()) {
     auto right_const = TryGetInt32ConstantInput(kRightIndex);
     DCHECK(right_const);
     __ addl(left, Immediate(*right_const));
   } else {
-    Register right = ToRegister(right_input());
+    Register right = ToRegister(input(kRightIndex));
     __ addl(left, right);
   }
 }
 
 void Int32Subtract::SetValueLocationConstraints() {
-  UseRegister(left_input());
+  UseRegister(input(kLeftIndex));
   if (TryGetInt32ConstantInput(kRightIndex)) {
-    UseAny(right_input());
+    UseAny(input(kRightIndex));
   } else {
-    UseRegister(right_input());
+    UseRegister(input(kRightIndex));
   }
   DefineSameAsFirst(this);
 }
 
 void Int32Subtract::GenerateCode(MaglevAssembler* masm,
                                  const ProcessingState& state) {
-  Register left = ToRegister(left_input());
-  if (!right_input().operand().IsRegister()) {
+  Register left = ToRegister(input(kLeftIndex));
+  if (!input(kRightIndex).operand().IsRegister()) {
     auto right_const = TryGetInt32ConstantInput(kRightIndex);
     DCHECK(right_const);
     __ subl(left, Immediate(*right_const));
   } else {
-    Register right = ToRegister(right_input());
+    Register right = ToRegister(input(kRightIndex));
     __ subl(left, right);
   }
 }
 
 void Int32Multiply::SetValueLocationConstraints() {
-  UseRegister(left_input());
+  UseRegister(input(kLeftIndex));
   if (TryGetInt32ConstantInput(kRightIndex)) {
-    UseAny(right_input());
+    UseAny(input(kRightIndex));
     DefineAsRegister(this);
   } else {
-    UseRegister(right_input());
+    UseRegister(input(kRightIndex));
     DefineSameAsFirst(this);
   }
 }
 
 void Int32Multiply::GenerateCode(MaglevAssembler* masm,
                                  const ProcessingState& state) {
-  Register left = ToRegister(left_input());
+  Register left = ToRegister(input(kLeftIndex));
   Register result = ToRegister(this->result());
   if (auto right_const = TryGetInt32ConstantInput(kRightIndex)) {
     __ imull(result, left, Immediate(*right_const));
   } else {
-    Register right = ToRegister(right_input());
+    Register right = ToRegister(input(kRightIndex));
     DCHECK_EQ(result, left);
     __ imull(left, right);
   }
 }
 
 void Int32MultiplyOverflownBits::SetValueLocationConstraints() {
-  UseRegister(left_input());
+  UseRegister(input(kLeftIndex));
   // TODO(victorgomes): Ideally we would like to have UseFixedAndClobber(rax),
   // but we don't support that yet.
   if (TryGetInt32ConstantInput(kRightIndex)) {
-    UseAny(right_input());
+    UseAny(input(kRightIndex));
   } else {
-    UseRegister(right_input());
+    UseRegister(input(kRightIndex));
   }
   DefineAsFixed(this, rdx);  // imull returns high bits in rdx.
   RequireSpecificTemporary(rax);
@@ -281,19 +281,19 @@ void Int32MultiplyOverflownBits::SetValueLocationConstraints() {
 
 void Int32MultiplyOverflownBits::GenerateCode(MaglevAssembler* masm,
                                               const ProcessingState& state) {
-  Register left = ToRegister(left_input());
+  Register left = ToRegister(input(kLeftIndex));
   DCHECK_EQ(ToRegister(result()), rdx);
   if (auto right_const = TryGetInt32ConstantInput(kRightIndex)) {
     __ movl(rax, Immediate(*right_const));
   } else {
-    __ movl(rax, ToRegister(right_input()));
+    __ movl(rax, ToRegister(input(kRightIndex)));
   }
   __ imull(left);
 }
 
 void Int32Divide::SetValueLocationConstraints() {
-  UseRegister(left_input());
-  UseRegister(right_input());
+  UseRegister(input(kLeftIndex));
+  UseRegister(input(kRightIndex));
   DefineAsFixed(this, rax);
   // rax,rdx are clobbered by idiv.
   RequireSpecificTemporary(rax);
@@ -302,8 +302,8 @@ void Int32Divide::SetValueLocationConstraints() {
 
 void Int32Divide::GenerateCode(MaglevAssembler* masm,
                                const ProcessingState& state) {
-  Register left = ToRegister(left_input());
-  Register right = ToRegister(right_input());
+  Register left = ToRegister(input(kLeftIndex));
+  Register right = ToRegister(input(kRightIndex));
   ZoneLabelRef do_division(masm), done(masm);
 
   // TODO(leszeks): peephole optimise division by a constant.
@@ -341,24 +341,24 @@ void Int32Divide::GenerateCode(MaglevAssembler* masm,
 }
 
 void Int32AddWithOverflow::SetValueLocationConstraints() {
-  UseRegister(left_input());
+  UseRegister(input(kLeftIndex));
   if (TryGetInt32ConstantInput(kRightIndex)) {
-    UseAny(right_input());
+    UseAny(input(kRightIndex));
   } else {
-    UseRegister(right_input());
+    UseRegister(input(kRightIndex));
   }
   DefineSameAsFirst(this);
 }
 
 void Int32AddWithOverflow::GenerateCode(MaglevAssembler* masm,
                                         const ProcessingState& state) {
-  Register left = ToRegister(left_input());
-  if (!right_input().operand().IsRegister()) {
+  Register left = ToRegister(input(kLeftIndex));
+  if (!input(kRightIndex).operand().IsRegister()) {
     auto right_const = TryGetInt32ConstantInput(kRightIndex);
     DCHECK(right_const);
     __ addl(left, Immediate(*right_const));
   } else {
-    Register right = ToRegister(right_input());
+    Register right = ToRegister(input(kRightIndex));
     __ addl(left, right);
   }
   // None of the mutated input registers should be a register input into the
@@ -369,24 +369,24 @@ void Int32AddWithOverflow::GenerateCode(MaglevAssembler* masm,
 }
 
 void Int32SubtractWithOverflow::SetValueLocationConstraints() {
-  UseRegister(left_input());
+  UseRegister(input(kLeftIndex));
   if (TryGetInt32ConstantInput(kRightIndex)) {
-    UseAny(right_input());
+    UseAny(input(kRightIndex));
   } else {
-    UseRegister(right_input());
+    UseRegister(input(kRightIndex));
   }
   DefineSameAsFirst(this);
 }
 
 void Int32SubtractWithOverflow::GenerateCode(MaglevAssembler* masm,
                                              const ProcessingState& state) {
-  Register left = ToRegister(left_input());
-  if (!right_input().operand().IsRegister()) {
+  Register left = ToRegister(input(kLeftIndex));
+  if (!input(kRightIndex).operand().IsRegister()) {
     auto right_const = TryGetInt32ConstantInput(kRightIndex);
     DCHECK(right_const);
     __ subl(left, Immediate(*right_const));
   } else {
-    Register right = ToRegister(right_input());
+    Register right = ToRegister(input(kRightIndex));
     __ subl(left, right);
   }
   // None of the mutated input registers should be a register input into the
@@ -397,8 +397,8 @@ void Int32SubtractWithOverflow::GenerateCode(MaglevAssembler* masm,
 }
 
 void Int32MultiplyWithOverflow::SetValueLocationConstraints() {
-  UseRegister(left_input());
-  UseRegister(right_input());
+  UseRegister(input(kLeftIndex));
+  UseRegister(input(kRightIndex));
   DefineSameAsFirst(this);
   set_temporaries_needed(1);
 }
@@ -406,8 +406,8 @@ void Int32MultiplyWithOverflow::SetValueLocationConstraints() {
 void Int32MultiplyWithOverflow::GenerateCode(MaglevAssembler* masm,
                                              const ProcessingState& state) {
   Register result = ToRegister(this->result());
-  Register right = ToRegister(right_input());
-  DCHECK_EQ(result, ToRegister(left_input()));
+  Register right = ToRegister(input(kRightIndex));
+  DCHECK_EQ(result, ToRegister(input(kLeftIndex)));
 
   MaglevAssembler::TemporaryRegisterScope temps(masm);
   Register saved_left = temps.Acquire();
@@ -437,8 +437,8 @@ void Int32MultiplyWithOverflow::GenerateCode(MaglevAssembler* masm,
 }
 
 void Int32ModulusWithOverflow::SetValueLocationConstraints() {
-  UseRegister(left_input());
-  UseAndClobberRegister(right_input());
+  UseRegister(input(kLeftIndex));
+  UseAndClobberRegister(input(kRightIndex));
   DefineAsFixed(this, rdx);
   // rax,rdx are clobbered by div.
   RequireSpecificTemporary(rax);
@@ -467,8 +467,8 @@ void Int32ModulusWithOverflow::GenerateCode(MaglevAssembler* masm,
   //     else
   //       lhs % rhs
 
-  Register lhs = ToRegister(left_input());
-  Register rhs = ToRegister(right_input());
+  Register lhs = ToRegister(input(kLeftIndex));
+  Register rhs = ToRegister(input(kRightIndex));
 
   static constexpr DeoptimizeReason deopt_reason =
       DeoptimizeReason::kDivisionByZero;
@@ -544,8 +544,8 @@ void Int32ModulusWithOverflow::GenerateCode(MaglevAssembler* masm,
 }
 
 void Int32DivideWithOverflow::SetValueLocationConstraints() {
-  UseRegister(left_input());
-  UseRegister(right_input());
+  UseRegister(input(kLeftIndex));
+  UseRegister(input(kRightIndex));
   DefineAsFixed(this, rax);
   // rax,rdx are clobbered by idiv.
   RequireSpecificTemporary(rax);
@@ -554,8 +554,8 @@ void Int32DivideWithOverflow::SetValueLocationConstraints() {
 
 void Int32DivideWithOverflow::GenerateCode(MaglevAssembler* masm,
                                            const ProcessingState& state) {
-  Register left = ToRegister(left_input());
-  Register right = ToRegister(right_input());
+  Register left = ToRegister(input(kLeftIndex));
+  Register right = ToRegister(input(kRightIndex));
   __ movl(rax, left);
 
   // TODO(leszeks): peephole optimise division by a constant.
@@ -618,24 +618,24 @@ void Int32DivideWithOverflow::GenerateCode(MaglevAssembler* masm,
 
 #define DEF_BITWISE_BINOP(Instruction, opcode)                   \
   void Instruction::SetValueLocationConstraints() {              \
-    UseRegister(left_input());                                   \
+    UseRegister(input(kLeftIndex));                              \
     if (TryGetInt32ConstantInput(kRightIndex)) {                 \
-      UseAny(right_input());                                     \
+      UseAny(input(kRightIndex));                                \
     } else {                                                     \
-      UseRegister(right_input());                                \
+      UseRegister(input(kRightIndex));                           \
     }                                                            \
     DefineSameAsFirst(this);                                     \
   }                                                              \
                                                                  \
   void Instruction::GenerateCode(MaglevAssembler* masm,          \
                                  const ProcessingState& state) { \
-    Register left = ToRegister(left_input());                    \
-    if (!right_input().operand().IsRegister()) {                 \
+    Register left = ToRegister(input(kLeftIndex));               \
+    if (!input(kRightIndex).operand().IsRegister()) {            \
       auto right_const = TryGetInt32ConstantInput(kRightIndex);  \
       DCHECK(right_const);                                       \
       __ opcode(left, Immediate(*right_const));                  \
     } else {                                                     \
-      Register right = ToRegister(right_input());                \
+      Register right = ToRegister(input(kRightIndex));           \
       __ opcode(left, right);                                    \
     }                                                            \
   }
@@ -646,18 +646,18 @@ DEF_BITWISE_BINOP(Int32BitwiseXor, xorl)
 
 #define DEF_SHIFT_BINOP(Instruction, opcode)                        \
   void Instruction::SetValueLocationConstraints() {                 \
-    UseRegister(left_input());                                      \
+    UseRegister(input(kLeftIndex));                                 \
     if (TryGetInt32ConstantInput(kRightIndex)) {                    \
-      UseAny(right_input());                                        \
+      UseAny(input(kRightIndex));                                   \
     } else {                                                        \
-      UseFixed(right_input(), rcx);                                 \
+      UseFixed(input(kRightIndex), rcx);                            \
     }                                                               \
     DefineSameAsFirst(this);                                        \
   }                                                                 \
                                                                     \
   void Instruction::GenerateCode(MaglevAssembler* masm,             \
                                  const ProcessingState& state) {    \
-    Register left = ToRegister(left_input());                       \
+    Register left = ToRegister(input(kLeftIndex));                  \
     if (auto right_const = TryGetInt32ConstantInput(kRightIndex)) { \
       DCHECK(right_const);                                          \
       int right = *right_const & 31;                                \
@@ -665,7 +665,7 @@ DEF_BITWISE_BINOP(Int32BitwiseXor, xorl)
         __ opcode(left, Immediate(right));                          \
       }                                                             \
     } else {                                                        \
-      DCHECK_EQ(rcx, ToRegister(right_input()));                    \
+      DCHECK_EQ(rcx, ToRegister(input(kRightIndex)));               \
       __ opcode##_cl(left);                                         \
     }                                                               \
   }
@@ -675,37 +675,37 @@ DEF_SHIFT_BINOP(Int32ShiftRightLogical, shrl)
 #undef DEF_SHIFT_BINOP
 
 void Int32IncrementWithOverflow::SetValueLocationConstraints() {
-  UseRegister(value_input());
+  UseRegister(input(kValueIndex));
   DefineSameAsFirst(this);
 }
 
 void Int32IncrementWithOverflow::GenerateCode(MaglevAssembler* masm,
                                               const ProcessingState& state) {
-  Register value = ToRegister(value_input());
+  Register value = ToRegister(input(kValueIndex));
   __ incl(value);
   __ EmitEagerDeoptIf(overflow, DeoptimizeReason::kOverflow, this);
 }
 
 void Int32DecrementWithOverflow::SetValueLocationConstraints() {
-  UseRegister(value_input());
+  UseRegister(input(kValueIndex));
   DefineSameAsFirst(this);
 }
 
 void Int32DecrementWithOverflow::GenerateCode(MaglevAssembler* masm,
                                               const ProcessingState& state) {
-  Register value = ToRegister(value_input());
+  Register value = ToRegister(input(kValueIndex));
   __ decl(value);
   __ EmitEagerDeoptIf(overflow, DeoptimizeReason::kOverflow, this);
 }
 
 void Int32NegateWithOverflow::SetValueLocationConstraints() {
-  UseRegister(value_input());
+  UseRegister(input(kValueIndex));
   DefineSameAsFirst(this);
 }
 
 void Int32NegateWithOverflow::GenerateCode(MaglevAssembler* masm,
                                            const ProcessingState& state) {
-  Register value = ToRegister(value_input());
+  Register value = ToRegister(input(kValueIndex));
   // Deopt when the result would be -0.
   __ testl(value, value);
   __ EmitEagerDeoptIf(zero, DeoptimizeReason::kOverflow, this);
@@ -726,71 +726,71 @@ void Int32AbsWithOverflow::GenerateCode(MaglevAssembler* masm,
 }
 
 void Int32BitwiseNot::SetValueLocationConstraints() {
-  UseRegister(value_input());
+  UseRegister(input(kValueIndex));
   DefineSameAsFirst(this);
 }
 
 void Int32BitwiseNot::GenerateCode(MaglevAssembler* masm,
                                    const ProcessingState& state) {
-  Register value = ToRegister(value_input());
+  Register value = ToRegister(input(kValueIndex));
   __ notl(value);
 }
 
 void Float64Add::SetValueLocationConstraints() {
-  UseRegister(left_input());
-  UseRegister(right_input());
+  UseRegister(input(kLeftIndex));
+  UseRegister(input(kRightIndex));
   DefineSameAsFirst(this);
 }
 
 void Float64Add::GenerateCode(MaglevAssembler* masm,
                               const ProcessingState& state) {
-  DoubleRegister left = ToDoubleRegister(left_input());
-  DoubleRegister right = ToDoubleRegister(right_input());
+  DoubleRegister left = ToDoubleRegister(input(kLeftIndex));
+  DoubleRegister right = ToDoubleRegister(input(kRightIndex));
   __ Addsd(left, right);
 }
 
 void Float64Subtract::SetValueLocationConstraints() {
-  UseRegister(left_input());
-  UseRegister(right_input());
+  UseRegister(input(kLeftIndex));
+  UseRegister(input(kRightIndex));
   DefineSameAsFirst(this);
 }
 
 void Float64Subtract::GenerateCode(MaglevAssembler* masm,
                                    const ProcessingState& state) {
-  DoubleRegister left = ToDoubleRegister(left_input());
-  DoubleRegister right = ToDoubleRegister(right_input());
+  DoubleRegister left = ToDoubleRegister(input(kLeftIndex));
+  DoubleRegister right = ToDoubleRegister(input(kRightIndex));
   __ Subsd(left, right);
 }
 
 void Float64Multiply::SetValueLocationConstraints() {
-  UseRegister(left_input());
-  UseRegister(right_input());
+  UseRegister(input(kLeftIndex));
+  UseRegister(input(kRightIndex));
   DefineSameAsFirst(this);
 }
 
 void Float64Multiply::GenerateCode(MaglevAssembler* masm,
                                    const ProcessingState& state) {
-  DoubleRegister left = ToDoubleRegister(left_input());
-  DoubleRegister right = ToDoubleRegister(right_input());
+  DoubleRegister left = ToDoubleRegister(input(kLeftIndex));
+  DoubleRegister right = ToDoubleRegister(input(kRightIndex));
   __ Mulsd(left, right);
 }
 
 void Float64Divide::SetValueLocationConstraints() {
-  UseRegister(left_input());
-  UseRegister(right_input());
+  UseRegister(input(kLeftIndex));
+  UseRegister(input(kRightIndex));
   DefineSameAsFirst(this);
 }
 
 void Float64Divide::GenerateCode(MaglevAssembler* masm,
                                  const ProcessingState& state) {
-  DoubleRegister left = ToDoubleRegister(left_input());
-  DoubleRegister right = ToDoubleRegister(right_input());
+  DoubleRegister left = ToDoubleRegister(input(kLeftIndex));
+  DoubleRegister right = ToDoubleRegister(input(kRightIndex));
   __ Divsd(left, right);
 }
 
 void Float64Modulus::SetValueLocationConstraints() {
-  UseRegister(left_input());
-  UseRegister(right_input());
+  UseRegister(input(kLeftIndex));
+  UseRegister(input(kRightIndex));
   RequireSpecificTemporary(rax);
   DefineAsRegister(this);
 }
@@ -801,9 +801,9 @@ void Float64Modulus::GenerateCode(MaglevAssembler* masm,
   // Allocate space to use fld to move the value to the FPU stack.
   __ AllocateStackSpace(kDoubleSize);
   Operand scratch_stack_space = Operand(rsp, 0);
-  __ Movsd(scratch_stack_space, ToDoubleRegister(right_input()));
+  __ Movsd(scratch_stack_space, ToDoubleRegister(input(kRightIndex)));
   __ fld_d(scratch_stack_space);
-  __ Movsd(scratch_stack_space, ToDoubleRegister(left_input()));
+  __ Movsd(scratch_stack_space, ToDoubleRegister(input(kLeftIndex)));
   __ fld_d(scratch_stack_space);
   // Loop while fprem isn't done.
   Label mod_loop;
@@ -880,8 +880,8 @@ int Float64Exponentiate::MaxCallStackArgs() const {
   return MaglevAssembler::ArgumentStackSlotsForCFunctionCall(2);
 }
 void Float64Exponentiate::SetValueLocationConstraints() {
-  UseFixed(left_input(), xmm0);
-  UseFixed(right_input(), xmm1);
+  UseFixed(input(kLeftIndex), xmm0);
+  UseFixed(input(kRightIndex), xmm1);
   DefineSameAsFirst(this);
 }
 void Float64Exponentiate::GenerateCode(MaglevAssembler* masm,
@@ -909,8 +909,8 @@ int Float64Ieee754Binary::MaxCallStackArgs() const {
   return MaglevAssembler::ArgumentStackSlotsForCFunctionCall(2);
 }
 void Float64Ieee754Binary::SetValueLocationConstraints() {
-  UseFixed(input_lhs(), xmm0);
-  UseFixed(input_rhs(), xmm1);
+  UseFixed(input(kLeftIndex), xmm0);
+  UseFixed(input(kRightIndex), xmm1);
   DefineSameAsFirst(this);
 }
 void Float64Ieee754Binary::GenerateCode(MaglevAssembler* masm,
@@ -1033,22 +1033,24 @@ void GenerateReduceInterruptBudget(MaglevAssembler* masm, Node* node,
 
 int ReduceInterruptBudgetForLoop::MaxCallStackArgs() const { return 1; }
 void ReduceInterruptBudgetForLoop::SetValueLocationConstraints() {
-  UseRegister(feedback_cell());
+  UseRegister(input(kFeedbackCellIndex));
 }
 void ReduceInterruptBudgetForLoop::GenerateCode(MaglevAssembler* masm,
                                                 const ProcessingState& state) {
-  GenerateReduceInterruptBudget(masm, this, ToRegister(feedback_cell()),
+  GenerateReduceInterruptBudget(masm, this,
+                                ToRegister(input(kFeedbackCellIndex)),
                                 ReduceInterruptBudgetType::kLoop, amount());
 }
 
 int ReduceInterruptBudgetForReturn::MaxCallStackArgs() const { return 1; }
 void ReduceInterruptBudgetForReturn::SetValueLocationConstraints() {
-  UseRegister(feedback_cell());
+  UseRegister(input(kFeedbackCellIndex));
   set_temporaries_needed(1);
 }
 void ReduceInterruptBudgetForReturn::GenerateCode(
     MaglevAssembler* masm, const ProcessingState& state) {
-  GenerateReduceInterruptBudget(masm, this, ToRegister(feedback_cell()),
+  GenerateReduceInterruptBudget(masm, this,
+                                ToRegister(input(kFeedbackCellIndex)),
                                 ReduceInterruptBudgetType::kReturn, amount());
 }
 
@@ -1056,10 +1058,10 @@ void ReduceInterruptBudgetForReturn::GenerateCode(
 // Control nodes
 // ---
 void Return::SetValueLocationConstraints() {
-  UseFixed(value_input(), kReturnRegister0);
+  UseFixed(input(kValueIndex), kReturnRegister0);
 }
 void Return::GenerateCode(MaglevAssembler* masm, const ProcessingState& state) {
-  DCHECK_EQ(ToRegister(value_input()), kReturnRegister0);
+  DCHECK_EQ(ToRegister(input(kValueIndex)), kReturnRegister0);
 
   // Read the formal number of parameters from the top level compilation unit
   // (i.e. the outermost, non inlined function).

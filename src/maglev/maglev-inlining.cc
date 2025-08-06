@@ -254,7 +254,8 @@ MaybeReduceResult MaglevInliner::BuildInlineFunction(
   // Update caller deopt frame with inlined arguments.
   caller_details->deopt_frame =
       inner_graph_builder.AddInlinedArgumentsToDeoptFrame(
-          caller_deopt_frame, inner_unit, call_node->closure().node(),
+          caller_deopt_frame, inner_unit,
+          call_node->input_node(CallKnownJSFunction::kClosureIndex),
           call_site->caller_details.arguments);
 
   // We truncate the graph to build the function in-place, preserving the
@@ -271,9 +272,9 @@ MaybeReduceResult MaglevInliner::BuildInlineFunction(
   // value.
   ReduceResult result = inner_graph_builder.BuildInlineFunction(
       caller_deopt_frame->GetSourcePosition(),
-      call_node->context().node()->Unwrap(),
-      call_node->closure().node()->Unwrap(),
-      call_node->new_target().node()->Unwrap());
+      call_node->input_node(CallKnownJSFunction::kContextIndex)->Unwrap(),
+      call_node->input_node(CallKnownJSFunction::kClosureIndex)->Unwrap(),
+      call_node->input_node(CallKnownJSFunction::kNewTargetIndex)->Unwrap());
 
   if (result.IsDoneWithAbort()) {
     // Since the rest of the block is dead, these nodes don't belong

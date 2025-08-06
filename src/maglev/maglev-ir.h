@@ -2326,6 +2326,22 @@ class NodeBase : public ZoneObject {
     return *(input_base() - index);
   }
 
+  constexpr Input& input() {
+    DCHECK_EQ(input_count(), 1);
+    return input(0);
+  }
+  constexpr const Input& input() const {
+    DCHECK_EQ(input_count(), 1);
+    return input(0);
+  }
+
+  ValueNode* input_node(int index) const { return input(index).node(); }
+
+  ValueNode* input_node() const {
+    DCHECK_EQ(input_count(), 1);
+    return input(0).node();
+  }
+
   std::optional<int32_t> TryGetInt32ConstantInput(int index);
 
   // Input iterators, use like:
@@ -3085,7 +3101,6 @@ class UnaryWithFeedbackNode : public FixedInputValueNodeT<1, Derived> {
       typename Base::InputTypes kInputTypes{ValueRepresentation::kTagged};
 
   static constexpr int kOperandIndex = 0;
-  Input& operand_input() { return Node::input(kOperandIndex); }
   compiler::FeedbackSource feedback() const { return feedback_; }
 
  protected:
@@ -3112,8 +3127,6 @@ class BinaryWithFeedbackNode : public FixedInputValueNodeT<2, Derived> {
 
   static constexpr int kLeftIndex = 0;
   static constexpr int kRightIndex = 1;
-  Input& left_input() { return Node::input(kLeftIndex); }
-  Input& right_input() { return Node::input(kRightIndex); }
   compiler::FeedbackSource feedback() const { return feedback_; }
 
  protected:
@@ -3164,8 +3177,6 @@ class Int32BinaryWithOverflowNode : public FixedInputValueNodeT<2, Derived> {
 
   static constexpr int kLeftIndex = 0;
   static constexpr int kRightIndex = 1;
-  Input& left_input() { return Node::input(kLeftIndex); }
-  Input& right_input() { return Node::input(kRightIndex); }
 
  protected:
   explicit Int32BinaryWithOverflowNode(uint64_t bitfield) : Base(bitfield) {}
@@ -3205,8 +3216,6 @@ class Int32BinaryNode : public FixedInputValueNodeT<2, Derived> {
 
   static constexpr int kLeftIndex = 0;
   static constexpr int kRightIndex = 1;
-  Input& left_input() { return Node::input(kLeftIndex); }
-  Input& right_input() { return Node::input(kRightIndex); }
 
  protected:
   explicit Int32BinaryNode(uint64_t bitfield) : Base(bitfield) {}
@@ -3238,8 +3247,6 @@ class Int32MultiplyOverflownBits
 
   static constexpr int kLeftIndex = 0;
   static constexpr int kRightIndex = 1;
-  Input& left_input() { return Node::input(kLeftIndex); }
-  Input& right_input() { return Node::input(kRightIndex); }
 
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
@@ -3257,7 +3264,6 @@ class Int32BitwiseNot : public FixedInputValueNodeT<1, Int32BitwiseNot> {
       typename Base::InputTypes kInputTypes{ValueRepresentation::kInt32};
 
   static constexpr int kValueIndex = 0;
-  Input& value_input() { return Node::input(kValueIndex); }
 
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
@@ -3275,7 +3281,6 @@ class Int32UnaryWithOverflowNode : public FixedInputValueNodeT<1, Derived> {
       typename Base::InputTypes kInputTypes{ValueRepresentation::kInt32};
 
   static constexpr int kValueIndex = 0;
-  Input& value_input() { return Node::input(kValueIndex); }
 
  protected:
   explicit Int32UnaryWithOverflowNode(uint64_t bitfield) : Base(bitfield) {}
@@ -3304,8 +3309,6 @@ class Int32ShiftRightLogical
 
   static constexpr int kLeftIndex = 0;
   static constexpr int kRightIndex = 1;
-  Input& left_input() { return Node::input(kLeftIndex); }
-  Input& right_input() { return Node::input(kRightIndex); }
 
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
@@ -3324,8 +3327,6 @@ class Int32Compare : public FixedInputValueNodeT<2, Int32Compare> {
 
   static constexpr int kLeftIndex = 0;
   static constexpr int kRightIndex = 1;
-  Input& left_input() { return Node::input(kLeftIndex); }
-  Input& right_input() { return Node::input(kRightIndex); }
 
   constexpr Operation operation() const {
     return OperationBitField::decode(bitfield());
@@ -3350,8 +3351,6 @@ class Int32ToBoolean : public FixedInputValueNodeT<1, Int32ToBoolean> {
 
   static constexpr Base::InputTypes kInputTypes{ValueRepresentation::kInt32};
 
-  Input& value() { return Node::input(0); }
-
   constexpr bool flip() const { return FlipBitField::decode(bitfield()); }
 
   void SetValueLocationConstraints();
@@ -3372,8 +3371,6 @@ class IntPtrToBoolean : public FixedInputValueNodeT<1, IntPtrToBoolean> {
       : Base(FlipBitField::update(bitfield, flip)) {}
 
   static constexpr Base::InputTypes kInputTypes{ValueRepresentation::kIntPtr};
-
-  Input& value() { return Node::input(0); }
 
   constexpr bool flip() const { return FlipBitField::decode(bitfield()); }
 
@@ -3399,7 +3396,6 @@ class CheckedSmiIncrement
       typename Base::InputTypes kInputTypes{ValueRepresentation::kTagged};
 
   static constexpr int kValueIndex = 0;
-  Input& value_input() { return Node::input(kValueIndex); }
 
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
@@ -3418,7 +3414,6 @@ class CheckedSmiDecrement
       typename Base::InputTypes kInputTypes{ValueRepresentation::kTagged};
 
   static constexpr int kValueIndex = 0;
-  Input& value_input() { return Node::input(kValueIndex); }
 
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
@@ -3436,8 +3431,6 @@ class Float64BinaryNode : public FixedInputValueNodeT<2, Derived> {
 
   static constexpr int kLeftIndex = 0;
   static constexpr int kRightIndex = 1;
-  Input& left_input() { return Node::input(kLeftIndex); }
-  Input& right_input() { return Node::input(kRightIndex); }
 
   RangeType range() const { return range_; }
   void set_range(RangeType r) { range_ = r; }
@@ -3477,8 +3470,6 @@ class Float64BinaryNodeWithCall : public FixedInputValueNodeT<2, Derived> {
 
   static constexpr int kLeftIndex = 0;
   static constexpr int kRightIndex = 1;
-  Input& left_input() { return Node::input(kLeftIndex); }
-  Input& right_input() { return Node::input(kRightIndex); }
 
  protected:
   explicit Float64BinaryNodeWithCall(uint64_t bitfield) : Base(bitfield) {}
@@ -3521,8 +3512,6 @@ class Float64Compare : public FixedInputValueNodeT<2, Float64Compare> {
 
   static constexpr int kLeftIndex = 0;
   static constexpr int kRightIndex = 1;
-  Input& left_input() { return Node::input(kLeftIndex); }
-  Input& right_input() { return Node::input(kRightIndex); }
 
   constexpr Operation operation() const {
     return OperationBitField::decode(bitfield());
@@ -3548,8 +3537,6 @@ class Float64ToBoolean : public FixedInputValueNodeT<1, Float64ToBoolean> {
   static constexpr Base::InputTypes kInputTypes{
       ValueRepresentation::kHoleyFloat64};
 
-  Input& value() { return Node::input(0); }
-
   constexpr bool flip() const { return FlipBitField::decode(bitfield()); }
 
   void SetValueLocationConstraints();
@@ -3571,8 +3558,6 @@ class Float64Negate : public FixedInputValueNodeT<1, Float64Negate> {
   static constexpr OpProperties kProperties = OpProperties::Float64();
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kHoleyFloat64};
-
-  Input& input() { return Node::input(0); }
 
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
@@ -3617,8 +3602,6 @@ class Float64Ieee754Unary
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kHoleyFloat64};
 
-  Input& input() { return Node::input(0); }
-
   int MaxCallStackArgs() const;
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
@@ -3656,8 +3639,8 @@ class Float64Ieee754Binary
   static constexpr typename Base::InputTypes kInputTypes{
       ValueRepresentation::kHoleyFloat64, ValueRepresentation::kHoleyFloat64};
 
-  Input& input_lhs() { return Node::input(0); }
-  Input& input_rhs() { return Node::input(1); }
+  static constexpr int kLeftIndex = 0;
+  static constexpr int kRightIndex = 1;
 
   int MaxCallStackArgs() const;
   void SetValueLocationConstraints();
@@ -3683,8 +3666,6 @@ class Float64Sqrt : public FixedInputValueNodeT<1, Float64Sqrt> {
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kHoleyFloat64};
 
-  Input& input() { return Node::input(0); }
-
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
   void PrintParams(std::ostream&) const;
@@ -3699,8 +3680,6 @@ class CheckInt32IsSmi : public FixedInputNodeT<1, CheckInt32IsSmi> {
   static constexpr OpProperties kProperties = OpProperties::EagerDeopt();
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kInt32};
-
-  Input& input() { return Node::input(0); }
 
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
@@ -3717,8 +3696,6 @@ class CheckUint32IsSmi : public FixedInputNodeT<1, CheckUint32IsSmi> {
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kUint32};
 
-  Input& input() { return Node::input(0); }
-
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
   void PrintParams(std::ostream&) const {}
@@ -3733,8 +3710,6 @@ class CheckIntPtrIsSmi : public FixedInputNodeT<1, CheckIntPtrIsSmi> {
   static constexpr OpProperties kProperties = OpProperties::EagerDeopt();
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kIntPtr};
-
-  Input& input() { return Node::input(0); }
 
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
@@ -3752,8 +3727,6 @@ class CheckHoleyFloat64IsSmi
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kHoleyFloat64};
 
-  Input& input() { return Node::input(0); }
-
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
   void PrintParams(std::ostream&) const {}
@@ -3769,8 +3742,6 @@ class CheckedSmiTagInt32 : public FixedInputValueNodeT<1, CheckedSmiTagInt32> {
       OpProperties::EagerDeopt() | OpProperties::ConversionNode();
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kInt32};
-
-  Input& input() { return Node::input(0); }
 
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
@@ -3794,8 +3765,6 @@ class CheckedSmiSizedInt32
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kInt32};
 
-  Input& input() { return Node::input(0); }
-
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
   void PrintParams(std::ostream&) const {}
@@ -3812,8 +3781,6 @@ class CheckedSmiTagUint32
       OpProperties::EagerDeopt() | OpProperties::ConversionNode();
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kUint32};
-
-  Input& input() { return Node::input(0); }
 
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
@@ -3832,8 +3799,6 @@ class CheckedSmiTagIntPtr
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kIntPtr};
 
-  Input& input() { return Node::input(0); }
-
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
   void PrintParams(std::ostream&) const {}
@@ -3849,8 +3814,6 @@ class UnsafeSmiTagInt32 : public FixedInputValueNodeT<1, UnsafeSmiTagInt32> {
   static constexpr OpProperties kProperties = OpProperties::ConversionNode();
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kInt32};
-
-  Input& input() { return Node::input(0); }
 
 #ifdef V8_COMPRESS_POINTERS
   void MarkTaggedInputsAsDecompressing() {
@@ -3874,8 +3837,6 @@ class UnsafeSmiTagUint32 : public FixedInputValueNodeT<1, UnsafeSmiTagUint32> {
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kUint32};
 
-  Input& input() { return Node::input(0); }
-
 #ifdef V8_COMPRESS_POINTERS
   void MarkTaggedInputsAsDecompressing() {
     // No tagged inputs.
@@ -3897,8 +3858,6 @@ class UnsafeSmiTagIntPtr : public FixedInputValueNodeT<1, UnsafeSmiTagIntPtr> {
   static constexpr OpProperties kProperties = OpProperties::ConversionNode();
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kIntPtr};
-
-  Input& input() { return Node::input(0); }
 
 #ifdef V8_COMPRESS_POINTERS
   void MarkTaggedInputsAsDecompressing() {
@@ -3923,8 +3882,6 @@ class CheckedSmiUntag : public FixedInputValueNodeT<1, CheckedSmiUntag> {
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kTagged};
 
-  Input& input() { return Node::input(0); }
-
 #ifdef V8_COMPRESS_POINTERS
   void MarkTaggedInputsAsDecompressing() {
     // Don't need to decompress to untag.
@@ -3946,8 +3903,6 @@ class UnsafeSmiUntag : public FixedInputValueNodeT<1, UnsafeSmiUntag> {
       OpProperties::Int32() | OpProperties::ConversionNode();
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kTagged};
-
-  Input& input() { return Node::input(0); }
 
 #ifdef V8_COMPRESS_POINTERS
   void MarkTaggedInputsAsDecompressing() {
@@ -4080,8 +4035,6 @@ class Int32ToUint8Clamped
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kInt32};
 
-  Input& input() { return Node::input(0); }
-
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
   void PrintParams(std::ostream&) const {}
@@ -4098,8 +4051,6 @@ class Uint32ToUint8Clamped
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kUint32};
 
-  Input& input() { return Node::input(0); }
-
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
   void PrintParams(std::ostream&) const {}
@@ -4115,8 +4066,6 @@ class Float64ToUint8Clamped
   static constexpr OpProperties kProperties = OpProperties::Int32();
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kHoleyFloat64};
-
-  Input& input() { return Node::input(0); }
 
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
@@ -4135,8 +4084,6 @@ class CheckedNumberToUint8Clamped
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kTagged};
 
-  Input& input() { return Node::input(0); }
-
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
   void PrintParams(std::ostream&) const {}
@@ -4153,8 +4100,6 @@ class Int32ToNumber : public FixedInputValueNodeT<1, Int32ToNumber> {
                                               OpProperties::ConversionNode();
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kInt32};
-
-  Input& input() { return Node::input(0); }
 
   int MaxCallStackArgs() const { return 0; }
   void SetValueLocationConstraints();
@@ -4174,8 +4119,6 @@ class Uint32ToNumber : public FixedInputValueNodeT<1, Uint32ToNumber> {
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kUint32};
 
-  Input& input() { return Node::input(0); }
-
   int MaxCallStackArgs() const { return 0; }
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
@@ -4193,8 +4136,6 @@ class IntPtrToNumber : public FixedInputValueNodeT<1, IntPtrToNumber> {
                                               OpProperties::ConversionNode();
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kIntPtr};
-
-  Input& input() { return Node::input(0); }
 
   int MaxCallStackArgs() const { return 0; }
   void SetValueLocationConstraints();
@@ -4215,8 +4156,6 @@ class Float64ToTagged : public FixedInputValueNodeT<1, Float64ToTagged> {
   static constexpr OpProperties kProperties = OpProperties::CanAllocate() |
                                               OpProperties::DeferredCall() |
                                               OpProperties::ConversionNode();
-
-  Input& input() { return Node::input(0); }
 
   int MaxCallStackArgs() const { return 0; }
   void SetValueLocationConstraints();
@@ -4257,8 +4196,6 @@ class Float64ToHeapNumberForField
                                               OpProperties::CanAllocate() |
                                               OpProperties::DeferredCall();
 
-  Input& input() { return Node::input(0); }
-
   int MaxCallStackArgs() const { return 0; }
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
@@ -4279,8 +4216,6 @@ class HoleyFloat64ToTagged
   static constexpr OpProperties kProperties = OpProperties::CanAllocate() |
                                               OpProperties::DeferredCall() |
                                               OpProperties::ConversionNode();
-
-  Input& input() { return Node::input(0); }
 
   int MaxCallStackArgs() const { return 0; }
   void SetValueLocationConstraints();
@@ -4317,8 +4252,6 @@ class CheckedSmiTagFloat64
   static constexpr OpProperties kProperties =
       OpProperties::EagerDeopt() | OpProperties::ConversionNode();
 
-  Input& input() { return Node::input(0); }
-
   int MaxCallStackArgs() const { return 0; }
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
@@ -4338,8 +4271,6 @@ class CheckedInt32ToUint32
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kInt32};
 
-  Input& input() { return Node::input(0); }
-
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
   void PrintParams(std::ostream&) const {}
@@ -4358,8 +4289,6 @@ class CheckedIntPtrToUint32
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kIntPtr};
 
-  Input& input() { return Node::input(0); }
-
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
   void PrintParams(std::ostream&) const {}
@@ -4376,8 +4305,6 @@ class UnsafeInt32ToUint32
       OpProperties::Uint32() | OpProperties::ConversionNode();
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kInt32};
-
-  Input& input() { return Node::input(0); }
 
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
@@ -4397,8 +4324,6 @@ class CheckedUint32ToInt32
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kUint32};
 
-  Input& input() { return Node::input(0); }
-
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
   void PrintParams(std::ostream&) const {}
@@ -4417,8 +4342,6 @@ class CheckedIntPtrToInt32
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kIntPtr};
 
-  Input& input() { return Node::input(0); }
-
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
   void PrintParams(std::ostream&) const {}
@@ -4435,8 +4358,6 @@ class ChangeInt32ToFloat64
       OpProperties::Float64() | OpProperties::ConversionNode();
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kInt32};
-
-  Input& input() { return Node::input(0); }
 
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
@@ -4455,8 +4376,6 @@ class ChangeUint32ToFloat64
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kUint32};
 
-  Input& input() { return Node::input(0); }
-
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
   void PrintParams(std::ostream&) const {}
@@ -4473,8 +4392,6 @@ class ChangeIntPtrToFloat64
       OpProperties::Float64() | OpProperties::ConversionNode();
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kIntPtr};
-
-  Input& input() { return Node::input(0); }
 
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
@@ -4494,8 +4411,6 @@ class CheckedTruncateFloat64ToInt32
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kHoleyFloat64};
 
-  Input& input() { return Node::input(0); }
-
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
   void PrintParams(std::ostream&) const {}
@@ -4511,8 +4426,6 @@ class Int32AbsWithOverflow
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kInt32};
 
-  static constexpr int kValueIndex = 0;
-  Input& input() { return Node::input(kValueIndex); }
 
   explicit Int32AbsWithOverflow(uint64_t bitfield) : Base(bitfield) {}
 
@@ -4531,8 +4444,6 @@ class Float64Abs : public FixedInputValueNodeT<1, Float64Abs> {
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kHoleyFloat64};
 
-  Input& input() { return Node::input(0); }
-
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
   void PrintParams(std::ostream&) const {}
@@ -4549,8 +4460,6 @@ class Int32CountLeadingZeros
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kInt32};
 
-  Input& input() { return Node::input(0); }
-
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
   void PrintParams(std::ostream&) const {}
@@ -4564,11 +4473,8 @@ class TaggedCountLeadingZeros
   explicit TaggedCountLeadingZeros(uint64_t bitfield) : Base(bitfield) {}
 
   static constexpr OpProperties kProperties = OpProperties::Int32();
-
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kTagged};
-
-  Input& input() { return Node::input(0); }
 
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
@@ -4587,8 +4493,6 @@ class Float64CountLeadingZeros
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kHoleyFloat64};
   static constexpr OpProperties kProperties = OpProperties::Int32();
-
-  Input& input() { return Node::input(0); }
 
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
@@ -4618,7 +4522,6 @@ class Float64Round : public FixedInputValueNodeT<1, Float64Round> {
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kHoleyFloat64};
 
-  Input& input() { return Node::input(0); }
   Kind kind() const { return kind_; }
 
   void SetValueLocationConstraints();
@@ -4644,8 +4547,6 @@ class CheckedTruncateFloat64ToUint32
                                               OpProperties::Uint32() |
                                               OpProperties::ConversionNode();
 
-  Input& input() { return Node::input(0); }
-
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
   void PrintParams(std::ostream&) const {}
@@ -4661,8 +4562,6 @@ class CheckedTruncateFloat64ToUint32
     static constexpr OpProperties kProperties = properties;      \
     static constexpr typename Base::InputTypes kInputTypes{      \
         ValueRepresentation::k##from_repr};                      \
-                                                                 \
-    Input& input() { return Node::input(0); }                    \
                                                                  \
     void SetValueLocationConstraints();                          \
     void GenerateCode(MaglevAssembler*, const ProcessingState&); \
@@ -4698,8 +4597,6 @@ class CheckedNumberOrOddballToFloat64OrHoleyFloat64
       OpProperties::ConversionNode();
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kTagged};
-
-  Input& input() { return Node::input(0); }
 
   TaggedToFloat64ConversionType conversion_type() const {
     return TaggedToFloat64ConversionTypeOffset::decode(Base::bitfield());
@@ -4750,8 +4647,6 @@ class CheckedNumberOrOddballToHoleyFloat64
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kTagged};
 
-  Input& input() { return Node::input(0); }
-
   TaggedToFloat64ConversionType conversion_type() const {
     return TaggedToFloat64ConversionTypeOffset::decode(Base::bitfield());
   }
@@ -4793,8 +4688,6 @@ class CheckedNumberToInt32
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kTagged};
 
-  Input& input() { return Node::input(0); }
-
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
   void PrintParams(std::ostream&) const {}
@@ -4814,8 +4707,6 @@ class UncheckedNumberOrOddballToFloat64
       OpProperties::Float64() | OpProperties::ConversionNode();
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kTagged};
-
-  Input& input() { return Node::input(0); }
 
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
@@ -4845,8 +4736,6 @@ class CheckedHoleyFloat64ToFloat64
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kHoleyFloat64};
 
-  Input& input() { return Node::input(0); }
-
   int MaxCallStackArgs() const { return 0; }
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
@@ -4863,8 +4752,6 @@ class HoleyFloat64ToMaybeNanFloat64
   static constexpr OpProperties kProperties = OpProperties::Float64();
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kHoleyFloat64};
-
-  Input& input() { return Node::input(0); }
 
   int MaxCallStackArgs() const { return 0; }
   void SetValueLocationConstraints();
@@ -4885,8 +4772,6 @@ class Float64ToHoleyFloat64
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kFloat64};
 
-  Input& input() { return Node::input(0); }
-
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
   void PrintParams(std::ostream&) const {}
@@ -4902,8 +4787,6 @@ class ConvertHoleNanToUndefinedNan
   static constexpr OpProperties kProperties = OpProperties::HoleyFloat64();
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kHoleyFloat64};
-
-  Input& input() { return Node::input(0); }
 
   int MaxCallStackArgs() const { return 0; }
   void SetValueLocationConstraints();
@@ -4921,8 +4804,6 @@ class HoleyFloat64IsUndefinedOrHole
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kHoleyFloat64};
 
-  Input& input() { return Node::input(0); }
-
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
   void PrintParams(std::ostream&) const {}
@@ -4938,8 +4819,6 @@ class HoleyFloat64IsHole : public FixedInputValueNodeT<1, HoleyFloat64IsHole> {
 
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kHoleyFloat64};
-
-  Input& input() { return Node::input(0); }
 
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
@@ -4961,8 +4840,6 @@ class TruncateNumberOrOddballToInt32
   static constexpr OpProperties kProperties = OpProperties::Int32();
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kTagged};
-
-  Input& input() { return Node::input(0); }
 
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
@@ -4994,8 +4871,6 @@ class CheckedTruncateNumberOrOddballToInt32
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kTagged};
 
-  Input& input() { return Node::input(0); }
-
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
   void PrintParams(std::ostream&) const;
@@ -5020,8 +4895,6 @@ class LogicalNot : public FixedInputValueNodeT<1, LogicalNot> {
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kTagged};
 
-  Input& value() { return Node::input(0); }
-
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
   void PrintParams(std::ostream&) const {}
@@ -5037,8 +4910,6 @@ class SetPendingMessage : public FixedInputValueNodeT<1, SetPendingMessage> {
       OpProperties::CanWrite() | OpProperties::CanRead();
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kTagged};
-
-  Input& value() { return Node::input(0); }
 
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
@@ -5056,7 +4927,6 @@ class ToBoolean : public FixedInputValueNodeT<1, ToBoolean> {
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kTagged};
 
-  Input& value() { return Node::input(0); }
   CheckType check_type() const { return CheckTypeBitField::decode(bitfield()); }
 
   void SetValueLocationConstraints();
@@ -5080,7 +4950,6 @@ class ToBooleanLogicalNot
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kTagged};
 
-  Input& value() { return Node::input(0); }
   CheckType check_type() const { return CheckTypeBitField::decode(bitfield()); }
 
   void SetValueLocationConstraints();
@@ -5110,8 +4979,8 @@ class StringEqual : public FixedInputValueNodeT<2, StringEqual> {
   static constexpr typename Base::InputTypes kInputTypes{
       ValueRepresentation::kTagged, ValueRepresentation::kTagged};
 
-  Input& lhs() { return Node::input(0); }
-  Input& rhs() { return Node::input(1); }
+  static constexpr int kLeftIndex = 0;
+  static constexpr int kRightIndex = 1;
 
   int MaxCallStackArgs() const { return 0; }
   void SetValueLocationConstraints();
@@ -5134,8 +5003,8 @@ class TaggedEqual : public FixedInputValueNodeT<2, TaggedEqual> {
   static constexpr typename Base::InputTypes kInputTypes{
       ValueRepresentation::kTagged, ValueRepresentation::kTagged};
 
-  Input& lhs() { return Node::input(0); }
-  Input& rhs() { return Node::input(1); }
+  static constexpr int kLeftIndex = 0;
+  static constexpr int kRightIndex = 1;
 
 #ifdef V8_COMPRESS_POINTERS
   void MarkTaggedInputsAsDecompressing() {
@@ -5157,8 +5026,8 @@ class TaggedNotEqual : public FixedInputValueNodeT<2, TaggedNotEqual> {
   static constexpr typename Base::InputTypes kInputTypes{
       ValueRepresentation::kTagged, ValueRepresentation::kTagged};
 
-  Input& lhs() { return Node::input(0); }
-  Input& rhs() { return Node::input(1); }
+  static constexpr int kLeftIndex = 0;
+  static constexpr int kRightIndex = 1;
 
 #ifdef V8_COMPRESS_POINTERS
   void MarkTaggedInputsAsDecompressing() {
@@ -5185,9 +5054,10 @@ class TestInstanceOf : public FixedInputValueNodeT<3, TestInstanceOf> {
       ValueRepresentation::kTagged, ValueRepresentation::kTagged,
       ValueRepresentation::kTagged};
 
-  Input& context() { return input(0); }
-  Input& object() { return input(1); }
-  Input& callable() { return input(2); }
+  static constexpr int kContextIndex = 0;
+  static constexpr int kObjectIndex = 1;
+  static constexpr int kCallableIndex = 2;
+
   const compiler::FeedbackSource& feedback() const { return feedback_; }
 
   int MaxCallStackArgs() const;
@@ -5209,7 +5079,6 @@ class TestUndetectable : public FixedInputValueNodeT<1, TestUndetectable> {
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kTagged};
 
-  Input& value() { return Node::input(0); }
   CheckType check_type() const { return CheckTypeBitField::decode(bitfield()); }
 
   void SetValueLocationConstraints();
@@ -5232,8 +5101,6 @@ class TestTypeOf : public FixedInputValueNodeT<1, TestTypeOf> {
 
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kTagged};
-
-  Input& value() { return Node::input(0); }
 
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
@@ -5258,8 +5125,8 @@ class ToName : public FixedInputValueNodeT<2, ToName> {
   static constexpr typename Base::InputTypes kInputTypes{
       ValueRepresentation::kTagged, ValueRepresentation::kTagged};
 
-  Input& context() { return Node::input(0); }
-  Input& value_input() { return Node::input(1); }
+  static constexpr int kContextIndex = 0;
+  static constexpr int kValueIndex = 1;
 
   int MaxCallStackArgs() const;
   void SetValueLocationConstraints();
@@ -5279,7 +5146,8 @@ class ToNumberOrNumeric : public FixedInputValueNodeT<1, ToNumberOrNumeric> {
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kTagged};
 
-  Input& value_input() { return Node::input(0); }
+  static constexpr int kValueIndex = 0;
+
   Object::Conversion mode() const { return mode_; }
 
   int MaxCallStackArgs() const;
@@ -5304,9 +5172,9 @@ class DeleteProperty : public FixedInputValueNodeT<3, DeleteProperty> {
       ValueRepresentation::kTagged, ValueRepresentation::kTagged,
       ValueRepresentation::kTagged};
 
-  Input& context() { return Node::input(0); }
-  Input& object() { return Node::input(1); }
-  Input& key() { return Node::input(2); }
+  static constexpr int kContextIndex = 0;
+  static constexpr int kObjectIndex = 1;
+  static constexpr int kKeyIndex = 2;
 
   LanguageMode mode() const { return mode_; }
 
@@ -5345,9 +5213,6 @@ class GeneratorStore : public NodeT<GeneratorStore> {
 
   int suspend_id() const { return suspend_id_; }
   int bytecode_offset() const { return bytecode_offset_; }
-
-  Input& context_input() { return input(kContextIndex); }
-  Input& generator_input() { return input(kGeneratorIndex); }
 
   int num_parameters_and_registers() const {
     return input_count() - kFixedInputCount;
@@ -5395,7 +5260,7 @@ class TryOnStackReplacement : public FixedInputNodeT<1, TryOnStackReplacement> {
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kTagged};
 
-  Input& closure() { return Node::input(0); }
+  static constexpr int kClosureIndex = 0;
 
   const MaglevCompilationUnit* unit() const { return unit_; }
 
@@ -5426,8 +5291,8 @@ class ForInPrepare : public FixedInputValueNodeT<2, ForInPrepare> {
 
   compiler::FeedbackSource feedback() const { return feedback_; }
 
-  Input& context() { return Node::input(0); }
-  Input& enumerator() { return Node::input(1); }
+  static constexpr int kContextIndex = 0;
+  static constexpr int kEnumeratorIndex = 1;
 
   int ReturnCount() const { return 2; }
 
@@ -5455,11 +5320,11 @@ class ForInNext : public FixedInputValueNodeT<5, ForInNext> {
 
   compiler::FeedbackSource feedback() const { return feedback_; }
 
-  Input& context() { return Node::input(0); }
-  Input& receiver() { return Node::input(1); }
-  Input& cache_array() { return Node::input(2); }
-  Input& cache_type() { return Node::input(3); }
-  Input& cache_index() { return Node::input(4); }
+  static constexpr int kContextIndex = 0;
+  static constexpr int kReceiverIndex = 1;
+  static constexpr int kCacheArrayIndex = 2;
+  static constexpr int kCacheTypeIndex = 3;
+  static constexpr int kCacheIndexIndex = 4;
 
   int MaxCallStackArgs() const;
   void SetValueLocationConstraints();
@@ -5485,8 +5350,8 @@ class GetIterator : public FixedInputValueNodeT<2, GetIterator> {
   static constexpr typename Base::InputTypes kInputTypes{
       ValueRepresentation::kTagged, ValueRepresentation::kTagged};
 
-  Input& context() { return input(0); }
-  Input& receiver() { return input(1); }
+  static constexpr int kContextIndex = 0;
+  static constexpr int kReceiverIndex = 1;
 
   int load_slot() const { return load_slot_; }
   int call_slot() const { return call_slot_; }
@@ -5531,8 +5396,9 @@ class ToObject : public FixedInputValueNodeT<2, ToObject> {
   static constexpr typename Base::InputTypes kInputTypes{
       ValueRepresentation::kTagged, ValueRepresentation::kTagged};
 
-  Input& context() { return Node::input(0); }
-  Input& value_input() { return Node::input(1); }
+  static constexpr int kContextIndex = 0;
+  static constexpr int kValueIndex = 1;
+
   CheckType check_type() const { return CheckTypeBitField::decode(bitfield()); }
 
   int MaxCallStackArgs() const;
@@ -5557,8 +5423,9 @@ class ToString : public FixedInputValueNodeT<2, ToString> {
   static constexpr typename Base::InputTypes kInputTypes{
       ValueRepresentation::kTagged, ValueRepresentation::kTagged};
 
-  Input& context() { return Node::input(0); }
-  Input& value_input() { return Node::input(1); }
+  static constexpr int kContextIndex = 0;
+  static constexpr int kValueIndex = 1;
+
   ConversionMode mode() const {
     return ConversionModeBitField::decode(bitfield());
   }
@@ -5584,7 +5451,7 @@ class NumberToString : public FixedInputValueNodeT<1, NumberToString> {
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kTagged};
 
-  Input& value_input() { return Node::input(0); }
+  static constexpr int kValueIndex = 0;
 
   int MaxCallStackArgs() const { return 0; }
   void SetValueLocationConstraints();
@@ -5604,8 +5471,9 @@ class GeneratorRestoreRegister
   static constexpr typename Base::InputTypes kInputTypes{
       ValueRepresentation::kTagged, ValueRepresentation::kTagged};
 
-  Input& array_input() { return input(0); }
-  Input& stale_input() { return input(1); }
+  static constexpr int kArrayIndex = 0;
+  static constexpr int kStaleIndex = 1;
+
   int index() const { return index_; }
 
   void SetValueLocationConstraints();
@@ -6408,7 +6276,8 @@ class InlinedAllocation : public FixedInputValueNodeT<1, InlinedAllocation> {
         object_(object),
         escape_analysis_result_(EscapeAnalysisResult::kUnknown) {}
 
-  Input& allocation_block_input() { return input(0); }
+  static constexpr int kAllocationBlockIndex = 0;
+
   AllocationBlock* allocation_block();
 
   static constexpr OpProperties kProperties = OpProperties::NotIdempotent();
@@ -6681,7 +6550,7 @@ class ArgumentsElements : public FixedInputValueNodeT<1, ArgumentsElements> {
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kTagged};
 
-  Input& arguments_count_input() { return input(0); }
+  static constexpr int kArgumentsCountIndex = 0;
 
   int MaxCallStackArgs() const { return 0; }
   void SetValueLocationConstraints();
@@ -6711,7 +6580,7 @@ class AllocateElementsArray
       OpProperties::CanAllocate() | OpProperties::EagerDeopt() |
       OpProperties::DeferredCall() | OpProperties::NotIdempotent();
 
-  Input& length_input() { return input(0); }
+  static constexpr int kLengthIndex = 0;
 
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kInt32};
@@ -6744,7 +6613,7 @@ class CreateFunctionContext
   uint32_t slot_count() const { return slot_count_; }
   ScopeType scope_type() const { return scope_type_; }
 
-  Input& context() { return input(0); }
+  static constexpr int kContextIndex = 0;
 
   // The implementation currently calls runtime.
   static constexpr OpProperties kProperties =
@@ -6780,7 +6649,7 @@ class FastCreateClosure : public FixedInputValueNodeT<1, FastCreateClosure> {
   }
   compiler::FeedbackCellRef feedback_cell() const { return feedback_cell_; }
 
-  Input& context() { return input(0); }
+  static constexpr int kContextIndex = 0;
 
   // The implementation currently calls runtime.
   static constexpr OpProperties kProperties =
@@ -6848,7 +6717,7 @@ class CreateClosure : public FixedInputValueNodeT<1, CreateClosure> {
   compiler::FeedbackCellRef feedback_cell() const { return feedback_cell_; }
   bool pretenured() const { return pretenured_; }
 
-  Input& context() { return input(0); }
+  static constexpr int kContextIndex = 0;
 
   // The implementation currently calls runtime.
   static constexpr OpProperties kProperties = OpProperties::Call() |
@@ -6913,8 +6782,8 @@ class AssertInt32 : public FixedInputNodeT<2, AssertInt32> {
   static constexpr typename Base::InputTypes kInputTypes{
       ValueRepresentation::kInt32, ValueRepresentation::kInt32};
 
-  Input& left_input() { return input(0); }
-  Input& right_input() { return input(1); }
+  static constexpr int kLeftIndex = 0;
+  static constexpr int kRightIndex = 1;
 
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
@@ -6952,7 +6821,6 @@ class CheckMaps : public FixedInputNodeT<1, CheckMaps> {
   CheckType check_type() const { return CheckTypeBitField::decode(bitfield()); }
 
   static constexpr int kReceiverIndex = 0;
-  Input& receiver_input() { return input(kReceiverIndex); }
 
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
@@ -6992,7 +6860,6 @@ class CheckMapsWithMigrationAndDeopt
   CheckType check_type() const { return CheckTypeBitField::decode(bitfield()); }
 
   static constexpr int kReceiverIndex = 0;
-  Input& receiver_input() { return input(kReceiverIndex); }
 
   int MaxCallStackArgs() const;
   void SetValueLocationConstraints();
@@ -7025,8 +6892,8 @@ class CheckMapsWithAlreadyLoadedMap
 
   const compiler::ZoneRefSet<Map>& maps() const { return maps_; }
 
-  Input& object_input() { return input(0); }
-  Input& map_input() { return input(1); }
+  static constexpr int kObjectIndex = 0;
+  static constexpr int kMapIndex = 1;
 
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
@@ -7053,7 +6920,6 @@ class CheckValue : public FixedInputNodeT<1, CheckValue> {
   compiler::HeapObjectRef value() const { return value_; }
 
   static constexpr int kTargetIndex = 0;
-  Input& target_input() { return input(kTargetIndex); }
 
 #ifdef V8_COMPRESS_POINTERS
   void MarkTaggedInputsAsDecompressing() {
@@ -7088,7 +6954,6 @@ class CheckValueEqualsInt32 : public FixedInputNodeT<1, CheckValueEqualsInt32> {
   int32_t value() const { return value_; }
 
   static constexpr int kTargetIndex = 0;
-  Input& target_input() { return input(kTargetIndex); }
 
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
@@ -7117,7 +6982,6 @@ class CheckFloat64SameValue : public FixedInputNodeT<1, CheckFloat64SameValue> {
   Float64 value() const { return value_; }
 
   static constexpr int kTargetIndex = 0;
-  Input& target_input() { return input(kTargetIndex); }
 
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
@@ -7151,7 +7015,6 @@ class CheckValueEqualsString
   compiler::InternalizedStringRef value() const { return value_; }
 
   static constexpr int kTargetIndex = 0;
-  Input& target_input() { return input(kTargetIndex); }
 
   int MaxCallStackArgs() const { return 0; }
   void SetValueLocationConstraints();
@@ -7179,8 +7042,6 @@ class CheckDynamicValue : public FixedInputNodeT<2, CheckDynamicValue> {
 
   static constexpr int kFirstIndex = 0;
   static constexpr int kSecondIndex = 1;
-  Input& first_input() { return input(kFirstIndex); }
-  Input& second_input() { return input(kSecondIndex); }
 
 #ifdef V8_COMPRESS_POINTERS
   void MarkTaggedInputsAsDecompressing() {
@@ -7207,11 +7068,6 @@ class CheckSmi : public FixedInputNodeT<1, CheckSmi> {
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kTagged};
 
-  static constexpr int kReceiverIndex = 0;
-  Input& receiver_input() { return input(kReceiverIndex); }
-
-  using Node::set_input;
-
 #ifdef V8_COMPRESS_POINTERS
   void MarkTaggedInputsAsDecompressing() {
     // Don't need to decompress to check Smi bits.
@@ -7234,8 +7090,6 @@ class CheckNumber : public FixedInputNodeT<1, CheckNumber> {
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kTagged};
 
-  static constexpr int kReceiverIndex = 0;
-  Input& receiver_input() { return input(kReceiverIndex); }
   Object::Conversion mode() const { return mode_; }
 
   void SetValueLocationConstraints();
@@ -7257,9 +7111,6 @@ class CheckHeapObject : public FixedInputNodeT<1, CheckHeapObject> {
   static constexpr OpProperties kProperties = OpProperties::EagerDeopt();
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kTagged};
-
-  static constexpr int kReceiverIndex = 0;
-  Input& receiver_input() { return input(kReceiverIndex); }
 
 #ifdef V8_COMPRESS_POINTERS
   void MarkTaggedInputsAsDecompressing() {
@@ -7283,8 +7134,6 @@ class CheckSymbol : public FixedInputNodeT<1, CheckSymbol> {
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kTagged};
 
-  static constexpr int kReceiverIndex = 0;
-  Input& receiver_input() { return input(kReceiverIndex); }
   CheckType check_type() const { return CheckTypeBitField::decode(bitfield()); }
 
   void SetValueLocationConstraints();
@@ -7313,9 +7162,6 @@ class CheckInstanceType : public FixedInputNodeT<1, CheckInstanceType> {
   static constexpr OpProperties kProperties = OpProperties::EagerDeopt();
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kTagged};
-
-  static constexpr int kReceiverIndex = 0;
-  Input& receiver_input() { return input(kReceiverIndex); }
 
   CheckType check_type() const { return CheckTypeBitField::decode(bitfield()); }
 
@@ -7347,8 +7193,6 @@ class CheckString : public FixedInputNodeT<1, CheckString> {
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kTagged};
 
-  static constexpr int kReceiverIndex = 0;
-  Input& receiver_input() { return input(kReceiverIndex); }
   CheckType check_type() const { return CheckTypeBitField::decode(bitfield()); }
 
   void SetValueLocationConstraints();
@@ -7372,8 +7216,6 @@ class CheckSeqOneByteString : public FixedInputNodeT<1, CheckSeqOneByteString> {
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kTagged};
 
-  static constexpr int kReceiverIndex = 0;
-  Input& receiver_input() { return input(kReceiverIndex); }
   CheckType check_type() const { return CheckTypeBitField::decode(bitfield()); }
 
   void SetValueLocationConstraints();
@@ -7398,8 +7240,6 @@ class CheckStringOrStringWrapper
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kTagged};
 
-  static constexpr int kReceiverIndex = 0;
-  Input& receiver_input() { return input(kReceiverIndex); }
   CheckType check_type() const { return CheckTypeBitField::decode(bitfield()); }
 
   void SetValueLocationConstraints();
@@ -7423,8 +7263,6 @@ class CheckStringOrOddball : public FixedInputNodeT<1, CheckStringOrOddball> {
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kTagged};
 
-  static constexpr int kReceiverIndex = 0;
-  Input& receiver_input() { return input(kReceiverIndex); }
   CheckType check_type() const { return CheckTypeBitField::decode(bitfield()); }
 
   void SetValueLocationConstraints();
@@ -7449,8 +7287,6 @@ class CheckDetectableCallable
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kTagged};
 
-  static constexpr int kReceiverIndex = 0;
-  Input& receiver_input() { return input(kReceiverIndex); }
   CheckType check_type() const { return CheckTypeBitField::decode(bitfield()); }
 
   void SetValueLocationConstraints();
@@ -7482,8 +7318,6 @@ class CheckMapsWithMigration
 
   const compiler::ZoneRefSet<Map>& maps() const { return maps_; }
 
-  static constexpr int kReceiverIndex = 0;
-  Input& receiver_input() { return input(kReceiverIndex); }
   CheckType check_type() const { return CheckTypeBitField::decode(bitfield()); }
 
   int MaxCallStackArgs() const;
@@ -7516,9 +7350,6 @@ class MigrateMapIfNeeded : public FixedInputValueNodeT<2, MigrateMapIfNeeded> {
   static constexpr int kMapIndex = 0;
   static constexpr int kObjectIndex = 1;
 
-  Input& object_input() { return input(kObjectIndex); }
-  Input& map_input() { return input(kMapIndex); }
-
   int MaxCallStackArgs() const;
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
@@ -7540,9 +7371,7 @@ class CheckCacheIndicesNotCleared
       ValueRepresentation::kTagged, ValueRepresentation::kInt32};
 
   static constexpr int kEnumIndices = 0;
-  Input& indices_input() { return input(kEnumIndices); }
   static constexpr int kCacheLength = 1;
-  Input& length_input() { return input(kCacheLength); }
 
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
@@ -7563,8 +7392,6 @@ class CheckJSDataViewBounds : public FixedInputNodeT<2, CheckJSDataViewBounds> {
 
   static constexpr int kReceiverIndex = 0;
   static constexpr int kIndexIndex = 1;
-  Input& receiver_input() { return input(kReceiverIndex); }
-  Input& index_input() { return input(kIndexIndex); }
 
   int MaxCallStackArgs() const;
   void SetValueLocationConstraints();
@@ -7592,7 +7419,6 @@ class LoadTypedArrayLength
       typename Base::InputTypes kInputTypes{ValueRepresentation::kTagged};
 
   static constexpr int kReceiverIndex = 0;
-  Input& receiver_input() { return input(kReceiverIndex); }
 
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
@@ -7618,7 +7444,6 @@ class CheckTypedArrayNotDetached
       typename Base::InputTypes kInputTypes{ValueRepresentation::kTagged};
 
   static constexpr int kObjectIndex = 0;
-  Input& object_input() { return input(kObjectIndex); }
 
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
@@ -7636,8 +7461,6 @@ class CheckTypedArrayBounds : public FixedInputNodeT<2, CheckTypedArrayBounds> {
 
   static constexpr int kIndexIndex = 0;
   static constexpr int kLengthIndex = 1;
-  Input& index_input() { return input(kIndexIndex); }
-  Input& length_input() { return input(kLengthIndex); }
 
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
@@ -7659,8 +7482,6 @@ class CheckInt32Condition : public FixedInputNodeT<2, CheckInt32Condition> {
 
   static constexpr int kLeftIndex = 0;
   static constexpr int kRightIndex = 1;
-  Input& left_input() { return input(kLeftIndex); }
-  Input& right_input() { return input(kRightIndex); }
 
   AssertCondition condition() const {
     return ConditionField::decode(bitfield());
@@ -7748,7 +7569,6 @@ class CheckedInternalizedString
       typename Base::InputTypes kInputTypes{ValueRepresentation::kTagged};
 
   static constexpr int kObjectIndex = 0;
-  Input& object_input() { return Node::input(kObjectIndex); }
   CheckType check_type() const { return CheckTypeBitField::decode(bitfield()); }
 
   void SetValueLocationConstraints();
@@ -7776,7 +7596,6 @@ class CheckedObjectToIndex
       typename Base::InputTypes kInputTypes{ValueRepresentation::kTagged};
 
   static constexpr int kObjectIndex = 0;
-  Input& object_input() { return Node::input(kObjectIndex); }
   CheckType check_type() const { return CheckTypeBitField::decode(bitfield()); }
 
   int MaxCallStackArgs() const;
@@ -7807,7 +7626,7 @@ class GetTemplateObject : public FixedInputValueNodeT<1, GetTemplateObject> {
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kTagged};
 
-  Input& description() { return input(0); }
+  static constexpr int kDescriptionIndex = 0;
 
   compiler::SharedFunctionInfoRef shared_function_info() {
     return shared_function_info_;
@@ -7840,8 +7659,6 @@ class HasInPrototypeChain
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kTagged};
 
-  Input& object() { return input(0); }
-
   compiler::HeapObjectRef prototype() { return prototype_; }
 
   int MaxCallStackArgs() const;
@@ -7864,8 +7681,6 @@ class BuiltinStringFromCharCode
       OpProperties::CanAllocate() | OpProperties::DeferredCall();
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kInt32};
-
-  Input& code_input() { return input(0); }
 
   int MaxCallStackArgs() const;
   void SetValueLocationConstraints();
@@ -7897,8 +7712,6 @@ class BuiltinStringPrototypeCharCodeOrCodePointAt
 
   static constexpr int kStringIndex = 0;
   static constexpr int kIndexIndex = 1;
-  Input& string_input() { return input(kStringIndex); }
-  Input& index_input() { return input(kIndexIndex); }
 
   int MaxCallStackArgs() const;
   void SetValueLocationConstraints();
@@ -7928,8 +7741,6 @@ class BuiltinSeqOneByteStringCharCodeAt
 
   static constexpr int kStringIndex = 0;
   static constexpr int kIndexIndex = 1;
-  Input& string_input() { return input(kStringIndex); }
-  Input& index_input() { return input(kIndexIndex); }
 
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
@@ -7948,8 +7759,8 @@ class MapPrototypeGet : public FixedInputValueNodeT<2, MapPrototypeGet> {
   static constexpr typename Base::InputTypes kInputTypes{
       ValueRepresentation::kTagged, ValueRepresentation::kTagged};
 
-  Input& table_input() { return input(0); }
-  Input& key_input() { return input(1); }
+  static constexpr int kTableIndex = 0;
+  static constexpr int kKeyIndex = 1;
 
   int MaxCallStackArgs() const {
     // Only implemented in Turbolev.
@@ -7974,8 +7785,8 @@ class MapPrototypeGetInt32Key
   static constexpr typename Base::InputTypes kInputTypes{
       ValueRepresentation::kTagged, ValueRepresentation::kInt32};
 
-  Input& table_input() { return input(0); }
-  Input& key_input() { return input(1); }
+  static constexpr int kTableIndex = 0;
+  static constexpr int kKeyIndex = 1;
 
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
@@ -7996,8 +7807,8 @@ class SetPrototypeHas : public FixedInputValueNodeT<2, SetPrototypeHas> {
   static constexpr typename Base::InputTypes kInputTypes{
       ValueRepresentation::kTagged, ValueRepresentation::kTagged};
 
-  Input& table_input() { return input(0); }
-  Input& key_input() { return input(1); }
+  static constexpr int kTableIndex = 0;
+  static constexpr int kKeyIndex = 1;
 
   int MaxCallStackArgs() const {
     // Only implemented in Turbolev.
@@ -8026,7 +7837,7 @@ class CreateFastArrayElements
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kInt32};
 
-  Input& length_input() { return input(0); }
+  static constexpr int kLengthIndex = 0;
 
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
@@ -8048,9 +7859,9 @@ class NewConsString : public FixedInputValueNodeT<3, NewConsString> {
       ValueRepresentation::kInt32, ValueRepresentation::kTagged,
       ValueRepresentation::kTagged};
 
-  Input& length_input() { return input(0); }
-  Input& first_input() { return input(1); }
-  Input& second_input() { return input(2); }
+  static constexpr int kLengthIndex = 0;
+  static constexpr int kFirstIndex = 1;
+  static constexpr int kSecondIndex = 2;
 
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
@@ -8073,9 +7884,9 @@ class TransitionAndStoreArrayElement
       ValueRepresentation::kTagged, ValueRepresentation::kInt32,
       ValueRepresentation::kTagged};
 
-  Input& array_input() { return input(0); }
-  Input& index_input() { return input(1); }
-  Input& value_input() { return input(2); }
+  static constexpr int kArrayIndex = 0;
+  static constexpr int kIndexIndex = 1;
+  static constexpr int kValueIndex = 2;
 
   compiler::MapRef fast_map() const { return fast_map_; }
   compiler::MapRef double_map() const { return double_map_; }
@@ -8286,9 +8097,7 @@ class AbstractLoadTaggedField : public FixedInputValueNodeT<1, Derived> {
 
   int offset() const { return offset_; }
 
-  using Base::input;
   static constexpr int kObjectIndex = 0;
-  Input& object_input() { return input(kObjectIndex); }
 
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
@@ -8352,9 +8161,7 @@ class LoadTaggedFieldForContextSlot
 
   int offset() const { return offset_; }
 
-  using Base::input;
   static constexpr int kContextIndex = 0;
-  Input& context() { return input(kContextIndex); }
 
   int MaxCallStackArgs() const { return 0; }
   void SetValueLocationConstraints();
@@ -8384,7 +8191,6 @@ class LoadDoubleField : public FixedInputValueNodeT<1, LoadDoubleField> {
   int offset() const { return offset_; }
 
   static constexpr int kObjectIndex = 0;
-  Input& object_input() { return input(kObjectIndex); }
 
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
@@ -8411,7 +8217,6 @@ class LoadFloat64 : public FixedInputValueNodeT<1, LoadFloat64> {
   int offset() const { return offset_; }
 
   static constexpr int kObjectIndex = 0;
-  Input& object_input() { return input(kObjectIndex); }
 
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
@@ -8438,7 +8243,6 @@ class LoadInt32 : public FixedInputValueNodeT<1, LoadInt32> {
   int offset() const { return offset_; }
 
   static constexpr int kObjectIndex = 0;
-  Input& object_input() { return input(kObjectIndex); }
 
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
@@ -8465,13 +8269,11 @@ class LoadTaggedFieldByFieldIndex
 
   static constexpr int kObjectIndex = 0;
   static constexpr int kIndexIndex = 1;
-  Input& object_input() { return input(kObjectIndex); }
-  Input& index_input() { return input(kIndexIndex); }
 
 #ifdef V8_COMPRESS_POINTERS
   void MarkTaggedInputsAsDecompressing() {
     // Only need to decompress the object, the index should be a Smi.
-    object_input().node()->SetTaggedResultNeedsDecompress();
+    input_node(kObjectIndex)->SetTaggedResultNeedsDecompress();
   }
 #endif
 
@@ -8494,8 +8296,6 @@ class LoadFixedArrayElement
 
   static constexpr int kElementsIndex = 0;
   static constexpr int kIndexIndex = 1;
-  Input& elements_input() { return input(kElementsIndex); }
-  Input& index_input() { return input(kIndexIndex); }
 
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
@@ -8517,8 +8317,6 @@ class EnsureWritableFastElements
 
   static constexpr int kElementsIndex = 0;
   static constexpr int kObjectIndex = 1;
-  Input& elements_input() { return input(kElementsIndex); }
-  Input& object_input() { return input(kObjectIndex); }
 
   int MaxCallStackArgs() const { return 0; }
   void SetValueLocationConstraints();
@@ -8544,8 +8342,6 @@ class ExtendPropertiesBackingStore
 
   static constexpr int kPropertyArrayIndex = 0;
   static constexpr int kObjectIndex = 1;
-  Input& property_array_input() { return input(kPropertyArrayIndex); }
-  Input& object_input() { return input(kObjectIndex); }
 
   int MaxCallStackArgs() const { return 0; }
   void SetValueLocationConstraints();
@@ -8577,10 +8373,6 @@ class MaybeGrowFastElements
   static constexpr int kObjectIndex = 1;
   static constexpr int kIndexIndex = 2;
   static constexpr int kElementsLengthIndex = 3;
-  Input& elements_input() { return input(kElementsIndex); }
-  Input& object_input() { return input(kObjectIndex); }
-  Input& index_input() { return input(kIndexIndex); }
-  Input& elements_length_input() { return input(kElementsLengthIndex); }
 
   ElementsKind elements_kind() const { return elements_kind_; }
 
@@ -8612,9 +8404,6 @@ class StoreFixedArrayElementWithWriteBarrier
   static constexpr int kElementsIndex = 0;
   static constexpr int kIndexIndex = 1;
   static constexpr int kValueIndex = 2;
-  Input& elements_input() { return input(kElementsIndex); }
-  Input& index_input() { return input(kIndexIndex); }
-  Input& value_input() { return input(kValueIndex); }
 
   int MaxCallStackArgs() const { return 0; }
   void SetValueLocationConstraints();
@@ -8645,9 +8434,6 @@ class StoreFixedArrayElementNoWriteBarrier
   static constexpr int kElementsIndex = 0;
   static constexpr int kIndexIndex = 1;
   static constexpr int kValueIndex = 2;
-  Input& elements_input() { return input(kElementsIndex); }
-  Input& index_input() { return input(kIndexIndex); }
-  Input& value_input() { return input(kValueIndex); }
 
   int MaxCallStackArgs() const {
     // StoreFixedArrayElementNoWriteBarrier never really does any call.
@@ -8672,8 +8458,6 @@ class LoadFixedDoubleArrayElement
 
   static constexpr int kElementsIndex = 0;
   static constexpr int kIndexIndex = 1;
-  Input& elements_input() { return input(kElementsIndex); }
-  Input& index_input() { return input(kIndexIndex); }
 
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
@@ -8695,8 +8479,6 @@ class LoadHoleyFixedDoubleArrayElement
 
   static constexpr int kElementsIndex = 0;
   static constexpr int kIndexIndex = 1;
-  Input& elements_input() { return input(kElementsIndex); }
-  Input& index_input() { return input(kIndexIndex); }
 
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
@@ -8721,8 +8503,6 @@ class LoadHoleyFixedDoubleArrayElementCheckedNotHole
 
   static constexpr int kElementsIndex = 0;
   static constexpr int kIndexIndex = 1;
-  Input& elements_input() { return input(kElementsIndex); }
-  Input& index_input() { return input(kIndexIndex); }
 
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
@@ -8749,8 +8529,6 @@ class LoadHoleyFixedDoubleArrayElementCheckedNotUndefinedOrHole
 
   static constexpr int kElementsIndex = 0;
   static constexpr int kIndexIndex = 1;
-  Input& elements_input() { return input(kElementsIndex); }
-  Input& index_input() { return input(kIndexIndex); }
 
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
@@ -8773,9 +8551,6 @@ class StoreFixedDoubleArrayElement
   static constexpr int kElementsIndex = 0;
   static constexpr int kIndexIndex = 1;
   static constexpr int kValueIndex = 2;
-  Input& elements_input() { return input(kElementsIndex); }
-  Input& index_input() { return input(kIndexIndex); }
-  Input& value_input() { return input(kValueIndex); }
 
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
@@ -8804,12 +8579,9 @@ class LoadSignedIntDataViewElement
   static constexpr int kObjectIndex = 0;
   static constexpr int kIndexIndex = 1;
   static constexpr int kIsLittleEndianIndex = 2;
-  Input& object_input() { return input(kObjectIndex); }
-  Input& index_input() { return input(kIndexIndex); }
-  Input& is_little_endian_input() { return input(kIsLittleEndianIndex); }
 
   bool is_little_endian_constant() {
-    return IsConstantNode(is_little_endian_input().node()->opcode());
+    return IsConstantNode(input_node(kIsLittleEndianIndex)->opcode());
   }
 
   void SetValueLocationConstraints();
@@ -8845,12 +8617,9 @@ class LoadDoubleDataViewElement
   static constexpr int kObjectIndex = 0;
   static constexpr int kIndexIndex = 1;
   static constexpr int kIsLittleEndianIndex = 2;
-  Input& object_input() { return input(kObjectIndex); }
-  Input& index_input() { return input(kIndexIndex); }
-  Input& is_little_endian_input() { return input(kIsLittleEndianIndex); }
 
   bool is_little_endian_constant() {
-    return IsConstantNode(is_little_endian_input().node()->opcode());
+    return IsConstantNode(input_node(kIsLittleEndianIndex)->opcode());
   }
 
   void SetValueLocationConstraints();
@@ -8878,8 +8647,6 @@ class LoadDoubleDataViewElement
                                                                        \
     static constexpr int kObjectIndex = 0;                             \
     static constexpr int kIndexIndex = 1;                              \
-    Input& object_input() { return input(kObjectIndex); }              \
-    Input& index_input() { return input(kIndexIndex); }                \
                                                                        \
     void SetValueLocationConstraints();                                \
     void GenerateCode(MaglevAssembler*, const ProcessingState&);       \
@@ -8925,7 +8692,6 @@ LOAD_TYPED_ARRAY(LoadDoubleTypedArrayElement, OpProperties::Float64(),
         typename Base::InputTypes kInputTypes{ValueRepresentation::kInt32};   \
                                                                               \
     static constexpr int kIndexIndex = 0;                                     \
-    Input& index_input() { return input(kIndexIndex); }                       \
                                                                               \
     void SetValueLocationConstraints();                                       \
     void GenerateCode(MaglevAssembler*, const ProcessingState&);              \
@@ -8974,9 +8740,6 @@ LOAD_CONSTANT_TYPED_ARRAY(LoadDoubleConstantTypedArrayElement,
     static constexpr int kObjectIndex = 0;                                \
     static constexpr int kIndexIndex = 1;                                 \
     static constexpr int kValueIndex = 2;                                 \
-    Input& object_input() { return input(kObjectIndex); }                 \
-    Input& index_input() { return input(kIndexIndex); }                   \
-    Input& value_input() { return input(kValueIndex); }                   \
                                                                           \
     void SetValueLocationConstraints();                                   \
     void GenerateCode(MaglevAssembler*, const ProcessingState&);          \
@@ -9017,8 +8780,6 @@ STORE_TYPED_ARRAY(StoreDoubleTypedArrayElement, OpProperties::CanWrite(),
                                                                             \
     static constexpr int kIndexIndex = 0;                                   \
     static constexpr int kValueIndex = 1;                                   \
-    Input& index_input() { return input(kIndexIndex); }                     \
-    Input& value_input() { return input(kValueIndex); }                     \
                                                                             \
     void SetValueLocationConstraints();                                     \
     void GenerateCode(MaglevAssembler*, const ProcessingState&);            \
@@ -9066,13 +8827,9 @@ class StoreSignedIntDataViewElement
   static constexpr int kIndexIndex = 1;
   static constexpr int kValueIndex = 2;
   static constexpr int kIsLittleEndianIndex = 3;
-  Input& object_input() { return input(kObjectIndex); }
-  Input& index_input() { return input(kIndexIndex); }
-  Input& value_input() { return input(kValueIndex); }
-  Input& is_little_endian_input() { return input(kIsLittleEndianIndex); }
 
   bool is_little_endian_constant() {
-    return IsConstantNode(is_little_endian_input().node()->opcode());
+    return IsConstantNode(input_node(kIsLittleEndianIndex)->opcode());
   }
 
   void SetValueLocationConstraints();
@@ -9104,13 +8861,9 @@ class StoreDoubleDataViewElement
   static constexpr int kIndexIndex = 1;
   static constexpr int kValueIndex = 2;
   static constexpr int kIsLittleEndianIndex = 3;
-  Input& object_input() { return input(kObjectIndex); }
-  Input& index_input() { return input(kIndexIndex); }
-  Input& value_input() { return input(kValueIndex); }
-  Input& is_little_endian_input() { return input(kIsLittleEndianIndex); }
 
   bool is_little_endian_constant() {
-    return IsConstantNode(is_little_endian_input().node()->opcode());
+    return IsConstantNode(input_node(kIsLittleEndianIndex)->opcode());
   }
 
   void SetValueLocationConstraints();
@@ -9133,8 +8886,6 @@ class StoreDoubleField : public FixedInputNodeT<2, StoreDoubleField> {
 
   static constexpr int kObjectIndex = 0;
   static constexpr int kValueIndex = 1;
-  Input& object_input() { return input(kObjectIndex); }
-  Input& value_input() { return input(kValueIndex); }
 
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
@@ -9159,8 +8910,6 @@ class StoreInt32 : public FixedInputNodeT<2, StoreInt32> {
 
   static constexpr int kObjectIndex = 0;
   static constexpr int kValueIndex = 1;
-  Input& object_input() { return input(kObjectIndex); }
-  Input& value_input() { return input(kValueIndex); }
 
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
@@ -9185,8 +8934,6 @@ class StoreFloat64 : public FixedInputNodeT<2, StoreFloat64> {
 
   static constexpr int kObjectIndex = 0;
   static constexpr int kValueIndex = 1;
-  Input& object_input() { return input(kObjectIndex); }
-  Input& value_input() { return input(kValueIndex); }
 
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
@@ -9235,12 +8982,10 @@ class StoreTaggedFieldNoWriteBarrier
 
   static constexpr int kObjectIndex = 0;
   static constexpr int kValueIndex = 1;
-  Input& object_input() { return input(kObjectIndex); }
-  Input& value_input() { return input(kValueIndex); }
 
 #ifdef V8_COMPRESS_POINTERS
   void MarkTaggedInputsAsDecompressing() {
-    object_input().node()->SetTaggedResultNeedsDecompress();
+    input_node(kObjectIndex)->SetTaggedResultNeedsDecompress();
     // Don't need to decompress value to store it.
   }
 #endif
@@ -9279,7 +9024,6 @@ class StoreMap : public FixedInputNodeT<1, StoreMap> {
       typename Base::InputTypes kInputTypes{ValueRepresentation::kTagged};
 
   static constexpr int kObjectIndex = 0;
-  Input& object_input() { return input(kObjectIndex); }
 
   compiler::MapRef map() const { return map_; }
   Kind kind() const { return KindField::decode(bitfield()); }
@@ -9320,12 +9064,10 @@ class StoreTaggedFieldWithWriteBarrier
 
   static constexpr int kObjectIndex = 0;
   static constexpr int kValueIndex = 1;
-  Input& object_input() { return input(kObjectIndex); }
-  Input& value_input() { return input(kValueIndex); }
 
 #ifdef V8_COMPRESS_POINTERS
   void MarkTaggedInputsAsDecompressing() {
-    object_input().node()->SetTaggedResultNeedsDecompress();
+    input_node(kObjectIndex)->SetTaggedResultNeedsDecompress();
     // Don't need to decompress value to store it.
   }
 #endif
@@ -9360,13 +9102,11 @@ class StoreContextSlotWithWriteBarrier
 
   static constexpr int kContextIndex = 0;
   static constexpr int kNewValueIndex = 1;
-  Input& context_input() { return input(kContextIndex); }
-  Input& new_value_input() { return input(kNewValueIndex); }
 
 #ifdef V8_COMPRESS_POINTERS
   void MarkTaggedInputsAsDecompressing() {
-    context_input().node()->SetTaggedResultNeedsDecompress();
-    new_value_input().node()->SetTaggedResultNeedsDecompress();
+    input_node(kContextIndex)->SetTaggedResultNeedsDecompress();
+    input_node(kNewValueIndex)->SetTaggedResultNeedsDecompress();
   }
 #endif
 
@@ -9406,12 +9146,10 @@ class StoreTrustedPointerFieldWithWriteBarrier
 
   static constexpr int kObjectIndex = 0;
   static constexpr int kValueIndex = 1;
-  Input& object_input() { return input(kObjectIndex); }
-  Input& value_input() { return input(kValueIndex); }
 
 #ifdef V8_COMPRESS_POINTERS
   void MarkTaggedInputsAsDecompressing() {
-    object_input().node()->SetTaggedResultNeedsDecompress();
+    input_node(kObjectIndex)->SetTaggedResultNeedsDecompress();
     // value is never compressed.
   }
 #endif
@@ -9449,7 +9187,7 @@ class LoadGlobal : public FixedInputValueNodeT<1, LoadGlobal> {
   compiler::FeedbackSource feedback() const { return feedback_; }
   TypeofMode typeof_mode() const { return typeof_mode_; }
 
-  Input& context() { return input(0); }
+  static constexpr int kContextIndex = 0;
 
   int MaxCallStackArgs() const;
   void SetValueLocationConstraints();
@@ -9478,8 +9216,8 @@ class StoreGlobal : public FixedInputValueNodeT<2, StoreGlobal> {
   compiler::NameRef name() const { return name_; }
   compiler::FeedbackSource feedback() const { return feedback_; }
 
-  Input& context() { return input(0); }
-  Input& value() { return input(1); }
+  static constexpr int kContextIndex = 0;
+  static constexpr int kValueIndex = 1;
 
   int MaxCallStackArgs() const;
   void SetValueLocationConstraints();
@@ -9510,9 +9248,6 @@ class UpdateJSArrayLength
   static constexpr int kLengthIndex = 0;
   static constexpr int kObjectIndex = 1;
   static constexpr int kIndexIndex = 2;
-  Input& length_input() { return input(kLengthIndex); }
-  Input& object_input() { return input(kObjectIndex); }
-  Input& index_input() { return input(kIndexIndex); }
 
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
@@ -9537,8 +9272,6 @@ class LoadNamedGeneric : public FixedInputValueNodeT<2, LoadNamedGeneric> {
 
   static constexpr int kContextIndex = 0;
   static constexpr int kObjectIndex = 1;
-  Input& context() { return input(kContextIndex); }
-  Input& object_input() { return input(kObjectIndex); }
 
   int MaxCallStackArgs() const;
   void SetValueLocationConstraints();
@@ -9571,9 +9304,6 @@ class LoadNamedFromSuperGeneric
   static constexpr int kContextIndex = 0;
   static constexpr int kReceiverIndex = 1;
   static constexpr int kLookupStartObjectIndex = 2;
-  Input& context() { return input(kContextIndex); }
-  Input& receiver() { return input(kReceiverIndex); }
-  Input& lookup_start_object() { return input(kLookupStartObjectIndex); }
 
   int MaxCallStackArgs() const;
   void SetValueLocationConstraints();
@@ -9605,9 +9335,6 @@ class SetNamedGeneric : public FixedInputValueNodeT<3, SetNamedGeneric> {
   static constexpr int kContextIndex = 0;
   static constexpr int kObjectIndex = 1;
   static constexpr int kValueIndex = 2;
-  Input& context() { return input(kContextIndex); }
-  Input& object_input() { return input(kObjectIndex); }
-  Input& value_input() { return input(kValueIndex); }
 
   int MaxCallStackArgs() const;
   void SetValueLocationConstraints();
@@ -9631,8 +9358,7 @@ class LoadEnumCacheLength
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kTagged};
 
-  static constexpr int kMapInput = 0;
-  Input& map_input() { return input(kMapInput); }
+  static constexpr int kMapIndex = 0;
 
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
@@ -9653,8 +9379,6 @@ class StringAt : public FixedInputValueNodeT<2, StringAt> {
 
   static constexpr int kStringIndex = 0;
   static constexpr int kIndexIndex = 1;
-  Input& string_input() { return input(kStringIndex); }
-  Input& index_input() { return input(kIndexIndex); }
 
   int MaxCallStackArgs() const;
   void SetValueLocationConstraints();
@@ -9674,8 +9398,6 @@ class SeqOneByteStringAt : public FixedInputValueNodeT<2, SeqOneByteStringAt> {
 
   static constexpr int kStringIndex = 0;
   static constexpr int kIndexIndex = 1;
-  Input& string_input() { return input(kStringIndex); }
-  Input& index_input() { return input(kIndexIndex); }
 
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
@@ -9694,7 +9416,6 @@ class StringLength : public FixedInputValueNodeT<1, StringLength> {
       typename Base::InputTypes kInputTypes{ValueRepresentation::kTagged};
 
   static constexpr int kObjectIndex = 0;
-  Input& object_input() { return input(kObjectIndex); }
 
   int MaxCallStackArgs() const;
   void SetValueLocationConstraints();
@@ -9714,8 +9435,8 @@ class StringConcat : public FixedInputValueNodeT<2, StringConcat> {
   static constexpr typename Base::InputTypes kInputTypes{
       ValueRepresentation::kTagged, ValueRepresentation::kTagged};
 
-  Input& lhs() { return Node::input(0); }
-  Input& rhs() { return Node::input(1); }
+  static constexpr int kLeftIndex = 0;
+  static constexpr int kRightIndex = 1;
 
   int MaxCallStackArgs() const { return 0; }
   void SetValueLocationConstraints();
@@ -9744,8 +9465,8 @@ class ConsStringMap : public FixedInputValueNodeT<2, ConsStringMap> {
   static constexpr typename Base::InputTypes kInputTypes{
       ValueRepresentation::kTagged, ValueRepresentation::kTagged};
 
-  Input& lhs() { return Node::input(0); }
-  Input& rhs() { return Node::input(1); }
+  static constexpr int kLeftIndex = 0;
+  static constexpr int kRightIndex = 1;
 
 #ifdef V8_STATIC_ROOTS
   void MarkTaggedInputsAsDecompressing() const {
@@ -9770,8 +9491,7 @@ class UnwrapStringWrapper
 
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kTagged};
-
-  Input& value_input() { return Node::input(0); }
+  static constexpr int kValueIndex = 0;
 
   int MaxCallStackArgs() const { return 0; }
   void SetValueLocationConstraints();
@@ -9800,9 +9520,6 @@ class DefineNamedOwnGeneric
   static constexpr int kContextIndex = 0;
   static constexpr int kObjectIndex = 1;
   static constexpr int kValueIndex = 2;
-  Input& context() { return input(kContextIndex); }
-  Input& object_input() { return input(kObjectIndex); }
-  Input& value_input() { return input(kValueIndex); }
 
   int MaxCallStackArgs() const;
   void SetValueLocationConstraints();
@@ -9835,10 +9552,6 @@ class StoreInArrayLiteralGeneric
   static constexpr int kObjectIndex = 1;
   static constexpr int kNameIndex = 2;
   static constexpr int kValueIndex = 3;
-  Input& context() { return input(kContextIndex); }
-  Input& object_input() { return input(kObjectIndex); }
-  Input& name_input() { return input(kNameIndex); }
-  Input& value_input() { return input(kValueIndex); }
 
   int MaxCallStackArgs() const;
   void SetValueLocationConstraints();
@@ -9868,9 +9581,6 @@ class GetKeyedGeneric : public FixedInputValueNodeT<3, GetKeyedGeneric> {
   static constexpr int kContextIndex = 0;
   static constexpr int kObjectIndex = 1;
   static constexpr int kKeyIndex = 2;
-  Input& context() { return input(kContextIndex); }
-  Input& object_input() { return input(kObjectIndex); }
-  Input& key_input() { return input(kKeyIndex); }
 
   int MaxCallStackArgs() const;
   void SetValueLocationConstraints();
@@ -9901,10 +9611,6 @@ class SetKeyedGeneric : public FixedInputValueNodeT<4, SetKeyedGeneric> {
   static constexpr int kObjectIndex = 1;
   static constexpr int kKeyIndex = 2;
   static constexpr int kValueIndex = 3;
-  Input& context() { return input(kContextIndex); }
-  Input& object_input() { return input(kObjectIndex); }
-  Input& key_input() { return input(kKeyIndex); }
-  Input& value_input() { return input(kValueIndex); }
 
   int MaxCallStackArgs() const;
   void SetValueLocationConstraints();
@@ -9938,11 +9644,6 @@ class DefineKeyedOwnGeneric
   static constexpr int kKeyIndex = 2;
   static constexpr int kValueIndex = 3;
   static constexpr int kFlagsIndex = 4;
-  Input& context() { return input(kContextIndex); }
-  Input& object_input() { return input(kObjectIndex); }
-  Input& key_input() { return input(kKeyIndex); }
-  Input& value_input() { return input(kValueIndex); }
-  Input& flags_input() { return input(kFlagsIndex); }
 
   int MaxCallStackArgs() const;
   void SetValueLocationConstraints();
@@ -10017,7 +9718,7 @@ class Phi : public ValueNodeT<Phi> {
     DCHECK_NOT_NULL(merge_state);
   }
 
-  Input& backedge_input() { return input(input_count() - 1); }
+  ValueNode* backedge() { return input_node(input_count() - 1); }
 
   interpreter::Register owner() const { return owner_; }
   const MergePointInterpreterFrameState* merge_state() const {
@@ -10176,10 +9877,6 @@ class Call : public ValueNodeT<Call> {
 
   static constexpr OpProperties kProperties = OpProperties::JSCall();
 
-  Input& function() { return input(kFunctionIndex); }
-  const Input& function() const { return input(kFunctionIndex); }
-  Input& context() { return input(kContextIndex); }
-  const Input& context() const { return input(kContextIndex); }
   int num_args() const { return input_count() - kFixedInputCount; }
   Input& arg(int i) { return input(i + kFixedInputCount); }
   void set_arg(int i, ValueNode* node) {
@@ -10234,12 +9931,6 @@ class Construct : public ValueNodeT<Construct> {
 
   static constexpr OpProperties kProperties = OpProperties::JSCall();
 
-  Input& function() { return input(kFunctionIndex); }
-  const Input& function() const { return input(kFunctionIndex); }
-  Input& new_target() { return input(kNewTargetIndex); }
-  const Input& new_target() const { return input(kNewTargetIndex); }
-  Input& context() { return input(kContextIndex); }
-  const Input& context() const { return input(kContextIndex); }
   int num_args() const { return input_count() - kFixedInputCount; }
   Input& arg(int i) { return input(i + kFixedInputCount); }
   void set_arg(int i, ValueNode* node) {
@@ -10308,10 +9999,10 @@ class CallBuiltin : public ValueNodeT<CallBuiltin> {
   }
 
   Builtin builtin() const { return builtin_; }
-  Input& context_input() {
+  ValueNode* context() {
     DCHECK(
         Builtins::CallInterfaceDescriptorFor(builtin()).HasContextParameter());
-    return input(input_count() - 1);
+    return input_node(input_count() - 1);
   }
 
   int InputCountWithoutContext() const {
@@ -10402,13 +10093,6 @@ class CallCPPBuiltin : public ValueNodeT<CallCPPBuiltin> {
 
   Builtin builtin() const { return builtin_; }
 
-  Input& target() { return input(kTargetIndex); }
-  const Input& target() const { return input(kTargetIndex); }
-  Input& new_target() { return input(kNewTargetIndex); }
-  const Input& new_target() const { return input(kNewTargetIndex); }
-  Input& context() { return input(kContextIndex); }
-  const Input& context() const { return input(kContextIndex); }
-
   int num_args() const { return input_count() - kFixedInputCount; }
   Input& arg(int i) { return input(i + kFixedInputCount); }
   void set_arg(int i, ValueNode* node) {
@@ -10457,10 +10141,6 @@ class CallForwardVarargs : public ValueNodeT<CallForwardVarargs> {
 
   static constexpr OpProperties kProperties = OpProperties::JSCall();
 
-  Input& function() { return input(kFunctionIndex); }
-  const Input& function() const { return input(kFunctionIndex); }
-  Input& context() { return input(kContextIndex); }
-  const Input& context() const { return input(kContextIndex); }
   int num_args() const { return input_count() - kFixedInputCount; }
   Input& arg(int i) { return input(i + kFixedInputCount); }
   void set_arg(int i, ValueNode* node) {
@@ -10509,8 +10189,6 @@ class CallRuntime : public ValueNodeT<CallRuntime> {
 
   Runtime::FunctionId function_id() const { return function_id_; }
 
-  Input& context() { return input(kContextIndex); }
-  const Input& context() const { return input(kContextIndex); }
   int num_args() const { return input_count() - kFixedInputCount; }
   Input& arg(int i) { return input(i + kFixedInputCount); }
   void set_arg(int i, ValueNode* node) {
@@ -10558,10 +10236,6 @@ class CallWithSpread : public ValueNodeT<CallWithSpread> {
 
   static constexpr OpProperties kProperties = OpProperties::JSCall();
 
-  Input& function() { return input(kFunctionIndex); }
-  const Input& function() const { return input(kFunctionIndex); }
-  Input& context() { return input(kContextIndex); }
-  const Input& context() const { return input(kContextIndex); }
   int num_args() const { return input_count() - kFixedInputCount; }
   int num_args_no_spread() const {
     DCHECK_GT(num_args(), 0);
@@ -10576,9 +10250,9 @@ class CallWithSpread : public ValueNodeT<CallWithSpread> {
         std::make_reverse_iterator(&arg(-1)),
         std::make_reverse_iterator(&arg(num_args_no_spread() - 1)));
   }
-  Input& spread() {
+  int spread_index() {
     // Spread is the last argument/input.
-    return input(input_count() - 1);
+    return input_count() - 1;
   }
   Input& receiver() { return arg(0); }
 
@@ -10610,11 +10284,6 @@ class CallWithArrayLike : public FixedInputValueNodeT<4, CallWithArrayLike> {
   static constexpr typename Base::InputTypes kInputTypes{
       ValueRepresentation::kTagged, ValueRepresentation::kTagged,
       ValueRepresentation::kTagged, ValueRepresentation::kTagged};
-
-  Input& function() { return input(kFunctionIndex); }
-  Input& receiver() { return input(kReceiverIndex); }
-  Input& arguments_list() { return input(kArgumentsListIndex); }
-  Input& context() { return input(kContextIndex); }
 
   void VerifyInputs() const;
 #ifdef V8_COMPRESS_POINTERS
@@ -10653,14 +10322,6 @@ class CallSelf : public ValueNodeT<CallSelf> {
 
   static constexpr OpProperties kProperties = OpProperties::JSCall();
 
-  Input& closure() { return input(kClosureIndex); }
-  const Input& closure() const { return input(kClosureIndex); }
-  Input& context() { return input(kContextIndex); }
-  const Input& context() const { return input(kContextIndex); }
-  Input& receiver() { return input(kReceiverIndex); }
-  const Input& receiver() const { return input(kReceiverIndex); }
-  Input& new_target() { return input(kNewTargetIndex); }
-  const Input& new_target() const { return input(kNewTargetIndex); }
   int num_args() const { return input_count() - kFixedInputCount; }
   Input& arg(int i) { return input(i + kFixedInputCount); }
   void set_arg(int i, ValueNode* node) {
@@ -10714,14 +10375,6 @@ class CallKnownJSFunction : public ValueNodeT<CallKnownJSFunction> {
   static constexpr OpProperties kProperties =
       OpProperties::JSCall() | OpProperties::DeferredCall();
 
-  Input& closure() { return input(kClosureIndex); }
-  const Input& closure() const { return input(kClosureIndex); }
-  Input& context() { return input(kContextIndex); }
-  const Input& context() const { return input(kContextIndex); }
-  Input& receiver() { return input(kReceiverIndex); }
-  const Input& receiver() const { return input(kReceiverIndex); }
-  Input& new_target() { return input(kNewTargetIndex); }
-  const Input& new_target() const { return input(kNewTargetIndex); }
   int num_args() const { return input_count() - kFixedInputCount; }
   Input& arg(int i) { return input(i + kFixedInputCount); }
   void set_arg(int i, ValueNode* node) {
@@ -10829,12 +10482,6 @@ class CallKnownApiFunction : public ValueNodeT<CallKnownApiFunction> {
   // when deciding which registers to splill.
   static constexpr OpProperties kProperties = OpProperties::JSCall();
 
-  // Input& closure() { return input(kClosureIndex); }
-  // const Input& closure() const { return input(kClosureIndex); }
-  Input& context() { return input(kContextIndex); }
-  const Input& context() const { return input(kContextIndex); }
-  Input& receiver() { return input(kReceiverIndex); }
-  const Input& receiver() const { return input(kReceiverIndex); }
   int num_args() const { return input_count() - kFixedInputCount; }
   Input& arg(int i) { return input(i + kFixedInputCount); }
   void set_arg(int i, ValueNode* node) {
@@ -10910,12 +10557,6 @@ class ConstructWithSpread : public ValueNodeT<ConstructWithSpread> {
 
   static constexpr OpProperties kProperties = OpProperties::JSCall();
 
-  Input& function() { return input(kFunctionIndex); }
-  const Input& function() const { return input(kFunctionIndex); }
-  Input& new_target() { return input(kNewTargetIndex); }
-  const Input& new_target() const { return input(kNewTargetIndex); }
-  Input& context() { return input(kContextIndex); }
-  const Input& context() const { return input(kContextIndex); }
   int num_args() const { return input_count() - kFixedInputCount; }
   int num_args_no_spread() const {
     DCHECK_GT(num_args(), 0);
@@ -10925,9 +10566,9 @@ class ConstructWithSpread : public ValueNodeT<ConstructWithSpread> {
   void set_arg(int i, ValueNode* node) {
     set_input(i + kFixedInputCount, node);
   }
-  Input& spread() {
+  int spread_index() {
     // Spread is the last argument/input.
-    return input(input_count() - 1);
+    return input_count() - 1;
   }
   auto args_no_spread() {
     return base::make_iterator_range(
@@ -10958,7 +10599,7 @@ class ConvertReceiver : public FixedInputValueNodeT<1, ConvertReceiver> {
                            ConvertReceiverMode mode)
       : Base(bitfield), native_context_(native_context), mode_(mode) {}
 
-  Input& receiver_input() { return input(0); }
+  static constexpr int kReceiverIndex = 0;
 
   // The implementation currently calls runtime.
   static constexpr OpProperties kProperties = OpProperties::Call() |
@@ -10989,8 +10630,8 @@ class CheckConstructResult
  public:
   explicit CheckConstructResult(uint64_t bitfield) : Base(bitfield) {}
 
-  Input& construct_result_input() { return input(0); }
-  Input& implicit_receiver_input() { return input(1); }
+  static constexpr int kContructResultIndex = 0;
+  static constexpr int kImplicitReceiverIndex = 1;
 
   static constexpr typename Base::InputTypes kInputTypes{
       ValueRepresentation::kTagged, ValueRepresentation::kTagged};
@@ -11008,7 +10649,7 @@ class CheckDerivedConstructResult
  public:
   explicit CheckDerivedConstructResult(uint64_t bitfield) : Base(bitfield) {}
 
-  Input& construct_result_input() { return input(0); }
+  static constexpr int kContructResultIndex = 0;
 
   static constexpr OpProperties kProperties = OpProperties::CanThrow() |
                                               OpProperties::CanAllocate() |
@@ -11037,7 +10678,8 @@ class CheckJSReceiverOrNullOrUndefined
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kTagged};
 
-  Input& object_input() { return input(0); }
+  static constexpr int kObjectIndex = 0;
+
   CheckType check_type() const { return CheckTypeBitField::decode(bitfield()); }
 
   void SetValueLocationConstraints();
@@ -11060,7 +10702,7 @@ class CheckNotHole : public FixedInputNodeT<1, CheckNotHole> {
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kTagged};
 
-  Input& object_input() { return input(0); }
+  static constexpr int kObjectIndex = 0;
 
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
@@ -11078,8 +10720,6 @@ class CheckHoleyFloat64NotHole
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kHoleyFloat64};
 
-  Input& float64_input() { return input(0); }
-
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
   void PrintParams(std::ostream&) const {}
@@ -11095,7 +10735,7 @@ class ConvertHoleToUndefined
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kTagged};
 
-  Input& object_input() { return input(0); }
+  static constexpr int kObjectIndex = 0;
 
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
@@ -11138,7 +10778,7 @@ class ReduceInterruptBudgetForLoop
 
   int amount() const { return amount_; }
 
-  Input& feedback_cell() { return input(0); }
+  static constexpr int kFeedbackCellIndex = 0;
 
   int MaxCallStackArgs() const;
   void SetValueLocationConstraints();
@@ -11167,7 +10807,7 @@ class ReduceInterruptBudgetForReturn
 
   int amount() const { return amount_; }
 
-  Input& feedback_cell() { return input(0); }
+  static constexpr int kFeedbackCellIndex = 0;
 
   int MaxCallStackArgs() const;
   void SetValueLocationConstraints();
@@ -11194,8 +10834,6 @@ class ThrowReferenceErrorIfHole
 
   compiler::NameRef name() const { return name_; }
 
-  Input& value() { return Node::input(0); }
-
   int MaxCallStackArgs() const;
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
@@ -11219,8 +10857,6 @@ class ThrowSuperNotCalledIfHole
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kTagged};
 
-  Input& value() { return Node::input(0); }
-
   int MaxCallStackArgs() const;
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
@@ -11240,8 +10876,6 @@ class ThrowSuperAlreadyCalledIfNotHole
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kTagged};
 
-  Input& value() { return Node::input(0); }
-
   int MaxCallStackArgs() const;
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
@@ -11258,8 +10892,6 @@ class ThrowIfNotCallable : public FixedInputNodeT<1, ThrowIfNotCallable> {
       OpProperties::CanThrow() | OpProperties::DeferredCall();
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kTagged};
-
-  Input& value() { return Node::input(0); }
 
   int MaxCallStackArgs() const;
   void SetValueLocationConstraints();
@@ -11279,8 +10911,8 @@ class ThrowIfNotSuperConstructor
   static constexpr typename Base::InputTypes kInputTypes{
       ValueRepresentation::kTagged, ValueRepresentation::kTagged};
 
-  Input& constructor() { return Node::input(0); }
-  Input& function() { return Node::input(1); }
+  static constexpr int kConstructorIndex = 0;
+  static constexpr int kFunctionIndex = 1;
 
   int MaxCallStackArgs() const;
   void SetValueLocationConstraints();
@@ -11306,8 +10938,8 @@ class TransitionElementsKind
   static constexpr typename Base::InputTypes kInputTypes{
       ValueRepresentation::kTagged, ValueRepresentation::kTagged};
 
-  Input& object_input() { return input(0); }
-  Input& map_input() { return input(1); }
+  static constexpr int kObjectIndex = 0;
+  static constexpr int kMapIndex = 1;
 
   int MaxCallStackArgs() const;
   void SetValueLocationConstraints();
@@ -11345,8 +10977,8 @@ class TransitionElementsKindOrCheckMap
   static constexpr typename Base::InputTypes kInputTypes{
       ValueRepresentation::kTagged, ValueRepresentation::kTagged};
 
-  Input& object_input() { return Node::input(0); }
-  Input& map_input() { return Node::input(1); }
+  static constexpr int kObjectIndex = 0;
+  static constexpr int kMapIndex = 1;
 
   int MaxCallStackArgs() const;
   void SetValueLocationConstraints();
@@ -11391,8 +11023,6 @@ class SetContinuationPreservedEmbedderData
 
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kTagged};
-
-  Input& data_input() { return input(0); }
 
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
@@ -11597,7 +11227,7 @@ class Return : public TerminalControlNodeT<1, Return> {
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kTagged};
 
-  Input& value_input() { return input(0); }
+  static constexpr int kValueIndex = 0;
 
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
@@ -11660,8 +11290,6 @@ class Switch : public FixedInputNodeTMixin<1, ConditionalControlNode, Switch> {
     fallthrough_.value().set_block_ptr(fallthrough);
   }
 
-  Input& value() { return input(0); }
-
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
   void PrintParams(std::ostream&) const {}
@@ -11683,8 +11311,6 @@ class BranchIfSmi : public BranchControlNodeT<1, BranchIfSmi> {
 
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kTagged};
-
-  Input& condition_input() { return input(0); }
 
 #ifdef V8_COMPRESS_POINTERS
   void MarkTaggedInputsAsDecompressing() {
@@ -11711,7 +11337,6 @@ class BranchIfRootConstant
       typename Base::InputTypes kInputTypes{ValueRepresentation::kTagged};
 
   RootIndex root_index() { return root_index_; }
-  Input& condition_input() { return input(0); }
 
 #ifdef V8_COMPRESS_POINTERS
   void MarkTaggedInputsAsDecompressing() {
@@ -11740,8 +11365,6 @@ class BranchIfUndefinedOrNull
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kTagged};
 
-  Input& condition_input() { return input(0); }
-
 #ifdef V8_COMPRESS_POINTERS
   void MarkTaggedInputsAsDecompressing() {
     // Don't need to decompress values to reference compare.
@@ -11767,7 +11390,6 @@ class BranchIfUndetectable
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kTagged};
 
-  Input& condition_input() { return input(0); }
   CheckType check_type() const { return CheckTypeBitField::decode(bitfield()); }
 
   void SetValueLocationConstraints();
@@ -11789,7 +11411,6 @@ class BranchIfJSReceiver : public BranchControlNodeT<1, BranchIfJSReceiver> {
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kTagged};
 
-  Input& condition_input() { return input(0); }
 
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
@@ -11810,7 +11431,6 @@ class BranchIfToBooleanTrue
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kTagged};
 
-  Input& condition_input() { return input(0); }
   CheckType check_type() const { return CheckTypeBitField::decode(bitfield()); }
 
   void SetValueLocationConstraints();
@@ -11834,8 +11454,6 @@ class BranchIfInt32ToBooleanTrue
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kInt32};
 
-  Input& condition_input() { return input(0); }
-
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
   void PrintParams(std::ostream&) const {}
@@ -11854,8 +11472,6 @@ class BranchIfIntPtrToBooleanTrue
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kIntPtr};
 
-  Input& condition_input() { return input(0); }
-
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
   void PrintParams(std::ostream&) const {}
@@ -11873,8 +11489,6 @@ class BranchIfFloat64ToBooleanTrue
 
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kHoleyFloat64};
-
-  Input& condition_input() { return input(0); }
 
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
@@ -11895,8 +11509,6 @@ class BranchIfFloat64IsUndefinedOrHole
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kHoleyFloat64};
 
-  Input& condition_input() { return input(0); }
-
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
   void PrintParams(std::ostream&) const {}
@@ -11915,8 +11527,6 @@ class BranchIfFloat64IsHole
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kHoleyFloat64};
 
-  Input& condition_input() { return input(0); }
-
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
   void PrintParams(std::ostream&) const {}
@@ -11929,8 +11539,6 @@ class BranchIfInt32Compare
  public:
   static constexpr int kLeftIndex = 0;
   static constexpr int kRightIndex = 1;
-  Input& left_input() { return NodeBase::input(kLeftIndex); }
-  Input& right_input() { return NodeBase::input(kRightIndex); }
 
   explicit BranchIfInt32Compare(uint64_t bitfield, Operation operation,
                                 BasicBlockRef* if_true_refs,
@@ -11957,8 +11565,6 @@ class BranchIfUint32Compare
  public:
   static constexpr int kLeftIndex = 0;
   static constexpr int kRightIndex = 1;
-  Input& left_input() { return NodeBase::input(kLeftIndex); }
-  Input& right_input() { return NodeBase::input(kRightIndex); }
 
   explicit BranchIfUint32Compare(uint64_t bitfield, Operation operation,
                                  BasicBlockRef* if_true_refs,
@@ -11985,8 +11591,6 @@ class BranchIfFloat64Compare
  public:
   static constexpr int kLeftIndex = 0;
   static constexpr int kRightIndex = 1;
-  Input& left_input() { return NodeBase::input(kLeftIndex); }
-  Input& right_input() { return NodeBase::input(kRightIndex); }
 
   explicit BranchIfFloat64Compare(uint64_t bitfield, Operation operation,
                                   BasicBlockRef* if_true_refs,
@@ -12013,8 +11617,6 @@ class BranchIfReferenceEqual
  public:
   static constexpr int kLeftIndex = 0;
   static constexpr int kRightIndex = 1;
-  Input& left_input() { return NodeBase::input(kLeftIndex); }
-  Input& right_input() { return NodeBase::input(kRightIndex); }
 
   explicit BranchIfReferenceEqual(uint64_t bitfield,
                                   BasicBlockRef* if_true_refs,
@@ -12040,7 +11642,6 @@ class BranchIfTypeOf : public BranchControlNodeT<1, BranchIfTypeOf> {
 
  public:
   static constexpr int kValueIndex = 0;
-  Input& value_input() { return NodeBase::input(kValueIndex); }
 
   explicit BranchIfTypeOf(uint64_t bitfield,
                           interpreter::TestTypeOfFlags::LiteralFlag literal,

@@ -110,7 +110,8 @@ class LoopOptimizationProcessor {
   ProcessResult Process(LoadTaggedFieldForContextSlotNoCells* ltf,
                         const ProcessingState& state) {
     DCHECK(loop_effects);
-    ValueNode* object = ltf->object_input().node();
+    ValueNode* object =
+        ltf->input_node(LoadTaggedFieldForContextSlotNoCells::kObjectIndex);
     if (IsLoopPhi(object)) {
       return ProcessResult::kContinue;
     }
@@ -125,19 +126,21 @@ class LoopOptimizationProcessor {
 
   ProcessResult Process(LoadTaggedFieldForProperty* ltf,
                         const ProcessingState& state) {
-    return ProcessNamedLoad(ltf, ltf->object_input().node(), ltf->name());
+    return ProcessNamedLoad(
+        ltf, ltf->input_node(LoadTaggedFieldForProperty::kObjectIndex),
+        ltf->name());
   }
 
   ProcessResult Process(StringLength* len, const ProcessingState& state) {
     return ProcessNamedLoad(
-        len, len->object_input().node(),
+        len, len->input_node(StringLength::kObjectIndex),
         KnownNodeAspects::LoadedPropertyMapKey::StringLength());
   }
 
   ProcessResult Process(LoadTypedArrayLength* len,
                         const ProcessingState& state) {
     return ProcessNamedLoad(
-        len, len->receiver_input().node(),
+        len, len->input_node(),
         KnownNodeAspects::LoadedPropertyMapKey::TypedArrayLength());
   }
 
@@ -165,7 +168,7 @@ class LoopOptimizationProcessor {
     // hoisting of this check fails we need to abort (and not continue) to
     // ensure we are not hoisting other instructions over it.
     if (was_deoptimized) return ProcessResult::kSkipBlock;
-    ValueNode* object = maps->receiver_input().node();
+    ValueNode* object = maps->input_node();
     if (IsLoopPhi(object)) {
       return ProcessResult::kSkipBlock;
     }
