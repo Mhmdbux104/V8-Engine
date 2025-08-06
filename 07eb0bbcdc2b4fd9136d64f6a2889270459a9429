@@ -253,6 +253,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ee206fb_21858863",
+        "filename": "test/fuzzer/wasm/fuzzer-common.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-08-06T15:33:31Z",
+      "side": 1,
+      "message": "Yeah, please don\u0027t use the \"goes-to operator\" 😄",
+      "parentUuid": "f2b18b80_7ee310af",
+      "range": {
+        "startLine": 317,
+        "startChar": 12,
+        "endLine": 317,
+        "endChar": 48
+      },
+      "revId": "07eb0bbcdc2b4fd9136d64f6a2889270459a9429",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2fc41f67_bb2d1982",
