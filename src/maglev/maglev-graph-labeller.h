@@ -74,16 +74,18 @@ class MaglevGraphLabeller {
 
     if (node->Is<Identity>()) {
       os << ":ID[";
-      PrintNodeLabel(os, node->input(0).node(), has_regalloc_data);
+      PrintNodeLabel(os, node->input_node(), has_regalloc_data);
       os << "]";
       return;
     }
   }
 
-  void PrintInput(std::ostream& os, const Input& input,
+  void PrintInput(std::ostream& os, const NodeBase* node, int input_index,
                   bool has_regalloc_data) {
-    PrintNodeLabel(os, input.node(), has_regalloc_data);
-    os << ":" << input.operand();
+    PrintNodeLabel(os, node->input_node(input_index), has_regalloc_data);
+    if (has_regalloc_data) {
+      os << ":" << node->input_location(input_index)->operand();
+    }
   }
 
  private:
