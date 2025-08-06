@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45d5affc_f4005dc9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-08-06T23:22:58Z",
+      "side": 1,
+      "message": "In this CL, I applied your comments including having separate tests and use of register pair instead of accumulator+register as output. Maglev is working correctly, but turbofan is not. Baseline compiler also not working anymore with the latest changes. I added three comments in the cl and ask for your suggestions, please take a look whenever you have time. Thanks.",
+      "revId": "808f47736cca6282a713f55d8b27a41fe3edfe80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c50c2c5c_08f0f231",
+        "filename": "src/baseline/baseline-compiler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2449,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-08-06T23:22:58Z",
+      "side": 1,
+      "message": "Now that we have register pair as the output of ForOfNext bytecode, This part is alo changed. But, after this change the DCHECK is failing here https://source.chromium.org/chromium/chromium/src/+/main:v8/src/baseline/baseline-compiler.h;l\u003d214;bpv\u003d1;bpt\u003d0\n\n`Debug check failed: !may_have_deopted || safe_to_skip.`\n\nI added `%%NeverOptimizeFunction` to my test assuming that might be the problem, but it did not resolve the failure. Do you have any hints?",
+      "range": {
+        "startLine": 2449,
+        "startChar": 2,
+        "endLine": 2449,
+        "endChar": 59
+      },
+      "revId": "808f47736cca6282a713f55d8b27a41fe3edfe80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a81d663_57f6d832",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3874,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-08-06T23:22:58Z",
+      "side": 1,
+      "message": "This DCHECK fails here https://source.chromium.org/chromium/chromium/src/+/main:v8/src/compiler/verifier.cc;l\u003d2401?q\u003dverifier.cc\u0026ss\u003dchromium%2Fchromium%2Fsrc\n\n`Debug check failed: input-\u003eop()-\u003eControlOutputCount() \u003e 0 || input-\u003eopcode() \u003d\u003d IrOpcode::kDead || FailSoon(node).`\n\nI can see that the problem is with how graph is built in js-operator.cc but the graph looks correct to me. What did I miss here?",
+      "range": {
+        "startLine": 3874,
+        "startChar": 2,
+        "endLine": 3874,
+        "endChar": 80
+      },
+      "revId": "808f47736cca6282a713f55d8b27a41fe3edfe80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c7ce758_61b20a0d",
+        "filename": "test/mjsunit/es6/for-of-array-iterator-optimization-maglev.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-08-06T23:22:58Z",
+      "side": 1,
+      "message": "I split the test to 4 tests and applied your comments and suggestions. They are all passing but the baseline and turbofan test should fail. It seems that they are missing something.",
+      "range": {
+        "startLine": 7,
+        "startChar": 1,
+        "endLine": 7,
+        "endChar": 3
+      },
+      "revId": "808f47736cca6282a713f55d8b27a41fe3edfe80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
