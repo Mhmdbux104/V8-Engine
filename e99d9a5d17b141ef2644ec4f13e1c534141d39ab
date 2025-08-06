@@ -262,6 +262,30 @@
       },
       "revId": "e99d9a5d17b141ef2644ec4f13e1c534141d39ab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27e71e55_18f9130d",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3669,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-08-06T12:27:40Z",
+      "side": 1,
+      "message": "Let me disagree. \n\nThe default JSArray iterator goes only over array elements: [0..length] (see, https://tc39.es/ecma262/#sec-%arrayiteratorprototype%.next). It completely ignores named properties... \n\nSo, this matches the meaning of the `ArrayIteratorProtector` - \"we can use the fast array iteration because `Array.prototype[Symbol.iterator]` is still the canonical one\".",
+      "parentUuid": "d08fa405_1ca70546",
+      "range": {
+        "startLine": 3669,
+        "startChar": 2,
+        "endLine": 3669,
+        "endChar": 72
+      },
+      "revId": "e99d9a5d17b141ef2644ec4f13e1c534141d39ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

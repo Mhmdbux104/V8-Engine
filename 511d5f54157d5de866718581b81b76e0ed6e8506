@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8e965a1_74852abe",
+        "filename": "src/objects/lookup.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-08-06T12:27:40Z",
+      "side": 1,
+      "message": "A slightly better alternative:\n```\n  DirectHandle\u003cObject\u003e the_old_value, the_value;\n  if (old_value.To(\u0026the_old_value) \u0026\u0026 value.To(\u0026the_value) \u0026\u0026\n      the_old_value.is_identical_to(the_value)) {\n    return\n```\n\nAnd please make sure you run `git cl format` - this line overflowed 80 chars for some reason.",
+      "range": {
+        "startLine": 293,
+        "startChar": 0,
+        "endLine": 294,
+        "endChar": 80
+      },
+      "revId": "511d5f54157d5de866718581b81b76e0ed6e8506",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83d8483a_c1ddb329",
+        "filename": "src/objects/lookup.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-08-06T12:27:40Z",
+      "side": 1,
+      "message": "I don\u0027t think we need this, see the other comment.\nPlease remove the attributes arguments.",
+      "range": {
+        "startLine": 295,
+        "startChar": 0,
+        "endLine": 298,
+        "endChar": 1
+      },
+      "revId": "511d5f54157d5de866718581b81b76e0ed6e8506",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e06dae03_07de7c5c",
+        "filename": "test/unittests/api/v8-array-unittest.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-08-06T12:27:40Z",
+      "side": 1,
+      "message": "Here and below: let\u0027s mention the protector: `ArrayIteratorProtector`.",
+      "range": {
+        "startLine": 197,
+        "startChar": 60,
+        "endLine": 197,
+        "endChar": 71
+      },
+      "revId": "511d5f54157d5de866718581b81b76e0ed6e8506",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6c42f5e_7152f947",
+        "filename": "test/unittests/api/v8-array-unittest.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-08-06T12:27:40Z",
+      "side": 1,
+      "message": "Nit here and below: this doesn\u0027t seem to be necessary, `ArrayTest` is defined as a `TestWithContext`, it already enters the context.",
+      "range": {
+        "startLine": 199,
+        "startChar": 0,
+        "endLine": 201,
+        "endChar": 0
+      },
+      "revId": "511d5f54157d5de866718581b81b76e0ed6e8506",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8cd0c1c7_a4d48baa",
+        "filename": "test/unittests/api/v8-array-unittest.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-08-06T12:27:40Z",
+      "side": 1,
+      "message": "Nit here and below: please consider making it less wordy as in the above test: `result \u003d internal::interpreter::CompileRun(source)`.",
+      "range": {
+        "startLine": 215,
+        "startChar": 0,
+        "endLine": 218,
+        "endChar": 0
+      },
+      "revId": "511d5f54157d5de866718581b81b76e0ed6e8506",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
