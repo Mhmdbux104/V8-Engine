@@ -16,6 +16,24 @@
       "message": "This should be reviewed by an expert for lazy deopts, probably Matthias.",
       "revId": "35c51f22ed7c3c128336de7721b3ce4ae4267e8f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "466ebb98_82721eb1",
+        "filename": "src/compiler/turboshaft/wasm-in-js-inlining-reducer-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1389,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-08-06T12:31:43Z",
+      "side": 1,
+      "message": "Hi @mliedtke@chromium.org, can you review the code to support lazy deoptimization with the wrapper inlining with Turboshaft? I tried to replicate the behavior we have with the Turbofan IR, reusing the same builtin, and it seems to work in my small tests, but it certainly requires a good review :)",
+      "parentUuid": "3bf5a99a_d8003100",
+      "revId": "35c51f22ed7c3c128336de7721b3ce4ae4267e8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

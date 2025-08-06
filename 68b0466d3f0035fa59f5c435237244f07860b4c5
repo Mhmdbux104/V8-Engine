@@ -39,6 +39,30 @@
       },
       "revId": "68b0466d3f0035fa59f5c435237244f07860b4c5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "389cb4db_ff601652",
+        "filename": "src/compiler/turboshaft/turbolev-graph-builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1331,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-08-06T12:31:43Z",
+      "side": 1,
+      "message": "@victorgomes@chromium.org, is there a way to get the `FeedbackSource` for this `CallKnownJSFunction` node?",
+      "parentUuid": "f0c20222_5a6e992e",
+      "range": {
+        "startLine": 1331,
+        "startChar": 17,
+        "endLine": 1331,
+        "endChar": 67
+      },
+      "revId": "68b0466d3f0035fa59f5c435237244f07860b4c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
