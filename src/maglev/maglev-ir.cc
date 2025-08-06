@@ -1173,7 +1173,7 @@ void InlinedAllocation::VerifyInputs() const {
 }
 
 AllocationBlock* InlinedAllocation::allocation_block() {
-  return allocation_block_input().node()->Cast<AllocationBlock>();
+  return input_node(kAllocationBlockIndex)->Cast<AllocationBlock>();
 }
 
 void AllocationBlock::TryPretenure() {
@@ -1563,14 +1563,14 @@ void ArgumentsElements::SetValueLocationConstraints() {
   static_assert(
       SloppyArgsD::GetRegisterParameter(SloppyArgsD::kArgumentCount) ==
       StrictArgsD::GetRegisterParameter(RestArgsD::kArgumentCount));
-  UseFixed(arguments_count_input(),
+  UseFixed(input(kArgumentsCountIndex),
            SloppyArgsD::GetRegisterParameter(SloppyArgsD::kArgumentCount));
   DefineAsFixed(this, kReturnRegister0);
 }
 
 void ArgumentsElements::GenerateCode(MaglevAssembler* masm,
                                      const ProcessingState& state) {
-  Register arguments_count = ToRegister(arguments_count_input());
+  Register arguments_count = ToRegister(input(kArgumentsCountIndex));
   switch (type()) {
     case CreateArgumentsType::kMappedArguments:
       __ CallBuiltin<Builtin::kNewSloppyArgumentsElements>(
@@ -1588,13 +1588,13 @@ void ArgumentsElements::GenerateCode(MaglevAssembler* masm,
 }
 
 void AllocateElementsArray::SetValueLocationConstraints() {
-  UseAndClobberRegister(length_input());
+  UseAndClobberRegister(input(kLengthIndex));
   DefineAsRegister(this);
   set_temporaries_needed(1);
 }
 void AllocateElementsArray::GenerateCode(MaglevAssembler* masm,
                                          const ProcessingState& state) {
-  Register length = ToRegister(length_input());
+  Register length = ToRegister(input(kLengthIndex));
   Register elements = ToRegister(result());
   Label allocate_elements, done;
   MaglevAssembler::TemporaryRegisterScope temps(masm);
@@ -1663,7 +1663,7 @@ constexpr Builtin BuiltinFor(Operation operation) {
 template <class Derived, Operation kOperation>
 void UnaryWithFeedbackNode<Derived, kOperation>::SetValueLocationConstraints() {
   using D = UnaryOp_WithFeedbackDescriptor;
-  UseFixed(operand_input(), D::GetRegisterParameter(D::kValue));
+  UseFixed(NodeBase::input(kOperandIndex), D::GetRegisterParameter(D::kValue));
   DefineAsFixed(this, kReturnRegister0);
 }
 
@@ -1672,7 +1672,7 @@ void UnaryWithFeedbackNode<Derived, kOperation>::GenerateCode(
     MaglevAssembler* masm, const ProcessingState& state) {
   __ CallBuiltin<BuiltinFor(kOperation)>(
       masm->native_context().object(),  // context
-      operand_input(),                  // value
+      NodeBase::input(kOperandIndex),   // value
       feedback().index(),               // feedback slot
       feedback().vector                 // feedback vector
   );
@@ -1683,8 +1683,8 @@ template <class Derived, Operation kOperation>
 void BinaryWithFeedbackNode<Derived,
                             kOperation>::SetValueLocationConstraints() {
   using D = BinaryOp_WithFeedbackDescriptor;
-  UseFixed(left_input(), D::GetRegisterParameter(D::kLeft));
-  UseFixed(right_input(), D::GetRegisterParameter(D::kRight));
+  UseFixed(NodeBase::input(kLeftIndex), D::GetRegisterParameter(D::kLeft));
+  UseFixed(NodeBase::input(kRightIndex), D::GetRegisterParameter(D::kRight));
   DefineAsFixed(this, kReturnRegister0);
 }
 
@@ -1693,8 +1693,8 @@ void BinaryWithFeedbackNode<Derived, kOperation>::GenerateCode(
     MaglevAssembler* masm, const ProcessingState& state) {
   __ CallBuiltin<BuiltinFor(kOperation)>(
       masm->native_context().object(),  // context
-      left_input(),                     // left
-      right_input(),                    // right
+      NodeBase::input(kLeftIndex),      // left
+      NodeBase::input(kRightIndex),     // right
       feedback().index(),               // feedback slot
       feedback().vector                 // feedback vector
   );
@@ -1783,12 +1783,13 @@ void GapMove::GenerateCode(MaglevAssembler* masm,
 }
 
 void AssertInt32::SetValueLocationConstraints() {
-  UseRegister(left_input());
-  UseRegister(right_input());
+  UseRegister(input(kLeftIndex));
+  UseRegister(input(kRightIndex));
 }
 void AssertInt32::GenerateCode(MaglevAssembler* masm,
                                const ProcessingState& state) {
-  __ CompareInt32AndAssert(ToRegister(left_input()), ToRegister(right_input()),
+  __ CompareInt32AndAssert(ToRegister(input(kLeftIndex)),
+                           ToRegister(input(kRightIndex)),
                            ToCondition(condition_), reason_);
 }
 
@@ -1988,25 +1989,25 @@ void UnsafeSmiTagIntPtr::GenerateCode(MaglevAssembler* masm,
 }
 
 void CheckedSmiIncrement::SetValueLocationConstraints() {
-  UseRegister(value_input());
+  UseRegister(input(kValueIndex));
   DefineSameAsFirst(this);
 }
 
 void CheckedSmiIncrement::GenerateCode(MaglevAssembler* masm,
                                        const ProcessingState& state) {
   Label* deopt_label = __ GetDeoptLabel(this, DeoptimizeReason::kOverflow);
-  __ SmiAddConstant(ToRegister(value_input()), 1, deopt_label);
+  __ SmiAddConstant(ToRegister(input(kValueIndex)), 1, deopt_label);
 }
 
 void CheckedSmiDecrement::SetValueLocationConstraints() {
-  UseRegister(value_input());
+  UseRegister(input(kValueIndex));
   DefineSameAsFirst(this);
 }
 
 void CheckedSmiDecrement::GenerateCode(MaglevAssembler* masm,
                                        const ProcessingState& state) {
   Label* deopt_label = __ GetDeoptLabel(this, DeoptimizeReason::kOverflow);
-  __ SmiSubConstant(ToRegister(value_input()), 1, deopt_label);
+  __ SmiSubConstant(ToRegister(input(kValueIndex)), 1, deopt_label);
 }
 
 namespace {
@@ -2118,7 +2119,7 @@ template <typename Derived, ValueRepresentation FloatType>
            FloatType == ValueRepresentation::kHoleyFloat64)
 void CheckedNumberOrOddballToFloat64OrHoleyFloat64<
     Derived, FloatType>::SetValueLocationConstraints() {
-  UseAndClobberRegister(input());
+  UseAndClobberRegister(NodeBase::input());
   DefineAsRegister(this);
 }
 template <typename Derived, ValueRepresentation FloatType>
@@ -2127,7 +2128,7 @@ template <typename Derived, ValueRepresentation FloatType>
 void CheckedNumberOrOddballToFloat64OrHoleyFloat64<
     Derived, FloatType>::GenerateCode(MaglevAssembler* masm,
                                       const ProcessingState& state) {
-  Register value = ToRegister(input());
+  Register value = ToRegister(NodeBase::input());
   TryUnboxNumberOrOddball(masm, ToDoubleRegister(result()), value,
                           conversion_type(),
                           __ GetDeoptLabel(this, deoptimize_reason()));
@@ -2219,13 +2220,13 @@ void EmitTruncateNumberOrOddballToInt32(
 }  // namespace
 
 void CheckedObjectToIndex::SetValueLocationConstraints() {
-  UseRegister(object_input());
+  UseRegister(input(kObjectIndex));
   DefineAsRegister(this);
   set_double_temporaries_needed(1);
 }
 void CheckedObjectToIndex::GenerateCode(MaglevAssembler* masm,
                                         const ProcessingState& state) {
-  Register object = ToRegister(object_input());
+  Register object = ToRegister(input(kObjectIndex));
   Register result_reg = ToRegister(result());
   ZoneLabelRef done(masm);
   __ JumpIfNotSmi(
@@ -2339,13 +2340,13 @@ void ChangeIntPtrToFloat64::GenerateCode(MaglevAssembler* masm,
 }
 
 void CheckMaps::SetValueLocationConstraints() {
-  UseRegister(receiver_input());
+  UseRegister(input());
   set_temporaries_needed(MapCompare::TemporaryCount(maps_.size()));
 }
 
 void CheckMaps::GenerateCode(MaglevAssembler* masm,
                              const ProcessingState& state) {
-  Register object = ToRegister(receiver_input());
+  Register object = ToRegister(input());
 
   // We emit an unconditional deopt if we intersect the map sets and the
   // intersection is empty.
@@ -2395,13 +2396,13 @@ int CheckMapsWithMigrationAndDeopt::MaxCallStackArgs() const {
 }
 
 void CheckMapsWithMigrationAndDeopt::SetValueLocationConstraints() {
-  UseRegister(receiver_input());
+  UseRegister(input());
   set_temporaries_needed(MapCompare::TemporaryCount(maps_.size()));
 }
 
 void CheckMapsWithMigrationAndDeopt::GenerateCode(
     MaglevAssembler* masm, const ProcessingState& state) {
-  Register object = ToRegister(receiver_input());
+  Register object = ToRegister(input());
 
   // We emit an unconditional deopt if we intersect the map sets and the
   // intersection is empty.
@@ -2467,7 +2468,7 @@ int CheckMapsWithMigration::MaxCallStackArgs() const {
 }
 
 void CheckMapsWithMigration::SetValueLocationConstraints() {
-  UseRegister(receiver_input());
+  UseRegister(input());
   set_temporaries_needed(MapCompare::TemporaryCount(maps_.size()));
 }
 
@@ -2478,7 +2479,7 @@ void CheckMapsWithMigration::GenerateCode(MaglevAssembler* masm,
   DCHECK(!maps().is_empty());
 
   MaglevAssembler::TemporaryRegisterScope temps(masm);
-  Register object = ToRegister(receiver_input());
+  Register object = ToRegister(input());
 
   bool maps_include_heap_number = compiler::AnyMapIsHeapNumber(maps());
 
@@ -2554,13 +2555,13 @@ void CheckMapsWithMigration::GenerateCode(MaglevAssembler* masm,
 }
 
 void CheckMapsWithAlreadyLoadedMap::SetValueLocationConstraints() {
-  UseRegister(object_input());
-  UseRegister(map_input());
+  UseRegister(input(kObjectIndex));
+  UseRegister(input(kMapIndex));
 }
 
 void CheckMapsWithAlreadyLoadedMap::GenerateCode(MaglevAssembler* masm,
                                                  const ProcessingState& state) {
-  Register map = ToRegister(map_input());
+  Register map = ToRegister(input(kMapIndex));
 
   // We emit an unconditional deopt if we intersect the map sets and the
   // intersection is empty.
@@ -2597,16 +2598,16 @@ int MigrateMapIfNeeded::MaxCallStackArgs() const {
 }
 
 void MigrateMapIfNeeded::SetValueLocationConstraints() {
-  UseRegister(map_input());
-  UseRegister(object_input());
+  UseRegister(input(kMapIndex));
+  UseRegister(input(kObjectIndex));
   DefineSameAsFirst(this);
 }
 
 void MigrateMapIfNeeded::GenerateCode(MaglevAssembler* masm,
                                       const ProcessingState& state) {
   MaglevAssembler::TemporaryRegisterScope temps(masm);
-  Register object = ToRegister(object_input());
-  Register map = ToRegister(map_input());
+  Register object = ToRegister(input(kObjectIndex));
+  Register map = ToRegister(input(kMapIndex));
   DCHECK_EQ(map, ToRegister(result()));
 
   ZoneLabelRef done(masm);
@@ -2647,17 +2648,17 @@ int DeleteProperty::MaxCallStackArgs() const {
 }
 void DeleteProperty::SetValueLocationConstraints() {
   using D = CallInterfaceDescriptorFor<Builtin::kDeleteProperty>::type;
-  UseFixed(context(), kContextRegister);
-  UseFixed(object(), D::GetRegisterParameter(D::kObject));
-  UseFixed(key(), D::GetRegisterParameter(D::kKey));
+  UseFixed(input(kContextIndex), kContextRegister);
+  UseFixed(input(kObjectIndex), D::GetRegisterParameter(D::kObject));
+  UseFixed(input(kKeyIndex), D::GetRegisterParameter(D::kKey));
   DefineAsFixed(this, kReturnRegister0);
 }
 void DeleteProperty::GenerateCode(MaglevAssembler* masm,
                                   const ProcessingState& state) {
   __ CallBuiltin<Builtin::kDeleteProperty>(
-      context(),                              // context
-      object(),                               // object
-      key(),                                  // key
+      input(kContextIndex),                   // context
+      input(kObjectIndex),                    // object
+      input(kKeyIndex),                       // key
       Smi::FromInt(static_cast<int>(mode()))  // language mode
   );
   masm->DefineExceptionHandlerAndLazyDeoptPoint(this);
@@ -2669,42 +2670,41 @@ int ForInPrepare::MaxCallStackArgs() const {
 }
 void ForInPrepare::SetValueLocationConstraints() {
   using D = CallInterfaceDescriptorFor<Builtin::kForInPrepare>::type;
-  UseFixed(context(), kContextRegister);
-  UseFixed(enumerator(), D::GetRegisterParameter(D::kEnumerator));
+  UseFixed(input(kContextIndex), kContextRegister);
+  UseFixed(input(kEnumeratorIndex), D::GetRegisterParameter(D::kEnumerator));
   DefineAsFixed(this, kReturnRegister0);
 }
 void ForInPrepare::GenerateCode(MaglevAssembler* masm,
                                 const ProcessingState& state) {
   __ CallBuiltin<Builtin::kForInPrepare>(
-      context(),                                    // context
-      enumerator(),                                 // enumerator
+      input(kContextIndex),                         // context
+      input(kEnumeratorIndex),                      // enumerator
       TaggedIndex::FromIntptr(feedback().index()),  // feedback slot
       feedback().vector                             // feedback vector
   );
 }
-
 int ForInNext::MaxCallStackArgs() const {
   using D = CallInterfaceDescriptorFor<Builtin::kForInNext>::type;
   return D::GetStackParameterCount();
 }
 void ForInNext::SetValueLocationConstraints() {
   using D = CallInterfaceDescriptorFor<Builtin::kForInNext>::type;
-  UseFixed(context(), kContextRegister);
-  UseFixed(receiver(), D::GetRegisterParameter(D::kReceiver));
-  UseFixed(cache_array(), D::GetRegisterParameter(D::kCacheArray));
-  UseFixed(cache_type(), D::GetRegisterParameter(D::kCacheType));
-  UseFixed(cache_index(), D::GetRegisterParameter(D::kCacheIndex));
+  UseFixed(input(kContextIndex), kContextRegister);
+  UseFixed(input(kReceiverIndex), D::GetRegisterParameter(D::kReceiver));
+  UseFixed(input(kCacheArrayIndex), D::GetRegisterParameter(D::kCacheArray));
+  UseFixed(input(kCacheTypeIndex), D::GetRegisterParameter(D::kCacheType));
+  UseFixed(input(kCacheIndexIndex), D::GetRegisterParameter(D::kCacheIndex));
   DefineAsFixed(this, kReturnRegister0);
 }
 void ForInNext::GenerateCode(MaglevAssembler* masm,
                              const ProcessingState& state) {
-  __ CallBuiltin<Builtin::kForInNext>(context(),           // context
-                                      feedback().index(),  // feedback slot
-                                      receiver(),          // receiver
-                                      cache_array(),       // cache array
-                                      cache_type(),        // cache type
-                                      cache_index(),       // cache index
-                                      feedback().vector    // feedback vector
+  __ CallBuiltin<Builtin::kForInNext>(input(kContextIndex),     // context
+                                      feedback().index(),       // feedback slot
+                                      input(kReceiverIndex),    // receiver
+                                      input(kCacheArrayIndex),  // cache array
+                                      input(kCacheTypeIndex),   // cache type
+                                      input(kCacheIndexIndex),  // cache index
+                                      feedback().vector  // feedback vector
   );
   masm->DefineExceptionHandlerAndLazyDeoptPoint(this);
 }
@@ -2715,15 +2715,15 @@ int GetIterator::MaxCallStackArgs() const {
 }
 void GetIterator::SetValueLocationConstraints() {
   using D = CallInterfaceDescriptorFor<Builtin::kGetIteratorWithFeedback>::type;
-  UseFixed(context(), kContextRegister);
-  UseFixed(receiver(), D::GetRegisterParameter(D::kReceiver));
+  UseFixed(input(kContextIndex), kContextRegister);
+  UseFixed(input(kReceiverIndex), D::GetRegisterParameter(D::kReceiver));
   DefineAsFixed(this, kReturnRegister0);
 }
 void GetIterator::GenerateCode(MaglevAssembler* masm,
                                const ProcessingState& state) {
   __ CallBuiltin<Builtin::kGetIteratorWithFeedback>(
-      context(),                             // context
-      receiver(),                            // receiver
+      input(kContextIndex),                  // context
+      input(kReceiverIndex),                 // receiver
       TaggedIndex::FromIntptr(load_slot()),  // feedback load slot
       TaggedIndex::FromIntptr(call_slot()),  // feedback call slot
       feedback()                             // feedback vector
@@ -2732,11 +2732,11 @@ void GetIterator::GenerateCode(MaglevAssembler* masm,
 }
 
 void Int32Compare::SetValueLocationConstraints() {
-  UseRegister(left_input());
-  if (right_input().node()->Is<Int32Constant>()) {
-    UseAny(right_input());
+  UseRegister(input(kLeftIndex));
+  if (input(kRightIndex).node()->Is<Int32Constant>()) {
+    UseAny(input(kRightIndex));
   } else {
-    UseRegister(right_input());
+    UseRegister(input(kRightIndex));
   }
   DefineAsRegister(this);
 }
@@ -2746,14 +2746,14 @@ void Int32Compare::GenerateCode(MaglevAssembler* masm,
   Register result = ToRegister(this->result());
   Label is_true, end;
   if (Int32Constant* constant =
-          right_input().node()->TryCast<Int32Constant>()) {
+          input(kRightIndex).node()->TryCast<Int32Constant>()) {
     int32_t right_value = constant->value();
-    __ CompareInt32AndJumpIf(ToRegister(left_input()), right_value,
+    __ CompareInt32AndJumpIf(ToRegister(input(kLeftIndex)), right_value,
                              ConditionFor(operation()), &is_true,
                              Label::Distance::kNear);
   } else {
     __ CompareInt32AndJumpIf(
-        ToRegister(left_input()), ToRegister(right_input()),
+        ToRegister(input(kLeftIndex)), ToRegister(input(kRightIndex)),
         ConditionFor(operation()), &is_true, Label::Distance::kNear);
   }
   // TODO(leszeks): Investigate loading existing materialisations of roots here,
@@ -2768,7 +2768,7 @@ void Int32Compare::GenerateCode(MaglevAssembler* masm,
 }
 
 void Int32ToBoolean::SetValueLocationConstraints() {
-  UseRegister(value());
+  UseRegister(input());
   DefineAsRegister(this);
 }
 
@@ -2776,7 +2776,7 @@ void Int32ToBoolean::GenerateCode(MaglevAssembler* masm,
                                   const ProcessingState& state) {
   Register result = ToRegister(this->result());
   Label is_true, end;
-  __ CompareInt32AndJumpIf(ToRegister(value()), 0, kNotEqual, &is_true,
+  __ CompareInt32AndJumpIf(ToRegister(input()), 0, kNotEqual, &is_true,
                            Label::Distance::kNear);
   // TODO(leszeks): Investigate loading existing materialisations of roots here,
   // if available.
@@ -2791,7 +2791,7 @@ void Int32ToBoolean::GenerateCode(MaglevAssembler* masm,
 }
 
 void IntPtrToBoolean::SetValueLocationConstraints() {
-  UseRegister(value());
+  UseRegister(input());
   DefineAsRegister(this);
 }
 
@@ -2799,7 +2799,7 @@ void IntPtrToBoolean::GenerateCode(MaglevAssembler* masm,
                                    const ProcessingState& state) {
   Register result = ToRegister(this->result());
   Label is_true, end;
-  __ CompareIntPtrAndJumpIf(ToRegister(value()), 0, kNotEqual, &is_true,
+  __ CompareIntPtrAndJumpIf(ToRegister(input()), 0, kNotEqual, &is_true,
                             Label::Distance::kNear);
   // TODO(leszeks): Investigate loading existing materialisations of roots here,
   // if available.
@@ -2814,15 +2814,15 @@ void IntPtrToBoolean::GenerateCode(MaglevAssembler* masm,
 }
 
 void Float64Compare::SetValueLocationConstraints() {
-  UseRegister(left_input());
-  UseRegister(right_input());
+  UseRegister(input(kLeftIndex));
+  UseRegister(input(kRightIndex));
   DefineAsRegister(this);
 }
 
 void Float64Compare::GenerateCode(MaglevAssembler* masm,
                                   const ProcessingState& state) {
-  DoubleRegister left = ToDoubleRegister(left_input());
-  DoubleRegister right = ToDoubleRegister(right_input());
+  DoubleRegister left = ToDoubleRegister(input(kLeftIndex));
+  DoubleRegister right = ToDoubleRegister(input(kRightIndex));
   Register result = ToRegister(this->result());
   Label is_false, end;
   __ CompareFloat64AndJumpIf(left, right,
@@ -2840,7 +2840,7 @@ void Float64Compare::GenerateCode(MaglevAssembler* masm,
 }
 
 void Float64ToBoolean::SetValueLocationConstraints() {
-  UseRegister(value());
+  UseRegister(input());
   set_double_temporaries_needed(1);
   DefineAsRegister(this);
 }
@@ -2852,7 +2852,7 @@ void Float64ToBoolean::GenerateCode(MaglevAssembler* masm,
   Label is_false, end;
 
   __ Move(double_scratch, 0.0);
-  __ CompareFloat64AndJumpIf(ToDoubleRegister(value()), double_scratch, kEqual,
+  __ CompareFloat64AndJumpIf(ToDoubleRegister(input()), double_scratch, kEqual,
                              &is_false, &is_false, Label::Distance::kNear);
 
   __ LoadRoot(result, flip() ? RootIndex::kFalseValue : RootIndex::kTrueValue);
@@ -2878,7 +2878,7 @@ void CheckedHoleyFloat64ToFloat64::GenerateCode(MaglevAssembler* masm,
 }
 
 void LoadDoubleField::SetValueLocationConstraints() {
-  UseRegister(object_input());
+  UseRegister(input(kObjectIndex));
   DefineAsRegister(this);
   set_temporaries_needed(1);
 }
@@ -2886,7 +2886,7 @@ void LoadDoubleField::GenerateCode(MaglevAssembler* masm,
                                    const ProcessingState& state) {
   MaglevAssembler::TemporaryRegisterScope temps(masm);
   Register tmp = temps.Acquire();
-  Register object = ToRegister(object_input());
+  Register object = ToRegister(input(kObjectIndex));
   __ AssertNotSmi(object);
   __ LoadTaggedField(tmp, object, offset());
   __ AssertNotSmi(tmp);
@@ -2894,36 +2894,36 @@ void LoadDoubleField::GenerateCode(MaglevAssembler* masm,
 }
 
 void LoadFloat64::SetValueLocationConstraints() {
-  UseRegister(object_input());
+  UseRegister(input(kObjectIndex));
   DefineAsRegister(this);
 }
 void LoadFloat64::GenerateCode(MaglevAssembler* masm,
                                const ProcessingState& state) {
-  Register object = ToRegister(object_input());
+  Register object = ToRegister(input(kObjectIndex));
   __ AssertNotSmi(object);
   __ LoadFloat64(ToDoubleRegister(result()), FieldMemOperand(object, offset()));
 }
 
 void LoadInt32::SetValueLocationConstraints() {
-  UseRegister(object_input());
+  UseRegister(input(kObjectIndex));
   DefineAsRegister(this);
 }
 void LoadInt32::GenerateCode(MaglevAssembler* masm,
                              const ProcessingState& state) {
-  Register object = ToRegister(object_input());
+  Register object = ToRegister(input(kObjectIndex));
   __ AssertNotSmi(object);
   __ LoadInt32(ToRegister(result()), FieldMemOperand(object, offset()));
 }
 
 template <typename T>
 void AbstractLoadTaggedField<T>::SetValueLocationConstraints() {
-  UseRegister(object_input());
+  UseRegister(NodeBase::input(T::kObjectIndex));
   DefineAsRegister(this);
 }
 template <typename T>
 void AbstractLoadTaggedField<T>::GenerateCode(MaglevAssembler* masm,
                                               const ProcessingState& state) {
-  Register object = ToRegister(object_input());
+  Register object = ToRegister(NodeBase::input(T::kObjectIndex));
   __ AssertNotSmi(object);
   if (this->decompresses_tagged_result()) {
     __ LoadTaggedField(ToRegister(result()), object, offset());
@@ -2934,7 +2934,7 @@ void AbstractLoadTaggedField<T>::GenerateCode(MaglevAssembler* masm,
 }
 
 void LoadTaggedFieldForContextSlot::SetValueLocationConstraints() {
-  UseRegister(context());
+  UseRegister(input(kContextIndex));
   set_temporaries_needed(2);
   set_double_temporaries_needed(1);
   DefineAsRegister(this);
@@ -2943,7 +2943,7 @@ void LoadTaggedFieldForContextSlot::SetValueLocationConstraints() {
 void LoadTaggedFieldForContextSlot::GenerateCode(MaglevAssembler* masm,
                                                  const ProcessingState& state) {
   MaglevAssembler::TemporaryRegisterScope temps(masm);
-  Register script_context = ToRegister(context());
+  Register script_context = ToRegister(input(kContextIndex));
   Register value = ToRegister(result());
   Register scratch = temps.Acquire();
   ZoneLabelRef done(masm);
@@ -2993,16 +2993,16 @@ void LoadTaggedFieldForContextSlot::GenerateCode(MaglevAssembler* masm,
 }
 
 void LoadTaggedFieldByFieldIndex::SetValueLocationConstraints() {
-  UseRegister(object_input());
-  UseAndClobberRegister(index_input());
+  UseRegister(input(kObjectIndex));
+  UseAndClobberRegister(input(kIndexIndex));
   DefineAsRegister(this);
   set_temporaries_needed(1);
   set_double_temporaries_needed(1);
 }
 void LoadTaggedFieldByFieldIndex::GenerateCode(MaglevAssembler* masm,
                                                const ProcessingState& state) {
-  Register object = ToRegister(object_input());
-  Register field_index = ToRegister(index_input());
+  Register object = ToRegister(input(kObjectIndex));
+  Register field_index = ToRegister(input(kIndexIndex));
   Register result_reg = ToRegister(result());
   __ AssertNotSmi(object);
   __ AssertSmi(field_index);
@@ -3221,14 +3221,14 @@ void LoadTaggedFieldByFieldIndex::GenerateCode(MaglevAssembler* masm,
 }
 
 void LoadFixedArrayElement::SetValueLocationConstraints() {
-  UseRegister(elements_input());
-  UseRegister(index_input());
+  UseRegister(input(kElementsIndex));
+  UseRegister(input(kIndexIndex));
   DefineAsRegister(this);
 }
 void LoadFixedArrayElement::GenerateCode(MaglevAssembler* masm,
                                          const ProcessingState& state) {
-  Register elements = ToRegister(elements_input());
-  Register index = ToRegister(index_input());
+  Register elements = ToRegister(input(kElementsIndex));
+  Register index = ToRegister(input(kIndexIndex));
   Register result_reg = ToRegister(result());
   if (this->decompresses_tagged_result()) {
     __ LoadFixedArrayElement(result_reg, elements, index);
@@ -3238,43 +3238,43 @@ void LoadFixedArrayElement::GenerateCode(MaglevAssembler* masm,
 }
 
 void LoadFixedDoubleArrayElement::SetValueLocationConstraints() {
-  UseRegister(elements_input());
-  UseRegister(index_input());
+  UseRegister(input(kElementsIndex));
+  UseRegister(input(kIndexIndex));
   DefineAsRegister(this);
 }
 void LoadFixedDoubleArrayElement::GenerateCode(MaglevAssembler* masm,
                                                const ProcessingState& state) {
-  Register elements = ToRegister(elements_input());
-  Register index = ToRegister(index_input());
+  Register elements = ToRegister(input(kElementsIndex));
+  Register index = ToRegister(input(kIndexIndex));
   DoubleRegister result_reg = ToDoubleRegister(result());
   __ LoadFixedDoubleArrayElement(result_reg, elements, index);
 }
 
 void LoadHoleyFixedDoubleArrayElement::SetValueLocationConstraints() {
-  UseRegister(elements_input());
-  UseRegister(index_input());
+  UseRegister(input(kElementsIndex));
+  UseRegister(input(kIndexIndex));
   DefineAsRegister(this);
 }
 void LoadHoleyFixedDoubleArrayElement::GenerateCode(
     MaglevAssembler* masm, const ProcessingState& state) {
-  Register elements = ToRegister(elements_input());
-  Register index = ToRegister(index_input());
+  Register elements = ToRegister(input(kElementsIndex));
+  Register index = ToRegister(input(kIndexIndex));
   DoubleRegister result_reg = ToDoubleRegister(result());
   __ LoadFixedDoubleArrayElement(result_reg, elements, index);
 }
 
 void LoadHoleyFixedDoubleArrayElementCheckedNotHole::
     SetValueLocationConstraints() {
-  UseRegister(elements_input());
-  UseRegister(index_input());
+  UseRegister(input(kElementsIndex));
+  UseRegister(input(kIndexIndex));
   DefineAsRegister(this);
   set_temporaries_needed(1);
 }
 void LoadHoleyFixedDoubleArrayElementCheckedNotHole::GenerateCode(
     MaglevAssembler* masm, const ProcessingState& state) {
   MaglevAssembler::TemporaryRegisterScope temps(masm);
-  Register elements = ToRegister(elements_input());
-  Register index = ToRegister(index_input());
+  Register elements = ToRegister(input(kElementsIndex));
+  Register index = ToRegister(input(kIndexIndex));
   DoubleRegister result_reg = ToDoubleRegister(result());
   __ LoadFixedDoubleArrayElement(result_reg, elements, index);
   __ JumpIfHoleNan(result_reg, temps.Acquire(),
@@ -3284,16 +3284,16 @@ void LoadHoleyFixedDoubleArrayElementCheckedNotHole::GenerateCode(
 #ifdef V8_ENABLE_EXPERIMENTAL_UNDEFINED_DOUBLE
 void LoadHoleyFixedDoubleArrayElementCheckedNotUndefinedOrHole::
     SetValueLocationConstraints() {
-  UseRegister(elements_input());
-  UseRegister(index_input());
+  UseRegister(input(kElementsIndex));
+  UseRegister(input(kIndexIndex));
   DefineAsRegister(this);
   set_temporaries_needed(1);
 }
 void LoadHoleyFixedDoubleArrayElementCheckedNotUndefinedOrHole::GenerateCode(
     MaglevAssembler* masm, const ProcessingState& state) {
   MaglevAssembler::TemporaryRegisterScope temps(masm);
-  Register elements = ToRegister(elements_input());
-  Register index = ToRegister(index_input());
+  Register elements = ToRegister(input(kElementsIndex));
+  Register index = ToRegister(input(kIndexIndex));
   DoubleRegister result_reg = ToDoubleRegister(result());
   __ LoadFixedDoubleArrayElement(result_reg, elements, index);
   // TODO(nicohartmann): Should have a combined JumpIfUndefinedOrHoleNan.
@@ -3305,15 +3305,15 @@ void LoadHoleyFixedDoubleArrayElementCheckedNotUndefinedOrHole::GenerateCode(
 #endif  // V8_ENABLE_EXPERIMENTAL_UNDEFINED_DOUBLE
 
 void StoreFixedDoubleArrayElement::SetValueLocationConstraints() {
-  UseRegister(elements_input());
-  UseRegister(index_input());
-  UseRegister(value_input());
+  UseRegister(input(kElementsIndex));
+  UseRegister(input(kIndexIndex));
+  UseRegister(input(kValueIndex));
 }
 void StoreFixedDoubleArrayElement::GenerateCode(MaglevAssembler* masm,
                                                 const ProcessingState& state) {
-  Register elements = ToRegister(elements_input());
-  Register index = ToRegister(index_input());
-  DoubleRegister value = ToDoubleRegister(value_input());
+  Register elements = ToRegister(input(kElementsIndex));
+  Register index = ToRegister(input(kIndexIndex));
+  DoubleRegister value = ToDoubleRegister(input(kValueIndex));
   if (v8_flags.debug_code) {
     __ AssertObjectType(elements, FIXED_DOUBLE_ARRAY_TYPE,
                         AbortReason::kUnexpectedValue);
@@ -3327,7 +3327,7 @@ int StoreMap::MaxCallStackArgs() const {
   return WriteBarrierDescriptor::GetStackParameterCount();
 }
 void StoreMap::SetValueLocationConstraints() {
-  UseFixed(object_input(), WriteBarrierDescriptor::ObjectRegister());
+  UseFixed(input(kObjectIndex), WriteBarrierDescriptor::ObjectRegister());
   set_temporaries_needed(1);
 }
 void StoreMap::GenerateCode(MaglevAssembler* masm,
@@ -3336,14 +3336,14 @@ void StoreMap::GenerateCode(MaglevAssembler* masm,
   // TODO(leszeks): Consider making this an arbitrary register and push/popping
   // in the deferred path.
   Register object = WriteBarrierDescriptor::ObjectRegister();
-  DCHECK_EQ(object, ToRegister(object_input()));
+  DCHECK_EQ(object, ToRegister(input(kObjectIndex)));
   Register value = temps.Acquire();
   __ MoveTagged(value, map_.object());
 
   switch (kind()) {
     case Kind::kInlinedAllocation: {
-      DCHECK(object_input().node()->Cast<InlinedAllocation>());
-      auto inlined = object_input().node()->Cast<InlinedAllocation>();
+      DCHECK(input(kObjectIndex).node()->Cast<InlinedAllocation>());
+      auto inlined = input(kObjectIndex).node()->Cast<InlinedAllocation>();
       if (inlined->allocation_block()->allocation_type() ==
           AllocationType::kYoung) {
         __ StoreTaggedFieldNoWriteBarrier(object, HeapObject::kMapOffset,
@@ -3367,20 +3367,20 @@ int StoreTaggedFieldWithWriteBarrier::MaxCallStackArgs() const {
   return WriteBarrierDescriptor::GetStackParameterCount();
 }
 void StoreTaggedFieldWithWriteBarrier::SetValueLocationConstraints() {
-  UseFixed(object_input(), WriteBarrierDescriptor::ObjectRegister());
-  UseRegister(value_input());
+  UseFixed(input(kObjectIndex), WriteBarrierDescriptor::ObjectRegister());
+  UseRegister(input(kValueIndex));
 }
 void StoreTaggedFieldWithWriteBarrier::GenerateCode(
     MaglevAssembler* masm, const ProcessingState& state) {
   // TODO(leszeks): Consider making this an arbitrary register and push/popping
   // in the deferred path.
   Register object = WriteBarrierDescriptor::ObjectRegister();
-  DCHECK_EQ(object, ToRegister(object_input()));
-  Register value = ToRegister(value_input());
+  DCHECK_EQ(object, ToRegister(input(kObjectIndex)));
+  Register value = ToRegister(input(kValueIndex));
 
   __ StoreTaggedFieldWithWriteBarrier(
       object, offset(), value, register_snapshot(),
-      value_input().node()->decompresses_tagged_result()
+      input_node(kValueIndex)->decompresses_tagged_result()
           ? MaglevAssembler::kValueIsDecompressed
           : MaglevAssembler::kValueIsCompressed,
       MaglevAssembler::kValueCanBeSmi);
@@ -3390,8 +3390,8 @@ int StoreTrustedPointerFieldWithWriteBarrier::MaxCallStackArgs() const {
   return WriteBarrierDescriptor::GetStackParameterCount();
 }
 void StoreTrustedPointerFieldWithWriteBarrier::SetValueLocationConstraints() {
-  UseFixed(object_input(), WriteBarrierDescriptor::ObjectRegister());
-  UseRegister(value_input());
+  UseFixed(input(kObjectIndex), WriteBarrierDescriptor::ObjectRegister());
+  UseRegister(input(kValueIndex));
 }
 void StoreTrustedPointerFieldWithWriteBarrier::GenerateCode(
     MaglevAssembler* masm, const ProcessingState& state) {
@@ -3399,8 +3399,8 @@ void StoreTrustedPointerFieldWithWriteBarrier::GenerateCode(
   // TODO(leszeks): Consider making this an arbitrary register and push/popping
   // in the deferred path.
   Register object = WriteBarrierDescriptor::ObjectRegister();
-  DCHECK_EQ(object, ToRegister(object_input()));
-  Register value = ToRegister(value_input());
+  DCHECK_EQ(object, ToRegister(input(kObjectIndex)));
+  Register value = ToRegister(input(kValueIndex));
   __ StoreTrustedPointerFieldWithWriteBarrier(object, offset(), value,
                                               register_snapshot(), tag());
 #else
@@ -3409,21 +3409,21 @@ void StoreTrustedPointerFieldWithWriteBarrier::GenerateCode(
 }
 
 void LoadSignedIntDataViewElement::SetValueLocationConstraints() {
-  UseRegister(object_input());
-  UseRegister(index_input());
+  UseRegister(input(kObjectIndex));
+  UseRegister(input(kIndexIndex));
   if (is_little_endian_constant() ||
       type_ == ExternalArrayType::kExternalInt8Array) {
-    UseAny(is_little_endian_input());
+    UseAny(input(kIsLittleEndianIndex));
   } else {
-    UseRegister(is_little_endian_input());
+    UseRegister(input(kIsLittleEndianIndex));
   }
   DefineAsRegister(this);
   set_temporaries_needed(1);
 }
 void LoadSignedIntDataViewElement::GenerateCode(MaglevAssembler* masm,
                                                 const ProcessingState& state) {
-  Register object = ToRegister(object_input());
-  Register index = ToRegister(index_input());
+  Register object = ToRegister(input(kObjectIndex));
+  Register index = ToRegister(input(kIndexIndex));
   Register result_reg = ToRegister(result());
 
   if (v8_flags.debug_code) {
@@ -3443,7 +3443,7 @@ void LoadSignedIntDataViewElement::GenerateCode(MaglevAssembler* masm,
   Register reg_with_result = result_reg;
   if (type_ != ExternalArrayType::kExternalInt8Array &&
       !is_little_endian_constant() &&
-      result_reg == ToRegister(is_little_endian_input())) {
+      result_reg == ToRegister(input(kIsLittleEndianIndex))) {
     reg_with_result = data_pointer;
   }
 
@@ -3456,16 +3456,16 @@ void LoadSignedIntDataViewElement::GenerateCode(MaglevAssembler* masm,
   // We ignore little endian argument if type is a byte size.
   if (type_ != ExternalArrayType::kExternalInt8Array) {
     if (is_little_endian_constant()) {
-      if (FromConstantToBool(masm, is_little_endian_input().node()) ==
+      if (FromConstantToBool(masm, input_node(kIsLittleEndianIndex)) ==
           V8_TARGET_BIG_ENDIAN_BOOL) {
         DCHECK_EQ(reg_with_result, result_reg);
         __ ReverseByteOrder(result_reg, element_size);
       }
     } else {
       ZoneLabelRef keep_byte_order(masm), reverse_byte_order(masm);
-      DCHECK_NE(reg_with_result, ToRegister(is_little_endian_input()));
+      DCHECK_NE(reg_with_result, ToRegister(input(kIsLittleEndianIndex)));
       __ ToBoolean(
-          ToRegister(is_little_endian_input()), CheckType::kCheckHeapObject,
+          ToRegister(input(kIsLittleEndianIndex)), CheckType::kCheckHeapObject,
           V8_TARGET_BIG_ENDIAN_BOOL ? reverse_byte_order : keep_byte_order,
           V8_TARGET_BIG_ENDIAN_BOOL ? keep_byte_order : reverse_byte_order,
           false);
@@ -3480,26 +3480,26 @@ void LoadSignedIntDataViewElement::GenerateCode(MaglevAssembler* masm,
 }
 
 void StoreSignedIntDataViewElement::SetValueLocationConstraints() {
-  UseRegister(object_input());
-  UseRegister(index_input());
+  UseRegister(input(kObjectIndex));
+  UseRegister(input(kIndexIndex));
   if (compiler::ExternalArrayElementSize(type_) > 1) {
-    UseAndClobberRegister(value_input());
+    UseAndClobberRegister(input(kValueIndex));
   } else {
-    UseRegister(value_input());
+    UseRegister(input(kValueIndex));
   }
   if (is_little_endian_constant() ||
       type_ == ExternalArrayType::kExternalInt8Array) {
-    UseAny(is_little_endian_input());
+    UseAny(input(kIsLittleEndianIndex));
   } else {
-    UseRegister(is_little_endian_input());
+    UseRegister(input(kIsLittleEndianIndex));
   }
   set_temporaries_needed(1);
 }
 void StoreSignedIntDataViewElement::GenerateCode(MaglevAssembler* masm,
                                                  const ProcessingState& state) {
-  Register object = ToRegister(object_input());
-  Register index = ToRegister(index_input());
-  Register value = ToRegister(value_input());
+  Register object = ToRegister(input(kObjectIndex));
+  Register index = ToRegister(input(kIndexIndex));
+  Register value = ToRegister(input(kValueIndex));
 
   if (v8_flags.debug_code) {
     __ AssertObjectTypeInRange(object,
@@ -3513,14 +3513,14 @@ void StoreSignedIntDataViewElement::GenerateCode(MaglevAssembler* masm,
   // We ignore little endian argument if type is a byte size.
   if (element_size > 1) {
     if (is_little_endian_constant()) {
-      if (FromConstantToBool(masm, is_little_endian_input().node()) ==
+      if (FromConstantToBool(masm, input_node(kIsLittleEndianIndex)) ==
           V8_TARGET_BIG_ENDIAN_BOOL) {
         __ ReverseByteOrder(value, element_size);
       }
     } else {
       ZoneLabelRef keep_byte_order(masm), reverse_byte_order(masm);
       __ ToBoolean(
-          ToRegister(is_little_endian_input()), CheckType::kCheckHeapObject,
+          ToRegister(input(kIsLittleEndianIndex)), CheckType::kCheckHeapObject,
           V8_TARGET_BIG_ENDIAN_BOOL ? reverse_byte_order : keep_byte_order,
           V8_TARGET_BIG_ENDIAN_BOOL ? keep_byte_order : reverse_byte_order,
           false);
@@ -3539,12 +3539,12 @@ void StoreSignedIntDataViewElement::GenerateCode(MaglevAssembler* masm,
 }
 
 void LoadDoubleDataViewElement::SetValueLocationConstraints() {
-  UseRegister(object_input());
-  UseRegister(index_input());
+  UseRegister(input(kObjectIndex));
+  UseRegister(input(kIndexIndex));
   if (is_little_endian_constant()) {
-    UseAny(is_little_endian_input());
+    UseAny(input(kIsLittleEndianIndex));
   } else {
-    UseRegister(is_little_endian_input());
+    UseRegister(input(kIsLittleEndianIndex));
   }
   set_temporaries_needed(1);
   DefineAsRegister(this);
@@ -3552,8 +3552,8 @@ void LoadDoubleDataViewElement::SetValueLocationConstraints() {
 void LoadDoubleDataViewElement::GenerateCode(MaglevAssembler* masm,
                                              const ProcessingState& state) {
   MaglevAssembler::TemporaryRegisterScope temps(masm);
-  Register object = ToRegister(object_input());
-  Register index = ToRegister(index_input());
+  Register object = ToRegister(input(kObjectIndex));
+  Register index = ToRegister(input(kIndexIndex));
   DoubleRegister result_reg = ToDoubleRegister(result());
   Register data_pointer = temps.Acquire();
 
@@ -3569,7 +3569,7 @@ void LoadDoubleDataViewElement::GenerateCode(MaglevAssembler* masm,
       data_pointer, FieldMemOperand(object, JSDataView::kDataPointerOffset));
 
   if (is_little_endian_constant()) {
-    if (FromConstantToBool(masm, is_little_endian_input().node()) !=
+    if (FromConstantToBool(masm, input_node(kIsLittleEndianIndex)) !=
         V8_TARGET_BIG_ENDIAN_BOOL) {
       __ LoadUnalignedFloat64(result_reg, data_pointer, index);
     } else {
@@ -3583,7 +3583,7 @@ void LoadDoubleDataViewElement::GenerateCode(MaglevAssembler* masm,
     // maybe that's a case we should fast-path here and reuse that boolean
     // value?
     __ ToBoolean(
-        ToRegister(is_little_endian_input()), CheckType::kCheckHeapObject,
+        ToRegister(input(kIsLittleEndianIndex)), CheckType::kCheckHeapObject,
         V8_TARGET_BIG_ENDIAN_BOOL ? reverse_byte_order : keep_byte_order,
         V8_TARGET_BIG_ENDIAN_BOOL ? keep_byte_order : reverse_byte_order, true);
     __ bind(*keep_byte_order);
@@ -3597,21 +3597,21 @@ void LoadDoubleDataViewElement::GenerateCode(MaglevAssembler* masm,
 }
 
 void StoreDoubleDataViewElement::SetValueLocationConstraints() {
-  UseRegister(object_input());
-  UseRegister(index_input());
-  UseRegister(value_input());
+  UseRegister(input(kObjectIndex));
+  UseRegister(input(kIndexIndex));
+  UseRegister(input(kValueIndex));
   if (is_little_endian_constant()) {
-    UseAny(is_little_endian_input());
+    UseAny(input(kIsLittleEndianIndex));
   } else {
-    UseRegister(is_little_endian_input());
+    UseRegister(input(kIsLittleEndianIndex));
   }
   set_temporaries_needed(1);
 }
 void StoreDoubleDataViewElement::GenerateCode(MaglevAssembler* masm,
                                               const ProcessingState& state) {
-  Register object = ToRegister(object_input());
-  Register index = ToRegister(index_input());
-  DoubleRegister value = ToDoubleRegister(value_input());
+  Register object = ToRegister(input(kObjectIndex));
+  Register index = ToRegister(input(kIndexIndex));
+  DoubleRegister value = ToDoubleRegister(input(kValueIndex));
   MaglevAssembler::TemporaryRegisterScope temps(masm);
   Register data_pointer = temps.Acquire();
 
@@ -3627,7 +3627,7 @@ void StoreDoubleDataViewElement::GenerateCode(MaglevAssembler* masm,
       data_pointer, FieldMemOperand(object, JSDataView::kDataPointerOffset));
 
   if (is_little_endian_constant()) {
-    if (FromConstantToBool(masm, is_little_endian_input().node()) !=
+    if (FromConstantToBool(masm, input_node(kIsLittleEndianIndex)) !=
         V8_TARGET_BIG_ENDIAN_BOOL) {
       __ StoreUnalignedFloat64(data_pointer, index, value);
     } else {
@@ -3640,7 +3640,7 @@ void StoreDoubleDataViewElement::GenerateCode(MaglevAssembler* masm,
     // maybe that's a case we should fast-path here and reuse that boolean
     // value?
     __ ToBoolean(
-        ToRegister(is_little_endian_input()), CheckType::kCheckHeapObject,
+        ToRegister(input(kIsLittleEndianIndex)), CheckType::kCheckHeapObject,
         V8_TARGET_BIG_ENDIAN_BOOL ? reverse_byte_order : keep_byte_order,
         V8_TARGET_BIG_ENDIAN_BOOL ? keep_byte_order : reverse_byte_order, true);
     __ bind(*keep_byte_order);
@@ -3655,12 +3655,12 @@ void StoreDoubleDataViewElement::GenerateCode(MaglevAssembler* masm,
 
 
 void LoadEnumCacheLength::SetValueLocationConstraints() {
-  UseRegister(map_input());
+  UseRegister(input(kMapIndex));
   DefineAsRegister(this);
 }
 void LoadEnumCacheLength::GenerateCode(MaglevAssembler* masm,
                                        const ProcessingState& state) {
-  Register map = ToRegister(map_input());
+  Register map = ToRegister(input(kMapIndex));
   Register result_reg = ToRegister(result());
   __ AssertMap(map);
   __ LoadBitField<Map::Bits3::EnumLengthBits>(
@@ -3678,14 +3678,14 @@ int LoadGlobal::MaxCallStackArgs() const {
   }
 }
 void LoadGlobal::SetValueLocationConstraints() {
-  UseFixed(context(), kContextRegister);
+  UseFixed(input(kContextIndex), kContextRegister);
   DefineAsFixed(this, kReturnRegister0);
 }
 void LoadGlobal::GenerateCode(MaglevAssembler* masm,
                               const ProcessingState& state) {
   if (typeof_mode() == TypeofMode::kNotInside) {
     __ CallBuiltin<Builtin::kLoadGlobalIC>(
-        context(),                                    // context
+        input(kContextIndex),                         // context
         name().object(),                              // name
         TaggedIndex::FromIntptr(feedback().index()),  // feedback slot
         feedback().vector                             // feedback vector
@@ -3693,7 +3693,7 @@ void LoadGlobal::GenerateCode(MaglevAssembler* masm,
   } else {
     DCHECK_EQ(typeof_mode(), TypeofMode::kInside);
     __ CallBuiltin<Builtin::kLoadGlobalICInsideTypeof>(
-        context(),                                    // context
+        input(kContextIndex),                         // context
         name().object(),                              // name
         TaggedIndex::FromIntptr(feedback().index()),  // feedback slot
         feedback().vector                             // feedback vector
@@ -3709,43 +3709,45 @@ int StoreGlobal::MaxCallStackArgs() const {
 }
 void StoreGlobal::SetValueLocationConstraints() {
   using D = CallInterfaceDescriptorFor<Builtin::kStoreGlobalIC>::type;
-  UseFixed(context(), kContextRegister);
-  UseFixed(value(), D::GetRegisterParameter(D::kValue));
+  UseFixed(input(kContextIndex), kContextRegister);
+  UseFixed(input(kValueIndex), D::GetRegisterParameter(D::kValue));
   DefineAsFixed(this, kReturnRegister0);
 }
 void StoreGlobal::GenerateCode(MaglevAssembler* masm,
                                const ProcessingState& state) {
   __ CallBuiltin<Builtin::kStoreGlobalIC>(
-      context(),                                    // context
+      input(kContextIndex),                         // context
       name().object(),                              // name
-      value(),                                      // value
+      input(kValueIndex),                           // value
       TaggedIndex::FromIntptr(feedback().index()),  // feedback slot
       feedback().vector                             // feedback vector
   );
   masm->DefineExceptionHandlerAndLazyDeoptPoint(this);
 }
 
-void CheckValue::SetValueLocationConstraints() { UseRegister(target_input()); }
+void CheckValue::SetValueLocationConstraints() {
+  UseRegister(input(kTargetIndex));
+}
 void CheckValue::GenerateCode(MaglevAssembler* masm,
                               const ProcessingState& state) {
-  Register target = ToRegister(target_input());
+  Register target = ToRegister(input(kTargetIndex));
   Label* fail = __ GetDeoptLabel(this, deoptimize_reason());
   __ CompareTaggedAndJumpIf(target, value().object(), kNotEqual, fail);
 }
 
 void CheckValueEqualsInt32::SetValueLocationConstraints() {
-  UseRegister(target_input());
+  UseRegister(input(kTargetIndex));
 }
 void CheckValueEqualsInt32::GenerateCode(MaglevAssembler* masm,
                                          const ProcessingState& state) {
-  Register target = ToRegister(target_input());
+  Register target = ToRegister(input(kTargetIndex));
   Label* fail = __ GetDeoptLabel(this, deoptimize_reason());
   __ CompareInt32AndJumpIf(target, value(), kNotEqual, fail);
 }
 
 void CheckValueEqualsString::SetValueLocationConstraints() {
   using D = CallInterfaceDescriptorFor<Builtin::kStringEqual>::type;
-  UseFixed(target_input(), D::GetRegisterParameter(D::kLeft));
+  UseFixed(input(kTargetIndex), D::GetRegisterParameter(D::kLeft));
   RequireSpecificTemporary(D::GetRegisterParameter(D::kLength));
 }
 void CheckValueEqualsString::GenerateCode(MaglevAssembler* masm,
@@ -3753,7 +3755,7 @@ void CheckValueEqualsString::GenerateCode(MaglevAssembler* masm,
   using D = CallInterfaceDescriptorFor<Builtin::kStringEqual>::type;
 
   ZoneLabelRef end(masm);
-  DCHECK_EQ(D::GetRegisterParameter(D::kLeft), ToRegister(target_input()));
+  DCHECK_EQ(D::GetRegisterParameter(D::kLeft), ToRegister(input(kTargetIndex)));
   Register target = D::GetRegisterParameter(D::kLeft);
   // Maybe the string is internalized already, do a fast reference check first.
   __ CompareTaggedAndJumpIf(target, value().object(), kEqual, *end,
@@ -3775,9 +3777,9 @@ void CheckValueEqualsString::GenerateCode(MaglevAssembler* masm,
             {
               SaveRegisterStateForCall save_register_state(masm, snapshot);
               __ CallBuiltin<Builtin::kStringEqual>(
-                  node->target_input(),    // left
-                  node->value().object(),  // right
-                  string_length            // length
+                  node->input(kTargetIndex),  // left
+                  node->value().object(),     // right
+                  string_length               // length
               );
               save_register_state.DefineSafepoint();
               // Compare before restoring registers, so that the deopt below has
@@ -3795,39 +3797,35 @@ void CheckValueEqualsString::GenerateCode(MaglevAssembler* masm,
 }
 
 void CheckDynamicValue::SetValueLocationConstraints() {
-  UseRegister(first_input());
-  UseRegister(second_input());
+  UseRegister(input(kFirstIndex));
+  UseRegister(input(kSecondIndex));
 }
 void CheckDynamicValue::GenerateCode(MaglevAssembler* masm,
                                      const ProcessingState& state) {
-  Register first = ToRegister(first_input());
-  Register second = ToRegister(second_input());
+  Register first = ToRegister(input(kFirstIndex));
+  Register second = ToRegister(input(kSecondIndex));
   Label* fail = __ GetDeoptLabel(this, deoptimize_reason());
   __ CompareTaggedAndJumpIf(first, second, kNotEqual, fail);
 }
 
-void CheckSmi::SetValueLocationConstraints() { UseRegister(receiver_input()); }
+void CheckSmi::SetValueLocationConstraints() { UseRegister(input()); }
 void CheckSmi::GenerateCode(MaglevAssembler* masm,
                             const ProcessingState& state) {
-  Register object = ToRegister(receiver_input());
+  Register object = ToRegister(input());
   __ EmitEagerDeoptIfNotSmi(this, object, DeoptimizeReason::kNotASmi);
 }
 
-void CheckHeapObject::SetValueLocationConstraints() {
-  UseRegister(receiver_input());
-}
+void CheckHeapObject::SetValueLocationConstraints() { UseRegister(input()); }
 void CheckHeapObject::GenerateCode(MaglevAssembler* masm,
                                    const ProcessingState& state) {
-  Register object = ToRegister(receiver_input());
+  Register object = ToRegister(input());
   __ EmitEagerDeoptIfSmi(this, object, DeoptimizeReason::kSmi);
 }
 
-void CheckSymbol::SetValueLocationConstraints() {
-  UseRegister(receiver_input());
-}
+void CheckSymbol::SetValueLocationConstraints() { UseRegister(input()); }
 void CheckSymbol::GenerateCode(MaglevAssembler* masm,
                                const ProcessingState& state) {
-  Register object = ToRegister(receiver_input());
+  Register object = ToRegister(input());
   if (check_type() == CheckType::kOmitHeapObjectCheck) {
     __ AssertNotSmi(object);
   } else {
@@ -3837,12 +3835,10 @@ void CheckSymbol::GenerateCode(MaglevAssembler* masm,
                          __ GetDeoptLabel(this, DeoptimizeReason::kNotASymbol));
 }
 
-void CheckInstanceType::SetValueLocationConstraints() {
-  UseRegister(receiver_input());
-}
+void CheckInstanceType::SetValueLocationConstraints() { UseRegister(input()); }
 void CheckInstanceType::GenerateCode(MaglevAssembler* masm,
                                      const ProcessingState& state) {
-  Register object = ToRegister(receiver_input());
+  Register object = ToRegister(input());
   if (check_type() == CheckType::kOmitHeapObjectCheck) {
     __ AssertNotSmi(object);
   } else {
@@ -3860,13 +3856,13 @@ void CheckInstanceType::GenerateCode(MaglevAssembler* masm,
 }
 
 void CheckCacheIndicesNotCleared::SetValueLocationConstraints() {
-  UseRegister(indices_input());
-  UseRegister(length_input());
+  UseRegister(input(kEnumIndices));
+  UseRegister(input(kCacheLength));
 }
 void CheckCacheIndicesNotCleared::GenerateCode(MaglevAssembler* masm,
                                                const ProcessingState& state) {
-  Register indices = ToRegister(indices_input());
-  Register length = ToRegister(length_input());
+  Register indices = ToRegister(input(kEnumIndices));
+  Register length = ToRegister(input(kCacheLength));
   __ AssertNotSmi(indices);
 
   if (v8_flags.debug_code) {
@@ -3884,24 +3880,25 @@ void CheckCacheIndicesNotCleared::GenerateCode(MaglevAssembler* masm,
 }
 
 void CheckTypedArrayBounds::SetValueLocationConstraints() {
-  UseRegister(index_input());
-  if (length_input().node()->Is<IntPtrConstant>()) {
-    UseAny(length_input());
+  UseRegister(input(kIndexIndex));
+  if (input_node(kLengthIndex)->Is<IntPtrConstant>()) {
+    UseAny(input(kLengthIndex));
     set_temporaries_needed(1);
   } else {
-    UseRegister(length_input());
+    UseRegister(input(kLengthIndex));
   }
 }
 void CheckTypedArrayBounds::GenerateCode(MaglevAssembler* masm,
                                          const ProcessingState& state) {
   MaglevAssembler::TemporaryRegisterScope temps(masm);
-  Register index = ToRegister(index_input());
+  Register index = ToRegister(input(kIndexIndex));
   Register length = Register::no_reg();
-  if (auto length_constant = length_input().node()->TryCast<IntPtrConstant>()) {
+  if (auto length_constant =
+          input_node(kLengthIndex)->TryCast<IntPtrConstant>()) {
     length = temps.Acquire();
     __ Move(length, length_constant->value());
   } else {
-    length = ToRegister(length_input());
+    length = ToRegister(input(kLengthIndex));
   }
   // This also handles negative indices.
   __ SignExtend32To64Bits(index, index);
@@ -3911,13 +3908,14 @@ void CheckTypedArrayBounds::GenerateCode(MaglevAssembler* masm,
 }
 
 void CheckInt32Condition::SetValueLocationConstraints() {
-  UseRegister(left_input());
-  UseRegister(right_input());
+  UseRegister(input(kLeftIndex));
+  UseRegister(input(kRightIndex));
 }
 void CheckInt32Condition::GenerateCode(MaglevAssembler* masm,
                                        const ProcessingState& state) {
   Label* fail = __ GetDeoptLabel(this, deoptimize_reason());
-  __ CompareInt32AndJumpIf(ToRegister(left_input()), ToRegister(right_input()),
+  __ CompareInt32AndJumpIf(ToRegister(input(kLeftIndex)),
+                           ToRegister(input(kRightIndex)),
                            NegateCondition(ToCondition(condition())), fail);
 }
 
@@ -3926,8 +3924,8 @@ int StoreContextSlotWithWriteBarrier::MaxCallStackArgs() const {
 }
 
 void StoreContextSlotWithWriteBarrier::SetValueLocationConstraints() {
-  UseFixed(context_input(), WriteBarrierDescriptor::ObjectRegister());
-  UseRegister(new_value_input());
+  UseFixed(input(kContextIndex), WriteBarrierDescriptor::ObjectRegister());
+  UseRegister(input(kNewValueIndex));
   set_temporaries_needed(2);
   set_double_temporaries_needed(1);
 }
@@ -3941,7 +3939,7 @@ void StoreContextSlotWithWriteBarrier::GenerateCode(
   // TODO(leszeks): Consider making this an arbitrary register and push/popping
   // in the deferred path.
   Register context = WriteBarrierDescriptor::ObjectRegister();
-  Register new_value = ToRegister(new_value_input());
+  Register new_value = ToRegister(input(kNewValueIndex));
   MaglevAssembler::TemporaryRegisterScope temps(masm);
   Register scratch = temps.Acquire();
   Register old_value = temps.Acquire();
@@ -3984,19 +3982,17 @@ void StoreContextSlotWithWriteBarrier::GenerateCode(
   __ bind(*do_normal_store);
   __ StoreTaggedFieldWithWriteBarrier(
       context, offset(), new_value, register_snapshot(),
-      new_value_input().node()->decompresses_tagged_result()
+      input_node(kNewValueIndex)->decompresses_tagged_result()
           ? MaglevAssembler::kValueIsDecompressed
           : MaglevAssembler::kValueIsCompressed,
       MaglevAssembler::kValueCanBeSmi);
   __ bind(*done);
 }
 
-void CheckString::SetValueLocationConstraints() {
-  UseRegister(receiver_input());
-}
+void CheckString::SetValueLocationConstraints() { UseRegister(input()); }
 void CheckString::GenerateCode(MaglevAssembler* masm,
                                const ProcessingState& state) {
-  Register object = ToRegister(receiver_input());
+  Register object = ToRegister(input());
   if (check_type() == CheckType::kOmitHeapObjectCheck) {
     __ AssertNotSmi(object);
   } else {
@@ -4007,11 +4003,11 @@ void CheckString::GenerateCode(MaglevAssembler* masm,
 }
 
 void CheckSeqOneByteString::SetValueLocationConstraints() {
-  UseRegister(receiver_input());
+  UseRegister(input());
 }
 void CheckSeqOneByteString::GenerateCode(MaglevAssembler* masm,
                                          const ProcessingState& state) {
-  Register object = ToRegister(receiver_input());
+  Register object = ToRegister(input());
   if (check_type() == CheckType::kOmitHeapObjectCheck) {
     __ AssertNotSmi(object);
   } else {
@@ -4023,13 +4019,13 @@ void CheckSeqOneByteString::GenerateCode(MaglevAssembler* masm,
 }
 
 void CheckStringOrStringWrapper::SetValueLocationConstraints() {
-  UseRegister(receiver_input());
+  UseRegister(input());
   set_temporaries_needed(1);
 }
 
 void CheckStringOrStringWrapper::GenerateCode(MaglevAssembler* masm,
                                               const ProcessingState& state) {
-  Register object = ToRegister(receiver_input());
+  Register object = ToRegister(input());
 
   if (check_type() == CheckType::kOmitHeapObjectCheck) {
     __ AssertNotSmi(object);
@@ -4062,11 +4058,11 @@ void CheckStringOrStringWrapper::GenerateCode(MaglevAssembler* masm,
 }
 
 void CheckStringOrOddball::SetValueLocationConstraints() {
-  UseRegister(receiver_input());
+  UseRegister(input());
 }
 void CheckStringOrOddball::GenerateCode(MaglevAssembler* masm,
                                         const ProcessingState& state) {
-  Register object = ToRegister(receiver_input());
+  Register object = ToRegister(input());
   if (check_type() == CheckType::kOmitHeapObjectCheck) {
     __ AssertNotSmi(object);
   } else {
@@ -4083,13 +4079,13 @@ void CheckStringOrOddball::GenerateCode(MaglevAssembler* masm,
 }
 
 void CheckDetectableCallable::SetValueLocationConstraints() {
-  UseRegister(receiver_input());
+  UseRegister(input());
   set_temporaries_needed(1);
 }
 
 void CheckDetectableCallable::GenerateCode(MaglevAssembler* masm,
                                            const ProcessingState& state) {
-  Register object = ToRegister(receiver_input());
+  Register object = ToRegister(input());
   MaglevAssembler::TemporaryRegisterScope temps(masm);
   Register scratch = temps.Acquire();
   auto deopt = __ GetDeoptLabel(this, DeoptimizeReason::kNotDetectableReceiver);
@@ -4099,12 +4095,12 @@ void CheckDetectableCallable::GenerateCode(MaglevAssembler* masm,
 }
 
 void CheckJSReceiverOrNullOrUndefined::SetValueLocationConstraints() {
-  UseRegister(object_input());
+  UseRegister(input(kObjectIndex));
   set_temporaries_needed(1);
 }
 void CheckJSReceiverOrNullOrUndefined::GenerateCode(
     MaglevAssembler* masm, const ProcessingState& state) {
-  Register object = ToRegister(object_input());
+  Register object = ToRegister(input(kObjectIndex));
 
   MaglevAssembler::TemporaryRegisterScope temps(masm);
   Register scratch = temps.Acquire();
@@ -4130,37 +4126,38 @@ void CheckJSReceiverOrNullOrUndefined::GenerateCode(
 }
 
 void CheckNotHole::SetValueLocationConstraints() {
-  UseRegister(object_input());
+  UseRegister(input(kObjectIndex));
 }
 void CheckNotHole::GenerateCode(MaglevAssembler* masm,
                                 const ProcessingState& state) {
-  __ CompareRootAndEmitEagerDeoptIf(ToRegister(object_input()),
+  __ CompareRootAndEmitEagerDeoptIf(ToRegister(input(kObjectIndex)),
                                     RootIndex::kTheHoleValue, kEqual,
                                     DeoptimizeReason::kHole, this);
 }
 
 void CheckHoleyFloat64NotHole::SetValueLocationConstraints() {
-  UseRegister(float64_input());
+  UseRegister(input());
   set_temporaries_needed(1);
 }
 void CheckHoleyFloat64NotHole::GenerateCode(MaglevAssembler* masm,
                                             const ProcessingState& state) {
   MaglevAssembler::TemporaryRegisterScope temps(masm);
   Register scratch = temps.AcquireScratch();
-  __ JumpIfHoleNan(ToDoubleRegister(float64_input()), scratch,
+  __ JumpIfHoleNan(ToDoubleRegister(input()), scratch,
                    __ GetDeoptLabel(this, DeoptimizeReason::kHole),
                    Label::kFar);
 }
 
 void ConvertHoleToUndefined::SetValueLocationConstraints() {
-  UseRegister(object_input());
+  UseRegister(input(kObjectIndex));
   DefineSameAsFirst(this);
 }
 void ConvertHoleToUndefined::GenerateCode(MaglevAssembler* masm,
                                           const ProcessingState& state) {
   Label done;
-  DCHECK_EQ(ToRegister(object_input()), ToRegister(result()));
-  __ JumpIfNotRoot(ToRegister(object_input()), RootIndex::kTheHoleValue, &done);
+  DCHECK_EQ(ToRegister(input(kObjectIndex)), ToRegister(result()));
+  __ JumpIfNotRoot(ToRegister(input(kObjectIndex)), RootIndex::kTheHoleValue,
+                   &done);
   __ LoadRoot(ToRegister(result()), RootIndex::kUndefinedValue);
   __ bind(&done);
 }
@@ -4172,13 +4169,13 @@ int ConvertReceiver::MaxCallStackArgs() const {
 void ConvertReceiver::SetValueLocationConstraints() {
   using D = CallInterfaceDescriptorFor<Builtin::kToObject>::type;
   static_assert(D::GetRegisterParameter(D::kInput) == kReturnRegister0);
-  UseFixed(receiver_input(), D::GetRegisterParameter(D::kInput));
+  UseFixed(input(), D::GetRegisterParameter(D::kInput));
   DefineAsFixed(this, kReturnRegister0);
 }
 void ConvertReceiver::GenerateCode(MaglevAssembler* masm,
                                    const ProcessingState& state) {
   Label convert_to_object, done;
-  Register receiver = ToRegister(receiver_input());
+  Register receiver = ToRegister(input());
   __ JumpIfSmi(
       receiver, &convert_to_object,
       v8_flags.debug_code ? Label::Distance::kFar : Label::Distance::kNear);
@@ -4204,19 +4201,18 @@ void ConvertReceiver::GenerateCode(MaglevAssembler* masm,
   }
 
   __ bind(&convert_to_object);
-  __ CallBuiltin<Builtin::kToObject>(native_context_.object(),
-                                     receiver_input());
+  __ CallBuiltin<Builtin::kToObject>(native_context_.object(), input());
   __ bind(&done);
 }
 
 int CheckDerivedConstructResult::MaxCallStackArgs() const { return 0; }
 void CheckDerivedConstructResult::SetValueLocationConstraints() {
-  UseRegister(construct_result_input());
+  UseRegister(input(kContructResultIndex));
   DefineSameAsFirst(this);
 }
 void CheckDerivedConstructResult::GenerateCode(MaglevAssembler* masm,
                                                const ProcessingState& state) {
-  Register construct_result = ToRegister(construct_result_input());
+  Register construct_result = ToRegister(input(kContructResultIndex));
 
   DCHECK_EQ(construct_result, ToRegister(result()));
 
@@ -4251,13 +4247,13 @@ void CheckDerivedConstructResult::GenerateCode(MaglevAssembler* masm,
 
 int CheckConstructResult::MaxCallStackArgs() const { return 0; }
 void CheckConstructResult::SetValueLocationConstraints() {
-  UseRegister(construct_result_input());
-  UseRegister(implicit_receiver_input());
+  UseRegister(input(kContructResultIndex));
+  UseRegister(input(kImplicitReceiverIndex));
   DefineSameAsFirst(this);
 }
 void CheckConstructResult::GenerateCode(MaglevAssembler* masm,
                                         const ProcessingState& state) {
-  Register construct_result = ToRegister(construct_result_input());
+  Register construct_result = ToRegister(input(kContructResultIndex));
   Register result_reg = ToRegister(result());
 
   DCHECK_EQ(construct_result, result_reg);
@@ -4280,7 +4276,7 @@ void CheckConstructResult::GenerateCode(MaglevAssembler* masm,
   // Throw away the result of the constructor invocation and use the
   // implicit receiver as the result.
   __ bind(&use_receiver);
-  Register implicit_receiver = ToRegister(implicit_receiver_input());
+  Register implicit_receiver = ToRegister(input(kImplicitReceiverIndex));
   __ Move(result_reg, implicit_receiver);
 
   __ bind(&done);
@@ -4380,7 +4376,7 @@ int CreateClosure::MaxCallStackArgs() const {
   return 2;
 }
 void CreateClosure::SetValueLocationConstraints() {
-  UseFixed(context(), kContextRegister);
+  UseFixed(input(kContextIndex), kContextRegister);
   DefineAsFixed(this, kReturnRegister0);
 }
 void CreateClosure::GenerateCode(MaglevAssembler* masm,
@@ -4398,13 +4394,13 @@ int FastCreateClosure::MaxCallStackArgs() const {
 void FastCreateClosure::SetValueLocationConstraints() {
   using D = CallInterfaceDescriptorFor<Builtin::kFastNewClosure>::type;
   static_assert(D::HasContextParameter());
-  UseFixed(context(), D::ContextRegister());
+  UseFixed(input(kContextIndex), D::ContextRegister());
   DefineAsFixed(this, kReturnRegister0);
 }
 void FastCreateClosure::GenerateCode(MaglevAssembler* masm,
                                      const ProcessingState& state) {
   __ CallBuiltin<Builtin::kFastNewClosure>(
-      context(),                        // context
+      input(kContextIndex),             // context
       shared_function_info().object(),  // shared function info
       feedback_cell().object()          // feedback cell
   );
@@ -4430,13 +4426,13 @@ void CreateFunctionContext::SetValueLocationConstraints() {
     using D = CallInterfaceDescriptorFor<
         Builtin::kFastNewFunctionContextFunction>::type;
     static_assert(D::HasContextParameter());
-    UseFixed(context(), D::ContextRegister());
+    UseFixed(input(kContextIndex), D::ContextRegister());
   } else {
     DCHECK_EQ(scope_type(), ScopeType::EVAL_SCOPE);
     using D =
         CallInterfaceDescriptorFor<Builtin::kFastNewFunctionContextEval>::type;
     static_assert(D::HasContextParameter());
-    UseFixed(context(), D::ContextRegister());
+    UseFixed(input(kContextIndex), D::ContextRegister());
   }
   DefineAsFixed(this, kReturnRegister0);
 }
@@ -4444,13 +4440,13 @@ void CreateFunctionContext::GenerateCode(MaglevAssembler* masm,
                                          const ProcessingState& state) {
   if (scope_type() == FUNCTION_SCOPE) {
     __ CallBuiltin<Builtin::kFastNewFunctionContextFunction>(
-        context(),              // context
+        input(kContextIndex),   // context
         scope_info().object(),  // scope info
         slot_count()            // slots
     );
   } else {
     __ CallBuiltin<Builtin::kFastNewFunctionContextEval>(
-        context(),              // context
+        input(kContextIndex),   // context
         scope_info().object(),  // scope info
         slot_count()            // slots
     );
@@ -4483,7 +4479,7 @@ int GetTemplateObject::MaxCallStackArgs() const {
 }
 void GetTemplateObject::SetValueLocationConstraints() {
   using D = GetTemplateObjectDescriptor;
-  UseFixed(description(), D::GetRegisterParameter(D::kDescription));
+  UseFixed(input(kDescriptionIndex), D::GetRegisterParameter(D::kDescription));
   DefineAsFixed(this, kReturnRegister0);
 }
 void GetTemplateObject::GenerateCode(MaglevAssembler* masm,
@@ -4491,7 +4487,7 @@ void GetTemplateObject::GenerateCode(MaglevAssembler* masm,
   __ CallBuiltin<Builtin::kGetTemplateObject>(
       masm->native_context().object(),  // context
       shared_function_info_.object(),   // shared function info
-      description(),                    // description
+      input(kDescriptionIndex),         // description
       feedback().index(),               // feedback slot
       feedback().vector                 // feedback vector
   );
@@ -4503,14 +4499,14 @@ int HasInPrototypeChain::MaxCallStackArgs() const {
   return 2;
 }
 void HasInPrototypeChain::SetValueLocationConstraints() {
-  UseRegister(object());
+  UseRegister(input());
   DefineAsRegister(this);
   set_temporaries_needed(2);
 }
 void HasInPrototypeChain::GenerateCode(MaglevAssembler* masm,
                                        const ProcessingState& state) {
   MaglevAssembler::TemporaryRegisterScope temps(masm);
-  Register object_reg = ToRegister(object());
+  Register object_reg = ToRegister(input());
   Register result_reg = ToRegister(result());
 
   Label return_false, return_true;
@@ -4608,7 +4604,7 @@ void Abort::GenerateCode(MaglevAssembler* masm, const ProcessingState& state) {
 }
 
 void LogicalNot::SetValueLocationConstraints() {
-  UseAny(value());
+  UseAny(input());
   DefineAsRegister(this);
 }
 void LogicalNot::GenerateCode(MaglevAssembler* masm,
@@ -4616,14 +4612,14 @@ void LogicalNot::GenerateCode(MaglevAssembler* masm,
   if (v8_flags.debug_code) {
     // LogicalNot expects either TrueValue or FalseValue.
     Label next;
-    __ JumpIf(__ IsRootConstant(value(), RootIndex::kFalseValue), &next);
-    __ JumpIf(__ IsRootConstant(value(), RootIndex::kTrueValue), &next);
+    __ JumpIf(__ IsRootConstant(input(), RootIndex::kFalseValue), &next);
+    __ JumpIf(__ IsRootConstant(input(), RootIndex::kTrueValue), &next);
     __ Abort(AbortReason::kUnexpectedValue);
     __ bind(&next);
   }
 
   Label return_false, done;
-  __ JumpIf(__ IsRootConstant(value(), RootIndex::kTrueValue), &return_false);
+  __ JumpIf(__ IsRootConstant(input(), RootIndex::kTrueValue), &return_false);
   __ LoadRoot(ToRegister(result()), RootIndex::kTrueValue);
   __ Jump(&done);
 
@@ -4638,15 +4634,15 @@ int LoadNamedGeneric::MaxCallStackArgs() const {
 }
 void LoadNamedGeneric::SetValueLocationConstraints() {
   using D = LoadWithVectorDescriptor;
-  UseFixed(context(), kContextRegister);
-  UseFixed(object_input(), D::GetRegisterParameter(D::kReceiver));
+  UseFixed(input(kContextIndex), kContextRegister);
+  UseFixed(input(kObjectIndex), D::GetRegisterParameter(D::kReceiver));
   DefineAsFixed(this, kReturnRegister0);
 }
 void LoadNamedGeneric::GenerateCode(MaglevAssembler* masm,
                                     const ProcessingState& state) {
   __ CallBuiltin<Builtin::kLoadIC>(
-      context(),                                    // context
-      object_input(),                               // receiver
+      input(kContextIndex),                         // context
+      input(kObjectIndex),                          // receiver
       name().object(),                              // name
       TaggedIndex::FromIntptr(feedback().index()),  // feedback slot
       feedback().vector                             // feedback vector
@@ -4659,18 +4655,18 @@ int LoadNamedFromSuperGeneric::MaxCallStackArgs() const {
 }
 void LoadNamedFromSuperGeneric::SetValueLocationConstraints() {
   using D = LoadWithReceiverAndVectorDescriptor;
-  UseFixed(context(), kContextRegister);
-  UseFixed(receiver(), D::GetRegisterParameter(D::kReceiver));
-  UseFixed(lookup_start_object(),
+  UseFixed(input(kContextIndex), kContextRegister);
+  UseFixed(input(kReceiverIndex), D::GetRegisterParameter(D::kReceiver));
+  UseFixed(input(kLookupStartObjectIndex),
            D::GetRegisterParameter(D::kLookupStartObject));
   DefineAsFixed(this, kReturnRegister0);
 }
 void LoadNamedFromSuperGeneric::GenerateCode(MaglevAssembler* masm,
                                              const ProcessingState& state) {
   __ CallBuiltin<Builtin::kLoadSuperIC>(
-      context(),                                    // context
-      receiver(),                                   // receiver
-      lookup_start_object(),                        // lookup start object
+      input(kContextIndex),                         // context
+      input(kReceiverIndex),                        // receiver
+      input(kLookupStartObjectIndex),               // lookup start object
       name().object(),                              // name
       TaggedIndex::FromIntptr(feedback().index()),  // feedback slot
       feedback().vector                             // feedback vector
@@ -4684,18 +4680,18 @@ int SetNamedGeneric::MaxCallStackArgs() const {
 }
 void SetNamedGeneric::SetValueLocationConstraints() {
   using D = CallInterfaceDescriptorFor<Builtin::kStoreIC>::type;
-  UseFixed(context(), kContextRegister);
-  UseFixed(object_input(), D::GetRegisterParameter(D::kReceiver));
-  UseFixed(value_input(), D::GetRegisterParameter(D::kValue));
+  UseFixed(input(kContextIndex), kContextRegister);
+  UseFixed(input(kObjectIndex), D::GetRegisterParameter(D::kReceiver));
+  UseFixed(input(kValueIndex), D::GetRegisterParameter(D::kValue));
   DefineAsFixed(this, kReturnRegister0);
 }
 void SetNamedGeneric::GenerateCode(MaglevAssembler* masm,
                                    const ProcessingState& state) {
   __ CallBuiltin<Builtin::kStoreIC>(
-      context(),                                    // context
-      object_input(),                               // receiver
+      input(kContextIndex),                         // context
+      input(kObjectIndex),                          // receiver
       name().object(),                              // name
-      value_input(),                                // value
+      input(kValueIndex),                           // value
       TaggedIndex::FromIntptr(feedback().index()),  // feedback slot
       feedback().vector                             // feedback vector
   );
@@ -4708,18 +4704,18 @@ int DefineNamedOwnGeneric::MaxCallStackArgs() const {
 }
 void DefineNamedOwnGeneric::SetValueLocationConstraints() {
   using D = CallInterfaceDescriptorFor<Builtin::kDefineNamedOwnIC>::type;
-  UseFixed(context(), kContextRegister);
-  UseFixed(object_input(), D::GetRegisterParameter(D::kReceiver));
-  UseFixed(value_input(), D::GetRegisterParameter(D::kValue));
+  UseFixed(input(kContextIndex), kContextRegister);
+  UseFixed(input(kObjectIndex), D::GetRegisterParameter(D::kReceiver));
+  UseFixed(input(kValueIndex), D::GetRegisterParameter(D::kValue));
   DefineAsFixed(this, kReturnRegister0);
 }
 void DefineNamedOwnGeneric::GenerateCode(MaglevAssembler* masm,
                                          const ProcessingState& state) {
   __ CallBuiltin<Builtin::kDefineNamedOwnIC>(
-      context(),                                    // context
-      object_input(),                               // receiver
+      input(kContextIndex),                         // context
+      input(kObjectIndex),                          // receiver
       name().object(),                              // name
-      value_input(),                                // value
+      input(kValueIndex),                           // value
       TaggedIndex::FromIntptr(feedback().index()),  // feedback slot
       feedback().vector                             // feedback vector
   );
@@ -4727,17 +4723,17 @@ void DefineNamedOwnGeneric::GenerateCode(MaglevAssembler* masm,
 }
 
 void UpdateJSArrayLength::SetValueLocationConstraints() {
-  UseRegister(length_input());
-  UseRegister(object_input());
-  UseAndClobberRegister(index_input());
+  UseRegister(input(kLengthIndex));
+  UseRegister(input(kObjectIndex));
+  UseAndClobberRegister(input(kIndexIndex));
   DefineSameAsFirst(this);
 }
 
 void UpdateJSArrayLength::GenerateCode(MaglevAssembler* masm,
                                        const ProcessingState& state) {
-  Register length = ToRegister(length_input());
-  Register object = ToRegister(object_input());
-  Register index = ToRegister(index_input());
+  Register length = ToRegister(input(kLengthIndex));
+  Register object = ToRegister(input(kObjectIndex));
+  Register index = ToRegister(input(kIndexIndex));
   DCHECK_EQ(length, ToRegister(result()));
 
   Label done, tag_length;
@@ -4760,15 +4756,15 @@ void UpdateJSArrayLength::GenerateCode(MaglevAssembler* masm,
 }
 
 void EnsureWritableFastElements::SetValueLocationConstraints() {
-  UseRegister(elements_input());
-  UseRegister(object_input());
+  UseRegister(input(kElementsIndex));
+  UseRegister(input(kObjectIndex));
   set_temporaries_needed(1);
   DefineSameAsFirst(this);
 }
 void EnsureWritableFastElements::GenerateCode(MaglevAssembler* masm,
                                               const ProcessingState& state) {
-  Register object = ToRegister(object_input());
-  Register elements = ToRegister(elements_input());
+  Register object = ToRegister(input(kObjectIndex));
+  Register elements = ToRegister(input(kElementsIndex));
   DCHECK_EQ(elements, ToRegister(result()));
   MaglevAssembler::TemporaryRegisterScope temps(masm);
   Register scratch = temps.Acquire();
@@ -4776,10 +4772,10 @@ void EnsureWritableFastElements::GenerateCode(MaglevAssembler* masm,
 }
 
 void MaybeGrowFastElements::SetValueLocationConstraints() {
-  UseRegister(elements_input());
-  UseRegister(object_input());
-  UseRegister(index_input());
-  UseRegister(elements_length_input());
+  UseRegister(input(kElementsIndex));
+  UseRegister(input(kObjectIndex));
+  UseRegister(input(kIndexIndex));
+  UseRegister(input(kElementsLengthIndex));
   if (IsSmiOrObjectElementsKind(elements_kind())) {
     set_temporaries_needed(1);
   }
@@ -4787,10 +4783,10 @@ void MaybeGrowFastElements::SetValueLocationConstraints() {
 }
 void MaybeGrowFastElements::GenerateCode(MaglevAssembler* masm,
                                          const ProcessingState& state) {
-  Register elements = ToRegister(elements_input());
-  Register object = ToRegister(object_input());
-  Register index = ToRegister(index_input());
-  Register elements_length = ToRegister(elements_length_input());
+  Register elements = ToRegister(input(kElementsIndex));
+  Register object = ToRegister(input(kObjectIndex));
+  Register index = ToRegister(input(kIndexIndex));
+  Register elements_length = ToRegister(input(kElementsLengthIndex));
   DCHECK_EQ(elements, ToRegister(result()));
 
   ZoneLabelRef done(masm);
@@ -4834,16 +4830,16 @@ void MaybeGrowFastElements::GenerateCode(MaglevAssembler* masm,
 }
 
 void ExtendPropertiesBackingStore::SetValueLocationConstraints() {
-  UseRegister(property_array_input());
-  UseRegister(object_input());
+  UseRegister(input(kPropertyArrayIndex));
+  UseRegister(input(kObjectIndex));
   DefineAsRegister(this);
   set_temporaries_needed(2);
 }
 
 void ExtendPropertiesBackingStore::GenerateCode(MaglevAssembler* masm,
                                                 const ProcessingState& state) {
-  Register object = ToRegister(object_input());
-  Register old_property_array = ToRegister(property_array_input());
+  Register object = ToRegister(input(kObjectIndex));
+  Register old_property_array = ToRegister(input(kPropertyArrayIndex));
   Register result_reg = ToRegister(result());
   MaglevAssembler::TemporaryRegisterScope temps(masm);
   Register new_property_array =
@@ -4952,19 +4948,19 @@ int SetKeyedGeneric::MaxCallStackArgs() const {
 }
 void SetKeyedGeneric::SetValueLocationConstraints() {
   using D = CallInterfaceDescriptorFor<Builtin::kKeyedStoreIC>::type;
-  UseFixed(context(), kContextRegister);
-  UseFixed(object_input(), D::GetRegisterParameter(D::kReceiver));
-  UseFixed(key_input(), D::GetRegisterParameter(D::kName));
-  UseFixed(value_input(), D::GetRegisterParameter(D::kValue));
+  UseFixed(input(kContextIndex), kContextRegister);
+  UseFixed(input(kObjectIndex), D::GetRegisterParameter(D::kReceiver));
+  UseFixed(input(kKeyIndex), D::GetRegisterParameter(D::kName));
+  UseFixed(input(kValueIndex), D::GetRegisterParameter(D::kValue));
   DefineAsFixed(this, kReturnRegister0);
 }
 void SetKeyedGeneric::GenerateCode(MaglevAssembler* masm,
                                    const ProcessingState& state) {
   __ CallBuiltin<Builtin::kKeyedStoreIC>(
-      context(),                                    // context
-      object_input(),                               // receiver
-      key_input(),                                  // name
-      value_input(),                                // value
+      input(kContextIndex),                         // context
+      input(kObjectIndex),                          // receiver
+      input(kKeyIndex),                             // name
+      input(kValueIndex),                           // value
       TaggedIndex::FromIntptr(feedback().index()),  // feedback slot
       feedback().vector                             // feedback vector
   );
@@ -4977,21 +4973,21 @@ int DefineKeyedOwnGeneric::MaxCallStackArgs() const {
 }
 void DefineKeyedOwnGeneric::SetValueLocationConstraints() {
   using D = CallInterfaceDescriptorFor<Builtin::kDefineKeyedOwnIC>::type;
-  UseFixed(context(), kContextRegister);
-  UseFixed(object_input(), D::GetRegisterParameter(D::kReceiver));
-  UseFixed(key_input(), D::GetRegisterParameter(D::kName));
-  UseFixed(value_input(), D::GetRegisterParameter(D::kValue));
-  UseFixed(flags_input(), D::GetRegisterParameter(D::kFlags));
+  UseFixed(input(kContextIndex), kContextRegister);
+  UseFixed(input(kObjectIndex), D::GetRegisterParameter(D::kReceiver));
+  UseFixed(input(kKeyIndex), D::GetRegisterParameter(D::kName));
+  UseFixed(input(kValueIndex), D::GetRegisterParameter(D::kValue));
+  UseFixed(input(kFlagsIndex), D::GetRegisterParameter(D::kFlags));
   DefineAsFixed(this, kReturnRegister0);
 }
 void DefineKeyedOwnGeneric::GenerateCode(MaglevAssembler* masm,
                                          const ProcessingState& state) {
   __ CallBuiltin<Builtin::kDefineKeyedOwnIC>(
-      context(),                                    // context
-      object_input(),                               // receiver
-      key_input(),                                  // name
-      value_input(),                                // value
-      flags_input(),                                // flags
+      input(kContextIndex),                         // context
+      input(kObjectIndex),                          // receiver
+      input(kKeyIndex),                             // name
+      input(kValueIndex),                           // value
+      input(kFlagsIndex),                           // flags
       TaggedIndex::FromIntptr(feedback().index()),  // feedback slot
       feedback().vector                             // feedback vector
   );
@@ -5004,19 +5000,19 @@ int StoreInArrayLiteralGeneric::MaxCallStackArgs() const {
 }
 void StoreInArrayLiteralGeneric::SetValueLocationConstraints() {
   using D = CallInterfaceDescriptorFor<Builtin::kStoreInArrayLiteralIC>::type;
-  UseFixed(context(), kContextRegister);
-  UseFixed(object_input(), D::GetRegisterParameter(D::kReceiver));
-  UseFixed(name_input(), D::GetRegisterParameter(D::kName));
-  UseFixed(value_input(), D::GetRegisterParameter(D::kValue));
+  UseFixed(input(kContextIndex), kContextRegister);
+  UseFixed(input(kObjectIndex), D::GetRegisterParameter(D::kReceiver));
+  UseFixed(input(kNameIndex), D::GetRegisterParameter(D::kName));
+  UseFixed(input(kValueIndex), D::GetRegisterParameter(D::kValue));
   DefineAsFixed(this, kReturnRegister0);
 }
 void StoreInArrayLiteralGeneric::GenerateCode(MaglevAssembler* masm,
                                               const ProcessingState& state) {
   __ CallBuiltin<Builtin::kStoreInArrayLiteralIC>(
-      context(),                                    // context
-      object_input(),                               // receiver
-      name_input(),                                 // name
-      value_input(),                                // value
+      input(kContextIndex),                         // context
+      input(kObjectIndex),                          // receiver
+      input(kNameIndex),                            // name
+      input(kValueIndex),                           // value
       TaggedIndex::FromIntptr(feedback().index()),  // feedback slot
       feedback().vector                             // feedback vector
   );
@@ -5024,8 +5020,8 @@ void StoreInArrayLiteralGeneric::GenerateCode(MaglevAssembler* masm,
 }
 
 void GeneratorRestoreRegister::SetValueLocationConstraints() {
-  UseRegister(array_input());
-  UseRegister(stale_input());
+  UseRegister(input(kArrayIndex));
+  UseRegister(input(kStaleIndex));
   DefineAsRegister(this);
   set_temporaries_needed(1);
 }
@@ -5033,8 +5029,8 @@ void GeneratorRestoreRegister::GenerateCode(MaglevAssembler* masm,
                                             const ProcessingState& state) {
   MaglevAssembler::TemporaryRegisterScope temps(masm);
   Register temp = temps.Acquire();
-  Register array = ToRegister(array_input());
-  Register stale = ToRegister(stale_input());
+  Register array = ToRegister(input(kArrayIndex));
+  Register stale = ToRegister(input(kStaleIndex));
   Register result_reg = ToRegister(result());
 
   // The input and the output can alias, if that happens we use a temporary
@@ -5045,7 +5041,7 @@ void GeneratorRestoreRegister::GenerateCode(MaglevAssembler* masm,
   __ LoadTaggedField(value, array, FixedArray::OffsetOfElementAt(index()));
 
   // And trashs it with StaleRegisterConstant.
-  DCHECK(stale_input().node()->Is<RootConstant>());
+  DCHECK(input_node(kStaleIndex)->Is<RootConstant>());
   __ StoreTaggedFieldNoWriteBarrier(
       array, FixedArray::OffsetOfElementAt(index()), stale);
 
@@ -5058,8 +5054,8 @@ int GeneratorStore::MaxCallStackArgs() const {
   return WriteBarrierDescriptor::GetStackParameterCount();
 }
 void GeneratorStore::SetValueLocationConstraints() {
-  UseAny(context_input());
-  UseRegister(generator_input());
+  UseAny(input(kContextIndex));
+  UseRegister(input(kGeneratorIndex));
   for (int i = 0; i < num_parameters_and_registers(); i++) {
     UseAny(parameters_and_registers(i));
   }
@@ -5068,7 +5064,7 @@ void GeneratorStore::SetValueLocationConstraints() {
 }
 void GeneratorStore::GenerateCode(MaglevAssembler* masm,
                                   const ProcessingState& state) {
-  Register generator = ToRegister(generator_input());
+  Register generator = ToRegister(input(kGeneratorIndex));
   Register array = WriteBarrierDescriptor::ObjectRegister();
   __ LoadTaggedField(array, generator,
                      JSGeneratorObject::kParametersAndRegistersOffset);
@@ -5112,11 +5108,11 @@ void GeneratorStore::GenerateCode(MaglevAssembler* masm,
   // register, see comment above. At this point we no longer need to preserve
   // the array or generator registers, so use the original register snapshot.
   Register context = __ FromAnyToRegister(
-      context_input(), WriteBarrierDescriptor::SlotAddressRegister());
+      input(kContextIndex), WriteBarrierDescriptor::SlotAddressRegister());
   __ StoreTaggedFieldWithWriteBarrier(
       generator, JSGeneratorObject::kContextOffset, context,
       register_snapshot(),
-      context_input().node()->decompresses_tagged_result()
+      input_node(kContextIndex)->decompresses_tagged_result()
           ? MaglevAssembler::kValueIsDecompressed
           : MaglevAssembler::kValueIsCompressed,
       MaglevAssembler::kValueCannotBeSmi);
@@ -5128,17 +5124,17 @@ int GetKeyedGeneric::MaxCallStackArgs() const {
 }
 void GetKeyedGeneric::SetValueLocationConstraints() {
   using D = CallInterfaceDescriptorFor<Builtin::kKeyedLoadIC>::type;
-  UseFixed(context(), kContextRegister);
-  UseFixed(object_input(), D::GetRegisterParameter(D::kReceiver));
-  UseFixed(key_input(), D::GetRegisterParameter(D::kName));
+  UseFixed(input(kContextIndex), kContextRegister);
+  UseFixed(input(kObjectIndex), D::GetRegisterParameter(D::kReceiver));
+  UseFixed(input(kKeyIndex), D::GetRegisterParameter(D::kName));
   DefineAsFixed(this, kReturnRegister0);
 }
 void GetKeyedGeneric::GenerateCode(MaglevAssembler* masm,
                                    const ProcessingState& state) {
   __ CallBuiltin<Builtin::kKeyedLoadIC>(
-      context(),                                    // context
-      object_input(),                               // receiver
-      key_input(),                                  // name
+      input(kContextIndex),                         // context
+      input(kObjectIndex),                          // receiver
+      input(kKeyIndex),                             // name
       TaggedIndex::FromIntptr(feedback().index()),  // feedback slot
       feedback().vector                             // feedback vector
   );
@@ -5412,39 +5408,39 @@ void CheckedSmiTagFloat64::GenerateCode(MaglevAssembler* masm,
 }
 
 void StoreFloat64::SetValueLocationConstraints() {
-  UseRegister(object_input());
-  UseRegister(value_input());
+  UseRegister(input(kObjectIndex));
+  UseRegister(input(kValueIndex));
 }
 void StoreFloat64::GenerateCode(MaglevAssembler* masm,
                                 const ProcessingState& state) {
-  Register object = ToRegister(object_input());
-  DoubleRegister value = ToDoubleRegister(value_input());
+  Register object = ToRegister(input(kObjectIndex));
+  DoubleRegister value = ToDoubleRegister(input(kValueIndex));
 
   __ AssertNotSmi(object);
   __ StoreFloat64(FieldMemOperand(object, offset()), value);
 }
 
 void StoreInt32::SetValueLocationConstraints() {
-  UseRegister(object_input());
-  UseRegister(value_input());
+  UseRegister(input(kObjectIndex));
+  UseRegister(input(kValueIndex));
 }
 void StoreInt32::GenerateCode(MaglevAssembler* masm,
                               const ProcessingState& state) {
-  Register object = ToRegister(object_input());
-  Register value = ToRegister(value_input());
+  Register object = ToRegister(input(kObjectIndex));
+  Register value = ToRegister(input(kValueIndex));
 
   __ AssertNotSmi(object);
   __ StoreInt32(FieldMemOperand(object, offset()), value);
 }
 
 void StoreTaggedFieldNoWriteBarrier::SetValueLocationConstraints() {
-  UseRegister(object_input());
-  UseRegister(value_input());
+  UseRegister(input(kObjectIndex));
+  UseRegister(input(kValueIndex));
 }
 void StoreTaggedFieldNoWriteBarrier::GenerateCode(
     MaglevAssembler* masm, const ProcessingState& state) {
-  Register object = ToRegister(object_input());
-  Register value = ToRegister(value_input());
+  Register object = ToRegister(input(kObjectIndex));
+  Register value = ToRegister(input(kValueIndex));
 
   __ AssertNotSmi(object);
 
@@ -5457,8 +5453,8 @@ int StringAt::MaxCallStackArgs() const {
   return std::max(2, AllocateDescriptor::GetStackParameterCount());
 }
 void StringAt::SetValueLocationConstraints() {
-  UseAndClobberRegister(string_input());
-  UseAndClobberRegister(index_input());
+  UseAndClobberRegister(input(kStringIndex));
+  UseAndClobberRegister(input(kIndexIndex));
   DefineAsRegister(this);
   set_temporaries_needed(1);
 }
@@ -5467,8 +5463,8 @@ void StringAt::GenerateCode(MaglevAssembler* masm,
   MaglevAssembler::TemporaryRegisterScope temps(masm);
   Register scratch = temps.Acquire();
   Register result_string = ToRegister(result());
-  Register string = ToRegister(string_input());
-  Register index = ToRegister(index_input());
+  Register string = ToRegister(input(kStringIndex));
+  Register index = ToRegister(input(kIndexIndex));
   Register char_code = string;
 
   ZoneLabelRef done(masm);
@@ -5485,8 +5481,8 @@ void StringAt::GenerateCode(MaglevAssembler* masm,
 }
 
 void SeqOneByteStringAt::SetValueLocationConstraints() {
-  UseRegister(string_input());
-  UseRegister(index_input());
+  UseRegister(input(kStringIndex));
+  UseRegister(input(kIndexIndex));
   DefineAsRegister(this);
   set_temporaries_needed(1);
 }
@@ -5495,8 +5491,8 @@ void SeqOneByteStringAt::GenerateCode(MaglevAssembler* masm,
   MaglevAssembler::TemporaryRegisterScope temps(masm);
   Register scratch = temps.Acquire();
   Register result_string = ToRegister(result());
-  Register string = ToRegister(string_input());
-  Register index = ToRegister(index_input());
+  Register string = ToRegister(input(kStringIndex));
+  Register index = ToRegister(input(kIndexIndex));
   Register char_code = result_string;
 
   __ SeqOneByteStringCharCodeAt(char_code, string, index);
@@ -5509,8 +5505,8 @@ int BuiltinStringPrototypeCharCodeOrCodePointAt::MaxCallStackArgs() const {
 }
 void BuiltinStringPrototypeCharCodeOrCodePointAt::
     SetValueLocationConstraints() {
-  UseAndClobberRegister(string_input());
-  UseAndClobberRegister(index_input());
+  UseAndClobberRegister(input(kStringIndex));
+  UseAndClobberRegister(input(kIndexIndex));
   DefineAsRegister(this);
   // TODO(victorgomes): Add a mode to the register allocator where we ensure
   // input cannot alias with output. We can then remove the second scratch.
@@ -5526,8 +5522,8 @@ void BuiltinStringPrototypeCharCodeOrCodePointAt::GenerateCode(
   if (mode() == BuiltinStringPrototypeCharCodeOrCodePointAt::kCodePointAt) {
     scratch2 = temps.Acquire();
   }
-  Register string = ToRegister(string_input());
-  Register index = ToRegister(index_input());
+  Register string = ToRegister(input(kStringIndex));
+  Register index = ToRegister(input(kIndexIndex));
   ZoneLabelRef done(masm);
   RegisterSnapshot save_registers = register_snapshot();
   __ StringCharCodeOrCodePointAt(mode(), save_registers, ToRegister(result()),
@@ -5536,62 +5532,62 @@ void BuiltinStringPrototypeCharCodeOrCodePointAt::GenerateCode(
 }
 
 void BuiltinSeqOneByteStringCharCodeAt::SetValueLocationConstraints() {
-  UseRegister(string_input());
-  UseRegister(index_input());
+  UseRegister(input(kStringIndex));
+  UseRegister(input(kIndexIndex));
   DefineAsRegister(this);
 }
 void BuiltinSeqOneByteStringCharCodeAt::GenerateCode(
     MaglevAssembler* masm, const ProcessingState& state) {
-  Register string = ToRegister(string_input());
-  Register index = ToRegister(index_input());
+  Register string = ToRegister(input(kStringIndex));
+  Register index = ToRegister(input(kIndexIndex));
   __ SeqOneByteStringCharCodeAt(ToRegister(result()), string, index);
 }
 
 void StringLength::SetValueLocationConstraints() {
-  UseRegister(object_input());
+  UseRegister(input(kObjectIndex));
   DefineAsRegister(this);
 }
 void StringLength::GenerateCode(MaglevAssembler* masm,
                                 const ProcessingState& state) {
-  __ StringLength(ToRegister(result()), ToRegister(object_input()));
+  __ StringLength(ToRegister(result()), ToRegister(input(kObjectIndex)));
 }
 
 void StringConcat::SetValueLocationConstraints() {
   using D = StringAdd_CheckNoneDescriptor;
-  UseFixed(lhs(), D::GetRegisterParameter(D::kLeft));
-  UseFixed(rhs(), D::GetRegisterParameter(D::kRight));
+  UseFixed(input(kLeftIndex), D::GetRegisterParameter(D::kLeft));
+  UseFixed(input(kRightIndex), D::GetRegisterParameter(D::kRight));
   DefineAsFixed(this, kReturnRegister0);
 }
 void StringConcat::GenerateCode(MaglevAssembler* masm,
                                 const ProcessingState& state) {
   __ CallBuiltin<Builtin::kStringAdd_CheckNone>(
       masm->native_context().object(),  // context
-      lhs(),                            // left
-      rhs()                             // right
+      input(kLeftIndex),                // left
+      input(kRightIndex)                // right
   );
   masm->DefineExceptionHandlerAndLazyDeoptPoint(this);
   DCHECK_EQ(kReturnRegister0, ToRegister(result()));
 }
 
 void ConsStringMap::SetValueLocationConstraints() {
-  UseRegister(lhs());
-  UseRegister(rhs());
+  UseRegister(input(kLeftIndex));
+  UseRegister(input(kRightIndex));
   DefineSameAsFirst(this);
 }
 void ConsStringMap::GenerateCode(MaglevAssembler* masm,
                                  const ProcessingState& state) {
   Label two_byte, ok;
   Register res = ToRegister(result());
-  Register left = ToRegister(lhs());
-  Register right = ToRegister(rhs());
+  Register left = ToRegister(input(kLeftIndex));
+  Register right = ToRegister(input(kRightIndex));
 
-  // Fast case for when the lhs() (which is identical to the result) happens to
-  // contain the result for one byte string map inputs. In this case we only
-  // need to check the rhs() and if it is one byte too, already have the result
-  // in the correct register.
+  // Fast case for when the input(kLeftIndex) (which is identical to the result)
+  // happens to contain the result for one byte string map inputs. In this case
+  // we only need to check the input(kRightIndex) and if it is one byte too,
+  // already have the result in the correct register.
   bool left_contains_one_byte_res_map =
-      lhs().node()->Is<RootConstant>() &&
-      lhs().node()->Cast<RootConstant>()->index() ==
+      input(kLeftIndex).node()->Is<RootConstant>() &&
+      input(kLeftIndex).node()->Cast<RootConstant>()->index() ==
           RootIndex::kConsOneByteStringMap;
 
 #ifdef V8_STATIC_ROOTS
@@ -5653,22 +5649,22 @@ void ConsStringMap::GenerateCode(MaglevAssembler* masm,
 }
 
 void UnwrapStringWrapper::SetValueLocationConstraints() {
-  UseRegister(value_input());
+  UseRegister(input(kValueIndex));
   DefineSameAsFirst(this);
 }
 void UnwrapStringWrapper::GenerateCode(MaglevAssembler* masm,
                                        const ProcessingState& state) {
-  Register input = ToRegister(value_input());
+  Register value = ToRegister(input(kValueIndex));
   Label done;
-  __ JumpIfString(input, &done, Label::kNear);
-  __ LoadTaggedField(input, input, JSPrimitiveWrapper::kValueOffset);
+  __ JumpIfString(value, &done, Label::kNear);
+  __ LoadTaggedField(value, value, JSPrimitiveWrapper::kValueOffset);
   __ bind(&done);
 }
 
 void StringEqual::SetValueLocationConstraints() {
   using D = StringEqualDescriptor;
-  UseFixed(lhs(), D::GetRegisterParameter(D::kLeft));
-  UseFixed(rhs(), D::GetRegisterParameter(D::kRight));
+  UseFixed(input(kLeftIndex), D::GetRegisterParameter(D::kLeft));
+  UseFixed(input(kRightIndex), D::GetRegisterParameter(D::kRight));
   set_temporaries_needed(1);
   RequireSpecificTemporary(D::GetRegisterParameter(D::kLength));
   DefineAsFixed(this, kReturnRegister0);
@@ -5677,8 +5673,8 @@ void StringEqual::GenerateCode(MaglevAssembler* masm,
                                const ProcessingState& state) {
   using D = StringEqualDescriptor;
   Label done, if_equal, if_not_equal;
-  Register left = ToRegister(lhs());
-  Register right = ToRegister(rhs());
+  Register left = ToRegister(input(kLeftIndex));
+  Register right = ToRegister(input(kRightIndex));
   MaglevAssembler::TemporaryRegisterScope temps(masm);
   Register left_length = temps.Acquire();
   Register right_length = D::GetRegisterParameter(D::kLength);
@@ -5707,7 +5703,7 @@ void StringEqual::GenerateCode(MaglevAssembler* masm,
   // right string (which matches the length of the left string when we get
   // here).
   DCHECK_EQ(right_length, D::GetRegisterParameter(D::kLength));
-  __ CallBuiltin<Builtin::kStringEqual>(lhs(), rhs(),
+  __ CallBuiltin<Builtin::kStringEqual>(input(kLeftIndex), input(kRightIndex),
                                         D::GetRegisterParameter(D::kLength));
   masm->DefineLazyDeoptPoint(this->lazy_deopt_info());
   __ Jump(&done, Label::Distance::kNear);
@@ -5723,14 +5719,14 @@ void StringEqual::GenerateCode(MaglevAssembler* masm,
 }
 
 void TaggedEqual::SetValueLocationConstraints() {
-  UseRegister(lhs());
-  UseRegister(rhs());
+  UseRegister(input(kLeftIndex));
+  UseRegister(input(kRightIndex));
   DefineAsRegister(this);
 }
 void TaggedEqual::GenerateCode(MaglevAssembler* masm,
                                const ProcessingState& state) {
   Label done, if_equal;
-  __ CmpTagged(ToRegister(lhs()), ToRegister(rhs()));
+  __ CmpTagged(ToRegister(input(kLeftIndex)), ToRegister(input(kRightIndex)));
   __ JumpIf(kEqual, &if_equal, Label::Distance::kNear);
   __ LoadRoot(ToRegister(result()), RootIndex::kFalseValue);
   __ Jump(&done);
@@ -5740,14 +5736,14 @@ void TaggedEqual::GenerateCode(MaglevAssembler* masm,
 }
 
 void TaggedNotEqual::SetValueLocationConstraints() {
-  UseRegister(lhs());
-  UseRegister(rhs());
+  UseRegister(input(kLeftIndex));
+  UseRegister(input(kRightIndex));
   DefineAsRegister(this);
 }
 void TaggedNotEqual::GenerateCode(MaglevAssembler* masm,
                                   const ProcessingState& state) {
   Label done, if_equal;
-  __ CmpTagged(ToRegister(lhs()), ToRegister(rhs()));
+  __ CmpTagged(ToRegister(input(kLeftIndex)), ToRegister(input(kRightIndex)));
   __ JumpIf(kEqual, &if_equal, Label::Distance::kNear);
   __ LoadRoot(ToRegister(result()), RootIndex::kTrueValue);
   __ Jump(&done);
@@ -5762,25 +5758,25 @@ int TestInstanceOf::MaxCallStackArgs() const {
 }
 void TestInstanceOf::SetValueLocationConstraints() {
   using D = CallInterfaceDescriptorFor<Builtin::kInstanceOf_WithFeedback>::type;
-  UseFixed(context(), kContextRegister);
-  UseFixed(object(), D::GetRegisterParameter(D::kLeft));
-  UseFixed(callable(), D::GetRegisterParameter(D::kRight));
+  UseFixed(input(kContextIndex), kContextRegister);
+  UseFixed(input(kObjectIndex), D::GetRegisterParameter(D::kLeft));
+  UseFixed(input(kCallableIndex), D::GetRegisterParameter(D::kRight));
   DefineAsFixed(this, kReturnRegister0);
 }
 void TestInstanceOf::GenerateCode(MaglevAssembler* masm,
                                   const ProcessingState& state) {
   __ CallBuiltin<Builtin::kInstanceOf_WithFeedback>(
-      context(),           // context
-      object(),            // left
-      callable(),          // right
-      feedback().index(),  // feedback slot
-      feedback().vector    // feedback vector
+      input(kContextIndex),   // context
+      input(kObjectIndex),    // left
+      input(kCallableIndex),  // right
+      feedback().index(),     // feedback slot
+      feedback().vector       // feedback vector
   );
   masm->DefineExceptionHandlerAndLazyDeoptPoint(this);
 }
 
 void TestTypeOf::SetValueLocationConstraints() {
-  UseRegister(value());
+  UseRegister(input());
   DefineAsRegister(this);
 #ifdef V8_TARGET_ARCH_ARM
   set_temporaries_needed(1);
@@ -5794,7 +5790,7 @@ void TestTypeOf::GenerateCode(MaglevAssembler* masm,
   MaglevAssembler::TemporaryRegisterScope temps(masm);
   temps.IncludeScratch(temps.Acquire());
 #endif
-  Register object = ToRegister(value());
+  Register object = ToRegister(input());
   Label is_true, is_false, done;
   __ TestTypeOf(object, literal_, &is_true, Label::Distance::kNear, true,
                 &is_false, Label::Distance::kNear, false);
@@ -5808,12 +5804,12 @@ void TestTypeOf::GenerateCode(MaglevAssembler* masm,
 }
 
 void ToBoolean::SetValueLocationConstraints() {
-  UseRegister(value());
+  UseRegister(input());
   DefineAsRegister(this);
 }
 void ToBoolean::GenerateCode(MaglevAssembler* masm,
                              const ProcessingState& state) {
-  Register object = ToRegister(value());
+  Register object = ToRegister(input());
   Register return_value = ToRegister(result());
   Label done;
   ZoneLabelRef object_is_true(masm), object_is_false(masm);
@@ -5829,12 +5825,12 @@ void ToBoolean::GenerateCode(MaglevAssembler* masm,
 }
 
 void ToBooleanLogicalNot::SetValueLocationConstraints() {
-  UseRegister(value());
+  UseRegister(input());
   DefineAsRegister(this);
 }
 void ToBooleanLogicalNot::GenerateCode(MaglevAssembler* masm,
                                        const ProcessingState& state) {
-  Register object = ToRegister(value());
+  Register object = ToRegister(input());
   Register return_value = ToRegister(result());
   Label done;
   ZoneLabelRef object_is_true(masm), object_is_false(masm);
@@ -5853,13 +5849,13 @@ int ToName::MaxCallStackArgs() const {
 }
 void ToName::SetValueLocationConstraints() {
   using D = CallInterfaceDescriptorFor<Builtin::kToName>::type;
-  UseFixed(context(), kContextRegister);
-  UseFixed(value_input(), D::GetRegisterParameter(D::kInput));
+  UseFixed(input(kContextIndex), kContextRegister);
+  UseFixed(input(kValueIndex), D::GetRegisterParameter(D::kInput));
   DefineAsFixed(this, kReturnRegister0);
 }
 void ToName::GenerateCode(MaglevAssembler* masm, const ProcessingState& state) {
-  __ CallBuiltin<Builtin::kToName>(context(),     // context
-                                   value_input()  // input
+  __ CallBuiltin<Builtin::kToName>(input(kContextIndex),  // context
+                                   input(kValueIndex)     // input
   );
   masm->DefineExceptionHandlerAndLazyDeoptPoint(this);
 }
@@ -5868,7 +5864,7 @@ int ToNumberOrNumeric::MaxCallStackArgs() const {
   return TypeConversionDescriptor::GetStackParameterCount();
 }
 void ToNumberOrNumeric::SetValueLocationConstraints() {
-  UseRegister(value_input());
+  UseRegister(input(kValueIndex));
   set_temporaries_needed(1);
   DefineAsRegister(this);
 }
@@ -5876,7 +5872,7 @@ void ToNumberOrNumeric::GenerateCode(MaglevAssembler* masm,
                                      const ProcessingState& state) {
   ZoneLabelRef done(masm);
   Label move_and_return;
-  Register object = ToRegister(value_input());
+  Register object = ToRegister(input(kValueIndex));
   Register result_reg = ToRegister(result());
 
   __ JumpIfSmi(object, &move_and_return, Label::kNear);
@@ -5921,13 +5917,13 @@ int ToObject::MaxCallStackArgs() const {
 }
 void ToObject::SetValueLocationConstraints() {
   using D = CallInterfaceDescriptorFor<Builtin::kToObject>::type;
-  UseFixed(context(), kContextRegister);
-  UseFixed(value_input(), D::GetRegisterParameter(D::kInput));
+  UseFixed(input(kContextIndex), kContextRegister);
+  UseFixed(input(kValueIndex), D::GetRegisterParameter(D::kInput));
   DefineAsFixed(this, kReturnRegister0);
 }
 void ToObject::GenerateCode(MaglevAssembler* masm,
                             const ProcessingState& state) {
-  Register value = ToRegister(value_input());
+  Register value = ToRegister(input(kValueIndex));
   Label call_builtin, done;
   // Avoid the builtin call if {value} is a JSReceiver.
   if (check_type() == CheckType::kOmitHeapObjectCheck) {
@@ -5937,8 +5933,8 @@ void ToObject::GenerateCode(MaglevAssembler* masm,
   }
   __ JumpIfJSAnyIsNotPrimitive(value, &done, Label::Distance::kNear);
   __ bind(&call_builtin);
-  __ CallBuiltin<Builtin::kToObject>(context(),     // context
-                                     value_input()  // input
+  __ CallBuiltin<Builtin::kToObject>(input(kContextIndex),  // context
+                                     input(kValueIndex)     // input
   );
   masm->DefineExceptionHandlerAndLazyDeoptPoint(this);
   __ bind(&done);
@@ -5950,24 +5946,25 @@ int ToString::MaxCallStackArgs() const {
 }
 void ToString::SetValueLocationConstraints() {
   using D = CallInterfaceDescriptorFor<Builtin::kToString>::type;
-  UseFixed(context(), kContextRegister);
-  UseFixed(value_input(), D::GetRegisterParameter(D::kO));
+  UseFixed(input(kContextIndex), kContextRegister);
+  UseFixed(input(kValueIndex), D::GetRegisterParameter(D::kO));
   DefineAsFixed(this, kReturnRegister0);
 }
 void ToString::GenerateCode(MaglevAssembler* masm,
                             const ProcessingState& state) {
-  Register value = ToRegister(value_input());
+  Register value = ToRegister(input(kValueIndex));
   Label call_builtin, done;
   // Avoid the builtin call if {value} is a string.
   __ JumpIfSmi(value, &call_builtin, Label::Distance::kNear);
   __ JumpIfString(value, &done, Label::Distance::kNear);
   __ bind(&call_builtin);
   if (mode() == kConvertSymbol) {
-    __ CallBuiltin<Builtin::kToStringConvertSymbol>(context(),       // context
-                                                    value_input());  // input
+    __ CallBuiltin<Builtin::kToStringConvertSymbol>(
+        input(kContextIndex),  // context
+        input(kValueIndex));   // input
   } else {
-    __ CallBuiltin<Builtin::kToString>(context(),       // context
-                                       value_input());  // input
+    __ CallBuiltin<Builtin::kToString>(input(kContextIndex),  // context
+                                       input(kValueIndex));   // input
   }
   masm->DefineExceptionHandlerAndLazyDeoptPoint(this);
   __ bind(&done);
@@ -5975,23 +5972,23 @@ void ToString::GenerateCode(MaglevAssembler* masm,
 
 void NumberToString::SetValueLocationConstraints() {
   using D = CallInterfaceDescriptorFor<Builtin::kNumberToString>::type;
-  UseFixed(value_input(), D::GetRegisterParameter(D::kInput));
+  UseFixed(input(kValueIndex), D::GetRegisterParameter(D::kInput));
   DefineAsFixed(this, kReturnRegister0);
 }
 void NumberToString::GenerateCode(MaglevAssembler* masm,
                                   const ProcessingState& state) {
-  __ CallBuiltin<Builtin::kNumberToString>(value_input());
+  __ CallBuiltin<Builtin::kNumberToString>(input(kValueIndex));
   masm->DefineLazyDeoptPoint(this->lazy_deopt_info());
 }
 
 int ThrowReferenceErrorIfHole::MaxCallStackArgs() const { return 1; }
 void ThrowReferenceErrorIfHole::SetValueLocationConstraints() {
-  UseAny(value());
+  UseAny(input());
 }
 void ThrowReferenceErrorIfHole::GenerateCode(MaglevAssembler* masm,
                                              const ProcessingState& state) {
   __ JumpToDeferredIf(
-      __ IsRootConstant(value(), RootIndex::kTheHoleValue),
+      __ IsRootConstant(input(), RootIndex::kTheHoleValue),
       [](MaglevAssembler* masm, ThrowReferenceErrorIfHole* node) {
         __ Push(node->name().object());
         __ Move(kContextRegister, masm->native_context().object());
@@ -6004,12 +6001,12 @@ void ThrowReferenceErrorIfHole::GenerateCode(MaglevAssembler* masm,
 
 int ThrowSuperNotCalledIfHole::MaxCallStackArgs() const { return 0; }
 void ThrowSuperNotCalledIfHole::SetValueLocationConstraints() {
-  UseAny(value());
+  UseAny(input());
 }
 void ThrowSuperNotCalledIfHole::GenerateCode(MaglevAssembler* masm,
                                              const ProcessingState& state) {
   __ JumpToDeferredIf(
-      __ IsRootConstant(value(), RootIndex::kTheHoleValue),
+      __ IsRootConstant(input(), RootIndex::kTheHoleValue),
       [](MaglevAssembler* masm, ThrowSuperNotCalledIfHole* node) {
         __ Move(kContextRegister, masm->native_context().object());
         __ CallRuntime(Runtime::kThrowSuperNotCalled, 0);
@@ -6021,12 +6018,12 @@ void ThrowSuperNotCalledIfHole::GenerateCode(MaglevAssembler* masm,
 
 int ThrowSuperAlreadyCalledIfNotHole::MaxCallStackArgs() const { return 0; }
 void ThrowSuperAlreadyCalledIfNotHole::SetValueLocationConstraints() {
-  UseAny(value());
+  UseAny(input());
 }
 void ThrowSuperAlreadyCalledIfNotHole::GenerateCode(
     MaglevAssembler* masm, const ProcessingState& state) {
   __ JumpToDeferredIf(
-      NegateCondition(__ IsRootConstant(value(), RootIndex::kTheHoleValue)),
+      NegateCondition(__ IsRootConstant(input(), RootIndex::kTheHoleValue)),
       [](MaglevAssembler* masm, ThrowSuperAlreadyCalledIfNotHole* node) {
         __ Move(kContextRegister, masm->native_context().object());
         __ CallRuntime(Runtime::kThrowSuperAlreadyCalledError, 0);
@@ -6038,14 +6035,14 @@ void ThrowSuperAlreadyCalledIfNotHole::GenerateCode(
 
 int ThrowIfNotCallable::MaxCallStackArgs() const { return 1; }
 void ThrowIfNotCallable::SetValueLocationConstraints() {
-  UseRegister(value());
+  UseRegister(input());
   set_temporaries_needed(1);
 }
 void ThrowIfNotCallable::GenerateCode(MaglevAssembler* masm,
                                       const ProcessingState& state) {
   Label* if_not_callable = __ MakeDeferredCode(
       [](MaglevAssembler* masm, ThrowIfNotCallable* node) {
-        __ Push(node->value());
+        __ Push(node->input());
         __ Move(kContextRegister, masm->native_context().object());
         __ CallRuntime(Runtime::kThrowCalledNonCallable, 1);
         masm->DefineExceptionHandlerAndLazyDeoptPoint(node);
@@ -6053,7 +6050,7 @@ void ThrowIfNotCallable::GenerateCode(MaglevAssembler* masm,
       },
       this);
 
-  Register value_reg = ToRegister(value());
+  Register value_reg = ToRegister(input());
   MaglevAssembler::TemporaryRegisterScope temps(masm);
   Register scratch = temps.Acquire();
   __ JumpIfNotCallable(value_reg, scratch, CheckType::kCheckHeapObject,
@@ -6062,23 +6059,23 @@ void ThrowIfNotCallable::GenerateCode(MaglevAssembler* masm,
 
 int ThrowIfNotSuperConstructor::MaxCallStackArgs() const { return 2; }
 void ThrowIfNotSuperConstructor::SetValueLocationConstraints() {
-  UseRegister(constructor());
-  UseRegister(function());
+  UseRegister(input(kConstructorIndex));
+  UseRegister(input(kFunctionIndex));
   set_temporaries_needed(1);
 }
 void ThrowIfNotSuperConstructor::GenerateCode(MaglevAssembler* masm,
                                               const ProcessingState& state) {
   MaglevAssembler::TemporaryRegisterScope temps(masm);
   Register scratch = temps.Acquire();
-  __ LoadMap(scratch, ToRegister(constructor()));
+  __ LoadMap(scratch, ToRegister(input(kConstructorIndex)));
   static_assert(Map::kBitFieldOffsetEnd + 1 - Map::kBitFieldOffset == 1);
   __ TestUint8AndJumpIfAllClear(
       FieldMemOperand(scratch, Map::kBitFieldOffset),
       Map::Bits1::IsConstructorBit::kMask,
       __ MakeDeferredCode(
           [](MaglevAssembler* masm, ThrowIfNotSuperConstructor* node) {
-            __ Push(ToRegister(node->constructor()),
-                    ToRegister(node->function()));
+            __ Push(ToRegister(node->input(kConstructorIndex)),
+                    ToRegister(node->input(kFunctionIndex)));
             __ Move(kContextRegister, masm->native_context().object());
             __ CallRuntime(Runtime::kThrowNotSuperConstructor, 2);
             masm->DefineExceptionHandlerAndLazyDeoptPoint(node);
@@ -6231,15 +6228,13 @@ void Float64ToUint8Clamped::GenerateCode(MaglevAssembler* masm,
   __ bind(&done);
 }
 
-void CheckNumber::SetValueLocationConstraints() {
-  UseRegister(receiver_input());
-}
+void CheckNumber::SetValueLocationConstraints() { UseRegister(input()); }
 void CheckNumber::GenerateCode(MaglevAssembler* masm,
                                const ProcessingState& state) {
   Label done;
   MaglevAssembler::TemporaryRegisterScope temps(masm);
   Register scratch = temps.AcquireScratch();
-  Register value = ToRegister(receiver_input());
+  Register value = ToRegister(input());
   // If {value} is a Smi or a HeapNumber, we're done.
   __ JumpIfSmi(
       value, &done,
@@ -6264,12 +6259,12 @@ void CheckNumber::GenerateCode(MaglevAssembler* masm,
 }
 
 void CheckedInternalizedString::SetValueLocationConstraints() {
-  UseRegister(object_input());
+  UseRegister(input(kObjectIndex));
   DefineSameAsFirst(this);
 }
 void CheckedInternalizedString::GenerateCode(MaglevAssembler* masm,
                                              const ProcessingState& state) {
-  Register object = ToRegister(object_input());
+  Register object = ToRegister(input(kObjectIndex));
   MaglevAssembler::TemporaryRegisterScope temps(masm);
   Register instance_type = temps.AcquireScratch();
   if (check_type() == CheckType::kOmitHeapObjectCheck) {
@@ -6356,31 +6351,31 @@ void CheckedNumberToUint8Clamped::GenerateCode(MaglevAssembler* masm,
 }
 
 void StoreFixedArrayElementWithWriteBarrier::SetValueLocationConstraints() {
-  UseRegister(elements_input());
-  UseRegister(index_input());
-  UseRegister(value_input());
+  UseRegister(input(kElementsIndex));
+  UseRegister(input(kIndexIndex));
+  UseRegister(input(kValueIndex));
   RequireSpecificTemporary(WriteBarrierDescriptor::ObjectRegister());
   RequireSpecificTemporary(WriteBarrierDescriptor::SlotAddressRegister());
 }
 void StoreFixedArrayElementWithWriteBarrier::GenerateCode(
     MaglevAssembler* masm, const ProcessingState& state) {
-  Register elements = ToRegister(elements_input());
-  Register index = ToRegister(index_input());
-  Register value = ToRegister(value_input());
+  Register elements = ToRegister(input(kElementsIndex));
+  Register index = ToRegister(input(kIndexIndex));
+  Register value = ToRegister(input(kValueIndex));
   __ StoreFixedArrayElementWithWriteBarrier(elements, index, value,
                                             register_snapshot());
 }
 
 void StoreFixedArrayElementNoWriteBarrier::SetValueLocationConstraints() {
-  UseRegister(elements_input());
-  UseRegister(index_input());
-  UseRegister(value_input());
+  UseRegister(input(kElementsIndex));
+  UseRegister(input(kIndexIndex));
+  UseRegister(input(kValueIndex));
 }
 void StoreFixedArrayElementNoWriteBarrier::GenerateCode(
     MaglevAssembler* masm, const ProcessingState& state) {
-  Register elements = ToRegister(elements_input());
-  Register index = ToRegister(index_input());
-  Register value = ToRegister(value_input());
+  Register elements = ToRegister(input(kElementsIndex));
+  Register index = ToRegister(input(kIndexIndex));
+  Register value = ToRegister(input(kValueIndex));
   __ StoreFixedArrayElementNoWriteBarrier(elements, index, value);
   __ AssertElidedWriteBarrier(elements, value, register_snapshot());
 }
@@ -6392,12 +6387,12 @@ void StoreFixedArrayElementNoWriteBarrier::GenerateCode(
 int Call::MaxCallStackArgs() const { return num_args(); }
 void Call::SetValueLocationConstraints() {
   using D = CallTrampolineDescriptor;
-  UseFixed(function(), D::GetRegisterParameter(D::kFunction));
+  UseFixed(input(kFunctionIndex), D::GetRegisterParameter(D::kFunction));
   UseAny(arg(0));
   for (int i = 1; i < num_args(); i++) {
     UseAny(arg(i));
   }
-  UseFixed(context(), kContextRegister);
+  UseFixed(input(kContextIndex), kContextRegister);
   DefineAsFixed(this, kReturnRegister0);
 }
 
@@ -6409,15 +6404,15 @@ void Call::GenerateCode(MaglevAssembler* masm, const ProcessingState& state) {
     switch (receiver_mode_) {
       case ConvertReceiverMode::kNullOrUndefined:
         __ CallBuiltin<Builtin::kCall_ReceiverIsNullOrUndefined>(
-            context(), function(), arg_count);
+            input(kContextIndex), input(kFunctionIndex), arg_count);
         break;
       case ConvertReceiverMode::kNotNullOrUndefined:
         __ CallBuiltin<Builtin::kCall_ReceiverIsNotNullOrUndefined>(
-            context(), function(), arg_count);
+            input(kContextIndex), input(kFunctionIndex), arg_count);
         break;
       case ConvertReceiverMode::kAny:
-        __ CallBuiltin<Builtin::kCall_ReceiverIsAny>(context(), function(),
-                                                     arg_count);
+        __ CallBuiltin<Builtin::kCall_ReceiverIsAny>(
+            input(kContextIndex), input(kFunctionIndex), arg_count);
         break;
     }
   } else {
@@ -6425,15 +6420,15 @@ void Call::GenerateCode(MaglevAssembler* masm, const ProcessingState& state) {
     switch (receiver_mode_) {
       case ConvertReceiverMode::kNullOrUndefined:
         __ CallBuiltin<Builtin::kCallFunction_ReceiverIsNullOrUndefined>(
-            context(), function(), arg_count);
+            input(kContextIndex), input(kFunctionIndex), arg_count);
         break;
       case ConvertReceiverMode::kNotNullOrUndefined:
         __ CallBuiltin<Builtin::kCallFunction_ReceiverIsNotNullOrUndefined>(
-            context(), function(), arg_count);
+            input(kContextIndex), input(kFunctionIndex), arg_count);
         break;
       case ConvertReceiverMode::kAny:
         __ CallBuiltin<Builtin::kCallFunction_ReceiverIsAny>(
-            context(), function(), arg_count);
+            input(kContextIndex), input(kFunctionIndex), arg_count);
         break;
     }
   }
@@ -6444,12 +6439,12 @@ void Call::GenerateCode(MaglevAssembler* masm, const ProcessingState& state) {
 int CallForwardVarargs::MaxCallStackArgs() const { return num_args(); }
 void CallForwardVarargs::SetValueLocationConstraints() {
   using D = CallTrampolineDescriptor;
-  UseFixed(function(), D::GetRegisterParameter(D::kFunction));
+  UseFixed(input(kFunctionIndex), D::GetRegisterParameter(D::kFunction));
   UseAny(arg(0));
   for (int i = 1; i < num_args(); i++) {
     UseAny(arg(i));
   }
-  UseFixed(context(), kContextRegister);
+  UseFixed(input(kContextIndex), kContextRegister);
   DefineAsFixed(this, kReturnRegister0);
 }
 
@@ -6459,10 +6454,12 @@ void CallForwardVarargs::GenerateCode(MaglevAssembler* masm,
   switch (target_type_) {
     case Call::TargetType::kJSFunction:
       __ CallBuiltin<Builtin::kCallFunctionForwardVarargs>(
-          context(), function(), num_args(), start_index_);
+          input(kContextIndex), input(kFunctionIndex), num_args(),
+          start_index_);
       break;
     case Call::TargetType::kAny:
-      __ CallBuiltin<Builtin::kCallForwardVarargs>(context(), function(),
+      __ CallBuiltin<Builtin::kCallForwardVarargs>(input(kContextIndex),
+                                                   input(kFunctionIndex),
                                                    num_args(), start_index_);
       break;
   }
@@ -6474,13 +6471,13 @@ int CallSelf::MaxCallStackArgs() const {
   return std::max(expected_parameter_count_, actual_parameter_count);
 }
 void CallSelf::SetValueLocationConstraints() {
-  UseAny(receiver());
+  UseAny(input(kReceiverIndex));
   for (int i = 0; i < num_args(); i++) {
     UseAny(arg(i));
   }
-  UseFixed(closure(), kJavaScriptCallTargetRegister);
-  UseFixed(new_target(), kJavaScriptCallNewTargetRegister);
-  UseFixed(context(), kContextRegister);
+  UseFixed(input(kClosureIndex), kJavaScriptCallTargetRegister);
+  UseFixed(input(kNewTargetIndex), kJavaScriptCallNewTargetRegister);
+  UseFixed(input(kContextIndex), kContextRegister);
   DefineAsFixed(this, kReturnRegister0);
   set_temporaries_needed(1);
 }
@@ -6494,13 +6491,13 @@ void CallSelf::GenerateCode(MaglevAssembler* masm,
     int number_of_undefineds =
         expected_parameter_count_ - actual_parameter_count;
     __ LoadRoot(scratch, RootIndex::kUndefinedValue);
-    __ PushReverse(receiver(), args(),
+    __ PushReverse(input(kReceiverIndex), args(),
                    RepeatValue(scratch, number_of_undefineds));
   } else {
-    __ PushReverse(receiver(), args());
+    __ PushReverse(input(kReceiverIndex), args());
   }
-  DCHECK_EQ(kContextRegister, ToRegister(context()));
-  DCHECK_EQ(kJavaScriptCallTargetRegister, ToRegister(closure()));
+  DCHECK_EQ(kContextRegister, ToRegister(input(kContextIndex)));
+  DCHECK_EQ(kJavaScriptCallTargetRegister, ToRegister(input(kClosureIndex)));
   __ Move(kJavaScriptCallArgCountRegister, actual_parameter_count);
   __ CallSelf();
   masm->DefineExceptionHandlerAndLazyDeoptPoint(this);
@@ -6511,13 +6508,13 @@ int CallKnownJSFunction::MaxCallStackArgs() const {
   return std::max(expected_parameter_count_, actual_parameter_count);
 }
 void CallKnownJSFunction::SetValueLocationConstraints() {
-  UseAny(receiver());
+  UseAny(input(kReceiverIndex));
   for (int i = 0; i < num_args(); i++) {
     UseAny(arg(i));
   }
-  UseFixed(closure(), kJavaScriptCallTargetRegister);
-  UseFixed(new_target(), kJavaScriptCallNewTargetRegister);
-  UseFixed(context(), kContextRegister);
+  UseFixed(input(kClosureIndex), kJavaScriptCallTargetRegister);
+  UseFixed(input(kNewTargetIndex), kJavaScriptCallNewTargetRegister);
+  UseFixed(input(kContextIndex), kContextRegister);
   DefineAsFixed(this, kReturnRegister0);
   set_temporaries_needed(1);
 }
@@ -6531,10 +6528,10 @@ void CallKnownJSFunction::GenerateCode(MaglevAssembler* masm,
     int number_of_undefineds =
         expected_parameter_count_ - actual_parameter_count;
     __ LoadRoot(scratch, RootIndex::kUndefinedValue);
-    __ PushReverse(receiver(), args(),
+    __ PushReverse(input(kReceiverIndex), args(),
                    RepeatValue(scratch, number_of_undefineds));
   } else {
-    __ PushReverse(receiver(), args());
+    __ PushReverse(input(kReceiverIndex), args());
   }
   // From here on, we're going to do a call, so all registers are valid temps,
   // except for the ones we're going to write. This is needed in case one of the
@@ -6546,8 +6543,8 @@ void CallKnownJSFunction::GenerateCode(MaglevAssembler* masm,
                              kJavaScriptCallTargetRegister,
                              kJavaScriptCallNewTargetRegister,
                              kJavaScriptCallArgCountRegister});
-  DCHECK_EQ(kContextRegister, ToRegister(context()));
-  DCHECK_EQ(kJavaScriptCallTargetRegister, ToRegister(closure()));
+  DCHECK_EQ(kContextRegister, ToRegister(input(kContextIndex)));
+  DCHECK_EQ(kJavaScriptCallTargetRegister, ToRegister(input(kClosureIndex)));
   __ Move(kJavaScriptCallArgCountRegister, actual_parameter_count);
   if (shared_function_info().HasBuiltinId()) {
     Builtin builtin = shared_function_info().builtin_id();
@@ -6574,11 +6571,11 @@ int CallKnownApiFunction::MaxCallStackArgs() const {
 }
 
 void CallKnownApiFunction::SetValueLocationConstraints() {
-  UseAny(receiver());
+  UseAny(input(kReceiverIndex));
   for (int i = 0; i < num_args(); i++) {
     UseAny(arg(i));
   }
-  UseFixed(context(), kContextRegister);
+  UseFixed(input(kContextIndex), kContextRegister);
 
   DefineAsFixed(this, kReturnRegister0);
 
@@ -6590,7 +6587,7 @@ void CallKnownApiFunction::SetValueLocationConstraints() {
 void CallKnownApiFunction::GenerateCode(MaglevAssembler* masm,
                                         const ProcessingState& state) {
   MaglevAssembler::TemporaryRegisterScope temps(masm);
-  __ PushReverse(receiver(), args());
+  __ PushReverse(input(kReceiverIndex), args());
 
   // From here on, we're going to do a call, so all registers are valid temps,
   // except for the ones we're going to write. This is needed in case one of the
@@ -6604,7 +6601,7 @@ void CallKnownApiFunction::GenerateCode(MaglevAssembler* masm,
           CallApiCallbackOptimizedDescriptor::ActualArgumentsCountRegister(),
           CallApiCallbackOptimizedDescriptor::FunctionTemplateInfoRegister(),
           CallApiCallbackOptimizedDescriptor::ApiFunctionAddressRegister()});
-  DCHECK_EQ(kContextRegister, ToRegister(context()));
+  DCHECK_EQ(kContextRegister, ToRegister(input(kContextIndex)));
 
   if (inline_builtin()) {
     GenerateCallApiCallbackOptimizedInline(masm, state);
@@ -6870,9 +6867,9 @@ int CallCPPBuiltin::MaxCallStackArgs() const {
 
 void CallCPPBuiltin::SetValueLocationConstraints() {
   using D = CallInterfaceDescriptorFor<kCEntry_Builtin>::type;
-  UseAny(target());
-  UseAny(new_target());
-  UseFixed(context(), kContextRegister);
+  UseAny(input(kTargetIndex));
+  UseAny(input(kNewTargetIndex));
+  UseFixed(input(kContextIndex), kContextRegister);
   for (int i = 0; i < num_args(); i++) {
     UseAny(arg(i));
   }
@@ -6904,7 +6901,8 @@ void CallCPPBuiltin::GenerateCode(MaglevAssembler* masm,
   // Push stack arguments for CEntry.
   Tagged<Smi> tagged_argc = Smi::FromInt(BuiltinArguments::kNumExtraArgs +
                                          num_args());  // Includes receiver.
-  __ Push(scratch /* padding */, tagged_argc, target(), new_target());
+  __ Push(scratch /* padding */, tagged_argc, input(kTargetIndex),
+          input(kNewTargetIndex));
 
   // Move values to fixed registers after all arguments are pushed. Registers
   // for arguments and CEntry registers might overlap.
@@ -6920,7 +6918,7 @@ void CallCPPBuiltin::GenerateCode(MaglevAssembler* masm,
 
 int CallRuntime::MaxCallStackArgs() const { return num_args(); }
 void CallRuntime::SetValueLocationConstraints() {
-  UseFixed(context(), kContextRegister);
+  UseFixed(input(kContextIndex), kContextRegister);
   for (int i = 0; i < num_args(); i++) {
     UseAny(arg(i));
   }
@@ -6928,7 +6926,7 @@ void CallRuntime::SetValueLocationConstraints() {
 }
 void CallRuntime::GenerateCode(MaglevAssembler* masm,
                                const ProcessingState& state) {
-  DCHECK_EQ(ToRegister(context()), kContextRegister);
+  DCHECK_EQ(ToRegister(input(kContextIndex)), kContextRegister);
   __ Push(args());
   __ CallRuntime(function_id(), num_args());
   // TODO(victorgomes): Not sure if this is needed for all runtime calls.
@@ -6942,9 +6940,9 @@ int CallWithSpread::MaxCallStackArgs() const {
 }
 void CallWithSpread::SetValueLocationConstraints() {
   using D = CallInterfaceDescriptorFor<Builtin::kCallWithSpread>::type;
-  UseFixed(function(), D::GetRegisterParameter(D::kTarget));
-  UseFixed(spread(), D::GetRegisterParameter(D::kSpread));
-  UseFixed(context(), kContextRegister);
+  UseFixed(input(kFunctionIndex), D::GetRegisterParameter(D::kTarget));
+  UseFixed(input(spread_index()), D::GetRegisterParameter(D::kSpread));
+  UseFixed(input(kContextIndex), kContextRegister);
   for (int i = 0; i < num_args() - 1; i++) {
     UseAny(arg(i));
   }
@@ -6953,11 +6951,11 @@ void CallWithSpread::SetValueLocationConstraints() {
 void CallWithSpread::GenerateCode(MaglevAssembler* masm,
                                   const ProcessingState& state) {
   __ CallBuiltin<Builtin::kCallWithSpread>(
-      context(),             // context
-      function(),            // target
-      num_args_no_spread(),  // arguments count
-      spread(),              // spread
-      args_no_spread()       // pushed args
+      input(kContextIndex),   // context
+      input(kFunctionIndex),  // target
+      num_args_no_spread(),   // arguments count
+      input(spread_index()),  // spread
+      args_no_spread()        // pushed args
   );
 
   masm->DefineExceptionHandlerAndLazyDeoptPoint(this);
@@ -6969,10 +6967,11 @@ int CallWithArrayLike::MaxCallStackArgs() const {
 }
 void CallWithArrayLike::SetValueLocationConstraints() {
   using D = CallInterfaceDescriptorFor<Builtin::kCallWithArrayLike>::type;
-  UseFixed(function(), D::GetRegisterParameter(D::kTarget));
-  UseAny(receiver());
-  UseFixed(arguments_list(), D::GetRegisterParameter(D::kArgumentsList));
-  UseFixed(context(), kContextRegister);
+  UseFixed(input(kFunctionIndex), D::GetRegisterParameter(D::kTarget));
+  UseAny(input(kReceiverIndex));
+  UseFixed(input(kArgumentsListIndex),
+           D::GetRegisterParameter(D::kArgumentsList));
+  UseFixed(input(kContextIndex), kContextRegister);
   DefineAsFixed(this, kReturnRegister0);
 }
 void CallWithArrayLike::GenerateCode(MaglevAssembler* masm,
@@ -6983,11 +6982,11 @@ void CallWithArrayLike::GenerateCode(MaglevAssembler* masm,
   static_assert(
       CallInterfaceDescriptorFor<
           Builtin::kCallWithArrayLike>::type::GetStackParameterCount() == 0);
-  __ Push(receiver());
+  __ Push(input(kReceiverIndex));
   __ CallBuiltin<Builtin::kCallWithArrayLike>(
-      context(),        // context
-      function(),       // target
-      arguments_list()  // arguments list
+      input(kContextIndex),       // context
+      input(kFunctionIndex),      // target
+      input(kArgumentsListIndex)  // arguments list
   );
   masm->DefineExceptionHandlerAndLazyDeoptPoint(this);
 }
@@ -7002,9 +7001,9 @@ int Construct::MaxCallStackArgs() const {
 }
 void Construct::SetValueLocationConstraints() {
   using D = Construct_WithFeedbackDescriptor;
-  UseFixed(function(), D::GetRegisterParameter(D::kTarget));
-  UseFixed(new_target(), D::GetRegisterParameter(D::kNewTarget));
-  UseFixed(context(), kContextRegister);
+  UseFixed(input(kFunctionIndex), D::GetRegisterParameter(D::kTarget));
+  UseFixed(input(kNewTargetIndex), D::GetRegisterParameter(D::kNewTarget));
+  UseFixed(input(kContextIndex), kContextRegister);
   for (int i = 0; i < num_args(); i++) {
     UseAny(arg(i));
   }
@@ -7013,13 +7012,13 @@ void Construct::SetValueLocationConstraints() {
 void Construct::GenerateCode(MaglevAssembler* masm,
                              const ProcessingState& state) {
   __ CallBuiltin<Builtin::kConstruct_WithFeedback>(
-      context(),           // context
-      function(),          // target
-      new_target(),        // new target
-      num_args(),          // actual arguments count
-      feedback().index(),  // feedback slot
-      feedback().vector,   // feedback vector
-      args()               // args
+      input(kContextIndex),    // context
+      input(kFunctionIndex),   // target
+      input(kNewTargetIndex),  // new target
+      num_args(),              // actual arguments count
+      feedback().index(),      // feedback slot
+      feedback().vector,       // feedback vector
+      args()                   // args
   );
   masm->DefineExceptionHandlerAndLazyDeoptPoint(this);
 }
@@ -7033,23 +7032,23 @@ int ConstructWithSpread::MaxCallStackArgs() const {
 void ConstructWithSpread::SetValueLocationConstraints() {
   using D = CallInterfaceDescriptorFor<
       Builtin::kConstructWithSpread_WithFeedback>::type;
-  UseFixed(function(), D::GetRegisterParameter(D::kTarget));
-  UseFixed(new_target(), D::GetRegisterParameter(D::kNewTarget));
-  UseFixed(context(), kContextRegister);
+  UseFixed(input(kFunctionIndex), D::GetRegisterParameter(D::kTarget));
+  UseFixed(input(kNewTargetIndex), D::GetRegisterParameter(D::kNewTarget));
+  UseFixed(input(kContextIndex), kContextRegister);
   for (int i = 0; i < num_args() - 1; i++) {
     UseAny(arg(i));
   }
-  UseFixed(spread(), D::GetRegisterParameter(D::kSpread));
+  UseFixed(input(spread_index()), D::GetRegisterParameter(D::kSpread));
   DefineAsFixed(this, kReturnRegister0);
 }
 void ConstructWithSpread::GenerateCode(MaglevAssembler* masm,
                                        const ProcessingState& state) {
   __ CallBuiltin<Builtin::kConstructWithSpread_WithFeedback>(
-      context(),                                    // context
-      function(),                                   // target
-      new_target(),                                 // new target
+      input(kContextIndex),                         // context
+      input(kFunctionIndex),                        // target
+      input(kNewTargetIndex),                       // new target
       num_args_no_spread(),                         // actual arguments count
-      spread(),                                     // spread
+      input(spread_index()),                        // spread
       TaggedIndex::FromIntptr(feedback().index()),  // feedback slot
       feedback().vector,                            // feedback vector
       args_no_spread()                              // args
@@ -7058,13 +7057,13 @@ void ConstructWithSpread::GenerateCode(MaglevAssembler* masm,
 }
 
 void SetPendingMessage::SetValueLocationConstraints() {
-  UseRegister(value());
+  UseRegister(input());
   DefineAsRegister(this);
 }
 
 void SetPendingMessage::GenerateCode(MaglevAssembler* masm,
                                      const ProcessingState& state) {
-  Register new_message = ToRegister(value());
+  Register new_message = ToRegister(input());
   Register return_value = ToRegister(result());
   MaglevAssembler::TemporaryRegisterScope temps(masm);
   Register scratch = temps.AcquireScratch();
@@ -7081,13 +7080,13 @@ void SetPendingMessage::GenerateCode(MaglevAssembler* masm,
 }
 
 void StoreDoubleField::SetValueLocationConstraints() {
-  UseRegister(object_input());
-  UseRegister(value_input());
+  UseRegister(input(kObjectIndex));
+  UseRegister(input(kValueIndex));
 }
 void StoreDoubleField::GenerateCode(MaglevAssembler* masm,
                                     const ProcessingState& state) {
-  Register object = ToRegister(object_input());
-  DoubleRegister value = ToDoubleRegister(value_input());
+  Register object = ToRegister(input(kObjectIndex));
+  DoubleRegister value = ToDoubleRegister(input(kValueIndex));
 
   MaglevAssembler::TemporaryRegisterScope temps(masm);
   Register heap_number = temps.AcquireScratch();
@@ -7152,15 +7151,15 @@ int TransitionElementsKind::MaxCallStackArgs() const {
 }
 
 void TransitionElementsKind::SetValueLocationConstraints() {
-  UseRegister(object_input());
-  UseRegister(map_input());
+  UseRegister(input(kObjectIndex));
+  UseRegister(input(kMapIndex));
   DefineAsRegister(this);
 }
 
 void TransitionElementsKind::GenerateCode(MaglevAssembler* masm,
                                           const ProcessingState& state) {
-  Register object = ToRegister(object_input());
-  Register map = ToRegister(map_input());
+  Register object = ToRegister(input(kObjectIndex));
+  Register map = ToRegister(input(kMapIndex));
   Register result_register = ToRegister(result());
 
   ZoneLabelRef done(masm);
@@ -7180,14 +7179,14 @@ int TransitionElementsKindOrCheckMap::MaxCallStackArgs() const {
 }
 
 void TransitionElementsKindOrCheckMap::SetValueLocationConstraints() {
-  UseRegister(object_input());
-  UseRegister(map_input());
+  UseRegister(input(kObjectIndex));
+  UseRegister(input(kMapIndex));
 }
 
 void TransitionElementsKindOrCheckMap::GenerateCode(
     MaglevAssembler* masm, const ProcessingState& state) {
-  Register object = ToRegister(object_input());
-  Register map = ToRegister(map_input());
+  Register object = ToRegister(input(kObjectIndex));
+  Register map = ToRegister(input(kMapIndex));
 
   ZoneLabelRef done(masm);
 
@@ -7202,14 +7201,14 @@ void TransitionElementsKindOrCheckMap::GenerateCode(
 }
 
 void CheckTypedArrayNotDetached::SetValueLocationConstraints() {
-  UseRegister(object_input());
+  UseRegister(input(kObjectIndex));
   set_temporaries_needed(1);
 }
 
 void CheckTypedArrayNotDetached::GenerateCode(MaglevAssembler* masm,
                                               const ProcessingState& state) {
   MaglevAssembler::TemporaryRegisterScope temps(masm);
-  Register object = ToRegister(object_input());
+  Register object = ToRegister(input(kObjectIndex));
   Register scratch = temps.Acquire();
   __ DeoptIfBufferDetached(object, scratch, this);
 }
@@ -7228,12 +7227,12 @@ void GetContinuationPreservedEmbedderData::GenerateCode(
 }
 
 void SetContinuationPreservedEmbedderData::SetValueLocationConstraints() {
-  UseRegister(data_input());
+  UseRegister(input());
 }
 
 void SetContinuationPreservedEmbedderData::GenerateCode(
     MaglevAssembler* masm, const ProcessingState& state) {
-  Register data = ToRegister(data_input());
+  Register data = ToRegister(input());
   MaglevAssembler::TemporaryRegisterScope temps(masm);
   MemOperand reference = __ ExternalReferenceAsOperand(
       IsolateFieldId::kContinuationPreservedEmbedderData);
@@ -7376,17 +7375,17 @@ void GenerateConstantTypedArrayStore(MaglevAssembler* masm,
 
 #define DEF_LOAD_TYPED_ARRAY(Name, ResultReg, ToResultReg)                   \
   void Name::SetValueLocationConstraints() {                                 \
-    UseRegister(object_input());                                             \
-    UseRegister(index_input());                                              \
+    UseRegister(input(kObjectIndex));                                        \
+    UseRegister(input(kIndexIndex));                                         \
     DefineAsRegister(this);                                                  \
     set_temporaries_needed(1);                                               \
   }                                                                          \
   void Name::GenerateCode(MaglevAssembler* masm,                             \
                           const ProcessingState& state) {                    \
-    Register index = ToRegister(index_input());                              \
+    Register index = ToRegister(input(kIndexIndex));                         \
     ResultReg result_reg = ToResultReg(result());                            \
                                                                              \
-    Register object = ToRegister(object_input());                            \
+    Register object = ToRegister(input(kObjectIndex));                       \
     GenerateTypedArrayLoad(masm, object, index, result_reg, elements_kind_); \
   }
 
@@ -7400,13 +7399,13 @@ DEF_LOAD_TYPED_ARRAY(LoadDoubleTypedArrayElement, DoubleRegister,
 
 #define DEF_LOAD_CONSTANT_TYPED_ARRAY(Name, ResultReg, ToResultReg)        \
   void Name::SetValueLocationConstraints() {                               \
-    UseRegister(index_input());                                            \
+    UseRegister(input(kIndexIndex));                                       \
     DefineAsRegister(this);                                                \
     set_temporaries_needed(1);                                             \
   }                                                                        \
   void Name::GenerateCode(MaglevAssembler* masm,                           \
                           const ProcessingState& state) {                  \
-    Register index = ToRegister(index_input());                            \
+    Register index = ToRegister(input(kIndexIndex));                       \
     ResultReg result_reg = ToResultReg(result());                          \
     GenerateConstantTypedArrayLoad(masm, typed_array(), index, result_reg, \
                                    elements_kind_);                        \
@@ -7424,16 +7423,16 @@ DEF_LOAD_CONSTANT_TYPED_ARRAY(LoadDoubleConstantTypedArrayElement,
 
 #define DEF_STORE_TYPED_ARRAY(Name, ValueReg, ToValueReg)                \
   void Name::SetValueLocationConstraints() {                             \
-    UseRegister(object_input());                                         \
-    UseRegister(index_input());                                          \
-    UseRegister(value_input());                                          \
+    UseRegister(input(kObjectIndex));                                    \
+    UseRegister(input(kIndexIndex));                                     \
+    UseRegister(input(kValueIndex));                                     \
     set_temporaries_needed(1);                                           \
   }                                                                      \
   void Name::GenerateCode(MaglevAssembler* masm,                         \
                           const ProcessingState& state) {                \
-    Register index = ToRegister(index_input());                          \
-    ValueReg value = ToValueReg(value_input());                          \
-    Register object = ToRegister(object_input());                        \
+    Register index = ToRegister(input(kIndexIndex));                     \
+    ValueReg value = ToValueReg(input(kValueIndex));                     \
+    Register object = ToRegister(input(kObjectIndex));                   \
     GenerateTypedArrayStore(masm, object, index, value, elements_kind_); \
   }
 
@@ -7445,14 +7444,14 @@ DEF_STORE_TYPED_ARRAY(StoreDoubleTypedArrayElement, DoubleRegister,
 
 #define DEF_STORE_CONSTANT_TYPED_ARRAY(Name, ValueReg, ToValueReg)     \
   void Name::SetValueLocationConstraints() {                           \
-    UseRegister(index_input());                                        \
-    UseRegister(value_input());                                        \
+    UseRegister(input(kIndexIndex));                                   \
+    UseRegister(input(kValueIndex));                                   \
     set_temporaries_needed(1);                                         \
   }                                                                    \
   void Name::GenerateCode(MaglevAssembler* masm,                       \
                           const ProcessingState& state) {              \
-    Register index = ToRegister(index_input());                        \
-    ValueReg value = ToValueReg(value_input());                        \
+    Register index = ToRegister(input(kIndexIndex));                   \
+    ValueReg value = ToValueReg(input(kValueIndex));                   \
     GenerateConstantTypedArrayStore(masm, typed_array(), index, value, \
                                     elements_kind_);                   \
   }
@@ -7570,7 +7569,7 @@ int TryOnStackReplacement::MaxCallStackArgs() const {
   return 1;
 }
 void TryOnStackReplacement::SetValueLocationConstraints() {
-  UseAny(closure());
+  UseAny(input(kClosureIndex));
   set_temporaries_needed(2);
 }
 void TryOnStackReplacement::GenerateCode(MaglevAssembler* masm,
@@ -7614,28 +7613,26 @@ void JumpLoop::GenerateCode(MaglevAssembler* masm,
   __ Jump(target()->label());
 }
 
-void BranchIfSmi::SetValueLocationConstraints() {
-  UseRegister(condition_input());
-}
+void BranchIfSmi::SetValueLocationConstraints() { UseRegister(input()); }
 void BranchIfSmi::GenerateCode(MaglevAssembler* masm,
                                const ProcessingState& state) {
-  __ Branch(__ CheckSmi(ToRegister(condition_input())), if_true(), if_false(),
+  __ Branch(__ CheckSmi(ToRegister(input())), if_true(), if_false(),
             state.next_block());
 }
 
 void BranchIfRootConstant::SetValueLocationConstraints() {
-  UseRegister(condition_input());
+  UseRegister(input());
 }
 void BranchIfRootConstant::GenerateCode(MaglevAssembler* masm,
                                         const ProcessingState& state) {
-  __ CompareRoot(ToRegister(condition_input()), root_index());
+  __ CompareRoot(ToRegister(input()), root_index());
   __ Branch(ConditionFor(Operation::kEqual), if_true(), if_false(),
             state.next_block());
 }
 
 void BranchIfToBooleanTrue::SetValueLocationConstraints() {
   // TODO(victorgomes): consider using any input instead.
-  UseRegister(condition_input());
+  UseRegister(input());
 }
 void BranchIfToBooleanTrue::GenerateCode(MaglevAssembler* masm,
                                          const ProcessingState& state) {
@@ -7645,32 +7642,32 @@ void BranchIfToBooleanTrue::GenerateCode(MaglevAssembler* masm,
   ZoneLabelRef false_label =
       ZoneLabelRef::UnsafeFromLabelPointer(if_false()->label());
   bool fallthrough_when_true = (if_true() == state.next_block());
-  __ ToBoolean(ToRegister(condition_input()), check_type(), true_label,
-               false_label, fallthrough_when_true);
+  __ ToBoolean(ToRegister(input()), check_type(), true_label, false_label,
+               fallthrough_when_true);
 }
 
 void BranchIfInt32ToBooleanTrue::SetValueLocationConstraints() {
   // TODO(victorgomes): consider using any input instead.
-  UseRegister(condition_input());
+  UseRegister(input());
 }
 void BranchIfInt32ToBooleanTrue::GenerateCode(MaglevAssembler* masm,
                                               const ProcessingState& state) {
-  __ CompareInt32AndBranch(ToRegister(condition_input()), 0, kNotEqual,
-                           if_true(), if_false(), state.next_block());
+  __ CompareInt32AndBranch(ToRegister(input()), 0, kNotEqual, if_true(),
+                           if_false(), state.next_block());
 }
 
 void BranchIfIntPtrToBooleanTrue::SetValueLocationConstraints() {
   // TODO(victorgomes): consider using any input instead.
-  UseRegister(condition_input());
+  UseRegister(input());
 }
 void BranchIfIntPtrToBooleanTrue::GenerateCode(MaglevAssembler* masm,
                                                const ProcessingState& state) {
-  __ CompareIntPtrAndBranch(ToRegister(condition_input()), 0, kNotEqual,
-                            if_true(), if_false(), state.next_block());
+  __ CompareIntPtrAndBranch(ToRegister(input()), 0, kNotEqual, if_true(),
+                            if_false(), state.next_block());
 }
 
 void BranchIfFloat64ToBooleanTrue::SetValueLocationConstraints() {
-  UseRegister(condition_input());
+  UseRegister(input());
   set_double_temporaries_needed(1);
 }
 void BranchIfFloat64ToBooleanTrue::GenerateCode(MaglevAssembler* masm,
@@ -7679,21 +7676,21 @@ void BranchIfFloat64ToBooleanTrue::GenerateCode(MaglevAssembler* masm,
   DoubleRegister double_scratch = temps.AcquireDouble();
 
   __ Move(double_scratch, 0.0);
-  __ CompareFloat64AndBranch(ToDoubleRegister(condition_input()),
-                             double_scratch, kEqual, if_false(), if_true(),
-                             state.next_block(), if_false());
+  __ CompareFloat64AndBranch(ToDoubleRegister(input()), double_scratch, kEqual,
+                             if_false(), if_true(), state.next_block(),
+                             if_false());
 }
 
 #ifdef V8_ENABLE_EXPERIMENTAL_UNDEFINED_DOUBLE
 void BranchIfFloat64IsUndefinedOrHole::SetValueLocationConstraints() {
-  UseRegister(condition_input());
+  UseRegister(input());
   set_temporaries_needed(1);
 }
 void BranchIfFloat64IsUndefinedOrHole::GenerateCode(
     MaglevAssembler* masm, const ProcessingState& state) {
   MaglevAssembler::TemporaryRegisterScope temps(masm);
   Register scratch = temps.Acquire();
-  DoubleRegister input = ToDoubleRegister(condition_input());
+  DoubleRegister input = ToDoubleRegister(input());
   // See MaglevAssembler::Branch.
   bool fallthrough_when_true = if_true() == state.next_block();
   bool fallthrough_when_false = if_false() == state.next_block();
@@ -7719,14 +7716,14 @@ void BranchIfFloat64IsUndefinedOrHole::GenerateCode(
 #endif  // V8_ENABLE_EXPERIMENTAL_UNDEFINED_DOUBLE
 
 void BranchIfFloat64IsHole::SetValueLocationConstraints() {
-  UseRegister(condition_input());
+  UseRegister(input());
   set_temporaries_needed(1);
 }
 void BranchIfFloat64IsHole::GenerateCode(MaglevAssembler* masm,
                                          const ProcessingState& state) {
   MaglevAssembler::TemporaryRegisterScope temps(masm);
   Register scratch = temps.Acquire();
-  DoubleRegister input = ToDoubleRegister(condition_input());
+  DoubleRegister value = ToDoubleRegister(input());
   // See MaglevAssembler::Branch.
   bool fallthrough_when_true = if_true() == state.next_block();
   bool fallthrough_when_false = if_false() == state.next_block();
@@ -7737,10 +7734,10 @@ void BranchIfFloat64IsHole::GenerateCode(MaglevAssembler* masm,
       return;
     }
     // Jump over the false block if true, otherwise fall through into it.
-    __ JumpIfHoleNan(input, scratch, if_true()->label(), Label::kFar);
+    __ JumpIfHoleNan(value, scratch, if_true()->label(), Label::kFar);
   } else {
     // Jump to the false block if true.
-    __ JumpIfNotHoleNan(input, scratch, if_false()->label(), Label::kFar);
+    __ JumpIfNotHoleNan(value, scratch, if_false()->label(), Label::kFar);
     // Jump to the true block if it's not the next block.
     if (!fallthrough_when_true) {
       __ Jump(if_true()->label(), Label::kFar);
@@ -7796,60 +7793,60 @@ void HoleyFloat64IsHole::GenerateCode(MaglevAssembler* masm,
 #endif  // V8_ENABLE_EXPERIMENTAL_UNDEFINED_DOUBLE
 
 void BranchIfFloat64Compare::SetValueLocationConstraints() {
-  UseRegister(left_input());
-  UseRegister(right_input());
+  UseRegister(input(kLeftIndex));
+  UseRegister(input(kRightIndex));
 }
 void BranchIfFloat64Compare::GenerateCode(MaglevAssembler* masm,
                                           const ProcessingState& state) {
-  DoubleRegister left = ToDoubleRegister(left_input());
-  DoubleRegister right = ToDoubleRegister(right_input());
+  DoubleRegister left = ToDoubleRegister(input(kLeftIndex));
+  DoubleRegister right = ToDoubleRegister(input(kRightIndex));
   __ CompareFloat64AndBranch(left, right, ConditionForFloat64(operation_),
                              if_true(), if_false(), state.next_block(),
                              if_false());
 }
 
 void BranchIfReferenceEqual::SetValueLocationConstraints() {
-  UseRegister(left_input());
-  UseRegister(right_input());
+  UseRegister(input(kLeftIndex));
+  UseRegister(input(kRightIndex));
 }
 void BranchIfReferenceEqual::GenerateCode(MaglevAssembler* masm,
                                           const ProcessingState& state) {
-  Register left = ToRegister(left_input());
-  Register right = ToRegister(right_input());
+  Register left = ToRegister(input(kLeftIndex));
+  Register right = ToRegister(input(kRightIndex));
   __ CmpTagged(left, right);
   __ Branch(kEqual, if_true(), if_false(), state.next_block());
 }
 
 void BranchIfInt32Compare::SetValueLocationConstraints() {
-  UseRegister(left_input());
-  UseRegister(right_input());
+  UseRegister(input(kLeftIndex));
+  UseRegister(input(kRightIndex));
 }
 void BranchIfInt32Compare::GenerateCode(MaglevAssembler* masm,
                                         const ProcessingState& state) {
-  Register left = ToRegister(left_input());
-  Register right = ToRegister(right_input());
+  Register left = ToRegister(input(kLeftIndex));
+  Register right = ToRegister(input(kRightIndex));
   __ CompareInt32AndBranch(left, right, ConditionFor(operation_), if_true(),
                            if_false(), state.next_block());
 }
 
 void BranchIfUint32Compare::SetValueLocationConstraints() {
-  UseRegister(left_input());
-  UseRegister(right_input());
+  UseRegister(input(kLeftIndex));
+  UseRegister(input(kRightIndex));
 }
 void BranchIfUint32Compare::GenerateCode(MaglevAssembler* masm,
                                          const ProcessingState& state) {
-  Register left = ToRegister(left_input());
-  Register right = ToRegister(right_input());
+  Register left = ToRegister(input(kLeftIndex));
+  Register right = ToRegister(input(kRightIndex));
   __ CompareInt32AndBranch(left, right, UnsignedConditionFor(operation_),
                            if_true(), if_false(), state.next_block());
 }
 
 void BranchIfUndefinedOrNull::SetValueLocationConstraints() {
-  UseRegister(condition_input());
+  UseRegister(input());
 }
 void BranchIfUndefinedOrNull::GenerateCode(MaglevAssembler* masm,
                                            const ProcessingState& state) {
-  Register value = ToRegister(condition_input());
+  Register value = ToRegister(input());
   __ JumpIfRoot(value, RootIndex::kUndefinedValue, if_true()->label());
   __ JumpIfRoot(value, RootIndex::kNullValue, if_true()->label());
   auto* next_block = state.next_block();
@@ -7859,12 +7856,12 @@ void BranchIfUndefinedOrNull::GenerateCode(MaglevAssembler* masm,
 }
 
 void BranchIfUndetectable::SetValueLocationConstraints() {
-  UseRegister(condition_input());
+  UseRegister(input());
   set_temporaries_needed(1);
 }
 void BranchIfUndetectable::GenerateCode(MaglevAssembler* masm,
                                         const ProcessingState& state) {
-  Register value = ToRegister(condition_input());
+  Register value = ToRegister(input());
   MaglevAssembler::TemporaryRegisterScope temps(masm);
   Register scratch = temps.Acquire();
 
@@ -7880,13 +7877,13 @@ void BranchIfUndetectable::GenerateCode(MaglevAssembler* masm,
 }
 
 void TestUndetectable::SetValueLocationConstraints() {
-  UseRegister(value());
+  UseRegister(input());
   set_temporaries_needed(1);
   DefineAsRegister(this);
 }
 void TestUndetectable::GenerateCode(MaglevAssembler* masm,
                                     const ProcessingState& state) {
-  Register object = ToRegister(value());
+  Register object = ToRegister(input());
   Register return_value = ToRegister(result());
   MaglevAssembler::TemporaryRegisterScope temps(masm);
   Register scratch = temps.Acquire();
@@ -7905,31 +7902,29 @@ void TestUndetectable::GenerateCode(MaglevAssembler* masm,
 }
 
 void BranchIfTypeOf::SetValueLocationConstraints() {
-  UseRegister(value_input());
+  UseRegister(input(kValueIndex));
   // One temporary for TestTypeOf.
   set_temporaries_needed(1);
 }
 void BranchIfTypeOf::GenerateCode(MaglevAssembler* masm,
                                   const ProcessingState& state) {
-  Register value = ToRegister(value_input());
+  Register value = ToRegister(input(kValueIndex));
   __ TestTypeOf(value, literal_, if_true()->label(), Label::kFar,
                 if_true() == state.next_block(), if_false()->label(),
                 Label::kFar, if_false() == state.next_block());
 }
 
-void BranchIfJSReceiver::SetValueLocationConstraints() {
-  UseRegister(condition_input());
-}
+void BranchIfJSReceiver::SetValueLocationConstraints() { UseRegister(input()); }
 void BranchIfJSReceiver::GenerateCode(MaglevAssembler* masm,
                                       const ProcessingState& state) {
-  Register value = ToRegister(condition_input());
+  Register value = ToRegister(input());
   __ JumpIfSmi(value, if_false()->label());
   __ JumpIfJSAnyIsNotPrimitive(value, if_true()->label());
   __ jmp(if_false()->label());
 }
 
 void Switch::SetValueLocationConstraints() {
-  UseAndClobberRegister(value());
+  UseAndClobberRegister(input());
   set_temporaries_needed(1);
 }
 void Switch::GenerateCode(MaglevAssembler* masm, const ProcessingState& state) {
@@ -7941,7 +7936,7 @@ void Switch::GenerateCode(MaglevAssembler* masm, const ProcessingState& state) {
     block->set_start_block_of_switch_case(true);
     labels[i] = block->label();
   }
-  Register val = ToRegister(value());
+  Register val = ToRegister(input());
   // Switch requires {val} (the switch's condition) to be 64-bit, but maglev
   // usually manipulates/creates 32-bit integers. We thus sign-extend {val} to
   // 64-bit to have the correct value for negative numbers.
@@ -8544,7 +8539,7 @@ void StoreMap::ClearUnstableNodeAspects(bool is_tracing_enabled,
       return;
     case Kind::kTransitioning: {
       if (NodeInfo* node_info =
-              known_node_aspects.TryGetInfoFor(object_input().node())) {
+              known_node_aspects.TryGetInfoFor(input(kObjectIndex).node())) {
         if (node_info->possible_maps_are_known() &&
             node_info->possible_maps().size() == 1) {
           compiler::MapRef old_map = node_info->possible_maps().at(0);
