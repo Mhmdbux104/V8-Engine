@@ -161,7 +161,7 @@ void Phi::RecordUseReprHint(UseRepresentationSet repr_mask) {
     if (merge_state()->is_unmerged_loop()) --bound_inputs;
 
     for (int i = 0; i < bound_inputs; i++) {
-      if (Phi* phi_input = input(i).node()->TryCast<Phi>()) {
+      if (Phi* phi_input = input_node(i)->TryCast<Phi>()) {
         phi_input->RecordUseReprHint(repr_mask);
       }
     }
@@ -174,9 +174,9 @@ void Phi::SetUseRequires31BitValue() {
   auto inputs =
       is_loop_phi() ? merge_state_->predecessors_so_far() : input_count();
   for (uint32_t i = 0; i < inputs; ++i) {
-    ValueNode* input_node = input(i).node();
-    DCHECK(input_node);
-    if (auto phi = input_node->TryCast<Phi>()) {
+    ValueNode* input = input_node(i);
+    DCHECK(input);
+    if (auto phi = input->TryCast<Phi>()) {
       phi->SetUseRequires31BitValue();
     }
   }
@@ -194,8 +194,8 @@ namespace {
 bool IsStoreToNonEscapedObject(const NodeBase* node) {
   if (CanBeStoreToNonEscapedObject(node->opcode())) {
     DCHECK_GT(node->input_count(), 0);
-    if (InlinedAllocation* alloc =
-            node->input(0).node()->template TryCast<InlinedAllocation>()) {
+    if (const InlinedAllocation* alloc =
+            node->input_node()->template TryCast<InlinedAllocation>()) {
       return alloc->HasBeenAnalysed() && alloc->HasBeenElided();
     }
   }
@@ -209,8 +209,7 @@ void PrintInputs(std::ostream& os, const NodeBase* node,
   os << " [";
   for (int i = 0; i < node->input_count(); i++) {
     if (i != 0) os << ", ";
-    GetCurrentGraphLabeller()->PrintInput(os, node->input(i),
-                                          has_regalloc_data);
+    GetCurrentGraphLabeller()->PrintInput(os, node, i, has_regalloc_data);
   }
   os << "]";
 }
@@ -401,11 +400,6 @@ bool FromConstantToBool(LocalIsolate* local_isolate, ValueNode* node) {
   }
 }
 
-void Input::clear() {
-  node_->remove_use();
-  node_ = nullptr;
-}
-
 DeoptInfo::DeoptInfo(Zone* zone, DeoptFrame* top_frame,
                      compiler::FeedbackSource feedback_to_update)
     : top_frame_(top_frame), feedback_to_update_(feedback_to_update) {}
@@ -497,7 +491,7 @@ void ValueNode::SetHint(compiler::InstructionOperand hint) {
   if (node_info->result().operand().IsUnallocated()) {
     auto operand = compiler::UnallocatedOperand::cast(result);
     if (operand.HasSameAsInputPolicy()) {
-      input(operand.input_index()).node()->SetHint(hint);
+      input_node(operand.input_index())->SetHint(hint);
     }
   }
   if (this->Is<Phi>()) {
@@ -506,7 +500,7 @@ void ValueNode::SetHint(compiler::InstructionOperand hint) {
       if (phi->is_loop_phi() && phi->is_backedge_offset(i)) {
         continue;
       }
-      input(i).node()->SetHint(hint);
+      input_node(i)->SetHint(hint);
     }
   }
 }
@@ -541,7 +535,7 @@ NodeType ValueNode::GetStaticType(compiler::JSHeapBroker* broker) {
     case Opcode::kPhi:
       return Cast<Phi>()->type();
     case Opcode::kReturnedValue:
-      return input(0).node()->GetStaticType(broker);
+      return input_node()->GetStaticType(broker);
     case Opcode::kCheckedSmiTagInt32:
     case Opcode::kCheckedSmiTagUint32:
     case Opcode::kCheckedSmiTagIntPtr:
@@ -893,7 +887,7 @@ ValueRepresentation ToValueRepresentation(MachineType type) {
 
 void CheckValueInputIs(const NodeBase* node, int i,
                        ValueRepresentation expected) {
-  ValueNode* input = node->input(i).node();
+  const ValueNode* input = node->input_node(i);
   DCHECK(!input->Is<Identity>());
   ValueRepresentation got = input->properties().value_representation();
   bool valid = ValueRepresentationIs(got, expected);
@@ -910,7 +904,7 @@ void CheckValueInputIs(const NodeBase* node, int i,
 }
 
 void CheckValueInputIs(const NodeBase* node, int i, Opcode expected) {
-  ValueNode* input = node->input(i).node();
+  const ValueNode* input = node->input_node(i);
   Opcode got = input->opcode();
   if (got != expected) {
     std::ostringstream str;
@@ -960,7 +954,7 @@ void Call::VerifyInputs() const {
 #ifdef V8_COMPRESS_POINTERS
 void Call::MarkTaggedInputsAsDecompressing() {
   for (int i = 0; i < input_count(); i++) {
-    input(i).node()->SetTaggedResultNeedsDecompress();
+    input_node(i)->SetTaggedResultNeedsDecompress();
   }
 }
 #endif
@@ -974,7 +968,7 @@ void CallForwardVarargs::VerifyInputs() const {
 #ifdef V8_COMPRESS_POINTERS
 void CallForwardVarargs::MarkTaggedInputsAsDecompressing() {
   for (int i = 0; i < input_count(); i++) {
-    input(i).node()->SetTaggedResultNeedsDecompress();
+    input_node(i)->SetTaggedResultNeedsDecompress();
   }
 }
 #endif
@@ -988,7 +982,7 @@ void CallWithArrayLike::VerifyInputs() const {
 #ifdef V8_COMPRESS_POINTERS
 void CallWithArrayLike::MarkTaggedInputsAsDecompressing() {
   for (int i = 0; i < input_count(); i++) {
-    input(i).node()->SetTaggedResultNeedsDecompress();
+    input_node(i)->SetTaggedResultNeedsDecompress();
   }
 }
 #endif
@@ -1002,7 +996,7 @@ void CallWithSpread::VerifyInputs() const {
 #ifdef V8_COMPRESS_POINTERS
 void CallWithSpread::MarkTaggedInputsAsDecompressing() {
   for (int i = 0; i < input_count(); i++) {
-    input(i).node()->SetTaggedResultNeedsDecompress();
+    input_node(i)->SetTaggedResultNeedsDecompress();
   }
 }
 #endif
@@ -1016,7 +1010,7 @@ void CallSelf::VerifyInputs() const {
 #ifdef V8_COMPRESS_POINTERS
 void CallSelf::MarkTaggedInputsAsDecompressing() {
   for (int i = 0; i < input_count(); i++) {
-    input(i).node()->SetTaggedResultNeedsDecompress();
+    input_node(i)->SetTaggedResultNeedsDecompress();
   }
 }
 #endif
@@ -1030,7 +1024,7 @@ void CallKnownJSFunction::VerifyInputs() const {
 #ifdef V8_COMPRESS_POINTERS
 void CallKnownJSFunction::MarkTaggedInputsAsDecompressing() {
   for (int i = 0; i < input_count(); i++) {
-    input(i).node()->SetTaggedResultNeedsDecompress();
+    input_node(i)->SetTaggedResultNeedsDecompress();
   }
 }
 #endif
@@ -1044,7 +1038,7 @@ void CallKnownApiFunction::VerifyInputs() const {
 #ifdef V8_COMPRESS_POINTERS
 void CallKnownApiFunction::MarkTaggedInputsAsDecompressing() {
   for (int i = 0; i < input_count(); i++) {
-    input(i).node()->SetTaggedResultNeedsDecompress();
+    input_node(i)->SetTaggedResultNeedsDecompress();
   }
 }
 #endif
@@ -1058,7 +1052,7 @@ void Construct::VerifyInputs() const {
 #ifdef V8_COMPRESS_POINTERS
 void Construct::MarkTaggedInputsAsDecompressing() {
   for (int i = 0; i < input_count(); i++) {
-    input(i).node()->SetTaggedResultNeedsDecompress();
+    input_node(i)->SetTaggedResultNeedsDecompress();
   }
 }
 #endif
@@ -1072,7 +1066,7 @@ void ConstructWithSpread::VerifyInputs() const {
 #ifdef V8_COMPRESS_POINTERS
 void ConstructWithSpread::MarkTaggedInputsAsDecompressing() {
   for (int i = 0; i < input_count(); i++) {
-    input(i).node()->SetTaggedResultNeedsDecompress();
+    input_node(i)->SetTaggedResultNeedsDecompress();
   }
 }
 #endif
@@ -1111,7 +1105,7 @@ void CallBuiltin::MarkTaggedInputsAsDecompressing() {
   int count = input_count();
   // Set context.
   if (descriptor.HasContextParameter()) {
-    input(count - 1).node()->SetTaggedResultNeedsDecompress();
+    input_node(count - 1)->SetTaggedResultNeedsDecompress();
     count--;
   }
   int i = 0;
@@ -1121,7 +1115,7 @@ void CallBuiltin::MarkTaggedInputsAsDecompressing() {
                            ? descriptor.GetParameterType(i)
                            : MachineType::AnyTagged();
     if (type.IsTagged() && !type.IsTaggedSigned()) {
-      input(i).node()->SetTaggedResultNeedsDecompress();
+      input_node(i)->SetTaggedResultNeedsDecompress();
     }
   }
 }
@@ -1136,7 +1130,7 @@ void CallCPPBuiltin::VerifyInputs() const {
 #ifdef V8_COMPRESS_POINTERS
 void CallCPPBuiltin::MarkTaggedInputsAsDecompressing() {
   for (int i = 0; i < input_count(); i++) {
-    input(i).node()->SetTaggedResultNeedsDecompress();
+    input_node(i)->SetTaggedResultNeedsDecompress();
   }
 }
 #endif
@@ -1150,7 +1144,7 @@ void CallRuntime::VerifyInputs() const {
 #ifdef V8_COMPRESS_POINTERS
 void CallRuntime::MarkTaggedInputsAsDecompressing() {
   for (int i = 0; i < input_count(); i++) {
-    input(i).node()->SetTaggedResultNeedsDecompress();
+    input_node(i)->SetTaggedResultNeedsDecompress();
   }
 }
 #endif
@@ -1158,9 +1152,11 @@ void CallRuntime::MarkTaggedInputsAsDecompressing() {
 void StoreTaggedFieldNoWriteBarrier::VerifyInputs() const {
   Base::VerifyInputs();
   if (auto host_alloc =
-          input(kObjectIndex).node()->TryCast<InlinedAllocation>()) {
-    if (input(kValueIndex).node()->Is<InlinedAllocation>()) {
-      CHECK_EQ(host_alloc->allocation_block()->allocation_type(),
+          input_node(kObjectIndex)->TryCast<InlinedAllocation>()) {
+    if (input_node(kValueIndex)->Is<InlinedAllocation>()) {
+      CHECK_EQ(host_alloc->input_node(InlinedAllocation::kAllocationBlockIndex)
+                   ->Cast<AllocationBlock>()
+                   ->allocation_type(),
                AllocationType::kYoung);
     }
   }
@@ -1204,7 +1200,7 @@ void AllocationBlock::TryPretenure(ValueNode* value) {
   } else if (auto phi = value->TryCast<Phi>()) {
     if (!phi->is_loop_phi() || !phi->is_unmerged_loop_phi()) {
       for (int i = 0; i < phi->input_count(); ++i) {
-        auto phi_input = phi->input(i).node();
+        auto phi_input = phi->input_node(i);
         if (auto phi_alloc = phi_input->TryCast<InlinedAllocation>()) {
           phi_alloc->allocation_block()->TryPretenure();
         }
@@ -1535,7 +1531,7 @@ void Deopt::GenerateCode(MaglevAssembler* masm, const ProcessingState& state) {
 }
 
 void Phi::SetValueLocationConstraints() {
-  for (Input& input : *this) {
+  for (Input input : inputs()) {
     UseAny(input);
   }
 
@@ -2733,7 +2729,7 @@ void GetIterator::GenerateCode(MaglevAssembler* masm,
 
 void Int32Compare::SetValueLocationConstraints() {
   UseRegister(input(kLeftIndex));
-  if (input(kRightIndex).node()->Is<Int32Constant>()) {
+  if (input_node(kRightIndex)->Is<Int32Constant>()) {
     UseAny(input(kRightIndex));
   } else {
     UseRegister(input(kRightIndex));
@@ -2746,7 +2742,7 @@ void Int32Compare::GenerateCode(MaglevAssembler* masm,
   Register result = ToRegister(this->result());
   Label is_true, end;
   if (Int32Constant* constant =
-          input(kRightIndex).node()->TryCast<Int32Constant>()) {
+          input_node(kRightIndex)->TryCast<Int32Constant>()) {
     int32_t right_value = constant->value();
     __ CompareInt32AndJumpIf(ToRegister(input(kLeftIndex)), right_value,
                              ConditionFor(operation()), &is_true,
@@ -3342,8 +3338,8 @@ void StoreMap::GenerateCode(MaglevAssembler* masm,
 
   switch (kind()) {
     case Kind::kInlinedAllocation: {
-      DCHECK(input(kObjectIndex).node()->Cast<InlinedAllocation>());
-      auto inlined = input(kObjectIndex).node()->Cast<InlinedAllocation>();
+      DCHECK(input_node(kObjectIndex)->Cast<InlinedAllocation>());
+      auto inlined = input_node(kObjectIndex)->Cast<InlinedAllocation>();
       if (inlined->allocation_block()->allocation_type() ==
           AllocationType::kYoung) {
         __ StoreTaggedFieldNoWriteBarrier(object, HeapObject::kMapOffset,
@@ -5586,8 +5582,8 @@ void ConsStringMap::GenerateCode(MaglevAssembler* masm,
   // we only need to check the input(kRightIndex) and if it is one byte too,
   // already have the result in the correct register.
   bool left_contains_one_byte_res_map =
-      input(kLeftIndex).node()->Is<RootConstant>() &&
-      input(kLeftIndex).node()->Cast<RootConstant>()->index() ==
+      input_node(kLeftIndex)->Is<RootConstant>() &&
+      input_node(kLeftIndex)->Cast<RootConstant>()->index() ==
           RootIndex::kConsOneByteStringMap;
 
 #ifdef V8_STATIC_ROOTS
@@ -8152,7 +8148,7 @@ void CheckMapsWithMigrationAndDeopt::PrintParams(std::ostream& os) const {
 }
 
 void TransitionElementsKindOrCheckMap::PrintParams(std::ostream& os) const {
-  os << "(" << Node::input(0).node() << ", [";
+  os << "(" << input_node() << ", [";
   os << *transition_target().object();
   for (compiler::MapRef source : transition_sources()) {
     os << ", " << *source.object();
@@ -8539,7 +8535,7 @@ void StoreMap::ClearUnstableNodeAspects(bool is_tracing_enabled,
       return;
     case Kind::kTransitioning: {
       if (NodeInfo* node_info =
-              known_node_aspects.TryGetInfoFor(input(kObjectIndex).node())) {
+              known_node_aspects.TryGetInfoFor(input_node(kObjectIndex))) {
         if (node_info->possible_maps_are_known() &&
             node_info->possible_maps().size() == 1) {
           compiler::MapRef old_map = node_info->possible_maps().at(0);
@@ -8587,7 +8583,7 @@ template class CheckedNumberOrOddballToFloat64OrHoleyFloat64<
     CheckedNumberOrOddballToHoleyFloat64, ValueRepresentation::kHoleyFloat64>;
 
 std::optional<int32_t> NodeBase::TryGetInt32ConstantInput(int index) {
-  Node* node = input(index).node();
+  Node* node = input_node(index);
   if (auto smi = node->TryCast<SmiConstant>()) {
     return smi->value().value();
   }
@@ -8605,7 +8601,7 @@ RangeType ValueNode::GetRange() const {
     return RangeType(value);
   }
   if (properties().is_conversion()) {
-    return input(0).node()->GetRange();
+    return input_node()->GetRange();
   }
   switch (value_representation()) {
     case ValueRepresentation::kInt32:

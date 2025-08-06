@@ -39,8 +39,7 @@ void MaglevAssembler::AllocateTwoByteString(RegisterSnapshot register_snapshot,
   StoreInt32Field(result, offsetof(String, length_), length);
 }
 
-Register MaglevAssembler::FromAnyToRegister(const Input& input,
-                                            Register scratch) {
+Register MaglevAssembler::FromAnyToRegister(Input input, Register scratch) {
   if (input.operand().IsConstant()) {
     input.node()->LoadToRegister(this, scratch);
     return scratch;

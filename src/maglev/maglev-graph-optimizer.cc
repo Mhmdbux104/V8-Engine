@@ -63,7 +63,7 @@ void MaglevGraphOptimizer::PostProcessNode(ControlNode*) {}
 ValueNode* MaglevGraphOptimizer::GetInputAt(int index) const {
   CHECK_NOT_NULL(current_node_);
   DCHECK_LT(index, current_node()->input_count());
-  ValueNode* input = current_node()->input(index).node();
+  ValueNode* input = current_node()->input_node(index);
   input = input->UnwrapIdentities();
   return input;
 }
@@ -857,7 +857,7 @@ ProcessResult MaglevGraphOptimizer::VisitCheckedSmiUntag() {
     return ReplaceWith(reducer_.GetInt32Constant(cst.value()));
   }
   if (input->Is<ReturnedValue>()) {
-    ValueNode* value = input->input(0).node()->UnwrapIdentities();
+    ValueNode* value = input->input_node(0)->UnwrapIdentities();
     if (value->is_int32()) {
       return ReplaceWith(value);
     }

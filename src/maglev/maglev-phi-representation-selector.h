@@ -119,17 +119,16 @@ class MaglevPhiRepresentationSelector {
   template <IsUntaggingT UntaggingNodeT>
   ProcessResult UpdateNodeInputs(UntaggingNodeT* node,
                                  const ProcessingState* state) {
-    if (node->NodeBase::input(0).node()->template Is<Phi>() &&
-        node->NodeBase::input(0).node()->value_representation() !=
+    if (node->input_node()->template Is<Phi>() &&
+        node->input_node()->value_representation() !=
             ValueRepresentation::kTagged) {
       DCHECK_EQ(node->input_count(), 1);
       // This untagging conversion is outdated, since its input has been
       // untagged. Depending on the conversion, it might need to be replaced
       // by another untagged->untagged conversion, or it might need to be
       // removed altogether (or rather, replaced by an identity node).
-      return UpdateUntaggingOfPhi(
-          node->NodeBase::input(0).node()->template Cast<Phi>(),
-          node->template Cast<ValueNode>());
+      return UpdateUntaggingOfPhi(node->input_node()->template Cast<Phi>(),
+                                  node->template Cast<ValueNode>());
     }
     return ProcessResult::kContinue;
   }
@@ -147,10 +146,10 @@ class MaglevPhiRepresentationSelector {
     static_assert(!IsUntagging(NodeBase::opcode_of<NodeT>));
 
     for (int i = 0; i < node->input_count(); i++) {
-      ValueNode* input = node->NodeBase::input(i).node();
+      ValueNode* input = node->input_node(i);
       if (input->Is<Identity>()) {
         // Bypassing the identity
-        node->change_input(i, input->NodeBase::input(0).node());
+        node->change_input(i, input->input_node());
       } else if (Phi* phi = input->TryCast<Phi>()) {
         // If the input is a Phi and it was used without any untagging, then
         // we need to retag it (with some additional checks/changes for some

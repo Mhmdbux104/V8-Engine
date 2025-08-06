@@ -2011,7 +2011,7 @@ class MaglevGraphBuilder {
 
   inline void MarkNodeDead(Node* node) {
     for (int i = 0; i < node->input_count(); ++i) {
-      node->input(i).clear();
+      node->clear_input(i);
     }
     node->OverwriteWith(Opcode::kDead);
   }

@@ -189,7 +189,7 @@ template <typename Arg, typename... Args>
 struct CountPushHelper<Arg, Args...> {
   static int Count(Arg arg, Args... args) {
     int arg_count = 1;
-    if constexpr (is_iterator_range<Arg>::value) {
+    if constexpr (is_iterator_range<Arg>::value || std::ranges::range<Arg>) {
       arg_count = static_cast<int>(std::distance(arg.begin(), arg.end()));
     }
     return arg_count + CountPushHelper<Args...>::Count(args...);
@@ -216,17 +216,15 @@ struct PushAllHelper<> {
 };
 
 template <typename T, typename... Args>
-inline void PushIterator(MaglevAssembler* masm, base::iterator_range<T> range,
-                         Args... args) {
-  using value_type = typename base::iterator_range<T>::value_type;
+inline void PushIterator(MaglevAssembler* masm, T range, Args... args) {
   for (auto iter = range.begin(), end = range.end(); iter != end; ++iter) {
-    value_type val1 = *iter;
+    auto val1 = *iter;
     ++iter;
     if (iter == end) {
       PushAll(masm, val1, args...);
       return;
     }
-    value_type val2 = *iter;
+    auto val2 = *iter;
     masm->Push(val1, val2);
   }
   PushAll(masm, args...);
@@ -283,7 +281,7 @@ inline void PushAligned(MaglevAssembler* masm, Arg1 arg1, Arg2 arg2) {
 template <typename Arg>
 struct PushAllHelper<Arg> {
   static void Push(MaglevAssembler* masm, Arg arg) {
-    if constexpr (is_iterator_range<Arg>::value) {
+    if constexpr (is_iterator_range<Arg>::value || std::ranges::range<Arg>) {
       PushIterator(masm, arg);
     } else {
       FATAL("Unaligned push");
@@ -292,6 +290,9 @@ struct PushAllHelper<Arg> {
   static void PushReverse(MaglevAssembler* masm, Arg arg) {
     if constexpr (is_iterator_range<Arg>::value) {
       PushIteratorReverse(masm, arg);
+    } else if constexpr (std::ranges::range<Arg>) {
+      PushIteratorReverse(masm,
+                          base::make_iterator_range(arg.begin(), arg.end()));
     } else {
       PushAllReverse(masm, arg, padreg);
     }
@@ -301,9 +302,10 @@ struct PushAllHelper<Arg> {
 template <typename Arg1, typename Arg2, typename... Args>
 struct PushAllHelper<Arg1, Arg2, Args...> {
   static void Push(MaglevAssembler* masm, Arg1 arg1, Arg2 arg2, Args... args) {
-    if constexpr (is_iterator_range<Arg1>::value) {
+    if constexpr (is_iterator_range<Arg1>::value || std::ranges::range<Arg1>) {
       PushIterator(masm, arg1, arg2, args...);
-    } else if constexpr (is_iterator_range<Arg2>::value) {
+    } else if constexpr (is_iterator_range<Arg2>::value ||
+                         std::ranges::range<Arg2>) {
       if (arg2.begin() != arg2.end()) {
         auto val = *arg2.begin();
         PushAligned(masm, arg1, val);
@@ -320,9 +322,14 @@ struct PushAllHelper<Arg1, Arg2, Args...> {
   }
   static void PushReverse(MaglevAssembler* masm, Arg1 arg1, Arg2 arg2,
                           Args... args) {
-    if constexpr (is_iterator_range<Arg1>::value) {
+    if constexpr (is_iterator_range<Arg1>::value || std::ranges::range<Arg1>) {
       PushIteratorReverse(masm, arg1, arg2, args...);
-    } else if constexpr (is_iterator_range<Arg2>::value) {
+    } else if constexpr (std::ranges::range<Arg1>) {
+      PushIteratorReverse(masm,
+                          base::make_iterator_range(arg1.begin(), arg1.end()),
+                          arg2, args...);
+    } else if constexpr (is_iterator_range<Arg2>::value ||
+                         std::ranges::range<Arg2>) {
       if (arg2.begin() != arg2.end()) {
         auto val = *arg2.begin();
         PushAllReverse(
@@ -455,7 +462,7 @@ inline MemOperand MaglevAssembler::ToMemOperand(
   return GetStackSlot(compiler::AllocatedOperand::cast(operand));
 }
 
-inline MemOperand MaglevAssembler::ToMemOperand(const ValueLocation& location) {
+inline MemOperand MaglevAssembler::ToMemOperand(Input location) {
   return ToMemOperand(location.operand());
 }
 
