@@ -86,6 +86,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e77c4fa6_8b4ca2a0",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 786,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-08-06T17:40:15Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "ff21d670_3968e14f",
+      "revId": "02629f40b76a1944fe957f0f6a5d38eb4244c4e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5c91e5b5_ae6008bd",
@@ -99,6 +117,24 @@
       "writtenOn": "2025-08-06T14:09:46Z",
       "side": 1,
       "message": "I just learned that we don\u0027t run these DCHECKs at all. They seem useful though. Should we turn them into CHECKs instead? I think it makes sense because the conditions are relatively cheap and it is non-production code.",
+      "revId": "02629f40b76a1944fe957f0f6a5d38eb4244c4e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "56414e0c_d22ffef7",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 788,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-08-06T17:40:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5c91e5b5_ae6008bd",
       "revId": "02629f40b76a1944fe957f0f6a5d38eb4244c4e2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -120,6 +156,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "79391361_c2639223",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 789,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-08-06T17:40:15Z",
+      "side": 1,
+      "message": "I considered that initially.\nI think `RunIfCanAvoidGlobalSafepoint` should return a bool because future uses wouldn\u0027t necessarily have a side-effect they can check. Then, since I\u0027m already returning a bool, I think it makes sense to use it here.\nThat\u0027s why I implemented it this way.",
+      "parentUuid": "dc47ad3b_d8b543a7",
+      "revId": "02629f40b76a1944fe957f0f6a5d38eb4244c4e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6a918634_b308a7c1",
@@ -133,6 +187,24 @@
       "writtenOn": "2025-08-06T14:09:46Z",
       "side": 1,
       "message": "I think this should be `safepoint_scope`. I suppose this miscompiles but we don\u0027t have a debug build with `!V8_ATOMIC_OBJECT_FIELD_WRITES`.",
+      "revId": "02629f40b76a1944fe957f0f6a5d38eb4244c4e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aeea869a_2e05ccd2",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 792,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-08-06T17:40:15Z",
+      "side": 1,
+      "message": "Done. Thanks.",
+      "parentUuid": "6a918634_b308a7c1",
       "revId": "02629f40b76a1944fe957f0f6a5d38eb4244c4e2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -174,6 +246,30 @@
       "side": 1,
       "message": "The shared heap is disabled by default and most tests don\u0027t enable it, so most tests should be fine.\n\nTo maintain as much coverage as possible for shared heap tests as well, I only bail out if `RunIfCanAvoidGlobalSafepoint` couldn\u0027t get the lock, which would be either if the main Isolate is requesting a global safepoint or if adding/removing local heaps. Both of these cases should be rare, so I think we not bail out most of the time.",
       "parentUuid": "795f09e5_a2813b00",
+      "range": {
+        "startLine": 793,
+        "startChar": 4,
+        "endLine": 793,
+        "endChar": 10
+      },
+      "revId": "02629f40b76a1944fe957f0f6a5d38eb4244c4e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2fee9af2_0f68c12e",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 793,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-08-06T17:40:15Z",
+      "side": 1,
+      "message": "Resolving.",
+      "parentUuid": "a04bc465_fa72f6e2",
       "range": {
         "startLine": 793,
         "startChar": 4,
