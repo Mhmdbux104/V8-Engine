@@ -51,6 +51,24 @@
       "parentUuid": "be3c8243_5bf9c844",
       "revId": "bfcfb944695aeea5b9f9ac8f13199bcb6a8daa86",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e27c37e_a17664a0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4246677
+      },
+      "writtenOn": "2025-08-06T14:36:01Z",
+      "side": 1,
+      "message": "Will removing the `!` fix `no member named \u0027is_valid\u0027`?",
+      "parentUuid": "a33accb8_eceb52e4",
+      "revId": "bfcfb944695aeea5b9f9ac8f13199bcb6a8daa86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
