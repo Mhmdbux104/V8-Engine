@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "56e22a09_e17c0088",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-08-06T13:41:40Z",
+      "side": 1,
+      "message": "LGTM with minor comments.",
+      "revId": "07eb0bbcdc2b4fd9136d64f6a2889270459a9429",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9027124_6569c830",
+        "filename": "test/fuzzer/wasm/fuzzer-common.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-08-06T13:41:40Z",
+      "side": 1,
+      "message": "This can be a DCHECK, callers ensure it. In fact, since `Cast\u003cWasmArray\u003e` on the next line includes that DCHECK, you can just drop it entirely.",
+      "range": {
+        "startLine": 98,
+        "startChar": 4,
+        "endLine": 100,
+        "endChar": 5
+      },
+      "revId": "07eb0bbcdc2b4fd9136d64f6a2889270459a9429",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4497f646_93e5cd2c",
+        "filename": "test/fuzzer/wasm/fuzzer-common.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-08-06T13:41:40Z",
+      "side": 1,
+      "message": "Same.",
+      "range": {
+        "startLine": 122,
+        "startChar": 4,
+        "endLine": 124,
+        "endChar": 5
+      },
+      "revId": "07eb0bbcdc2b4fd9136d64f6a2889270459a9429",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "895e39e0_8f366379",
+        "filename": "test/fuzzer/wasm/fuzzer-common.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-08-06T13:41:40Z",
+      "side": 1,
+      "message": "I think with Clemens\u0027 recent work we now have an expectation that our compilers produce bit-for-bit identical results even for NaNs, so it would make sense to enforce that expectation here, which also simplifies the logic: I was going to recommend `base::bit_cast` to an integer type, but then I saw that you could even just fold these cases in with the integers, i.e. line 172.",
+      "range": {
+        "startLine": 141,
+        "startChar": 4,
+        "endLine": 144,
+        "endChar": 80
+      },
+      "revId": "07eb0bbcdc2b4fd9136d64f6a2889270459a9429",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c2e5967_9484c277",
+        "filename": "test/fuzzer/wasm/fuzzer-common.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-08-06T13:41:40Z",
+      "side": 1,
+      "message": "nit: this comment seems out of place. Why would this function know or care whether one of `lhs` or `rhs` is a \"function result\"?",
+      "range": {
+        "startLine": 147,
+        "startChar": 2,
+        "endLine": 147,
+        "endChar": 55
+      },
+      "revId": "07eb0bbcdc2b4fd9136d64f6a2889270459a9429",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f75e8f6_77a0b0d2",
+        "filename": "test/fuzzer/wasm/fuzzer-common.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-08-06T13:41:40Z",
+      "side": 1,
+      "message": "While it\u0027s not problematic here, please make it a habit to not use `int` and `uint32_t` interchangeably. You can use the \"goes-to operator\" here:\n\n```\n  for (uint32_t i \u003d count; i --\u003e 0;) {\n```\n\n(Yeah, yeah, `clang-format` will put the spaces differently. Oh well.)",
+      "range": {
+        "startLine": 317,
+        "startChar": 12,
+        "endLine": 317,
+        "endChar": 48
+      },
+      "revId": "07eb0bbcdc2b4fd9136d64f6a2889270459a9429",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2fc41f67_bb2d1982",
+        "filename": "test/fuzzer/wasm/fuzzer-common.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-08-06T13:41:40Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 329,
+        "startChar": 12,
+        "endLine": 329,
+        "endChar": 46
+      },
+      "revId": "07eb0bbcdc2b4fd9136d64f6a2889270459a9429",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
