@@ -39,6 +39,54 @@
       },
       "revId": "5a9ef1026244df330a77bd77fc6dc68c5e0ef5c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29fd2e78_ce7987ae",
+        "filename": "src/wasm/wrappers.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 641,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2025-08-06T13:36:00Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "d846f381_1ccb243b",
+      "range": {
+        "startLine": 641,
+        "startChar": 32,
+        "endLine": 641,
+        "endChar": 40
+      },
+      "revId": "5a9ef1026244df330a77bd77fc6dc68c5e0ef5c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3c7126f_79c98c7a",
+        "filename": "src/wasm/wrappers.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 641,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2025-08-06T13:36:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d846f381_1ccb243b",
+      "range": {
+        "startLine": 641,
+        "startChar": 32,
+        "endLine": 641,
+        "endChar": 40
+      },
+      "revId": "5a9ef1026244df330a77bd77fc6dc68c5e0ef5c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
