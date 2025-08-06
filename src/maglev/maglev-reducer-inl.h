@@ -233,7 +233,7 @@ NodeT* MaglevReducer<BaseT>::AddNewNodeOrGetEquivalent(
           std::tuple{std::forward<Args>(args)...}) {
         int i = 0;
         for (const auto& inp : inputs) {
-          if (inp != candidate->input(i).node()) {
+          if (inp != candidate->input_node(i)) {
             break;
           }
           i++;
@@ -438,8 +438,8 @@ void MaglevReducer<BaseT>::UpdateRange(NodeT* node) {
   static_assert(NodeT::kProperties.value_representation() ==
                 ValueRepresentation::kFloat64);
   if constexpr (HasRangeType(Node::opcode_of<NodeT>)) {
-    RangeType r1 = node->input(0).node()->GetRange();
-    RangeType r2 = node->input(1).node()->GetRange();
+    RangeType r1 = node->input_node(0)->GetRange();
+    RangeType r2 = node->input_node(1)->GetRange();
     if (!r1.is_valid() || !r2.is_valid()) return;
     RangeType result;
     switch (Node::opcode_of<NodeT>) {
@@ -496,7 +496,7 @@ ValueNode* MaglevReducer<BaseT>::GetTaggedValue(
   // modify OpProperties::value_representation to support Identity with multiple
   // representations.
   if (value->Is<Identity>()) {
-    return GetTaggedValue(value->input(0).node(), record_use_repr_hint);
+    return GetTaggedValue(value->input_node(), record_use_repr_hint);
   }
 
   ValueRepresentation representation =
@@ -972,7 +972,7 @@ MaybeReduceResult MaglevReducer<BaseT>::TryFoldInt32BinaryOperation(
     // Deopt if {left} is not an Int32.
     EnsureInt32(left);
     if (left->properties().is_conversion()) {
-      return left->input(0).node();
+      return left->input_node();
     }
     return left;
   }
