@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "0b42f424_791fc7c8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2025-08-06T19:44:58Z",
+      "side": 1,
+      "message": "My reasoning for putting both was that if someone searches for `hashtag:wasm` in gerrit, they would miss this commit, but admittedly this is not a very useful search term. Removed.",
+      "parentUuid": "e20cc6c0_7d6e5b88",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 14
+      },
+      "revId": "d394bb7f6726aea32ec321ab6ab581a1dd20c0bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "30ea8768_299bd1a9",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 3
@@ -37,6 +61,24 @@
       "writtenOn": "2025-08-06T18:26:07Z",
       "side": 1,
       "message": "LGTM with minor comments. (Sorry for the latency.)",
+      "revId": "d394bb7f6726aea32ec321ab6ab581a1dd20c0bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e802f43_b610dd22",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2025-08-06T19:44:58Z",
+      "side": 1,
+      "message": "Thanks for the review!",
+      "parentUuid": "30ea8768_299bd1a9",
       "revId": "d394bb7f6726aea32ec321ab6ab581a1dd20c0bb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -54,6 +96,30 @@
       "writtenOn": "2025-08-06T18:26:07Z",
       "side": 1,
       "message": "nit: `DirectHandle\u003cWasmContinuationObject\u003e cont`",
+      "range": {
+        "startLine": 1953,
+        "startChar": 2,
+        "endLine": 1953,
+        "endChar": 20
+      },
+      "revId": "d394bb7f6726aea32ec321ab6ab581a1dd20c0bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7fca67c5_4bf110fb",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1953,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2025-08-06T19:44:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "74562baa_3cb50082",
       "range": {
         "startLine": 1953,
         "startChar": 2,
@@ -87,6 +153,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "06addf8d_4aa82157",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2331,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2025-08-06T19:44:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bf5eecff_f4e9aa12",
+      "range": {
+        "startLine": 2330,
+        "startChar": 36,
+        "endLine": 2331,
+        "endChar": 12
+      },
+      "revId": "d394bb7f6726aea32ec321ab6ab581a1dd20c0bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a72186df_07a7dc5c",
@@ -110,6 +200,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e22d884b_49a6e745",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4008,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2025-08-06T19:44:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a72186df_07a7dc5c",
+      "range": {
+        "startLine": 4008,
+        "startChar": 8,
+        "endLine": 4008,
+        "endChar": 71
+      },
+      "revId": "d394bb7f6726aea32ec321ab6ab581a1dd20c0bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c1a1218f_b1690e3f",
@@ -123,6 +237,30 @@
       "writtenOn": "2025-08-06T18:26:07Z",
       "side": 1,
       "message": "When possible, consider adding multiple Wasm functions to the same `WasmModuleBuilder` instead of creating several builders, in order to let the test run faster. It\u0027s not urgent for two builders, but if this test grows to 10+ builders then it should be refactored.\n\n(The canonical case where this is not possible is when testing invalid modules; such tests tend to scale poorly when implemented in mjsunit, because simulator builds are slow at running the module builders.)",
+      "range": {
+        "startLine": 11,
+        "startChar": 2,
+        "endLine": 11,
+        "endChar": 40
+      },
+      "revId": "d394bb7f6726aea32ec321ab6ab581a1dd20c0bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f6530d4_8051244d",
+        "filename": "test/mjsunit/wasm/stack-switching.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2025-08-06T19:44:58Z",
+      "side": 1,
+      "message": "Noted. In this case the second module cannot be instantiated yet because the feature is incomplete, so we cannot merge the two tests. But I\u0027ll give it a try when that\u0027s possible which should be soon.",
+      "parentUuid": "c1a1218f_b1690e3f",
       "range": {
         "startLine": 11,
         "startChar": 2,
