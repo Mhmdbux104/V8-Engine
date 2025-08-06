@@ -191,7 +191,10 @@ void LookupIterator::ReloadPropertyInformation() {
 // static
 void LookupIterator::InternalUpdateProtector(
     Isolate* isolate, DirectHandle<JSAny> receiver_generic,
-    DirectHandle<Name> name) {
+    DirectHandle<Name> name, MaybeDirectHandle<Object> value,
+    std::optional<PropertyAttributes> attributes,
+    MaybeDirectHandle<Object> old_value,
+    std::optional<PropertyAttributes> old_attributes) {
   if (isolate->bootstrapper()->IsActive()) return;
   if (!IsJSObject(*receiver_generic)) return;
   auto receiver = Cast<JSObject>(receiver_generic);
@@ -285,6 +288,14 @@ void LookupIterator::InternalUpdateProtector(
   } else if (*name == roots.iterator_symbol()) {
     if (IsJSArray(*receiver, isolate)) {
       if (!Protectors::IsArrayIteratorLookupChainIntact(isolate)) return;
+      if (
+          // value is unchanged
+          (!old_value.is_null() && !value.is_null() &&
+           old_value.ToHandleChecked().is_identical_to(value.ToHandleChecked())) &&
+          // enumerability is unchanged
+          (old_attributes && attributes &&
+           (*old_attributes & DONT_ENUM) == (*attributes & DONT_ENUM)))
+        return;
       Protectors::InvalidateArrayIteratorLookupChain(isolate);
     } else if (IsJSSet(*receiver, isolate) || IsJSSetIterator(*receiver) ||
                IsJSSetIteratorPrototype(*receiver) ||

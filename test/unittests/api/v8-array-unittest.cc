@@ -5,6 +5,7 @@
 #include "include/v8-container.h"
 #include "include/v8-primitive.h"
 #include "include/v8-value.h"
+#include "src/execution/protectors-inl.h"
 #include "test/unittests/interpreter/interpreter-tester.h"
 #include "test/unittests/test-utils.h"
 #include "testing/gtest/include/gtest/gtest.h"
@@ -191,6 +192,85 @@ TEST_F(ArrayTest, IterateWithUndefined) {
     return CbResult::kContinue;
   };
   CHECK(array->Iterate(context(), callback, &data).IsJust());
+}
+
+TEST_F(ArrayTest, IteratorAttributeChangeShouldNotInvalidateProtectCell) {
+  HandleScope handle_scope(isolate());
+  Local<Context> context = Context::New(isolate());
+  Context::Scope context_scope(context);
+  const char source[] = R"(
+    ("use strict");
+    let threw = false;
+    try {
+      Object.defineProperty(Array.prototype, Symbol.iterator, {
+        writable: false,
+        configurable: false,
+      });
+    } catch (e) {
+      threw = e instanceof TypeError;
+    }
+    threw;
+  )";
+
+  Local<String> source_str = String::NewFromUtf8Literal(isolate(), source);
+  Local<Script> script = Script::Compile(context, source_str).ToLocalChecked();
+  Local<Value> result = script->Run(context).ToLocalChecked();
+  CHECK(result->IsBoolean() && !result.As<Boolean>()->Value());
+
+  CHECK(internal::Protectors::IsArrayIteratorLookupChainIntact(
+      internal::Isolate::Current()));
+}
+
+TEST_F(ArrayTest, IteratorValueChangeShouldInvalidateProtectCell) {
+  HandleScope handle_scope(isolate());
+  Local<Context> context = Context::New(isolate());
+  Context::Scope context_scope(context);
+  const char source[] = R"(
+    ("use strict");
+    let threw = false;
+    try {
+      Object.defineProperty(Array.prototype, Symbol.iterator, {
+        value: 42,
+      });
+    } catch (e) {
+      threw = e instanceof TypeError;
+    }
+    threw;
+  )";
+
+  Local<String> source_str = String::NewFromUtf8Literal(isolate(), source);
+  Local<Script> script = Script::Compile(context, source_str).ToLocalChecked();
+  Local<Value> result = script->Run(context).ToLocalChecked();
+  CHECK(result->IsBoolean() && !result.As<Boolean>()->Value());
+
+  CHECK(!internal::Protectors::IsArrayIteratorLookupChainIntact(
+      internal::Isolate::Current()));
+}
+
+TEST_F(ArrayTest, IteratorEnumerablilityChangeShouldInvalidateProtectCell) {
+  HandleScope handle_scope(isolate());
+  Local<Context> context = Context::New(isolate());
+  Context::Scope context_scope(context);
+  const char source[] = R"(
+    ("use strict");
+    let threw = false;
+    try {
+      Object.defineProperty(Array.prototype, Symbol.iterator, {
+        enumerable: true
+      });
+    } catch (e) {
+      threw = e instanceof TypeError;
+    }
+    threw;
+  )";
+
+  Local<String> source_str = String::NewFromUtf8Literal(isolate(), source);
+  Local<Script> script = Script::Compile(context, source_str).ToLocalChecked();
+  Local<Value> result = script->Run(context).ToLocalChecked();
+  CHECK(result->IsBoolean() && !result.As<Boolean>()->Value());
+
+  CHECK(!internal::Protectors::IsArrayIteratorLookupChainIntact(
+      internal::Isolate::Current()));
 }
 
 }  // namespace
