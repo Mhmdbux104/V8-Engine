@@ -16,6 +16,29 @@
       "message": "+1 in case this is blocking something, I\u0027ll be OOO now. Would be nice if we could get the resource CL also landed. But not required.",
       "revId": "31ea69d205a2bb08007d33f5eb1181c476e7153f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2cfa53dc_6f79dc6c",
+        "filename": "generated/cr-buildbucket.cfg",
+        "patchSetId": 2
+      },
+      "lineNbr": 27027,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-08-06T13:29:35Z",
+      "side": 1,
+      "message": "This one still lacks the host_class:default. Would be great if it also got it to not interfere with the other machine types.",
+      "range": {
+        "startLine": 27025,
+        "startChar": 6,
+        "endLine": 27027,
+        "endChar": 36
+      },
+      "revId": "31ea69d205a2bb08007d33f5eb1181c476e7153f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
