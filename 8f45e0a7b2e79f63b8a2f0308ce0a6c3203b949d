@@ -263,6 +263,24 @@
       "parentUuid": "7c468f90_8a103e3c",
       "revId": "8f45e0a7b2e79f63b8a2f0308ce0a6c3203b949d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02119ffe_037ae4f2",
+        "filename": "test/mjsunit/wasm/jspi-no-stress.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-08-06T11:58:33Z",
+      "side": 1,
+      "message": "Yeah, we can just have both, but I\u0027d prefer to have that variable to track side effects without depending on the \"wrapping\" / calling functionality for detecting validity of the behavior.",
+      "parentUuid": "1d0665d8_a9be45d5",
+      "revId": "8f45e0a7b2e79f63b8a2f0308ce0a6c3203b949d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
