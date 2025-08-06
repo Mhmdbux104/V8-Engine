@@ -2442,10 +2442,9 @@ size_t MaglevGraphBuilder::StringLengthStaticLowerBound(ValueNode* string,
       break;
     case Opcode::kStringConcat:
       if (max_depth == 0) return 0;
-      return StringLengthStaticLowerBound(string->input(0).node(),
+      return StringLengthStaticLowerBound(string->input_node(0),
                                           max_depth - 1) +
-             StringLengthStaticLowerBound(string->input(1).node(),
-                                          max_depth - 1);
+             StringLengthStaticLowerBound(string->input_node(1), max_depth - 1);
     case Opcode::kPhi: {
       // For the builder pattern where the inputs are cons strings, we will see
       // a phi from the Select that compares against the empty string. We
@@ -2458,10 +2457,10 @@ size_t MaglevGraphBuilder::StringLengthStaticLowerBound(ValueNode* string,
         return 0;
       }
       size_t overall_min_length =
-          StringLengthStaticLowerBound(phi->input(0).node(), max_depth - 1);
+          StringLengthStaticLowerBound(phi->input_node(0), max_depth - 1);
       for (int i = 1; i < phi->input_count(); ++i) {
         size_t min =
-            StringLengthStaticLowerBound(phi->input(i).node(), max_depth - 1);
+            StringLengthStaticLowerBound(phi->input_node(i), max_depth - 1);
         if (min < overall_min_length) {
           overall_min_length = min;
         }
@@ -3691,11 +3690,11 @@ MaglevGraphBuilder::BranchResult MaglevGraphBuilder::BuildBranchIfUndetectable(
     case Opcode::kHoleyFloat64IsUndefinedOrHole:
       return BuildBranchIfFloat64IsUndefinedOrHole(
           builder,
-          result->Cast<HoleyFloat64IsUndefinedOrHole>()->input().node());
+          result->Cast<HoleyFloat64IsUndefinedOrHole>()->input_node(0));
 #else
     case Opcode::kHoleyFloat64IsHole:
       return BuildBranchIfFloat64IsHole(
-          builder, result->Cast<HoleyFloat64IsHole>()->input().node());
+          builder, result->Cast<HoleyFloat64IsHole>()->input_node(0));
 #endif  // V8_ENABLE_EXPERIMENTAL_UNDEFINED_DOUBLE
     case Opcode::kTestUndetectable:
       return builder.Build<BranchIfUndetectable>(
@@ -4712,7 +4711,7 @@ ReduceResult MaglevGraphBuilder::BuildTransitionElementsKindAndCompareMaps(
 namespace {
 AllocationBlock* GetAllocation(ValueNode* object) {
   if (object->Is<InlinedAllocation>()) {
-    object = object->Cast<InlinedAllocation>()->input(0).node();
+    object = object->Cast<InlinedAllocation>()->input_node(0);
   }
   if (object->Is<AllocationBlock>()) {
     return object->Cast<AllocationBlock>();
@@ -14667,13 +14666,13 @@ MaglevGraphBuilder::BranchResult MaglevGraphBuilder::BuildBranchIfRootConstant(
           node->Cast<TaggedNotEqual>()->rhs().node());
     case Opcode::kInt32Compare:
       return builder.Build<BranchIfInt32Compare>(
-          {node->Cast<Int32Compare>()->left_input().node(),
-           node->Cast<Int32Compare>()->right_input().node()},
+          {node->Cast<Int32Compare>()->left_input_node(),
+           node->Cast<Int32Compare>()->right_input_node()},
           node->Cast<Int32Compare>()->operation());
     case Opcode::kFloat64Compare:
       return builder.Build<BranchIfFloat64Compare>(
-          {node->Cast<Float64Compare>()->left_input().node(),
-           node->Cast<Float64Compare>()->right_input().node()},
+          {node->Cast<Float64Compare>()->left_input_node(),
+           node->Cast<Float64Compare>()->right_input_node()},
           node->Cast<Float64Compare>()->operation());
     case Opcode::kInt32ToBoolean:
       if (node->Cast<Int32ToBoolean>()->flip()) {
@@ -14700,11 +14699,11 @@ MaglevGraphBuilder::BranchResult MaglevGraphBuilder::BuildBranchIfRootConstant(
 #ifdef V8_ENABLE_EXPERIMENTAL_UNDEFINED_DOUBLE
     case Opcode::kHoleyFloat64IsUndefinedOrHole:
       return builder.Build<BranchIfFloat64IsUndefinedOrHole>(
-          {node->Cast<HoleyFloat64IsUndefinedOrHole>()->input().node()});
+          {node->Cast<HoleyFloat64IsUndefinedOrHole>()->input_node(0)});
 #else
     case Opcode::kHoleyFloat64IsHole:
       return builder.Build<BranchIfFloat64IsHole>(
-          {node->Cast<HoleyFloat64IsHole>()->input().node()});
+          {node->Cast<HoleyFloat64IsHole>()->input_node(0)});
 #endif  // V8_ENABLE_EXPERIMENTAL_UNDEFINED_DOUBLE
     default:
       return builder.Build<BranchIfRootConstant>({node}, RootIndex::kTrueValue);
@@ -16285,7 +16284,7 @@ ValueNode* MaglevGraphBuilder::GetSilencedNaN(ValueNode* value) {
     DCHECK_GE(value->input_count(), 1);
     // If the conversion node is tagged, we could be reading a fabricated sNaN
     // value (built using a BufferArray for example).
-    if (!value->input(0).node()->properties().is_tagged()) {
+    if (!value->input_node(0)->properties().is_tagged()) {
       return value;
     }
   }

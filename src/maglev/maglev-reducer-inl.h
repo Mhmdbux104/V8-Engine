@@ -233,7 +233,7 @@ NodeT* MaglevReducer<BaseT>::AddNewNodeOrGetEquivalent(
           std::tuple{std::forward<Args>(args)...}) {
         int i = 0;
         for (const auto& inp : inputs) {
-          if (inp != candidate->input(i).node()) {
+          if (inp != candidate->input_node(i)) {
             break;
           }
           i++;
@@ -438,7 +438,7 @@ void MaglevReducer<BaseT>::UpdateRange(NodeT* node) {
   static_assert(NodeT::kProperties.value_representation() ==
                 ValueRepresentation::kFloat64);
   if constexpr (HasRangeType(Node::opcode_of<NodeT>)) {
-    RangeType r1 = node->input(0).node()->GetRange();
+    RangeType r1 = node->input_node(0)->GetRange();
     RangeType r2 = node->input(1).node()->GetRange();
     if (!r1.is_valid() || !r2.is_valid()) return;
     RangeType result;

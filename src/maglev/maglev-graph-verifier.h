@@ -43,8 +43,8 @@ class MaglevGraphVerifier {
 
   template <typename NodeT>
   ProcessResult Process(NodeT* node, const ProcessingState& state) {
-    for (Input& input : *node) {
-      Opcode op = input.node()->opcode();
+    for (int i = 0; i < node->input_count(); i++) {
+      Opcode op = node->input_node(i)->opcode();
       CHECK_GE(op, kFirstOpcode);
       CHECK_LE(op, kLastOpcode);
     }

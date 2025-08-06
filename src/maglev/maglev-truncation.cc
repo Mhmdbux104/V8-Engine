@@ -10,8 +10,8 @@
 namespace v8::internal::maglev {
 
 bool TruncationProcessor::AllInputsAreValid(ValueNode* node) {
-  for (Input& input : *node) {
-    ValueNode* unwrapped = input.node()->UnwrapIdentities();
+  for (int i = 0; i < node->input_count(); i++) {
+    ValueNode* unwrapped = node->input_node(i)->UnwrapIdentities();
     if (!unwrapped->is_int32()) {
       if (unwrapped->Is<Float64Constant>() &&
           unwrapped->GetRange().IsSafeIntegerRange()) {

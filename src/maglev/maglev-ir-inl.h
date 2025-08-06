@@ -10,6 +10,7 @@
 
 #include "src/interpreter/bytecode-register.h"
 #include "src/maglev/maglev-deopt-frame-visitor.h"
+#include "src/maglev/maglev-regalloc-node-info.h"
 #include "src/sandbox/js-dispatch-table-inl.h"
 
 namespace v8 {
@@ -59,27 +60,29 @@ inline void DefineSameAsFirst(Node* node) {
   node->result().SetUnallocated(kNoVreg, 0);
 }
 
-inline void UseRegister(Input& input) {
-  input.SetUnallocated(compiler::UnallocatedOperand::MUST_HAVE_REGISTER,
-                       compiler::UnallocatedOperand::USED_AT_END, kNoVreg);
+inline void UseRegister(Input input) {
+  input.input_location()->SetUnallocated(
+      compiler::UnallocatedOperand::MUST_HAVE_REGISTER,
+      compiler::UnallocatedOperand::USED_AT_END, kNoVreg);
 }
-inline void UseAndClobberRegister(Input& input) {
-  input.SetUnallocated(compiler::UnallocatedOperand::MUST_HAVE_REGISTER,
-                       compiler::UnallocatedOperand::USED_AT_START, kNoVreg);
+inline void UseAndClobberRegister(Input input) {
+  input.input_location()->SetUnallocated(
+      compiler::UnallocatedOperand::MUST_HAVE_REGISTER,
+      compiler::UnallocatedOperand::USED_AT_START, kNoVreg);
 }
-inline void UseAny(Input& input) {
-  input.SetUnallocated(
+inline void UseAny(Input input) {
+  input.input_location()->SetUnallocated(
       compiler::UnallocatedOperand::REGISTER_OR_SLOT_OR_CONSTANT,
       compiler::UnallocatedOperand::USED_AT_END, kNoVreg);
 }
-inline void UseFixed(Input& input, Register reg) {
-  input.SetUnallocated(compiler::UnallocatedOperand::FIXED_REGISTER, reg.code(),
-                       kNoVreg);
+inline void UseFixed(Input input, Register reg) {
+  input.input_location()->SetUnallocated(
+      compiler::UnallocatedOperand::FIXED_REGISTER, reg.code(), kNoVreg);
   input.node()->SetHint(input.operand());
 }
-inline void UseFixed(Input& input, DoubleRegister reg) {
-  input.SetUnallocated(compiler::UnallocatedOperand::FIXED_FP_REGISTER,
-                       reg.code(), kNoVreg);
+inline void UseFixed(Input input, DoubleRegister reg) {
+  input.input_location()->SetUnallocated(
+      compiler::UnallocatedOperand::FIXED_FP_REGISTER, reg.code(), kNoVreg);
   input.node()->SetHint(input.operand());
 }
 
@@ -118,8 +121,8 @@ void NodeBase::OverwriteWithIdentityTo(ValueNode* node) {
   // closest to the input_base().
   DCHECK_GE(input_count(), 1);
   // Remove use of all inputs first.
-  for (Input& input : *this) {
-    input.clear();
+  for (int i = 0; i < input_count(); i++) {
+    clear_input(i);
   }
   // Unfortunately we cannot remove uses from deopt frames, since these could be
   // shared with other nodes.
@@ -139,8 +142,8 @@ void NodeBase::OverwriteWithReturnValue(ValueNode* node) {
   }
   DCHECK_GE(input_count(), 1);
   // Remove use of all inputs first.
-  for (Input& input : *this) {
-    input.clear();
+  for (int i = 0; i < input_count(); i++) {
+    clear_input(i);
   }
   // Unfortunately we cannot remove uses from deopt frames, since these could be
   // shared with other nodes.

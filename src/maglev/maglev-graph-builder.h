@@ -2019,7 +2019,9 @@ class MaglevGraphBuilder {
 
   inline void MarkNodeDead(Node* node) {
     for (int i = 0; i < node->input_count(); ++i) {
-      node->input(i).clear();
+      node->input_node(i)->remove_use();
+      *node->input_node_address(i) = nullptr;
+      // node->input(i).clear();
     }
     node->OverwriteWith(Opcode::kDead);
   }

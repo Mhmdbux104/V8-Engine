@@ -64,7 +64,7 @@ class DeoptInfoVisitor {
         while (node->template Is<Identity>() ||
                node->template Is<ReturnedValue>()) {
           node->remove_use();
-          node = node->input(0).node();
+          node = node->input_node(0);
           node->add_use();
         }
       } else {
