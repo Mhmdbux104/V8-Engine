@@ -1593,6 +1593,7 @@ class MaglevGraphBuilder {
   ReduceResult VisitBinarySmiOperation();
 
   ReduceResult BuildUnwrapStringWrapper(ValueNode* input);
+  MaybeReduceResult TryBuildStringConcat(ValueNode* left, ValueNode* right);
   ReduceResult BuildStringConcat(ValueNode* left, ValueNode* right);
   ReduceResult BuildNewConsStringMap(ValueNode* left, ValueNode* right);
   size_t StringLengthStaticLowerBound(ValueNode* string, int max_depth = 2);
