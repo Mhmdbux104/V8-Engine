@@ -9062,6 +9062,10 @@ MaybeReduceResult MaglevGraphBuilder::TryReduceArrayPrototypeSlice(
   if (!CanSpeculateCall()) return {};
   ValueNode* receiver = GetValueOrUndefined(args.receiver());
 
+  if (!CheckType(receiver, NodeType::kJSReceiver)) {
+    return {};
+  }
+
   ValueNode* start = GetValueOrUndefined(args[0]);
   ValueNode* end = GetValueOrUndefined(args[1]);
 
