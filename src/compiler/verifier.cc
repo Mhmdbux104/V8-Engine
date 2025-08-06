@@ -10,7 +10,6 @@
 #include <sstream>
 #include <string>
 
-#include "src/base/logging.h"
 #include "src/compiler/all-nodes.h"
 #include "src/compiler/common-operator.h"
 #include "src/compiler/js-operator.h"
@@ -899,7 +898,9 @@ void Verifier::Visitor::Check(Node* node, const AllNodes& all) {
       break;
 
     case IrOpcode::kJSForOfNext:
-      UNREACHABLE();
+      // CheckTypeIs(node, Type::Union(Type::Any(), Type::Any(), zone));
+      CheckTypeIs(node, Type::Any());
+      break;
 
     case IrOpcode::kJSLoadMessage:
     case IrOpcode::kJSStoreMessage:

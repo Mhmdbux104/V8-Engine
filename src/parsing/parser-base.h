@@ -6962,6 +6962,10 @@ typename ParserBase<Impl>::StatementT ParserBase<Impl>::ParseForAwaitStatement(
     // 'for' 'await' '(' 'var' ForBinding 'of' AssignmentExpression ')'
     //     Statement
     has_declarations = true;
+    // if(peek() == Token::kAwait && PeekAhead() == Token::kUsing)
+    // {
+    //   function_state_->AddSuspend();
+    // }
 
     {
       BlockState inner_state(&scope_, inner_block_scope);

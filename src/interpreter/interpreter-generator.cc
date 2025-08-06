@@ -3241,7 +3241,7 @@ IGNITION_HANDLER(ForInNext, InterpreterAssembler) {
   TNode<Union<FeedbackVector, Undefined>> maybe_feedback_vector =
       LoadFeedbackVector();
 
-  // Load the next key from the enumeration array.
+  // Load the next key from the enumeration array.bytecode
   TNode<JSAny> key = CAST(LoadFixedArrayElement(CAST(cache_array), index, 0));
 
   // Check if we can use the for-in fast path potentially using the enum cache.
@@ -3276,18 +3276,18 @@ IGNITION_HANDLER(ForInStep, InterpreterAssembler) {
   Dispatch();
 }
 
-// ForOfNext <object> <next> <value>
+// ForOfNext <object> <next> <value_done>
 //
-// Get the next value of the iterable and returns done in the accumulator.
+// Get the next value and done of the iterable.
 IGNITION_HANDLER(ForOfNext, InterpreterAssembler) {
   TNode<Object> object = LoadRegisterAtOperandIndex(0);
   TNode<Object> next = LoadRegisterAtOperandIndex(1);
   TNode<Context> context = GetContext();
 
   auto [done_value, value] = ForOfNextHelper(context, object, next);
-  SetAccumulator(done_value);
-  StoreRegisterAtOperandIndex(value, 2);
-
+  // StoreRegisterAtOperandIndex(value, 2);
+  // StoreRegisterAtOperandIndex(done_value, 3);
+  StoreRegisterPairAtOperandIndex(value, done_value, 2);
   Dispatch();
 }
 

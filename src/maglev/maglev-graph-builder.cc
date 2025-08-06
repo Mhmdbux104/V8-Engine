@@ -25,6 +25,7 @@
 #include "src/common/globals.h"
 #include "src/common/message-template.h"
 #include "src/compiler-dispatcher/optimizing-compile-dispatcher.h"
+#include "src/compiler/access-builder.h"
 #include "src/compiler/access-info.h"
 #include "src/compiler/bytecode-liveness-map.h"
 #include "src/compiler/common-utils.h"
@@ -15404,7 +15405,30 @@ ReduceResult MaglevGraphBuilder::VisitGetIterator() {
   return ReduceResult::Done();
 }
 
-ReduceResult MaglevGraphBuilder::VisitForOfNext() { UNREACHABLE(); }
+ReduceResult MaglevGraphBuilder::VisitForOfNext() {
+  // ForOfNext <iterator> <next> <value_out> <done_out>
+
+  ValueNode* iterator = LoadRegister(0);
+  ValueNode* next_method = LoadRegister(1);
+
+  auto register_pair = iterator_.GetRegisterPairOperand(2);
+
+  // interpreter::Register value_out = iterator_.GetRegisterOperand(2);
+  // interpreter::Register done_out = iterator_.GetRegisterOperand(3);
+
+  CallBuiltin* result_struct =
+      BuildCallBuiltin<Builtin::kForOfNextBaseline>({iterator, next_method});
+
+  // ValueNode* done = result_struct;
+  // ValueNode* value = GetSecondValue(result_struct);
+
+  // StoreRegister(value_out, value);
+  // StoreRegister(done_out, done);
+
+  StoreRegisterPair(register_pair, result_struct);
+
+  return ReduceResult::Done();
+}
 
 ReduceResult MaglevGraphBuilder::VisitDebugger() {
   return BuildCallRuntime(Runtime::kHandleDebuggerStatement, {});
