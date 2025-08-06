@@ -1295,8 +1295,8 @@ class GraphBuildingNodeProcessor {
     base::SmallVector<OpIndex, 16> arguments;
     arguments.push_back(function);
     arguments.push_back(__ Word32Constant(node->num_args()));
-    for (auto arg : node->args()) {
-      arguments.push_back(Map(arg.node()));
+    for (auto arg : node->arg_nodes()) {
+      arguments.push_back(Map(arg));
     }
     arguments.push_back(context);
 
@@ -1326,8 +1326,8 @@ class GraphBuildingNodeProcessor {
 #endif
       arguments.push_back(
           Map(node->input_node(maglev::CallKnownJSFunction::kReceiverIndex)));
-      for (int i = 0; i < node->num_args(); i++) {
-        arguments.push_back(Map(node->arg(i).node()));
+      for (auto arg : node->arg_nodes()) {
+        arguments.push_back(Map(arg));
       }
       // Setting missing arguments to Undefined.
       for (int i = actual_parameter_count; i < node->expected_parameter_count();
@@ -1346,8 +1346,8 @@ class GraphBuildingNodeProcessor {
       base::SmallVector<OpIndex, 16> arguments;
       arguments.push_back(
           Map(node->input_node(maglev::CallKnownJSFunction::kReceiverIndex)));
-      for (int i = 0; i < node->num_args(); i++) {
-        arguments.push_back(Map(node->arg(i).node()));
+      for (auto arg : node->arg_nodes()) {
+        arguments.push_back(Map(arg));
       }
       // Setting missing arguments to Undefined.
       for (int i = actual_parameter_count; i < node->expected_parameter_count();
@@ -1413,8 +1413,8 @@ class GraphBuildingNodeProcessor {
     arguments.push_back(target);
     arguments.push_back(
         Map(node->input_node(maglev::CallKnownApiFunction::kReceiverIndex)));
-    for (maglev::Input arg : node->args()) {
-      arguments.push_back(Map(arg.node()));
+    for (maglev::ValueNode* arg : node->arg_nodes()) {
+      arguments.push_back(Map(arg));
     }
     arguments.push_back(
         Map(node->input_node(maglev::CallKnownApiFunction::kContextIndex)));
@@ -1531,8 +1531,8 @@ class GraphBuildingNodeProcessor {
         lazy_deopt_on_throw);
 
     base::SmallVector<OpIndex, 16> arguments;
-    for (int i = 0; i < node->num_args(); i++) {
-      arguments.push_back(Map(node->arg(i).node()));
+    for (auto arg : node->arg_nodes()) {
+      arguments.push_back(Map(arg));
     }
 
     arguments.push_back(
@@ -1764,8 +1764,8 @@ class GraphBuildingNodeProcessor {
     V<Object> spread = Map(node->input_node(node->spread_index()));
 
     base::SmallVector<V<Object>, 16> arguments_no_spread;
-    for (auto arg : node->args_no_spread()) {
-      arguments_no_spread.push_back(Map(arg.node()));
+    for (auto arg : node->args_no_spread_nodes()) {
+      arguments_no_spread.push_back(Map(arg));
     }
 
     SetMap(node, __ CallBuiltin_CallWithSpread(
@@ -1788,8 +1788,8 @@ class GraphBuildingNodeProcessor {
         Map(node->input_node(maglev::CallForwardVarargs::kContextIndex));
 
     base::SmallVector<V<Object>, 16> arguments;
-    for (auto arg : node->args()) {
-      arguments.push_back(Map(arg.node()));
+    for (auto arg : node->arg_nodes()) {
+      arguments.push_back(Map(arg));
     }
     DCHECK_EQ(node->num_args(), arguments.size());
 
@@ -1827,8 +1827,8 @@ class GraphBuildingNodeProcessor {
     arguments.push_back(__ HeapConstant(node->feedback().vector));
 #endif
 
-    for (auto arg : node->args()) {
-      arguments.push_back(Map(arg.node()));
+    for (auto arg : node->arg_nodes()) {
+      arguments.push_back(Map(arg));
     }
 
     arguments.push_back(
@@ -1869,8 +1869,8 @@ class GraphBuildingNodeProcessor {
     arguments.push_back(__ Word32Constant(node->num_args_no_spread()));
     arguments.push_back(Map(node->input_node(node->spread_index())));
 
-    for (auto arg : node->args_no_spread()) {
-      arguments.push_back(Map(arg.node()));
+    for (auto arg : node->args_no_spread_nodes()) {
+      arguments.push_back(Map(arg));
     }
 
     arguments.push_back(
@@ -5189,7 +5189,7 @@ class GraphBuildingNodeProcessor {
     int num_parameters_and_registers = node->num_parameters_and_registers();
     for (int i = 0; i < num_parameters_and_registers; i++) {
       parameters_and_registers.push_back(
-          Map(node->parameters_and_registers(i).node()));
+          Map(node->parameters_and_registers_node(i)));
     }
     __ GeneratorStore(
         Map(node->input_node(maglev::GeneratorStore::kContextIndex)),

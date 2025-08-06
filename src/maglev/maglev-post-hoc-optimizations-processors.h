@@ -28,9 +28,8 @@ class SweepIdentityNodes {
   void PostPhiProcessing() {}
   ProcessResult Process(NodeBase* node, const ProcessingState& state) {
     for (int i = 0; i < node->input_count(); i++) {
-      Input& input = node->input(i);
-      while (input.node() && input.node()->Is<Identity>()) {
-        node->change_input(i, input.node()->input(0).node());
+      while (node->input_node(i) && node->input_node(i)->Is<Identity>()) {
+        node->change_input(i, node->input_node(i)->input_node());
       }
     }
     // While visiting the deopt info, the iterator will clear the identity nodes
@@ -90,7 +89,7 @@ class LoopOptimizationProcessor {
   bool CanHoist(Node* candidate) {
     DCHECK_EQ(candidate->input_count(), 1);
     DCHECK(current_block->is_loop());
-    ValueNode* input = candidate->input(0).node();
+    ValueNode* input = candidate->input_node(0);
     DCHECK(!IsLoopPhi(input));
     // For hoisting an instruction we need:
     // * A unique loop entry block.
@@ -234,7 +233,7 @@ class AnyUseMarkingProcessor {
     }
 
     if constexpr (CanBeStoreToNonEscapedObject<NodeT>()) {
-      if (node->input(0).node()->template Is<InlinedAllocation>()) {
+      if (node->input_node(0)->template Is<InlinedAllocation>()) {
         stores_to_allocations_.push_back(node);
       }
     }
@@ -305,21 +304,19 @@ class AnyUseMarkingProcessor {
 
   void DropUseOfValueInStoresToCapturedAllocations() {
     for (Node* node : stores_to_allocations_) {
-      InlinedAllocation* alloc =
-          node->input(0).node()->Cast<InlinedAllocation>();
+      InlinedAllocation* alloc = node->input_node(0)->Cast<InlinedAllocation>();
       // Since we don't analyze if allocations will escape until a fixpoint,
       // this could drop an use of an allocation and turn it non-escaping.
       if (alloc->HasBeenElided()) {
         // Skip first input.
         for (int i = 1; i < node->input_count(); i++) {
-          DropInputUses(node->input(i));
+          DropInputUsesForInput(node->input_node(i));
         }
       }
     }
   }
 
-  void DropInputUses(Input& input) {
-    ValueNode* input_node = input.node();
+  void DropInputUsesForInput(ValueNode* input_node) {
     if (input_node->properties().is_required_when_unused() &&
         !input_node->Is<ArgumentsElements>())
       return;
@@ -330,8 +327,8 @@ class AnyUseMarkingProcessor {
   }
 
   void DropInputUses(ValueNode* node) {
-    for (Input& input : *node) {
-      DropInputUses(input);
+    for (ValueNode* input : node->input_nodes()) {
+      DropInputUsesForInput(input);
     }
     DCHECK(!node->properties().can_eager_deopt());
     DCHECK(!node->properties().can_lazy_deopt());
@@ -396,7 +393,7 @@ class DeadNodeSweepingProcessor {
 
     if constexpr (CanBeStoreToNonEscapedObject<NodeT>()) {
       if (InlinedAllocation* object =
-              node->input(0).node()->template TryCast<InlinedAllocation>()) {
+              node->input_node(0)->template TryCast<InlinedAllocation>()) {
         if (!object->HasEscaped()) {
           if (v8_flags.trace_maglev_escape_analysis) {
             std::cout << "* Removing store node " << PrintNodeLabel(node)

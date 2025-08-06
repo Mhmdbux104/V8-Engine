@@ -954,7 +954,7 @@ ProcessResult MaglevPrintingVisitor::Process(ControlNode* control_node,
         PrintPadding(os_, max_node_id_, -1);
         os_ << (has_fallthrough ? "│" : " ");
         os_ << "    - ";
-        GetCurrentGraphLabeller()->PrintInput(os_, phi->input(pid),
+        GetCurrentGraphLabeller()->PrintInput(os_, phi, pid,
                                               has_regalloc_data_);
         os_ << " → " << GetCurrentGraphLabeller()->NodeId(phi) << ": φ";
         switch (phi->value_representation()) {

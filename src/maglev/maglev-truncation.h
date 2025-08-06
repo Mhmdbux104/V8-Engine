@@ -105,7 +105,7 @@ class PropagateTruncationProcessor {
       if constexpr (NodeT::kInputTypes[I] == ValueRepresentation::kFloat64 ||
                     NodeT::kInputTypes[I] ==
                         ValueRepresentation::kHoleyFloat64) {
-        node->NodeBase::input(I).node()->set_can_truncate_to_int32(false);
+        node->input_node(I)->set_can_truncate_to_int32(false);
       }
       UnsetCanTruncateToInt32ForFixedInputNodes<NodeT, I + 1>(node);
     }
@@ -122,9 +122,8 @@ class PropagateTruncationProcessor {
     if constexpr (std::is_same_v<NodeT, ReturnedValue>) {
       return;
     }
-    for (Input& input : *node) {
-      DCHECK_NE(input.node()->value_representation(),
-                ValueRepresentation::kFloat64);
+    for (ValueNode* input : node->input_nodes()) {
+      DCHECK_NE(input->value_representation(), ValueRepresentation::kFloat64);
     }
 #endif  // DEBUG
   }
