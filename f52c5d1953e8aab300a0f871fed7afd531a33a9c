@@ -34,6 +34,24 @@
       "parentUuid": "a88cd182_b799b815",
       "revId": "f52c5d1953e8aab300a0f871fed7afd531a33a9c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d591e292_ff97f93a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2025-08-06T14:17:25Z",
+      "side": 1,
+      "message": "Dots don\u0027t make a difference as far as gmail is concerned, but I guess gerrit doesn\u0027t know about that.",
+      "parentUuid": "3b8f4899_20169995",
+      "revId": "f52c5d1953e8aab300a0f871fed7afd531a33a9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
