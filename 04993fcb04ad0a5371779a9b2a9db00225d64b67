@@ -51,6 +51,24 @@
       "message": "Please set one more dimension in V8 pools: host_class: default\n\nhttps://chromium-swarm.appspot.com/botlist?c\u003did\u0026c\u003dtask\u0026c\u003dos\u0026c\u003dstatus\u0026d\u003dasc\u0026f\u003dhost_class%3Adefault\u0026f\u003dpool%3Aluci.v8.try\u0026s\u003did\n\nOtherwise it can grab unsuited 1-core bots or beefy bots.",
       "revId": "04993fcb04ad0a5371779a9b2a9db00225d64b67",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f9df419_50c21581",
+        "filename": "builders/crossbench.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2025-08-06T00:13:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed4ca537_6c3bdd02",
+      "revId": "04993fcb04ad0a5371779a9b2a9db00225d64b67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
