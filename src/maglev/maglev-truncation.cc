@@ -10,8 +10,8 @@
 namespace v8::internal::maglev {
 
 bool TruncationProcessor::AllInputsAreValid(ValueNode* node) {
-  for (Input& input : *node) {
-    ValueNode* unwrapped = input.node()->UnwrapIdentities();
+  for (ValueNode* input : node->input_nodes()) {
+    ValueNode* unwrapped = input->UnwrapIdentities();
     if (!unwrapped->is_int32()) {
       if (unwrapped->Is<Float64Constant>() &&
           unwrapped->GetRange().IsSafeIntegerRange()) {
@@ -30,13 +30,13 @@ bool TruncationProcessor::AllInputsAreValid(ValueNode* node) {
 }
 
 ValueNode* TruncationProcessor::GetUnwrappedInput(ValueNode* node, int index) {
-  ValueNode* input = node->NodeBase::input(index).node()->UnwrapIdentities();
+  ValueNode* input = node->input_node(index)->UnwrapIdentities();
   if (input->Is<Float64Constant>()) {
     DCHECK(input->GetRange().IsSafeIntegerRange());
     input = GetTruncatedInt32Constant(
         input->Cast<Float64Constant>()->value().get_scalar());
   } else if (input->Is<ChangeInt32ToFloat64>()) {
-    input = input->input(0).node()->UnwrapIdentities();
+    input = input->input_node()->UnwrapIdentities();
   }
   return input;
 }

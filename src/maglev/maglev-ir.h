@@ -1622,25 +1622,24 @@ class OpProperties {
 
 constexpr inline OpProperties StaticPropertiesForOpcode(Opcode opcode);
 
-class Input : public InputLocation {
+// TODO(victorgomes): Check if we can have ValueNode* as const and avoid the
+// const_cast in the Input constructor call.
+class Input {
  public:
-  explicit Input(ValueNode* node) : node_(node) {}
-  Input(const Input&) V8_NOEXCEPT = default;
-  Input& operator=(const Input&) V8_NOEXCEPT = default;
-  Input(Input&& other) V8_NOEXCEPT {
-    DCHECK_NULL(node_);
-    node_ = other.node_;
-#ifdef DEBUG
-    other.node_ = nullptr;
-#endif  // DEBUG
-  }
+  constexpr Input(ValueNode* node, InputLocation* input_location)
+      : node_(node), input_location_(input_location) {}
 
   ValueNode* node() const { return node_; }
-  void set_node(ValueNode* node) { node_ = node; }
-  void clear();
+  InputLocation* location() const { return input_location_; }
+  const compiler::InstructionOperand& operand() const {
+    return location()->operand();
+  }
+
+  bool operator==(const Input&) const = default;
 
  private:
   ValueNode* node_;
+  InputLocation* input_location_;
 };
 
 class VirtualObjectList;
@@ -2286,7 +2285,11 @@ class NodeBase : public ZoneObject {
     bitfield_ = OpPropertiesField::update(bitfield_, properties);
   }
 
+  // NOTE: it does not update use counts.
+  inline void move_input(int to, int from);
+
   inline void set_input(int index, ValueNode* node);
+  inline void clear_input(int index);
 
   template <class T>
   constexpr bool Is() const;
@@ -2317,39 +2320,47 @@ class NodeBase : public ZoneObject {
     return static_cast<int>(InputCountField::decode(bitfield_));
   }
 
-  constexpr Input& input(int index) {
-    DCHECK_LT(index, input_count());
-    return *(input_base() - index);
+  constexpr ValueNode* input_node(int index) { return *input_address(index); }
+  constexpr const ValueNode* input_node(int index) const {
+    return *input_address(index);
   }
-  constexpr const Input& input(int index) const {
-    DCHECK_LT(index, input_count());
-    return *(input_base() - index);
+  constexpr ValueNode* input_node() {
+    DCHECK_EQ(input_count(), 1);
+    return input_node(0);
+  }
+  constexpr const ValueNode* input_node() const {
+    DCHECK_EQ(input_count(), 1);
+    return input_node(0);
   }
 
-  constexpr Input& input() {
+  constexpr InputLocation* input_location(int index) const {
+    DCHECK_EQ(state_, kRegallocInfo);
+    return regalloc_info_->input_location(index);
+  }
+
+  constexpr Input input(int index) const {
+    return Input(const_cast<ValueNode*>(input_node(index)),
+                 input_location(index));
+  }
+  constexpr Input input() const {
     DCHECK_EQ(input_count(), 1);
     return input(0);
-  }
-  constexpr const Input& input() const {
-    DCHECK_EQ(input_count(), 1);
-    return input(0);
-  }
-
-  ValueNode* input_node(int index) const { return input(index).node(); }
-
-  ValueNode* input_node() const {
-    DCHECK_EQ(input_count(), 1);
-    return input(0).node();
   }
 
   std::optional<int32_t> TryGetInt32ConstantInput(int index);
 
   // Input iterators, use like:
   //
-  //  for (Input& input : *node) { ... }
-  constexpr auto begin() { return std::make_reverse_iterator(&input(-1)); }
-  constexpr auto end() {
-    return std::make_reverse_iterator(&input(input_count() - 1));
+  //  for (ValueNode* input : node->input_nodes()) { ... }
+  auto input_nodes() {
+    return base::make_iterator_range(
+        std::make_reverse_iterator(input_address(-1)),
+        std::make_reverse_iterator(input_address(input_count() - 1)));
+  }
+  //  for (Input input : node->inputs()) { ... }
+  auto inputs() {
+    return std::views::transform(std::views::iota(0, input_count()),
+                                 [this](int i) { return input(i); });
   }
 
   RegallocNodeInfo* regalloc_info() const {
@@ -2524,17 +2535,23 @@ class NodeBase : public ZoneObject {
     bitfield_ = new_bitfield;
   }
 
-  constexpr Input* input_base() {
-    return detail::ObjectPtrBeforeAddress<Input>(this);
+  constexpr ValueNode** input_base() {
+    return detail::ObjectPtrBeforeAddress<ValueNode*>(this);
   }
-  constexpr const Input* input_base() const {
-    return detail::ObjectPtrBeforeAddress<Input>(this);
+  constexpr const ValueNode* const* input_base() const {
+    return detail::ObjectPtrBeforeAddress<ValueNode*>(this);
   }
-  Input* last_input() { return &input(input_count() - 1); }
-  const Input* last_input() const { return &input(input_count() - 1); }
+  ValueNode** input_address(int index) {
+    DCHECK_LT(index, input_count());
+    return input_base() - index;
+  }
+  const ValueNode* const* input_address(int index) const {
+    DCHECK_LT(index, input_count());
+    return input_base() - index;
+  }
 
   Address last_input_address() const {
-    return reinterpret_cast<Address>(last_input());
+    return reinterpret_cast<Address>(input_address(input_count() - 1));
   }
 
   inline void initialize_input_null(int index);
@@ -2818,10 +2835,10 @@ class alignas(8) ValueNode : public Node {
     DCHECK_IMPLIES(Is<Identity>(), input(0).node()->is_tagged());
     set_bitfield(TaggedResultNeedsDecompressField::update(bitfield(), true));
     if (Is<Phi>()) {
-      for (Input& input : *this) {
+      for (ValueNode* input : input_nodes()) {
         // Avoid endless recursion by terminating on values already marked.
-        if (input.node()->decompresses_tagged_result()) continue;
-        input.node()->SetTaggedResultNeedsDecompress();
+        if (input->decompresses_tagged_result()) continue;
+        input->SetTaggedResultNeedsDecompress();
       }
     } else if (Is<Identity>()) {
       DCHECK_EQ(input_count(), 0);
@@ -2894,29 +2911,41 @@ class alignas(8) ValueNode : public Node {
 
 inline void NodeBase::initialize_input_null(int index) {
   // Should already be null in debug, make sure it's null on release too.
-  DCHECK_EQ(input(index).node(), nullptr);
-  new (&input(index)) Input(nullptr);
+  DCHECK_EQ(input_node(index), nullptr);
+  *input_address(index) = nullptr;
 }
 
 inline void NodeBase::set_input(int index, ValueNode* node) {
   DCHECK_NOT_NULL(node);
-  DCHECK_NULL(input(index).node());
+  DCHECK_NULL(input_node(index));
   node->add_use();
-  new (&input(index)) Input(node);
+  *input_address(index) = node;
+}
+
+inline void NodeBase::clear_input(int index) {
+  DCHECK_NOT_NULL(input_node(index));
+  input_node(index)->remove_use();
+  *input_address(index) = nullptr;
+}
+
+inline void NodeBase::move_input(int to, int from) {
+  DCHECK_LT(from, input_count());
+  DCHECK_LT(to, input_count());
+  *input_address(to) = input_node(from);
 }
 
 void NodeBase::change_input(int index, ValueNode* node) {
-  DCHECK_NE(input(index).node(), nullptr);
-  if (input(index).node() == node) return;
+  DCHECK_NE(input_node(index), nullptr);
+  if (input_node(index) == node) return;
   // After the AnyUseMarkingProcessor the use count can be -1.
-  if (input(index).node()->is_used()) {
-    input(index).node()->remove_use();
+  if (input_node(index)->is_used()) {
+    input_node(index)->remove_use();
   } else {
-    DCHECK_EQ(input(index).node()->use_count(), -1);
+    DCHECK_EQ(input_node(index)->use_count(), -1);
   }
 
 #ifdef DEBUG
-  input(index) = Input(nullptr);
+  *input_address(index) = nullptr;
 #endif
   set_input(index, node);
 }
@@ -2929,20 +2958,20 @@ ValueLocation& Node::result() {
 
 inline ValueNode* ValueNode::UnwrapIdentities() {
   ValueNode* node = this;
-  while (node->Is<Identity>()) node = node->input(0).node();
+  while (node->Is<Identity>()) node = node->input_node();
   return node;
 }
 
 inline const ValueNode* ValueNode::UnwrapIdentities() const {
   const ValueNode* node = this;
-  while (node->Is<Identity>()) node = node->input(0).node();
+  while (node->Is<Identity>()) node = node->input_node();
   return node;
 }
 
 inline ValueNode* ValueNode::Unwrap() {
   ValueNode* node = this;
   while (node->Is<Identity>() || node->properties().is_conversion()) {
-    node = node->input(0).node();
+    node = node->input_node();
   }
   return node;
 }
@@ -5217,7 +5246,10 @@ class GeneratorStore : public NodeT<GeneratorStore> {
   int num_parameters_and_registers() const {
     return input_count() - kFixedInputCount;
   }
-  Input& parameters_and_registers(int i) { return input(i + kFixedInputCount); }
+  Input parameters_and_registers(int i) { return input(i + kFixedInputCount); }
+  ValueNode* parameters_and_registers_node(int i) {
+    return input_node(i + kFixedInputCount);
+  }
   void set_parameters_and_registers(int i, ValueNode* node) {
     set_input(i + kFixedInputCount, node);
   }
@@ -9878,14 +9910,19 @@ class Call : public ValueNodeT<Call> {
   static constexpr OpProperties kProperties = OpProperties::JSCall();
 
   int num_args() const { return input_count() - kFixedInputCount; }
-  Input& arg(int i) { return input(i + kFixedInputCount); }
+  Input arg(int i) { return input(i + kFixedInputCount); }
+  ValueNode** arg_node(int i) { return input_address(i + kFixedInputCount); }
   void set_arg(int i, ValueNode* node) {
     set_input(i + kFixedInputCount, node);
   }
   auto args() {
+    return std::views::transform(std::views::iota(0, num_args()),
+                                 [this](int i) { return arg(i); });
+  }
+  auto arg_nodes() {
     return base::make_iterator_range(
-        std::make_reverse_iterator(&arg(-1)),
-        std::make_reverse_iterator(&arg(num_args() - 1)));
+        std::make_reverse_iterator(arg_node(-1)),
+        std::make_reverse_iterator(arg_node(num_args() - 1)));
   }
 
   void VerifyInputs() const;
@@ -9932,14 +9969,19 @@ class Construct : public ValueNodeT<Construct> {
   static constexpr OpProperties kProperties = OpProperties::JSCall();
 
   int num_args() const { return input_count() - kFixedInputCount; }
-  Input& arg(int i) { return input(i + kFixedInputCount); }
+  Input arg(int i) { return input(i + kFixedInputCount); }
+  ValueNode** arg_node(int i) { return input_address(i + kFixedInputCount); }
   void set_arg(int i, ValueNode* node) {
     set_input(i + kFixedInputCount, node);
   }
   auto args() {
+    return std::views::transform(std::views::iota(0, num_args()),
+                                 [this](int i) { return arg(i); });
+  }
+  auto arg_nodes() {
     return base::make_iterator_range(
-        std::make_reverse_iterator(&arg(-1)),
-        std::make_reverse_iterator(&arg(num_args() - 1)));
+        std::make_reverse_iterator(arg_node(-1)),
+        std::make_reverse_iterator(arg_node(num_args() - 1)));
   }
 
   compiler::FeedbackSource feedback() const { return feedback_; }
@@ -10034,9 +10076,9 @@ class CallBuiltin : public ValueNodeT<CallBuiltin> {
   }
 
   auto stack_args() {
-    return base::make_iterator_range(
-        std::make_reverse_iterator(&input(InputsInRegisterCount() - 1)),
-        std::make_reverse_iterator(&input(InputCountWithoutContext() - 1)));
+    return std::views::transform(
+        std::views::iota(InputsInRegisterCount(), InputCountWithoutContext()),
+        [this](int i) { return input(i); });
   }
 
   void set_arg(int i, ValueNode* node) { set_input(i, node); }
@@ -10094,15 +10136,14 @@ class CallCPPBuiltin : public ValueNodeT<CallCPPBuiltin> {
   Builtin builtin() const { return builtin_; }
 
   int num_args() const { return input_count() - kFixedInputCount; }
-  Input& arg(int i) { return input(i + kFixedInputCount); }
+  Input arg(int i) { return input(i + kFixedInputCount); }
   void set_arg(int i, ValueNode* node) {
     set_input(i + kFixedInputCount, node);
   }
 
   auto args() {
-    return base::make_iterator_range(
-        std::make_reverse_iterator(&arg(-1)),
-        std::make_reverse_iterator(&arg(num_args() - 1)));
+    return std::views::transform(std::views::iota(0, num_args()),
+                                 [this](int i) { return arg(i); });
   }
 
   void VerifyInputs() const;
@@ -10142,14 +10183,19 @@ class CallForwardVarargs : public ValueNodeT<CallForwardVarargs> {
   static constexpr OpProperties kProperties = OpProperties::JSCall();
 
   int num_args() const { return input_count() - kFixedInputCount; }
-  Input& arg(int i) { return input(i + kFixedInputCount); }
+  Input arg(int i) { return input(i + kFixedInputCount); }
+  ValueNode** arg_node(int i) { return input_address(i + kFixedInputCount); }
   void set_arg(int i, ValueNode* node) {
     set_input(i + kFixedInputCount, node);
   }
   auto args() {
+    return std::views::transform(std::views::iota(0, num_args()),
+                                 [this](int i) { return arg(i); });
+  }
+  auto arg_nodes() {
     return base::make_iterator_range(
-        std::make_reverse_iterator(&arg(-1)),
-        std::make_reverse_iterator(&arg(num_args() - 1)));
+        std::make_reverse_iterator(arg_node(-1)),
+        std::make_reverse_iterator(arg_node(num_args() - 1)));
   }
 
   void VerifyInputs() const;
@@ -10190,14 +10236,19 @@ class CallRuntime : public ValueNodeT<CallRuntime> {
   Runtime::FunctionId function_id() const { return function_id_; }
 
   int num_args() const { return input_count() - kFixedInputCount; }
-  Input& arg(int i) { return input(i + kFixedInputCount); }
+  Input arg(int i) { return input(i + kFixedInputCount); }
+  ValueNode** arg_node(int i) { return input_address(i + kFixedInputCount); }
   void set_arg(int i, ValueNode* node) {
     set_input(i + kFixedInputCount, node);
   }
   auto args() {
+    return std::views::transform(std::views::iota(0, num_args()),
+                                 [this](int i) { return arg(i); });
+  }
+  auto arg_nodes() {
     return base::make_iterator_range(
-        std::make_reverse_iterator(&arg(-1)),
-        std::make_reverse_iterator(&arg(num_args() - 1)));
+        std::make_reverse_iterator(arg_node(-1)),
+        std::make_reverse_iterator(arg_node(num_args() - 1)));
   }
 
   int ReturnCount() const {
@@ -10241,20 +10292,25 @@ class CallWithSpread : public ValueNodeT<CallWithSpread> {
     DCHECK_GT(num_args(), 0);
     return num_args() - 1;
   }
-  Input& arg(int i) { return input(i + kFixedInputCount); }
+  Input arg(int i) { return input(i + kFixedInputCount); }
+  ValueNode** arg_node(int i) { return input_address(i + kFixedInputCount); }
   void set_arg(int i, ValueNode* node) {
     set_input(i + kFixedInputCount, node);
   }
   auto args_no_spread() {
+    return std::views::transform(std::views::iota(0, num_args_no_spread()),
+                                 [this](int i) { return arg(i); });
+  }
+  auto args_no_spread_nodes() {
     return base::make_iterator_range(
-        std::make_reverse_iterator(&arg(-1)),
-        std::make_reverse_iterator(&arg(num_args_no_spread() - 1)));
+        std::make_reverse_iterator(arg_node(-1)),
+        std::make_reverse_iterator(arg_node(num_args_no_spread() - 1)));
   }
   int spread_index() {
     // Spread is the last argument/input.
     return input_count() - 1;
   }
-  Input& receiver() { return arg(0); }
+  Input receiver() { return arg(0); }
 
   void VerifyInputs() const;
 #ifdef V8_COMPRESS_POINTERS
@@ -10323,14 +10379,13 @@ class CallSelf : public ValueNodeT<CallSelf> {
   static constexpr OpProperties kProperties = OpProperties::JSCall();
 
   int num_args() const { return input_count() - kFixedInputCount; }
-  Input& arg(int i) { return input(i + kFixedInputCount); }
+  Input arg(int i) { return input(i + kFixedInputCount); }
   void set_arg(int i, ValueNode* node) {
     set_input(i + kFixedInputCount, node);
   }
   auto args() {
-    return base::make_iterator_range(
-        std::make_reverse_iterator(&arg(-1)),
-        std::make_reverse_iterator(&arg(num_args() - 1)));
+    return std::views::transform(std::views::iota(0, num_args()),
+                                 [this](int i) { return arg(i); });
   }
 
   void VerifyInputs() const;
@@ -10376,14 +10431,19 @@ class CallKnownJSFunction : public ValueNodeT<CallKnownJSFunction> {
       OpProperties::JSCall() | OpProperties::DeferredCall();
 
   int num_args() const { return input_count() - kFixedInputCount; }
-  Input& arg(int i) { return input(i + kFixedInputCount); }
+  Input arg(int i) { return input(i + kFixedInputCount); }
+  ValueNode** arg_node(int i) { return input_address(i + kFixedInputCount); }
   void set_arg(int i, ValueNode* node) {
     set_input(i + kFixedInputCount, node);
   }
   auto args() {
+    return std::views::transform(std::views::iota(0, num_args()),
+                                 [this](int i) { return arg(i); });
+  }
+  auto arg_nodes() {
     return base::make_iterator_range(
-        std::make_reverse_iterator(&arg(-1)),
-        std::make_reverse_iterator(&arg(num_args() - 1)));
+        std::make_reverse_iterator(arg_node(-1)),
+        std::make_reverse_iterator(arg_node(num_args() - 1)));
   }
 
   compiler::SharedFunctionInfoRef shared_function_info() const {
@@ -10433,7 +10493,7 @@ class ReturnedValue : public ValueNodeT<ReturnedValue> {
   void VerifyInputs() const {
     // It doesn't make sense if the input is already tagged. Otherwise it can be
     // anything.
-    DCHECK(!input(0).node()->is_tagged());
+    DCHECK(!input_node()->is_tagged());
     DCHECK_EQ(input_count(), 1);
   }
 #ifdef V8_COMPRESS_POINTERS
@@ -10483,14 +10543,19 @@ class CallKnownApiFunction : public ValueNodeT<CallKnownApiFunction> {
   static constexpr OpProperties kProperties = OpProperties::JSCall();
 
   int num_args() const { return input_count() - kFixedInputCount; }
-  Input& arg(int i) { return input(i + kFixedInputCount); }
+  Input arg(int i) { return input(i + kFixedInputCount); }
+  ValueNode** arg_node(int i) { return input_address(i + kFixedInputCount); }
   void set_arg(int i, ValueNode* node) {
     set_input(i + kFixedInputCount, node);
   }
   auto args() {
+    return std::views::transform(std::views::iota(0, num_args()),
+                                 [this](int i) { return arg(i); });
+  }
+  auto arg_nodes() {
     return base::make_iterator_range(
-        std::make_reverse_iterator(&arg(-1)),
-        std::make_reverse_iterator(&arg(num_args() - 1)));
+        std::make_reverse_iterator(arg_node(-1)),
+        std::make_reverse_iterator(arg_node(num_args() - 1)));
   }
 
   Mode mode() const { return ModeField::decode(bitfield()); }
@@ -10562,7 +10627,8 @@ class ConstructWithSpread : public ValueNodeT<ConstructWithSpread> {
     DCHECK_GT(num_args(), 0);
     return num_args() - 1;
   }
-  Input& arg(int i) { return input(i + kFixedInputCount); }
+  Input arg(int i) { return input(i + kFixedInputCount); }
+  ValueNode** arg_node(int i) { return input_address(i + kFixedInputCount); }
   void set_arg(int i, ValueNode* node) {
     set_input(i + kFixedInputCount, node);
   }
@@ -10571,9 +10637,13 @@ class ConstructWithSpread : public ValueNodeT<ConstructWithSpread> {
     return input_count() - 1;
   }
   auto args_no_spread() {
+    return std::views::transform(std::views::iota(0, num_args_no_spread()),
+                                 [this](int i) { return arg(i); });
+  }
+  auto args_no_spread_nodes() {
     return base::make_iterator_range(
-        std::make_reverse_iterator(&arg(-1)),
-        std::make_reverse_iterator(&arg(num_args_no_spread() - 1)));
+        std::make_reverse_iterator(arg_node(-1)),
+        std::make_reverse_iterator(arg_node(num_args_no_spread() - 1)));
   }
   compiler::FeedbackSource feedback() const { return feedback_; }
 
@@ -11673,22 +11743,22 @@ constexpr inline OpProperties StaticPropertiesForOpcode(Opcode opcode) {
 template <typename Function>
 inline void NodeBase::ForAllInputsInRegallocAssignmentOrder(Function&& f) {
   auto iterate_inputs = [&](InputAllocationPolicy category) {
-    for (Input& input : *this) {
+    for (Input input : inputs()) {
       switch (compiler::UnallocatedOperand::cast(input.operand())
                   .extended_policy()) {
         case compiler::UnallocatedOperand::MUST_HAVE_REGISTER:
           if (category == InputAllocationPolicy::kArbitraryRegister)
-            f(category, &input);
+            f(category, input);
           break;
 
         case compiler::UnallocatedOperand::REGISTER_OR_SLOT_OR_CONSTANT:
-          if (category == InputAllocationPolicy::kAny) f(category, &input);
+          if (category == InputAllocationPolicy::kAny) f(category, input);
           break;
 
         case compiler::UnallocatedOperand::FIXED_REGISTER:
         case compiler::UnallocatedOperand::FIXED_FP_REGISTER:
           if (category == InputAllocationPolicy::kFixedRegister)
-            f(category, &input);
+            f(category, input);
           break;
 
         case compiler::UnallocatedOperand::REGISTER_OR_SLOT:
