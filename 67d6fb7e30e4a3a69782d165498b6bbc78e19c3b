@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d801acde_3a3cd9f7",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 833,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-08-06T07:46:19Z",
+      "side": 1,
+      "message": "Note this is unused in this CL, but added for completeness anyways.",
+      "revId": "67d6fb7e30e4a3a69782d165498b6bbc78e19c3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
