@@ -1084,7 +1084,12 @@ const Operator* JSOperatorBuilder::GetIterator(
       access);                                            // parameter
 }
 
-const Operator* JSOperatorBuilder::ForOfNext() { UNREACHABLE(); }
+const Operator* JSOperatorBuilder::ForOfNext() {
+  return zone()->New<Operator>(                         // --
+      IrOpcode::kJSForOfNext, Operator::kNoProperties,  // opcode
+      "JSForOfNext",                                    // name
+      2, 0, 0, 1, 0, 0);                                // counts
+}
 
 const Operator* JSOperatorBuilder::HasProperty(FeedbackSource const& feedback) {
   PropertyAccess access(LanguageMode::kSloppy, feedback);
