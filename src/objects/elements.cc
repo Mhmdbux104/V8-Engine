@@ -3428,6 +3428,10 @@ class TypedElementsAccessor
 
   static void SetImpl(ElementType* data_ptr, ElementType value,
                       IsSharedBuffer is_shared) {
+#ifdef V8_ENABLE_SANDBOX
+    SBXCHECK(InsideSandbox(reinterpret_cast<Address>(data_ptr)));
+#endif
+
     // TODO(ishell, v8:8875): Independent of pointer compression, 8-byte size
     // fields (external pointers, doubles and BigInt data) are not always 8-byte
     // aligned. This is relying on undefined behaviour in C++, since {data_ptr}
@@ -4039,6 +4043,12 @@ class TypedElementsAccessor
     // which have special conversion operations.
     if (same_type || (same_size && both_are_simple)) {
       size_t element_size = source->element_size();
+#ifdef V8_ENABLE_SANDBOX
+      SBXCHECK(InsideSandbox(reinterpret_cast<Address>(
+          dest_data + offset * element_size + length * element_size)));
+      SBXCHECK(InsideSandbox(
+          reinterpret_cast<Address>(source_data + length * element_size)));
+#endif
       if (source_shared || destination_shared) {
         base::Relaxed_Memcpy(
             reinterpret_cast<base::Atomic8*>(dest_data + offset * element_size),
@@ -4324,6 +4334,11 @@ struct CopyBetweenBackingStoresImpl {
   static void Copy(SourceElementType* source_data_ptr,
                    ElementType* dest_data_ptr, size_t length,
                    IsSharedBuffer is_shared) {
+#ifdef V8_ENABLE_SANDBOX
+    SBXCHECK(
+        InsideSandbox(reinterpret_cast<Address>(source_data_ptr + length)));
+    SBXCHECK(InsideSandbox(reinterpret_cast<Address>(dest_data_ptr + length)));
+#endif
     for (; length > 0; --length, ++source_data_ptr, ++dest_data_ptr) {
       // We use scalar accessors to avoid boxing/unboxing, so there are no
       // allocations.
