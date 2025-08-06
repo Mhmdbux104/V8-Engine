@@ -943,8 +943,8 @@ BytecodeArrayBuilder& BytecodeArrayBuilder::GetIterator(
 
 BytecodeArrayBuilder& BytecodeArrayBuilder::ForOfNext(Register object,
                                                       Register next,
-                                                      Register value) {
-  OutputForOfNext(object, next, value);
+                                                      RegisterList value_done) {
+  OutputForOfNext(object, next, value_done);
   return *this;
 }
 

@@ -1478,7 +1478,6 @@ class V8_EXPORT_PRIVATE IrOpcode {
       case kJSForInNext:
       case kJSForInPrepare:
       case kJSGetIterator:
-      case kJSForOfNext:
       case kJSGetTemplateObject:
       case kJSHasProperty:
       case kJSInstanceOf:
