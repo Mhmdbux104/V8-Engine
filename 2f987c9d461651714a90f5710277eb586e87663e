@@ -16,6 +16,23 @@
       "message": "PTAL, drive-by from the other CL",
       "revId": "2f987c9d461651714a90f5710277eb586e87663e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a6e5804_0df012d0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2025-08-06T14:34:17Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "2f987c9d461651714a90f5710277eb586e87663e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
