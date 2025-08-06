@@ -2543,8 +2543,13 @@ ReduceResult MaglevGraphBuilder::BuildStringConcat(ValueNode* left,
       return ReduceResult::Done();
     }
   }
-  RETURN_IF_ABORT(BuildCheckString(left));
-  RETURN_IF_ABORT(BuildCheckString(right));
+  // Insert type checks if needed.
+  if (!NodeTypeIs(GetType(left), NodeType::kString)) {
+    RETURN_IF_ABORT(BuildCheckString(left));
+  }
+  if (!NodeTypeIs(GetType(right), NodeType::kString)) {
+    RETURN_IF_ABORT(BuildCheckString(right));
+  }
   PROCESS_AND_RETURN_IF_DONE(TryBuildNewConsString(left, right),
                              SetAccumulator);
   SetAccumulator(AddNewNode<StringConcat>({left, right}));
