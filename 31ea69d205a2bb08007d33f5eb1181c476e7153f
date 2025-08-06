@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23b28a2d_9a55adbf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-08-06T13:27:13Z",
+      "side": 1,
+      "message": "+1 in case this is blocking something, I\u0027ll be OOO now. Would be nice if we could get the resource CL also landed. But not required.",
+      "revId": "31ea69d205a2bb08007d33f5eb1181c476e7153f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
