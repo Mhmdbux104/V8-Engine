@@ -3428,6 +3428,10 @@ class TypedElementsAccessor
 
   static void SetImpl(ElementType* data_ptr, ElementType value,
                       IsSharedBuffer is_shared) {
+#ifdef V8_ENABLE_SANDBOX
+    SBXCHECK(InsideSandbox(reinterpret_cast<Address>(data_ptr)));
+#endif
+
     // TODO(ishell, v8:8875): Independent of pointer compression, 8-byte size
     // fields (external pointers, doubles and BigInt data) are not always 8-byte
     // aligned. This is relying on undefined behaviour in C++, since {data_ptr}
@@ -4027,6 +4031,7 @@ class TypedElementsAccessor
 
     uint8_t* source_data = static_cast<uint8_t*>(source->DataPtr());
     uint8_t* dest_data = static_cast<uint8_t*>(destination->DataPtr());
+
     size_t source_byte_length = source->GetByteLength();
     size_t dest_byte_length = destination->GetByteLength();
 
@@ -4039,6 +4044,12 @@ class TypedElementsAccessor
     // which have special conversion operations.
     if (same_type || (same_size && both_are_simple)) {
       size_t element_size = source->element_size();
+#ifdef V8_ENABLE_SANDBOX
+      SBXCHECK(InsideSandbox(reinterpret_cast<Address>(
+          dest_data + offset * element_size + length * element_size - 1)));
+      SBXCHECK(InsideSandbox(
+          reinterpret_cast<Address>(source_data + length * element_size - 1)));
+#endif
       if (source_shared || destination_shared) {
         base::Relaxed_Memcpy(
             reinterpret_cast<base::Atomic8*>(dest_data + offset * element_size),
@@ -4050,6 +4061,7 @@ class TypedElementsAccessor
       }
     } else {
       std::unique_ptr<uint8_t[]> cloned_source_elements;
+      bool source_cloned = false;
 
       // If the typedarrays are overlapped, clone the source.
       if (dest_data + dest_byte_length > source_data &&
@@ -4065,16 +4077,25 @@ class TypedElementsAccessor
                       source_byte_length);
         }
         source_data = cloned_source_elements.get();
+        source_cloned = true;
       }
 
       switch (source->GetElementsKind()) {
-#define TYPED_ARRAY_CASE(Type, type, TYPE, ctype)                   \
-  case TYPE##_ELEMENTS:                                             \
-    CopyBetweenBackingStores<TYPE##_ELEMENTS, ctype>(               \
-        reinterpret_cast<ctype*>(source_data),                      \
-        reinterpret_cast<ElementType*>(dest_data) + offset, length, \
-        source_shared || destination_shared ? kShared : kUnshared); \
-    break;
+#define TYPED_ARRAY_CASE(Type, type, TYPE, ctype)                              \
+  case TYPE##_ELEMENTS: {                                                      \
+    ctype* source_data_ptr = reinterpret_cast<ctype*>(source_data);            \
+    ElementType* dest_data_ptr = reinterpret_cast<ElementType*>(dest_data);    \
+    SBXCHECK(!V8_ENABLE_SANDBOX_BOOL || source_cloned ||                       \
+             InsideSandbox(                                                    \
+                 reinterpret_cast<Address>(source_data_ptr + length - 1)));    \
+    SBXCHECK(                                                                  \
+        !V8_ENABLE_SANDBOX_BOOL ||                                             \
+        InsideSandbox(reinterpret_cast<Address>(dest_data_ptr + length - 1))); \
+    CopyBetweenBackingStores<TYPE##_ELEMENTS, ctype>(                          \
+        source_data_ptr, dest_data_ptr + offset, length,                       \
+        source_shared || destination_shared ? kShared : kUnshared);            \
+    break;                                                                     \
+  }
         TYPED_ARRAYS(TYPED_ARRAY_CASE)
         RAB_GSAB_TYPED_ARRAYS(TYPED_ARRAY_CASE)
         default:
