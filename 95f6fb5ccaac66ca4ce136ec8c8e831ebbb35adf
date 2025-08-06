@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c5f9ba7_a9127982",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-08-06T14:23:55Z",
+      "side": 1,
+      "message": "LGTM! But I think you need 2 reviewers, Michael PTAL.",
+      "revId": "95f6fb5ccaac66ca4ce136ec8c8e831ebbb35adf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
