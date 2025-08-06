@@ -16,6 +16,46 @@
       "message": "ptala",
       "revId": "1f649d8f8fb06875c4fe15801606a0ed22c1a1a2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13950f41_49490a71",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-08-06T07:52:47Z",
+      "side": 1,
+      "message": "lgtm w/ comment \u0026 build failures need some fixing",
+      "revId": "1f649d8f8fb06875c4fe15801606a0ed22c1a1a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d726f50e_8aeb72e4",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2625,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-08-06T07:52:47Z",
+      "side": 1,
+      "message": "Here you can use RETURN_IF_DONE",
+      "range": {
+        "startLine": 2622,
+        "startChar": 4,
+        "endLine": 2625,
+        "endChar": 5
+      },
+      "revId": "1f649d8f8fb06875c4fe15801606a0ed22c1a1a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
