@@ -33,6 +33,75 @@
       "message": "ping",
       "revId": "bca1a0f848a83f775bd1c0060003d1ced5f2850f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "066b9b44_4d71063e",
+        "filename": "src/objects/embedder-data-slot-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-08-06T09:26:27Z",
+      "side": 1,
+      "message": "nit: store_handle",
+      "range": {
+        "startLine": 152,
+        "startChar": 23,
+        "endLine": 152,
+        "endChar": 44
+      },
+      "revId": "bca1a0f848a83f775bd1c0060003d1ced5f2850f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53a25270_33ac9212",
+        "filename": "src/objects/embedder-data-slot-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-08-06T09:26:27Z",
+      "side": 1,
+      "message": "can you wrap this function fully in `#ifdef V8_ENABLE_SANDBOX`? We should never call it with no sandbox.",
+      "range": {
+        "startLine": 156,
+        "startChar": 0,
+        "endLine": 156,
+        "endChar": 24
+      },
+      "revId": "bca1a0f848a83f775bd1c0060003d1ced5f2850f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f644ad9_d1db62a9",
+        "filename": "src/sandbox/external-pointer-table-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-08-06T09:26:27Z",
+      "side": 1,
+      "message": "do you need to do this? Or can you guarantee that `!IsManagedExternalPointerType`?",
+      "range": {
+        "startLine": 225,
+        "startChar": 2,
+        "endLine": 225,
+        "endChar": 43
+      },
+      "revId": "bca1a0f848a83f775bd1c0060003d1ced5f2850f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
