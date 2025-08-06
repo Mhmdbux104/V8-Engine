@@ -16,6 +16,23 @@
       "message": "@mliedtke@chromium.org We lost your +1 after updating the AUTHORS file, can you please stamp again?",
       "revId": "bfcfb944695aeea5b9f9ac8f13199bcb6a8daa86",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be3c8243_5bf9c844",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4246677
+      },
+      "writtenOn": "2025-08-06T14:20:43Z",
+      "side": 1,
+      "message": "The tests also seem mad about the `DCHECK_IMPLIES`: \n\n../../src/wasm/wrappers.cc:641:33: error: no member named \u0027is_valid\u0027 in \u0027v8::internal::compiler::turboshaft::OpIndex\u0027\n  641 |       DCHECK_IMPLIES(!suspender.is_valid(),",
+      "revId": "bfcfb944695aeea5b9f9ac8f13199bcb6a8daa86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
