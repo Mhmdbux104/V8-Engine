@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90c8f02a_c49253c3",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2548,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-08-06T09:32:40Z",
+      "side": 1,
+      "message": "BuildCheckString should already be a no-op when the thing is a string. Is that not happening?",
+      "range": {
+        "startLine": 2548,
+        "startChar": 20,
+        "endLine": 2548,
+        "endChar": 36
+      },
+      "revId": "9f933ccce28b8a219b1a13db9d2fd098656be134",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
