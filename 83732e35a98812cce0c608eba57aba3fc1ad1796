@@ -306,6 +306,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "22cc2b5f_9f48c65b",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1202,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2025-08-06T13:27:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4ee9ce8d_cc4b1cf3",
+      "range": {
+        "startLine": 1201,
+        "startChar": 0,
+        "endLine": 1202,
+        "endChar": 63
+      },
+      "revId": "83732e35a98812cce0c608eba57aba3fc1ad1796",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d6395164_1ab86d11",
@@ -355,6 +379,24 @@
       "side": 1,
       "message": "Triggering compilation in the background and still executing lazy compilation if we need it before it finished *should* already work. You just have to return the right tiers from `GetDefaultTiersPerModule`. For eager compilation we use the tiers returned for `lazy_module \u003d true` (\"baseline\" means blocking compilation, \"top tier\" is what we trigger in the background). For lazy compilation we use the baseline tier returned for `lazy_module \u003d false`.\n\nIf you want eager background compilation to TurboFan and lazy compilation to TurboFan, you would have to return `{kNone, kTurboFan}` for lazy and `{kTurboFan, kTurboFan}` for non-lazy IIUC. But please test this.",
       "parentUuid": "5cda3db9_121c57d0",
+      "revId": "83732e35a98812cce0c608eba57aba3fc1ad1796",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6c1565a_1976a3d0",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3607,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2025-08-06T13:27:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5a1037dd_b6722b3d",
       "revId": "83732e35a98812cce0c608eba57aba3fc1ad1796",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -444,6 +486,30 @@
       "side": 1,
       "message": "In the meaning you are citing yes, but in V8 it\u0027s indeed officially called \"TurboFan\", see https://v8.dev/docs/turbofan.",
       "parentUuid": "7854b025_5d542436",
+      "range": {
+        "startLine": 30,
+        "startChar": 46,
+        "endLine": 30,
+        "endChar": 53
+      },
+      "revId": "83732e35a98812cce0c608eba57aba3fc1ad1796",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e9d49ad_44e9de09",
+        "filename": "test/mjsunit/wasm/compilation-hints/compilation-priority.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2025-08-06T13:27:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "762e62ed_d1b78dcb",
       "range": {
         "startLine": 30,
         "startChar": 46,
