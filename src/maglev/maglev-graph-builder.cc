@@ -5660,6 +5660,7 @@ MaybeReduceResult MaglevGraphBuilder::TryBuildNamedAccess(
     return TryBuildPropertyAccess(receiver, lookup_start_object,
                                   feedback.name(), access_info, access_mode);
   } else {
+    std::cout << "POLYMORPHIC\n";
     // TODO(victorgomes): Unify control flow logic with
     // TryBuildPolymorphicElementAccess.
     return TryBuildPolymorphicPropertyAccess(
@@ -9062,6 +9063,10 @@ MaybeReduceResult MaglevGraphBuilder::TryReduceArrayPrototypeSlice(
   if (!CanSpeculateCall()) return {};
   ValueNode* receiver = GetValueOrUndefined(args.receiver());
 
+  if (!CheckType(receiver, NodeType::kJSReceiver)) {
+    return {};
+  }
+
   ValueNode* start = GetValueOrUndefined(args[0]);
   ValueNode* end = GetValueOrUndefined(args[1]);
 
@@ -9079,6 +9084,7 @@ MaybeReduceResult MaglevGraphBuilder::TryReduceArrayPrototypeSlice(
   if (!possible_maps) {
     return {};
   }
+
   bool can_be_holey = false;
   for (compiler::MapRef map : *possible_maps) {
     if (!map.supports_fast_array_iteration(broker())) {
