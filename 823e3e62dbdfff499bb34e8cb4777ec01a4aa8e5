@@ -16,6 +16,24 @@
       "message": "Can we get as crbug/doc in what situations the concrete contextId helps identifying the frame? Normally the contextGroupId exactly refers to a specific frame/worker. The only reason it\u0027s called \"group\" is due to \"isolated worlds\". That is content scripts from chrome extensions.",
       "revId": "823e3e62dbdfff499bb34e8cb4777ec01a4aa8e5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9799612_734d5f7d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4269674
+      },
+      "writtenOn": "2025-08-07T12:13:51Z",
+      "side": 1,
+      "message": "@szuend@chromium.org thanks for review.\nAs you advised I created crbug which better will describe this problem (I hope).\nLink to crbug: https://issues.chromium.org/u/1/issues/437026560",
+      "parentUuid": "d138104f_b71b88a0",
+      "revId": "823e3e62dbdfff499bb34e8cb4777ec01a4aa8e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
