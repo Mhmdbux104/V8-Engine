@@ -34,6 +34,24 @@
       "parentUuid": "3bf5a99a_d8003100",
       "revId": "35c51f22ed7c3c128336de7721b3ce4ae4267e8f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47b78594_493e1d84",
+        "filename": "src/compiler/turboshaft/wasm-in-js-inlining-reducer-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1389,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-08-07T14:26:13Z",
+      "side": 1,
+      "message": "Some questions that I cannot answer:\n1. What is the local count in the `JSToWasmFrameStateFunctionInfo`?\n2. What is `OutputFrameStateCombine::Ignore()`?",
+      "parentUuid": "466ebb98_82721eb1",
+      "revId": "35c51f22ed7c3c128336de7721b3ce4ae4267e8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

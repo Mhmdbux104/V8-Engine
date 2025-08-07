@@ -16,6 +16,348 @@
       "message": "Btw, I don\u0027t think I am a good fit to review this, so I\u0027ll let Matthias and Daniel take a look.",
       "revId": "7e11e2d5047f6a6792f4b75f697a06f9e6b7efcc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2c53637_a9a25293",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-08-07T14:26:13Z",
+      "side": 1,
+      "message": "First round of comments, will continue next week.\n\nHigh-level comment: What\u0027s the current test coverage of this, probably zero? We\u0027ve had issues in wrapper inlining in the past, e.g., https://crbug.com/380308813.\n\nWe should definitely add mjsunit tests. Can you add some that test a combination of argument types (Wasm i32, i64, externref) and JS-Wasm interaction (eager and lazy deopt of JS)? See e.g. https://source.chromium.org/chromium/chromium/src/+/main:v8/test/mjsunit/wasm/wrapper-inlining-lazy-deopt.js.",
+      "revId": "7e11e2d5047f6a6792f4b75f697a06f9e6b7efcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38ceb2c1_5559e24f",
+        "filename": "src/compiler/turboshaft/turbolev-graph-builder.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1308,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-08-07T14:26:13Z",
+      "side": 1,
+      "message": "Note to self / for posterity: We can compare this with the Turbofan logic whether to inline wrappers or not in https://crsrc.org/c/v8/src/compiler/js-call-reducer.cc;drc\u003d7994d874b87ff7c6d60f5c53bb7d655f97a64f92;l\u003d3926",
+      "revId": "7e11e2d5047f6a6792f4b75f697a06f9e6b7efcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05cffb28_0e9eda86",
+        "filename": "src/compiler/turboshaft/turbolev-graph-builder.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1313,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-08-07T14:26:13Z",
+      "side": 1,
+      "message": "One thing that seems to be missing here compared with the Turbofan implementation is the bailout/not inlining when feedback indicates to not speculate, see https://crsrc.org/c/v8/src/compiler/js-call-reducer.cc;drc\u003d7994d874b87ff7c6d60f5c53bb7d655f97a64f92;l\u003d3933\n\nI assume we have to use a helper (maybe `GetSpeculationMode` in https://source.chromium.org/chromium/chromium/src/+/main:v8/src/maglev/maglev-graph-builder.cc;drc\u003d000bc8bedd487ccf0de39064a3a64229d0fadc47;l\u003d369) to guard this whole if with something like `speculation_mode !\u003d SpeculationMode::kAllowSpeculation`.\n\nTo be honest, I am a bit cargo-culting, since I don\u0027t know exactly what kind of deopt loop the original code tried to prevent. Paolo, do you remember the details of the original code? What kind of deopt loops came up, and what is an example of a speculation mode that is not `kAllowSpeculation`?",
+      "revId": "7e11e2d5047f6a6792f4b75f697a06f9e6b7efcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01152234_541afa97",
+        "filename": "src/compiler/turboshaft/turbolev-graph-builder.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1324,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-08-07T14:26:13Z",
+      "side": 1,
+      "message": "nit: Couldn\u0027t we move this flag-check to the if above?",
+      "revId": "7e11e2d5047f6a6792f4b75f697a06f9e6b7efcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc6aa68b_491ecd27",
+        "filename": "src/compiler/turboshaft/turbolev-graph-builder.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1328,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-08-07T14:26:13Z",
+      "side": 1,
+      "message": "(Came up when comparing against the old Turbofan implementation:) Do we still have the check/limitation to only inline from one Wasm NativeModule?\n\nWe should probably have a test that we do the right thing when different native modules are involved (e.g., two calls from JS to Wasm, does the first native module \"win\"?)",
+      "revId": "7e11e2d5047f6a6792f4b75f697a06f9e6b7efcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9cb88e8_ff3e7d17",
+        "filename": "src/compiler/turboshaft/wasm-in-js-inlining-reducer-inl.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-08-07T14:26:13Z",
+      "side": 1,
+      "message": "nit: This is redundant/always true, given the early return above.",
+      "revId": "7e11e2d5047f6a6792f4b75f697a06f9e6b7efcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e31fc278_013b6c45",
+        "filename": "src/compiler/turboshaft/wasm-in-js-inlining-reducer-inl.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-08-07T14:26:13Z",
+      "side": 1,
+      "message": "(This is a subtle point, hopefully I get it across well:)\nI think the decision whether to inline the wrapper+body or just the Wasm body should be based on the call itself, not on whether Turbolev is enabled or not (that\u0027s just coincidentally aligned right now).\n\nIn other words: In the Turbolev configuration right now, the `callee` in this function is the wrapper (a `JSFunction`), because we attach the `JSWasmCallParameters` to the wrapper call, whereas in the Turbofan configuration, the `callee` that we process here is the called Wasm function (_not_ a `JSFunction`), because the wrapper already got inlined in the frontend and all that remains is the call inside the wrapper. Right?\n\nSo I would propose instead:\n```cpp\nif (callee.Is\u003cJSFunction\u003e()) {\n  // TODO(353475584): Wrapper inlining in Turboshaft is only implemented for the Turbolev frontend right now.\n  CHECK(v8_flags.turbolev);\n  ...\n  result \u003d TryInlineJSWasmCallWrapper(...);\n} else {\n  // TODO(353475584): Change this arm to UNREACHABLE once Turbolev is shipped.\n  CHECK(!v8_flags.turbolev);\n  ...\n  result \u003d TryInlineWasmCall(...);\n}\n```\nI think that makes the relation between compiler configuration and where which part of the inlining happens more explicit. Does that make sense?",
+      "range": {
+        "startLine": 61,
+        "startChar": 8,
+        "endLine": 61,
+        "endChar": 25
+      },
+      "revId": "7e11e2d5047f6a6792f4b75f697a06f9e6b7efcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2941a8ae_74df9d00",
+        "filename": "src/compiler/turboshaft/wasm-in-js-inlining-reducer-inl.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-08-07T14:26:13Z",
+      "side": 1,
+      "message": "The second part of the condition (`v8_flags.turbo_inline_js_wasm_calls`) is always true, since it\u0027s implied by `turboshaft_wasm_in_js_inlining` and we would have not added a `js_wasm_call_parameters` if `turbo_inline_js_wasm_calls` is not enabled in the Turbolev frontend. So can we simply `CHECK(v8_flags.turbo_inline_js_wasm_calls)` together with the `CHECK(v8_flags.turboshaft_wasm_in_js_inlining)` above instead?",
+      "range": {
+        "startLine": 61,
+        "startChar": 29,
+        "endLine": 61,
+        "endChar": 64
+      },
+      "revId": "7e11e2d5047f6a6792f4b75f697a06f9e6b7efcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03cae0b7_0f8a1b83",
+        "filename": "src/compiler/turboshaft/wasm-in-js-inlining-reducer-inl.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-08-07T14:26:13Z",
+      "side": 1,
+      "message": "nit / bikeshedding: I would prefer if we made clear that this function does wrapper inlining and (optionally) body inlining vs. only body inlining (because the wrapper is already inlined in the Turbofan frontend below). How about renaming:\n- `TryInlineJSWasmCallWrapper` -\u003e `TryInlineJsToWasmWrapperAndBody`\n- `TryInlineWasmCall` -\u003e `TryInlineWasmBody` (not super sure/happy about the `Body` part, any better term for distinguishing the Wasm callee itself from the wrapper? Maybe `TryInlineJsToWasmWrapperAndCallee`/`TryInlineWasmCallee`?)",
+      "range": {
+        "startLine": 65,
+        "startChar": 15,
+        "endLine": 65,
+        "endChar": 41
+      },
+      "revId": "7e11e2d5047f6a6792f4b75f697a06f9e6b7efcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3916508_798fb3da",
+        "filename": "src/compiler/turboshaft/wasm-in-js-inlining-reducer-inl.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 1378,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-08-07T14:26:13Z",
+      "side": 1,
+      "message": "nit: `constexpr uint16_t kParameterCount \u003d 0;`",
+      "revId": "7e11e2d5047f6a6792f4b75f697a06f9e6b7efcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "178e8b1c_d17d4627",
+        "filename": "src/compiler/turboshaft/wasm-in-js-inlining-reducer-inl.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 1381,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-08-07T14:26:13Z",
+      "side": 1,
+      "message": "Maybe a stupid question, but why do we have an empty/default SFI here? Is it because it\u0027s a builtin?",
+      "revId": "7e11e2d5047f6a6792f4b75f697a06f9e6b7efcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "792b273f_35323e8f",
+        "filename": "src/compiler/turboshaft/wasm-in-js-inlining-reducer-inl.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 1386,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-08-07T14:26:13Z",
+      "side": 1,
+      "message": "nit: use `constexpr int kLocalCount \u003d 0` as for the other argument instead of the comment.",
+      "range": {
+        "startLine": 1386,
+        "startChar": 38,
+        "endLine": 1386,
+        "endChar": 56
+      },
+      "revId": "7e11e2d5047f6a6792f4b75f697a06f9e6b7efcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8ea6d0c_721eaf91",
+        "filename": "src/compiler/turboshaft/wasm-in-js-inlining-reducer-inl.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 1397,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-08-07T14:26:13Z",
+      "side": 1,
+      "message": "Question: Is this fine because the builtin doesn\u0027t close over any JS value? I don\u0027t quite understand it. Or should it be `js_closure` from `TryInlineJSWasmCallWrapper`?",
+      "revId": "7e11e2d5047f6a6792f4b75f697a06f9e6b7efcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e27f1804_b4a65324",
+        "filename": "src/compiler/turboshaft/wasm-in-js-inlining-reducer-inl.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 1400,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-08-07T14:26:13Z",
+      "side": 1,
+      "message": "nit: `constexpr bool kInlined \u003d true;` instead of comment.",
+      "range": {
+        "startLine": 1400,
+        "startChar": 41,
+        "endLine": 1400,
+        "endChar": 45
+      },
+      "revId": "7e11e2d5047f6a6792f4b75f697a06f9e6b7efcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b12d7c3_7eef1b0b",
+        "filename": "src/wasm/turboshaft-graph-interface.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-08-07T14:26:13Z",
+      "side": 1,
+      "message": "Note to self: pulled from the .cc to .h for templatizing over the `Assembler` stack.",
+      "revId": "7e11e2d5047f6a6792f4b75f697a06f9e6b7efcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ecfdc388_2104ae88",
+        "filename": "src/wasm/wrappers.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-08-07T14:26:13Z",
+      "side": 1,
+      "message": "Note to self: this is new vs. before/the .cc file.",
+      "revId": "7e11e2d5047f6a6792f4b75f697a06f9e6b7efcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cecd01c4_eca4d5da",
+        "filename": "src/wasm/wrappers.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-08-07T14:26:13Z",
+      "side": 1,
+      "message": "nit: Why is this ternary operator necessary, isn\u0027t `OptionalV\u003cFrameState\u003e::Nullopt()` exactly the value of `frame_state` when `needs_frame_state` is false?",
+      "range": {
+        "startLine": 324,
+        "startChar": 8,
+        "endLine": 324,
+        "endChar": 75
+      },
+      "revId": "7e11e2d5047f6a6792f4b75f697a06f9e6b7efcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8d4afa1_5ef83908",
+        "filename": "src/wasm/wrappers.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-08-07T14:26:13Z",
+      "side": 1,
+      "message": "TODO(dlehmann) review in detail.",
+      "revId": "7e11e2d5047f6a6792f4b75f697a06f9e6b7efcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
