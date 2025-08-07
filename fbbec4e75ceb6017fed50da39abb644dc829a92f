@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74a60d09_bd05b0e2",
+        "filename": "test/test262/test262.status",
+        "patchSetId": 5
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1526357
+      },
+      "writtenOn": "2025-08-07T05:34:38Z",
+      "side": 1,
+      "message": "note: None of the \"new\" failures in this file are new, they are old failures that have been further triaged",
+      "revId": "fbbec4e75ceb6017fed50da39abb644dc829a92f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
