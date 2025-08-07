@@ -66,6 +66,168 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b5fd6898_cab5c573",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3874,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-08-07T08:54:55Z",
+      "side": 1,
+      "message": "your ForOfNext operator needs control and value outputs, see comment in src/compiler/js-operator.cc...",
+      "parentUuid": "4a81d663_57f6d832",
+      "range": {
+        "startLine": 3874,
+        "startChar": 2,
+        "endLine": 3874,
+        "endChar": 80
+      },
+      "revId": "808f47736cca6282a713f55d8b27a41fe3edfe80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8df79121_55cea974",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3879,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-08-07T08:54:55Z",
+      "side": 1,
+      "message": "I think here you need to BindRegistersToProjections (see, for example, VisitCallRuntimeForPair)",
+      "range": {
+        "startLine": 3879,
+        "startChar": 17,
+        "endLine": 3879,
+        "endChar": 29
+      },
+      "revId": "808f47736cca6282a713f55d8b27a41fe3edfe80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bcaae7a3_20941255",
+        "filename": "src/compiler/js-operator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1091,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-08-07T08:54:55Z",
+      "side": 1,
+      "message": "... here, you need `2,1,1,2,1,2` to specify:\n2 value inputs (iterator and next method)\n1 effect input\n1 control input\n2 value outputs (done and value)\n1 effect output\n2 control outputs (success and threw exception)",
+      "range": {
+        "startLine": 1091,
+        "startChar": 6,
+        "endLine": 1091,
+        "endChar": 22
+      },
+      "revId": "808f47736cca6282a713f55d8b27a41fe3edfe80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9fa15ee5_fddc7dfb",
+        "filename": "src/compiler/turbofan-typer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2198,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-08-07T08:54:55Z",
+      "side": 1,
+      "message": "I think this should be Tuple not Union",
+      "range": {
+        "startLine": 2198,
+        "startChar": 15,
+        "endLine": 2198,
+        "endChar": 20
+      },
+      "revId": "808f47736cca6282a713f55d8b27a41fe3edfe80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "677863ea_96671214",
+        "filename": "src/compiler/verifier.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 902,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-08-07T08:54:55Z",
+      "side": 1,
+      "message": "also here",
+      "range": {
+        "startLine": 902,
+        "startChar": 30,
+        "endLine": 902,
+        "endChar": 35
+      },
+      "revId": "808f47736cca6282a713f55d8b27a41fe3edfe80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ade470c_d675478b",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3158,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-08-07T08:54:55Z",
+      "side": 1,
+      "message": "you can make these two be aliases of the two output registers, to avoid the extra moves",
+      "range": {
+        "startLine": 3157,
+        "startChar": 14,
+        "endLine": 3158,
+        "endChar": 14
+      },
+      "revId": "808f47736cca6282a713f55d8b27a41fe3edfe80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e54c0b47_158bc582",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3186,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-08-07T08:54:55Z",
+      "side": 1,
+      "message": "I think there\u0027s a bug in your original implementation here actually, that the `done` register is not set by `ForOfNext` and therefore iterator finalization will see `done \u003d\u003d True` if the iteration body throws an exception.",
+      "range": {
+        "startLine": 3186,
+        "startChar": 17,
+        "endLine": 3186,
+        "endChar": 29
+      },
+      "revId": "808f47736cca6282a713f55d8b27a41fe3edfe80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2c7ce758_61b20a0d",
         "filename": "test/mjsunit/es6/for-of-array-iterator-optimization-maglev.js",
         "patchSetId": 7
