@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2167c622_e2af16d1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-08-07T04:55:55Z",
+      "side": 1,
+      "message": "Nit: I think it is convention to *not* terminate the first line (the summary) with a period.",
+      "revId": "ed298c07781523c884e720b50b335f4aa9f3e3d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
