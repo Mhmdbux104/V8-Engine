@@ -5,6 +5,8 @@
 #ifndef V8_INTERPRETER_BYTECODE_GENERATOR_H_
 #define V8_INTERPRETER_BYTECODE_GENERATOR_H_
 
+#include <memory>
+
 #include "src/ast/ast.h"
 #include "src/execution/isolate.h"
 #include "src/interpreter/bytecode-array-builder.h"
@@ -73,6 +75,9 @@ class BytecodeGenerator final : public AstVisitor<BytecodeGenerator> {
   void VisitModuleDeclarations(Declaration::List* declarations);
   void VisitGlobalDeclarations(Declaration::List* declarations);
   void VisitDeclarations(Declaration::List* declarations);
+  void VisitConsecutivePrototypeAssignments(
+      const std::vector<std::pair<Property*, Expression*>>& properties,
+      Expression* var);
   void VisitStatements(const ZonePtrList<Statement>* statments, int start = 0);
 
  private:
@@ -627,6 +632,8 @@ class BytecodeGenerator final : public AstVisitor<BytecodeGenerator> {
   ZoneVector<std::pair<GetTemplateObject*, size_t>> template_objects_;
   ZoneVector<Variable*> vars_in_hole_check_bitmap_;
   ZoneVector<std::pair<Call*, Scope*>> eval_calls_;
+  ZoneVector<std::pair<std::unique_ptr<ProtoAssignmentSeqBuilder>, size_t>>
+      proto_assign_seq_;
 
   ControlScope* execution_control_;
   ContextScope* execution_context_;
