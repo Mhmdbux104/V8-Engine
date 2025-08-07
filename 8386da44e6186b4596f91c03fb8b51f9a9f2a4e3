@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2901a157_44f6fc02",
+        "filename": "include/v8-internal.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 576,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2025-08-07T08:56:52Z",
+      "side": 1,
+      "message": "There are 4 embedders in Chrome, + the currently used `kEmbedderDataSlotPayloadTag`, + 1 extra.",
+      "parentUuid": "96fbef9c_fb0ee69f",
+      "range": {
+        "startLine": 576,
+        "startChar": 49,
+        "endLine": 576,
+        "endChar": 50
+      },
+      "revId": "8386da44e6186b4596f91c03fb8b51f9a9f2a4e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "00683c02_90720962",
@@ -54,6 +78,30 @@
       "writtenOn": "2025-08-06T16:04:57Z",
       "side": 1,
       "message": "why not use the templated version? will future calls to this with different tag ranges have a dynamic tag range?",
+      "range": {
+        "startLine": 108,
+        "startChar": 51,
+        "endLine": 108,
+        "endChar": 60
+      },
+      "revId": "8386da44e6186b4596f91c03fb8b51f9a9f2a4e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1256e648_0fda48ea",
+        "filename": "src/objects/embedder-data-slot-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2025-08-07T08:56:52Z",
+      "side": 1,
+      "message": "`ToAlignedPointer` is indirectly exposed to the V8 API, and from the embedder it will be called with different tags. Now, we could have separate API functions for the different tags, but the API looks probably nicer if there is just one function that gets the tag as a parameter.",
+      "parentUuid": "00683c02_90720962",
       "range": {
         "startLine": 108,
         "startChar": 51,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "49b1df39_295091b7",
+        "filename": "src/objects/embedder-data-slot-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2025-08-07T08:56:52Z",
+      "side": 1,
+      "message": "I have to go over all call sites of `ToAlignedPointer` to makes sure they are doing the right thing. My plan is to go over them one by one and migrate them either to `ToAlignedPointer` with a tag parameter, or to `ToGenericAlignedPointer`. Having `DeprecatedToAlignedPointer` helps to keep track of what is ported already.",
+      "parentUuid": "e11e59cc_588fd54b",
+      "range": {
+        "startLine": 133,
+        "startChar": 23,
+        "endLine": 133,
+        "endChar": 49
+      },
+      "revId": "8386da44e6186b4596f91c03fb8b51f9a9f2a4e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "632dffa5_fe117fd2",
@@ -100,6 +172,30 @@
       "writtenOn": "2025-08-06T16:04:57Z",
       "side": 1,
       "message": "should this be a DCHECK (and not commented)?",
+      "range": {
+        "startLine": 95,
+        "startChar": 2,
+        "endLine": 95,
+        "endChar": 59
+      },
+      "revId": "8386da44e6186b4596f91c03fb8b51f9a9f2a4e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8714173c_189b2d2b",
+        "filename": "src/sandbox/external-pointer-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2025-08-07T08:56:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "632dffa5_fe117fd2",
       "range": {
         "startLine": 95,
         "startChar": 2,
