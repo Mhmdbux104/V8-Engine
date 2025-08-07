@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "78a3f760_4008282b",
+        "filename": "src/baseline/baseline-compiler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2449,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-08-07T11:23:59Z",
+      "side": 1,
+      "message": "you need to add this builtin to the `BuiltinMayDeopt` allowlist",
+      "parentUuid": "c50c2c5c_08f0f231",
+      "range": {
+        "startLine": 2449,
+        "startChar": 2,
+        "endLine": 2449,
+        "endChar": 59
+      },
+      "revId": "808f47736cca6282a713f55d8b27a41fe3edfe80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4a81d663_57f6d832",
         "filename": "src/compiler/bytecode-graph-builder.cc",
         "patchSetId": 7
