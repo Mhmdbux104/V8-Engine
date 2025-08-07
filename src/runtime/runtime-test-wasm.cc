@@ -600,6 +600,42 @@ void PrintRep(Address address, const char* str) {
 
 }  // namespace
 
+RUNTIME_FUNCTION(Runtime_WasmTraceGlobal) {
+  SealHandleScope scope(isolate);
+  if (args.length() != 1 || !IsSmi(args[0])) {
+    return CrashUnlessFuzzing(isolate);
+  }
+  DisallowGarbageCollection no_gc;
+  auto info_addr = Cast<Smi>(args[0]);
+
+  wasm::GlobalTracingInfo* info =
+      reinterpret_cast<wasm::GlobalTracingInfo*>(info_addr.ptr());
+
+  wasm::WasmCodeRefScope wasm_code_ref_scope;
+  DebuggableStackFrameIterator it(isolate);
+  DCHECK(!it.done());
+  DCHECK(it.is_wasm());
+  WasmFrame* frame = WasmFrame::cast(it.frame());
+  Tagged<WasmInstanceObject> instance = frame->wasm_instance();
+
+  const wasm::WasmGlobal& global =
+      instance->module()->globals[info->global_index];
+  DCHECK_EQ(global.type.kind(), static_cast<wasm::ValueKind>(info->kind));
+
+  wasm::ExecutionTier tier = frame->wasm_code()->is_liftoff()
+                                 ? wasm::ExecutionTier::kLiftoff
+                                 : wasm::ExecutionTier::kTurbofan;
+
+  PrintF("%-11s func:%6d:0x%-4x global.%s %d val: ",
+         ExecutionTierToString(tier), frame->function_index(),
+         frame->position(), info->is_store ? "set" : "get", info->global_index);
+  wasm::WasmValue value =
+      instance->trusted_data(isolate)->GetGlobalValue(isolate, global);
+  std::cout << value.to_string() << "\n";
+
+  return ReadOnlyRoots(isolate).undefined_value();
+}
+
 RUNTIME_FUNCTION(Runtime_WasmTraceMemory) {
   SealHandleScope scope(isolate);
   if (args.length() != 1 || !IsSmi(args[0])) {
