@@ -129,6 +129,10 @@ namespace compiler {
   V(Arm64I8x16Swizzle)                  \
   V(Arm64I8x16Shuffle)                  \
   V(Arm64S32x4Reverse)                  \
+  V(Arm64S128Deinterleave4_0)           \
+  V(Arm64S128Deinterleave4_1)           \
+  V(Arm64S128Deinterleave4_2)           \
+  V(Arm64S128Deinterleave4_3)           \
   V(Arm64S32x4OneLaneSwizzle)           \
   V(Arm64V128AnyTrue)                   \
   V(Arm64I64x2AllTrue)                  \

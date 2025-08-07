@@ -5566,11 +5566,29 @@ void InstructionSelector::VisitI8x4Shuffle(OpIndex node) {
   auto view = this->simd_shuffle_view(node);
   OpIndex input0 = view.input(0);
   OpIndex input1 = view.input(1);
-  constexpr size_t shuffle_bytes = 4;
-  std::array<uint8_t, shuffle_bytes> shuffle;
-  std::copy(view.data(), view.data() + shuffle_bytes, shuffle.begin());
+  constexpr size_t kShuffleBytes = 4;
+  std::array<uint8_t, kShuffleBytes> shuffle;
+  std::copy(view.data(), view.data() + kShuffleBytes, shuffle.begin());
   std::array<uint8_t, 2> shuffle16x2;
   uint8_t shuffle32x1;
+
+  using DeinterleaveTuple =
+      std::tuple<std::array<uint8_t, kShuffleBytes>, unsigned>;
+  constexpr static auto deinterleave_shuffles =
+      std::to_array<DeinterleaveTuple>({
+          {{0, 4, 8, 12}, kArm64S128Deinterleave4_0},
+          {{1, 5, 9, 13}, kArm64S128Deinterleave4_1},
+          {{2, 6, 10, 14}, kArm64S128Deinterleave4_2},
+          {{3, 7, 11, 15}, kArm64S128Deinterleave4_3},
+      });
+
+  for (const auto& [deinterleave, instr_opcode] : deinterleave_shuffles) {
+    if (std::equal(deinterleave.begin(), deinterleave.end(), shuffle.begin())) {
+      Emit(instr_opcode | LaneSizeField::encode(8), g.DefineAsRegister(node),
+           g.UseRegister(input0), g.UseRegister(input1));
+      return;
+    }
+  }
 
   if (wasm::SimdShuffle::TryMatch32x1Shuffle(shuffle.data(), &shuffle32x1)) {
     Emit(kArm64S32x1Shuffle, g.DefineAsRegister(node), g.UseRegister(input0),

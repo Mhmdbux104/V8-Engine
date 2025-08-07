@@ -3542,6 +3542,62 @@ INSTANTIATE_TEST_SUITE_P(TurboshaftInstructionSelectorTest,
                          TurboshaftInstructionSelectorS128HalfShuffleTest,
                          ::testing::ValuesIn(kHalfShuffles));
 
+namespace {
+
+struct I8x4ShuffleInst {
+  const char* constructor_name;
+  ArchOpcode arch_opcode;
+  int lane_size;
+  const std::array<uint8_t, 4> shuffle;
+};
+
+std::ostream& operator<<(std::ostream& os, const I8x4ShuffleInst& inst) {
+  return os << inst.constructor_name
+            << (inst.lane_size > 0 ? "." + std::to_string(inst.lane_size) : "");
+}
+
+const I8x4ShuffleInst kDeinterleaveShuffles[] = {
+    {"kArm64S128Deinterleave4_0",
+     kArm64S128Deinterleave4_0,
+     8,
+     {{0, 4, 8, 12}}},
+    {"kArm64S128Deinterleave4_1",
+     kArm64S128Deinterleave4_1,
+     8,
+     {{1, 5, 9, 13}}},
+    {"kArm64S128Deinterleave4_2",
+     kArm64S128Deinterleave4_2,
+     8,
+     {{2, 6, 10, 14}}},
+    {"kArm64S128Deinterleave4_3",
+     kArm64S128Deinterleave4_3,
+     8,
+     {{3, 7, 11, 15}}},
+};
+
+}  // namespace
+
+using TurboshaftInstructionSelectorI8x4ShuffleTest =
+    TurboshaftInstructionSelectorTestWithParam<I8x4ShuffleInst>;
+
+TEST_P(TurboshaftInstructionSelectorI8x4ShuffleTest, S128Deinterleave) {
+  const I8x4ShuffleInst inst = GetParam();
+  const MachineType type = MachineType::Simd128();
+  StreamBuilder m(this, type, type, type, type);
+  m.Return(m.Simd128Shuffle(m.Parameter(0), m.Parameter(1),
+                            Simd128ShuffleOp::Kind::kI8x4,
+                            inst.shuffle.data()));
+  Stream s = m.Build();
+  ASSERT_EQ(1U, s.size());
+  EXPECT_EQ(inst.arch_opcode, s[0]->arch_opcode());
+  EXPECT_EQ(inst.lane_size, LaneSizeField::decode(s[0]->opcode()));
+  EXPECT_EQ(1U, s[0]->OutputCount());
+}
+
+INSTANTIATE_TEST_SUITE_P(TurboshaftInstructionSelectorTest,
+                         TurboshaftInstructionSelectorI8x4ShuffleTest,
+                         ::testing::ValuesIn(kDeinterleaveShuffles));
+
 TEST_F(TurboshaftInstructionSelectorTest, ReverseShuffle32x4Test) {
   const MachineType type = MachineType::Simd128();
   {

@@ -303,6 +303,10 @@ int InstructionScheduler::GetTargetInstructionFlags(
     case kArm64I8x16Swizzle:
     case kArm64I8x16Shuffle:
     case kArm64S32x4Reverse:
+    case kArm64S128Deinterleave4_0:
+    case kArm64S128Deinterleave4_1:
+    case kArm64S128Deinterleave4_2:
+    case kArm64S128Deinterleave4_3:
     case kArm64V128AnyTrue:
     case kArm64I64x2AllTrue:
     case kArm64I32x4AllTrue:
