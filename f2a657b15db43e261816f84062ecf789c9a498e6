@@ -16,6 +16,46 @@
       "message": "This is a reworked version of https://chromium-review.googlesource.com/c/v8/v8/+/6722413. Thank you for the feedback!",
       "revId": "f2a657b15db43e261816f84062ecf789c9a498e6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7e15a0f_31a54c43",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-08-07T11:14:47Z",
+      "side": 1,
+      "message": "LGTM % nit + riscv bot.",
+      "revId": "f2a657b15db43e261816f84062ecf789c9a498e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98e055b4_f596cefa",
+        "filename": "src/maglev/maglev-assembler-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 827,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-08-07T11:14:47Z",
+      "side": 1,
+      "message": "Nit: avoid the negation and use constexpr ifs. Example:\n\n```\n  if constexpr (SmiValuesAre32Bits()) {\n    SmiTag(dst, src);\n  } else {\n    Condition cond \u003d TrySmiTagInt32(dst, src);\n    JumpIf(NegateCondition(cond), fail, distance);\n  }\n```\n\nDo this for all functions.",
+      "range": {
+        "startLine": 821,
+        "startChar": 0,
+        "endLine": 827,
+        "endChar": 1
+      },
+      "revId": "f2a657b15db43e261816f84062ecf789c9a498e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
