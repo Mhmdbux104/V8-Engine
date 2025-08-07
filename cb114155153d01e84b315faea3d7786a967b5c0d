@@ -33,6 +33,24 @@
       "message": "Please streamline this a little bit by saving the `trusted_cage_base_` value in a field as we do for other bases.",
       "revId": "cb114155153d01e84b315faea3d7786a967b5c0d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ab53f9e_66fa9239",
+        "filename": "src/common/ptr-compr-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 3313062
+      },
+      "writtenOn": "2025-08-07T14:46:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "45684903_d6f1617a",
+      "revId": "cb114155153d01e84b315faea3d7786a967b5c0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
