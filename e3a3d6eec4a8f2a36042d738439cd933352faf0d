@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e5a8a08_62425424",
+        "filename": "test/fuzzer/wasm/fuzzer-common.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-08-07T09:39:01Z",
+      "side": 1,
+      "message": "This is another crucial bit. Since `i-- \u003e 0` causes a decrement even before the first iteration, this additional `-1` causes the last field to be skipped. See my original comment on patch set 7:\n\n```\n  for (uint32_t i \u003d count; i --\u003e 0;)\n```",
+      "range": {
+        "startLine": 295,
+        "startChar": 35,
+        "endLine": 295,
+        "endChar": 39
+      },
+      "revId": "e3a3d6eec4a8f2a36042d738439cd933352faf0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
