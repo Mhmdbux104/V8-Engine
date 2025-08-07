@@ -16,6 +16,42 @@
       "message": "I\u0027ve considered about checking the type more narrowly. i.e., `kJSArray`. I\u0027m not sure which is better, but since the other prototype functions use `kJSReceiver`,  so it is probably it is better for consistency.",
       "revId": "c2a1a429dbb0f9ff72da1d1e42a0342824a90c06",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "097fa5cb_5d84887d",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 9065,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-08-07T08:03:30Z",
+      "side": 1,
+      "message": "I don\u0027t think this is the correct fix. Otherwise, most of the time we won\u0027t reduce the builtin. For instance, think of the example test. If you remove the v0++, we would be allow to lower this, but we won\u0027t do that, because Maglev\u0027s type check is not strong enough. There is nothing asserting v0 is a receiver.\n\nWe have 2 choices:\n- We could try",
+      "parentUuid": "146c88ad_b898c76e",
+      "revId": "c2a1a429dbb0f9ff72da1d1e42a0342824a90c06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd62ade3_49712ba4",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 9065,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-08-07T08:03:30Z",
+      "side": 1,
+      "message": "Hi Seokho,\n\nThanks for trying to fix this. This is an interesting error, since we get contracting information when we try to inline slice(). At the same time, we have possible_maps indicating that the input is a receiver, we also get that the input is a Float64 node.\n\nHowever the problem is elsewhere, since we already check here the possible maps.\n\nI think the problem is in the polymorphic load map check. The code is also currently safe, since this branch will never be taken. We do have a map check (the number vs array map) in the output code.\n\nI can take over. Thanks!",
+      "parentUuid": "146c88ad_b898c76e",
+      "revId": "c2a1a429dbb0f9ff72da1d1e42a0342824a90c06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
