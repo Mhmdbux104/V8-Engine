@@ -417,6 +417,8 @@ std::ostream& operator<<(std::ostream& os, TryChangeOp::Kind kind) {
       return os << "SignedFloatTruncateOverflowUndefined";
     case TryChangeOp::Kind::kUnsignedFloatTruncateOverflowUndefined:
       return os << "UnsignedFloatTruncateOverflowUndefined";
+    case TryChangeOp::Kind::kFloat64ToAdditiveSafeInteger:
+      return os << "Float64ToAdditiveSafeInteger";
   }
 }
 

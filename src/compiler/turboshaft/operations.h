@@ -2383,6 +2383,7 @@ struct TryChangeOp : FixedArityOperationT<1, TryChangeOp> {
     // The result of the truncation is undefined if the result is out of range.
     kSignedFloatTruncateOverflowUndefined,
     kUnsignedFloatTruncateOverflowUndefined,
+    kFloat64ToAdditiveSafeInteger,
   };
   Kind kind;
   FloatRepresentation from;
