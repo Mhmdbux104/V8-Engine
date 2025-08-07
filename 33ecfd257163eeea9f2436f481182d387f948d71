@@ -16,6 +16,24 @@
       "message": "Is this line now duplicated?",
       "revId": "33ecfd257163eeea9f2436f481182d387f948d71",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5a53a56_8009012e",
+        "filename": "src/codegen/riscv/register-riscv.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 4161775
+      },
+      "writtenOn": "2025-08-07T07:55:07Z",
+      "side": 1,
+      "message": "https://chromium-review.googlesource.com/c/v8/v8/+/6827141",
+      "parentUuid": "6a174a85_3f162857",
+      "revId": "33ecfd257163eeea9f2436f481182d387f948d71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
