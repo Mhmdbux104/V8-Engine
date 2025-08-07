@@ -130,6 +130,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "159c21b9_ea22b441",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1953,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2025-08-07T08:38:41Z",
+      "side": 1,
+      "message": "Oops, I read this too quickly and only replaced the `auto`, I see now that you also meant to use the constructor directly here. Will do that as a drive-by in my next change.",
+      "parentUuid": "7fca67c5_4bf110fb",
+      "range": {
+        "startLine": 1953,
+        "startChar": 2,
+        "endLine": 1953,
+        "endChar": 20
+      },
+      "revId": "d394bb7f6726aea32ec321ab6ab581a1dd20c0bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bf5eecff_f4e9aa12",
