@@ -74,6 +74,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c66d4a48_83a2949c",
+        "filename": "src/compiler/backend/arm64/code-generator-arm64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3474,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2025-08-07T14:03:35Z",
+      "side": 1,
+      "message": "Doing this in isel is fine by me. And these instructions are already in the list... but they\u0027re named Arm64S128UnzipLeft and Right. I don\u0027t know why 😊",
+      "parentUuid": "8e2b2db1_4b7f2400",
+      "range": {
+        "startLine": 3474,
+        "startChar": 6,
+        "endLine": 3474,
+        "endChar": 25
+      },
+      "revId": "7ac165fa90d0eb2d2509a5c348000578d543d575",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1fc7e6e5_91c3fd21",
         "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
         "patchSetId": 1
