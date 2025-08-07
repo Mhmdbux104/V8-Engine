@@ -16,6 +16,23 @@
       "message": "PTAL. Merge approval: https://issues.chromium.org/issues/433533359#comment39",
       "revId": "f2b62c0d055291009f8ceccf1d8fd78f791da7d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d9bb4c0_2ca5c66e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-08-07T11:57:29Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "f2b62c0d055291009f8ceccf1d8fd78f791da7d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
