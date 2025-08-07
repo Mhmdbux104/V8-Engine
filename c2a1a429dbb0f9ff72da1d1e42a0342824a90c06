@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "146c88ad_b898c76e",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 9065,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2025-08-07T03:40:28Z",
+      "side": 1,
+      "message": "I\u0027ve considered about checking the type more narrowly. i.e., `kJSArray`. I\u0027m not sure which is better, but since the other prototype functions use `kJSReceiver`,  so it is probably it is better for consistency.",
+      "revId": "c2a1a429dbb0f9ff72da1d1e42a0342824a90c06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
