@@ -2859,6 +2859,8 @@ void InstructionSelector::VisitNode(OpIndex node) {
     case Opcode::kTryChange: {
       const TryChangeOp& try_change = op.Cast<TryChangeOp>();
       MarkAsRepresentation(try_change.to.machine_representation(), node);
+      // NOTE: Kind::kFloat64ToAdditiveSafeInteger should be lowered in
+      // MachineLoweringReducer.
       DCHECK(try_change.kind ==
                  TryChangeOp::Kind::kSignedFloatTruncateOverflowUndefined ||
              try_change.kind ==
