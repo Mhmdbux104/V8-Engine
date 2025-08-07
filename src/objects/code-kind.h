@@ -15,19 +15,20 @@ namespace internal {
 // The order of INTERPRETED_FUNCTION to TURBOFAN_JS is important. We use it to
 // check the relative ordering of the tiers when fetching / installing optimized
 // code.
-#define CODE_KIND_LIST(V)  \
-  V(BYTECODE_HANDLER)      \
-  V(FOR_TESTING)           \
-  V(BUILTIN)               \
-  V(REGEXP)                \
-  V(WASM_FUNCTION)         \
-  V(WASM_TO_CAPI_FUNCTION) \
-  V(WASM_TO_JS_FUNCTION)   \
-  V(JS_TO_WASM_FUNCTION)   \
-  V(C_WASM_ENTRY)          \
-  V(INTERPRETED_FUNCTION)  \
-  V(BASELINE)              \
-  V(MAGLEV)                \
+#define CODE_KIND_LIST(V)      \
+  V(BYTECODE_HANDLER)          \
+  V(FOR_TESTING)               \
+  V(BUILTIN)                   \
+  V(REGEXP)                    \
+  V(WASM_FUNCTION)             \
+  V(WASM_TO_CAPI_FUNCTION)     \
+  V(WASM_CONTINUATION_WRAPPER) \
+  V(WASM_TO_JS_FUNCTION)       \
+  V(JS_TO_WASM_FUNCTION)       \
+  V(C_WASM_ENTRY)              \
+  V(INTERPRETED_FUNCTION)      \
+  V(BASELINE)                  \
+  V(MAGLEV)                    \
   V(TURBOFAN_JS)
 
 enum class CodeKind : uint8_t {

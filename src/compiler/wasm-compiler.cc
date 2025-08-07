@@ -1109,6 +1109,37 @@ wasm::WasmCompilationResult CompileWasmImportCallWrapper(
   return result;
 }
 
+wasm::WasmCompilationResult CompileWasmContinuationWrapper() {
+  TRACE_EVENT0(TRACE_DISABLED_BY_DEFAULT("v8.wasm.detailed"),
+               "wasm.CompileWasmContinuationWrapper");
+  base::TimeTicks start_time;
+  if (V8_UNLIKELY(v8_flags.trace_wasm_compilation_times)) {
+    start_time = base::TimeTicks::Now();
+  }
+
+  // Build a name in the form "wasm-continuation-<signature>".
+  constexpr size_t kMaxNameLen = 128;
+  char func_name[kMaxNameLen];
+  wasm::CanonicalSig sig(0, 0, nullptr);
+  int name_prefix_len =
+      SNPrintF(base::VectorOf(func_name, kMaxNameLen), "wasm-continuation-");
+  PrintSignature(base::VectorOf(func_name, kMaxNameLen) + name_prefix_len, &sig,
+                 '-');
+  auto result = Pipeline::GenerateCodeForWasmNativeStubFromTurboshaft(
+      &sig, wasm::WrapperCompilationInfo{CodeKind::WASM_CONTINUATION_WRAPPER},
+      func_name, WasmStubAssemblerOptions(), nullptr);
+
+  if (V8_UNLIKELY(v8_flags.trace_wasm_compilation_times)) {
+    base::TimeDelta time = base::TimeTicks::Now() - start_time;
+    int codesize = result.code_desc.body_size();
+    StdoutStream{} << "Compiled WasmContinuation wrapper " << func_name
+                   << ", took " << time.InMilliseconds() << " ms; codesize "
+                   << codesize << std::endl;
+  }
+
+  return result;
+}
+
 wasm::WasmCompilationResult CompileWasmCapiCallWrapper(
     const wasm::CanonicalSig* sig) {
   TRACE_EVENT0(TRACE_DISABLED_BY_DEFAULT("v8.wasm.detailed"),

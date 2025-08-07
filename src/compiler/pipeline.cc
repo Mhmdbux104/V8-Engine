@@ -2807,6 +2807,8 @@ wasm::WasmCompilationResult WrapperCompilationResult(
   result.result_tier = wasm::ExecutionTier::kTurbofan;
   if (kind == CodeKind::WASM_TO_JS_FUNCTION) {
     result.kind = wasm::WasmCompilationResult::kWasmToJsWrapper;
+  } else if (kind == CodeKind::WASM_CONTINUATION_WRAPPER) {
+    result.kind = wasm::WasmCompilationResult::kContinuationWrapper;
   }
   return result;
 }
@@ -2913,7 +2915,9 @@ Pipeline::GenerateCodeForWasmNativeStubFromTurboshaft(
   WasmCallKind call_kind =
       wrapper_info.code_kind == CodeKind::WASM_TO_JS_FUNCTION
           ? WasmCallKind::kWasmImportWrapper
-          : WasmCallKind::kWasmCapiFunction;
+      : wrapper_info.code_kind == CodeKind::WASM_TO_CAPI_FUNCTION
+          ? WasmCallKind::kWasmCapiFunction
+          : WasmCallKind::kWasmContinuationWrapper;
   CallDescriptor* call_descriptor =
       GetWasmCallDescriptor(&zone, sig, call_kind);
   if (!Is64()) {
