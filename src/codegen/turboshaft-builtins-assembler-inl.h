@@ -618,6 +618,9 @@ class TurboshaftBuiltinsAssembler
       : Base(data, graph, graph, phase_zone) {}
 
   using Base::Asm;
+
+  Isolate* isolate() { return Base::data()->isolate(); }
+  Factory* factory() { return isolate()->factory(); }
 };
 
 #include "src/compiler/turboshaft/undef-assembler-macros.inc"
