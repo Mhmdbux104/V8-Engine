@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a23b72e4_60128eb6",
+        "filename": "src/objects/lookup.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 4232364
+      },
+      "writtenOn": "2025-08-07T05:50:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c8e965a1_74852abe",
+      "range": {
+        "startLine": 293,
+        "startChar": 0,
+        "endLine": 294,
+        "endChar": 80
+      },
+      "revId": "511d5f54157d5de866718581b81b76e0ed6e8506",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "83d8483a_c1ddb329",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-08-06T12:27:40Z",
       "side": 1,
       "message": "I don\u0027t think we need this, see the other comment.\nPlease remove the attributes arguments.",
+      "range": {
+        "startLine": 295,
+        "startChar": 0,
+        "endLine": 298,
+        "endChar": 1
+      },
+      "revId": "511d5f54157d5de866718581b81b76e0ed6e8506",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2197fad1_f971b5f0",
+        "filename": "src/objects/lookup.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 4232364
+      },
+      "writtenOn": "2025-08-07T05:50:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "83d8483a_c1ddb329",
       "range": {
         "startLine": 295,
         "startChar": 0,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3979e3b_2f4c11da",
+        "filename": "test/unittests/api/v8-array-unittest.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 4232364
+      },
+      "writtenOn": "2025-08-07T05:50:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e06dae03_07de7c5c",
+      "range": {
+        "startLine": 197,
+        "startChar": 60,
+        "endLine": 197,
+        "endChar": 71
+      },
+      "revId": "511d5f54157d5de866718581b81b76e0ed6e8506",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e6c42f5e_7152f947",
@@ -93,6 +165,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff289a09_46153c79",
+        "filename": "test/unittests/api/v8-array-unittest.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 4232364
+      },
+      "writtenOn": "2025-08-07T05:50:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e6c42f5e_7152f947",
+      "range": {
+        "startLine": 199,
+        "startChar": 0,
+        "endLine": 201,
+        "endChar": 0
+      },
+      "revId": "511d5f54157d5de866718581b81b76e0ed6e8506",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8cd0c1c7_a4d48baa",
@@ -106,6 +202,30 @@
       "writtenOn": "2025-08-06T12:27:40Z",
       "side": 1,
       "message": "Nit here and below: please consider making it less wordy as in the above test: `result \u003d internal::interpreter::CompileRun(source)`.",
+      "range": {
+        "startLine": 215,
+        "startChar": 0,
+        "endLine": 218,
+        "endChar": 0
+      },
+      "revId": "511d5f54157d5de866718581b81b76e0ed6e8506",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24814635_d58ee04b",
+        "filename": "test/unittests/api/v8-array-unittest.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 4232364
+      },
+      "writtenOn": "2025-08-07T05:50:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8cd0c1c7_a4d48baa",
       "range": {
         "startLine": 215,
         "startChar": 0,
