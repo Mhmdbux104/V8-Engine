@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3f14a6f3_4f64a11c",
+        "filename": "src/compiler/backend/arm64/code-generator-arm64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3474,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2025-08-07T09:05:36Z",
+      "side": 1,
+      "message": "1) I have no strong opinions over the names. I just used the number of the first index, which I thought would be more intuitive.\n2) This pattern arises when four four-byte structures are loaded into a single v128 register, which happens a lot in the applications I\u0027ve looked at, like ML and image manipulation. Semantically, uzp* concatenates the inputs are then selects even/odd starting from the left input, which holds the least significant element:\n\na \u003d [a0, a1, a2, a3]\nb \u003d [b0, b1, b2, b3]\n\nevens \u003d uzp1(a, b) \u003d [a0, a2, b0, b2]\nevensevens \u003d upz1(evens, evens) \u003d [a0, b0, a0, b0]\n\nodds \u003d uzp2(a, b) \u003d [a1, a3, b1, b3]\noddsodds \u003d uzp2(odds, odds) \u003d [a3, b3, a3, b3]\n\nI\u0027m not sure it makes a huge amount of sense with i32x4, but we do also want to also add this for i16x4 and i8x8 deinterleaving, which will be done \u0027properly\u0027 with the canonical half shuffles.",
+      "parentUuid": "75d9ea0b_c10e8e43",
+      "range": {
+        "startLine": 3474,
+        "startChar": 6,
+        "endLine": 3474,
+        "endChar": 25
+      },
+      "revId": "7ac165fa90d0eb2d2509a5c348000578d543d575",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1fc7e6e5_91c3fd21",
         "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
         "patchSetId": 1
@@ -37,6 +61,30 @@
       "writtenOn": "2025-08-06T17:11:38Z",
       "side": 1,
       "message": "Seems like this could just be a constant here?",
+      "range": {
+        "startLine": 5585,
+        "startChar": 48,
+        "endLine": 5585,
+        "endChar": 57
+      },
+      "revId": "7ac165fa90d0eb2d2509a5c348000578d543d575",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e512ec2_fd97bae7",
+        "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5585,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2025-08-07T09:05:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1fc7e6e5_91c3fd21",
       "range": {
         "startLine": 5585,
         "startChar": 48,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "caca1ee8_742153b7",
+        "filename": "test/mjsunit/wasm/redundant-shuffle-lanes.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 602,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2025-08-07T09:05:36Z",
+      "side": 1,
+      "message": "Looks like it works. I\u0027ve now done this for all the tests here.",
+      "parentUuid": "aef66bc8_8d13accd",
+      "range": {
+        "startLine": 597,
+        "startChar": 0,
+        "endLine": 602,
+        "endChar": 3
+      },
+      "revId": "7ac165fa90d0eb2d2509a5c348000578d543d575",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "65111495_0f125755",
@@ -83,6 +155,30 @@
       "writtenOn": "2025-08-06T17:11:38Z",
       "side": 1,
       "message": "Where do these values come from?",
+      "range": {
+        "startLine": 641,
+        "startChar": 7,
+        "endLine": 641,
+        "endChar": 57
+      },
+      "revId": "7ac165fa90d0eb2d2509a5c348000578d543d575",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6ccabd4_48cce8e0",
+        "filename": "test/mjsunit/wasm/redundant-shuffle-lanes.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 641,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2025-08-07T09:05:36Z",
+      "side": 1,
+      "message": "I\u0027ve modified the comments, shout if it still doesn\u0027t make sense.",
+      "parentUuid": "65111495_0f125755",
       "range": {
         "startLine": 641,
         "startChar": 7,
