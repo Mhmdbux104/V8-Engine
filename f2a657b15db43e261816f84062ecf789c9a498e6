@@ -56,6 +56,30 @@
       },
       "revId": "f2a657b15db43e261816f84062ecf789c9a498e6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe9462ba_40bf5a4c",
+        "filename": "src/maglev/maglev-assembler-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 827,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-08-07T11:27:29Z",
+      "side": 1,
+      "message": "Thanks! As a first step, I will avoid swapping the then- and else-parts by switching to `SmiValuesAre31Bits` like this:\n\n```\nif constexpr (SmiValuesAre31Bits()) {\n  ...\n```\n\nLet me know what you think.",
+      "parentUuid": "98e055b4_f596cefa",
+      "range": {
+        "startLine": 821,
+        "startChar": 0,
+        "endLine": 827,
+        "endChar": 1
+      },
+      "revId": "f2a657b15db43e261816f84062ecf789c9a498e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
