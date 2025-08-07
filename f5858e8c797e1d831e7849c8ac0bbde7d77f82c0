@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1c70ee1_83dd236a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-08-07T15:08:49Z",
+      "side": 1,
+      "message": "Thanks, LGTM",
+      "revId": "f5858e8c797e1d831e7849c8ac0bbde7d77f82c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fbb68af5_1708a88b",
@@ -14,6 +31,24 @@
       "writtenOn": "2025-08-07T15:00:26Z",
       "side": 1,
       "message": "This is a drive-by: we have quite some OOMs from here as well.",
+      "revId": "f5858e8c797e1d831e7849c8ac0bbde7d77f82c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "167575ac_6edd8d3c",
+        "filename": "src/sandbox/external-entity-table-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-08-07T15:08:49Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "fbb68af5_1708a88b",
       "revId": "f5858e8c797e1d831e7849c8ac0bbde7d77f82c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
