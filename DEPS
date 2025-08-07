@@ -82,7 +82,7 @@ vars = {
   'ninja_version': 'version:3@1.12.1.chromium.4',
 
   # siso CIPD package version
-  'siso_version': 'git_revision:887a10bc8a038d8e330d06d1ad5ae6ec646f3040',
+  'siso_version': 'git_revision:2643989eca46dcd64a8d8f0ba842016b203e97b8',
 
   # Three lines of non-changing comments so that
   # the commit queue can handle CLs rolling Fuchsia sdk
@@ -92,7 +92,7 @@ vars = {
   # Three lines of non-changing comments so that
   # the commit queue can handle CLs rolling partition_alloc_version
   # and whatever else without interference from each other.
-  'partition_alloc_version': '356065b030e6194a732705e86a11248db2728786',
+  'partition_alloc_version': '4a3b2fb6d953a9ad17e7da948645fa7e180926b0',
 
   # Three lines of non-changing comments so that
   # the commit queue can handle CLs rolling android_sdk_build-tools_version
@@ -130,7 +130,7 @@ vars = {
 
 deps = {
   'build':
-    Var('chromium_url') + '/chromium/src/build.git' + '@' + '5f872b88fac8c0bfb0ee8e1ca384aa26270be070',
+    Var('chromium_url') + '/chromium/src/build.git' + '@' + '3a2046ae10433752fb2d5a227b9d826434cf76e5',
   'buildtools':
     Var('chromium_url') + '/chromium/src/buildtools.git' + '@' + '16b1d7d539c0ea4a367bc4860f9002a0bb6c790e',
   'buildtools/linux64': {
@@ -232,7 +232,7 @@ deps = {
     'dep_type': 'cipd',
   },
   'third_party/catapult': {
-    'url': Var('chromium_url') + '/catapult.git' + '@' + 'baad9d05b2fcf3d8ea9b7983f1868460df40d14a',
+    'url': Var('chromium_url') + '/catapult.git' + '@' + '4cf600c459a016ebb9ac253cff23462c5b7873ef',
     'condition': 'checkout_android',
   },
   'third_party/clang-format/script':
@@ -246,11 +246,11 @@ deps = {
     'condition': 'checkout_android',
   },
   'third_party/depot_tools':
-    Var('chromium_url') + '/chromium/tools/depot_tools.git' + '@' + 'b66d188607bca258f277b7a4410c7302c48b8193',
+    Var('chromium_url') + '/chromium/tools/depot_tools.git' + '@' + '322a071997b51e483fac86d4f61a98934950923e',
   'third_party/dragonbox/src':
     Var('chromium_url') + '/external/github.com/jk-jeon/dragonbox.git' + '@' + '6c7c925b571d54486b9ffae8d9d18a822801cbda',
   'third_party/fp16/src':
-    Var('chromium_url') + '/external/github.com/Maratyszcza/FP16.git' + '@' + '0a92994d729ff76a58f692d3028ca1b64b145d91',
+    Var('chromium_url') + '/external/github.com/Maratyszcza/FP16.git' + '@' + 'b3720617faf1a4581ed7e6787cc51722ec7751f0',
   'third_party/fast_float/src':
     Var('chromium_url') + '/external/github.com/fastfloat/fast_float.git' + '@' + 'cb1d42aaa1e14b09e1452cfdef373d051b8c02a4',
   'third_party/fuchsia-gn-sdk': {
@@ -308,7 +308,7 @@ deps = {
   'third_party/libunwind/src':
     Var('chromium_url') + '/external/github.com/llvm/llvm-project/libunwind.git' + '@' + '84c5262b57147e9934c0a8f2302d989b44ec7093',
   'third_party/llvm-libc/src':
-    Var('chromium_url') + '/external/github.com/llvm/llvm-project/libc.git' + '@' + '3d02389abeb19c6e871de64dd04ec3c4412c2cbc',
+    Var('chromium_url') + '/external/github.com/llvm/llvm-project/libc.git' + '@' + 'af814cb1fe5438fbb7438a90a4c777e1956da50b',
   'third_party/llvm-build/Release+Asserts': {
     'dep_type': 'gcs',
     'bucket': 'chromium-browser-clang',
@@ -490,7 +490,7 @@ deps = {
   'third_party/perfetto':
     Var('android_url') + '/platform/external/perfetto.git' + '@' + '40b529923598b739b2892a536a7692eedbed5685',
   'third_party/protobuf':
-    Var('chromium_url') + '/chromium/src/third_party/protobuf.git' + '@' + 'abdd0b541c6d7864c3d763f7de30c27e3b5d0b54',
+    Var('chromium_url') + '/chromium/src/third_party/protobuf.git' + '@' + 'bfa8cbf94efad4cbcb71dfef3b10d61be9d9ff99',
   'third_party/re2/src':
     Var('chromium_url') + '/external/github.com/google/re2.git' + '@' + '85c7c0fb1163b0bd83a7951f5a205ee7b489e33e',
   'third_party/requests': {
@@ -548,7 +548,7 @@ deps = {
   'third_party/zlib':
     Var('chromium_url') + '/chromium/src/third_party/zlib.git'+ '@' + '363a126ed293970f3df97ee5f760cba29a29e193',
   'tools/clang':
-    Var('chromium_url') + '/chromium/src/tools/clang.git' + '@' + 'f34259841dce41f675f3626d5c68d8d78d40fdb9',
+    Var('chromium_url') + '/chromium/src/tools/clang.git' + '@' + 'a88e228080d0c32f64435a7f8cdce1dc5a3366fd',
   'tools/protoc_wrapper':
     Var('chromium_url') + '/chromium/src/tools/protoc_wrapper.git' + '@' + '3438d4183bfc7c0d6850e8b970204cc8189f0323',
   'third_party/abseil-cpp': {
