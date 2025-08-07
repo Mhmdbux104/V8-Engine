@@ -807,7 +807,7 @@ ProcessResult MaglevPrintingVisitor::Process(Phi* phi,
     // moves).
     for (int i = 0; i < phi->input_count(); ++i) {
       if (i > 0) os_ << ", ";
-      os_ << PrintNodeLabel(phi->input(i).node());
+      os_ << PrintNodeLabel(phi->input_node(i));
     }
     os_ << ")";
   }
@@ -954,7 +954,7 @@ ProcessResult MaglevPrintingVisitor::Process(ControlNode* control_node,
         PrintPadding(os_, max_node_id_, -1);
         os_ << (has_fallthrough ? "│" : " ");
         os_ << "    - ";
-        GetCurrentGraphLabeller()->PrintInput(os_, phi->input(pid),
+        GetCurrentGraphLabeller()->PrintInput(os_, phi, pid,
                                               has_regalloc_data_);
         os_ << " → " << GetCurrentGraphLabeller()->NodeId(phi) << ": φ";
         switch (phi->value_representation()) {

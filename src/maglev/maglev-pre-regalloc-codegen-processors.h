@@ -28,13 +28,14 @@ class RegallocNodeInfoAllocationProcessor {
   void PostPhiProcessing() {}
 
   ProcessResult Process(ValueNode* node, const ProcessingState& state) {
-    node->set_regalloc_info(
-        zone_->New<RegallocValueNodeInfo>(node->GetMachineRepresentation()));
+    node->set_regalloc_info(zone_->New<RegallocValueNodeInfo>(
+        zone_, node->input_count(), node->GetMachineRepresentation()));
     return ProcessResult::kContinue;
   }
 
   ProcessResult Process(NodeBase* node, const ProcessingState& state) {
-    node->set_regalloc_info(zone_->New<RegallocNodeInfo>());
+    node->set_regalloc_info(
+        zone_->New<RegallocNodeInfo>(zone_, node->input_count()));
     return ProcessResult::kContinue;
   }
 
@@ -213,8 +214,8 @@ class LiveRangeAndNextUseProcessor {
     // Mark input uses in the same order as inputs are assigned in the register
     // allocator (see StraightForwardRegisterAllocator::AssignInputs).
     node->ForAllInputsInRegallocAssignmentOrder(
-        [&](NodeBase::InputAllocationPolicy, Input* input) {
-          MarkUse(input->node(), node->id(), input, loop_used_nodes);
+        [&](NodeBase::InputAllocationPolicy, Input input) {
+          MarkUse(input.node(), node->id(), input.location(), loop_used_nodes);
         });
     if constexpr (NodeT::kProperties.can_eager_deopt()) {
       MarkCheckpointNodes(node, node->eager_deopt_info(), loop_used_nodes,
@@ -249,8 +250,8 @@ class LiveRangeAndNextUseProcessor {
     if (target->has_phi()) {
       for (Phi* phi : *target->phis()) {
         DCHECK(phi->is_used());
-        ValueNode* input = phi->input(predecessor_id).node();
-        MarkUse(input, use, &phi->input(predecessor_id), outer_loop_used_nodes);
+        Input input = phi->input(predecessor_id);
+        MarkUse(input.node(), use, input.location(), outer_loop_used_nodes);
       }
     }
 
@@ -290,8 +291,13 @@ class LiveRangeAndNextUseProcessor {
               loop_used_nodes.used_nodes.size());
       int i = 0;
       for (auto& [used_node, info] : loop_used_nodes.used_nodes) {
-        Input* input = new (&used_node_inputs[i++]) Input(used_node);
-        MarkUse(used_node, use, input, outer_loop_used_nodes);
+        // TODO(victorgomes): Improve this!
+        InputLocation* input_location = zone()->New<InputLocation>();
+        used_node_inputs[i++] = Input(used_node, input_location);
+        // Input* input = new (&used_node_inputs[i++]) Input(used_node);
+        // used_node_inputs[i++] = Input(used_node,
+        // used_node->input_location(0));
+        MarkUse(used_node, use, input_location, outer_loop_used_nodes);
       }
       node->set_used_nodes(used_node_inputs);
     }
@@ -317,8 +323,8 @@ class LiveRangeAndNextUseProcessor {
         // sweeping processor doesn't have to revisit them.
         it = phis.RemoveAt(it);
       } else {
-        ValueNode* input = phi->input(i).node();
-        MarkUse(input, use, &phi->input(i), loop_used_nodes);
+        Input input = phi->input(i);
+        MarkUse(input.node(), use, input.location(), loop_used_nodes);
         ++it;
       }
     }

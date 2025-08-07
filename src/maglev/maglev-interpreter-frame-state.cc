@@ -91,7 +91,7 @@ void KnownNodeAspects::UpdateMayHaveAliasingContexts(
       DCHECK_EQ(load_prev_ctxt->offset(),
                 Context::OffsetOfElementAt(Context::PREVIOUS_INDEX));
       // Recurse until we find the root.
-      context = load_prev_ctxt->input(0).node();
+      context = load_prev_ctxt->input_node(0);
       continue;
     }
     break;
@@ -1464,13 +1464,13 @@ void MergePointInterpreterFrameState::RemovePredecessorAt(int predecessor_id) {
   // Remove Phi input of index predecessor_id.
   for (Phi* phi : *phis()) {
     DCHECK_EQ(phi->input_count(), predecessor_count_);
-    if (phi->input(predecessor_id).node()) {
-      phi->input(predecessor_id).clear();
+    if (phi->input_node(predecessor_id)) {
+      phi->input_node(predecessor_id);
     }
     // Shift phi inputs by 1.
     for (int i = predecessor_id; i < phi->input_count() - 1; i++) {
       // Do not call change_input, since we don't want to update the use count.
-      phi->input(i) = std::move(phi->input(i + 1));
+      phi->move_input(i, i + 1);
     }
     phi->reduce_input_count(1);
   }
