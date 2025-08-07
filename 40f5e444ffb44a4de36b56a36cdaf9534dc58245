@@ -16,6 +16,23 @@
       "message": "PTAL!",
       "revId": "40f5e444ffb44a4de36b56a36cdaf9534dc58245",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f4c287e_ed31cd5f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-08-07T09:03:02Z",
+      "side": 1,
+      "message": "it\u0027s a bit of a shame that we end up so much more verbose here -- I\u0027m wondering whether I gave bad advice, and we should have always returned a Node+InputLocation pair (and relied on clang to remove the arguments) after all.\n\nI\u0027m also a bit worried that we might get errors by passing in the wrong node\u0027s index into `input_node`, because of copy-and-paste errors or similar.\n\nCould you look at some compiled output (maybe on godbolt) and see whether clang will elide the InputLocation load for cases where only the Node* is used?",
+      "revId": "40f5e444ffb44a4de36b56a36cdaf9534dc58245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
