@@ -97,8 +97,8 @@ uint32_t MemoryChunk::MetadataTableIndex(Address chunk_address) {
     DCHECK_LT(offset >> kPageSizeBits, MemoryChunkConstants::kPagesInMainCage);
     index = MemoryChunkConstants::kMainCageMetadataOffset +
             (offset >> kPageSizeBits);
-  } else if (TrustedRange::GetProcessWideTrustedRange()->region().contains(
-                 chunk_address)) {
+  } else if (TrustedSpaceCompressionScheme::GetPtrComprCageBaseAddress(
+                 chunk_address) == TrustedSpaceCompressionScheme::base()) {
     Tagged_t offset = TrustedSpaceCompressionScheme::CompressAny(chunk_address);
     DCHECK_LT(offset >> kPageSizeBits,
               MemoryChunkConstants::kPagesInTrustedCage);
