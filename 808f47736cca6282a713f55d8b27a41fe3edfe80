@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "18059f5f_06a6cf32",
+        "filename": "src/baseline/baseline-compiler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2449,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-08-07T22:45:18Z",
+      "side": 1,
+      "message": "Ah, thanks.",
+      "parentUuid": "78a3f760_4008282b",
+      "range": {
+        "startLine": 2449,
+        "startChar": 2,
+        "endLine": 2449,
+        "endChar": 59
+      },
+      "revId": "808f47736cca6282a713f55d8b27a41fe3edfe80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4a81d663_57f6d832",
@@ -112,6 +136,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb850571_e31d0703",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3874,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-08-07T22:45:18Z",
+      "side": 1,
+      "message": "Got it. Thanks",
+      "parentUuid": "b5fd6898_cab5c573",
+      "range": {
+        "startLine": 3874,
+        "startChar": 2,
+        "endLine": 3874,
+        "endChar": 80
+      },
+      "revId": "808f47736cca6282a713f55d8b27a41fe3edfe80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8df79121_55cea974",
@@ -125,6 +173,30 @@
       "writtenOn": "2025-08-07T08:54:55Z",
       "side": 1,
       "message": "I think here you need to BindRegistersToProjections (see, for example, VisitCallRuntimeForPair)",
+      "range": {
+        "startLine": 3879,
+        "startChar": 17,
+        "endLine": 3879,
+        "endChar": 29
+      },
+      "revId": "808f47736cca6282a713f55d8b27a41fe3edfe80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1829aced_e1cd626e",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3879,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-08-07T22:45:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8df79121_55cea974",
       "range": {
         "startLine": 3879,
         "startChar": 17,
@@ -158,6 +230,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec0e62fa_096f4449",
+        "filename": "src/compiler/js-operator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1091,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-08-07T22:45:18Z",
+      "side": 1,
+      "message": "Ah, got it. Done. I somehow confused effect with feedback and thought we don\u0027t have them here. And I totally missed control edges.",
+      "parentUuid": "bcaae7a3_20941255",
+      "range": {
+        "startLine": 1091,
+        "startChar": 6,
+        "endLine": 1091,
+        "endChar": 22
+      },
+      "revId": "808f47736cca6282a713f55d8b27a41fe3edfe80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9fa15ee5_fddc7dfb",
@@ -171,6 +267,30 @@
       "writtenOn": "2025-08-07T08:54:55Z",
       "side": 1,
       "message": "I think this should be Tuple not Union",
+      "range": {
+        "startLine": 2198,
+        "startChar": 15,
+        "endLine": 2198,
+        "endChar": 20
+      },
+      "revId": "808f47736cca6282a713f55d8b27a41fe3edfe80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e0a3f15_97ad93a5",
+        "filename": "src/compiler/turbofan-typer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2198,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-08-07T22:45:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9fa15ee5_fddc7dfb",
       "range": {
         "startLine": 2198,
         "startChar": 15,
@@ -204,6 +324,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "740ff39b_0b43612c",
+        "filename": "src/compiler/verifier.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 902,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-08-07T22:45:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "677863ea_96671214",
+      "range": {
+        "startLine": 902,
+        "startChar": 30,
+        "endLine": 902,
+        "endChar": 35
+      },
+      "revId": "808f47736cca6282a713f55d8b27a41fe3edfe80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2ade470c_d675478b",
@@ -217,6 +361,30 @@
       "writtenOn": "2025-08-07T08:54:55Z",
       "side": 1,
       "message": "you can make these two be aliases of the two output registers, to avoid the extra moves",
+      "range": {
+        "startLine": 3157,
+        "startChar": 14,
+        "endLine": 3158,
+        "endChar": 14
+      },
+      "revId": "808f47736cca6282a713f55d8b27a41fe3edfe80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dedb23f2_f70590a5",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3158,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-08-07T22:45:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2ade470c_d675478b",
       "range": {
         "startLine": 3157,
         "startChar": 14,
@@ -252,6 +420,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0310159e_40573139",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3186,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-08-07T22:45:18Z",
+      "side": 1,
+      "message": "Thanks for catching this. I think currently with aliasing the done and next_result to output registers, this issue is also fixed. What do you think?",
+      "parentUuid": "e54c0b47_158bc582",
+      "range": {
+        "startLine": 3186,
+        "startChar": 17,
+        "endLine": 3186,
+        "endChar": 29
+      },
+      "revId": "808f47736cca6282a713f55d8b27a41fe3edfe80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2c7ce758_61b20a0d",
         "filename": "test/mjsunit/es6/for-of-array-iterator-optimization-maglev.js",
         "patchSetId": 7
@@ -263,6 +455,30 @@
       "writtenOn": "2025-08-06T23:22:58Z",
       "side": 1,
       "message": "I split the test to 4 tests and applied your comments and suggestions. They are all passing but the baseline and turbofan test should fail. It seems that they are missing something.",
+      "range": {
+        "startLine": 7,
+        "startChar": 1,
+        "endLine": 7,
+        "endChar": 3
+      },
+      "revId": "808f47736cca6282a713f55d8b27a41fe3edfe80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ffefd7a_30999368",
+        "filename": "test/mjsunit/es6/for-of-array-iterator-optimization-maglev.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-08-07T22:45:18Z",
+      "side": 1,
+      "message": "In the latest patchset, all tests should pass and they passed. But I still think something in these tests is incorrect. I changed baseline compiler code in a way that its test should fail, but it didn\u0027t. What am I missing here?",
+      "parentUuid": "2c7ce758_61b20a0d",
       "range": {
         "startLine": 7,
         "startChar": 1,
