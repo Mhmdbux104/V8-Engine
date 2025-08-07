@@ -6,6 +6,8 @@
 #define V8_OBJECTS_JS_WEAK_REFS_H_
 
 #include "src/objects/js-objects.h"
+#include "src/objects/tagged-field.h"
+#include "src/objects/union.h"
 #include "torque-generated/bit-fields.h"
 
 // Has to be the last include (doesn't have include guards):
@@ -82,9 +84,50 @@ class JSFinalizationRegistry
 };
 
 // Internal object for storing weak references in JSFinalizationRegistry.
-class WeakCell : public TorqueGeneratedWeakCell<WeakCell, HeapObject> {
+V8_OBJECT class WeakCell : public HeapObjectLayout {
  public:
+  V8_INLINE Tagged<UnionOf<JSFinalizationRegistry, Undefined>>
+  finalization_registry() const;
+  V8_INLINE void set_finalization_registry(
+      Tagged<UnionOf<JSFinalizationRegistry, Undefined>> value,
+      WriteBarrierMode mode = UPDATE_WRITE_BARRIER);
+
+  V8_INLINE Tagged<UnionOf<Symbol, JSReceiver, Undefined>> target() const;
+  V8_INLINE void set_target(
+      Tagged<UnionOf<Symbol, JSReceiver, Undefined>> value,
+      WriteBarrierMode mode = UPDATE_WRITE_BARRIER);
+
+  V8_INLINE Tagged<UnionOf<Symbol, JSReceiver, Undefined>> unregister_token()
+      const;
+  V8_INLINE void set_unregister_token(
+      Tagged<UnionOf<Symbol, JSReceiver, Undefined>> value,
+      WriteBarrierMode mode = UPDATE_WRITE_BARRIER);
+
+  V8_INLINE Tagged<JSAny> holdings() const;
+  V8_INLINE void set_holdings(Tagged<JSAny> value,
+                              WriteBarrierMode mode = UPDATE_WRITE_BARRIER);
+
+  V8_INLINE Tagged<UnionOf<WeakCell, Undefined>> prev() const;
+  V8_INLINE void set_prev(Tagged<UnionOf<WeakCell, Undefined>> value,
+                          WriteBarrierMode mode = UPDATE_WRITE_BARRIER);
+
+  V8_INLINE Tagged<UnionOf<WeakCell, Undefined>> next() const;
+  V8_INLINE void set_next(Tagged<UnionOf<WeakCell, Undefined>> value,
+                          WriteBarrierMode mode = UPDATE_WRITE_BARRIER);
+
+  V8_INLINE Tagged<UnionOf<WeakCell, Undefined>> key_list_prev() const;
+  V8_INLINE void set_key_list_prev(
+      Tagged<UnionOf<WeakCell, Undefined>> value,
+      WriteBarrierMode mode = UPDATE_WRITE_BARRIER);
+
+  V8_INLINE Tagged<UnionOf<WeakCell, Undefined>> key_list_next() const;
+  V8_INLINE void set_key_list_next(
+      Tagged<UnionOf<WeakCell, Undefined>> value,
+      WriteBarrierMode mode = UPDATE_WRITE_BARRIER);
+
   EXPORT_DECL_VERIFIER(WeakCell)
+
+  DECL_PRINTER(WeakCell)
 
   class BodyDescriptor;
 
@@ -93,6 +136,9 @@ class WeakCell : public TorqueGeneratedWeakCell<WeakCell, HeapObject> {
 
   // Provide relaxed load access to the unregister token field.
   inline Tagged<HeapObject> relaxed_unregister_token() const;
+
+  V8_INLINE ObjectSlot target_slot();
+  V8_INLINE ObjectSlot unregister_token_slot();
 
   // Nullify is called during GC and it modifies the pointers in WeakCell and
   // JSFinalizationRegistry. Thus we need to tell the GC about the modified
@@ -104,8 +150,21 @@ class WeakCell : public TorqueGeneratedWeakCell<WeakCell, HeapObject> {
 
   inline void RemoveFromFinalizationRegistryCells(Isolate* isolate);
 
-  TQ_OBJECT_CONSTRUCTORS(WeakCell)
-};
+ private:
+  friend class TorqueGeneratedWeakCellAsserts;
+  friend class JSFinalizationRegistry;
+  friend class V8HeapExplorer;
+
+  TaggedMember<UnionOf<JSFinalizationRegistry, Undefined>>
+      finalization_registry_;
+  TaggedMember<UnionOf<Symbol, JSReceiver, Undefined>> target_;
+  TaggedMember<UnionOf<Symbol, JSReceiver, Undefined>> unregister_token_;
+  TaggedMember<JSAny> holdings_;
+  TaggedMember<UnionOf<WeakCell, Undefined>> prev_;
+  TaggedMember<UnionOf<WeakCell, Undefined>> next_;
+  TaggedMember<UnionOf<WeakCell, Undefined>> key_list_prev_;
+  TaggedMember<UnionOf<WeakCell, Undefined>> key_list_next_;
+} V8_OBJECT_END;
 
 class JSWeakRef : public TorqueGeneratedJSWeakRef<JSWeakRef, JSObject> {
  public:
