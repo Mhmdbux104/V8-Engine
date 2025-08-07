@@ -52,6 +52,24 @@
       "parentUuid": "146c88ad_b898c76e",
       "revId": "c2a1a429dbb0f9ff72da1d1e42a0342824a90c06",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55d784d3_22e46c93",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 9065,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2025-08-07T08:13:46Z",
+      "side": 1,
+      "message": "Oh I see. So I\u0027ll close this CL. would you please adding me to +cc or reviewer to learn what I missed here? :)",
+      "parentUuid": "bd62ade3_49712ba4",
+      "revId": "c2a1a429dbb0f9ff72da1d1e42a0342824a90c06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
