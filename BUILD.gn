@@ -62,6 +62,9 @@ declare_args() {
   # Allows the embedder to add a custom suffix to the version string.
   v8_embedder_string = ""
 
+  # The number of available embedder data tags in ExternalPointerTag.
+  v8_embedder_data_tag_count = 6
+
   # Sets -DENABLE_DISASSEMBLER.
   v8_enable_disassembler = ""
 
@@ -497,6 +500,9 @@ declare_args() {
   # Use a hard-coded secret value when hashing.
   v8_use_default_hasher_secret = true
 }
+
+assert(v8_embedder_data_tag_count >= 1,
+       "v8_embedder_data_tag_count must be at least 1")
 
 # Derived defaults.
 if (cppgc_enable_verify_heap == "") {
@@ -1172,6 +1178,7 @@ config("features") {
   if (v8_embedder_string != "") {
     defines += [ "V8_EMBEDDER_STRING=\"$v8_embedder_string\"" ]
   }
+  defines += [ "V8_EMBEDDER_DATA_TAG_COUNT=${v8_embedder_data_tag_count}" ]
   if (v8_enable_disassembler || v8_log_builtins_block_count_input != "") {
     defines += [ "ENABLE_DISASSEMBLER" ]
   }
