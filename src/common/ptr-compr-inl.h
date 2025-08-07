@@ -356,6 +356,8 @@ PtrComprCageAccessScope::PtrComprCageAccessScope(Isolate* isolate)
 #endif  // V8_EXTERNAL_CODE_SPACE
   IsolateGroup::set_current(isolate->isolate_group());
 #ifdef V8_ENABLE_SANDBOX
+  TrustedSpaceCompressionScheme::InitBase(
+      isolate->isolate_group()->GetTrustedPtrComprCageBase());
   Sandbox::set_current(isolate->isolate_group()->sandbox());
 #endif  // V8_ENABLE_SANDBOX
 }
@@ -367,6 +369,10 @@ PtrComprCageAccessScope::~PtrComprCageAccessScope() {
 #endif  // V8_EXTERNAL_CODE_SPACE
   IsolateGroup::set_current(saved_current_isolate_group_);
 #ifdef V8_ENABLE_SANDBOX
+  TrustedSpaceCompressionScheme::InitBase(
+      saved_current_isolate_group_
+          ? saved_current_isolate_group_->GetTrustedPtrComprCageBase()
+          : kNullAddress);
   Sandbox::set_current(saved_current_sandbox_);
 #endif  // V8_ENABLE_SANDBOX
 }
