@@ -74,7 +74,10 @@ Tagged<HeapObject> SemiSpaceObjectIterator::Next() {
   while (true) {
     while (current_object_ < current_page_->area_end()) {
       Tagged<HeapObject> object = HeapObject::FromAddress(current_object_);
-      current_object_ += ALIGN_TO_ALLOCATION_ALIGNMENT(object->Size());
+      Address next_object =
+          current_object_ + ALIGN_TO_ALLOCATION_ALIGNMENT(object->Size());
+      DCHECK_GT(next_object, current_object_);
+      current_object_ = next_object;
       if (!IsFreeSpaceOrFiller(object)) return object;
     }
     current_page_ = current_page_->next_page();
