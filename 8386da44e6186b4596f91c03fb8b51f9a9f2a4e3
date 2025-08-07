@@ -67,6 +67,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "26983f85_6ff827b5",
+        "filename": "include/v8-internal.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 576,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-08-07T09:04:22Z",
+      "side": 1,
+      "message": "I see. Maybe then this should be a build flag, or at least documented somewhere? We used to have a build flag or macro or something for the number of embedder data slots.",
+      "parentUuid": "2901a157_44f6fc02",
+      "range": {
+        "startLine": 576,
+        "startChar": 49,
+        "endLine": 576,
+        "endChar": 50
+      },
+      "revId": "8386da44e6186b4596f91c03fb8b51f9a9f2a4e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "00683c02_90720962",
         "filename": "src/objects/embedder-data-slot-inl.h",
         "patchSetId": 2
