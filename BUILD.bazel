@@ -30,6 +30,7 @@ load(":bazel/v8-non-pointer-compression.bzl", "v8_binary_non_pointer_compression
 # v8_custom_deps
 # v8_embed_script
 # v8_embedder_string
+# v8_embedder_data_tag_count
 # v8_array_buffer_internal_field_count
 # v8_array_buffer_view_internal_field_count
 # v8_promise_internal_field_count
@@ -515,6 +516,7 @@ v8_config(
         "V8_ENABLE_LEAPTIERING",
         "V8_ENABLE_SPARKPLUG",
         "V8_ENABLE_EXTENSIBLE_RO_SNAPSHOT",
+        "V8_EMBEDDER_DATA_TAG_COUNT=6",
         "V8_ENABLE_CONTINUATION_PRESERVED_EMBEDDER_DATA",
         "V8_TLS_USED_IN_LIBRARY",
     ] + select({
