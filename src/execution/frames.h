@@ -123,6 +123,7 @@ class StackHandler {
   IF_WASM_DRUMBRAKE(V, WASM_INTERPRETER_ENTRY, WasmInterpreterEntryFrame) \
   IF_WASM(V, WASM_DEBUG_BREAK, WasmDebugBreakFrame)                       \
   IF_WASM(V, C_WASM_ENTRY, CWasmEntryFrame)                               \
+  IF_WASM(V, WASM_CONTINUATION_ENTRY, WasmContinuationEntryFrame)         \
   IF_WASM(V, WASM_EXIT, WasmExitFrame)                                    \
   IF_WASM(V, WASM_LIFTOFF_SETUP, WasmLiftoffSetupFrame)                   \
   IF_WASM(V, WASM_SEGMENT_START, WasmSegmentStartFrame)                   \
@@ -1439,6 +1440,18 @@ class StackSwitchFrame : public ExitFrame {
 
  protected:
   inline explicit StackSwitchFrame(StackFrameIteratorBase* iterator);
+
+ private:
+  friend class StackFrameIteratorBase;
+};
+
+class WasmContinuationEntryFrame : public TypedFrame {
+ public:
+  Type type() const override { return WASM_CONTINUATION_ENTRY; }
+  void Iterate(RootVisitor* v) const override {}
+
+ protected:
+  inline explicit WasmContinuationEntryFrame(StackFrameIteratorBase* iterator);
 
  private:
   friend class StackFrameIteratorBase;
