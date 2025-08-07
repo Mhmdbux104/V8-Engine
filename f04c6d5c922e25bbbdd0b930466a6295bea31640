@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "153ec12a_1f9e9eda",
+        "filename": "src/wasm/turboshaft-graph-interface.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-08-07T15:04:49Z",
+      "side": 0,
+      "message": "This CL is particularly large mostly because of the templatization and code moving from these two .cc to .h files. To reduce the pain when reverting/relanding/merge conflicts: Let\u0027s land a pure refactoring CL first, with just this code move, and the functional change after that. Could you prepare that Paolo?",
+      "revId": "f04c6d5c922e25bbbdd0b930466a6295bea31640",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
