@@ -93,6 +93,10 @@ bool MainAllocator::TryFreeLast(Address object_address, int object_size) {
   return false;
 }
 
+bool MainAllocator::ContainsAddress(Address address) {
+  return top() <= address && address < limit();
+}
+
 }  // namespace internal
 }  // namespace v8
 

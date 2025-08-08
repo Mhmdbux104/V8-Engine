@@ -574,4 +574,14 @@ bool WriteBarrier::VerifyDispatchHandleMarkingState(Tagged<HeapObject> host,
 
 #endif  // ENABLE_SLOW_DCHECKS
 
+#if V8_ENABLE_WRITE_BARRIER_VERIFICATION
+
+// static
+bool WriteBarrier::IsMostRecentYoungAllocation(Tagged<HeapObject> object) {
+  LocalHeap* local_heap = Isolate::Current()->CurrentLocalHeap();
+  return local_heap->allocator()->IsMostRecentYoungAllocation(object.address());
+}
+
+#endif  // V8_ENABLE_WRITE_BARRIER_VERIFICATION
+
 }  // namespace v8::internal
