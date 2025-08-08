@@ -122,6 +122,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e22a2ba9_ea2cc29e",
+        "filename": "src/compiler/backend/arm64/code-generator-arm64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3474,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-08-08T16:30:33Z",
+      "side": 1,
+      "message": "No worries, I\u0027ll be out next week as well.\n\u003e but they\u0027re named Arm64S128UnzipLeft and Right. I don\u0027t know why 😊\n\nProbably because `Uzp1` is not a very self-explanatory name (though without looking into the documentation I wouldn\u0027t be able to guess what the behavior of `UnzipLeft` would be. 😊)\nLeft and right might be misleading but we also established in this thread that even and odd can be misleading as I somehow assumed that the first byte would be odd, not even. 😊",
+      "parentUuid": "373c2884_0588c4d6",
+      "range": {
+        "startLine": 3474,
+        "startChar": 6,
+        "endLine": 3474,
+        "endChar": 25
+      },
+      "revId": "7ac165fa90d0eb2d2509a5c348000578d543d575",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1fc7e6e5_91c3fd21",
         "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
         "patchSetId": 1
