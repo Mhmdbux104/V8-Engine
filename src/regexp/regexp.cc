@@ -390,8 +390,8 @@ MaybeDirectHandle<Object> RegExp::Exec_Single(
 void RegExpImpl::AtomCompile(Isolate* isolate, DirectHandle<JSRegExp> re,
                              DirectHandle<String> pattern, RegExpFlags flags,
                              DirectHandle<String> match_pattern) {
-  isolate->factory()->SetRegExpAtomData(
-      re, pattern, JSRegExp::AsJSRegExpFlags(flags), match_pattern);
+  re->SetAtomData(isolate, pattern, JSRegExp::AsJSRegExpFlags(flags),
+                  match_pattern);
 }
 
 namespace {
@@ -722,9 +722,8 @@ void RegExpImpl::IrregexpInitialize(Isolate* isolate, DirectHandle<JSRegExp> re,
                                     uint32_t backtrack_limit,
                                     uint32_t bit_field) {
   // Initialize compiled code entries to null.
-  isolate->factory()->SetRegExpIrregexpData(
-      re, pattern, JSRegExp::AsJSRegExpFlags(flags), capture_count,
-      backtrack_limit, bit_field);
+  re->SetIrregexpData(isolate, pattern, JSRegExp::AsJSRegExpFlags(flags),
+                      capture_count, backtrack_limit, bit_field);
 }
 
 // static

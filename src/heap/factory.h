@@ -1059,25 +1059,6 @@ class V8_EXPORT_PRIVATE Factory : public FactoryBase<Factory> {
   DirectHandle<MegaDomHandler> NewMegaDomHandler(
       MaybeObjectDirectHandle accessor, MaybeObjectDirectHandle context);
 
-  // Creates a new FixedArray that holds the data associated with the
-  // atom regexp and stores it in the regexp.
-  void SetRegExpAtomData(DirectHandle<JSRegExp> regexp,
-                         DirectHandle<String> source, JSRegExp::Flags flags,
-                         DirectHandle<String> match_pattern);
-
-  // Creates a new FixedArray that holds the data associated with the
-  // irregexp regexp and stores it in the regexp.
-  void SetRegExpIrregexpData(DirectHandle<JSRegExp> regexp,
-                             DirectHandle<String> source, JSRegExp::Flags flags,
-                             int capture_count, uint32_t backtrack_limit,
-                             uint32_t bit_field);
-
-  // Creates a new FixedArray that holds the data associated with the
-  // experimental regexp and stores it in the regexp.
-  void SetRegExpExperimentalData(DirectHandle<JSRegExp> regexp,
-                                 DirectHandle<String> source,
-                                 JSRegExp::Flags flags, int capture_count);
-
   DirectHandle<RegExpData> NewAtomRegExpData(DirectHandle<String> source,
                                              JSRegExp::Flags flags,
                                              DirectHandle<String> pattern);
