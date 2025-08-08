@@ -26,32 +26,35 @@ OpIndex LoadRootHelper(AssemblerT&& assembler, RootIndex index) {
     // Note that we skip the bit cast here as the value does not need to be
     // tagged as the object will never be collected / moved.
     return assembler.Load(
-        assembler.LoadRootRegister(), LoadOp::Kind::RawAligned().Immutable(),
+        assembler.LoadRootRegister(),
+        compiler::turboshaft::LoadOp::Kind::RawAligned().Immutable(),
         MemoryRepresentation::UintPtr(), IsolateData::root_slot_offset(index));
   } else {
     return assembler.BitcastWordPtrToTagged(assembler.Load(
-        assembler.LoadRootRegister(), LoadOp::Kind::RawAligned(),
+        assembler.LoadRootRegister(),
+        compiler::turboshaft::LoadOp::Kind::RawAligned(),
         MemoryRepresentation::UintPtr(), IsolateData::root_slot_offset(index)));
   }
 }
 
-#define LOAD_INSTANCE_FIELD(instance, name, representation)     \
-  __ Load(instance, LoadOp::Kind::TaggedBase(), representation, \
-          WasmTrustedInstanceData::k##name##Offset)
+#define LOAD_INSTANCE_FIELD(instance, name, representation)           \
+  __ Load(instance, compiler::turboshaft::LoadOp::Kind::TaggedBase(), \
+          representation, WasmTrustedInstanceData::k##name##Offset)
 
-#define LOAD_PROTECTED_INSTANCE_FIELD(instance, name, type) \
-  V<type>::Cast(__ LoadProtectedPointerField(               \
-      instance, LoadOp::Kind::TaggedBase(),                 \
+#define LOAD_PROTECTED_INSTANCE_FIELD(instance, name, type)       \
+  V<type>::Cast(__ LoadProtectedPointerField(                     \
+      instance, compiler::turboshaft::LoadOp::Kind::TaggedBase(), \
       WasmTrustedInstanceData::kProtected##name##Offset))
 
-#define LOAD_IMMUTABLE_PROTECTED_INSTANCE_FIELD(instance, name, type) \
-  V<type>::Cast(__ LoadProtectedPointerField(                         \
-      instance, LoadOp::Kind::TaggedBase().Immutable(),               \
+#define LOAD_IMMUTABLE_PROTECTED_INSTANCE_FIELD(instance, name, type)         \
+  V<type>::Cast(__ LoadProtectedPointerField(                                 \
+      instance, compiler::turboshaft::LoadOp::Kind::TaggedBase().Immutable(), \
       WasmTrustedInstanceData::kProtected##name##Offset))
 
-#define LOAD_IMMUTABLE_INSTANCE_FIELD(instance, name, representation)       \
-  __ Load(instance, LoadOp::Kind::TaggedBase().Immutable(), representation, \
-          WasmTrustedInstanceData::k##name##Offset)
+#define LOAD_IMMUTABLE_INSTANCE_FIELD(instance, name, representation)   \
+  __ Load(instance,                                                     \
+          compiler::turboshaft::LoadOp::Kind::TaggedBase().Immutable(), \
+          representation, WasmTrustedInstanceData::k##name##Offset)
 
 #define LOAD_ROOT(name)                                    \
   V<compiler::turboshaft::RootTypes::k##name##Type>::Cast( \
