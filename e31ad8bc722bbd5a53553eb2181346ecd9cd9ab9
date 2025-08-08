@@ -33,6 +33,24 @@
       "message": "Will you move these as well? IE let factory do only the allocation, and initialize in JSRegExp code.",
       "revId": "e31ad8bc722bbd5a53553eb2181346ecd9cd9ab9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09bef9a7_c9401c78",
+        "filename": "src/heap/factory.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1062,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-08-08T09:42:54Z",
+      "side": 1,
+      "message": "No plan to move these. Isn\u0027t the point of methods in factory, that they ensure a fully initalized object?",
+      "parentUuid": "a98e54b6_7c0db49c",
+      "revId": "e31ad8bc722bbd5a53553eb2181346ecd9cd9ab9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
