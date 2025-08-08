@@ -18,6 +18,46 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b62fcd93_aa646f04",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-08-08T17:20:04Z",
+      "side": 1,
+      "message": "LGTM with a few more comments",
+      "revId": "988298342535f4b360c03015b4a39f5b21330e8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44002d1d_c5b049fd",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-08-08T17:20:04Z",
+      "side": 1,
+      "message": "This sounds like it could be a risky default, though I\u0027m not sure for which opcodes we\u0027d hit it.",
+      "range": {
+        "startLine": 38,
+        "startChar": 6,
+        "endLine": 38,
+        "endChar": 18
+      },
+      "revId": "988298342535f4b360c03015b4a39f5b21330e8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "34c1cca4_9c138c7b",
@@ -52,6 +92,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "44f9501d_8618537a",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-08-08T17:20:04Z",
+      "side": 1,
+      "message": "All of these changes should be done in separate patches I\u0027d say.",
+      "parentUuid": "23e6d0a6_d9687a55",
+      "revId": "988298342535f4b360c03015b4a39f5b21330e8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "e33dfd9c_b1e0dc65",
@@ -65,6 +123,46 @@
       "writtenOn": "2025-08-08T08:44:41Z",
       "side": 1,
       "message": "Ok, sure. This is an early check on the inputs of node0 and node1, to see if their op kind matches. If not, it will fail when call BuildTreeRec. Swap the inputs in case they have matched op kind and continue to grow the tree. We can add a description or example in a seperate CL.",
+      "revId": "988298342535f4b360c03015b4a39f5b21330e8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bff431c2_439c9283",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 861,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-08-08T17:20:04Z",
+      "side": 1,
+      "message": "Maybe this should be a for loop instead?\n\n\n```suggestion\n  bool to_is_protected_load \u003d graph().Get(to).IsProtectedLoad();\n  \n  for (OpIndex prev_node \u003d graph().PreviousIndex(to);\n       prev_node !\u003d from; prev_node \u003d graph().PreviousIndex(prev_node)) {\n    const OpEffects prev_effects \u003d RefineEffects(graph().Get(prev_node));\n    if ((to_is_protected_load \u0026\u0026 graph().Get(prev_node).IsProtectedLoad())\n            ? CannotSwapProtectedLoads(prev_effects, effects)\n            : CannotSwapOperations(prev_effects, effects)) {\n      TRACE(\"break side effect %d, %d\\n\", prev_node.id(), to.id());\n      return false;\n    }\n  }\n```",
+      "range": {
+        "startLine": 850,
+        "startChar": 2,
+        "endLine": 861,
+        "endChar": 3
+      },
+      "revId": "988298342535f4b360c03015b4a39f5b21330e8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "555aa1ba_b11fb291",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 905,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-08-08T17:20:04Z",
+      "side": 1,
+      "message": "I\u0027d claim these separators are confusing.\nIf this is hard to read, we should refactor this to:\n```\nif (!CanBePacked(op0, op1)) {\n  return nullptr;\n}\n```",
       "revId": "988298342535f4b360c03015b4a39f5b21330e8d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -139,6 +237,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "beee4a6b_68f9d9f9",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1530,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-08-08T17:20:04Z",
+      "side": 1,
+      "message": "Nit:\n```suggestion\n        // register is an alias for the corresponding xmm register in lower 128-bit.\n```",
+      "range": {
+        "startLine": 1530,
+        "startChar": 20,
+        "endLine": 1530,
+        "endChar": 28
+      },
+      "revId": "988298342535f4b360c03015b4a39f5b21330e8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "480e1931_36869c27",
         "filename": "src/compiler/turboshaft/wasm-revec-reducer.h",
         "patchSetId": 2
@@ -150,6 +271,52 @@
       "writtenOn": "2025-08-08T08:44:41Z",
       "side": 1,
       "message": "Yes, we drop this node intendedly in case there is no actual use anymore in later reduce. Revectorization will convert two nodes into one, and the new output will be used by another revectorized node. so there is no more use to the original SIMD128 node (unless there is an Extract128 created for external SIMD128 use outside the SLPTree). I think it should be ok to return the revectorized node as output even though it wont be used. But that mapping is unnecessary and cannot distiguish with the Extract128 mapping. Most of the revec tests will go to the return invalid path actually, e.g. F32x4AddRevec in cctest/wasm/test-run-wasm-simd.cc.",
+      "revId": "988298342535f4b360c03015b4a39f5b21330e8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2708cd82_d78320a7",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1210,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-08-08T17:20:04Z",
+      "side": 1,
+      "message": "```suggestion\n        // The current index may already be reduced by the IntersectPackNode.\n```",
+      "range": {
+        "startLine": 1210,
+        "startChar": 29,
+        "endLine": 1210,
+        "endChar": 51
+      },
+      "revId": "988298342535f4b360c03015b4a39f5b21330e8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bda7a86e_d3616674",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1245,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-08-08T17:20:04Z",
+      "side": 1,
+      "message": "```suggestion\n            // The og_index may already be reduced by an IntersectPackNode.\n```",
+      "range": {
+        "startLine": 1245,
+        "startChar": 28,
+        "endLine": 1245,
+        "endChar": 42
+      },
       "revId": "988298342535f4b360c03015b4a39f5b21330e8d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
