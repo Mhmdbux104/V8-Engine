@@ -20,6 +20,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0d66b1ef_a9d140ef",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2443,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-08-08T20:14:41Z",
+      "side": 1,
+      "message": "(To be sure that this explanation is not missed) \nAn issue filed by big sleep project that catches a bug in parsing await using inside c-style loops https://issues.chromium.org/u/1/issues/436181695?pli\u003d1\n\nWith the help from Oli, we realized that the problem is how we desugar c-style loops in our parser. Based on spec text, c-style for loops with await using should only have 1 await when exiting the for loop (and not at every iteration) which was not aligned with our code.\n\nhttps://tc39.es/proposal-explicit-resource-management/#sec-runtime-semantics-forloopevaluation\n\nI fixed the code (the fix is actually Oli\u0027s suggestion) and added one test case that 1) make sure that the code does not crash anymore, 2) make sue that the tick counts are correct.",
+      "range": {
+        "startLine": 2443,
+        "startChar": 16,
+        "endLine": 2443,
+        "endChar": 36
+      },
+      "revId": "fbd3de50af96512b842c9bf5f45efc97c3c74a6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6d948bf3_9a2a5a26",
         "filename": "test/mjsunit/harmony/regress/regress-436181695.js",
         "patchSetId": 1
