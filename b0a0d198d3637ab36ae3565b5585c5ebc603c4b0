@@ -50,6 +50,24 @@
       "message": "Should I clone the chromium and add my email into AUTHORS file? The `git cl upload` says this should not be uploaded as separated mr, but v8 and chromium are not in the same repo.",
       "revId": "b0a0d198d3637ab36ae3565b5585c5ebc603c4b0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11a370f0_6406771c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-08-08T09:02:58Z",
+      "side": 1,
+      "message": "you can add your name to the AUTHORS file in v8, that will be enough for the presubmit.",
+      "parentUuid": "a5b27597_86bc1d05",
+      "revId": "b0a0d198d3637ab36ae3565b5585c5ebc603c4b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
