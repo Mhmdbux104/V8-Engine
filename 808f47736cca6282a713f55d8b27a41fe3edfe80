@@ -466,6 +466,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "06058be6_8763bcef",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3186,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-08-08T17:51:04Z",
+      "side": 1,
+      "message": "Great. Thanks",
+      "parentUuid": "c0720e30_4e35398b",
+      "range": {
+        "startLine": 3186,
+        "startChar": 17,
+        "endLine": 3186,
+        "endChar": 29
+      },
+      "revId": "808f47736cca6282a713f55d8b27a41fe3edfe80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2c7ce758_61b20a0d",
@@ -527,6 +551,30 @@
       "side": 1,
       "message": "This looks correct to me, so I\u0027m not sure why the test didn\u0027t fail. You could try manually running the test with --trace-baseline to see if the compilation happens? You can also add an `assertTrue(isBaseline(testForOf))`",
       "parentUuid": "4ffefd7a_30999368",
+      "range": {
+        "startLine": 7,
+        "startChar": 1,
+        "endLine": 7,
+        "endChar": 3
+      },
+      "revId": "808f47736cca6282a713f55d8b27a41fe3edfe80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70054fa7_2e92a8ce",
+        "filename": "test/mjsunit/es6/for-of-array-iterator-optimization-maglev.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-08-08T17:51:04Z",
+      "side": 1,
+      "message": "Sure,Thanks",
+      "parentUuid": "55beaa34_19e562bd",
       "range": {
         "startLine": 7,
         "startChar": 1,
