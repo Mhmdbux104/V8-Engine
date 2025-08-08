@@ -1,0 +1,101 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8fafa66d_379eef9e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-08-08T09:46:27Z",
+      "side": 1,
+      "message": "LGTM with nits.\nAlso CC\u0027ing Thibaud since he worked on wrappers a lot, to make him aware of this non-functional change/reason behind it.",
+      "revId": "a0e333d39c91967e20cef0b740b84639c97b9ece",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d4afbf6_0e36fe9b",
+        "filename": "src/wasm/turboshaft-graph-interface.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-08-08T09:46:27Z",
+      "side": 1,
+      "message": "Please fix; I would assume at the end of the file / just before closing the namespace as before?",
+      "revId": "a0e333d39c91967e20cef0b740b84639c97b9ece",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3de4ff88_128a5d83",
+        "filename": "src/wasm/wrappers.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-08-08T09:46:27Z",
+      "side": 1,
+      "message": "nit: 2025",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "a0e333d39c91967e20cef0b740b84639c97b9ece",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e84beb54_c5059a90",
+        "filename": "src/wasm/wrappers.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-08-08T09:46:27Z",
+      "side": 1,
+      "message": "nit: I think a `using WasmGraphBuilderBase\u003cAssembler\u003e::Asm;` is a bit cleaner, together with the other using declarations above. (IIUC, you introduced this function because `Asm()` didn\u0027t resolve correctly to the method of the templatized base class, because of two-phase name lookup in C++, and you didn\u0027t want to type `this-\u003eAsm()` all the time (or cannot in macros), right?)",
+      "revId": "a0e333d39c91967e20cef0b740b84639c97b9ece",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4971731_c17b5ee7",
+        "filename": "src/wasm/wrappers.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 909,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-08-08T09:46:27Z",
+      "side": 1,
+      "message": "nit: use `Asm()`",
+      "range": {
+        "startLine": 909,
+        "startChar": 34,
+        "endLine": 909,
+        "endChar": 44
+      },
+      "revId": "a0e333d39c91967e20cef0b740b84639c97b9ece",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
