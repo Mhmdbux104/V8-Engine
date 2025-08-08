@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "92867c1c_fec42793",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1310973
+      },
+      "writtenOn": "2025-08-08T08:44:41Z",
+      "side": 1,
+      "message": "AVX10 will start support 512-bit with recent change: https://www.phoronix.com/news/Intel-AVX10-Drops-256-Bit, so the support is in plan in near future. But I agree that we can drop this and replace the DCHECK with static_assert as a placeholder for future changes.",
+      "parentUuid": "f51b2962_de273054",
+      "range": {
+        "startLine": 224,
+        "startChar": 2,
+        "endLine": 224,
+        "endChar": 39
+      },
+      "revId": "06d45eaf9cfceb357d616e7eabf8902f27d0efe7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "25847d66_838aff9d",

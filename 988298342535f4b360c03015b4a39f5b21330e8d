@@ -1,0 +1,174 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb37790d_c15970d9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1310973
+      },
+      "writtenOn": "2025-08-08T08:44:41Z",
+      "side": 1,
+      "message": "Hi Jakob, Thanks very much for the comments and fixes! Please see my replies on the REVIEW comments.",
+      "revId": "988298342535f4b360c03015b4a39f5b21330e8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34c1cca4_9c138c7b",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1310973
+      },
+      "writtenOn": "2025-08-08T08:44:41Z",
+      "side": 1,
+      "message": "@jie.pan@intel.com will help check this.",
+      "revId": "988298342535f4b360c03015b4a39f5b21330e8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23e6d0a6_d9687a55",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1310973
+      },
+      "writtenOn": "2025-08-08T08:44:41Z",
+      "side": 1,
+      "message": "Yes, we can do this, maybe in a seperate patch?",
+      "revId": "988298342535f4b360c03015b4a39f5b21330e8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e33dfd9c_b1e0dc65",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 449,
+      "author": {
+        "id": 1310973
+      },
+      "writtenOn": "2025-08-08T08:44:41Z",
+      "side": 1,
+      "message": "Ok, sure. This is an early check on the inputs of node0 and node1, to see if their op kind matches. If not, it will fail when call BuildTreeRec. Swap the inputs in case they have matched op kind and continue to grow the tree. We can add a description or example in a seperate CL.",
+      "revId": "988298342535f4b360c03015b4a39f5b21330e8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7432009_08273500",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 990,
+      "author": {
+        "id": 1310973
+      },
+      "writtenOn": "2025-08-08T08:44:41Z",
+      "side": 1,
+      "message": "We use node0 to match duplicate PackNode and IntersectPackNode. But yes, there is a bug that node0 may be packed into an IntersectPackNode but not PackNode and we need to check even {GetPackNode(node0)} returned null. I once consider to always create a ForcePackNode if node is added to IntersectPackNode but not in PackNode yet. It may introduce more complexity and seems unnecessary but I missed this one. I can submit a fix in a seperate CL. Or you want to fix it?",
+      "revId": "988298342535f4b360c03015b4a39f5b21330e8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "012fb985_a22b314f",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 993,
+      "author": {
+        "id": 1310973
+      },
+      "writtenOn": "2025-08-08T08:44:41Z",
+      "side": 1,
+      "message": "This is also true when pnode is non-null.",
+      "revId": "988298342535f4b360c03015b4a39f5b21330e8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68a35823_42d9bb33",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1083,
+      "author": {
+        "id": 1310973
+      },
+      "writtenOn": "2025-08-08T08:44:41Z",
+      "side": 1,
+      "message": "Yes. For reduce seed, e.g. sum \u003d a128 + b128, we cannot decide the order of a128 and b128 at the very beginning until we traverse to the leaf loads and get the correct order.",
+      "revId": "988298342535f4b360c03015b4a39f5b21330e8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8fbd3e9_56165c1d",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1493,
+      "author": {
+        "id": 1310973
+      },
+      "writtenOn": "2025-08-08T08:44:41Z",
+      "side": 1,
+      "message": "Yes, I think we can remove them as we already set {should_reduce_} to skip the reducer.",
+      "revId": "988298342535f4b360c03015b4a39f5b21330e8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "480e1931_36869c27",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 703,
+      "author": {
+        "id": 1310973
+      },
+      "writtenOn": "2025-08-08T08:44:41Z",
+      "side": 1,
+      "message": "Yes, we drop this node intendedly in case there is no actual use anymore in later reduce. Revectorization will convert two nodes into one, and the new output will be used by another revectorized node. so there is no more use to the original SIMD128 node (unless there is an Extract128 created for external SIMD128 use outside the SLPTree). I think it should be ok to return the revectorized node as output even though it wont be used. But that mapping is unnecessary and cannot distiguish with the Extract128 mapping. Most of the revec tests will go to the return invalid path actually, e.g. F32x4AddRevec in cctest/wasm/test-run-wasm-simd.cc.",
+      "revId": "988298342535f4b360c03015b4a39f5b21330e8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf95b042_cba035d1",
+        "filename": "test/unittests/compiler/revec-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1310973
+      },
+      "writtenOn": "2025-08-08T08:44:41Z",
+      "side": 1,
+      "message": "OK, we will take a look whether it is still needed. Most tests are added to \"cctest/wasm/test-run-wasm-simd.cc\" for Turboshaft.",
+      "revId": "988298342535f4b360c03015b4a39f5b21330e8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
