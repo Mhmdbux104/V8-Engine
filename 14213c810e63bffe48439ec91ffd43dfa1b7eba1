@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62936243_ce1b6a88",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2025-08-08T11:38:01Z",
+      "side": 1,
+      "message": "PTAL, thanks\n\nNote: There are still a few improvements to do in the TSA code, but I would like to postpone those until after my vacation to get this CL landed (since this is anyways behind a disabled build flag).",
+      "revId": "14213c810e63bffe48439ec91ffd43dfa1b7eba1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
