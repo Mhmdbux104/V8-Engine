@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "19b45e42_d6cbc181",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-08-08T13:56:28Z",
+      "side": 1,
+      "message": "@mliedtke@chromium.org Ops... I merged this too soon. Should I revert the changes, or can I address your comments in the inlining CL https://chromium-review.googlesource.com/c/v8/v8/+/6818818 ?",
+      "revId": "f7023c16f37ddbe6b1fb7bfdf73773a5fd364fb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "81710205_092fd18f",
