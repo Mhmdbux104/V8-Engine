@@ -68,6 +68,24 @@
       "parentUuid": "a5b27597_86bc1d05",
       "revId": "b0a0d198d3637ab36ae3565b5585c5ebc603c4b0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8182909_74a1b1ec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-08-08T09:05:00Z",
+      "side": 1,
+      "message": "I believe you should add yourself to v8/AUTHORS file, not to a Chromium one.",
+      "parentUuid": "a5b27597_86bc1d05",
+      "revId": "b0a0d198d3637ab36ae3565b5585c5ebc603c4b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
