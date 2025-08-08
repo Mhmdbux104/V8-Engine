@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "b13d4a1b_4ef684f1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-08-08T09:04:48Z",
+      "side": 1,
+      "message": "Accidental line",
+      "revId": "43799524a8cbc6b8d65a568323fb863e8402999f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "e055e32a_1b9c6788",
@@ -14,6 +31,142 @@
       "writtenOn": "2025-08-08T07:43:32Z",
       "side": 1,
       "message": "PTAL",
+      "revId": "43799524a8cbc6b8d65a568323fb863e8402999f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb8f7d77_02880034",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-08-08T09:04:48Z",
+      "side": 1,
+      "message": "Looking good, minor comments.",
+      "revId": "43799524a8cbc6b8d65a568323fb863e8402999f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "417bc94a_c43f75a2",
+        "filename": "src/regexp/regexp.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-08-08T09:04:48Z",
+      "side": 1,
+      "message": "Is this inserted at this spot on purpose? Otherwise, I\u0027d move it to its own section.",
+      "revId": "43799524a8cbc6b8d65a568323fb863e8402999f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac60fc4e_15b48494",
+        "filename": "src/regexp/regexp.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 562,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-08-08T09:04:48Z",
+      "side": 1,
+      "message": "This method is a bit of a weird spot for the chokepoint. I\u0027d expect it to be in CompileIrregexp, and there we would switch between the compilation source {text, bytecode}. Wdyt? Is that nicely doable with the current fallback architecture?",
+      "revId": "43799524a8cbc6b8d65a568323fb863e8402999f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "807e2a66_ce89c249",
+        "filename": "src/regexp/regexp.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 563,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-08-08T09:04:48Z",
+      "side": 1,
+      "message": "Why do you need this new predicate form vs. just using needs_tier_up_compilation? I guess it\u0027s for the !has_bytecode case, but could we handle that in a way that\u0027s easier to follow? Also see the comment below.",
+      "revId": "43799524a8cbc6b8d65a568323fb863e8402999f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0386311_b88e72ab",
+        "filename": "src/regexp/regexp.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 755,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-08-08T09:04:48Z",
+      "side": 1,
+      "message": "Either CreateNativeMacroAssembler or pull in the bytecode case too.",
+      "revId": "43799524a8cbc6b8d65a568323fb863e8402999f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "749e3474_bf9097f4",
+        "filename": "src/regexp/regexp.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 810,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-08-08T09:04:48Z",
+      "side": 1,
+      "message": "Would it make sense to move the \u0027no bytecode exists\u0027 case in here?",
+      "revId": "43799524a8cbc6b8d65a568323fb863e8402999f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45814786_a1968f89",
+        "filename": "src/regexp/regexp.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 811,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-08-08T09:04:48Z",
+      "side": 1,
+      "message": "DCHECK(v8_flags.regexp_assemble_from_bytecode)",
+      "revId": "43799524a8cbc6b8d65a568323fb863e8402999f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6f3f15b_b3daeb4f",
+        "filename": "src/regexp/regexp.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 817,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-08-08T09:04:48Z",
+      "side": 1,
+      "message": "nit: move below to the only use.",
       "revId": "43799524a8cbc6b8d65a568323fb863e8402999f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
