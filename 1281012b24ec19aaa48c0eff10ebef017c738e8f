@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cdb36534_0e4fca55",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1328,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-08-08T16:14:39Z",
+      "side": 0,
+      "message": "This line had to go because we still have to check for a requested parent prototype. Relatedly, old lines 1335 through 1363 had to be indented (in the `if (has_constructor \u003d\u003d 1)` block, which unfortunately confuses Gerrit\u0027s formatting.\nAnd I\u0027ve moved the error case starting at old line 1329 to new line 1361.",
+      "range": {
+        "startLine": 1328,
+        "startChar": 6,
+        "endLine": 1328,
+        "endChar": 41
+      },
+      "revId": "1281012b24ec19aaa48c0eff10ebef017c738e8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78cdaf44_bb483ec2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-08-08T16:14:39Z",
+      "side": 1,
+      "message": "Daniel: PTAL. This is smaller than it looks because ~half of it is just indentation changes. Tests will follow as the design stabilizes; for now this is tested manually.\n\nThomas: FYI.",
+      "revId": "5fbe6c0905b5ab7f349ac2136452f66279532202",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9299fbe_d1509715",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1310,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-08-08T16:14:39Z",
+      "side": 1,
+      "message": "This is the \"bonus fix\" mentioned in the CL description. The previous version works just as well, but the spec says that the format of the data segment is `vec(protoconfig)`, so we have to consume the length of that `vec`.",
+      "range": {
+        "startLine": 1310,
+        "startChar": 4,
+        "endLine": 1310,
+        "endChar": 67
+      },
+      "revId": "5fbe6c0905b5ab7f349ac2136452f66279532202",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b10416b_e6125a5a",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1365,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-08-08T16:14:39Z",
+      "side": 1,
+      "message": "This is one example of the \"bonus improvement\" mentioned in the CL description: we manually insert the `at data+%u` part.",
+      "range": {
+        "startLine": 1362,
+        "startChar": 8,
+        "endLine": 1365,
+        "endChar": 32
+      },
+      "revId": "5fbe6c0905b5ab7f349ac2136452f66279532202",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc31797c_9fe8896c",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1369,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-08-08T16:14:39Z",
+      "side": 1,
+      "message": "The code from here to line 1387 is new (and the meat of this CL).",
+      "range": {
+        "startLine": 1369,
+        "startChar": 6,
+        "endLine": 1369,
+        "endChar": 47
+      },
+      "revId": "5fbe6c0905b5ab7f349ac2136452f66279532202",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
