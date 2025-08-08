@@ -16,6 +16,23 @@
       "message": "Done, lost the +1.",
       "revId": "05f704c7b0ccf6358121261858496a19250a7d4e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da444b41_f82c44fe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-08-08T07:18:36Z",
+      "side": 1,
+      "message": "LGTM!",
+      "revId": "05f704c7b0ccf6358121261858496a19250a7d4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
