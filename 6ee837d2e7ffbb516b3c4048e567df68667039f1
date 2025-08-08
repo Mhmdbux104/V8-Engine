@@ -33,6 +33,24 @@
       "message": "I think it makes sense to be uniform with other `LoadXXXFromJSDispatchTable()`. How about introducing a helper that loads the table address and use it in other methods too.",
       "revId": "6ee837d2e7ffbb516b3c4048e567df68667039f1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42241123_76ab4096",
+        "filename": "src/codegen/arm64/macro-assembler-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4201,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-08-08T13:32:25Z",
+      "side": 1,
+      "message": "This is not uniform on purpose. This is the only variant which can embed the actual address. The others are used in builtins and need to load the dispatch table from the isolate since each isolate group has a different dispatch table.\n\nI was thinking about giving them different names. But I think misuse potential is pretty low since in builtins we never have a static dispatch handle that we can call.",
+      "parentUuid": "3f049260_b30a0a79",
+      "revId": "6ee837d2e7ffbb516b3c4048e567df68667039f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
