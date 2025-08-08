@@ -39,8 +39,8 @@ void ExperimentalRegExp::Initialize(Isolate* isolate, DirectHandle<JSRegExp> re,
                    << std::endl;
   }
 
-  isolate->factory()->SetRegExpExperimentalData(
-      re, source, JSRegExp::AsJSRegExpFlags(flags), capture_count);
+  re->SetExperimentalData(isolate, source, JSRegExp::AsJSRegExpFlags(flags),
+                          capture_count);
 }
 
 bool ExperimentalRegExp::IsCompiled(DirectHandle<IrRegExpData> re_data,

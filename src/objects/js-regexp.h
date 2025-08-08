@@ -100,6 +100,20 @@ class JSRegExp : public TorqueGeneratedJSRegExp<JSRegExp, JSObject> {
   static constexpr int kAtomCaptureCount = 0;
   static constexpr int kAtomRegisterCount = 2;
 
+  V8_EXPORT_PRIVATE void SetAtomData(Isolate* isolate,
+                                     DirectHandle<String> source,
+                                     JSRegExp::Flags flags,
+                                     DirectHandle<String> match_pattern);
+
+  V8_EXPORT_PRIVATE void SetIrregexpData(
+      Isolate* isolate, DirectHandle<String> source, JSRegExp::Flags flags,
+      int capture_count, uint32_t backtrack_limit, uint32_t bit_field);
+
+  V8_EXPORT_PRIVATE void SetExperimentalData(Isolate*,
+                                             DirectHandle<String> source,
+                                             JSRegExp::Flags flags,
+                                             int capture_count);
+
   // Dispatched behavior.
   DECL_PRINTER(JSRegExp)
   DECL_VERIFIER(JSRegExp)

@@ -178,6 +178,31 @@ MaybeDirectHandle<JSRegExp> JSRegExp::Initialize(
   return Initialize(isolate, regexp, source, flags.value());
 }
 
+void JSRegExp::SetAtomData(Isolate* isolate, DirectHandle<String> source,
+                           JSRegExp::Flags flags,
+                           DirectHandle<String> pattern) {
+  DirectHandle<RegExpData> regexp_data =
+      isolate->factory()->NewAtomRegExpData(source, flags, pattern);
+  set_data(*regexp_data);
+}
+
+void JSRegExp::SetIrregexpData(Isolate* isolate, DirectHandle<String> source,
+                               JSRegExp::Flags flags, int capture_count,
+                               uint32_t backtrack_limit, uint32_t bit_field) {
+  DirectHandle<RegExpData> regexp_data = isolate->factory()->NewIrRegExpData(
+      source, flags, capture_count, backtrack_limit, bit_field);
+  set_data(*regexp_data);
+}
+
+void JSRegExp::SetExperimentalData(Isolate* isolate,
+                                   DirectHandle<String> source,
+                                   JSRegExp::Flags flags, int capture_count) {
+  DirectHandle<RegExpData> regexp_data =
+      isolate->factory()->NewExperimentalRegExpData(source, flags,
+                                                    capture_count);
+  set_data(*regexp_data);
+}
+
 namespace {
 
 bool IsLineTerminator(int c) {

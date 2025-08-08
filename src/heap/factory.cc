@@ -4199,34 +4199,6 @@ Handle<StoreHandler> Factory::NewStoreHandler(int data_count) {
   return handle(Cast<StoreHandler>(New(map, AllocationType::kOld)), isolate());
 }
 
-void Factory::SetRegExpAtomData(DirectHandle<JSRegExp> regexp,
-                                DirectHandle<String> source,
-                                JSRegExp::Flags flags,
-                                DirectHandle<String> pattern) {
-  DirectHandle<RegExpData> regexp_data =
-      NewAtomRegExpData(source, flags, pattern);
-  regexp->set_data(*regexp_data);
-}
-
-void Factory::SetRegExpIrregexpData(DirectHandle<JSRegExp> regexp,
-                                    DirectHandle<String> source,
-                                    JSRegExp::Flags flags, int capture_count,
-                                    uint32_t backtrack_limit,
-                                    uint32_t bit_field) {
-  DirectHandle<RegExpData> regexp_data =
-      NewIrRegExpData(source, flags, capture_count, backtrack_limit, bit_field);
-  regexp->set_data(*regexp_data);
-}
-
-void Factory::SetRegExpExperimentalData(DirectHandle<JSRegExp> regexp,
-                                        DirectHandle<String> source,
-                                        JSRegExp::Flags flags,
-                                        int capture_count) {
-  DirectHandle<RegExpData> regexp_data =
-      NewExperimentalRegExpData(source, flags, capture_count);
-  regexp->set_data(*regexp_data);
-}
-
 DirectHandle<RegExpData> Factory::NewAtomRegExpData(
     DirectHandle<String> source, JSRegExp::Flags flags,
     DirectHandle<String> pattern) {
