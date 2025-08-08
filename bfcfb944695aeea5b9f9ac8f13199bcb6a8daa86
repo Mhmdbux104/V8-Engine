@@ -105,6 +105,41 @@
       "parentUuid": "09192850_6ba447a6",
       "revId": "bfcfb944695aeea5b9f9ac8f13199bcb6a8daa86",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c0892ac_ccfc5c09",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-08-08T11:29:14Z",
+      "side": 1,
+      "message": "Ugh, sorry for the delay, I somehow missed the previous notification, so thanks for the ping.",
+      "parentUuid": "7a9f04ae_e441fab0",
+      "revId": "bfcfb944695aeea5b9f9ac8f13199bcb6a8daa86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9e0880e_52ca5584",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-08-08T11:29:14Z",
+      "side": 1,
+      "message": "LGTM, thank you!",
+      "revId": "bfcfb944695aeea5b9f9ac8f13199bcb6a8daa86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
