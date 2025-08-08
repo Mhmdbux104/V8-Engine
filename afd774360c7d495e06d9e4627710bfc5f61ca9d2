@@ -16,6 +16,69 @@
       "message": "Swapping reviewers due to vacation, ptal.",
       "revId": "afd774360c7d495e06d9e4627710bfc5f61ca9d2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a93f36b_615390ad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-08-08T06:39:28Z",
+      "side": 1,
+      "message": "LGTM % nits",
+      "revId": "afd774360c7d495e06d9e4627710bfc5f61ca9d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd27c6f1_54ae20d7",
+        "filename": "test/mjsunit/maglev/string-add-date-to-primitive.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-08-08T06:39:28Z",
+      "side": 1,
+      "message": "Remove the turbofan flag. We have stress variants that will run this in turbofan, maglev and turbolev.",
+      "range": {
+        "startLine": 5,
+        "startChar": 32,
+        "endLine": 5,
+        "endChar": 43
+      },
+      "revId": "afd774360c7d495e06d9e4627710bfc5f61ca9d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f69d356_58684730",
+        "filename": "test/mjsunit/maglev/string-add-date-to-primitive.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-08-08T06:39:28Z",
+      "side": 1,
+      "message": "If the behaviour is the same for maglev and turbofan, then use %OptimizeFunctionOnNextCall here and below.\n\nStress maglev variant will turn OptimizeFunctionOnNextCall into OptimizeMaglevOnNextCall auto-magically.",
+      "range": {
+        "startLine": 31,
+        "startChar": 3,
+        "endLine": 31,
+        "endChar": 27
+      },
+      "revId": "afd774360c7d495e06d9e4627710bfc5f61ca9d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
