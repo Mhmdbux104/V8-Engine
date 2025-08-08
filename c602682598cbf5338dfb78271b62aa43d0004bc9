@@ -123,6 +123,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c72c7857_3d3c1b5b",
+        "filename": "src/heap/memory-chunk.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 3313062
+      },
+      "writtenOn": "2025-08-08T13:55:50Z",
+      "side": 1,
+      "message": "Undone, afaiu to do this trick the next statement should be true for the trusted cage: `reservation_size  \u003d\u003d trusted_cage_alignment`,\nbut it doesn\u0027t hold because reservation_size  \u003d\u003d 1Gb and trusted_cage_alignment \u003d\u003d 4Gb",
+      "parentUuid": "e553359d_811733bd",
+      "revId": "c602682598cbf5338dfb78271b62aa43d0004bc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e1dd7477_8660a741",
