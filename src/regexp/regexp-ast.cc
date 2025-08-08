@@ -4,11 +4,18 @@
 
 #include "src/regexp/regexp-ast.h"
 
+#include "src/regexp/regexp-compiler.h"
 #include "src/utils/ostreams.h"
 #include "src/zone/zone-list-inl.h"
 
 namespace v8 {
 namespace internal {
+
+RegExpNode* RegExpTree::ToNode(RegExpCompiler* compiler,
+                               RegExpNode* on_success) {
+  compiler->ToNodeMaybeCheckForStackOverflow();
+  return ToNodeImpl(compiler, on_success);
+}
 
 #define MAKE_ACCEPT(Name)                                          \
   void* RegExp##Name::Accept(RegExpVisitor* visitor, void* data) { \
