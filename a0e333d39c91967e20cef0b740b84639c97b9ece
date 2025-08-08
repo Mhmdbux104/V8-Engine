@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "d55d9cc3_855991a9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-08-08T12:00:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "16833f43_5d465974",
+      "range": {
+        "startLine": 7,
+        "startChar": 7,
+        "endLine": 7,
+        "endChar": 79
+      },
+      "revId": "a0e333d39c91967e20cef0b740b84639c97b9ece",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "8fafa66d_379eef9e",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -58,6 +82,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "282ec155_4283aaa3",
+        "filename": "src/wasm/turboshaft-graph-interface.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-08-08T12:00:18Z",
+      "side": 1,
+      "message": "It is not so simple because some cc files that #include \"turboshaft-graph-interface.h\" might need to also include \"define-assembler-macros.inc\" and then \"undef-assembler-macros.inc\" at the end.",
+      "parentUuid": "6d4afbf6_0e36fe9b",
+      "revId": "a0e333d39c91967e20cef0b740b84639c97b9ece",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3de4ff88_128a5d83",
@@ -71,6 +113,30 @@
       "writtenOn": "2025-08-08T09:46:27Z",
       "side": 1,
       "message": "nit: 2025",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "a0e333d39c91967e20cef0b740b84639c97b9ece",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70529718_5eda2b0a",
+        "filename": "src/wasm/wrappers.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-08-08T12:00:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3de4ff88_128a5d83",
       "range": {
         "startLine": 1,
         "startChar": 13,
@@ -98,6 +164,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "55387ee2_8d64a917",
+        "filename": "src/wasm/wrappers.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-08-08T12:00:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e84beb54_c5059a90",
+      "revId": "a0e333d39c91967e20cef0b740b84639c97b9ece",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d4971731_c17b5ee7",
@@ -111,6 +195,30 @@
       "writtenOn": "2025-08-08T09:46:27Z",
       "side": 1,
       "message": "nit: use `Asm()`",
+      "range": {
+        "startLine": 909,
+        "startChar": 34,
+        "endLine": 909,
+        "endChar": 44
+      },
+      "revId": "a0e333d39c91967e20cef0b740b84639c97b9ece",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bdfa5b23_217164d9",
+        "filename": "src/wasm/wrappers.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 909,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-08-08T12:00:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d4971731_c17b5ee7",
       "range": {
         "startLine": 909,
         "startChar": 34,
