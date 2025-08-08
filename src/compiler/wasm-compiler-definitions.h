@@ -98,13 +98,16 @@ enum WasmCallKind {
   kWasmFunction,
   kWasmIndirectFunction,
   kWasmImportWrapper,
-  kWasmCapiFunction
+  kWasmCapiFunction,
+  kWasmContinuationWrapper
 };
 
 template <typename T>
 CallDescriptor* GetWasmCallDescriptor(Zone* zone, const Signature<T>* signature,
                                       WasmCallKind kind = kWasmFunction,
                                       bool need_frame_state = false);
+
+CallDescriptor* GetContinuationResumeDescriptor(Zone* zone);
 
 extern template EXPORT_TEMPLATE_DECLARE(V8_EXPORT_PRIVATE)
     CallDescriptor* GetWasmCallDescriptor(Zone*,

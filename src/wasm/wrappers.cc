@@ -626,6 +626,27 @@ class WasmWrapperTSGraphBuilder : public WasmGraphBuilderBase {
     }
   }
 
+  void BuildWasmContinuationWrapper() {
+    __ Bind(__ NewBlock());
+    V<WordPtr> stack = __ Parameter(0, RegisterRepresentation::WordPtr());
+    V<WasmFuncRef> func_ref = __ Load(stack, LoadOp::Kind::RawAligned(),
+                                      MemoryRepresentation::TaggedPointer(),
+                                      StackMemory::func_ref_offset());
+
+    // Assumes that func_ref has already been null checked.
+    V<WasmInternalFunction> internal_function =
+        V<WasmInternalFunction>::Cast(__ LoadTrustedPointerField(
+            func_ref, LoadOp::Kind::TaggedBase().Immutable(),
+            kWasmInternalFunctionIndirectPointerTag,
+            WasmFuncRef::kTrustedInternalOffset));
+    auto [target, instance] =
+        BuildFunctionTargetAndImplicitArg(internal_function);
+    OpIndex implicit_arg;
+    BuildCallWasmFromWrapper(__ phase_zone(), sig_, target, instance,
+                             base::VectorOf(&implicit_arg, 1), {});
+    __ Return(__ Word32Constant(0));
+  }
+
   void BuildCapiCallWrapper() {
     __ Bind(__ NewBlock());
     base::SmallVector<OpIndex, 8> incoming_params;
@@ -1281,6 +1302,8 @@ void BuildWasmWrapper(compiler::turboshaft::PipelineData* data,
                                  wrapper_info.suspend);
   } else if (wrapper_info.code_kind == CodeKind::WASM_TO_CAPI_FUNCTION) {
     builder.BuildCapiCallWrapper();
+  } else if (wrapper_info.code_kind == CodeKind::WASM_CONTINUATION_ADAPTER) {
+    builder.BuildWasmContinuationWrapper();
   } else {
     // TODO(thibaudm): Port remaining wrappers.
     UNREACHABLE();
