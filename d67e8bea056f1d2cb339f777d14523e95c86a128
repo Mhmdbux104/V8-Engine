@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "f6aa2a2c_728136bb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 4232364
+      },
+      "writtenOn": "2025-08-08T06:11:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8bd2888f_58004375",
+      "range": {
+        "startLine": 7,
+        "startChar": 57,
+        "endLine": 7,
+        "endChar": 68
+      },
+      "revId": "d67e8bea056f1d2cb339f777d14523e95c86a128",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "2bcaf487_0526257e",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 9
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "19753ef0_1fee1385",
+        "filename": "src/objects/lookup.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 4232364
+      },
+      "writtenOn": "2025-08-08T06:11:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "51e52fe7_9699ec26",
+      "range": {
+        "startLine": 195,
+        "startChar": 0,
+        "endLine": 198,
+        "endChar": 0
+      },
+      "revId": "d67e8bea056f1d2cb339f777d14523e95c86a128",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "74ed2a2e_201b2822",
@@ -77,6 +125,30 @@
       "writtenOn": "2025-08-07T13:49:55Z",
       "side": 1,
       "message": "Please surround this with a block.",
+      "range": {
+        "startLine": 302,
+        "startChar": 8,
+        "endLine": 302,
+        "endChar": 15
+      },
+      "revId": "d67e8bea056f1d2cb339f777d14523e95c86a128",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23a2cab4_b4cf3639",
+        "filename": "src/objects/lookup.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 4232364
+      },
+      "writtenOn": "2025-08-08T06:11:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "74ed2a2e_201b2822",
       "range": {
         "startLine": 302,
         "startChar": 8,
