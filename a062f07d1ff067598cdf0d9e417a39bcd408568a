@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbaff390_1dc60829",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4513,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-08-08T11:38:57Z",
+      "side": 1,
+      "message": "I wanted to not consider HoleyFloat64, but I guess I should use `!is_tagged() \u0026\u0026 !is_holey_float64`.\n\nWhy HoleyFloat64 is a problem?\nMaps should contain both HeapNumberMap and UndefinedMap, otherwise we need to emit a check. Since this is not wrong-er than before (and not a vuln), I will add a TODO for a follow up.",
+      "parentUuid": "e47da311_e531123f",
+      "range": {
+        "startLine": 4513,
+        "startChar": 43,
+        "endLine": 4513,
+        "endChar": 53
+      },
+      "revId": "a062f07d1ff067598cdf0d9e417a39bcd408568a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "47cba1fc_14293982",
@@ -54,6 +78,30 @@
       "writtenOn": "2025-08-07T13:27:45Z",
       "side": 1,
       "message": "where\u0027s the abort?",
+      "range": {
+        "startLine": 4519,
+        "startChar": 25,
+        "endLine": 4519,
+        "endChar": 38
+      },
+      "revId": "a062f07d1ff067598cdf0d9e417a39bcd408568a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b667063_c70dd8aa",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4519,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-08-08T11:38:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "47cba1fc_14293982",
       "range": {
         "startLine": 4519,
         "startChar": 25,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ecd55bc_76153dff",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4624,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-08-08T11:38:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f91e482b_a7b579c4",
+      "range": {
+        "startLine": 4624,
+        "startChar": 2,
+        "endLine": 4624,
+        "endChar": 4
+      },
+      "revId": "a062f07d1ff067598cdf0d9e417a39bcd408568a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3b894e85_c2235a4b",
@@ -110,6 +182,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "12b9df65_e8e860fc",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 6782,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-08-08T11:38:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3b894e85_c2235a4b",
+      "range": {
+        "startLine": 6782,
+        "startChar": 4,
+        "endLine": 6782,
+        "endChar": 6
+      },
+      "revId": "a062f07d1ff067598cdf0d9e417a39bcd408568a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f345c5f9_ea59b62e",
@@ -123,6 +219,30 @@
       "writtenOn": "2025-08-07T13:27:45Z",
       "side": 1,
       "message": "also here",
+      "range": {
+        "startLine": 16394,
+        "startChar": 2,
+        "endLine": 16394,
+        "endChar": 4
+      },
+      "revId": "a062f07d1ff067598cdf0d9e417a39bcd408568a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6b79af7_a630f5ff",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 16394,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-08-08T11:38:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f345c5f9_ea59b62e",
       "range": {
         "startLine": 16394,
         "startChar": 2,
