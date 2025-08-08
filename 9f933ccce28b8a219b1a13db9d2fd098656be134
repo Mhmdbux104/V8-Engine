@@ -22,6 +22,30 @@
       },
       "revId": "9f933ccce28b8a219b1a13db9d2fd098656be134",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a2a2737_eb457729",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2548,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-08-08T05:23:45Z",
+      "side": 1,
+      "message": "Ah thank you.. Not used to the Maglev idioms yet, I assumed BuildCheckString builds CheckString unconditionally. I\u0027ll remove this and just keep the addtl tests.",
+      "parentUuid": "90c8f02a_c49253c3",
+      "range": {
+        "startLine": 2548,
+        "startChar": 20,
+        "endLine": 2548,
+        "endChar": 36
+      },
+      "revId": "9f933ccce28b8a219b1a13db9d2fd098656be134",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
