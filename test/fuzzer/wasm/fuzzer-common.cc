@@ -4,6 +4,8 @@
 
 #include "test/fuzzer/wasm/fuzzer-common.h"
 
+#include <iomanip>
+
 #include "include/v8-context.h"
 #include "include/v8-exception.h"
 #include "include/v8-isolate.h"
