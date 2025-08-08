@@ -16,6 +16,24 @@
       "message": "Thanks for pointing me to this file in https://chromium-review.googlesource.com/c/v8/v8/+/6818056! The double-to-int casting wasn\u0027t the problem, but the range-checking was.",
       "revId": "ebfa96973f7d26d7b42035732e392fd30c7068e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6aebd996_6c0cd7cc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-08-08T08:23:55Z",
+      "side": 1,
+      "message": "Ah, because of the safe int range, of course. Nice that we have a robust helper for it.",
+      "parentUuid": "9903de10_a119c77f",
+      "revId": "ebfa96973f7d26d7b42035732e392fd30c7068e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
