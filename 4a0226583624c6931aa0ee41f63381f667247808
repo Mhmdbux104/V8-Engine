@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9332bfd3_3a358a04",
+        "filename": "test/mjsunit/es6/for-of-array-iterator-optimization-maglev.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-08-08T08:32:21Z",
+      "side": 1,
+      "message": "you should leave `--trace-opt` out of the flags here -- it\u0027s useful for debugging, but not needed for the test itself.",
+      "range": {
+        "startLine": 5,
+        "startChar": 33,
+        "endLine": 5,
+        "endChar": 44
+      },
+      "revId": "4a0226583624c6931aa0ee41f63381f667247808",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

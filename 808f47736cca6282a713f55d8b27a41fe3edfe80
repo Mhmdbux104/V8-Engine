@@ -444,6 +444,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c0720e30_4e35398b",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3186,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-08-08T08:32:21Z",
+      "side": 1,
+      "message": "I think like this it works -- the `done` value is now an arbitrary object rather than guaranteed to be a boolean, but I checked BuildFinalizeIteration and that one does a ToBoolean so we\u0027re ok, since repeat ToBoolean conversions are not observable.",
+      "parentUuid": "0310159e_40573139",
+      "range": {
+        "startLine": 3186,
+        "startChar": 17,
+        "endLine": 3186,
+        "endChar": 29
+      },
+      "revId": "808f47736cca6282a713f55d8b27a41fe3edfe80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2c7ce758_61b20a0d",
         "filename": "test/mjsunit/es6/for-of-array-iterator-optimization-maglev.js",
         "patchSetId": 7
@@ -479,6 +503,30 @@
       "side": 1,
       "message": "In the latest patchset, all tests should pass and they passed. But I still think something in these tests is incorrect. I changed baseline compiler code in a way that its test should fail, but it didn\u0027t. What am I missing here?",
       "parentUuid": "2c7ce758_61b20a0d",
+      "range": {
+        "startLine": 7,
+        "startChar": 1,
+        "endLine": 7,
+        "endChar": 3
+      },
+      "revId": "808f47736cca6282a713f55d8b27a41fe3edfe80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55beaa34_19e562bd",
+        "filename": "test/mjsunit/es6/for-of-array-iterator-optimization-maglev.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-08-08T08:32:21Z",
+      "side": 1,
+      "message": "This looks correct to me, so I\u0027m not sure why the test didn\u0027t fail. You could try manually running the test with --trace-baseline to see if the compilation happens? You can also add an `assertTrue(isBaseline(testForOf))`",
+      "parentUuid": "4ffefd7a_30999368",
       "range": {
         "startLine": 7,
         "startChar": 1,
