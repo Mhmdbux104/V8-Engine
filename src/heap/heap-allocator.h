@@ -143,6 +143,10 @@ class V8_EXPORT_PRIVATE HeapAllocator final {
   V8_WARN_UNUSED_RESULT V8_INLINE auto CustomAllocateWithRetryOrFail(
       AllocateFunction&& Allocate, AllocationType allocation);
 
+#if V8_ENABLE_WRITE_BARRIER_VERIFICATION
+  bool IsMostRecentYoungAllocation(Address object_address);
+#endif
+
  private:
   V8_INLINE PagedSpace* code_space() const;
   V8_INLINE CodeLargeObjectSpace* code_lo_space() const;
@@ -220,6 +224,10 @@ class V8_EXPORT_PRIVATE HeapAllocator final {
   std::optional<MainAllocator> shared_trusted_space_allocator_;
   OldLargeObjectSpace* shared_lo_space_;
   SharedTrustedLargeObjectSpace* shared_trusted_lo_space_;
+
+#if V8_ENABLE_WRITE_BARRIER_VERIFICATION
+  Address last_young_allocation_ = kNullAddress;
+#endif
 
 #ifdef V8_ENABLE_ALLOCATION_TIMEOUT
   // Specifies how many allocations should be performed until returning

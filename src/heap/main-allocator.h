@@ -262,6 +262,8 @@ class MainAllocator {
       int size_in_bytes, AllocationAlignment alignment,
       AllocationOrigin origin);
 
+  V8_INLINE bool ContainsAddress(Address address);
+
  private:
   enum class BlackAllocation {
     kAlwaysEnabled,

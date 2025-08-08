@@ -81,6 +81,7 @@ HeapAllocator::AllocateRaw(int size_in_bytes, AllocationOrigin origin,
   DCHECK(local_heap_->IsRunning());
   // We need to have entered the isolate before allocating.
   DCHECK_EQ(heap_->isolate(), Isolate::TryGetCurrent());
+
 #if DEBUG
   local_heap_->VerifyCurrent();
 #endif
@@ -154,6 +155,14 @@ HeapAllocator::AllocateRaw(int size_in_bytes, AllocationOrigin origin,
         break;
     }
   }
+
+#if V8_ENABLE_WRITE_BARRIER_VERIFICATION
+  if (type == AllocationType::kYoung && !allocation.IsFailure()) {
+    last_young_allocation_ = allocation.ToAddress();
+  } else {
+    last_young_allocation_ = kNullAddress;
+  }
+#endif  // V8_ENABLE_WRITE_BARRIER_VERIFICATION
 
   if (allocation.To(&object)) {
     if (heap::ShouldZapGarbage() && AllocationType::kCode == type) {

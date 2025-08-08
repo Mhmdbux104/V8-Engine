@@ -434,5 +434,18 @@ Heap* HeapAllocator::heap_for_allocation(AllocationType allocation) {
   }
 }
 
+#if V8_ENABLE_WRITE_BARRIER_VERIFICATION
+
+bool HeapAllocator::IsMostRecentYoungAllocation(Address object_address) {
+  if (new_space_allocator_ &&
+      new_space_allocator_->ContainsAddress(object_address)) {
+    return true;
+  }
+
+  return last_young_allocation_ == object_address;
+}
+
+#endif  // V8_ENABLE_WRITE_BARRIER_VERIFICATION
+
 }  // namespace internal
 }  // namespace v8
