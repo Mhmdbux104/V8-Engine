@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0a18bd6_e38ea40b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-08-08T06:05:22Z",
+      "side": 1,
+      "message": "Swapping reviewers due to vacation, ptal.",
+      "revId": "afd774360c7d495e06d9e4627710bfc5f61ca9d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
