@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "e31ad8bc722bbd5a53553eb2181346ecd9cd9ab9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a98e54b6_7c0db49c",
+        "filename": "src/heap/factory.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1062,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-08-08T09:38:30Z",
+      "side": 1,
+      "message": "Will you move these as well? IE let factory do only the allocation, and initialize in JSRegExp code.",
+      "revId": "e31ad8bc722bbd5a53553eb2181346ecd9cd9ab9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
