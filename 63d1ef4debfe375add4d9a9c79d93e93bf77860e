@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "455fe33e_773d789c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118894
+      },
+      "writtenOn": "2025-08-08T13:08:36Z",
+      "side": 1,
+      "message": "Although this would be good for fast isolate cloning, I think it will increase the virtual memory usage in the short run. With this change the minimum IsolateGroup needs another 4GByte cage. Can it be behind a flag so we can disable it for now?",
+      "revId": "63d1ef4debfe375add4d9a9c79d93e93bf77860e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
