@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "2cc1fd71_80b7ff44",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-08-08T13:51:20Z",
+      "side": 1,
+      "message": "I assume this change doesn\u0027t add the new instantiations yet but once you instantiate it for the new code, could you please measure the impact on binary size? I\u0027m a bit worried here as turboshaft phases usually produce large amounts of code and I\u0027m not sure if graph builders (which do not consume an input graph) are any better as the main issue is AFAIK the \"Assembler\" for all the different operations (which emits the actual Turboshaft operation).\n\n(This might be less of an issue as C++ dead-code-elimination should be feasible as there isn\u0027t an unconstrained input graph.)",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 27
+      },
+      "revId": "a369f91ca4d75d082710cf843c7c4d6abcb4eab6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "77a99b94_0771b781",
@@ -31,6 +54,46 @@
       "writtenOn": "2025-08-08T12:06:30Z",
       "side": 1,
       "message": "Perfect, thanks! (Good that you split this conflict-heavy part out, case in point: currently there\u0027s a merge conflict :/)",
+      "revId": "a369f91ca4d75d082710cf843c7c4d6abcb4eab6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "379916b6_5002d499",
+        "filename": "src/wasm/turboshaft-graph-interface.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-08-08T13:51:20Z",
+      "side": 1,
+      "message": "We shouldn\u0027t do this in headers. This pollutes the wasm namespace and every include of this header will get this pollution.",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 63,
+        "endChar": 47
+      },
+      "revId": "a369f91ca4d75d082710cf843c7c4d6abcb4eab6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0cac2e70_e906c950",
+        "filename": "src/wasm/turboshaft-graph-interface.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-08-08T13:51:20Z",
+      "side": 1,
+      "message": "Can we maybe move this to a `turboshaft-graph-interface-inl.h` header?\nI\u0027d like to not increase the number of transitive includes significantly in our files (not because it matters right now because right now it\u0027s terrible but it would be great to have the option to improve this in the future.)",
       "revId": "a369f91ca4d75d082710cf843c7c4d6abcb4eab6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

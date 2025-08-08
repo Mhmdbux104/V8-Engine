@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3350512_ac4676db",
+        "filename": "src/wasm/turboshaft-graph-interface.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-08-08T13:51:20Z",
+      "side": 0,
+      "message": "As this is templatized now, can we remove the includes for \n- assembler.h\n- the reducers used here\n- why does this header need the `function-body-decoder-impl.h`?",
+      "range": {
+        "startLine": 63,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 45
+      },
+      "revId": "325c31a32a6bab13841e01359883aeac151febb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

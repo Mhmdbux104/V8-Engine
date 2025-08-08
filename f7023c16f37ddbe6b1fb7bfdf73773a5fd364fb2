@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81710205_092fd18f",
+        "filename": "src/wasm/wrappers.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-08-08T13:51:20Z",
+      "side": 1,
+      "message": "Same as in the other header, we shouldn\u0027t do this.\nAlso we should consider a `-inl.h` header here imo.",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 36
+      },
+      "revId": "f7023c16f37ddbe6b1fb7bfdf73773a5fd364fb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
