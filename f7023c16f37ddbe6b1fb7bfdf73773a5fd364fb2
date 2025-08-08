@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e7d7df6_76224748",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-08-08T13:58:31Z",
+      "side": 1,
+      "message": "No opinion on whether to revert or not, but please don\u0027t make these changes part of the inlining CL (either a modified reland, or a new CL, to keep the refactoring separate from the functional changes).",
+      "parentUuid": "19b45e42_d6cbc181",
+      "revId": "f7023c16f37ddbe6b1fb7bfdf73773a5fd364fb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "81710205_092fd18f",
