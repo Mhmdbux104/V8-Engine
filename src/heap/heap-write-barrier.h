@@ -103,7 +103,7 @@ class V8_EXPORT_PRIVATE WriteBarrier final {
   static inline void MarkingForTesting(Tagged<HeapObject> host, ObjectSlot,
                                        Tagged<Object> value);
 
-#if defined(ENABLE_SLOW_DCHECKS) || defined(V8_ENABLE_DEBUG_CODE)
+#if V8_ENABLE_WRITE_BARRIER_VERIFICATION
   template <typename T>
   static inline bool IsRequired(Tagged<HeapObject> host, T value);
 #endif
@@ -122,6 +122,10 @@ class V8_EXPORT_PRIVATE WriteBarrier final {
   static constexpr bool kUninterestingPagesCanBeSkipped = true;
 
  private:
+#if V8_ENABLE_WRITE_BARRIER_VERIFICATION
+  static bool IsMostRecentYoungAllocation(Tagged<HeapObject> object);
+#endif
+
   static bool PageFlagsAreConsistent(Tagged<HeapObject> object);
 
   static inline bool IsImmortalImmovableHeapObject(Tagged<HeapObject> object);

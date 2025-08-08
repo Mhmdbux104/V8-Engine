@@ -390,13 +390,10 @@ void WriteBarrier::GenerationalBarrierForCppHeapPointer(
       host, value);
 }
 
-#if defined(ENABLE_SLOW_DCHECKS) || defined(V8_ENABLE_DEBUG_CODE)
+#if V8_ENABLE_WRITE_BARRIER_VERIFICATION
 // static
 template <typename T>
 bool WriteBarrier::IsRequired(Tagged<HeapObject> host, T value) {
-  if (HeapLayout::InYoungGeneration(host)) {
-    return false;
-  }
   if (IsSmi(value)) {
     return false;
   }
@@ -407,7 +404,11 @@ bool WriteBarrier::IsRequired(Tagged<HeapObject> host, T value) {
   if (ReadOnlyHeap::Contains(target)) {
     return false;
   }
-  return !IsImmortalImmovableHeapObject(target);
+  if (!IsImmortalImmovableHeapObject(target)) {
+    return false;
+  }
+
+  return IsMostRecentYoungAllocation(host);
 }
 #endif
 
