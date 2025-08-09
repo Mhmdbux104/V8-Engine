@@ -62,6 +62,30 @@
       },
       "revId": "fbd3de50af96512b842c9bf5f45efc97c3c74a6f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "228885f9_44efb7a3",
+        "filename": "test/mjsunit/harmony/regress/regress-436181695.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-08-09T00:24:33Z",
+      "side": 1,
+      "message": "I updated the test to make sure Symbol.asyncDispose is called once, please check the new test.",
+      "parentUuid": "6d948bf3_9a2a5a26",
+      "range": {
+        "startLine": 24,
+        "startChar": 14,
+        "endLine": 24,
+        "endChar": 28
+      },
+      "revId": "fbd3de50af96512b842c9bf5f45efc97c3c74a6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
