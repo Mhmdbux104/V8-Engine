@@ -315,6 +315,8 @@ class V8_EXPORT Context : public Data {
    * special meaning for Chrome's debugger.
    */
   void SetAlignedPointerInEmbedderData(int index, void* value);
+  void SetAlignedPointerInEmbedderData(int index, void* value,
+                                       EmbedderDataTypeTag slot);
 
   /**
    * Control whether code generation from strings is allowed. Calling
@@ -481,6 +483,7 @@ void* Context::GetAlignedPointerFromEmbedderData(Isolate* isolate, int index) {
 
 void* Context::GetAlignedPointerFromEmbedderData(int index) {
 #if !defined(V8_ENABLE_CHECKS)
+  printf("")
   using A = internal::Address;
   using I = internal::Internals;
   A ctx = internal::ValueHelper::ValueAsAddress(this);
