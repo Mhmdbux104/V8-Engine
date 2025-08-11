@@ -213,7 +213,8 @@ class BindingsBenchmarkBase : public v8::benchmarking::BenchmarkWithIsolate {
 
     auto* per_context_data = new PerContextData{allocation_handle(), {}};
 
-    context->SetAlignedPointerInEmbedderData(0, per_context_data);
+    context->SetAlignedPointerInEmbedderData(
+        0, per_context_data, v8::EmbedderDataTypeTag::kFirstTag);
 
     auto* global_wrappable =
         ConcreteBindings::CreateGlobalWrappable(per_context_data);
@@ -291,7 +292,9 @@ class UnmanagedBindings : public BindingsBenchmarkBase<UnmanagedBindings> {
     int indices[] = {v8::benchmarking::kTypeOffset,
                      v8::benchmarking::kInstanceOffset};
     void* values[] = {info, wrappable};
+    START_ALLOW_USE_DEPRECATED()
     v8_wrapper->SetAlignedPointerInInternalFields(2, indices, values);
+    END_ALLOW_USE_DEPRECATED()
     // Set C++ to V8 reference.
     wrappable->SetWrapper(isolate, v8_wrapper);
   }
