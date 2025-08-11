@@ -764,7 +764,9 @@ namespace internal {
   T(SuppressedErrorDuringDisposal, "An error was suppressed during disposal")  \
   T(ExpectAnObjectWithUsing,                                                   \
     "An object is expected with `using` "                                      \
-    "declarations")
+    "declarations")                                                            \
+  T(InvalidPrototypeKeyAssignment,                                             \
+    "Prototype Object Property Assignment is not Valid%")
 
 enum class MessageTemplate {
 #define TEMPLATE(NAME, STRING) k##NAME,
