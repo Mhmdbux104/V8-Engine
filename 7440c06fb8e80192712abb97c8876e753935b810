@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "0389d7a8_4f38f6e0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2025-08-11T15:21:48Z",
+      "side": 1,
+      "message": "The commit message after this line looks wrong.",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 0
+      },
+      "revId": "7440c06fb8e80192712abb97c8876e753935b810",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "a6c29004_05317a6b",
@@ -14,6 +37,23 @@
       "writtenOn": "2025-08-11T13:49:22Z",
       "side": 1,
       "message": "ptal",
+      "revId": "7440c06fb8e80192712abb97c8876e753935b810",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1afbc20_5140dec8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2025-08-11T15:21:48Z",
+      "side": 1,
+      "message": "LGTM\nThanks, nice catch!",
       "revId": "7440c06fb8e80192712abb97c8876e753935b810",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
