@@ -1443,6 +1443,9 @@ TF_BUILTIN(RegExpPrototypeCompile, RegExpBuiltinsAssembler) {
   auto maybe_flags = Parameter<Object>(Descriptor::kFlags);
   auto context = Parameter<Context>(Descriptor::kContext);
 
+  CallRuntime(Runtime::kIncrementUseCounter, context,
+              SmiConstant(v8::Isolate::UseCounterFeature::kRegExpCompile));
+
   ThrowIfNotInstanceType(context, maybe_receiver, JS_REG_EXP_TYPE,
                          "RegExp.prototype.compile");
   const TNode<JSRegExp> receiver = CAST(maybe_receiver);
