@@ -4258,7 +4258,7 @@ void Heap::NotifyObjectSizeChange(Tagged<HeapObject> object, int old_size,
   DCHECK(!IsLargeObject(object));
   if (new_size == old_size) return;
 
-  const bool is_main_thread = LocalHeap::Current() == nullptr;
+  const bool is_main_thread = LocalHeap::Current()->is_main_thread();
 
   DCHECK_IMPLIES(!is_main_thread,
                  clear_recorded_slots == ClearRecordedSlots::kNo);
@@ -6716,7 +6716,7 @@ int Heap::InsertIntoRememberedSetFromCode(MutablePageMetadata* chunk,
                                           size_t slot_offset) {
   // This is called during runtime by a builtin, therefore it is run in the main
   // thread.
-  DCHECK_NULL(LocalHeap::Current());
+  DCHECK(LocalHeap::Current()->is_main_thread());
   RememberedSet<OLD_TO_NEW>::Insert<AccessMode::NON_ATOMIC>(chunk, slot_offset);
   return 0;
 }
