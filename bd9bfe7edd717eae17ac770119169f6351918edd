@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "35011e50_4c5b49c4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-08-11T14:10:14Z",
+      "side": 1,
+      "message": "Sure, thanks!",
+      "parentUuid": "fd4491ee_8b11298a",
+      "revId": "bd9bfe7edd717eae17ac770119169f6351918edd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "170e7330_bb68f75a",
         "filename": "test/mjsunit/wasm/imported-strings-invalid.js",
         "patchSetId": 5
@@ -31,6 +49,30 @@
       "writtenOn": "2025-08-11T12:53:04Z",
       "side": 1,
       "message": "We are still accepting both nullable and non-nullable types here, but that\u0027s a spec violation, and we\u0027re planning to become as strict as required when partners give the go-ahead: crrev.com/c/6317951",
+      "range": {
+        "startLine": 34,
+        "startChar": 15,
+        "endLine": 34,
+        "endChar": 46
+      },
+      "revId": "bd9bfe7edd717eae17ac770119169f6351918edd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f253707_bb665de7",
+        "filename": "test/mjsunit/wasm/imported-strings-invalid.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-08-11T14:10:14Z",
+      "side": 1,
+      "message": "ACK",
+      "parentUuid": "170e7330_bb68f75a",
       "range": {
         "startLine": 34,
         "startChar": 15,
