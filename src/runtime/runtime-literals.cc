@@ -11,6 +11,10 @@
 #include "src/objects/heap-number-inl.h"
 #include "src/objects/js-regexp-inl.h"
 #include "src/objects/literal-objects-inl.h"
+#include "src/objects/lookup.h"
+#include "src/objects/property-descriptor-object.h"
+#include "src/objects/property-descriptor.h"
+#include "src/objects/property-details.h"
 #include "src/runtime/runtime.h"
 
 namespace v8 {
@@ -577,6 +581,175 @@ RUNTIME_FUNCTION(Runtime_CreateObjectLiteral) {
   RETURN_RESULT_OR_FAILURE(
       isolate, CreateLiteral<ObjectLiteralHelper>(
                    isolate, maybe_vector, literals_index, description, flags));
+}
+
+static MaybeDirectHandle<Object> SetPrototypePropertiesSlow(
+    Isolate* isolate, DirectHandle<Context> context,
+    DirectHandle<JSObject> acc_obj,
+    Handle<ObjectBoilerplateDescription> object_boilerplate_description) {
+  if (IsJSReceiver(*acc_obj)) {
+    int length = object_boilerplate_description->boilerplate_properties_count();
+    for (int index = 0; index < length; index++) {
+      MaybeDirectHandle<Object> maybe_proto = Runtime::GetObjectProperty(
+          isolate, acc_obj, isolate->factory()->prototype_string(), acc_obj);
+
+      if (maybe_proto.is_null()) {
+        THROW_NEW_ERROR(
+            isolate,
+            NewTypeError(MessageTemplate::kInvalidPrototypeKeyAssignment));
+      }
+
+      DirectHandle<Object> proto;
+      if (!maybe_proto.ToHandle(&proto)) {
+        THROW_NEW_ERROR(
+            isolate,
+            NewTypeError(MessageTemplate::kInvalidPrototypeKeyAssignment));
+      }
+      DirectHandle<Object> key(object_boilerplate_description->name(index),
+                               isolate);
+      Handle<Object> value(object_boilerplate_description->value(index),
+                           isolate);
+
+      if (IsHeapObject(*value)) {
+        if (IsArrayBoilerplateDescription(Cast<HeapObject>(*value), isolate)) {
+          auto array_boilerplate = Cast<ArrayBoilerplateDescription>(value);
+          value = CreateArrayLiteral(isolate, array_boilerplate,
+                                     AllocationType::kMap);
+
+        } else if (IsObjectBoilerplateDescription(Cast<HeapObject>(*value),
+                                                  isolate)) {
+          auto object_boilerplate = Cast<ObjectBoilerplateDescription>(value);
+          value = CreateObjectLiteral(isolate, object_boilerplate,
+                                      object_boilerplate->flags(),
+                                      AllocationType::kMap);
+        } else if (IsSharedFunctionInfo(Cast<HeapObject>(*value), isolate)) {
+          auto shared = Cast<SharedFunctionInfo>(value);
+          value = Factory::JSFunctionBuilder{isolate, shared, context}
+                      .set_allocation_type(AllocationType::kYoung)
+                      .Build();
+        }
+      }
+
+      MaybeDirectHandle<Object> maybe_obj = Runtime::SetObjectProperty(
+          isolate, Cast<JSAny>(proto), key, value, StoreOrigin::kNamed);
+
+      if (maybe_obj.is_null()) {
+        THROW_NEW_ERROR(
+            isolate,
+            NewTypeError(MessageTemplate::kInvalidPrototypeKeyAssignment));
+      }
+    }
+  }
+  return acc_obj;
+}
+
+RUNTIME_FUNCTION(Runtime_SetPrototypeProperties) {
+  HandleScope scope(isolate);
+  DCHECK_EQ(2, args.length());
+  DirectHandle<Context> context(isolate->context(), isolate);
+  DirectHandle<JSObject> acc_obj = args.at<JSObject>(0);  // acc JS Object
+  Handle<ObjectBoilerplateDescription> object_boilerplate_description =
+      args.at<ObjectBoilerplateDescription>(1);
+
+  // Proxy and any non-function not welcome
+  if (!IsJSFunction(*acc_obj)) {
+    RETURN_RESULT_OR_FAILURE(
+        isolate, SetPrototypePropertiesSlow(isolate, context, acc_obj,
+                                            object_boilerplate_description));
+  }
+
+  DirectHandle<JSFunction> acc_fun = Cast<JSFunction>(acc_obj);
+  if (!acc_fun->has_prototype_slot()) {
+    RETURN_RESULT_OR_FAILURE(
+        isolate, SetPrototypePropertiesSlow(isolate, context, acc_obj,
+                                            object_boilerplate_description));
+  }
+
+  // There is a property "prototype" on the JSFunction prototype chain in the
+  // accumulator and it is NOT an accessor, but a raw object
+  {
+    PropertyDescriptor desc;
+    DirectHandle<Object> proto_key = isolate->factory()->prototype_string();
+    PropertyKey lookup_key(isolate, proto_key);
+    LookupIterator it(isolate, acc_fun, lookup_key,
+                      LookupIterator::PROTOTYPE_CHAIN);
+
+    if (it.state() == LookupIterator::NOT_FOUND ||
+        it.state() == LookupIterator::ACCESSOR) {
+      RETURN_RESULT_OR_FAILURE(
+          isolate, SetPrototypePropertiesSlow(isolate, context, acc_obj,
+                                              object_boilerplate_description));
+    }
+  }
+
+  DirectHandle<Object> prototype =
+      JSFunction::GetFunctionPrototype(isolate, acc_fun);
+
+  // Make sure None of the keys we are writing to are setters/getters
+  int length = object_boilerplate_description->boilerplate_properties_count();
+  for (int index = 0; index < length; index++) {
+    PropertyDescriptor desc;
+    DirectHandle<Object> key(object_boilerplate_description->name(index),
+                             isolate);
+    PropertyKey lookup_key(isolate, key);
+    LookupIterator it(isolate, Cast<JSObject>(prototype), lookup_key,
+                      LookupIterator::PROTOTYPE_CHAIN);
+    Maybe<bool> property_found =
+        JSAccessorPropertyDescriptor::GetOwnPropertyDescriptor(&it, &desc);
+
+    if (property_found.IsJust() && property_found.FromJust() &&
+        PropertyDescriptor::IsAccessorDescriptor(&desc)) {
+      RETURN_RESULT_OR_FAILURE(
+          isolate, SetPrototypePropertiesSlow(isolate, context, acc_obj,
+                                              object_boilerplate_description));
+    }
+  }
+
+  // It should now be safe to perform a fast merge
+  for (int index = 0; index < length; index++) {
+    DirectHandle<Object> key(object_boilerplate_description->name(index),
+                             isolate);
+    Handle<Object> value(object_boilerplate_description->value(index), isolate);
+
+    if (Tagged<HeapObject> heap_object;
+        TryCast<HeapObject>(*value, &heap_object)) {
+      if (IsArrayBoilerplateDescription(heap_object, isolate)) {
+        auto array_boilerplate = Cast<ArrayBoilerplateDescription>(value);
+        value = CreateArrayLiteral(isolate, array_boilerplate,
+                                   AllocationType::kMap);
+
+      } else if (IsObjectBoilerplateDescription(heap_object, isolate)) {
+        auto object_boilerplate = Cast<ObjectBoilerplateDescription>(value);
+        value = CreateObjectLiteral(isolate, object_boilerplate,
+                                    object_boilerplate->flags(),
+                                    AllocationType::kMap);
+      } else if (IsSharedFunctionInfo(heap_object, isolate)) {
+        auto shared = Cast<SharedFunctionInfo>(value);
+        value = Factory::JSFunctionBuilder{isolate, shared, context}
+                    .set_allocation_type(AllocationType::kYoung)
+                    .Build();
+      }
+    }
+
+    uint32_t element_index = 0;
+    if (Object::ToArrayIndex(*key, &element_index)) {
+      // Array index (uint32).
+      if (IsUninitialized(*value, isolate)) {
+        value = handle(Smi::zero(), isolate);
+      }
+      JSObject::SetOwnElementIgnoreAttributes(Cast<JSObject>(prototype),
+                                              element_index, value, NONE)
+          .Check();
+    } else {
+      DirectHandle<String> name = Cast<String>(key);
+      DCHECK(!name->AsArrayIndex(&element_index));
+      JSObject::SetOwnPropertyIgnoreAttributes(Cast<JSObject>(prototype), name,
+                                               value, NONE)
+          .Check();
+    }
+  }
+
+  return *acc_obj;
 }
 
 RUNTIME_FUNCTION(Runtime_CreateArrayLiteral) {
