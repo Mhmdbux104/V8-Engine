@@ -16,6 +16,24 @@
       "message": "See failures on Android: https://ci.chromium.org/ui/p/v8/builders/ci/V8%20Android%20Arm64%20-%20P7/3767",
       "revId": "4619ff6bffd1e92053afedd150b93eb35635cf99",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ea38bd4_2eb96b15",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1526357
+      },
+      "writtenOn": "2025-08-11T13:59:16Z",
+      "side": 1,
+      "message": "Ah, it\u0027s one of the existing dateStyle Android failures\n\nhttps://chromium-review.googlesource.com/c/v8/v8/+/6836189",
+      "parentUuid": "bfc1066f_b46de0ac",
+      "revId": "4619ff6bffd1e92053afedd150b93eb35635cf99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
