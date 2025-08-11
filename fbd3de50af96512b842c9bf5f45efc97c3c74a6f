@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b5afba73_4bc27d8c",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2443,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-08-11T08:15:15Z",
+      "side": 1,
+      "message": "I see, so the inner binding has to be a `const` while the outer binding is still `using`?\n\nIt occurs to be that this entire desugaring is unnecessary for `const`, since the spec only requires having per-iteration copies of `let` (which makes sense, `const` is anyway immutable). So, LGTM as-is, but maybe we want to clean that up too.",
+      "parentUuid": "0d66b1ef_a9d140ef",
+      "range": {
+        "startLine": 2443,
+        "startChar": 16,
+        "endLine": 2443,
+        "endChar": 36
+      },
+      "revId": "fbd3de50af96512b842c9bf5f45efc97c3c74a6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6d948bf3_9a2a5a26",
         "filename": "test/mjsunit/harmony/regress/regress-436181695.js",
         "patchSetId": 1

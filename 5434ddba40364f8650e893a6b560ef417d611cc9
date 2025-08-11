@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a3ef9a3_b7e8efb3",
+        "filename": "test/mjsunit/harmony/regress/regress-436181695.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-08-11T08:15:15Z",
+      "side": 1,
+      "message": "maybe to make it more obvious what this test is doing, push \"asyncDispose\" here instead of \"44\", and \"afterForLoop\" instead of \"45\" below.",
+      "range": {
+        "startLine": 18,
+        "startChar": 18,
+        "endLine": 18,
+        "endChar": 20
+      },
+      "revId": "5434ddba40364f8650e893a6b560ef417d611cc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0022248_7ba6cecb",
+        "filename": "test/mjsunit/harmony/regress/regress-436181695.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-08-11T08:15:15Z",
+      "side": 1,
+      "message": "worth adding a comment that there is a tick expected after this dispose, since we want to allow it to be async.",
+      "range": {
+        "startLine": 19,
+        "startChar": 9,
+        "endLine": 19,
+        "endChar": 10
+      },
+      "revId": "5434ddba40364f8650e893a6b560ef417d611cc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dbf53549_76a804e2",
+        "filename": "test/mjsunit/harmony/regress/regress-436181695.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-08-11T08:15:15Z",
+      "side": 1,
+      "message": "worth adding a comment that these pushes are expected to be synchronous, it took me a few reads of the test to understand the ordering.",
+      "range": {
+        "startLine": 22,
+        "startChar": 4,
+        "endLine": 22,
+        "endChar": 20
+      },
+      "revId": "5434ddba40364f8650e893a6b560ef417d611cc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9fb1a6c_5865128f",
+        "filename": "test/mjsunit/harmony/regress/regress-436181695.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-08-11T08:15:15Z",
+      "side": 1,
+      "message": "You can use assertArrayEquals here instead of string compares",
+      "range": {
+        "startLine": 29,
+        "startChar": 34,
+        "endLine": 29,
+        "endChar": 45
+      },
+      "revId": "5434ddba40364f8650e893a6b560ef417d611cc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
