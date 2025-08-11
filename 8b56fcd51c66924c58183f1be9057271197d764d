@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "892ac051_6e511154",
+        "filename": "src/runtime/runtime-test-wasm.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 603,
+      "author": {
+        "id": 4208972
+      },
+      "writtenOn": "2025-08-11T10:54:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0c3ea699_c5b67997",
+      "revId": "8b56fcd51c66924c58183f1be9057271197d764d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "72be47e1_8b21d86a",
@@ -31,6 +49,30 @@
       "writtenOn": "2025-08-08T19:12:21Z",
       "side": 1,
       "message": "We have `const char* tier \u003d ExecutionTierToString(frame-\u003ewasm_code()-\u003etier());`",
+      "range": {
+        "startLine": 625,
+        "startChar": 2,
+        "endLine": 627,
+        "endChar": 66
+      },
+      "revId": "8b56fcd51c66924c58183f1be9057271197d764d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d79f51a_dbd9fdfb",
+        "filename": "src/runtime/runtime-test-wasm.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 627,
+      "author": {
+        "id": 4208972
+      },
+      "writtenOn": "2025-08-11T10:54:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "72be47e1_8b21d86a",
       "range": {
         "startLine": 625,
         "startChar": 2,
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ffaeb66_5d790549",
+        "filename": "src/runtime/runtime-test-wasm.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 631,
+      "author": {
+        "id": 4208972
+      },
+      "writtenOn": "2025-08-11T10:54:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a248160e_d4478851",
+      "range": {
+        "startLine": 629,
+        "startChar": 2,
+        "endLine": 631,
+        "endChar": 80
+      },
+      "revId": "8b56fcd51c66924c58183f1be9057271197d764d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f6fb88ce_dff689c9",
@@ -87,6 +153,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "136e2412_2f679aab",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3840,
+      "author": {
+        "id": 4208972
+      },
+      "writtenOn": "2025-08-11T10:54:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f6fb88ce_dff689c9",
+      "range": {
+        "startLine": 3838,
+        "startChar": 0,
+        "endLine": 3840,
+        "endChar": 44
+      },
+      "revId": "8b56fcd51c66924c58183f1be9057271197d764d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d1e1d0c4_f0db8fba",
@@ -100,6 +190,30 @@
       "writtenOn": "2025-08-08T19:12:21Z",
       "side": 1,
       "message": "This and the assertion above should not be needed as mentioned above.",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 15
+      },
+      "revId": "8b56fcd51c66924c58183f1be9057271197d764d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7319e0ec_fef65cd6",
+        "filename": "src/wasm/memory-tracing.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 4208972
+      },
+      "writtenOn": "2025-08-11T10:54:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d1e1d0c4_f0db8fba",
       "range": {
         "startLine": 40,
         "startChar": 0,
