@@ -4648,7 +4648,8 @@ TEST(FastApiCPUProfiler) {
   v8::Local<v8::Object> object =
       object_template->NewInstance(env.local()).ToLocalChecked();
   object->SetAlignedPointerInInternalField(kV8WrapperObjectIndex,
-                                           reinterpret_cast<void*>(&receiver));
+                                           reinterpret_cast<void*>(&receiver),
+                                           v8::EmbedderDataTypeTag::kFirstTag);
 
   int num_runs_arg = 100;
   env->Global()->Set(env.local(), v8_str("receiver"), object).Check();

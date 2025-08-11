@@ -130,12 +130,9 @@ using ::v8::Undefined;
 using ::v8::V8;
 using ::v8::Value;
 
-
-#define THREADED_PROFILED_TEST(Name)                                 \
-  static void Test##Name();                                          \
-  TEST(Name##WithProfiler) {                                         \
-    RunWithProfiler(&Test##Name);                                    \
-  }                                                                  \
+#define THREADED_PROFILED_TEST(Name)                         \
+  static void Test##Name();                                  \
+  TEST(Name##WithProfiler) { RunWithProfiler(&Test##Name); } \
   THREADED_TEST(Name)
 
 void RunWithProfiler(void (*test)()) {
@@ -148,7 +145,6 @@ void RunWithProfiler(void (*test)()) {
   reinterpret_cast<i::CpuProfiler*>(cpu_profiler)->DeleteAllProfiles();
   cpu_profiler->Dispose();
 }
-
 
 static int signature_callback_count;
 static v8::Global<Value> signature_expected_receiver_global;
@@ -203,7 +199,6 @@ THREADED_TEST(Handles) {
 
   local_env->Exit();
 }
-
 
 THREADED_TEST(IsolateOfContext) {
   v8::Isolate* isolate = CcTest::isolate();
@@ -308,8 +303,8 @@ THREADED_TEST(ReceiverSignature) {
   v8::Local<v8::ObjectTemplate> fun_proto = fun->PrototypeTemplate();
   fun_proto->Set(isolate, "prop_sig", callback_sig);
   fun_proto->Set(isolate, "prop", callback);
-  fun_proto->SetAccessorProperty(
-      v8_str("accessor_sig"), callback_sig, callback_sig);
+  fun_proto->SetAccessorProperty(v8_str("accessor_sig"), callback_sig,
+                                 callback_sig);
   fun_proto->SetAccessorProperty(v8_str("accessor"), callback, callback);
   // Instantiate templates.
   Local<Value> fun_instance =
@@ -451,7 +446,6 @@ THREADED_TEST(HulIgennem) {
   i::DeleteArray(value);
 }
 
-
 THREADED_TEST(Access) {
   LocalContext env;
   v8::Isolate* isolate = env.isolate();
@@ -548,7 +542,6 @@ THREADED_TEST(AccessElement) {
             .FromJust());
 }
 
-
 THREADED_TEST(Script) {
   LocalContext env;
   v8::HandleScope scope(env.isolate());
@@ -557,8 +550,7 @@ THREADED_TEST(Script) {
   CHECK_EQ(6, v8_run_int32value(script));
 }
 
-
-class TestResource: public String::ExternalStringResource {
+class TestResource : public String::ExternalStringResource {
  public:
   explicit TestResource(uint16_t* data, int* counter = nullptr,
                         bool owning_data = true)
@@ -581,7 +573,6 @@ class TestResource: public String::ExternalStringResource {
   int* counter_;
   bool owning_data_;
 };
-
 
 class TestOneByteResource : public String::ExternalOneByteStringResource {
  public:
@@ -782,7 +773,6 @@ TEST(MakingExternalStringConditions) {
   CHECK(!local_string->CanMakeExternal(String::Encoding::ONE_BYTE_ENCODING));
 }
 
-
 TEST(MakingExternalOneByteStringConditions) {
   LocalContext env;
   v8::HandleScope scope(env.isolate());
@@ -817,20 +807,20 @@ TEST(MakingExternalOneByteStringConditions) {
   CHECK(!local_string->CanMakeExternal(String::Encoding::TWO_BYTE_ENCODING));
 }
 
-
 TEST(MakingExternalUnalignedOneByteString) {
   i::v8_flags.stress_concurrent_allocation = false;  // For SimulateFullSpace.
   LocalContext env;
   v8::HandleScope scope(env.isolate());
 
-  CompileRun("function cons(a, b) { return a + b; }"
-             "function slice(a) { return a.substring(1); }");
+  CompileRun(
+      "function cons(a, b) { return a + b; }"
+      "function slice(a) { return a.substring(1); }");
   // Create a cons string that will land in old pointer space.
-  Local<String> cons = Local<String>::Cast(CompileRun(
-      "cons('abcdefghijklm', 'nopqrstuvwxyz');"));
+  Local<String> cons = Local<String>::Cast(
+      CompileRun("cons('abcdefghijklm', 'nopqrstuvwxyz');"));
   // Create a sliced string that will land in old pointer space.
-  Local<String> slice = Local<String>::Cast(CompileRun(
-      "slice('abcdefghijklmnopqrstuvwxyz');"));
+  Local<String> slice =
+      Local<String>::Cast(CompileRun("slice('abcdefghijklmnopqrstuvwxyz');"));
 
   // Trigger GCs so that the newly allocated string moves to old gen.
   i::heap::EmptyNewSpaceUsingGC(CcTest::heap());
@@ -869,7 +859,6 @@ THREADED_TEST(UsingExternalString) {
   i::heap::InvokeMajorGC(CcTest::heap());
 }
 
-
 THREADED_TEST(UsingExternalOneByteString) {
   i::Factory* factory = CcTest::i_isolate()->factory();
   {
@@ -890,7 +879,6 @@ THREADED_TEST(UsingExternalOneByteString) {
   i::heap::InvokeMajorGC(CcTest::heap());
 }
 
-
 class RandomLengthResource : public v8::String::ExternalStringResource {
  public:
   explicit RandomLengthResource(int length) : length_(length) {}
@@ -901,7 +889,6 @@ class RandomLengthResource : public v8::String::ExternalStringResource {
   uint16_t string_[10];
   int length_;
 };
-
 
 class RandomLengthOneByteResource
     : public v8::String::ExternalOneByteStringResource {
@@ -914,7 +901,6 @@ class RandomLengthOneByteResource
   char string_[10];
   int length_;
 };
-
 
 THREADED_TEST(NewExternalForVeryLongString) {
   auto isolate = CcTest::isolate();
@@ -1005,7 +991,6 @@ TEST(ScavengeExternalOneByteString) {
   CHECK_EQ(1, dispose_count);
 }
 
-
 class TestOneByteResourceWithDisposeControl : public TestOneByteResource {
  public:
   // Only used by non-threaded tests, so it can use static fields.
@@ -1019,14 +1004,13 @@ class TestOneByteResourceWithDisposeControl : public TestOneByteResource {
     ++dispose_calls;
     if (dispose_) delete this;
   }
+
  private:
   bool dispose_;
 };
 
-
 int TestOneByteResourceWithDisposeControl::dispose_count = 0;
 int TestOneByteResourceWithDisposeControl::dispose_calls = 0;
-
 
 TEST(ExternalStringWithDisposeHandling) {
   const char* c_source = "1 + 2 * 3";
@@ -1087,7 +1071,6 @@ TEST(ExternalStringWithDisposeHandling) {
   CHECK_EQ(1, TestOneByteResourceWithDisposeControl::dispose_count);
 }
 
-
 THREADED_TEST(StringConcat) {
   {
     LocalContext env;
@@ -1142,7 +1125,6 @@ THREADED_TEST(StringConcat) {
   i::heap::InvokeMajorGC(CcTest::heap());
 }
 
-
 THREADED_TEST(GlobalProperties) {
   LocalContext env;
   v8::HandleScope scope(env.isolate());
@@ -1151,7 +1133,6 @@ THREADED_TEST(GlobalProperties) {
   Local<Value> pi = global->Get(env.local(), v8_str("pi")).ToLocalChecked();
   CHECK_EQ(3.1415926, pi->NumberValue(env.local()).FromJust());
 }
-
 
 static void handle_callback_impl(const v8::FunctionCallbackInfo<Value>& info,
                                  i::Address callback) {
@@ -1163,18 +1144,15 @@ static void handle_callback_impl(const v8::FunctionCallbackInfo<Value>& info,
   info.GetReturnValue().Set(v8_num(102));
 }
 
-
 static void handle_callback(const v8::FunctionCallbackInfo<Value>& info) {
   return handle_callback_impl(info, FUNCTION_ADDR(handle_callback));
 }
-
 
 static void handle_callback_2(const v8::FunctionCallbackInfo<Value>& info) {
   return handle_callback_impl(info, FUNCTION_ADDR(handle_callback_2));
 }
 
-static void construct_callback(
-    const v8::FunctionCallbackInfo<Value>& info) {
+static void construct_callback(const v8::FunctionCallbackInfo<Value>& info) {
   CHECK(i::ValidateCallbackInfo(info));
   ApiTestFuzzer::Fuzz();
   CheckReturnValue(info, FUNCTION_ADDR(construct_callback));
@@ -1199,7 +1177,7 @@ static void Return239Callback(Local<Name> name,
   info.GetReturnValue().Set(v8_num(239));
 }
 
-template<typename Handler>
+template <typename Handler>
 static void TestFunctionTemplateInitializer(Handler handler,
                                             Handler handler_2) {
   // Test constructor calls.
@@ -1235,7 +1213,7 @@ static void TestFunctionTemplateInitializer(Handler handler,
   }
 }
 
-template<typename Constructor, typename Accessor>
+template <typename Constructor, typename Accessor>
 static void TestFunctionTemplateAccessor(Constructor constructor,
                                          Accessor accessor) {
   LocalContext env;
@@ -1264,7 +1242,6 @@ static void TestFunctionTemplateAccessor(Constructor constructor,
     CHECK_EQ(239, v8_run_int32value(script));
   }
 }
-
 
 THREADED_PROFILED_TEST(FunctionTemplate) {
   TestFunctionTemplateInitializer(handle_callback, handle_callback_2);
@@ -1306,8 +1283,7 @@ static void SimpleCallback(const v8::FunctionCallbackInfo<v8::Value>& info) {
   info.GetReturnValue().Set(v8_num(51423 + info.Length()));
 }
 
-
-template<typename Callback>
+template <typename Callback>
 static void TestSimpleCallback(Callback callback) {
   LocalContext env;
   v8::Isolate* isolate = env.isolate();
@@ -1334,13 +1310,9 @@ static void TestSimpleCallback(Callback callback) {
   }
 }
 
+THREADED_PROFILED_TEST(SimpleCallback) { TestSimpleCallback(SimpleCallback); }
 
-THREADED_PROFILED_TEST(SimpleCallback) {
-  TestSimpleCallback(SimpleCallback);
-}
-
-
-template<typename T>
+template <typename T>
 void FastReturnValueCallback(const v8::FunctionCallbackInfo<v8::Value>& info);
 
 // constant return values
@@ -1363,35 +1335,35 @@ static i::Address address_of(v8::FunctionCallback callback) {
   return FUNCTION_ADDR(callback);
 }
 
-template<>
+template <>
 void FastReturnValueCallback<int32_t>(
     const v8::FunctionCallbackInfo<v8::Value>& info) {
   CheckReturnValue(info, address_of(FastReturnValueCallback<int32_t>));
   info.GetReturnValue().Set(fast_return_value_int32);
 }
 
-template<>
+template <>
 void FastReturnValueCallback<uint32_t>(
     const v8::FunctionCallbackInfo<v8::Value>& info) {
   CheckReturnValue(info, address_of(FastReturnValueCallback<uint32_t>));
   info.GetReturnValue().Set(fast_return_value_uint32);
 }
 
-template<>
+template <>
 void FastReturnValueCallback<double>(
     const v8::FunctionCallbackInfo<v8::Value>& info) {
   CheckReturnValue(info, address_of(FastReturnValueCallback<double>));
   info.GetReturnValue().Set(kFastReturnValueDouble);
 }
 
-template<>
+template <>
 void FastReturnValueCallback<bool>(
     const v8::FunctionCallbackInfo<v8::Value>& info) {
   CheckReturnValue(info, address_of(FastReturnValueCallback<bool>));
   info.GetReturnValue().Set(fast_return_value_bool);
 }
 
-template<>
+template <>
 void FastReturnValueCallback<void>(
     const v8::FunctionCallbackInfo<v8::Value>& info) {
   CheckReturnValue(info, address_of(FastReturnValueCallback<void>));
@@ -1418,7 +1390,7 @@ void FastReturnValueCallback<void>(
   }
 }
 
-template<>
+template <>
 void FastReturnValueCallback<Object>(
     const v8::FunctionCallbackInfo<v8::Value>& info) {
   v8::Local<v8::Object> object;
@@ -1447,17 +1419,13 @@ Local<Value> TestFastReturnValues() {
   return scope.Escape(CompileRun("callback_object.callback()"));
 }
 
-
 THREADED_PROFILED_TEST(FastReturnValues) {
   LocalContext env;
   v8::Isolate* isolate = env.isolate();
   v8::HandleScope scope(isolate);
   v8::Local<v8::Value> value;
   // check int32_t and uint32_t
-  int32_t int_values[] = {
-      0, 234, -723,
-      i::Smi::kMinValue, i::Smi::kMaxValue
-  };
+  int32_t int_values[] = {0, 234, -723, i::Smi::kMinValue, i::Smi::kMaxValue};
   for (size_t i = 0; i < arraysize(int_values); i++) {
     for (int modifier = -1; modifier <= 1; modifier++) {
       int int_value = v8::base::AddWithWraparound(int_values[i], modifier);
@@ -1488,11 +1456,8 @@ THREADED_PROFILED_TEST(FastReturnValues) {
     CHECK_EQ(fast_return_value_bool, value->BooleanValue(isolate));
   }
   // check oddballs
-  ReturnValueOddball oddballs[] = {
-      kNullReturnValue,
-      kUndefinedReturnValue,
-      kEmptyStringReturnValue
-  };
+  ReturnValueOddball oddballs[] = {kNullReturnValue, kUndefinedReturnValue,
+                                   kEmptyStringReturnValue};
   for (size_t i = 0; i < arraysize(oddballs); i++) {
     fast_return_value_void = oddballs[i];
     value = TestFastReturnValues<void>();
@@ -1517,7 +1482,6 @@ THREADED_PROFILED_TEST(FastReturnValues) {
   value = TestFastReturnValues<Object>();
   CHECK(value->IsUndefined());
 }
-
 
 THREADED_TEST(FunctionTemplateSetLength) {
   LocalContext env;
@@ -1552,7 +1516,6 @@ THREADED_TEST(FunctionTemplateSetLength) {
   }
 }
 
-
 static void* expected_ptr;
 static void callback(const v8::FunctionCallbackInfo<v8::Value>& args) {
   CHECK(i::ValidateCallbackInfo(args));
@@ -1560,7 +1523,6 @@ static void callback(const v8::FunctionCallbackInfo<v8::Value>& args) {
   CHECK_EQ(expected_ptr, ptr);
   args.GetReturnValue().Set(true);
 }
-
 
 static void TestExternalPointerWrapping() {
   LocalContext env;
@@ -1588,7 +1550,6 @@ static void TestExternalPointerWrapping() {
 
   delete ptr;
 }
-
 
 THREADED_TEST(ExternalWrap) {
   // Check heap allocated object.
@@ -1635,7 +1596,6 @@ THREADED_TEST(ExternalWrap) {
 #endif
 }
 
-
 THREADED_TEST(FindInstanceInPrototypeChain) {
   LocalContext env;
   v8::Isolate* isolate = env.isolate();
@@ -1668,20 +1628,21 @@ THREADED_TEST(FindInstanceInPrototypeChain) {
             .FromJust());
 
   // base_instance is only an instance of base.
-  CHECK(base_instance->Equals(env.local(),
-                              base_instance->FindInstanceInPrototypeChain(base))
+  CHECK(base_instance
+            ->Equals(env.local(),
+                     base_instance->FindInstanceInPrototypeChain(base))
             .FromJust());
   CHECK(base_instance->FindInstanceInPrototypeChain(derived).IsEmpty());
   CHECK(base_instance->FindInstanceInPrototypeChain(other).IsEmpty());
 
   // derived_instance is an instance of base and derived.
-  CHECK(derived_instance->Equals(env.local(),
-                                 derived_instance->FindInstanceInPrototypeChain(
-                                     base))
+  CHECK(derived_instance
+            ->Equals(env.local(),
+                     derived_instance->FindInstanceInPrototypeChain(base))
             .FromJust());
-  CHECK(derived_instance->Equals(env.local(),
-                                 derived_instance->FindInstanceInPrototypeChain(
-                                     derived))
+  CHECK(derived_instance
+            ->Equals(env.local(),
+                     derived_instance->FindInstanceInPrototypeChain(derived))
             .FromJust());
   CHECK(derived_instance->FindInstanceInPrototypeChain(other).IsEmpty());
 
@@ -1690,17 +1651,17 @@ THREADED_TEST(FindInstanceInPrototypeChain) {
   // Note, derived_instance is an instance of base and derived too,
   // but it comes after derived_instance2 in the prototype chain of
   // other_instance.
-  CHECK(derived_instance2->Equals(
-                             env.local(),
-                             other_instance->FindInstanceInPrototypeChain(base))
+  CHECK(derived_instance2
+            ->Equals(env.local(),
+                     other_instance->FindInstanceInPrototypeChain(base))
             .FromJust());
-  CHECK(derived_instance2->Equals(env.local(),
-                                  other_instance->FindInstanceInPrototypeChain(
-                                      derived))
+  CHECK(derived_instance2
+            ->Equals(env.local(),
+                     other_instance->FindInstanceInPrototypeChain(derived))
             .FromJust());
-  CHECK(other_instance->Equals(
-                          env.local(),
-                          other_instance->FindInstanceInPrototypeChain(other))
+  CHECK(other_instance
+            ->Equals(env.local(),
+                     other_instance->FindInstanceInPrototypeChain(other))
             .FromJust());
 }
 
@@ -1726,7 +1687,6 @@ THREADED_TEST(TinyInteger) {
   CHECK_EQ(static_cast<int64_t>(value), value_obj->Value());
 }
 
-
 THREADED_TEST(BigSmiInteger) {
   LocalContext env;
   v8::HandleScope scope(env.isolate());
@@ -1742,7 +1702,6 @@ THREADED_TEST(BigSmiInteger) {
     CHECK_EQ(static_cast<int64_t>(value), value_obj->Value());
   }
 }
-
 
 THREADED_TEST(BigInteger) {
   LocalContext env;
@@ -1763,7 +1722,6 @@ THREADED_TEST(BigInteger) {
   }
 }
 
-
 THREADED_TEST(TinyUnsignedInteger) {
   LocalContext env;
   v8::HandleScope scope(env.isolate());
@@ -1774,7 +1732,6 @@ THREADED_TEST(TinyUnsignedInteger) {
   Local<v8::Integer> value_obj = v8::Integer::NewFromUnsigned(isolate, value);
   CHECK_EQ(static_cast<int64_t>(value), value_obj->Value());
 }
-
 
 THREADED_TEST(BigUnsignedSmiInteger) {
   LocalContext env;
@@ -1789,7 +1746,6 @@ THREADED_TEST(BigUnsignedSmiInteger) {
   CHECK_EQ(static_cast<int64_t>(value), value_obj->Value());
 }
 
-
 THREADED_TEST(BigUnsignedInteger) {
   LocalContext env;
   v8::HandleScope scope(env.isolate());
@@ -1802,7 +1758,6 @@ THREADED_TEST(BigUnsignedInteger) {
   Local<v8::Integer> value_obj = v8::Integer::NewFromUnsigned(isolate, value);
   CHECK_EQ(static_cast<int64_t>(value), value_obj->Value());
 }
-
 
 THREADED_TEST(OutOfSignedRangeUnsignedInteger) {
   LocalContext env;
@@ -1817,7 +1772,6 @@ THREADED_TEST(OutOfSignedRangeUnsignedInteger) {
   CHECK_EQ(static_cast<int64_t>(value), value_obj->Value());
 }
 
-
 THREADED_TEST(IsNativeError) {
   LocalContext env;
   v8::HandleScope scope(env.isolate());
@@ -1829,7 +1783,6 @@ THREADED_TEST(IsNativeError) {
   v8::Local<Value> not_object = CompileRun("42");
   CHECK(!not_object->IsNativeError());
 }
-
 
 THREADED_TEST(IsGeneratorFunctionOrObject) {
   LocalContext env;
@@ -1890,7 +1843,6 @@ THREADED_TEST(ArgumentsObject) {
   CHECK(!object->IsArgumentsObject());
 }
 
-
 THREADED_TEST(IsMapOrSet) {
   LocalContext env;
   v8::HandleScope scope(env.isolate());
@@ -1926,7 +1878,6 @@ THREADED_TEST(IsMapOrSet) {
   CHECK(!object->IsWeakSet());
 }
 
-
 THREADED_TEST(StringObject) {
   LocalContext env;
   v8::HandleScope scope(env.isolate());
@@ -1952,7 +1903,6 @@ THREADED_TEST(StringObject) {
   ExpectObject("\"test\"", the_string);
 }
 
-
 TEST(StringObjectDelete) {
   LocalContext context;
   v8::HandleScope scope(context.isolate());
@@ -1962,7 +1912,6 @@ TEST(StringObjectDelete) {
   CHECK(!str_obj->Delete(context.local(), 2).FromJust());
   CHECK(!str_obj->Delete(context.local(), v8_num(2)).FromJust());
 }
-
 
 THREADED_TEST(NumberObject) {
   LocalContext env;
@@ -2039,7 +1988,6 @@ THREADED_TEST(BooleanObject) {
   CHECK(!as_boxed->ValueOf());
 }
 
-
 THREADED_TEST(PrimitiveAndWrappedBooleans) {
   LocalContext env;
   v8::Isolate* isolate = env.isolate();
@@ -2089,7 +2037,6 @@ THREADED_TEST(PrimitiveAndWrappedBooleans) {
   CHECK(!true_boolean_object->IsTrue());
   CHECK(!true_boolean_object->IsFalse());
 }
-
 
 THREADED_TEST(Number) {
   LocalContext env;
@@ -2165,7 +2112,6 @@ THREADED_TEST(ToNumber) {
   CHECK_EQ(0.0, f->NumberValue(env.local()).FromJust());
 }
 
-
 THREADED_TEST(Date) {
   LocalContext env;
   v8::HandleScope scope(env.isolate());
@@ -2182,7 +2128,6 @@ THREADED_TEST(Date) {
                    ->Int32Value(env.local())
                    .FromJust());
 }
-
 
 THREADED_TEST(Boolean) {
   LocalContext env;
@@ -2240,7 +2185,6 @@ THREADED_TEST(GlobalPrototype) {
   CHECK_EQ(200, v8_run_int32value(v8_compile("x")));
   CHECK_EQ(876, v8_run_int32value(v8_compile("m")));
 }
-
 
 THREADED_TEST(ObjectTemplate) {
   LocalContext env;
@@ -2693,9 +2637,8 @@ THREADED_TEST(DescriptorInheritance) {
   v8::Isolate* isolate = CcTest::isolate();
   v8::HandleScope scope(isolate);
   v8::Local<v8::FunctionTemplate> super = v8::FunctionTemplate::New(isolate);
-  super->PrototypeTemplate()->Set(isolate, "flabby",
-                                  v8::FunctionTemplate::New(isolate,
-                                                            GetFlabby));
+  super->PrototypeTemplate()->Set(
+      isolate, "flabby", v8::FunctionTemplate::New(isolate, GetFlabby));
   super->PrototypeTemplate()->Set(isolate, "PI", v8_num(3.14));
 
   super->InstanceTemplate()->SetNativeDataProperty(v8_str("knurd"), GetKnurd);
@@ -2741,10 +2684,11 @@ THREADED_TEST(DescriptorInheritance) {
       CompileRun("base1.prototype.knurd == undefined")->BooleanValue(isolate));
 
   CHECK(env->Global()
-            ->Set(env.local(), v8_str("obj"), base1->GetFunction(env.local())
-                                                  .ToLocalChecked()
-                                                  ->NewInstance(env.local())
-                                                  .ToLocalChecked())
+            ->Set(env.local(), v8_str("obj"),
+                  base1->GetFunction(env.local())
+                      .ToLocalChecked()
+                      ->NewInstance(env.local())
+                      .ToLocalChecked())
             .FromJust());
   CHECK_EQ(17.2,
            CompileRun("obj.flabby()")->NumberValue(env.local()).FromJust());
@@ -2754,10 +2698,11 @@ THREADED_TEST(DescriptorInheritance) {
   CHECK_EQ(20.1, CompileRun("obj.v1")->NumberValue(env.local()).FromJust());
 
   CHECK(env->Global()
-            ->Set(env.local(), v8_str("obj2"), base2->GetFunction(env.local())
-                                                   .ToLocalChecked()
-                                                   ->NewInstance(env.local())
-                                                   .ToLocalChecked())
+            ->Set(env.local(), v8_str("obj2"),
+                  base2->GetFunction(env.local())
+                      .ToLocalChecked()
+                      ->NewInstance(env.local())
+                      .ToLocalChecked())
             .FromJust());
   CHECK_EQ(17.2,
            CompileRun("obj2.flabby()")->NumberValue(env.local()).FromJust());
@@ -2861,7 +2806,6 @@ THREADED_TEST(DescriptorInheritance2) {
   }
 }
 
-
 // Helper functions for Interceptor/Accessor interaction tests
 
 void SimpleAccessorGetter(Local<String> name,
@@ -2921,7 +2865,6 @@ static void ThrowingSymbolAccessorGetter(
   info.GetReturnValue().Set(info.GetIsolate()->ThrowException(name));
 }
 
-
 THREADED_TEST(AccessorIsPreservedOnAttributeChange) {
   v8::Isolate* isolate = CcTest::isolate();
   i::Isolate* i_isolate = CcTest::i_isolate();
@@ -2942,7 +2885,6 @@ THREADED_TEST(AccessorIsPreservedOnAttributeChange) {
   CHECK_EQ(i::LookupIterator::ACCESSOR, it.state());
   CHECK(IsAccessorInfo(*it.GetAccessors()));
 }
-
 
 THREADED_TEST(UndefinedIsNotEnumerable) {
   LocalContext env;
@@ -2975,7 +2917,6 @@ static void CallScriptRecursivelyCall(
                                 .ToLocalChecked());
 }
 
-
 static void CallFunctionRecursivelyCall(
     const v8::FunctionCallbackInfo<v8::Value>& args) {
   CHECK(i::ValidateCallbackInfo(args));
@@ -3002,7 +2943,6 @@ static void CallFunctionRecursivelyCall(
                                 ->Call(context, args.This(), 0, nullptr)
                                 .ToLocalChecked());
 }
-
 
 THREADED_TEST(DeepCrossLanguageRecursion) {
   v8::Isolate* isolate = CcTest::isolate();
@@ -3070,7 +3010,6 @@ THREADED_TEST(CallbackExceptionRegression) {
       CompileRun("try { with (obj) { netto = 4; } } catch (e) { e; }");
   CHECK(v8_str("netto")->Equals(env.local(), netto).FromJust());
 }
-
 
 THREADED_TEST(FunctionPrototype) {
   v8::Isolate* isolate = CcTest::isolate();
@@ -3306,7 +3245,8 @@ THREADED_TEST(GlobalObjectHasRealIndexedProperty) {
 static void CheckAlignedPointerInInternalField(Local<v8::Object> obj,
                                                void* value) {
   CHECK(HAS_SMI_TAG(reinterpret_cast<i::Address>(value)));
-  obj->SetAlignedPointerInInternalField(0, value);
+  obj->SetAlignedPointerInInternalField(0, value,
+                                        v8::EmbedderDataTypeTag::kFirstTag);
   i::heap::InvokeMajorGC(CcTest::heap());
   CHECK_EQ(value, obj->GetAlignedPointerFromInternalField(0));
   CHECK_EQ(value,
@@ -3365,7 +3305,10 @@ THREADED_TEST(SetAlignedPointerInInternalFields) {
   int indices[] = {0, 1};
   void* values[] = {heap_allocated_1, heap_allocated_2};
 
-  obj->SetAlignedPointerInInternalFields(2, indices, values);
+  START_ALLOW_USE_DEPRECATED()
+  obj->SetAlignedPointerInInternalFields(2, indices, values,
+                                         v8::EmbedderDataTypeTag::kLastTag);
+  END_ALLOW_USE_DEPRECATED()
   i::heap::InvokeMajorGC(CcTest::heap());
   {
     v8::SealHandleScope no_handle_leak(isolate);
@@ -3380,7 +3323,10 @@ THREADED_TEST(SetAlignedPointerInInternalFields) {
 
   indices[0] = 1;
   indices[1] = 0;
+  START_ALLOW_USE_DEPRECATED()
   obj->SetAlignedPointerInInternalFields(2, indices, values);
+  END_ALLOW_USE_DEPRECATED()
+
   i::heap::InvokeMajorGC(CcTest::heap());
   CHECK_EQ(heap_allocated_2, obj->GetAlignedPointerFromInternalField(0));
   CHECK_EQ(heap_allocated_1, obj->GetAlignedPointerFromInternalField(1));
@@ -3398,7 +3344,8 @@ static void CheckAlignedPointerInEmbedderData(LocalContext* env,
                                               v8::Local<v8::Object> some_obj,
                                               int index, void* value) {
   CHECK_EQ(0, static_cast<int>(reinterpret_cast<uintptr_t>(value) & 0x1));
-  (*env)->SetAlignedPointerInEmbedderData(index, value);
+  (*env)->SetAlignedPointerInEmbedderData(index, value,
+                                          v8::EmbedderDataTypeTag::kFirstTag);
   i::heap::InvokeMajorGC(CcTest::heap());
   CHECK_EQ(value, (*env)->GetAlignedPointerFromEmbedderData(index));
   CHECK_EQ(value,
@@ -3410,7 +3357,6 @@ static void CheckAlignedPointerInEmbedderData(LocalContext* env,
 static void* AlignedTestPointer(int i) {
   return reinterpret_cast<void*>(i * 1234);
 }
-
 
 THREADED_TEST(EmbedderDataAlignedPointers) {
   LocalContext env;
@@ -3439,7 +3385,9 @@ THREADED_TEST(EmbedderDataAlignedPointers) {
 
   // Test growing of the embedder data's backing store.
   for (int i = 0; i < 100; i++) {
-    env->SetAlignedPointerInEmbedderData(i, AlignedTestPointer(i));
+    env->SetAlignedPointerInEmbedderData(
+        i, AlignedTestPointer(i),
+        static_cast<v8::EmbedderDataTypeTag>(i % V8_EMBEDDER_DATA_TAG_COUNT));
   }
   i::heap::InvokeMajorGC(CcTest::heap());
   for (int i = 0; i < 100; i++) {
@@ -4612,7 +4560,8 @@ Local<v8::Object> NewObjectForIntKey(
     int key) {
   auto local = Local<v8::ObjectTemplate>::New(isolate, templ);
   auto obj = local->NewInstance(isolate->GetCurrentContext()).ToLocalChecked();
-  obj->SetAlignedPointerInInternalField(0, IntKeyToVoidPointer(key));
+  obj->SetAlignedPointerInInternalField(0, IntKeyToVoidPointer(key),
+                                        v8::EmbedderDataTypeTag::kFirstTag);
   return obj;
 }
 
@@ -8359,11 +8308,13 @@ void InternalFieldCallback(bool global_gc) {
     t1 = new Trivial(42);
     t2 = new Trivial2(103, 9);
 
-    obj->SetAlignedPointerInInternalField(0, t1);
+    obj->SetAlignedPointerInInternalField(0, t1,
+                                          v8::EmbedderDataTypeTag::kFirstTag);
     t1 = reinterpret_cast<Trivial*>(obj->GetAlignedPointerFromInternalField(0));
     CHECK_EQ(42, t1->x());
 
-    obj->SetAlignedPointerInInternalField(1, t2);
+    obj->SetAlignedPointerInInternalField(1, t2,
+                                          v8::EmbedderDataTypeTag::kFirstTag);
     t2 =
         reinterpret_cast<Trivial2*>(obj->GetAlignedPointerFromInternalField(1));
     CHECK_EQ(103, t2->x());
@@ -28535,7 +28486,8 @@ bool SetupTest(v8::Local<v8::Value> initial_value, LocalContext* env,
   v8::Local<v8::Object> object =
       object_template->NewInstance(env->local()).ToLocalChecked();
   object->SetAlignedPointerInInternalField(kV8WrapperObjectIndex,
-                                           reinterpret_cast<void*>(checker));
+                                           reinterpret_cast<void*>(checker),
+                                           v8::EmbedderDataTypeTag::kFirstTag);
 
   CHECK((*env)
             ->Global()
@@ -28726,7 +28678,8 @@ void CheckApiObjectArg() {
   v8::Local<v8::Object> api_obj =
       api_obj_template->NewInstance(env.local()).ToLocalChecked();
   api_obj->SetAlignedPointerInInternalField(
-      kV8WrapperObjectIndex, reinterpret_cast<void*>(&embedder_obj));
+      kV8WrapperObjectIndex, reinterpret_cast<void*>(&embedder_obj),
+      v8::EmbedderDataTypeTag::kLastTag);
   CHECK(env->Global()
             ->Set(env.local(), v8_str("api_object"), api_obj)
             .FromJust());
@@ -29780,7 +29733,8 @@ struct SeqOneByteStringChecker {
     v8::Local<v8::Object> object =
         object_template->NewInstance(env.local()).ToLocalChecked();
     object->SetAlignedPointerInInternalField(kV8WrapperObjectIndex,
-                                             reinterpret_cast<void*>(&checker));
+                                             reinterpret_cast<void*>(&checker),
+                                             v8::EmbedderDataTypeTag::kLastTag);
     CHECK((*env)
               ->Global()
               ->Set(env.local(), v8_str("receiver"), object)
