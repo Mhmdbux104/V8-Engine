@@ -417,6 +417,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6ca3710_eba2a0fd",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 43
+      },
+      "lineNbr": 2382,
+      "author": {
+        "id": 4197404
+      },
+      "writtenOn": "2025-08-11T12:57:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e82444ea_ae3b4800",
+      "range": {
+        "startLine": 2374,
+        "startChar": 0,
+        "endLine": 2382,
+        "endChar": 3
+      },
+      "revId": "cc63fb9023a5acd14b0b3465302ca637db35f45e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "96cc28bf_5cfbac9f",
@@ -487,6 +511,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e08ec81d_7d227b49",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 43
+      },
+      "lineNbr": 2397,
+      "author": {
+        "id": 4197404
+      },
+      "writtenOn": "2025-08-11T12:57:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3560103b_c9a53f60",
+      "range": {
+        "startLine": 2397,
+        "startChar": 6,
+        "endLine": 2397,
+        "endChar": 17
+      },
+      "revId": "cc63fb9023a5acd14b0b3465302ca637db35f45e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "57f7db89_e2bbb568",
@@ -500,6 +548,30 @@
       "writtenOn": "2025-08-07T13:23:47Z",
       "side": 1,
       "message": "nit: stick this on a variable with a more descriptive name",
+      "range": {
+        "startLine": 2404,
+        "startChar": 10,
+        "endLine": 2404,
+        "endChar": 15
+      },
+      "revId": "cc63fb9023a5acd14b0b3465302ca637db35f45e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3663ff70_72e02e6c",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 43
+      },
+      "lineNbr": 2404,
+      "author": {
+        "id": 4197404
+      },
+      "writtenOn": "2025-08-11T12:57:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "57f7db89_e2bbb568",
       "range": {
         "startLine": 2404,
         "startChar": 10,
@@ -533,6 +605,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a5927fc_0720a110",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 43
+      },
+      "lineNbr": 2405,
+      "author": {
+        "id": 4197404
+      },
+      "writtenOn": "2025-08-11T12:57:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da735612_80733601",
+      "range": {
+        "startLine": 2405,
+        "startChar": 8,
+        "endLine": 2405,
+        "endChar": 14
+      },
+      "revId": "cc63fb9023a5acd14b0b3465302ca637db35f45e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "04c0455e_81132612",
@@ -546,6 +642,30 @@
       "writtenOn": "2025-08-07T13:23:47Z",
       "side": 1,
       "message": "`DCHECK` that `!builder()-\u003eRemainderOfBlockIsDead()` (since we check this after normal visitation)",
+      "range": {
+        "startLine": 2408,
+        "startChar": 6,
+        "endLine": 2408,
+        "endChar": 7
+      },
+      "revId": "cc63fb9023a5acd14b0b3465302ca637db35f45e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9228713f_e3d6a606",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 43
+      },
+      "lineNbr": 2408,
+      "author": {
+        "id": 4197404
+      },
+      "writtenOn": "2025-08-11T12:57:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "04c0455e_81132612",
       "range": {
         "startLine": 2408,
         "startChar": 6,
@@ -579,6 +699,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "33c39035_4b668010",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 43
+      },
+      "lineNbr": 2412,
+      "author": {
+        "id": 4197404
+      },
+      "writtenOn": "2025-08-11T12:57:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "efada025_6c7be531",
+      "range": {
+        "startLine": 2412,
+        "startChar": 4,
+        "endLine": 2412,
+        "endChar": 34
+      },
+      "revId": "cc63fb9023a5acd14b0b3465302ca637db35f45e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a26b936b_7ff2f668",
@@ -592,6 +736,30 @@
       "writtenOn": "2025-08-07T13:23:47Z",
       "side": 1,
       "message": "Small nit: I don\u0027t love this name, it\u0027s a bit obscure what it does. How about `SetPrototypeProperties` or similar? Since you\u0027re not really merging in a separate object, you\u0027re just batching together multiple `Set` operations.",
+      "range": {
+        "startLine": 192,
+        "startChar": 4,
+        "endLine": 192,
+        "endChar": 17
+      },
+      "revId": "cc63fb9023a5acd14b0b3465302ca637db35f45e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "235a86bd_0def1fec",
+        "filename": "src/interpreter/bytecodes.h",
+        "patchSetId": 43
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 4197404
+      },
+      "writtenOn": "2025-08-11T12:57:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a26b936b_7ff2f668",
       "range": {
         "startLine": 192,
         "startChar": 4,
