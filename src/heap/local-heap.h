@@ -60,6 +60,11 @@ class V8_EXPORT_PRIVATE LocalHeap {
   // from the main thread.
   void Safepoint() {
     DCHECK(AllowSafepoints::IsAllowed());
+
+#if V8_ENABLE_WRITE_BARRIER_VERIFICATION
+    heap_allocator_.ResetMostRecentYoungAllocation();
+#endif  // V8_ENABLE_WRITE_BARRIER_VERIFICATION
+
     ThreadState current = state_.load_relaxed();
 
     if (V8_UNLIKELY(current.IsRunningWithSlowPathFlag())) {
