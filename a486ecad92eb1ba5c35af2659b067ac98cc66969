@@ -1,0 +1,124 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a8ee5e6_7a5965a0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-08-11T10:29:11Z",
+      "side": 1,
+      "message": "LGTM with background questions. Also: is there some mjsunit test I could take a look at to get an example of how this is parent feature used in practice? I briefly looked at https://source.chromium.org/chromium/chromium/src/+/main:v8/test/mjsunit/wasm/custom-descriptors.js, but couldn\u0027t find it (I assume it\u0027s still an early prototype, so tests come later?)",
+      "revId": "a486ecad92eb1ba5c35af2659b067ac98cc66969",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e4846f7_1a79eba7",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 7875,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-08-11T10:29:11Z",
+      "side": 1,
+      "message": "I am probably missing some of the custom descriptors background/spec discussions, but: This matching of a particular instruction sequence was preferred over some \"less magic\" solution? (Some fully declarative descriptor setup or so) Feels like it\u0027s quite hard for a non-V8 expert to understand the increased memory usage if one doesn\u0027t hit this happy path...",
+      "revId": "a486ecad92eb1ba5c35af2659b067ac98cc66969",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a61c474d_7ef4958c",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1758,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-08-11T10:29:11Z",
+      "side": 1,
+      "message": "Very small nit / bikeshed: How about naming this parameter `enforce_nullability` or `require_nullability`, to make a bit more clear that `nullopt` corresponds to \"don\u0027t care/don\u0027t enforce\"?",
+      "revId": "a486ecad92eb1ba5c35af2659b067ac98cc66969",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b06842d_bd70520a",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1932,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-08-11T10:29:11Z",
+      "side": 1,
+      "message": "Just to double check: This is more \"strict\" than before, where `true` meant \"don\u0027t care about nullability\", whereas now, we enforce that the elements are nullable, right? Or in other words: If one wanted to call `IsI8Array` with the same behavior as before, one has to pass `nullopt` not `kNullable`, right?",
+      "range": {
+        "startLine": 1932,
+        "startChar": 49,
+        "endLine": 1932,
+        "endChar": 58
+      },
+      "revId": "a486ecad92eb1ba5c35af2659b067ac98cc66969",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38559e44_cc49ea25",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1952,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-08-11T10:29:11Z",
+      "side": 1,
+      "message": "Same question: Is the functional change intended, or would `nullopt` be correct instead?",
+      "range": {
+        "startLine": 1952,
+        "startChar": 49,
+        "endLine": 1952,
+        "endChar": 58
+      },
+      "revId": "a486ecad92eb1ba5c35af2659b067ac98cc66969",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e521248f_caefa39a",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1967,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-08-11T10:29:11Z",
+      "side": 1,
+      "message": "Finally just to confirm: This is an intended functional change, where before the `configureAll` array could must be non-nullable, whereas now it must be nullable?",
+      "range": {
+        "startLine": 1967,
+        "startChar": 49,
+        "endLine": 1967,
+        "endChar": 58
+      },
+      "revId": "a486ecad92eb1ba5c35af2659b067ac98cc66969",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
