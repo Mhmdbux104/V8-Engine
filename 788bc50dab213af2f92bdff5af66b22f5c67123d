@@ -16,6 +16,23 @@
       "message": "Thanks for the review! Nit addressed and questions answered; landing.",
       "revId": "788bc50dab213af2f92bdff5af66b22f5c67123d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68152bb3_e821799f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-08-11T11:54:44Z",
+      "side": 1,
+      "message": "Thanks for the answers! I only briefly looked at the failing tests, at least some are because of now failing signature checks for the text decoding/encoding functionality. Since this is intentional, one probably needs to update the tests.",
+      "revId": "788bc50dab213af2f92bdff5af66b22f5c67123d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
