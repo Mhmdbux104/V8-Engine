@@ -26,6 +26,15 @@ template <typename T>
 class PropertyCallbackInfo;
 
 /**
+ * A tag for embedder pointer slots.
+ * The values are mapped to a range of external pointer tags.
+ */
+enum class EmbedderDataTypeTag : uint16_t {
+  kFirstTag = 0,
+  kLastTag = kFirstTag + V8_EMBEDDER_DATA_TAG_COUNT,
+};
+
+/**
  * A private symbol
  *
  * This is an experimental feature. Use at your own risk.
@@ -547,8 +556,13 @@ class V8_EXPORT Object : public Value {
    * leads to undefined behavior.
    */
   void SetAlignedPointerInInternalField(int index, void* value);
+  void SetAlignedPointerInInternalField(int index, void* value,
+                                        EmbedderDataTypeTag slot);
   void SetAlignedPointerInInternalFields(int argc, int indices[],
                                          void* values[]);
+  void SetAlignedPointerInInternalFields(int argc, int indices[],
+                                         void* values[],
+                                         EmbedderDataTypeTag slot);
 
   // Type information for a Wrappable object that got wrapped with
   // `v8::Object::Wrap()`.
