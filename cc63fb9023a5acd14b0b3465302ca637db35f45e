@@ -1028,6 +1028,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb22239b_8987b2b1",
+        "filename": "src/runtime/runtime-literals.cc",
+        "patchSetId": 43
+      },
+      "lineNbr": 690,
+      "author": {
+        "id": 4197404
+      },
+      "writtenOn": "2025-08-11T18:52:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ba512d5f_a712a82b",
+      "range": {
+        "startLine": 690,
+        "startChar": 3,
+        "endLine": 690,
+        "endChar": 4
+      },
+      "revId": "cc63fb9023a5acd14b0b3465302ca637db35f45e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2391e71f_9cdd0c92",
+        "filename": "src/runtime/runtime-literals.cc",
+        "patchSetId": 43
+      },
+      "lineNbr": 690,
+      "author": {
+        "id": 4197404
+      },
+      "writtenOn": "2025-08-11T18:52:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ba512d5f_a712a82b",
+      "range": {
+        "startLine": 690,
+        "startChar": 3,
+        "endLine": 690,
+        "endChar": 4
+      },
+      "revId": "cc63fb9023a5acd14b0b3465302ca637db35f45e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f7658012_b29a0822",
@@ -1074,6 +1122,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee72c84f_7036bf00",
+        "filename": "src/runtime/runtime-literals.cc",
+        "patchSetId": 43
+      },
+      "lineNbr": 703,
+      "author": {
+        "id": 4197404
+      },
+      "writtenOn": "2025-08-11T18:52:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "87890818_c85c2145",
+      "range": {
+        "startLine": 699,
+        "startChar": 0,
+        "endLine": 703,
+        "endChar": 58
+      },
+      "revId": "cc63fb9023a5acd14b0b3465302ca637db35f45e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ef21e22_622d6272",
+        "filename": "src/runtime/runtime-literals.cc",
+        "patchSetId": 43
+      },
+      "lineNbr": 703,
+      "author": {
+        "id": 4197404
+      },
+      "writtenOn": "2025-08-11T18:52:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "87890818_c85c2145",
+      "range": {
+        "startLine": 699,
+        "startChar": 0,
+        "endLine": 703,
+        "endChar": 58
+      },
+      "revId": "cc63fb9023a5acd14b0b3465302ca637db35f45e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b917d7ee_e9fe7ef9",
@@ -1087,6 +1183,30 @@
       "writtenOn": "2025-08-07T13:23:47Z",
       "side": 1,
       "message": "these can\u0027t happen I think",
+      "range": {
+        "startLine": 719,
+        "startChar": 18,
+        "endLine": 727,
+        "endChar": 50
+      },
+      "revId": "cc63fb9023a5acd14b0b3465302ca637db35f45e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0aeea3b4_84efcac9",
+        "filename": "src/runtime/runtime-literals.cc",
+        "patchSetId": 43
+      },
+      "lineNbr": 727,
+      "author": {
+        "id": 4197404
+      },
+      "writtenOn": "2025-08-11T18:52:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b917d7ee_e9fe7ef9",
       "range": {
         "startLine": 719,
         "startChar": 18,
@@ -1120,6 +1240,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "01731e14_e0ed1a82",
+        "filename": "src/runtime/runtime-literals.cc",
+        "patchSetId": 43
+      },
+      "lineNbr": 732,
+      "author": {
+        "id": 4197404
+      },
+      "writtenOn": "2025-08-11T18:52:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ca20e219_0ae3929d",
+      "range": {
+        "startLine": 732,
+        "startChar": 25,
+        "endLine": 732,
+        "endChar": 42
+      },
+      "revId": "cc63fb9023a5acd14b0b3465302ca637db35f45e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6960847e_af442b03",
@@ -1143,6 +1287,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "df4c3da7_a5bd8c03",
+        "filename": "src/runtime/runtime-literals.cc",
+        "patchSetId": 43
+      },
+      "lineNbr": 741,
+      "author": {
+        "id": 4197404
+      },
+      "writtenOn": "2025-08-11T18:52:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6960847e_af442b03",
+      "range": {
+        "startLine": 741,
+        "startChar": 10,
+        "endLine": 741,
+        "endChar": 25
+      },
+      "revId": "cc63fb9023a5acd14b0b3465302ca637db35f45e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eef9d990_f5f02b18",
@@ -1156,6 +1324,30 @@
       "writtenOn": "2025-08-07T13:23:47Z",
       "side": 1,
       "message": "if I remember my semantics correctly, this needs to return the last set property value -- this is observable via eval, because eval\u0027s return value is the value of the last statement, e.g.\n\n```\nlet result \u003d eval(`\n  function Foo(){}\n  Foo.prototype.k1 \u003d 1;\n  Foo.prototype.k2 \u003d 2;\n`)\nassertEquals(2, result);\n```\n\nAdd a test 😊",
+      "range": {
+        "startLine": 756,
+        "startChar": 10,
+        "endLine": 756,
+        "endChar": 17
+      },
+      "revId": "cc63fb9023a5acd14b0b3465302ca637db35f45e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa2ca498_38f3e24e",
+        "filename": "src/runtime/runtime-literals.cc",
+        "patchSetId": 43
+      },
+      "lineNbr": 756,
+      "author": {
+        "id": 4197404
+      },
+      "writtenOn": "2025-08-11T18:52:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eef9d990_f5f02b18",
       "range": {
         "startLine": 756,
         "startChar": 10,
