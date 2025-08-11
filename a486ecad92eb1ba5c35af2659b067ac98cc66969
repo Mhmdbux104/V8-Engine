@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e1a76f4_ff202519",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 7875,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-08-11T10:49:21Z",
+      "side": 1,
+      "message": "Yes. This is considered the \"less magic\" solution. The optimization is obviously optional (but significantly beneficial).",
+      "parentUuid": "8e4846f7_1a79eba7",
+      "revId": "a486ecad92eb1ba5c35af2659b067ac98cc66969",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a61c474d_7ef4958c",
@@ -70,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbf8e26d_c78f61df",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1758,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-08-11T10:49:21Z",
+      "side": 1,
+      "message": "We can also make it non-optional, as all callers are passing values anyway. That should address the naming nit.",
+      "parentUuid": "a61c474d_7ef4958c",
+      "revId": "a486ecad92eb1ba5c35af2659b067ac98cc66969",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8b06842d_bd70520a",
@@ -83,6 +119,30 @@
       "writtenOn": "2025-08-11T10:29:11Z",
       "side": 1,
       "message": "Just to double check: This is more \"strict\" than before, where `true` meant \"don\u0027t care about nullability\", whereas now, we enforce that the elements are nullable, right? Or in other words: If one wanted to call `IsI8Array` with the same behavior as before, one has to pass `nullopt` not `kNullable`, right?",
+      "range": {
+        "startLine": 1932,
+        "startChar": 49,
+        "endLine": 1932,
+        "endChar": 58
+      },
+      "revId": "a486ecad92eb1ba5c35af2659b067ac98cc66969",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea2229f6_b7742616",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1932,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-08-11T10:49:21Z",
+      "side": 1,
+      "message": "Yes. Supporting any nullability was an early guess of mine, but the spec heavily leans towards picking one type and allowing only that, and for consistency with other operations (such as `struct.get`) it favors nullability even when there\u0027s no reason to ever pass `null`. The UTF-8 related functionality isn\u0027t standardized yet (it was split out from the String Builtins proposal and postponed until later), so we\u0027re not breaking anyone by updating this in anticipation of what the spec will be once it gets finalized.",
+      "parentUuid": "8b06842d_bd70520a",
       "range": {
         "startLine": 1932,
         "startChar": 49,
@@ -116,6 +176,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cee89cc4_f51ace83",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1952,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-08-11T10:49:21Z",
+      "side": 1,
+      "message": "Same answer.",
+      "parentUuid": "38559e44_cc49ea25",
+      "range": {
+        "startLine": 1952,
+        "startChar": 49,
+        "endLine": 1952,
+        "endChar": 58
+      },
+      "revId": "a486ecad92eb1ba5c35af2659b067ac98cc66969",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e521248f_caefa39a",
@@ -129,6 +213,30 @@
       "writtenOn": "2025-08-11T10:29:11Z",
       "side": 1,
       "message": "Finally just to confirm: This is an intended functional change, where before the `configureAll` array could must be non-nullable, whereas now it must be nullable?",
+      "range": {
+        "startLine": 1967,
+        "startChar": 49,
+        "endLine": 1967,
+        "endChar": 58
+      },
+      "revId": "a486ecad92eb1ba5c35af2659b067ac98cc66969",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f3e21d8_b16eab9f",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1967,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-08-11T10:49:21Z",
+      "side": 1,
+      "message": "Correct.",
+      "parentUuid": "e521248f_caefa39a",
       "range": {
         "startLine": 1967,
         "startChar": 49,
