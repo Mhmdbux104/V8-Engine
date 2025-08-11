@@ -5,11 +5,14 @@
 #ifndef V8_INTERPRETER_BYTECODE_GENERATOR_H_
 #define V8_INTERPRETER_BYTECODE_GENERATOR_H_
 
+#include <memory>
+
 #include "src/ast/ast.h"
 #include "src/execution/isolate.h"
 #include "src/interpreter/bytecode-array-builder.h"
 #include "src/interpreter/bytecode-label.h"
 #include "src/interpreter/bytecode-register.h"
+#include "src/interpreter/prototype-assignment-sequence-builder.h"
 #include "src/objects/feedback-vector.h"
 #include "src/objects/function-kind.h"
 
@@ -73,7 +76,13 @@ class BytecodeGenerator final : public AstVisitor<BytecodeGenerator> {
   void VisitModuleDeclarations(Declaration::List* declarations);
   void VisitGlobalDeclarations(Declaration::List* declarations);
   void VisitDeclarations(Declaration::List* declarations);
+  void VisitConsecutivePrototypeAssignments(
+      const ZoneVector<std::pair<Property*, Expression*>>& properties,
+      Expression* var);
   void VisitStatements(const ZonePtrList<Statement>* statments, int start = 0);
+  bool IsPrototypeAssignment(
+      Statement* stmt, Expression** var,
+      ZoneVector<std::pair<Property*, Expression*>>& properties);
 
  private:
   class AccumulatorPreservingScope;
@@ -108,10 +117,10 @@ class BytecodeGenerator final : public AstVisitor<BytecodeGenerator> {
   enum class TestFallthrough { kThen, kElse, kNone };
   enum class AccumulatorPreservingMode { kNone, kPreserve };
 
-  // An assignment has to evaluate its LHS before its RHS, but has to assign to
-  // the LHS after both evaluations are done. This class stores the data
-  // computed in the LHS evaluation that has to live across the RHS evaluation,
-  // and is used in the actual LHS assignment.
+  // An assignment has to evaluate its LHS before its RHS, but has to assign
+  // to the LHS after both evaluations are done. This class stores the data
+  // computed in the LHS evaluation that has to live across the RHS
+  // evaluation, and is used in the actual LHS assignment.
   class AssignmentLhsData {
    public:
     static AssignmentLhsData NonProperty(Expression* expr);
@@ -471,8 +480,8 @@ class BytecodeGenerator final : public AstVisitor<BytecodeGenerator> {
                                   BytecodeLabel* super_ctor_call_done);
 
   // Visitors for obtaining expression result in the accumulator, in a
-  // register, or just getting the effect. Some visitors return a TypeHint which
-  // specifies the type of the result of the visited expression.
+  // register, or just getting the effect. Some visitors return a TypeHint
+  // which specifies the type of the result of the visited expression.
   TypeHint VisitForAccumulatorValue(Expression* expr);
   TypeHint VisitForAccumulatorValueAsPropertyKey(Expression* expr);
   TypeHint VisitForAccumulatorValueImpl(Expression* expr,
@@ -627,6 +636,7 @@ class BytecodeGenerator final : public AstVisitor<BytecodeGenerator> {
   ZoneVector<std::pair<GetTemplateObject*, size_t>> template_objects_;
   ZoneVector<Variable*> vars_in_hole_check_bitmap_;
   ZoneVector<std::pair<Call*, Scope*>> eval_calls_;
+  ZoneVector<std::pair<ProtoAssignmentSeqBuilder*, size_t>> proto_assign_seq_;
 
   ControlScope* execution_control_;
   ContextScope* execution_context_;
