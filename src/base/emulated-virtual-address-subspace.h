@@ -82,6 +82,10 @@ class V8_BASE_EXPORT EmulatedVirtualAddressSubspace final
 
   bool DecommitPages(Address address, size_t size) override;
 
+#ifdef V8_COMPRESS_POINTERS
+  void CreateRedZone() override { region_allocator_.CreateRedZone(); }
+#endif  // V8_COMPRESS_POINTERS
+
  private:
   size_t mapped_size() const { return mapped_size_; }
   size_t unmapped_size() const { return size() - mapped_size_; }

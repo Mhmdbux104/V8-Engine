@@ -441,5 +441,29 @@ void RegionAllocator::Print(std::ostream& os) const {
   os.flags(flags);
 }
 
+#ifdef V8_COMPRESS_POINTERS
+void RegionAllocator::CreateRedZone() {
+  Address red_zone_limit = GetRedZoneEndForAddress(whole_region_.begin());
+  for (Region* region : all_regions_) {
+    if (region->begin() >= red_zone_limit) {
+      return;
+    }
+
+    if (!region->is_free()) continue;
+
+    if (region->end() > red_zone_limit) {
+      size_t new_size = red_zone_limit - region->begin();
+      DCHECK_LT(new_size, region->size());
+      Split(region, new_size);
+    }
+    DCHECK_LE(region->end(), red_zone_limit);
+
+    // Mark region as excluded.
+    FreeListRemoveRegion(region);
+    region->set_state(RegionState::kExcluded);
+  }
+}
+#endif  // V8_COMPRESS_POINTERS
+
 }  // namespace base
 }  // namespace v8
