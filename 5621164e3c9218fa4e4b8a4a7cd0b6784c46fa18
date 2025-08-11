@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "469df86e_7c72b956",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 3785,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-08-11T09:28:08Z",
+      "side": 0,
+      "message": "Does this mean that all the code in machine-graph-verifier.{cc,h} and bitcast-elider.{cc,h} is now dead? The turbo-verify-machine-graph flag also appears dead.\n\nThere is still a few comments that mention BitcastElider in various instruction selector implementations, so it might be worth double checking if any assumptions changed.",
+      "revId": "5621164e3c9218fa4e4b8a4a7cd0b6784c46fa18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
