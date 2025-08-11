@@ -839,6 +839,14 @@ class V8_EXPORT_PRIVATE MacroAssembler
   // pointer table. Otherwise they are regular tagged fields.
   void LoadTrustedPointerField(Register destination, Operand field_operand,
                                IndirectPointerTag tag, Register scratch);
+  // As above, but for kUnknownIndirectPointerTag. The type of the loaded object
+  // is unknown, so this helper will check for a series of expected types and
+  // jump to the given labels if the loaded object has a matching type. If the
+  // object has none of the expected types, the destination register will be
+  // zeroed.
+  void LoadTrustedUnknownPointerField(
+      Register destination, Operand field_operand, Register scratch,
+      std::vector<std::pair<InstanceType, Label*>> cases);
   // Store a trusted pointer field.
   void StoreTrustedPointerField(Operand dst_field_operand, Register value);
 
