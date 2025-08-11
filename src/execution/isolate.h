@@ -1209,6 +1209,12 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
 #endif  // V8_EXTERNAL_CODE_SPACE
   }
 
+#ifdef V8_ENABLE_SANDBOX
+  Address trusted_cage_base() const {
+    return isolate_data()->trusted_cage_base_;
+  }
+#endif  // V8_ENABLE_SANDBOX
+
   IsolateGroup* isolate_group() const { return isolate_group_; }
 
 #ifdef V8_COMPRESS_POINTERS
@@ -2424,6 +2430,11 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
 
   void PrintNumberStringCacheStats(const char* comment, bool final_summary);
 
+#ifdef V8_COMPRESS_POINTERS
+  void CreateRedZones();
+  bool HasRedZones() const { return has_red_zones_; }
+#endif  // V8_COMPRESS_POINTERS
+
  private:
   explicit Isolate(IsolateGroup* isolate_group);
   ~Isolate();
@@ -2932,6 +2943,8 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
 #endif
 
   bool is_frozen_ = false;
+
+  bool has_red_zones_ = false;
 
   friend class GlobalSafepoint;
   friend class heap::HeapTester;
