@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8db06138_fc4d0e9e",
+        "filename": "src/ast/ast.cc",
+        "patchSetId": 43
+      },
+      "lineNbr": 615,
+      "author": {
+        "id": 4197404
+      },
+      "writtenOn": "2025-08-11T10:13:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5b10ad4f_c8a54daf",
+      "range": {
+        "startLine": 604,
+        "startChar": 0,
+        "endLine": 615,
+        "endChar": 3
+      },
+      "revId": "cc63fb9023a5acd14b0b3465302ca637db35f45e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f264a309_707b968e",
@@ -54,6 +78,30 @@
       "writtenOn": "2025-08-07T13:23:47Z",
       "side": 1,
       "message": "can this happen? use `UNREACHABLE()` if not.",
+      "range": {
+        "startLine": 616,
+        "startChar": 10,
+        "endLine": 616,
+        "endChar": 51
+      },
+      "revId": "cc63fb9023a5acd14b0b3465302ca637db35f45e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "067b4aca_b3d8b101",
+        "filename": "src/ast/ast.cc",
+        "patchSetId": 43
+      },
+      "lineNbr": 616,
+      "author": {
+        "id": 4197404
+      },
+      "writtenOn": "2025-08-11T10:13:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f264a309_707b968e",
       "range": {
         "startLine": 616,
         "startChar": 10,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee466e6e_fd645f3a",
+        "filename": "src/ast/ast.h",
+        "patchSetId": 43
+      },
+      "lineNbr": 1291,
+      "author": {
+        "id": 4197404
+      },
+      "writtenOn": "2025-08-11T10:13:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "44d94a3b_44af7996",
+      "range": {
+        "startLine": 1291,
+        "startChar": 47,
+        "endLine": 1291,
+        "endChar": 72
+      },
+      "revId": "cc63fb9023a5acd14b0b3465302ca637db35f45e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1b929dcc_594a2ecb",
@@ -100,6 +172,30 @@
       "writtenOn": "2025-08-07T13:23:47Z",
       "side": 1,
       "message": "use a ZoneVector",
+      "range": {
+        "startLine": 1330,
+        "startChar": 2,
+        "endLine": 1330,
+        "endChar": 13
+      },
+      "revId": "cc63fb9023a5acd14b0b3465302ca637db35f45e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "babc91c3_4adabbd7",
+        "filename": "src/ast/ast.h",
+        "patchSetId": 43
+      },
+      "lineNbr": 1330,
+      "author": {
+        "id": 4197404
+      },
+      "writtenOn": "2025-08-11T10:13:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1b929dcc_594a2ecb",
       "range": {
         "startLine": 1330,
         "startChar": 2,
@@ -133,6 +229,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "51216e2a_3ae10004",
+        "filename": "src/ast/ast.h",
+        "patchSetId": 43
+      },
+      "lineNbr": 2148,
+      "author": {
+        "id": 4197404
+      },
+      "writtenOn": "2025-08-11T10:13:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "604778ce_4fb47fd7",
+      "range": {
+        "startLine": 2148,
+        "startChar": 3,
+        "endLine": 2148,
+        "endChar": 4
+      },
+      "revId": "cc63fb9023a5acd14b0b3465302ca637db35f45e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "70bb91ff_04320ed8",
@@ -146,6 +266,30 @@
       "writtenOn": "2025-08-07T13:23:47Z",
       "side": 1,
       "message": "you should check `IsPropertyName`, otherwise this will pass for numeric strings and things will blow up later, e.g. \n\n`Foo.prototype[\"1\"] \u003d ...`\n\nAnother test 😊",
+      "range": {
+        "startLine": 2321,
+        "startChar": 7,
+        "endLine": 2321,
+        "endChar": 58
+      },
+      "revId": "cc63fb9023a5acd14b0b3465302ca637db35f45e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7c1b851_5698fc45",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 43
+      },
+      "lineNbr": 2321,
+      "author": {
+        "id": 4197404
+      },
+      "writtenOn": "2025-08-11T10:13:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "70bb91ff_04320ed8",
       "range": {
         "startLine": 2321,
         "startChar": 7,
@@ -179,6 +323,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2fbe44e2_d58f4d8e",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 43
+      },
+      "lineNbr": 2342,
+      "author": {
+        "id": 4197404
+      },
+      "writtenOn": "2025-08-11T10:13:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f20bb929_9549c248",
+      "range": {
+        "startLine": 2342,
+        "startChar": 6,
+        "endLine": 2342,
+        "endChar": 39
+      },
+      "revId": "cc63fb9023a5acd14b0b3465302ca637db35f45e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "755f9ef9_75c14965",
@@ -192,6 +360,30 @@
       "writtenOn": "2025-08-07T13:23:47Z",
       "side": 1,
       "message": "don\u0027t use unique_ptr for datastructures in the parser/bytecode compiler -- we use zone/arena allocation (via `Zone`) for cheaper teardown (which releases all the memory at once rather than via destructors). Zone-allocated objects are alive for the whole compilation, so you can access them with raw pointers.",
+      "range": {
+        "startLine": 2372,
+        "startChar": 11,
+        "endLine": 2372,
+        "endChar": 22
+      },
+      "revId": "cc63fb9023a5acd14b0b3465302ca637db35f45e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36497594_30fe5ea3",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 43
+      },
+      "lineNbr": 2372,
+      "author": {
+        "id": 4197404
+      },
+      "writtenOn": "2025-08-11T10:13:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "755f9ef9_75c14965",
       "range": {
         "startLine": 2372,
         "startChar": 11,
