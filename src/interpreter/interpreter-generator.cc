@@ -1849,7 +1849,7 @@ IGNITION_HANDLER(TestEqual, InterpreterCompareOpAssembler) {
   CompareOpWithFeedback(Operation::kEqual);
 }
 
-// TestEqualStrict <src>
+// TestEqualStrict <src> <feedback_slot> <feedback_value>
 //
 // Test if the value in the <src> register is strictly equal to the accumulator.
 IGNITION_HANDLER(TestEqualStrict, InterpreterCompareOpAssembler) {

@@ -311,7 +311,7 @@ namespace interpreter {
   V(TestEqual, ImplicitRegisterUse::kReadWriteAccumulator, OperandType::kReg,  \
     OperandType::kIdx)                                                         \
   V(TestEqualStrict, ImplicitRegisterUse::kReadWriteAccumulator,               \
-    OperandType::kReg, OperandType::kIdx)                                      \
+    OperandType::kReg, OperandType::kIdx, OperandType::kFlag16)                \
   V(TestLessThan, ImplicitRegisterUse::kReadWriteAccumulator,                  \
     OperandType::kReg, OperandType::kIdx)                                      \
   V(TestGreaterThan, ImplicitRegisterUse::kReadWriteAccumulator,               \

@@ -13,6 +13,7 @@
 #include "src/base/macros.h"
 #include "src/builtins/builtins-inl.h"
 #include "src/codegen/code-stub-assembler-inl.h"
+#include "src/codegen/machine-type.h"
 #include "src/codegen/tnode.h"
 #include "src/common/globals.h"
 #include "src/execution/frame-constants.h"
@@ -8183,6 +8184,10 @@ TNode<BoolT> CodeStubAssembler::IsNullOrUndefined(TNode<Object> value) {
   return UncheckedCast<BoolT>(Word32Or(IsUndefined(value), IsNull(value)));
 }
 
+TNode<BoolT> CodeStubAssembler::IsBooleanConstant(TNode<Object> object) {
+  return UncheckedCast<BoolT>(Word32Or(IsTrue(object), IsFalse(object)));
+}
+
 TNode<BoolT> CodeStubAssembler::IsJSGlobalProxyInstanceType(
     TNode<Int32T> instance_type) {
   return InstanceTypeEqual(instance_type, JS_GLOBAL_PROXY_TYPE);
@@ -8439,6 +8444,10 @@ TNode<BoolT> CodeStubAssembler::IsHeapNumberInstanceType(
   return InstanceTypeEqual(instance_type, HEAP_NUMBER_TYPE);
 }
 
+TNode<BoolT> CodeStubAssembler::IsHeapNumber(TNode<HeapObject> object) {
+  return IsHeapNumberInstanceType(LoadInstanceType(object));
+}
+
 TNode<BoolT> CodeStubAssembler::IsNotAnyHole(TNode<Object> object) {
   return Select<BoolT>(
       TaggedIsSmi(object), [=, this] { return Int32TrueConstant(); },
@@ -8507,6 +8516,10 @@ TNode<BoolT> CodeStubAssembler::IsSequentialString(TNode<HeapObject> object) {
 TNode<BoolT> CodeStubAssembler::IsSymbolInstanceType(
     TNode<Int32T> instance_type) {
   return InstanceTypeEqual(instance_type, SYMBOL_TYPE);
+}
+
+TNode<BoolT> CodeStubAssembler::IsSymbol(TNode<HeapObject> object) {
+  return IsSymbolInstanceType(LoadInstanceType(object));
 }
 
 TNode<BoolT> CodeStubAssembler::IsInternalizedStringInstanceType(
@@ -15429,6 +15442,33 @@ TNode<Smi> CodeStubAssembler::CollectFeedbackForString(
       CompareOperationFeedback::kInternalizedString,
       CompareOperationFeedback::kString);
   return feedback;
+}
+
+void CodeStubAssembler::GenerateStrictEqualAndTryPatchCode(
+    TNode<Object> lhs, TNode<Object> rhs, TNode<Smi> current_type_feedback,
+    TNode<UintPtrT> feedback_slot_offset) {
+  // get compare result and try patch to typed stubs
+  TVARIABLE(Smi, var_type_feedback);
+
+  TNode<Boolean> result = StrictEqual(lhs, rhs, &var_type_feedback);
+  TNode<Smi> combined_type_feedback =
+      SmiOr(var_type_feedback.value(), current_type_feedback);
+
+  auto bytecode_array = LoadBytecodeArrayFromBaseline();
+  // FOR TEST: read current type feedback
+  // TNode<Smi> current_embedded_feedback =
+  // SmiFromUint32(Load<Uint16T>(bytecode_array, feedback_slot_offset));
+  // Print("feedback slot offset", feedback_slot_offset);
+  // Print("in coming feedback", current_type_feedback);
+  // Print("old feedback", current_embedded_feedback);
+  // Print("new feedback", combined_type_feedback);
+
+  // write feedback slot in BytecodeArray
+  StoreNoWriteBarrier(MachineRepresentation::kWord16, bytecode_array,
+                      feedback_slot_offset, SmiToInt32(combined_type_feedback));
+
+  TailCallRuntime(Runtime::kMaybePatchBinaryBaselineCode, NoContextConstant(),
+                  combined_type_feedback, result);
 }
 
 void CodeStubAssembler::GenerateEqual_Same(TNode<Object> value, Label* if_equal,
