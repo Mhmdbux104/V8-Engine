@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "58790bf3_7b7f305a",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2443,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-08-11T20:12:05Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "b5afba73_4bc27d8c",
+      "range": {
+        "startLine": 2443,
+        "startChar": 16,
+        "endLine": 2443,
+        "endChar": 36
+      },
+      "revId": "fbd3de50af96512b842c9bf5f45efc97c3c74a6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6d948bf3_9a2a5a26",

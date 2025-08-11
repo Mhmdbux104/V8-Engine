@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c907db12_31b42758",
+        "filename": "test/mjsunit/harmony/regress/regress-436181695.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-08-11T20:12:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2a3ef9a3_b7e8efb3",
+      "range": {
+        "startLine": 18,
+        "startChar": 18,
+        "endLine": 18,
+        "endChar": 20
+      },
+      "revId": "5434ddba40364f8650e893a6b560ef417d611cc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a0022248_7ba6cecb",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-08-11T08:15:15Z",
       "side": 1,
       "message": "worth adding a comment that there is a tick expected after this dispose, since we want to allow it to be async.",
+      "range": {
+        "startLine": 19,
+        "startChar": 9,
+        "endLine": 19,
+        "endChar": 10
+      },
+      "revId": "5434ddba40364f8650e893a6b560ef417d611cc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c53c897_e6738ff5",
+        "filename": "test/mjsunit/harmony/regress/regress-436181695.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-08-11T20:12:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a0022248_7ba6cecb",
       "range": {
         "startLine": 19,
         "startChar": 9,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8489fb15_88ba571e",
+        "filename": "test/mjsunit/harmony/regress/regress-436181695.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-08-11T20:12:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dbf53549_76a804e2",
+      "range": {
+        "startLine": 22,
+        "startChar": 4,
+        "endLine": 22,
+        "endChar": 20
+      },
+      "revId": "5434ddba40364f8650e893a6b560ef417d611cc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c9fb1a6c_5865128f",
@@ -83,6 +155,30 @@
       "writtenOn": "2025-08-11T08:15:15Z",
       "side": 1,
       "message": "You can use assertArrayEquals here instead of string compares",
+      "range": {
+        "startLine": 29,
+        "startChar": 34,
+        "endLine": 29,
+        "endChar": 45
+      },
+      "revId": "5434ddba40364f8650e893a6b560ef417d611cc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13af79b9_e3e34ef1",
+        "filename": "test/mjsunit/harmony/regress/regress-436181695.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-08-11T20:12:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c9fb1a6c_5865128f",
       "range": {
         "startLine": 29,
         "startChar": 34,
