@@ -11,6 +11,7 @@
 #include "src/builtins/builtins-inl.h"
 #include "src/execution/arguments-inl.h"
 #include "src/execution/frames-inl.h"
+#include "src/execution/frames.h"
 #include "src/heap/heap-inl.h"
 #include "src/objects/property-descriptor.h"
 #include "src/objects/smi.h"
@@ -599,6 +600,41 @@ void PrintRep(Address address, const char* str) {
 }
 
 }  // namespace
+
+RUNTIME_FUNCTION(Runtime_WasmTraceGlobal) {
+  CHECK(v8_flags.trace_wasm_globals);
+
+  SealHandleScope scope(isolate);
+  if (args.length() != 1 || !IsSmi(args[0])) {
+    return CrashUnlessFuzzing(isolate);
+  }
+  DisallowGarbageCollection no_gc;
+  auto info_addr = Cast<Smi>(args[0]);
+
+  wasm::GlobalTracingInfo* info =
+      reinterpret_cast<wasm::GlobalTracingInfo*>(info_addr.ptr());
+
+  wasm::WasmCodeRefScope wasm_code_ref_scope;
+  DebuggableStackFrameIterator it(isolate);
+  DCHECK(!it.done());
+  DCHECK(it.is_wasm());
+  WasmFrame* frame = WasmFrame::cast(it.frame());
+  Tagged<WasmInstanceObject> instance = frame->wasm_instance();
+
+  const wasm::WasmGlobal& global =
+      instance->module()->globals[info->global_index];
+
+  const char* tier = wasm::ExecutionTierToString(frame->wasm_code()->tier());
+
+  PrintF("%-11s func:%6d:0x%-4x global.%s %d val: ", tier,
+         frame->function_index(), frame->position(),
+         info->is_store ? "set" : "get", info->global_index);
+  wasm::WasmValue value =
+      instance->trusted_data(isolate)->GetGlobalValue(isolate, global);
+  std::cout << value.to_string() << "\n";
+
+  return ReadOnlyRoots(isolate).undefined_value();
+}
 
 RUNTIME_FUNCTION(Runtime_WasmTraceMemory) {
   SealHandleScope scope(isolate);

@@ -34,6 +34,7 @@ extern runtime WasmReThrow(Context, Object): JSAny;
 extern runtime WasmTriggerTierUp(Context, WasmTrustedInstanceData): JSAny;
 extern runtime WasmStackGuard(Context, Smi): JSAny;
 extern runtime ThrowWasmStackOverflow(Context): JSAny;
+extern runtime WasmTraceGlobal(Context, Smi): JSAny;
 extern runtime WasmTraceMemory(Context, Smi): JSAny;
 extern runtime WasmTraceEnter(Context): JSAny;
 extern runtime WasmTraceExit(Context, Smi): JSAny;
@@ -489,6 +490,10 @@ builtin WasmStackGuard(): JSAny {
 
 builtin WasmStackOverflow(): JSAny {
   tail runtime::ThrowWasmStackOverflow(LoadContextFromFrame());
+}
+
+builtin WasmTraceGlobal(info: Smi): JSAny {
+  tail runtime::WasmTraceGlobal(LoadContextFromFrame(), info);
 }
 
 builtin WasmTraceMemory(info: Smi): JSAny {
