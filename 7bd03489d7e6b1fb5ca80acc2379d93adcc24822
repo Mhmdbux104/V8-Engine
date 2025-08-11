@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7cf4881d_14d93b34",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-08-11T11:52:35Z",
+      "side": 1,
+      "message": "PTAL.\nFYI, I added the one failing bot manually, and I assume that the failure is unrelated.",
+      "revId": "7bd03489d7e6b1fb5ca80acc2379d93adcc24822",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
