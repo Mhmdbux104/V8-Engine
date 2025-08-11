@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28e3f349_12d5b402",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-08-11T14:40:07Z",
+      "side": 1,
+      "message": "Looks good, just nits.",
+      "revId": "d076de7a77aca829909a401e31ade47d05b65958",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1fb0310a_871b2272",
+        "filename": "src/builtins/wasm.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 496,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-08-11T14:40:07Z",
+      "side": 1,
+      "message": "For consistency with Turbofan: `kNoContext`",
+      "range": {
+        "startLine": 496,
+        "startChar": 32,
+        "endLine": 496,
+        "endChar": 54
+      },
+      "revId": "d076de7a77aca829909a401e31ade47d05b65958",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d97aafd_6432e0be",
+        "filename": "src/runtime/runtime-test-wasm.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-08-11T14:40:07Z",
+      "side": 1,
+      "message": "nit: you don\u0027t need `frames.h` when you already have `frames-inl.h`.",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 33
+      },
+      "revId": "d076de7a77aca829909a401e31ade47d05b65958",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "766bff20_61e08d73",
+        "filename": "src/runtime/runtime-test-wasm.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 621,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-08-11T14:40:07Z",
+      "side": 1,
+      "message": "This is a relatively slow way to go about it. If you\u0027re happy with the performance of this approach, fine; if you want to speed it up, you could skip the stack iterator and pass things directly:\n- the trusted instance data could be a second parameter to this runtime function\n- execution tier, function index, and position could be additional fields on the `GlobalTracingInfo`.",
+      "range": {
+        "startLine": 617,
+        "startChar": 2,
+        "endLine": 621,
+        "endChar": 49
+      },
+      "revId": "d076de7a77aca829909a401e31ade47d05b65958",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26e53672_ce45aa67",
+        "filename": "src/runtime/runtime-test-wasm.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 663,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-08-11T14:40:07Z",
+      "side": 1,
+      "message": "while you\u0027re here: `tier()`",
+      "range": {
+        "startLine": 661,
+        "startChar": 51,
+        "endLine": 663,
+        "endChar": 67
+      },
+      "revId": "d076de7a77aca829909a401e31ade47d05b65958",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
