@@ -768,6 +768,58 @@ void MacroAssembler::LoadTrustedPointerField(Register destination,
 #endif  // V8_ENABLE_SANDBOX
 }
 
+void MacroAssembler::LoadTrustedUnknownPointerField(
+    Register destination, Operand field_operand, Register scratch,
+    std::vector<std::pair<InstanceType, Label*>> cases) {
+#ifdef V8_ENABLE_SANDBOX
+  DCHECK(!AreAliased(destination, scratch));
+  Register handle = scratch;
+  movl(handle, field_operand);
+
+  Label is_trusted_pointer_handle, done;
+  testl(handle, Immediate(kCodePointerHandleMarker));
+  j(zero, &is_trusted_pointer_handle, Label::kNear);
+
+  ResolveCodePointerHandle(destination, handle);
+  for (auto& [type, label] : cases) {
+    if (type == CODE_TYPE) {
+      jmp(label);
+    }
+  }
+  jmp(&done, Label::kNear);
+
+  bind(&is_trusted_pointer_handle);
+  ResolveTrustedPointerHandle(destination, handle, kUnknownIndirectPointerTag);
+#if V8_STATIC_ROOTS_BOOL
+  Register map = kScratchRegister;
+  LoadCompressedMap(map, destination);
+  for (auto& [type, label] : cases) {
+    if (type != CODE_TYPE) {
+      CompareInstanceTypeWithUniqueCompressedMap(map, type);
+      j(equal, label);
+    }
+  }
+#else
+  for (auto& [type, label] : cases) {
+    if (type != CODE_TYPE) {
+      IsObjectType(destination, type, kScratchRegister);
+      j(equal, label);
+    }
+  }
+#endif  // V8_STATIC_ROOTS_BOOL
+
+  bind(&done);
+  xorq(destination, destination);
+#else
+  LoadTaggedField(destination, field_operand);
+  for (auto& [type, label] : cases) {
+    IsObjectType(destination, type, scratch);
+    j(equal, label);
+  }
+  xorq(destination, destination);
+#endif  // V8_ENABLE_SANDBOX
+}
+
 void MacroAssembler::StoreTrustedPointerField(Operand dst_field_operand,
                                               Register value) {
 #ifdef V8_ENABLE_SANDBOX
@@ -806,20 +858,9 @@ void MacroAssembler::StoreIndirectPointerField(Operand dst_field_operand,
 void MacroAssembler::ResolveIndirectPointerHandle(Register destination,
                                                   Register handle,
                                                   IndirectPointerTag tag) {
+  CHECK_NE(tag, kUnknownIndirectPointerTag);
   // The tag implies which pointer table to use.
-  if (tag == kUnknownIndirectPointerTag) {
-    // In this case we have to rely on the handle marking to determine which
-    // pointer table to use.
-    Label is_trusted_pointer_handle, done;
-    testl(handle, Immediate(kCodePointerHandleMarker));
-    j(zero, &is_trusted_pointer_handle, Label::kNear);
-    ResolveCodePointerHandle(destination, handle);
-    jmp(&done, Label::kNear);
-    bind(&is_trusted_pointer_handle);
-    ResolveTrustedPointerHandle(destination, handle,
-                                kUnknownIndirectPointerTag);
-    bind(&done);
-  } else if (tag == kCodeIndirectPointerTag) {
+  if (tag == kCodeIndirectPointerTag) {
     ResolveCodePointerHandle(destination, handle);
   } else {
     ResolveTrustedPointerHandle(destination, handle, tag);
@@ -829,6 +870,8 @@ void MacroAssembler::ResolveIndirectPointerHandle(Register destination,
 void MacroAssembler::ResolveTrustedPointerHandle(Register destination,
                                                  Register handle,
                                                  IndirectPointerTag tag) {
+  // This function must not be used to resolve kUnknownIndirectPointerTag. Use
+  // LoadTrustedUnknownPointerField for that instead.
   DCHECK_NE(tag, kCodeIndirectPointerTag);
   DCHECK(!AreAliased(handle, destination));
   shrl(handle, Immediate(kTrustedPointerHandleShift));
