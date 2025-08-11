@@ -67,6 +67,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "6b7a3c09_6091b463",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-08-11T12:04:57Z",
+      "side": 1,
+      "message": "Ah, good to know, I had missed that news.\n\nDo you know whether those future chips will actually support 512 bit wide operations in silicon, or will they (as some other chips do it, AFAIK) use microcode to map 512 bit instructions onto sequentially executed 256 bit micro ops? In other words, will revectorizing to 512-bit instructions actually have a performance benefit over 256-bit instructions?\n\nAnyway, I\u0027ll leave it up to you. I do think that in the current state of this code, having `size()` as a dynamic accessor isn\u0027t pulling its weight. But if you think it\u0027ll be useful soon, we can keep it.",
+      "parentUuid": "92867c1c_fec42793",
+      "range": {
+        "startLine": 224,
+        "startChar": 2,
+        "endLine": 224,
+        "endChar": 39
+      },
+      "revId": "06d45eaf9cfceb357d616e7eabf8902f27d0efe7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "25847d66_838aff9d",
         "filename": "src/compiler/turboshaft/wasm-revec-reducer.h",
         "patchSetId": 1

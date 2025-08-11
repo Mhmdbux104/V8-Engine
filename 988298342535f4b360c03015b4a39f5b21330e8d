@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc2019da_b2fb1b95",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-08-11T12:04:57Z",
+      "side": 1,
+      "message": "Turned it into a TODO.",
+      "parentUuid": "44002d1d_c5b049fd",
+      "range": {
+        "startLine": 38,
+        "startChar": 6,
+        "endLine": 38,
+        "endChar": 18
+      },
+      "revId": "988298342535f4b360c03015b4a39f5b21330e8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "34c1cca4_9c138c7b",
@@ -71,6 +95,24 @@
       "writtenOn": "2025-08-08T08:44:41Z",
       "side": 1,
       "message": "@jie.pan@intel.com will help check this.",
+      "revId": "988298342535f4b360c03015b4a39f5b21330e8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db2886d0_0a797033",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-08-11T12:04:57Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "34c1cca4_9c138c7b",
       "revId": "988298342535f4b360c03015b4a39f5b21330e8d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -112,6 +154,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "a29bc3a9_4ba9845d",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-08-11T12:04:57Z",
+      "side": 1,
+      "message": "Sure, a separate patch sounds good.",
+      "parentUuid": "44f9501d_8618537a",
+      "revId": "988298342535f4b360c03015b4a39f5b21330e8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "e33dfd9c_b1e0dc65",
         "filename": "src/compiler/turboshaft/wasm-revec-reducer.cc",
         "patchSetId": 2
@@ -123,6 +183,24 @@
       "writtenOn": "2025-08-08T08:44:41Z",
       "side": 1,
       "message": "Ok, sure. This is an early check on the inputs of node0 and node1, to see if their op kind matches. If not, it will fail when call BuildTreeRec. Swap the inputs in case they have matched op kind and continue to grow the tree. We can add a description or example in a seperate CL.",
+      "revId": "988298342535f4b360c03015b4a39f5b21330e8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0768e87b_826aa591",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 449,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-08-11T12:04:57Z",
+      "side": 1,
+      "message": "OK, that makes sense.\n\nOn a closer look though, checking `op0.kind` for being commutative and then swapping `op1`\u0027s inputs looks like a bug. I think it\u0027s fine because the caller ensures that the two kinds are the same anyway, but it certainly looks less confusing here if we check `op1.kind`.",
+      "parentUuid": "e33dfd9c_b1e0dc65",
       "revId": "988298342535f4b360c03015b4a39f5b21330e8d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -150,6 +228,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "22902742_7dd95481",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 861,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-08-11T12:04:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bff431c2_439c9283",
+      "range": {
+        "startLine": 850,
+        "startChar": 2,
+        "endLine": 861,
+        "endChar": 3
+      },
+      "revId": "988298342535f4b360c03015b4a39f5b21330e8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "555aa1ba_b11fb291",
@@ -167,6 +269,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e8a5fe3_f1d5d59b",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 905,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-08-11T12:04:57Z",
+      "side": 1,
+      "message": "Dropped the separators (although I kind of liked them, to indicate that some of the comments are \"headlines\" describing entire sections of the function).\n\nI found the separate function confusing because it makes it harder to tell which properties have already been checked. Specifically, some of the code below doesn\u0027t make sense if you don\u0027t keep in mind that `op0.opcode \u003d\u003d op1.opcode` is already guaranteed when we get there.",
+      "parentUuid": "555aa1ba_b11fb291",
+      "revId": "988298342535f4b360c03015b4a39f5b21330e8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b7432009_08273500",
@@ -180,6 +300,24 @@
       "writtenOn": "2025-08-08T08:44:41Z",
       "side": 1,
       "message": "We use node0 to match duplicate PackNode and IntersectPackNode. But yes, there is a bug that node0 may be packed into an IntersectPackNode but not PackNode and we need to check even {GetPackNode(node0)} returned null. I once consider to always create a ForcePackNode if node is added to IntersectPackNode but not in PackNode yet. It may introduce more complexity and seems unnecessary but I missed this one. I can submit a fix in a seperate CL. Or you want to fix it?",
+      "revId": "988298342535f4b360c03015b4a39f5b21330e8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe84c4ed_e9cebda3",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 990,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-08-11T12:04:57Z",
+      "side": 1,
+      "message": "Please fix it in a separate CL.",
+      "parentUuid": "b7432009_08273500",
       "revId": "988298342535f4b360c03015b4a39f5b21330e8d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -203,6 +341,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "1d91f3b8_05820001",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 993,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-08-11T12:04:57Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "012fb985_a22b314f",
+      "revId": "988298342535f4b360c03015b4a39f5b21330e8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "68a35823_42d9bb33",
         "filename": "src/compiler/turboshaft/wasm-revec-reducer.cc",
         "patchSetId": 2
@@ -214,6 +370,24 @@
       "writtenOn": "2025-08-08T08:44:41Z",
       "side": 1,
       "message": "Yes. For reduce seed, e.g. sum \u003d a128 + b128, we cannot decide the order of a128 and b128 at the very beginning until we traverse to the leaf loads and get the correct order.",
+      "revId": "988298342535f4b360c03015b4a39f5b21330e8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a73ce17_cae519e3",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1083,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-08-11T12:04:57Z",
+      "side": 1,
+      "message": "Acknowledged.",
+      "parentUuid": "68a35823_42d9bb33",
       "revId": "988298342535f4b360c03015b4a39f5b21330e8d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -231,6 +405,24 @@
       "writtenOn": "2025-08-08T08:44:41Z",
       "side": 1,
       "message": "Yes, I think we can remove them as we already set {should_reduce_} to skip the reducer.",
+      "revId": "988298342535f4b360c03015b4a39f5b21330e8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5b69a10_9e017b1e",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1493,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-08-11T12:04:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b8fbd3e9_56165c1d",
       "revId": "988298342535f4b360c03015b4a39f5b21330e8d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -258,6 +450,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2422a3a6_02bc9b71",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1530,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-08-11T12:04:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "beee4a6b_68f9d9f9",
+      "range": {
+        "startLine": 1530,
+        "startChar": 20,
+        "endLine": 1530,
+        "endChar": 28
+      },
+      "revId": "988298342535f4b360c03015b4a39f5b21330e8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "480e1931_36869c27",
@@ -275,6 +491,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "088b8e69_033e70d8",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 703,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-08-11T12:04:57Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "480e1931_36869c27",
+      "revId": "988298342535f4b360c03015b4a39f5b21330e8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2708cd82_d78320a7",
@@ -288,6 +522,30 @@
       "writtenOn": "2025-08-08T17:20:04Z",
       "side": 1,
       "message": "```suggestion\n        // The current index may already be reduced by the IntersectPackNode.\n```",
+      "range": {
+        "startLine": 1210,
+        "startChar": 29,
+        "endLine": 1210,
+        "endChar": 51
+      },
+      "revId": "988298342535f4b360c03015b4a39f5b21330e8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c219d5d_422dad6b",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1210,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-08-11T12:04:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2708cd82_d78320a7",
       "range": {
         "startLine": 1210,
         "startChar": 29,
@@ -321,6 +579,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "52d8e52f_535028ae",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1245,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-08-11T12:04:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bda7a86e_d3616674",
+      "range": {
+        "startLine": 1245,
+        "startChar": 28,
+        "endLine": 1245,
+        "endChar": 42
+      },
+      "revId": "988298342535f4b360c03015b4a39f5b21330e8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bf95b042_cba035d1",
@@ -334,6 +616,24 @@
       "writtenOn": "2025-08-08T08:44:41Z",
       "side": 1,
       "message": "OK, we will take a look whether it is still needed. Most tests are added to \"cctest/wasm/test-run-wasm-simd.cc\" for Turboshaft.",
+      "revId": "988298342535f4b360c03015b4a39f5b21330e8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f17575e_e286638f",
+        "filename": "test/unittests/compiler/revec-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-08-11T12:04:57Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "bf95b042_cba035d1",
       "revId": "988298342535f4b360c03015b4a39f5b21330e8d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
