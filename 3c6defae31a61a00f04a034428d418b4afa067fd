@@ -16,6 +16,23 @@
       "message": "Could you add info ahout port commit id like:\n```\nPort commit 7cd9c2ef78acaf67ce8d47a12da91dfce709ae15\n```",
       "revId": "3c6defae31a61a00f04a034428d418b4afa067fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aadcc323_0d85742d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1572588
+      },
+      "writtenOn": "2025-08-11T07:55:39Z",
+      "side": 1,
+      "message": "Hi Kapser, would you mind adding the bugID and port source link to the commit msg?\n\nPort commit 7cd9c2ef78acaf67ce8d47a12da91dfce709ae15\n\nBug: 436810970",
+      "revId": "3c6defae31a61a00f04a034428d418b4afa067fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
