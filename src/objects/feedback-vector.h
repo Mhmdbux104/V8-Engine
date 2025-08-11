@@ -958,7 +958,11 @@ class V8_EXPORT_PRIVATE FeedbackNexus final {
     return vector()->GetLanguageMode(slot());
   }
 
+  static inline InlineCacheHint GetInlineCacheHintForFieldIndex(
+      int field_index, bool is_inobject, bool is_double);
+
   InlineCacheState ic_state() const;
+  InlineCacheHint ic_hint() const;
   bool IsUninitialized() const {
     return ic_state() == InlineCacheState::UNINITIALIZED;
   }
