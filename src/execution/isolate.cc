@@ -4779,6 +4779,7 @@ void Isolate::Deinit() {
 void Isolate::SetIsolateThreadLocals(Isolate* isolate,
                                      PerIsolateThreadData* data) {
   Isolate::SetCurrent(isolate);
+  LocalHeap::SetCurrent(isolate ? isolate->main_thread_local_heap() : nullptr);
   g_current_per_isolate_thread_data_ = data;
 
 #ifdef V8_COMPRESS_POINTERS_IN_MULTIPLE_CAGES
@@ -5737,13 +5738,15 @@ bool Isolate::Init(SnapshotData* startup_snapshot_data,
     trusted_pointer_table().InitializeSpace(heap()->trusted_pointer_space());
 #endif  // V8_ENABLE_SANDBOX
   }
-  isolate_group()->SetupReadOnlyHeap(this, read_only_snapshot_data, can_rehash);
-  heap_.SetUpSpaces(isolate_data_.new_allocation_info_,
-                    isolate_data_.old_allocation_info_);
 
   DCHECK_EQ(this, Isolate::Current());
   PerIsolateThreadData* const current_data = CurrentPerIsolateThreadData();
   DCHECK_EQ(current_data->isolate(), this);
+
+  SetIsolateThreadLocals(this, current_data);
+  isolate_group()->SetupReadOnlyHeap(this, read_only_snapshot_data, can_rehash);
+  heap_.SetUpSpaces(isolate_data_.new_allocation_info_,
+                    isolate_data_.old_allocation_info_);
   SetIsolateThreadLocals(this, current_data);
 
   if (OwnsStringTables()) {
