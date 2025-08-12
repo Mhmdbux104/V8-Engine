@@ -16,6 +16,40 @@
       "message": "PTAL",
       "revId": "9c287701ca2b16dedd0c7bad32f0f4a5cab7d50e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75bf438f_900da530",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-08-12T15:02:30Z",
+      "side": 1,
+      "message": "lgtm with a nit",
+      "revId": "9c287701ca2b16dedd0c7bad32f0f4a5cab7d50e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b0c911f_8e3c1450",
+        "filename": "src/objects/heap-object.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 618,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-08-12T15:02:30Z",
+      "side": 1,
+      "message": "Extending `HEAP_OBJECT_ORDINARY_TYPE_LIST_BASE` with this type might be a better alternative.",
+      "revId": "9c287701ca2b16dedd0c7bad32f0f4a5cab7d50e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
