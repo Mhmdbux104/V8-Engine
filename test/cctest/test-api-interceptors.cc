@@ -5996,7 +5996,8 @@ Local<Object> BuildWrappedObject(v8::Isolate* isolate, T* data) {
   templ->SetInternalFieldCount(1);
   auto instance =
       templ->NewInstance(isolate->GetCurrentContext()).ToLocalChecked();
-  instance->SetAlignedPointerInInternalField(0, data);
+  instance->SetAlignedPointerInInternalField(
+      0, data, v8::EmbedderDataTypeTag::kFirstTag);
   return instance;
 }
 

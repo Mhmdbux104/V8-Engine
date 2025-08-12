@@ -3306,7 +3306,8 @@ THREADED_TEST(GlobalObjectHasRealIndexedProperty) {
 static void CheckAlignedPointerInInternalField(Local<v8::Object> obj,
                                                void* value) {
   CHECK(HAS_SMI_TAG(reinterpret_cast<i::Address>(value)));
-  obj->SetAlignedPointerInInternalField(0, value);
+  obj->SetAlignedPointerInInternalField(0, value,
+                                        v8::EmbedderDataTypeTag::kFirstTag);
   i::heap::InvokeMajorGC(CcTest::heap());
   CHECK_EQ(value, obj->GetAlignedPointerFromInternalField(0));
   CHECK_EQ(value,
@@ -3365,7 +3366,10 @@ THREADED_TEST(SetAlignedPointerInInternalFields) {
   int indices[] = {0, 1};
   void* values[] = {heap_allocated_1, heap_allocated_2};
 
-  obj->SetAlignedPointerInInternalFields(2, indices, values);
+  START_ALLOW_USE_DEPRECATED()
+  obj->SetAlignedPointerInInternalFields(2, indices, values,
+                                         v8::EmbedderDataTypeTag::kLastTag);
+  END_ALLOW_USE_DEPRECATED()
   i::heap::InvokeMajorGC(CcTest::heap());
   {
     v8::SealHandleScope no_handle_leak(isolate);
@@ -3380,7 +3384,11 @@ THREADED_TEST(SetAlignedPointerInInternalFields) {
 
   indices[0] = 1;
   indices[1] = 0;
-  obj->SetAlignedPointerInInternalFields(2, indices, values);
+  START_ALLOW_USE_DEPRECATED()
+  obj->SetAlignedPointerInInternalFields(2, indices, values,
+                                         v8::EmbedderDataTypeTag::kLastTag);
+  END_ALLOW_USE_DEPRECATED()
+
   i::heap::InvokeMajorGC(CcTest::heap());
   CHECK_EQ(heap_allocated_2, obj->GetAlignedPointerFromInternalField(0));
   CHECK_EQ(heap_allocated_1, obj->GetAlignedPointerFromInternalField(1));
@@ -3398,7 +3406,8 @@ static void CheckAlignedPointerInEmbedderData(LocalContext* env,
                                               v8::Local<v8::Object> some_obj,
                                               int index, void* value) {
   CHECK_EQ(0, static_cast<int>(reinterpret_cast<uintptr_t>(value) & 0x1));
-  (*env)->SetAlignedPointerInEmbedderData(index, value);
+  (*env)->SetAlignedPointerInEmbedderData(index, value,
+                                          v8::EmbedderDataTypeTag::kFirstTag);
   i::heap::InvokeMajorGC(CcTest::heap());
   CHECK_EQ(value, (*env)->GetAlignedPointerFromEmbedderData(index));
   CHECK_EQ(value,
@@ -3439,7 +3448,9 @@ THREADED_TEST(EmbedderDataAlignedPointers) {
 
   // Test growing of the embedder data's backing store.
   for (int i = 0; i < 100; i++) {
-    env->SetAlignedPointerInEmbedderData(i, AlignedTestPointer(i));
+    env->SetAlignedPointerInEmbedderData(
+        i, AlignedTestPointer(i),
+        static_cast<v8::EmbedderDataTypeTag>(i % V8_EMBEDDER_DATA_TAG_COUNT));
   }
   i::heap::InvokeMajorGC(CcTest::heap());
   for (int i = 0; i < 100; i++) {
@@ -4612,7 +4623,8 @@ Local<v8::Object> NewObjectForIntKey(
     int key) {
   auto local = Local<v8::ObjectTemplate>::New(isolate, templ);
   auto obj = local->NewInstance(isolate->GetCurrentContext()).ToLocalChecked();
-  obj->SetAlignedPointerInInternalField(0, IntKeyToVoidPointer(key));
+  obj->SetAlignedPointerInInternalField(0, IntKeyToVoidPointer(key),
+                                        v8::EmbedderDataTypeTag::kFirstTag);
   return obj;
 }
 
@@ -8359,11 +8371,13 @@ void InternalFieldCallback(bool global_gc) {
     t1 = new Trivial(42);
     t2 = new Trivial2(103, 9);
 
-    obj->SetAlignedPointerInInternalField(0, t1);
+    obj->SetAlignedPointerInInternalField(0, t1,
+                                          v8::EmbedderDataTypeTag::kFirstTag);
     t1 = reinterpret_cast<Trivial*>(obj->GetAlignedPointerFromInternalField(0));
     CHECK_EQ(42, t1->x());
 
-    obj->SetAlignedPointerInInternalField(1, t2);
+    obj->SetAlignedPointerInInternalField(1, t2,
+                                          v8::EmbedderDataTypeTag::kFirstTag);
     t2 =
         reinterpret_cast<Trivial2*>(obj->GetAlignedPointerFromInternalField(1));
     CHECK_EQ(103, t2->x());
@@ -28535,7 +28549,8 @@ bool SetupTest(v8::Local<v8::Value> initial_value, LocalContext* env,
   v8::Local<v8::Object> object =
       object_template->NewInstance(env->local()).ToLocalChecked();
   object->SetAlignedPointerInInternalField(kV8WrapperObjectIndex,
-                                           reinterpret_cast<void*>(checker));
+                                           reinterpret_cast<void*>(checker),
+                                           v8::EmbedderDataTypeTag::kFirstTag);
 
   CHECK((*env)
             ->Global()
@@ -28726,7 +28741,8 @@ void CheckApiObjectArg() {
   v8::Local<v8::Object> api_obj =
       api_obj_template->NewInstance(env.local()).ToLocalChecked();
   api_obj->SetAlignedPointerInInternalField(
-      kV8WrapperObjectIndex, reinterpret_cast<void*>(&embedder_obj));
+      kV8WrapperObjectIndex, reinterpret_cast<void*>(&embedder_obj),
+      v8::EmbedderDataTypeTag::kLastTag);
   CHECK(env->Global()
             ->Set(env.local(), v8_str("api_object"), api_obj)
             .FromJust());
@@ -29780,7 +29796,8 @@ struct SeqOneByteStringChecker {
     v8::Local<v8::Object> object =
         object_template->NewInstance(env.local()).ToLocalChecked();
     object->SetAlignedPointerInInternalField(kV8WrapperObjectIndex,
-                                             reinterpret_cast<void*>(&checker));
+                                             reinterpret_cast<void*>(&checker),
+                                             v8::EmbedderDataTypeTag::kLastTag);
     CHECK((*env)
               ->Global()
               ->Set(env.local(), v8_str("receiver"), object)

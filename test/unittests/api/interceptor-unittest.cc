@@ -163,7 +163,8 @@ class InterceptorLoggingTest : public TestWithNativeContext {
         IndexedPropertyDefiner, IndexedPropertyDescriptor));
     v8::Local<v8::Object> instance =
         templ->NewInstance(context()).ToLocalChecked();
-    instance->SetAlignedPointerInInternalField(kTestIndex, this);
+    instance->SetAlignedPointerInInternalField(
+        kTestIndex, this, v8::EmbedderDataTypeTag::kFirstTag);
     SetGlobalProperty("obj", instance);
   }
 

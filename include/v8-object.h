@@ -26,6 +26,17 @@ template <typename T>
 class PropertyCallbackInfo;
 
 /**
+ * A tag for embedder pointer slots. Objects with different C++ types should use
+ * different values of EmbedderDataTypeTag when written to embedder data. The
+ * range of `EmbedderDataTypeTag` is picked arbitrarily. If
+ * V8_EMBEDDER_DATA_TAG_COUNT is not sufficient, it can be increased.
+ */
+enum class EmbedderDataTypeTag : uint16_t {
+  kFirstTag = 0,
+  kLastTag = kFirstTag + V8_EMBEDDER_DATA_TAG_COUNT,
+};
+
+/**
  * A private symbol
  *
  * This is an experimental feature. Use at your own risk.
@@ -546,9 +557,24 @@ class V8_EXPORT Object : public Value {
    * a field, GetAlignedPointerFromInternalField must be used, everything else
    * leads to undefined behavior.
    */
+  V8_DEPRECATE_SOON(
+      "Use SetAlignedPointerInInternalField with EmbedderDataTypeTag parameter "
+      "instead.")
   void SetAlignedPointerInInternalField(int index, void* value);
+
+  void SetAlignedPointerInInternalField(int index, void* value,
+                                        EmbedderDataTypeTag tag);
+
+  V8_DEPRECATE_SOON(
+      "Use SetAlignedPointerInInternalFields with EmbedderDataTypeTag "
+      "parameter instead.")
   void SetAlignedPointerInInternalFields(int argc, int indices[],
                                          void* values[]);
+
+  V8_DEPRECATE_SOON("Use SetAlignedPointerInInternalField in a loop instead.")
+  void SetAlignedPointerInInternalFields(int argc, int indices[],
+                                         void* values[],
+                                         EmbedderDataTypeTag tag);
 
   // Type information for a Wrappable object that got wrapped with
   // `v8::Object::Wrap()`.
