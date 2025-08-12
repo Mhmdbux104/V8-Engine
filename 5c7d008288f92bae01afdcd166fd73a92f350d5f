@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de2aef59_e7883510",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-08-12T23:11:47Z",
+      "side": 1,
+      "message": "Apparently I forgot to check for JSTypedArray. I think applying the same improvement to JSTypedArrays is a follow-up to this project. So for now, I redirect it to the slow path.",
+      "revId": "5c7d008288f92bae01afdcd166fd73a92f350d5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
