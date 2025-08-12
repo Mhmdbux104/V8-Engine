@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "467ca345_f2472198",
+        "filename": "src/builtins/wasm.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 496,
+      "author": {
+        "id": 4208972
+      },
+      "writtenOn": "2025-08-12T08:30:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1fb0310a_871b2272",
+      "range": {
+        "startLine": 496,
+        "startChar": 32,
+        "endLine": 496,
+        "endChar": 54
+      },
+      "revId": "d076de7a77aca829909a401e31ade47d05b65958",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6d97aafd_6432e0be",
@@ -54,6 +78,30 @@
       "writtenOn": "2025-08-11T14:40:07Z",
       "side": 1,
       "message": "nit: you don\u0027t need `frames.h` when you already have `frames-inl.h`.",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 33
+      },
+      "revId": "d076de7a77aca829909a401e31ade47d05b65958",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e94e1b2_72be2203",
+        "filename": "src/runtime/runtime-test-wasm.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 4208972
+      },
+      "writtenOn": "2025-08-12T08:30:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6d97aafd_6432e0be",
       "range": {
         "startLine": 14,
         "startChar": 0,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "41277474_a220e4b4",
+        "filename": "src/runtime/runtime-test-wasm.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 621,
+      "author": {
+        "id": 4208972
+      },
+      "writtenOn": "2025-08-12T08:30:19Z",
+      "side": 1,
+      "message": "Thanks for the suggestion. But I think, for my use case at least, it\u0027s fast enough.",
+      "parentUuid": "766bff20_61e08d73",
+      "range": {
+        "startLine": 617,
+        "startChar": 2,
+        "endLine": 621,
+        "endChar": 49
+      },
+      "revId": "d076de7a77aca829909a401e31ade47d05b65958",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "26e53672_ce45aa67",
@@ -100,6 +172,30 @@
       "writtenOn": "2025-08-11T14:40:07Z",
       "side": 1,
       "message": "while you\u0027re here: `tier()`",
+      "range": {
+        "startLine": 661,
+        "startChar": 51,
+        "endLine": 663,
+        "endChar": 67
+      },
+      "revId": "d076de7a77aca829909a401e31ade47d05b65958",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebeae714_4b3d5760",
+        "filename": "src/runtime/runtime-test-wasm.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 663,
+      "author": {
+        "id": 4208972
+      },
+      "writtenOn": "2025-08-12T08:30:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "26e53672_ce45aa67",
       "range": {
         "startLine": 661,
         "startChar": 51,
