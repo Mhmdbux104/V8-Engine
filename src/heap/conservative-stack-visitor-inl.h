@@ -8,6 +8,7 @@
 #include "src/heap/conservative-stack-visitor.h"
 // Include the non-inl header before the rest of the headers.
 
+#include "src/base/region-allocator.h"
 #include "src/common/globals.h"
 #include "src/execution/isolate-inl.h"
 #include "src/heap/heap-layout.h"
@@ -35,7 +36,7 @@ ConservativeStackVisitorBase<ConcreteVisitor>::ConservativeStackVisitorBase(
       code_address_region_(isolate->heap()->code_region()),
 #endif
 #ifdef V8_ENABLE_SANDBOX
-      trusted_cage_base_(isolate->isolate_data()->trusted_cage_base_address()),
+      trusted_cage_base_(isolate->trusted_cage_base()),
 #endif
       root_visitor_(root_visitor),
       allocator_(isolate->heap()->memory_allocator()) {
@@ -68,6 +69,14 @@ Address ConservativeStackVisitorBase<ConcreteVisitor>::FindBasePtr(
 #ifdef V8_COMPRESS_POINTERS
   DCHECK(IsInterestingCage(cage_base));
 #endif  // V8_COMPRESS_POINTERS
+
+#ifdef V8_ENABLE_SANDBOX
+  if (maybe_inner_ptr <
+      base::RegionAllocator::GetRedZoneEndForAddress(cage_base.address())) {
+    return kNullAddress;
+  }
+#endif  // V8_ENABLE_SANDBOX
+
   // Check if the pointer is contained by a normal or large page owned by this
   // heap. Bail out if it is not.
   // TODO(379788114): Consider introducing a bloom filter for pages.
