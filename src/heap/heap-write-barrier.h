@@ -27,6 +27,19 @@ class MarkCompactCollector;
 class MarkingBarrier;
 class RelocInfo;
 
+// A scoped object that determines the write barrier mode for a given object.
+// The mode is only valid for the lifetime of this object.
+class V8_NODISCARD WriteBarrierModeScope final {
+ public:
+  explicit WriteBarrierModeScope(WriteBarrierMode mode) : mode_(mode) {}
+
+  WriteBarrierMode mode() const { return mode_; }
+  explicit operator WriteBarrierMode() const { return mode_; }
+
+ private:
+  const WriteBarrierMode mode_;
+};
+
 // Write barrier interface. It's preferred to use the macros defined in
 // `object-macros.h`.
 //
@@ -45,7 +58,7 @@ class V8_EXPORT_PRIVATE WriteBarrier final {
   static int SharedMarkingFromCode(Address raw_host, Address raw_slot);
   static int SharedFromCode(Address raw_host, Address raw_slot);
 
-  static inline WriteBarrierMode GetWriteBarrierModeForObject(
+  static inline WriteBarrierModeScope GetWriteBarrierModeForObject(
       Tagged<HeapObject> object, const DisallowGarbageCollection& promise);
 
   template <typename T>
@@ -122,6 +135,8 @@ class V8_EXPORT_PRIVATE WriteBarrier final {
   static constexpr bool kUninterestingPagesCanBeSkipped = true;
 
  private:
+  static inline WriteBarrierMode ComputeWriteBarrierModeForObject(
+      Tagged<HeapObject> object, const DisallowGarbageCollection& promise);
   static bool PageFlagsAreConsistent(Tagged<HeapObject> object);
 
   static inline bool IsImmortalImmovableHeapObject(Tagged<HeapObject> object);
