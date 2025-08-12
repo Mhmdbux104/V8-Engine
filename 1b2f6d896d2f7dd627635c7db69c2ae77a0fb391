@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ccb53893_c1109e87",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-08-12T14:33:06Z",
+      "side": 1,
+      "message": "Jakob, PTAL as you requested this.\nGemini also sneaked a few unrelated cleanups in.\nThibaud for owner\u0027s review.",
+      "revId": "1b2f6d896d2f7dd627635c7db69c2ae77a0fb391",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
