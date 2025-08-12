@@ -16,6 +16,23 @@
       "message": "thanks for the review",
       "revId": "e6ab97a1dad15b8d4cb194cf5f1ffcf68e6ff8e9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1716203_6416c468",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-08-12T08:36:57Z",
+      "side": 1,
+      "message": "+Clemens as second reviewer.",
+      "revId": "e6ab97a1dad15b8d4cb194cf5f1ffcf68e6ff8e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
