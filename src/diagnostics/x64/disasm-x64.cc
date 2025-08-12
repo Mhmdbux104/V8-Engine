@@ -835,7 +835,7 @@ int DisassemblerX64::ShiftInstruction(uint8_t* data) {
   }
   count += PrintRightOperand(data + count);
   if (op == 0xD2) {
-    AppendToBuffer(", cl");
+    AppendToBuffer(",cl");
   } else {
     int imm8 = -1;
     if (op == 0xD0) {
@@ -845,7 +845,7 @@ int DisassemblerX64::ShiftInstruction(uint8_t* data) {
       imm8 = *(data + count);
       count++;
     }
-    AppendToBuffer(", %d", imm8);
+    AppendToBuffer(",%d", imm8);
   }
   return count;
 }
@@ -2138,9 +2138,9 @@ int DisassemblerX64::TwoByteOpcodeInstruction(uint8_t* data) {
     current += PrintOperands("xadd", OPER_REG_OP_ORDER, current);
   } else if (opcode == 0xC2) {
     // cmpps xmm, xmm/m128, imm8
-    AppendToBuffer("cmpps %s, ", NameOfXMMRegister(regop));
+    AppendToBuffer("cmpps %s,", NameOfXMMRegister(regop));
     current += PrintRightXMMOperand(current);
-    AppendToBuffer(", %s", cmp_pseudo_op[*current]);
+    AppendToBuffer(",%s", cmp_pseudo_op[*current]);
     current += 1;
   } else if (opcode == 0xC6) {
     // shufps xmm, xmm/m128, imm8
