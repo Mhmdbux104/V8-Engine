@@ -1,0 +1,510 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e95ee8b_01122180",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 60
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-08-12T12:33:49Z",
+      "side": 1,
+      "message": "tiny nit: space between `]` and subject",
+      "range": {
+        "startLine": 7,
+        "startChar": 10,
+        "endLine": 7,
+        "endChar": 11
+      },
+      "revId": "7c41a478281fcceb24db1a41227fe17daae39d42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3505b051_3408e61c",
+        "filename": "src/common/message-template.h",
+        "patchSetId": 60
+      },
+      "lineNbr": 768,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-08-12T12:33:49Z",
+      "side": 1,
+      "message": "no longer needed?",
+      "range": {
+        "startLine": 768,
+        "startChar": 4,
+        "endLine": 768,
+        "endChar": 33
+      },
+      "revId": "7c41a478281fcceb24db1a41227fe17daae39d42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4471c63f_0566d508",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 60
+      },
+      "lineNbr": 2302,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-08-12T12:33:49Z",
+      "side": 1,
+      "message": "In the AST classes, `AsFoo` returns `nullptr` if the node type doesn\u0027t match, so you can clean this function up a bit by checking something like:\n\n```\nExpressionStatement* expr_stmt \u003d stmt-\u003eAsExpressionStatement();\nif (!expr_stmt) return false;\nAssignment* assign \u003d expr_stmt-\u003eexpression()-\u003eAsAssignment();\nif (!assign) return false;\n```\netc., throughout.",
+      "range": {
+        "startLine": 2300,
+        "startChar": 0,
+        "endLine": 2302,
+        "endChar": 75
+      },
+      "revId": "7c41a478281fcceb24db1a41227fe17daae39d42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb466d3b_c40d304b",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 60
+      },
+      "lineNbr": 2308,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-08-12T12:33:49Z",
+      "side": 1,
+      "message": "I don\u0027t think these can ever be null, these can probably be DCHECKs",
+      "range": {
+        "startLine": 2308,
+        "startChar": 2,
+        "endLine": 2308,
+        "endChar": 38
+      },
+      "revId": "7c41a478281fcceb24db1a41227fe17daae39d42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3603ada5_4c506c59",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 60
+      },
+      "lineNbr": 2324,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-08-12T12:33:49Z",
+      "side": 1,
+      "message": "no need to test if you already tested IsPropertyName",
+      "range": {
+        "startLine": 2323,
+        "startChar": 36,
+        "endLine": 2324,
+        "endChar": 59
+      },
+      "revId": "7c41a478281fcceb24db1a41227fe17daae39d42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bec1fca0_b4c64ec3",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 60
+      },
+      "lineNbr": 2332,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-08-12T12:33:49Z",
+      "side": 1,
+      "message": "for readability, don\u0027t overwrite `prop` here, but set a new variable. Then you also don\u0027t need `out_prop`",
+      "range": {
+        "startLine": 2332,
+        "startChar": 2,
+        "endLine": 2332,
+        "endChar": 6
+      },
+      "revId": "7c41a478281fcceb24db1a41227fe17daae39d42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ac148eb_257ef1e0",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 60
+      },
+      "lineNbr": 2335,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-08-12T12:33:49Z",
+      "side": 1,
+      "message": "`IsStringLiteral`",
+      "range": {
+        "startLine": 2334,
+        "startChar": 0,
+        "endLine": 2335,
+        "endChar": 58
+      },
+      "revId": "7c41a478281fcceb24db1a41227fe17daae39d42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7957c007_c31c70ee",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 60
+      },
+      "lineNbr": 2340,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-08-12T12:33:49Z",
+      "side": 1,
+      "message": "nit: braces around single-line returns",
+      "range": {
+        "startLine": 2334,
+        "startChar": 0,
+        "endLine": 2340,
+        "endChar": 17
+      },
+      "revId": "7c41a478281fcceb24db1a41227fe17daae39d42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8b520a9_ae7beddc",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 60
+      },
+      "lineNbr": 2344,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-08-12T12:33:49Z",
+      "side": 1,
+      "message": "I think you have to further restrict the variable/variableproxy here, to make sure it\u0027s not overwritable by a setter, e.g.\n\n```\nlet foo \u003d {\n  get prototype() {\n    console.log(\"foo.prototype getter\");\n    foo \u003d {};\n    return {prototype:{}};\n  }\n});\nfoo.prototype.k1 \u003d 1;\nfoo.prototype.k2 \u003d 2;\n```\n\nthis should only print `foo.prototype getter` once because the first `foo.prototype` access will overwrite `foo` itself, and I think your slow path doesn\u0027t reload the object itself.\n\nI think the restriction can be that it\u0027s one of:\n\n  1. `VariableLocation::LOCAL` (locals can\u0027t be read or modified by other function\u0027s side effects)\n  2. `VariableLocation::PARAMETER` (parameters can be read by other function\u0027s side effects, but not modified, so I think they\u0027re ok)\n  3. `VariableLocation::CONTEXT` _and_ `variable-\u003emaybe_assigned() \u003d\u003d kNotAssigned`\n\nYou can write tests which create `VariableLocation::UNALLOCATED` by having `foo` be a global, and `VariableLocation::LOOKUP` by having `foo` be something that can be shadowed by an `eval`, e.g.\n\n```\nfunction test() {\n  var foo \u003d function(){};\n  (function inner_test() {\n\n    eval(\"var foo \u003d { prototype: { set k1(){ foo \u003d {prototype:{}}; } };\");\n    \n    foo.prototype.k1 \u003d 1;\n    foo.prototype.k2 \u003d 2;\n  \n  })();\n}\n```",
+      "range": {
+        "startLine": 2344,
+        "startChar": 20,
+        "endLine": 2344,
+        "endChar": 35
+      },
+      "revId": "7c41a478281fcceb24db1a41227fe17daae39d42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61fc5b34_283a3706",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 60
+      },
+      "lineNbr": 2349,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-08-12T12:33:49Z",
+      "side": 1,
+      "message": "how about extracting the Variable on first proto assignment, and passing in a `Variable**` instead of an `Expression**`?",
+      "range": {
+        "startLine": 2349,
+        "startChar": 13,
+        "endLine": 2349,
+        "endChar": 45
+      },
+      "revId": "7c41a478281fcceb24db1a41227fe17daae39d42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67ce9711_a0ba1c85",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 60
+      },
+      "lineNbr": 2352,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-08-12T12:33:49Z",
+      "side": 1,
+      "message": "is this tested?",
+      "range": {
+        "startLine": 2351,
+        "startChar": 0,
+        "endLine": 2352,
+        "endChar": 17
+      },
+      "revId": "7c41a478281fcceb24db1a41227fe17daae39d42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc89f5b5_8f9029d2",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 60
+      },
+      "lineNbr": 2374,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-08-12T12:33:49Z",
+      "side": 1,
+      "message": "if you made `var` a `Variable*`, this could directly call `BuildVariableLoad`.",
+      "range": {
+        "startLine": 2372,
+        "startChar": 0,
+        "endLine": 2374,
+        "endChar": 32
+      },
+      "revId": "7c41a478281fcceb24db1a41227fe17daae39d42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a8f9b53_aa4fbcaa",
+        "filename": "src/interpreter/bytecodes.h",
+        "patchSetId": 60
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-08-12T12:33:49Z",
+      "side": 1,
+      "message": "I think we end up never using this accumulator value, so I think you can set it to `kReadAndClobberAccumulator`",
+      "range": {
+        "startLine": 192,
+        "startChar": 49,
+        "endLine": 192,
+        "endChar": 70
+      },
+      "revId": "7c41a478281fcceb24db1a41227fe17daae39d42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12428a8e_63d6f13c",
+        "filename": "src/interpreter/prototype-assignment-sequence-builder.cc",
+        "patchSetId": 60
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-08-12T12:33:49Z",
+      "side": 1,
+      "message": "you never do this",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 65
+      },
+      "revId": "7c41a478281fcceb24db1a41227fe17daae39d42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8838290_333e1ae7",
+        "filename": "src/runtime/runtime-literals.cc",
+        "patchSetId": 60
+      },
+      "lineNbr": 593,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-08-12T12:33:49Z",
+      "side": 1,
+      "message": "nit: prefer early return to reduce nesting.\n\nThat said, why are you testing for JSReceiver here? What happens if it is not a JSReceiver? I strongly suspect you can drop this check (and add a test where the object is a primitive, like a number or string).",
+      "range": {
+        "startLine": 593,
+        "startChar": 2,
+        "endLine": 593,
+        "endChar": 4
+      },
+      "revId": "7c41a478281fcceb24db1a41227fe17daae39d42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b09506c_93c44b90",
+        "filename": "src/runtime/runtime-literals.cc",
+        "patchSetId": 60
+      },
+      "lineNbr": 597,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-08-12T12:33:49Z",
+      "side": 1,
+      "message": "you don\u0027t need to pass it a second time, the default argument here does the right thing.",
+      "range": {
+        "startLine": 597,
+        "startChar": 68,
+        "endLine": 597,
+        "endChar": 75
+      },
+      "revId": "7c41a478281fcceb24db1a41227fe17daae39d42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb0e1eb5_4e71d841",
+        "filename": "src/runtime/runtime-literals.cc",
+        "patchSetId": 60
+      },
+      "lineNbr": 602,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-08-12T12:33:49Z",
+      "side": 1,
+      "message": "if you want:\n```\nDirectHandle\u003cObject\u003e proto;\nASSIGN_RETURN_ON_EXCEPTION(\n    isolate, proto,\n    Runtime::GetObjectProperty(isolate, acc_obj, isolate-\u003efactory()-\u003eprototype_string(), acc_obj));\n```",
+      "range": {
+        "startLine": 599,
+        "startChar": 0,
+        "endLine": 602,
+        "endChar": 7
+      },
+      "revId": "7c41a478281fcceb24db1a41227fe17daae39d42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df5900f0_b5a0e4a8",
+        "filename": "src/runtime/runtime-literals.cc",
+        "patchSetId": 60
+      },
+      "lineNbr": 632,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-08-12T12:33:49Z",
+      "side": 1,
+      "message": "nit: this won\u0027t always be the accumulator (e.g. if called from optimized code in the future), so you can rename it to a more generic `obj`",
+      "range": {
+        "startLine": 632,
+        "startChar": 25,
+        "endLine": 632,
+        "endChar": 32
+      },
+      "revId": "7c41a478281fcceb24db1a41227fe17daae39d42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c82c9543_e19ff03b",
+        "filename": "src/runtime/runtime-literals.cc",
+        "patchSetId": 60
+      },
+      "lineNbr": 650,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-08-12T12:33:49Z",
+      "side": 1,
+      "message": "can you add a DCHECK that this is equal to `Runtime::GetObjectProperty(isolate, acc_obj, isolate-\u003efactory()-\u003eprototype_string())`, just as a sanity check and documentation",
+      "range": {
+        "startLine": 650,
+        "startChar": 23,
+        "endLine": 650,
+        "endChar": 32
+      },
+      "revId": "7c41a478281fcceb24db1a41227fe17daae39d42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5daee884_34e21c94",
+        "filename": "src/runtime/runtime-literals.cc",
+        "patchSetId": 60
+      },
+      "lineNbr": 674,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-08-12T12:33:49Z",
+      "side": 1,
+      "message": "check `it.state() !\u003d LookupIterator::DATA`, otherwise other things might succeed.",
+      "range": {
+        "startLine": 674,
+        "startChar": 19,
+        "endLine": 674,
+        "endChar": 46
+      },
+      "revId": "7c41a478281fcceb24db1a41227fe17daae39d42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "309aa610_0477ac37",
+        "filename": "src/runtime/runtime-literals.cc",
+        "patchSetId": 60
+      },
+      "lineNbr": 691,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-08-12T12:33:49Z",
+      "side": 1,
+      "message": "There\u0027s also `TryCast\u003cSharedFunctionInfo\u003e`, you could replace the heap_object check with that.",
+      "range": {
+        "startLine": 691,
+        "startChar": 22,
+        "endLine": 691,
+        "endChar": 46
+      },
+      "revId": "7c41a478281fcceb24db1a41227fe17daae39d42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be1c6a8b_c81e8e77",
+        "filename": "src/runtime/runtime-literals.cc",
+        "patchSetId": 60
+      },
+      "lineNbr": 701,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-08-12T12:33:49Z",
+      "side": 1,
+      "message": "do this cast earlier, maybe just after `IsNull`",
+      "range": {
+        "startLine": 701,
+        "startChar": 45,
+        "endLine": 701,
+        "endChar": 70
+      },
+      "revId": "7c41a478281fcceb24db1a41227fe17daae39d42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
