@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b20bd5c_fed8ced3",
+        "filename": "src/compiler/turboshaft/machine-optimization-reducer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-08-12T13:31:42Z",
+      "side": 1,
+      "message": "I tasked gemini with this. After ~45 minutes and some hand holding, this is the result: https://crrev.com/c/6840797",
+      "parentUuid": "a3c54818_f234935a",
+      "range": {
+        "startLine": 396,
+        "startChar": 4,
+        "endLine": 399,
+        "endChar": 73
+      },
+      "revId": "9660c1fd76b8900bd29a5d24832e0069bc0f8057",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0b3b68c1_08c5a1de",
@@ -71,6 +95,30 @@
       "writtenOn": "2025-08-12T11:08:48Z",
       "side": 1,
       "message": "nit: optional shorter way to express the same thing:\n\n```suggestion\n      requires (std::is_same_v\u003cArgs, ctype\u003e \u0026\u0026 ...)\n```",
+      "range": {
+        "startLine": 73,
+        "startChar": 6,
+        "endLine": 73,
+        "endChar": 64
+      },
+      "revId": "9660c1fd76b8900bd29a5d24832e0069bc0f8057",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17d11082_c691eca0",
+        "filename": "test/unittests/wasm/cross-compiler-determinism-fuzztest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-08-12T13:31:42Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "0b3b68c1_08c5a1de",
       "range": {
         "startLine": 73,
         "startChar": 6,
