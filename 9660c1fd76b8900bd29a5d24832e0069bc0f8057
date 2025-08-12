@@ -16,6 +16,69 @@
       "message": "PTAL; see https://crrev.com/c/6760395 for prior art on float binops.\n\n+Thibaud as src/compiler owner (most others are out).",
       "revId": "9660c1fd76b8900bd29a5d24832e0069bc0f8057",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75954e9b_2f52d665",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-08-12T11:08:48Z",
+      "side": 1,
+      "message": "LGTM with optional nits.",
+      "revId": "9660c1fd76b8900bd29a5d24832e0069bc0f8057",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3c54818_f234935a",
+        "filename": "src/compiler/turboshaft/machine-optimization-reducer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-08-12T11:08:48Z",
+      "side": 1,
+      "message": "Minor optimization: to reduce binary size, consider moving all of this after the `switch`.",
+      "range": {
+        "startLine": 396,
+        "startChar": 4,
+        "endLine": 399,
+        "endChar": 73
+      },
+      "revId": "9660c1fd76b8900bd29a5d24832e0069bc0f8057",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b3b68c1_08c5a1de",
+        "filename": "test/unittests/wasm/cross-compiler-determinism-fuzztest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-08-12T11:08:48Z",
+      "side": 1,
+      "message": "nit: optional shorter way to express the same thing:\n\n```suggestion\n      requires (std::is_same_v\u003cArgs, ctype\u003e \u0026\u0026 ...)\n```",
+      "range": {
+        "startLine": 73,
+        "startChar": 6,
+        "endLine": 73,
+        "endChar": 64
+      },
+      "revId": "9660c1fd76b8900bd29a5d24832e0069bc0f8057",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
