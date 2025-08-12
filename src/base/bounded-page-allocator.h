@@ -132,6 +132,10 @@ class V8_BASE_EXPORT BoundedPageAllocator : public v8::PageAllocator {
     return allocation_status_;
   }
 
+#ifdef V8_COMPRESS_POINTERS
+  void CreateRedZone() { region_allocator_.CreateRedZone(); }
+#endif  // V8_COMPRESS_POINTERS
+
  private:
   v8::base::Mutex mutex_;
   const size_t allocate_page_size_;
