@@ -16,6 +16,23 @@
       "message": "PTAL. I found this approach less intrusive and more accurately reflecting the state of things than a separate entry in `v8-feature-flags.h`. As the CL description says, I expect that we\u0027ll (more or less) revert this CL in a couple of months.",
       "revId": "720470537b5f068cf2e29d3ce27973e0c1587c00",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a08e550_38a8e8a8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-08-12T12:07:45Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "720470537b5f068cf2e29d3ce27973e0c1587c00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
