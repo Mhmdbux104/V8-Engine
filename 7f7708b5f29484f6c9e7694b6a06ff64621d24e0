@@ -16,6 +16,23 @@
       "message": "This CL is ready for another round of review. Thanks.",
       "revId": "7f7708b5f29484f6c9e7694b6a06ff64621d24e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "192de45f_519a1ac1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-08-12T12:56:56Z",
+      "side": 1,
+      "message": "Looks great!",
+      "revId": "7f7708b5f29484f6c9e7694b6a06ff64621d24e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
