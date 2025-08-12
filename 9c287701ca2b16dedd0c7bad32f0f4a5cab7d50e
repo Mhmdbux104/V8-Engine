@@ -68,6 +68,24 @@
       "parentUuid": "4b0c911f_8e3c1450",
       "revId": "9c287701ca2b16dedd0c7bad32f0f4a5cab7d50e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b61916a0_f8200781",
+        "filename": "src/objects/heap-object.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 618,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-08-12T15:16:01Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "9bfa064c_703c28fc",
+      "revId": "9c287701ca2b16dedd0c7bad32f0f4a5cab7d50e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
