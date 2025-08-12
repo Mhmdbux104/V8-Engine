@@ -34,6 +34,24 @@
       "parentUuid": "89b303ef_7deab8e7",
       "revId": "89b8bd73aba7d5e292daf8c6f8f98cd4370370cb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb6b3769_11021b79",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-08-12T12:20:02Z",
+      "side": 1,
+      "message": "Bot is happy with the reland so far",
+      "parentUuid": "988c6274_d7f7cf26",
+      "revId": "89b8bd73aba7d5e292daf8c6f8f98cd4370370cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
