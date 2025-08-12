@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "31b13153_7bc968dd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-08-12T10:21:05Z",
+      "side": 1,
+      "message": "It\u0027s always helpful to add at least one sentence of motivation for this CL. What\u0027s the context (bigger project) of this CL? Why is this needed / helpful?",
+      "revId": "e6ab97a1dad15b8d4cb194cf5f1ffcf68e6ff8e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "4a404c51_759471eb",
@@ -31,6 +48,80 @@
       "writtenOn": "2025-08-12T08:36:57Z",
       "side": 1,
       "message": "+Clemens as second reviewer.",
+      "revId": "e6ab97a1dad15b8d4cb194cf5f1ffcf68e6ff8e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "177727af_b603192d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-08-12T10:21:05Z",
+      "side": 1,
+      "message": "Nice, LGTM with a few minor comments.",
+      "revId": "e6ab97a1dad15b8d4cb194cf5f1ffcf68e6ff8e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31d20d73_7110f226",
+        "filename": "src/runtime/runtime-test-wasm.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 621,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-08-12T10:21:05Z",
+      "side": 1,
+      "message": "This code is copied a few times in this file; `runtime-wasm.cc` has the `FrameFinder` helper to reuse this logic. We should try to unify this (potentially in a follow-up CL).",
+      "range": {
+        "startLine": 617,
+        "startChar": 0,
+        "endLine": 621,
+        "endChar": 63
+      },
+      "revId": "e6ab97a1dad15b8d4cb194cf5f1ffcf68e6ff8e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9c3ca20_c592265e",
+        "filename": "src/runtime/runtime-test-wasm.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 633,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-08-12T10:21:05Z",
+      "side": 1,
+      "message": "Mixing `PrintF` and `std::cout` can have weird effects if buffering is in place. Also android uses a very special implementation of `PrintF` (breaking the text into lines and logging it via android APIs).\n\nIdeally we would first generate the string for the value (e.g. in a `std::ostringstream`), and then to one `PrintF` to print the whole line.",
+      "revId": "e6ab97a1dad15b8d4cb194cf5f1ffcf68e6ff8e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "398b763d_1d4da2ce",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 7910,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-08-12T10:21:05Z",
+      "side": 1,
+      "message": "I am aware that this is just copied from memory tracing, but I remember that this has the problem that the stack slots are not reused (in contrast to Liftoff), so the overall frame size of the generated code will be linear in the number of global (and memory) operations.\nCan you leave a TODO to reuse the stack slot? Feel free to also address it in a follow-up CL.",
       "revId": "e6ab97a1dad15b8d4cb194cf5f1ffcf68e6ff8e9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
