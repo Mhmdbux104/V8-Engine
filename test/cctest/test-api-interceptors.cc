@@ -17,6 +17,10 @@
 #include "test/cctest/heap/heap-utils.h"
 #include "test/cctest/test-api.h"
 
+namespace {
+constexpr v8::EmbedderDataTypeTag kApiInterceptorTag = 1;
+}  // namespace
+
 using ::v8::Context;
 using ::v8::Function;
 using ::v8::FunctionTemplate;
@@ -5996,7 +6000,7 @@ Local<Object> BuildWrappedObject(v8::Isolate* isolate, T* data) {
   templ->SetInternalFieldCount(1);
   auto instance =
       templ->NewInstance(isolate->GetCurrentContext()).ToLocalChecked();
-  instance->SetAlignedPointerInInternalField(0, data);
+  instance->SetAlignedPointerInInternalField(0, data, kApiInterceptorTag);
   return instance;
 }
 
