@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "9ce89ac5_724b4917",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2025-08-12T14:28:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1af2e7aa_c7ca4408",
+      "revId": "b1786974c79b10f2044075a1a13a13758200dc6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "b0400c0f_e5707be2",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 11
@@ -58,6 +76,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a487671_f1a5d142",
+        "filename": "include/v8-object.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2025-08-12T14:28:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "446be3d0_cbbdaa63",
+      "range": {
+        "startLine": 30,
+        "startChar": 74,
+        "endLine": 31,
+        "endChar": 11
+      },
+      "revId": "b1786974c79b10f2044075a1a13a13758200dc6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "70ddeb12_fbfb39a0",
@@ -71,6 +113,30 @@
       "writtenOn": "2025-08-12T13:27:49Z",
       "side": 1,
       "message": "use `Utils::ApiCheck` (it allows the embedder to have custom handling of Api errors)",
+      "range": {
+        "startLine": 193,
+        "startChar": 2,
+        "endLine": 193,
+        "endChar": 10
+      },
+      "revId": "b1786974c79b10f2044075a1a13a13758200dc6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f0ba9b7_dff7d5cb",
+        "filename": "src/api/api.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2025-08-12T14:28:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "70ddeb12_fbfb39a0",
       "range": {
         "startLine": 193,
         "startChar": 2,
