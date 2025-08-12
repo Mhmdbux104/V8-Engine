@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "8a28a1bd_090e36f0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 4208972
+      },
+      "writtenOn": "2025-08-12T12:28:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "31b13153_7bc968dd",
+      "revId": "e6ab97a1dad15b8d4cb194cf5f1ffcf68e6ff8e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "4a404c51_759471eb",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 6
@@ -92,6 +110,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8eaaad87_55cf4a20",
+        "filename": "src/runtime/runtime-test-wasm.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 621,
+      "author": {
+        "id": 4208972
+      },
+      "writtenOn": "2025-08-12T12:28:50Z",
+      "side": 1,
+      "message": "Acknowledged. I will take a look and create a follow up CL.",
+      "parentUuid": "31d20d73_7110f226",
+      "range": {
+        "startLine": 617,
+        "startChar": 0,
+        "endLine": 621,
+        "endChar": 63
+      },
+      "revId": "e6ab97a1dad15b8d4cb194cf5f1ffcf68e6ff8e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c9c3ca20_c592265e",
@@ -109,6 +151,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "98034b40_98018788",
+        "filename": "src/runtime/runtime-test-wasm.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 633,
+      "author": {
+        "id": 4208972
+      },
+      "writtenOn": "2025-08-12T12:28:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c9c3ca20_c592265e",
+      "revId": "e6ab97a1dad15b8d4cb194cf5f1ffcf68e6ff8e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "398b763d_1d4da2ce",
@@ -122,6 +182,24 @@
       "writtenOn": "2025-08-12T10:21:05Z",
       "side": 1,
       "message": "I am aware that this is just copied from memory tracing, but I remember that this has the problem that the stack slots are not reused (in contrast to Liftoff), so the overall frame size of the generated code will be linear in the number of global (and memory) operations.\nCan you leave a TODO to reuse the stack slot? Feel free to also address it in a follow-up CL.",
+      "revId": "e6ab97a1dad15b8d4cb194cf5f1ffcf68e6ff8e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61a57502_3c82d756",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 7910,
+      "author": {
+        "id": 4208972
+      },
+      "writtenOn": "2025-08-12T12:28:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "398b763d_1d4da2ce",
       "revId": "e6ab97a1dad15b8d4cb194cf5f1ffcf68e6ff8e9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
