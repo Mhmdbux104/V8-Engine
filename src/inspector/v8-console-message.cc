@@ -492,8 +492,15 @@ std::unique_ptr<V8ConsoleMessage> V8ConsoleMessage::createForConsoleAPI(
   }
 
   if (type != ConsoleAPIType::kClear) {
+    // Deprecated. Remove below call after old
+    // V8InspectorClient::consoleAPIMessage will be removed.
+    // Use version with contextId.
     inspector->client()->consoleAPIMessage(
         groupId, clientLevel, toStringView(message->m_message),
+        toStringView(message->m_url), message->m_lineNumber,
+        message->m_columnNumber, message->m_stackTrace.get());
+    inspector->client()->consoleAPIMessage(
+        groupId, contextId, clientLevel, toStringView(message->m_message),
         toStringView(message->m_url), message->m_lineNumber,
         message->m_columnNumber, message->m_stackTrace.get());
   }
