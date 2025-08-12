@@ -323,6 +323,11 @@ constexpr auto Compare_BaselineDescriptor::registers() {
 }
 
 // static
+constexpr auto Compare_WithTypeOffsetDescriptor::registers() {
+  return RegisterArray(rdx, rax, rbx, rdi);
+}
+
+// static
 constexpr auto BinaryOp_BaselineDescriptor::registers() {
   return RegisterArray(rdx, rax, rbx);
 }
