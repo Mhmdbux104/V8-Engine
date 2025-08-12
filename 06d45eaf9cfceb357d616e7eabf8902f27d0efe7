@@ -91,6 +91,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "75c3e94d_abfb513e",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1310973
+      },
+      "writtenOn": "2025-08-12T06:12:44Z",
+      "side": 1,
+      "message": "The performance core already supports 512-bit AVX in hardware, but disabled since Alder Lake on the client to support the hybrid architecture. In the future AVX10 support, 512-bit can be re-enabled for performance/big core, not rely on the microcode mapping. But for efficient cores, it might be the case as you described by making use of 256-bit micro ops.",
+      "parentUuid": "6b7a3c09_6091b463",
+      "range": {
+        "startLine": 224,
+        "startChar": 2,
+        "endLine": 224,
+        "endChar": 39
+      },
+      "revId": "06d45eaf9cfceb357d616e7eabf8902f27d0efe7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "25847d66_838aff9d",
         "filename": "src/compiler/turboshaft/wasm-revec-reducer.h",
         "patchSetId": 1

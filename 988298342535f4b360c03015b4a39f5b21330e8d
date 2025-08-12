@@ -205,6 +205,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "94aba2b0_4919cae7",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 449,
+      "author": {
+        "id": 1310973
+      },
+      "writtenOn": "2025-08-12T06:12:44Z",
+      "side": 1,
+      "message": "Ok, got it. We can fix this and update the comment in the seperate CL.",
+      "parentUuid": "0768e87b_826aa591",
+      "revId": "988298342535f4b360c03015b4a39f5b21330e8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bff431c2_439c9283",
