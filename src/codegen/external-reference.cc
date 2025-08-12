@@ -7,6 +7,7 @@
 #include <optional>
 
 #include "include/cppgc/allocation.h"
+#include "include/cppgc/dynamically-sized-garbage-collected-mixin.h"
 #include "include/v8-fast-api-calls.h"
 #include "src/api/api-inl.h"
 #include "src/base/bits.h"
@@ -729,15 +730,19 @@ ExternalReference ExternalReference::wasm_code_pointer_table() {
 #endif  // V8_ENABLE_WEBASSEMBLY
 
 namespace {
-class GCedBuffer final : public cppgc::GarbageCollected<GCedBuffer> {
+class GCedBuffer final
+    : public cppgc::GarbageCollected<GCedBuffer>,
+      public cppgc::DynamicallySizedGarbageCollectedMixin<GCedBuffer, char> {
  public:
+  void* data() { return ToArray(); }
+
   void Trace(cppgc::Visitor* visitor) const {}
 };
 
 void* allocate_buffer_impl(Isolate* isolate, size_t size) {
   void* result = cppgc::MakeGarbageCollected<GCedBuffer>(
-      isolate->heap()->cpp_heap()->GetAllocationHandle(),
-      cppgc::AdditionalBytes(size));
+                     isolate->heap()->cpp_heap()->GetAllocationHandle(), size)
+                     ->data();
   CHECK_NOT_NULL(result);
 #ifdef V8_ENABLE_SANDBOX_HARDWARE_SUPPORT
   // TODO(429341650): temporary and unsafe workaround as the buffer must be
