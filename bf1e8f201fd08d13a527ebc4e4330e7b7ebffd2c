@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "609f2314_9f75f9c9",
+        "filename": "include/v8-object.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-08-12T08:37:32Z",
+      "side": 1,
+      "message": "this is now getting exposed on the API, which makes it hard to change in the future. Are you sure you want this to be an `enum class` and not, for example, a raw (u)int? What\u0027s the expected use by the embedder, static casting?",
+      "range": {
+        "startLine": 34,
+        "startChar": 11,
+        "endLine": 34,
+        "endChar": 30
+      },
+      "revId": "bf1e8f201fd08d13a527ebc4e4330e7b7ebffd2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
