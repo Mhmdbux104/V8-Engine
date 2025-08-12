@@ -50,6 +50,24 @@
       "message": "Extending `HEAP_OBJECT_ORDINARY_TYPE_LIST_BASE` with this type might be a better alternative.",
       "revId": "9c287701ca2b16dedd0c7bad32f0f4a5cab7d50e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9bfa064c_703c28fc",
+        "filename": "src/objects/heap-object.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 618,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-08-12T15:06:18Z",
+      "side": 1,
+      "message": "I\u0027m not sure, this is a singleton so we want it to compare by value like oddballs or holes.",
+      "parentUuid": "4b0c911f_8e3c1450",
+      "revId": "9c287701ca2b16dedd0c7bad32f0f4a5cab7d50e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
