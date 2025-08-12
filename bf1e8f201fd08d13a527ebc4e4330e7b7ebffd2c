@@ -46,6 +46,30 @@
       },
       "revId": "bf1e8f201fd08d13a527ebc4e4330e7b7ebffd2c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "110e277e_07c64ec6",
+        "filename": "include/v8-object.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-08-12T09:27:28Z",
+      "side": 1,
+      "message": "if we\u0027re casting between enums anyway, then is there a reason for this to not just be a typedef for an int?",
+      "parentUuid": "0d843c59_4c99e3ee",
+      "range": {
+        "startLine": 34,
+        "startChar": 11,
+        "endLine": 34,
+        "endChar": 30
+      },
+      "revId": "bf1e8f201fd08d13a527ebc4e4330e7b7ebffd2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
