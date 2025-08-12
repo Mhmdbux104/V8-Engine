@@ -2278,9 +2278,8 @@ Handle<PropertyCell> Factory::NewPropertyCell(DirectHandle<Name> name,
   cell->set_dependent_code(
       DependentCode::empty_dependent_code(ReadOnlyRoots(isolate())),
       SKIP_WRITE_BARRIER);
-  WriteBarrierMode mode = allocation == AllocationType::kYoung
-                              ? SKIP_WRITE_BARRIER
-                              : UPDATE_WRITE_BARRIER;
+  auto mode = allocation == AllocationType::kYoung ? SKIP_WRITE_BARRIER
+                                                   : UPDATE_WRITE_BARRIER;
   cell->set_name(*name, mode);
   cell->set_value(*value, mode);
   cell->set_property_details_raw(details.AsSmi(), SKIP_WRITE_BARRIER);
@@ -2656,8 +2655,8 @@ Handle<T> Factory::CopyArrayWithMap(DirectHandle<T> src, DirectHandle<Map> map,
   Tagged<T> result = Cast<T>(new_object);
   initialize_length(result, len);
   // Copy the content.
-  WriteBarrierMode mode = result->GetWriteBarrierMode(no_gc);
-  T::CopyElements(isolate(), result, 0, *src, 0, len, mode);
+  auto mode = result->GetWriteBarrierMode(no_gc);
+  T::CopyElements(isolate(), result, 0, *src, 0, len, mode.mode());
   return handle(result, isolate());
 }
 
@@ -2676,8 +2675,8 @@ Handle<T> Factory::CopyArrayAndGrow(DirectHandle<T> src, int grow_by,
   Tagged<T> result = Cast<T>(new_object);
   initialize_length(result, new_len);
   // Copy the content.
-  WriteBarrierMode mode = result->GetWriteBarrierMode(no_gc);
-  T::CopyElements(isolate(), result, 0, *src, 0, old_len, mode);
+  auto mode = result->GetWriteBarrierMode(no_gc);
+  T::CopyElements(isolate(), result, 0, *src, 0, old_len, mode.mode());
   // TODO(jgruber,v8:14345): Enable the static assert once all T's support it:
   // static_assert(T::kElementSize == kTaggedSize);
   MemsetTagged(ObjectSlot(result->RawFieldOfElementAt(old_len)),
@@ -2745,8 +2744,8 @@ Handle<WeakArrayList> Factory::CopyWeakArrayListAndGrow(
   int old_len = src->length();
   raw->set_length(old_len);
   // Copy the content.
-  WriteBarrierMode mode = raw->GetWriteBarrierMode(no_gc);
-  raw->CopyElements(isolate(), 0, *src, 0, old_len, mode);
+  auto mode = raw->GetWriteBarrierMode(no_gc);
+  raw->CopyElements(isolate(), 0, *src, 0, old_len, mode.mode());
   MemsetTagged(ObjectSlot(raw->data_start() + old_len),
                read_only_roots().undefined_value(), new_capacity - old_len);
   return result;
@@ -2762,12 +2761,12 @@ DirectHandle<WeakArrayList> Factory::CompactWeakArrayList(
   DisallowGarbageCollection no_gc;
   Tagged<WeakArrayList> raw_src = *src;
   Tagged<WeakArrayList> raw_result = *result;
-  WriteBarrierMode mode = raw_result->GetWriteBarrierMode(no_gc);
+  auto mode = raw_result->GetWriteBarrierMode(no_gc);
   int copy_to = 0, length = raw_src->length();
   for (int i = 0; i < length; i++) {
     Tagged<MaybeObject> element = raw_src->Get(i);
     if (element.IsCleared()) continue;
-    raw_result->Set(copy_to++, element, mode);
+    raw_result->Set(copy_to++, element, mode.mode());
   }
   raw_result->set_length(copy_to);
 
@@ -2794,8 +2793,8 @@ Handle<FixedArray> Factory::CopyFixedArrayUpTo(DirectHandle<FixedArray> array,
   Tagged<FixedArray> result = Cast<FixedArray>(heap_object);
   result->set_length(new_len);
   // Copy the content.
-  WriteBarrierMode mode = result->GetWriteBarrierMode(no_gc);
-  result->CopyElements(isolate(), 0, *array, 0, new_len, mode);
+  auto mode = result->GetWriteBarrierMode(no_gc);
+  result->CopyElements(isolate(), 0, *array, 0, new_len, mode.mode());
   return handle(result, isolate());
 }
 
@@ -4852,9 +4851,9 @@ Handle<JSFunction> Factory::JSFunctionBuilder::BuildRaw(
       many_closures_cell = true;
     }
 
-    WriteBarrierMode mode = allocation_type_ == AllocationType::kYoung
-                                ? SKIP_WRITE_BARRIER
-                                : UPDATE_WRITE_BARRIER;
+    auto mode = allocation_type_ == AllocationType::kYoung
+                    ? SKIP_WRITE_BARRIER
+                    : UPDATE_WRITE_BARRIER;
     // Header initialization.
     function->initialize_properties(isolate);
     function->initialize_elements();
