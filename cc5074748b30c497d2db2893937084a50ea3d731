@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1e2480c_502c08a1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-08-12T12:01:42Z",
+      "side": 1,
+      "message": "This is dead code as long as you do not explicitly allowlist the arch in https://source.chromium.org/chromium/chromium/src/+/main:v8/src/compiler/backend/instruction-selector.cc;drc\u003d29f4cda44e913389804b7930dd42ee5433c8d809;l\u003d1251",
+      "revId": "cc5074748b30c497d2db2893937084a50ea3d731",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
