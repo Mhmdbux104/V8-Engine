@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00cd8bb1_08ee817c",
+        "filename": "src/compiler/backend/riscv/code-generator-riscv.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 664,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-08-12T04:37:12Z",
+      "side": 1,
+      "message": "Not sure if this helper adds a lot of value.",
+      "revId": "bf39fd37cdbe781746e993f57b0473c0fa9ac2f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "104a4b74_cd93aada",
+        "filename": "src/compiler/backend/riscv/code-generator-riscv.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 858,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-08-12T04:37:12Z",
+      "side": 1,
+      "message": "I think it would be cleaner to pull out the first input (`instr-\u003eInputAt(0)`) and ask if it is an immediate before converting it to a constant. The helper makes it slightly harder to see that it is the same input.",
+      "revId": "bf39fd37cdbe781746e993f57b0473c0fa9ac2f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
