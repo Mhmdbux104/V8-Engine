@@ -16,6 +16,24 @@
       "message": "Locally I\u0027m seeing timeouts with and without my CL. On the other hand, the v8_linux_blink_rel bot on this CL is green. Let\u0027s try to reland and see if the bot complains again?",
       "revId": "89b8bd73aba7d5e292daf8c6f8f98cd4370370cb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "988c6274_d7f7cf26",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-08-12T09:28:51Z",
+      "side": 1,
+      "message": "Deal -- my thinking was that it could have introduced some never dying weakness which made tests timeout if they wait for finalization, but it sounds like that\u0027s not the case.",
+      "parentUuid": "89b303ef_7deab8e7",
+      "revId": "89b8bd73aba7d5e292daf8c6f8f98cd4370370cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
