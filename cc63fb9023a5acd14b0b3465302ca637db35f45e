@@ -1099,6 +1099,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ced08ce8_dadaec8c",
+        "filename": "src/runtime/runtime-literals.cc",
+        "patchSetId": 43
+      },
+      "lineNbr": 697,
+      "author": {
+        "id": 4197404
+      },
+      "writtenOn": "2025-08-12T10:59:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f7658012_b29a0822",
+      "range": {
+        "startLine": 697,
+        "startChar": 30,
+        "endLine": 697,
+        "endChar": 45
+      },
+      "revId": "cc63fb9023a5acd14b0b3465302ca637db35f45e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "87890818_c85c2145",
