@@ -8,6 +8,7 @@
 #include <optional>
 #include <unordered_set>
 
+#include "src/base/macros.h"
 #include "src/heap/base/stack.h"
 #include "src/heap/cppgc/heap-object-header.h"
 #include "src/heap/cppgc/heap-page.h"
@@ -18,7 +19,7 @@
 namespace cppgc {
 namespace internal {
 
-class VerificationState {
+class V8_EXPORT_PRIVATE VerificationState {
  public:
   void VerifyMarked(const void*) const;
   void SetCurrentParent(const HeapObjectHeader* header) { parent_ = header; }
