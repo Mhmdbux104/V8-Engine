@@ -1248,9 +1248,17 @@ void InstructionSelector::InitializeCallBuffer(
     case CallDescriptor::kCallJSFunction:
       // TODO(olivf): Implement the required kArchCallJSFunction with
       // immediate argument on all architectures.
+<<<<<<< PATCH SET (7c88a3535478b2e295857ce047853677b947f850 [riscv] Add riscv to CallDescriptor::kCallJSFunction)
+#if defined(V8_TARGET_ARCH_X64) || defined(V8_TARGET_ARCH_ARM) || \
+    defined(V8_TARGET_ARCH_ARM64) || defined(V8_TARGET_ARCH_RISCV64)
+||||||| BASE      (7733592076b73ca53ef8f12da64091157ebf8358 [riscv][turboshaft] Direct call for known functions)
+#if defined(V8_TARGET_ARCH_X64) || defined(V8_TARGET_ARCH_ARM) || \
+    defined(V8_TARGET_ARCH_ARM64)
+=======
 #if defined(V8_TARGET_ARCH_X64) || defined(V8_TARGET_ARCH_ARM) ||     \
     defined(V8_TARGET_ARCH_ARM64) || defined(V8_TARGET_ARCH_PPC64) || \
     defined(V8_TARGET_ARCH_S390X)
+>>>>>>> BASE      (a2ff08a5e6056f477baec404720a48e790a3a109 [compiler] Make f32 unops deterministic)
       if (this->IsHeapConstant(callee)) {
         buffer->instruction_args.push_back(g.UseImmediate(callee));
         break;
