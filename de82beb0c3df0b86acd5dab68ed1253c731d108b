@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "67f1d275_cb18ec6d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2025-08-13T14:57:17Z",
+      "side": 1,
+      "message": "Yes, the wrapper has the same interface as subsequent resumptions by design, so that `resume` does not need to worry about the state of the target stack (which we don\u0027t know statically).",
+      "parentUuid": "be67270f_2cf00138",
+      "range": {
+        "startLine": 10,
+        "startChar": 63,
+        "endLine": 11,
+        "endChar": 15
+      },
+      "revId": "de82beb0c3df0b86acd5dab68ed1253c731d108b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "9d294b23_9c572117",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc33b1e3_914a287c",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1555,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2025-08-13T14:57:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "11738330_4cec065e",
+      "range": {
+        "startLine": 1555,
+        "startChar": 8,
+        "endLine": 1555,
+        "endChar": 17
+      },
+      "revId": "de82beb0c3df0b86acd5dab68ed1253c731d108b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1f6eafbb_1d1ebb59",
@@ -77,6 +125,30 @@
       "writtenOn": "2025-08-08T18:15:30Z",
       "side": 1,
       "message": "This looks like it should be a switch case or something similar.",
+      "range": {
+        "startLine": 2915,
+        "startChar": 0,
+        "endLine": 2920,
+        "endChar": 51
+      },
+      "revId": "de82beb0c3df0b86acd5dab68ed1253c731d108b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d9f67a9_21ed81d7",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2920,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2025-08-13T14:57:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1f6eafbb_1d1ebb59",
       "range": {
         "startLine": 2915,
         "startChar": 0,
@@ -112,6 +184,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4f1cfe74_78a36ba1",
+        "filename": "src/compiler/wasm-compiler-definitions.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2025-08-13T14:57:17Z",
+      "side": 1,
+      "message": "Once we support arguments and return values, yes, it would protect against sandbox escapes by checking that we resume a continuation of the expected signature (by comparing the signature hash).\nBut even without the signature checks, the CPT provides a more coarse-grained check by ensuring that we only jump to known targets.\nSo basically I think that we want to use the CPT for exactly the same reason as indirect calls.",
+      "parentUuid": "cdcbfeb5_638cbad2",
+      "range": {
+        "startLine": 131,
+        "startChar": 30,
+        "endLine": 131,
+        "endChar": 61
+      },
+      "revId": "de82beb0c3df0b86acd5dab68ed1253c731d108b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cb72174f_432c2b1d",
         "filename": "src/compiler/wasm-compiler-definitions.cc",
         "patchSetId": 6
@@ -123,6 +219,30 @@
       "writtenOn": "2025-08-08T18:15:30Z",
       "side": 1,
       "message": "Shouldn\u0027t this be something like \"wasm-resume\"?",
+      "range": {
+        "startLine": 140,
+        "startChar": 7,
+        "endLine": 140,
+        "endChar": 16
+      },
+      "revId": "de82beb0c3df0b86acd5dab68ed1253c731d108b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "207f27d7_4abace56",
+        "filename": "src/compiler/wasm-compiler-definitions.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2025-08-13T14:57:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb72174f_432c2b1d",
       "range": {
         "startLine": 140,
         "startChar": 7,
@@ -158,6 +278,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cc542eb6_b30febf0",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1123,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2025-08-13T14:57:17Z",
+      "side": 1,
+      "message": "I added the `UNIMPLEMENTED()` in `GetWasmCallDescriptor()` instead, which can serve as a bottleneck for all users of the resume interface, caller or callee. That includes the `Resume` instruction, so I removed the redundant `UNIMPLEMENTED()` there.",
+      "parentUuid": "c3fa9d50_980c2f79",
+      "range": {
+        "startLine": 1123,
+        "startChar": 2,
+        "endLine": 1123,
+        "endChar": 40
+      },
+      "revId": "de82beb0c3df0b86acd5dab68ed1253c731d108b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6a2613e6_c5113811",
         "filename": "src/compiler/wasm-compiler.cc",
         "patchSetId": 6
@@ -169,6 +313,30 @@
       "writtenOn": "2025-08-08T18:15:30Z",
       "side": 1,
       "message": "```suggestion\n  int name_prefix_len \u003d\n      SNPrintF(base::ArrayVector(func_name), \"wasm-continuation-\");\n  PrintSignature(base::ArrayVector(func_name) + name_prefix_len, \u0026sig, \u0027-\u0027);\n```",
+      "range": {
+        "startLine": 1124,
+        "startChar": 0,
+        "endLine": 1127,
+        "endChar": 22
+      },
+      "revId": "de82beb0c3df0b86acd5dab68ed1253c731d108b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e590f293_c522af73",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1127,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2025-08-13T14:57:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a2613e6_c5113811",
       "range": {
         "startLine": 1124,
         "startChar": 0,
@@ -202,6 +370,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "467d700e_094e7e25",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1128,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2025-08-13T14:57:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "428ace92_e6e41349",
+      "range": {
+        "startLine": 1128,
+        "startChar": 2,
+        "endLine": 1128,
+        "endChar": 6
+      },
+      "revId": "de82beb0c3df0b86acd5dab68ed1253c731d108b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "508b3bd8_c5206685",
@@ -215,6 +407,30 @@
       "writtenOn": "2025-08-08T18:15:30Z",
       "side": 1,
       "message": "Why does this parameter exist if nobody ever provides source positions for native stubs?",
+      "range": {
+        "startLine": 1130,
+        "startChar": 45,
+        "endLine": 1130,
+        "endChar": 52
+      },
+      "revId": "de82beb0c3df0b86acd5dab68ed1253c731d108b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "674499ce_6282e85a",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1130,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2025-08-13T14:57:17Z",
+      "side": 1,
+      "message": "It does look unused, I removed it.",
+      "parentUuid": "508b3bd8_c5206685",
       "range": {
         "startLine": 1130,
         "startChar": 45,
@@ -250,6 +466,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "24cc48e6_ed640d61",
+        "filename": "src/execution/frames.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2025-08-13T14:57:17Z",
+      "side": 1,
+      "message": "I\u0027m not sure about \"huge issues\", but I agree that overloading terms can cause some confusion in general. One thing that I can propose is to rename this to `WASM_CONT_REF_ADAPTER` or something similar that makes the name more clearly related to wasmfx, wdyt?",
+      "parentUuid": "5d850632_8c51b106",
+      "range": {
+        "startLine": 126,
+        "startChar": 13,
+        "endLine": 126,
+        "endChar": 38
+      },
+      "revId": "de82beb0c3df0b86acd5dab68ed1253c731d108b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e71eb5f7_98bbbe8b",
         "filename": "src/runtime/runtime-wasm.cc",
         "patchSetId": 6
@@ -261,6 +501,30 @@
       "writtenOn": "2025-08-08T18:15:30Z",
       "side": 1,
       "message": "How does this work? Every module only has one continuation wrapper? Or is that the case because we only have 1 valid signature?",
+      "range": {
+        "startLine": 2337,
+        "startChar": 32,
+        "endLine": 2338,
+        "endChar": 60
+      },
+      "revId": "de82beb0c3df0b86acd5dab68ed1253c731d108b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc548573_5fa186ae",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2338,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2025-08-13T14:57:17Z",
+      "side": 1,
+      "message": "Yes, right now each module has a single wrapper, and that only works because we don\u0027t support arguments and return values yet.\nThis is temporary, and eventually this should look more like the import wrapper cache, where they live in a separate code space and are indexed by their signature.",
+      "parentUuid": "e71eb5f7_98bbbe8b",
       "range": {
         "startLine": 2337,
         "startChar": 32,
@@ -296,6 +560,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "58ec39de_dfa8e6c3",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3982,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2025-08-13T14:57:17Z",
+      "side": 1,
+      "message": "Done (except that I did not introduce a variable, I just reused `kNotShared` provided by `value-type.h`).",
+      "parentUuid": "9364f8ac_d8fd5498",
+      "range": {
+        "startLine": 3982,
+        "startChar": 31,
+        "endLine": 3982,
+        "endChar": 36
+      },
+      "revId": "de82beb0c3df0b86acd5dab68ed1253c731d108b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5fcaea41_78ebbdcf",
         "filename": "src/wasm/wasm-code-manager.h",
         "patchSetId": 6
@@ -307,6 +595,24 @@
       "writtenOn": "2025-08-08T18:15:30Z",
       "side": 1,
       "message": "How does memory management work here? Don\u0027t we typically need a `WasmCodeRefScope` to prevent the `WasmCode`s from being collected? So how does the `NativeModule` keep the `WasmCode` alive?",
+      "revId": "de82beb0c3df0b86acd5dab68ed1253c731d108b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33d82375_a594eddd",
+        "filename": "src/wasm/wasm-code-manager.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 1183,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2025-08-13T14:57:17Z",
+      "side": 1,
+      "message": "I could be wrong here, but from what I understand the WasmCode refcount is initialized to 1, so it stays alive by default. For regular functions, it can drop to zero when we replace the code in the code table (on tier up or tier down). But this wrapper code is never explicitly decremented, so it should stay alive until the module dies.",
+      "parentUuid": "5fcaea41_78ebbdcf",
       "revId": "de82beb0c3df0b86acd5dab68ed1253c731d108b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -328,6 +634,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a28a2cf_b3631774",
+        "filename": "src/wasm/wrappers.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 636,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2025-08-13T14:57:17Z",
+      "side": 1,
+      "message": "Done. And in fact the null check was missing from `cont.new`, I added it, together with a test.\n\n\u003e it is completely unclear to me what stack refers to here and what StackMemory is.\n\nThis is a C++ object that represents a wasm stack, and contains all of its metadata (jump buffer, stack size, stack limit, etc.). And now it also contains the func ref to be called when we `resume` it for the first time, which is installed by `cont.new`.",
+      "parentUuid": "4f4609ed_340f077c",
+      "revId": "de82beb0c3df0b86acd5dab68ed1253c731d108b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7c42779e_f0b3584d",
@@ -341,6 +665,30 @@
       "writtenOn": "2025-08-08T18:15:30Z",
       "side": 1,
       "message": "I don\u0027t understand the interface for `BuildCallWasmFromWrapper`. Why do we provide a `base::Vector` of arguments, we also provide an extra argument `implicit_first_arg` (`instance` here) and then the `BuildCallWasmFromWrapper` does\n`args[0] \u003d implicit_first_arg;`\nWouldn\u0027t it be much cleaner if the caller didn\u0027t provide the \"implicit\" argument explicitly but instead just store it in the first slot directly? I could understand it if the provided `args` vector was a pointer to some other vector that we couldn\u0027t modify but as `BuildCallWasmFromWrapper` directly modifies the provided `args` memory from the inside without creating a copy, I really think that should happen by the caller already for separation of concerns.",
+      "range": {
+        "startLine": 646,
+        "startChar": 29,
+        "endLine": 646,
+        "endChar": 61
+      },
+      "revId": "de82beb0c3df0b86acd5dab68ed1253c731d108b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49881565_cf961d68",
+        "filename": "src/wasm/wrappers.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 646,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2025-08-13T14:57:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7c42779e_f0b3584d",
       "range": {
         "startLine": 646,
         "startChar": 29,
