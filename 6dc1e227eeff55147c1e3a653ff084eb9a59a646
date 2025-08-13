@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "005594f5_03403f75",
+        "filename": "src/heap/minor-mark-sweep.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 696,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2025-08-13T12:24:29Z",
+      "side": 1,
+      "message": "After offline discussion, we agreed that a flag for enabling CSS just for the minor GC is a good thing to have, both for the scavenger and for MinorMS. For now, this is exactly what `scavenger_conservative_object_pinning` does. We\u0027ll probably rename it to something like `minor_conservative_object_pinning` or `minor_conservative_stack_scanning` with a separate CL.",
+      "parentUuid": "a8f10279_5c6cdf6c",
+      "range": {
+        "startLine": 696,
+        "startChar": 13,
+        "endLine": 696,
+        "endChar": 52
+      },
+      "revId": "6dc1e227eeff55147c1e3a653ff084eb9a59a646",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "087107fb_7e6b3c95",
         "filename": "src/heap/minor-mark-sweep.cc",
         "patchSetId": 1
@@ -54,6 +78,30 @@
       "writtenOn": "2025-08-13T08:09:30Z",
       "side": 1,
       "message": "Could we DCHECK this in the branch that returns `kSelective` in `ConservativeStackScanningModeForMinorGC` and `ConservativeStackScanningModeForMajorGC`?",
+      "range": {
+        "startLine": 698,
+        "startChar": 17,
+        "endLine": 698,
+        "endChar": 39
+      },
+      "revId": "6dc1e227eeff55147c1e3a653ff084eb9a59a646",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d9bfc30_cd780aec",
+        "filename": "src/heap/minor-mark-sweep.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 698,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2025-08-13T12:24:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "087107fb_7e6b3c95",
       "range": {
         "startLine": 698,
         "startChar": 17,
@@ -77,6 +125,30 @@
       "writtenOn": "2025-08-13T08:09:30Z",
       "side": 1,
       "message": "nit: Wrap in { }",
+      "range": {
+        "startLine": 700,
+        "startChar": 0,
+        "endLine": 700,
+        "endChar": 11
+      },
+      "revId": "6dc1e227eeff55147c1e3a653ff084eb9a59a646",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ba1dc8c_52038dbd",
+        "filename": "src/heap/minor-mark-sweep.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 700,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2025-08-13T12:24:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ecf983f6_c33cb113",
       "range": {
         "startLine": 700,
         "startChar": 0,
