@@ -811,35 +811,38 @@ constexpr bool CanTriggerGC(T... properties) {
 
 // Most intrinsics are implemented in the runtime/ directory, but ICs are
 // implemented in ic.cc for now.
-#define FOR_EACH_INTRINSIC_IC(F, I)          \
-  F(ElementsTransitionAndStoreIC_Miss, 6, 1) \
-  F(KeyedLoadIC_Miss, 4, 1)                  \
-  F(KeyedStoreIC_Miss, 5, 1)                 \
-  F(DefineKeyedOwnIC_Miss, 5, 1)             \
-  F(StoreInArrayLiteralIC_Miss, 5, 1)        \
-  F(DefineNamedOwnIC_Slow, 3, 1)             \
-  F(KeyedStoreIC_Slow, 3, 1)                 \
-  F(DefineKeyedOwnIC_Slow, 3, 1)             \
-  F(LoadElementWithInterceptor, 2, 1)        \
-  F(LoadGlobalIC_Miss, 4, 1)                 \
-  F(LoadGlobalIC_Slow, 3, 1)                 \
-  F(LoadIC_Miss, 4, 1)                       \
-  F(LoadNoFeedbackIC_Miss, 4, 1)             \
-  F(LoadWithReceiverIC_Miss, 5, 1)           \
-  F(LoadWithReceiverNoFeedbackIC_Miss, 3, 1) \
-  F(LoadPropertyWithInterceptor, 5, 1)       \
-  F(StoreCallbackProperty, 5, 1)             \
-  F(StoreGlobalIC_Miss, 4, 1)                \
-  F(StoreGlobalICNoFeedback_Miss, 2, 1)      \
-  F(StoreGlobalIC_Slow, 5, 1)                \
-  F(StoreIC_Miss, 5, 1)                      \
-  F(DefineNamedOwnIC_Miss, 5, 1)             \
-  F(StoreInArrayLiteralIC_Slow, 5, 1)        \
-  F(StorePropertyWithInterceptor, 5, 1)      \
-  F(CloneObjectIC_Slow, 2, 1)                \
-  F(CloneObjectIC_Miss, 4, 1)                \
-  F(KeyedHasIC_Miss, 4, 1)                   \
-  F(HasElementWithInterceptor, 2, 1)         \
+#define FOR_EACH_INTRINSIC_IC(F, I)             \
+  F(ElementsTransitionAndStoreIC_Miss, 6, 1)    \
+  F(KeyedLoadIC_Miss, 4, 1)                     \
+  F(KeyedStoreIC_Miss, 5, 1)                    \
+  F(DefineKeyedOwnIC_Miss, 5, 1)                \
+  F(StoreInArrayLiteralIC_Miss, 5, 1)           \
+  F(DefineNamedOwnIC_Slow, 3, 1)                \
+  F(KeyedStoreIC_Slow, 3, 1)                    \
+  F(DefineKeyedOwnIC_Slow, 3, 1)                \
+  F(LoadElementWithInterceptor, 2, 1)           \
+  F(LoadGlobalIC_Miss, 4, 1)                    \
+  F(LoadGlobalIC_Slow, 3, 1)                    \
+  F(LoadIC_Miss, 4, 1)                          \
+  F(LoadIC_Miss_FromBaseline, 4, 1)             \
+  F(PatchLoadICBaseline, 4, 1)                  \
+  F(PatchLoadICBaselineWithReturnedValue, 3, 1) \
+  F(LoadNoFeedbackIC_Miss, 4, 1)                \
+  F(LoadWithReceiverIC_Miss, 5, 1)              \
+  F(LoadWithReceiverNoFeedbackIC_Miss, 3, 1)    \
+  F(LoadPropertyWithInterceptor, 5, 1)          \
+  F(StoreCallbackProperty, 5, 1)                \
+  F(StoreGlobalIC_Miss, 4, 1)                   \
+  F(StoreGlobalICNoFeedback_Miss, 2, 1)         \
+  F(StoreGlobalIC_Slow, 5, 1)                   \
+  F(StoreIC_Miss, 5, 1)                         \
+  F(DefineNamedOwnIC_Miss, 5, 1)                \
+  F(StoreInArrayLiteralIC_Slow, 5, 1)           \
+  F(StorePropertyWithInterceptor, 5, 1)         \
+  F(CloneObjectIC_Slow, 2, 1)                   \
+  F(CloneObjectIC_Miss, 4, 1)                   \
+  F(KeyedHasIC_Miss, 4, 1)                      \
+  F(HasElementWithInterceptor, 2, 1)            \
   F(ObjectAssignTryFastcase, 2, 1)
 
 #define FOR_EACH_INTRINSIC_RETURN_OBJECT_IMPL(F, I)               \
