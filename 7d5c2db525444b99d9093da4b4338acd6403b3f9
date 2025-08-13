@@ -16,6 +16,46 @@
       "message": "PTAL",
       "revId": "7d5c2db525444b99d9093da4b4338acd6403b3f9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d735e0c2_79e9aa7a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-08-13T12:28:42Z",
+      "side": 1,
+      "message": "LGTM with a question.",
+      "revId": "7d5c2db525444b99d9093da4b4338acd6403b3f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15cb83af_239a4914",
+        "filename": "test/mjsunit/regress/regress-438321229.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-08-13T12:28:42Z",
+      "side": 1,
+      "message": "Usually it makes sense to put this before the warmup calls, i.e. before line 19. Since you have `--no-lazy-feedback-allocation`, do you even need `%PFFO`? The main thing it does is to allocate a feedback vector, so I\u0027d guess you can drop one of the two.",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 36
+      },
+      "revId": "7d5c2db525444b99d9093da4b4338acd6403b3f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
