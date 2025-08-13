@@ -663,6 +663,7 @@ filegroup(
         "include/cppgc/cross-thread-persistent.h",
         "include/cppgc/custom-space.h",
         "include/cppgc/default-platform.h",
+        "include/cppgc/dynamically-sized-garbage-collected-mixin.h",
         "include/cppgc/explicit-management.h",
         "include/cppgc/garbage-collected.h",
         "include/cppgc/heap.h",
