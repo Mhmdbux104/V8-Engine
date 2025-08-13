@@ -400,6 +400,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4504a5ee_3cef8285",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 60
+      },
+      "lineNbr": 2344,
+      "author": {
+        "id": 4197404
+      },
+      "writtenOn": "2025-08-13T09:54:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c8b520a9_ae7beddc",
+      "range": {
+        "startLine": 2344,
+        "startChar": 20,
+        "endLine": 2344,
+        "endChar": 35
+      },
+      "revId": "7c41a478281fcceb24db1a41227fe17daae39d42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "61fc5b34_283a3706",
@@ -460,6 +484,30 @@
       "writtenOn": "2025-08-12T12:33:49Z",
       "side": 1,
       "message": "is this tested?",
+      "range": {
+        "startLine": 2351,
+        "startChar": 0,
+        "endLine": 2352,
+        "endChar": 17
+      },
+      "revId": "7c41a478281fcceb24db1a41227fe17daae39d42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "308ee0d5_dbe88525",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 60
+      },
+      "lineNbr": 2352,
+      "author": {
+        "id": 4197404
+      },
+      "writtenOn": "2025-08-13T09:54:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "67ce9711_a0ba1c85",
       "range": {
         "startLine": 2351,
         "startChar": 0,
@@ -540,6 +588,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9c8c9a8_4f6c4d23",
+        "filename": "src/interpreter/bytecodes.h",
+        "patchSetId": 60
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 4197404
+      },
+      "writtenOn": "2025-08-13T09:54:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0a8f9b53_aa4fbcaa",
+      "range": {
+        "startLine": 192,
+        "startChar": 49,
+        "endLine": 192,
+        "endChar": 70
+      },
+      "revId": "7c41a478281fcceb24db1a41227fe17daae39d42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "12428a8e_63d6f13c",
@@ -610,6 +682,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0081a29d_0466ac97",
+        "filename": "src/runtime/runtime-literals.cc",
+        "patchSetId": 60
+      },
+      "lineNbr": 593,
+      "author": {
+        "id": 4197404
+      },
+      "writtenOn": "2025-08-13T09:54:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d8838290_333e1ae7",
+      "range": {
+        "startLine": 593,
+        "startChar": 2,
+        "endLine": 593,
+        "endChar": 4
+      },
+      "revId": "7c41a478281fcceb24db1a41227fe17daae39d42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7b09506c_93c44b90",
@@ -623,6 +719,30 @@
       "writtenOn": "2025-08-12T12:33:49Z",
       "side": 1,
       "message": "you don\u0027t need to pass it a second time, the default argument here does the right thing.",
+      "range": {
+        "startLine": 597,
+        "startChar": 68,
+        "endLine": 597,
+        "endChar": 75
+      },
+      "revId": "7c41a478281fcceb24db1a41227fe17daae39d42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "303357e1_aa812ae4",
+        "filename": "src/runtime/runtime-literals.cc",
+        "patchSetId": 60
+      },
+      "lineNbr": 597,
+      "author": {
+        "id": 4197404
+      },
+      "writtenOn": "2025-08-13T09:54:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7b09506c_93c44b90",
       "range": {
         "startLine": 597,
         "startChar": 68,
@@ -656,6 +776,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d1f349b_0e11cc19",
+        "filename": "src/runtime/runtime-literals.cc",
+        "patchSetId": 60
+      },
+      "lineNbr": 602,
+      "author": {
+        "id": 4197404
+      },
+      "writtenOn": "2025-08-13T09:54:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fb0e1eb5_4e71d841",
+      "range": {
+        "startLine": 599,
+        "startChar": 0,
+        "endLine": 602,
+        "endChar": 7
+      },
+      "revId": "7c41a478281fcceb24db1a41227fe17daae39d42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "df5900f0_b5a0e4a8",
@@ -669,6 +813,30 @@
       "writtenOn": "2025-08-12T12:33:49Z",
       "side": 1,
       "message": "nit: this won\u0027t always be the accumulator (e.g. if called from optimized code in the future), so you can rename it to a more generic `obj`",
+      "range": {
+        "startLine": 632,
+        "startChar": 25,
+        "endLine": 632,
+        "endChar": 32
+      },
+      "revId": "7c41a478281fcceb24db1a41227fe17daae39d42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c077dd1b_8f122aeb",
+        "filename": "src/runtime/runtime-literals.cc",
+        "patchSetId": 60
+      },
+      "lineNbr": 632,
+      "author": {
+        "id": 4197404
+      },
+      "writtenOn": "2025-08-13T09:54:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "df5900f0_b5a0e4a8",
       "range": {
         "startLine": 632,
         "startChar": 25,
@@ -725,6 +893,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab2c7799_0b66b70d",
+        "filename": "src/runtime/runtime-literals.cc",
+        "patchSetId": 60
+      },
+      "lineNbr": 674,
+      "author": {
+        "id": 4197404
+      },
+      "writtenOn": "2025-08-13T09:54:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5daee884_34e21c94",
+      "range": {
+        "startLine": 674,
+        "startChar": 19,
+        "endLine": 674,
+        "endChar": 46
+      },
+      "revId": "7c41a478281fcceb24db1a41227fe17daae39d42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "309aa610_0477ac37",
@@ -748,6 +940,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5ef3f6c_9eeecc70",
+        "filename": "src/runtime/runtime-literals.cc",
+        "patchSetId": 60
+      },
+      "lineNbr": 691,
+      "author": {
+        "id": 4197404
+      },
+      "writtenOn": "2025-08-13T09:54:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "309aa610_0477ac37",
+      "range": {
+        "startLine": 691,
+        "startChar": 22,
+        "endLine": 691,
+        "endChar": 46
+      },
+      "revId": "7c41a478281fcceb24db1a41227fe17daae39d42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "be1c6a8b_c81e8e77",
@@ -761,6 +977,30 @@
       "writtenOn": "2025-08-12T12:33:49Z",
       "side": 1,
       "message": "do this cast earlier, maybe just after `IsNull`",
+      "range": {
+        "startLine": 701,
+        "startChar": 45,
+        "endLine": 701,
+        "endChar": 70
+      },
+      "revId": "7c41a478281fcceb24db1a41227fe17daae39d42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0f911b4_24bd18ba",
+        "filename": "src/runtime/runtime-literals.cc",
+        "patchSetId": 60
+      },
+      "lineNbr": 701,
+      "author": {
+        "id": 4197404
+      },
+      "writtenOn": "2025-08-13T09:54:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be1c6a8b_c81e8e77",
       "range": {
         "startLine": 701,
         "startChar": 45,
