@@ -2960,8 +2960,11 @@ IGNITION_HANDLER(CreateRestParameter, InterpreterAssembler) {
 // Sets the pending message to the value in the accumulator, and returns the
 // previous pending message in the accumulator.
 IGNITION_HANDLER(SetPendingMessage, InterpreterAssembler) {
+  Comment("previous_message = GetPendingMessage");
   TNode<HeapObject> previous_message = GetPendingMessage();
+  Comment("SetPendingMessage(acc)");
   SetPendingMessage(CAST(GetAccumulator()));
+  Comment("SetAccumulator(previous_message)");
   SetAccumulator(previous_message);
   Dispatch();
 }
