@@ -39,7 +39,11 @@ bool MarkingStateBase<ConcreteState, access_mode>::IsUnmarked(
 template <typename ConcreteState, AccessMode access_mode>
 bool MarkingStateBase<ConcreteState, access_mode>::TryMark(
     Tagged<HeapObject> obj) {
-  return MarkBit::From(isolate_, obj).template Set<access_mode>();
+  MarkBit bit = MarkBit::From(isolate_, obj);
+  if (bit.Get()) {
+    return false;
+  }
+  return bit.template Set<access_mode>();
 }
 
 template <typename ConcreteState, AccessMode access_mode>
