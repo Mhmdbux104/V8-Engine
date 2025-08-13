@@ -135,11 +135,6 @@ namespace internal {
 
 using ConvertableToTraceFormat = v8::ConvertableToTraceFormat;
 
-class TraceEventHelper {
- public:
-  V8_EXPORT_PRIVATE static TracingController* GetTracingController();
-};
-
 static V8_INLINE uint64_t AddTraceEventImpl(
     char phase, const uint8_t* category_group_enabled, const char* name,
     const char* scope, uint64_t id, uint64_t bind_id, int32_t num_args,

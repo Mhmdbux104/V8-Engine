@@ -8,11 +8,13 @@
 #include <sstream>
 #include <type_traits>
 
+#include "src/base/macros.h"
+
 namespace heap::base {
 
 // This class allows to build a JSON object as a C++ string. Use only on trusted
 // input.
-class UnsafeJsonEmitter final {
+class V8_EXPORT_PRIVATE UnsafeJsonEmitter final {
  public:
   UnsafeJsonEmitter() = default;
 

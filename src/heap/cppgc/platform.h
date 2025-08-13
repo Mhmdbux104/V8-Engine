@@ -38,10 +38,10 @@ class V8_EXPORT_PRIVATE FatalOutOfMemoryHandler final {
 };
 
 // Gets the global OOM handler that is not bound to any specific Heap instance.
-FatalOutOfMemoryHandler& GetGlobalOOMHandler();
+V8_EXPORT_PRIVATE FatalOutOfMemoryHandler& GetGlobalOOMHandler();
 
 // Gets the gobal PageAllocator that is not bound to any specific Heap instance.
-PageAllocator& GetGlobalPageAllocator();
+V8_EXPORT_PRIVATE PageAllocator& GetGlobalPageAllocator();
 
 }  // namespace cppgc::internal
 
