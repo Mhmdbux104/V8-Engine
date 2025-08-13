@@ -75,8 +75,9 @@ class V8_EXPORT_PRIVATE RootMarkingVisitor : public RootVisitorBase {
   MutatorMarkingState& mutator_marking_state_;
 };
 
-class ConservativeMarkingVisitor : public ConservativeTracingVisitor,
-                                   public heap::base::StackVisitor {
+class V8_EXPORT_PRIVATE ConservativeMarkingVisitor
+    : public ConservativeTracingVisitor,
+      public heap::base::StackVisitor {
  public:
   ConservativeMarkingVisitor(HeapBase&, MutatorMarkingState&, cppgc::Visitor&);
   ~ConservativeMarkingVisitor() override = default;

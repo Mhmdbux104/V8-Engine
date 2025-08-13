@@ -4347,8 +4347,6 @@ v8_header_set("v8_internal_headers") {
     "src/tasks/operations-barrier.h",
     "src/tasks/task-utils.h",
     "src/torque/runtime-macro-shims.h",
-    "src/tracing/trace-event-no-perfetto.h",
-    "src/tracing/trace-event.h",
     "src/tracing/trace-id.h",
     "src/tracing/traced-value.h",
     "src/tracing/tracing-category-observer.h",
@@ -4397,16 +4395,6 @@ v8_header_set("v8_internal_headers") {
     sources += [
       "src/objects/js-temporal-objects-inl.h",
       "src/objects/js-temporal-objects.h",
-    ]
-  }
-
-  if (v8_use_perfetto) {
-    sources -= [ "src/tracing/trace-event-no-perfetto.h" ]
-    sources += [
-      "src/tracing/code-data-source.h",
-      "src/tracing/code-trace-context.h",
-      "src/tracing/perfetto-logger.h",
-      "src/tracing/perfetto-utils.h",
     ]
   }
 
@@ -5427,15 +5415,12 @@ group("v8_tracing") {
   }
 }
 
-v8_source_set("v8_base_without_compiler") {
+v8_component("v8_base_without_compiler") {
   # Only targets in this file and gcmole can depend on this.
   visibility = [
     ":*",
     "tools/gcmole/:*",
   ]
-
-  # Split static libraries on windows into two.
-  split_count = 2
 
   sources = [
     ### gcmole(all) ###
@@ -5895,7 +5880,6 @@ v8_source_set("v8_base_without_compiler") {
     "src/tasks/cancelable-task.cc",
     "src/tasks/operations-barrier.cc",
     "src/tasks/task-utils.cc",
-    "src/tracing/trace-event.cc",
     "src/tracing/traced-value.cc",
     "src/tracing/tracing-category-observer.cc",
     "src/utils/address-map.cc",
@@ -7079,7 +7063,7 @@ v8_header_set("v8_heap_base_headers") {
   public_deps = [ ":v8_libbase" ]
 }
 
-v8_source_set("v8_heap_base") {
+v8_component("v8_heap_base") {
   sources = [
     "src/heap/base/active-system-pages.cc",
     "src/heap/base/incremental-marking-schedule.cc",
@@ -7198,7 +7182,7 @@ v8_header_set("cppgc_headers") {
   public_deps = [ ":v8_config_headers" ]
 }
 
-v8_source_set("cppgc_base") {
+v8_component("cppgc_base") {
   visibility = [ ":*" ]
 
   sources = [
@@ -7296,6 +7280,8 @@ v8_source_set("cppgc_base") {
     "src/heap/cppgc/visitor.h",
     "src/heap/cppgc/write-barrier.cc",
     "src/heap/cppgc/write-barrier.h",
+    "src/tracing/trace-event.cc",
+    "src/tracing/trace-event.h",
   ]
 
   if (cppgc_enable_caged_heap) {
@@ -7310,6 +7296,8 @@ v8_source_set("cppgc_base") {
     ":internal_config",
     ":cppgc_base_config",
   ]
+
+  deps = [ ":v8_internal_headers" ]
 
   public_deps = [
     ":cppgc_headers",
@@ -7326,6 +7314,10 @@ v8_source_set("cppgc_base") {
 
   if (v8_use_perfetto) {
     sources += [
+      "src/tracing/code-data-source.h",
+      "src/tracing/code-trace-context.h",
+      "src/tracing/perfetto-logger.h",
+      "src/tracing/perfetto-utils.h",
       "src/tracing/trace-categories.cc",
       "src/tracing/trace-categories.h",
     ]

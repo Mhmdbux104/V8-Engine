@@ -24,7 +24,7 @@ namespace cppgc {
 namespace internal {
 
 // C++ marking implementation.
-class MarkingStateBase {
+class V8_EXPORT_PRIVATE MarkingStateBase {
  public:
   inline MarkingStateBase(HeapBase&, MarkingWorklists&);
   virtual ~MarkingStateBase() = default;
@@ -37,7 +37,7 @@ class MarkingStateBase {
 
   inline void PushMarked(HeapObjectHeader&, TraceDescriptor desc);
 
-  V8_EXPORT_PRIVATE virtual void Publish();
+  virtual void Publish();
 
   MarkingWorklists::MarkingWorklist::Local& marking_worklist() {
     return marking_worklist_;
@@ -152,7 +152,7 @@ class BasicMarkingState : public MarkingStateBase {
     return marked_bytes_ - std::exchange(last_marked_bytes_, marked_bytes_);
   }
 
-  V8_EXPORT_PRIVATE void Publish() override;
+  void Publish() override;
 
   MarkingWorklists::PreviouslyNotFullyConstructedWorklist::Local&
   previously_not_fully_constructed_worklist() {
@@ -354,7 +354,7 @@ void BasicMarkingState::AccountMarkedBytes(BasePage* base_page,
   marked_bytes_map_[base_page] += static_cast<int64_t>(marked_bytes);
 }
 
-class MutatorMarkingState final : public BasicMarkingState {
+class V8_EXPORT_PRIVATE MutatorMarkingState final : public BasicMarkingState {
  public:
   MutatorMarkingState(HeapBase& heap, MarkingWorklists& marking_worklists,
                       CompactionWorklists* compaction_worklists)
@@ -389,7 +389,7 @@ class MutatorMarkingState final : public BasicMarkingState {
     return retrace_marked_objects_worklist_;
   }
 
-  V8_EXPORT_PRIVATE void Publish() override;
+  void Publish() override;
 
  private:
   // Weak containers are strongly retraced during conservative stack scanning.
