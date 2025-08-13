@@ -11,7 +11,9 @@ d8.file.execute("test/mjsunit/wasm/wasm-module-builder.js");
   let builder = new WasmModuleBuilder();
   let cont_index = builder.addCont(kSig_v_v);
   let gc_index = builder.addImport('m', 'gc', kSig_v_v);
-  let callee = builder.addFunction('callee', kSig_v_v).addBody([]).exportFunc();
+  let callee = builder.addFunction('callee', kSig_v_v).addBody([
+      kExprCallFunction, gc_index,
+  ]).exportFunc();
   builder.addFunction("main", kSig_v_v)
       .addBody([
           kExprRefFunc, callee.index,

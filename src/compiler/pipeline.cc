@@ -2807,6 +2807,8 @@ wasm::WasmCompilationResult WrapperCompilationResult(
   result.result_tier = wasm::ExecutionTier::kTurbofan;
   if (kind == CodeKind::WASM_TO_JS_FUNCTION) {
     result.kind = wasm::WasmCompilationResult::kWasmToJsWrapper;
+  } else if (kind == CodeKind::WASM_CONTINUATION_ADAPTER) {
+    result.kind = wasm::WasmCompilationResult::kContinuationWrapper;
   }
   return result;
 }
@@ -2910,10 +2912,20 @@ Pipeline::GenerateCodeForWasmNativeStubFromTurboshaft(
     SourcePositionTable* source_positions) {
   wasm::WasmEngine* wasm_engine = wasm::GetWasmEngine();
   Zone zone(wasm_engine->allocator(), ZONE_NAME);
-  WasmCallKind call_kind =
-      wrapper_info.code_kind == CodeKind::WASM_TO_JS_FUNCTION
-          ? WasmCallKind::kWasmImportWrapper
-          : WasmCallKind::kWasmCapiFunction;
+  WasmCallKind call_kind;
+  switch (wrapper_info.code_kind) {
+    case CodeKind::WASM_TO_JS_FUNCTION:
+      call_kind = kWasmImportWrapper;
+      break;
+    case CodeKind::WASM_TO_CAPI_FUNCTION:
+      call_kind = kWasmCapiFunction;
+      break;
+    case CodeKind::WASM_CONTINUATION_ADAPTER:
+      call_kind = kWasmContinuationWrapper;
+      break;
+    default:
+      UNREACHABLE();
+  }
   CallDescriptor* call_descriptor =
       GetWasmCallDescriptor(&zone, sig, call_kind);
   if (!Is64()) {
