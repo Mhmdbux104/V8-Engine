@@ -1878,6 +1878,11 @@ void MarkCompactCollector::MarkRoots(RootVisitor* root_visitor) {
 
 void MarkCompactCollector::MarkRootsFromConservativeStack(
     RootVisitor* root_visitor) {
+#ifdef VERIFY_HEAP
+  std::optional<::heap::base::Stack::RecordForVerificationScope> scope;
+  if (v8_flags.verify_heap) scope.emplace(heap_->stack());
+#endif
+
   TRACE_GC(heap_->tracer(), GCTracer::Scope::CONSERVATIVE_STACK_SCANNING);
   DCHECK(!in_conservative_stack_scanning_);
   in_conservative_stack_scanning_ = true;

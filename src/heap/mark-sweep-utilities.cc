@@ -33,6 +33,11 @@ void MarkingVerifierBase::VisitMapPointer(Tagged<HeapObject> object) {
 }
 
 void MarkingVerifierBase::VerifyRoots() {
+#ifdef VERIFY_HEAP
+  std::optional<::heap::base::Stack::ReplayForVerificationScope> scope;
+  if (v8_flags.verify_heap) scope.emplace(heap_->stack());
+#endif
+
   heap_->IterateRootsIncludingClients(this,
                                       base::EnumSet<SkipRoot>{SkipRoot::kWeak});
 }

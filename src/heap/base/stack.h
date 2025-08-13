@@ -163,6 +163,51 @@ class V8_EXPORT_PRIVATE Stack final {
   static bool IsOnCurrentStack(const void* ptr);
 #endif
 
+#ifdef VERIFY_HEAP
+  // Enables storing of visited stack addresses, so that they are subsequently
+  // used for verification purposes.
+  class V8_EXPORT_PRIVATE RecordForVerificationScope {
+   public:
+    explicit RecordForVerificationScope(Stack& stack) : stack_(stack) {
+      CHECK_EQ(RecordingStatus::kNone, stack_.recording_status_);
+      CHECK(stack_.recorded_pointers_.empty());
+      stack_.recording_status_ = RecordingStatus::kRecord;
+      fprintf(stderr, "Recording started for stack %p\n", &stack_);
+    }
+    ~RecordForVerificationScope() {
+      CHECK_EQ(RecordingStatus::kRecord, stack_.recording_status_);
+      stack_.recording_status_ = RecordingStatus::kReady;
+      fprintf(stderr, "Recording ready for stack %p\n", &stack_);
+    }
+
+   private:
+    Stack& stack_;
+  };
+
+  // Enables storing of visited stack addresses, so that they are subsequently
+  // used for verification purposes.
+  class V8_EXPORT_PRIVATE ReplayForVerificationScope {
+   public:
+    explicit ReplayForVerificationScope(Stack& stack) : stack_(stack) {
+      CHECK_EQ(RecordingStatus::kReady, stack_.recording_status_);
+      stack_.recording_status_ = RecordingStatus::kReplay;
+      fprintf(stderr, "Replaying recording for stack %p\n", &stack_);
+    }
+    ~ReplayForVerificationScope() {
+      CHECK_EQ(RecordingStatus::kReplay, stack_.recording_status_);
+      CHECK(stack_.recorded_pointers_.empty());
+      stack_.recording_status_ = RecordingStatus::kNone;
+      fprintf(stderr, "Clearing recording for stack %p\n", &stack_);
+    }
+
+   private:
+    Stack& stack_;
+  };
+
+  void RecordPointer(const void* ptr) const;
+  void IterateRecordedPointers(StackVisitor* visitor) const;
+#endif  // VERIFY_HEAP
+
  private:
   V8_NOINLINE void TrampolineCallbackHelper(void* argument,
                                             IterateStackCallback callback);
@@ -217,12 +262,30 @@ class V8_EXPORT_PRIVATE Stack final {
 
   void IteratePointersInSegment(StackVisitor* visitor, Segment segment) const;
 
+  void IterateAsanFakeFrameIfNecessary(StackVisitor* visitor,
+                                       const Segment& segment,
+                                       const void* address) const;
+  void IteratePointersInUnsafeStackIfNecessary(StackVisitor* visitor,
+                                               const Segment& segment) const;
+  void IteratePointersInStack(StackVisitor* visitor,
+                              const Segment& segment) const;
+
   Segment current_segment_;
 
   mutable v8::base::Mutex lock_;
   std::map<ThreadId, Segment> background_stacks_;
 
   StackVisitorCallback scan_simulator_callback_ = nullptr;
+
+#ifdef VERIFY_HEAP
+  enum class RecordingStatus {
+    kNone,
+    kRecord,
+    kReady,
+    kReplay
+  } recording_status_ = RecordingStatus::kNone;
+  mutable std::vector<const void*> recorded_pointers_;
+#endif  // VERIFY_HEAP
 };
 
 }  // namespace heap::base

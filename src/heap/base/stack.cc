@@ -41,8 +41,6 @@ bool Stack::IsOnStack(const void* slot) {
          slot <= v8::base::Stack::GetStackStartUnchecked();
 }
 
-namespace {
-
 #ifdef V8_USE_ADDRESS_SANITIZER
 // No ASAN support as accessing fake frames otherwise results in
 // "stack-use-after-scope" warnings.
@@ -54,9 +52,9 @@ DISABLE_HWASAN
 // thread, e.g., for interrupt handling. Atomic reads are not enough as the
 // other thread may use a lock to synchronize the access.
 DISABLE_TSAN
-void IterateAsanFakeFrameIfNecessary(StackVisitor* visitor,
-                                     const Stack::Segment& segment,
-                                     const void* address) {
+void Stack::IterateAsanFakeFrameIfNecessary(StackVisitor* visitor,
+                                            const Segment& segment,
+                                            const void* address) const {
   // When using ASAN fake stack a pointer to the fake frame is kept on the
   // native frame. In case |addr| points to a fake frame of the current stack
   // iterate the fake frame. Frame layout see
@@ -78,18 +76,21 @@ void IterateAsanFakeFrameIfNecessary(StackVisitor* visitor,
         const void* address_curr = *current;
         if (address_curr == nullptr) continue;
         visitor->VisitPointer(address_curr);
+#ifdef VERIFY_HEAP
+        RecordPointer(address_curr);
+#endif
       }
     }
   }
 }
 #else   // !V8_USE_ADDRESS_SANITIZER
-void IterateAsanFakeFrameIfNecessary(StackVisitor* visitor,
-                                     const Stack::Segment& segment,
-                                     const void* address) {}
+void Stack::IterateAsanFakeFrameIfNecessary(StackVisitor* visitor,
+                                            const Segment& segment,
+                                            const void* address) const {}
 #endif  // V8_USE_ADDRESS_SANITIZER
 
-void IteratePointersInUnsafeStackIfNecessary(StackVisitor* visitor,
-                                             const Stack::Segment& segment) {
+void Stack::IteratePointersInUnsafeStackIfNecessary(
+    StackVisitor* visitor, const Segment& segment) const {
 #ifdef V8_USE_SAFE_STACK
   CHECK_NOT_NULL(segment.unsafe_stack_start);
   CHECK_NOT_NULL(segment.unsafe_stack_top);
@@ -108,6 +109,9 @@ void IteratePointersInUnsafeStackIfNecessary(StackVisitor* visitor,
     const void* address_curr = *current;
     if (address_curr == nullptr) continue;
     visitor->VisitPointer(address_curr);
+#ifdef VERIFY_HEAP
+    RecordPointer(address_curr);
+#endif
   }
 #endif  // V8_USE_SAFE_STACK
 }
@@ -124,8 +128,8 @@ DISABLE_HWASAN
 // thread, e.g., for interrupt handling. Atomic reads are not enough as the
 // other thread may use a lock to synchronize the access.
 DISABLE_TSAN
-void IteratePointersInStack(StackVisitor* visitor,
-                            const Stack::Segment& segment) {
+void Stack::IteratePointersInStack(StackVisitor* visitor,
+                                   const Segment& segment) const {
   CHECK_NOT_NULL(segment.top);
   CHECK_NOT_NULL(segment.start);
   CHECK_GE(segment.start, segment.top);
@@ -148,13 +152,17 @@ void IteratePointersInStack(StackVisitor* visitor,
       continue;
     }
     visitor->VisitPointer(address);
+#ifdef VERIFY_HEAP
+    RecordPointer(address);
+#endif
     IterateAsanFakeFrameIfNecessary(visitor, segment, address);
   }
 }
 
-}  // namespace
-
 void Stack::IteratePointersForTesting(StackVisitor* visitor) {
+#ifdef VERIFY_HEAP
+  CHECK_EQ(RecordingStatus::kNone, recording_status_);
+#endif
   SetMarkerAndCallback([this, visitor]() {
     IteratePointersUntilMarker(visitor);
     IterateBackgroundStacks(visitor);
@@ -162,11 +170,25 @@ void Stack::IteratePointersForTesting(StackVisitor* visitor) {
 }
 
 void Stack::IteratePointersUntilMarker(StackVisitor* visitor) const {
+#ifdef VERIFY_HEAP
+  if (recording_status_ == RecordingStatus::kReplay) {
+    IterateRecordedPointers(visitor);
+    return;
+  }
+#endif
+
   IteratePointersInSegment(visitor, current_segment_);
 }
 
 void Stack::IteratePointersFromAddressUntilMarker(StackVisitor* visitor,
                                                   const void* address) const {
+#ifdef VERIFY_HEAP
+  if (recording_status_ == RecordingStatus::kReplay) {
+    IterateRecordedPointers(visitor);
+    return;
+  }
+#endif
+
   DCHECK_NOT_NULL(address);
   DCHECK(current_segment_.Contains(address));
   Segment segment = {address, current_segment_.top};
@@ -187,6 +209,13 @@ void Stack::IteratePointersInSegment(StackVisitor* visitor,
 }
 
 void Stack::IterateBackgroundStacks(StackVisitor* visitor) const {
+#ifdef VERIFY_HEAP
+  if (recording_status_ == RecordingStatus::kReplay) {
+    IterateRecordedPointers(visitor);
+    return;
+  }
+#endif
+
   // Temporarily stop checking MTE tags whilst scanning the stack (whilst V8
   // may not be tagging its portion of the stack, higher frames from the OS or
   // libc could be using stack tagging.)
@@ -202,6 +231,21 @@ void Stack::IterateBackgroundStacks(StackVisitor* visitor) const {
     IteratePointersInUnsafeStackIfNecessary(visitor, segment);
   }
 }
+
+#ifdef VERIFY_HEAP
+void Stack::RecordPointer(const void* ptr) const {
+  if (recording_status_ != RecordingStatus::kRecord) return;
+  recorded_pointers_.push_back(ptr);
+}
+
+void Stack::IterateRecordedPointers(StackVisitor* visitor) const {
+  CHECK_EQ(RecordingStatus::kReplay, recording_status_);
+  for (const void* address : recorded_pointers_) {
+    visitor->VisitPointer(address);
+  }
+  recorded_pointers_.clear();
+}
+#endif  // VERIFY_HEAP
 
 #ifdef DEBUG
 // static

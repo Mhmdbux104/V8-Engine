@@ -692,6 +692,11 @@ class MinorMSConservativeStackVisitor
 
 void MinorMarkSweepCollector::MarkRootsFromConservativeStack(
     YoungGenerationRootMarkingVisitor& root_visitor) {
+#ifdef VERIFY_HEAP
+  std::optional<::heap::base::Stack::RecordForVerificationScope> scope;
+  if (v8_flags.verify_heap) scope.emplace(heap_->stack());
+#endif
+
   const Heap::StackScanMode stack_scan_mode =
       heap_->ConservativeStackScanningModeForMinorGC();
   DCHECK_IMPLIES(stack_scan_mode == Heap::StackScanMode::kSelective,
