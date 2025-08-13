@@ -212,7 +212,8 @@ bool Stack::IsOnCurrentStack(const void* ptr) {
 
 void Stack::TrampolineCallbackHelper(void* argument,
                                      IterateStackCallback callback) {
-  PushAllRegistersAndIterateStack(this, argument, callback);
+  // PushAllRegistersAndIterateStack(this, argument, callback);
+  callback(this, argument, v8::base::Stack::GetCurrentStackPosition());
   // TODO(chromium:1056170): Add support for SIMD and/or filtering.
 }
 
