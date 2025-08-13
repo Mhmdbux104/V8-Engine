@@ -3003,16 +3003,84 @@ constexpr DoubleRegList kSavedFpRegs = ([]() constexpr {
   return saved_fp_regs;
 })();
 
+// Currently float and vector registers are aliased. That is,
+// most of V8 uses float registers for simd operations, and the assembler
+// uses the vector register with the same code instead.
+// However, the ABI conventions for float and vector registers are different.
+// As long as we don't call out to the runtime this doesn't matter. However,
+// when we do, we need to save all registers that are callee-saved for the
+// FPU ABI, but aren't for the vector ABI.
+//
+// Name              | ABI Mnemonic | Meaning                | Preserved?
+// ------------------|--------------|------------------------|------------------------
+// f0 - f7           | ft0 - ft7    | Temporary registers    | No
+// f8 - f9           | fs0 - fs1    | Callee-saved registers | Yes
+// f10 - f17         | fa0 - fa7    | Argument registers     | No
+// f18 - f27         | fs2 - fs11   | Callee-saved registers | Yes
+// f28 - f31         | ft8 - ft11   | Temporary registers    | No
+//
+// Name  | ABI Mnemonic | Meaning                           | Preserved?
+// ------|--------------|-----------------------------------|------------------------
+// v0    | -            | Argument register                 | No
+// v1-v7 | -            | Callee-saved registers            | Yes
+// v8-v23| -            | Argument registers                | No
+// v24-v31| -           | Callee-saved registers            | Yes
+constexpr VRegList kAbiMismatchRegs = {v8, v9, v18, v19, v20, v21, v22, v23};
+constexpr VRegList kSavedVectorRegs = ([]() constexpr {
+  // The JIT aliases FPU and vector registers. As such, we need to save the
+  // vectors that have the same code as the FPU registers. Since the range
+  // of argument registers for vectors includes the range of the one for
+  // the FPU, we can just map the FPU registers.
+  VRegList saved_vector_regs;
+  for (DoubleRegister fp_param_reg : wasm::kFpParamRegisters) {
+    saved_vector_regs.set(VRegister::from_code(fp_param_reg.code()));
+  }
+
+  CHECK_EQ(saved_vector_regs.Count(), kSavedFpRegs.Count());
+  return saved_vector_regs;
+})();
+
+static void SaveVectorRegisters(MacroAssembler* masm,
+                                const VRegList& reg_list) {
+  // TODO(florian): we can't use CpuFeatures, as the builtins are generated
+  // as part of the snapshot.
+  // if (!CpuFeatures::IsSupported(RISCV_SIMD)) return;
+
+  __ VU.set(kScratchReg, E8, m1);
+  for (VRegister vector_reg : reg_list) {
+    __ SubWord(sp, sp, Operand(kSimd128Size));
+    __ vs(vector_reg, sp, 0, E8);
+  }
+}
+
+static void RestoreVectorRegisters(MacroAssembler* masm,
+                                   const VRegList& reg_list) {
+  // TODO(florian): we can't use CpuFeatures, as the builtins are generated
+  // as part of the snapshot.
+  // if (!CpuFeatures::IsSupported(RISCV_SIMD)) return;
+
+  __ VU.set(kScratchReg, E8, m1);
+  for (auto it = reg_list.rbegin(); it != reg_list.rend(); ++it) {
+    VRegister vector_reg = *it;
+    __ vl(vector_reg, sp, 0, E8);
+    __ AddWord(sp, sp, Operand(kSimd128Size));
+  }
+}
+
 static void SaveWasmParams(MacroAssembler* masm) {
   // Save all parameter registers (see wasm-linkage.h). They might be
   // overwritten in the subsequent runtime call. We don't have any
   // callee-saved registers in wasm, so no need to store anything else.
   __ MultiPush(kSavedGpRegs);
+  SaveVectorRegisters(masm, kAbiMismatchRegs);
+  SaveVectorRegisters(masm, kSavedVectorRegs);
   __ MultiPushFPU(kSavedFpRegs);
 }
 
 static void RestoreWasmParams(MacroAssembler* masm) {
   __ MultiPopFPU(kSavedFpRegs);
+  RestoreVectorRegisters(masm, kSavedVectorRegs);
+  RestoreVectorRegisters(masm, kAbiMismatchRegs);
   __ MultiPop(kSavedGpRegs);
 }
 
