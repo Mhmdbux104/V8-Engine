@@ -115,6 +115,13 @@ class ScriptMutator {
     return runner.RandomCorpusRunnerWithFuzzilli;
   }
 
+  /**
+   * Create the runner defined by `runnerClass`.
+   */
+  get createRunner() {
+    return new this.runnerClass(settings);
+  }
+
   _addMjsunitIfNeeded(dependencies, input) {
     if (dependencies.has('mjsunit')) {
       return;

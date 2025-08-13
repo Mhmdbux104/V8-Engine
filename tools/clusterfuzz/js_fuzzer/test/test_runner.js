@@ -27,7 +27,8 @@ describe('Load tests', () => {
     const archivePath = path.join(helpers.BASE_DIR, 'input_archive');
 
     // Create 2 test cases with a maximum of 2 inputs per test.
-    const testRunner = new runner.RandomCorpusRunner(archivePath, 'v8', 2, 2);
+    const testRunner = new runner.RandomCorpusRunner(
+        {input_dir: archivePath, engine: 'v8', no_of_files: 2}, 2);
     var inputs = Array.from(testRunner.enumerateInputs());
 
     // Check the enumeration counter separately.
@@ -72,7 +73,7 @@ describe('Load tests', () => {
 
     // Create 2 test cases with a maximum of 2 inputs per test.
     const testRunner = new runner.RandomCorpusRunnerWithFuzzilli(
-        archivePath, 'v8', 2, 2);
+        {input_dir: archivePath, engine: 'v8', no_of_files: 2}, 2);
     var inputs = Array.from(testRunner.enumerateInputs());
 
     // Check the enumeration counter separately.
@@ -95,7 +96,7 @@ describe('Load tests', () => {
 
     // Try to get 2 test cases, but there's only 1 viable in the test data.
     const testRunner = new runner.RandomFuzzilliNoCrashCorpusRunner(
-        archivePath, 'v8', 2);
+        {input_dir: archivePath, engine: 'v8', no_of_files: 2});
     var inputs = Array.from(testRunner.enumerateInputs());
 
     assert.equal(1, inputs.length);
@@ -110,7 +111,7 @@ describe('Load tests', () => {
 
     // Create 4 test cases with a maximum of 2 inputs per test.
     const testRunner = new runner.RandomWasmCorpusRunner(
-        archivePath, 'v8', 4, 2);
+        {input_dir: archivePath, engine: 'v8', no_of_files: 4}, 2);
     var inputs = Array.from(testRunner.enumerateInputs());
 
     // Check the enumeration counter separately.
