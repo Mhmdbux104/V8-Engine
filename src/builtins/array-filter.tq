@@ -60,7 +60,6 @@ transitioning builtin ArrayFilterLoopContinuation(
     implicit context: Context)(_receiver: JSReceiver, callbackfn: Callable,
     thisArg: JSAny, array: JSReceiver, o: JSReceiver, initialK: Number,
     length: Number, initialTo: Number): JSAny {
-  Comment("ArrayFilterLoopContinuation");
   let to: Number = initialTo;
   // 5. Let k be 0.
   // 6. Repeat, while k < len
@@ -107,7 +106,6 @@ Bailout(Number, Number) {
 
   // Build a fast loop over the array.
   for (; k < len; k++) {
-    Comment("FastArrayFilter loop body");
     fastOW.Recheck() otherwise goto Bailout(k, to);
 
     // Ensure that we haven't walked beyond a possibly updated length.
