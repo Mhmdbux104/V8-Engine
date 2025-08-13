@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1d558db_c43f4c94",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 66
+      },
+      "lineNbr": 2293,
+      "author": {
+        "id": 4197404
+      },
+      "writtenOn": "2025-08-13T13:39:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9892bfa3_514166cb",
+      "range": {
+        "startLine": 2293,
+        "startChar": 24,
+        "endLine": 2293,
+        "endChar": 45
+      },
+      "revId": "8ee60a12f414d54ca704d230f459b8b65e94f44e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "28eb7050_e561c337",
@@ -54,6 +78,30 @@
       "writtenOn": "2025-08-13T13:20:54Z",
       "side": 1,
       "message": "nit: not needed?",
+      "range": {
+        "startLine": 8,
+        "startChar": 1,
+        "endLine": 8,
+        "endChar": 8
+      },
+      "revId": "8ee60a12f414d54ca704d230f459b8b65e94f44e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7a2cc13_6264d50c",
+        "filename": "src/interpreter/bytecode-generator.h",
+        "patchSetId": 66
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 4197404
+      },
+      "writtenOn": "2025-08-13T13:39:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "28eb7050_e561c337",
       "range": {
         "startLine": 8,
         "startChar": 1,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d216283f_75ed5663",
+        "filename": "src/interpreter/prototype-assignment-sequence-builder.cc",
+        "patchSetId": 66
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 4197404
+      },
+      "writtenOn": "2025-08-13T13:39:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "91a0ff1a_fd02c9a1",
+      "range": {
+        "startLine": 32,
+        "startChar": 8,
+        "endLine": 32,
+        "endChar": 19
+      },
+      "revId": "8ee60a12f414d54ca704d230f459b8b65e94f44e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cf5834c7_bff6b162",
@@ -100,6 +172,30 @@
       "writtenOn": "2025-08-13T13:20:54Z",
       "side": 1,
       "message": "nit: this can be a `TryCast\u003cSharedFunctionInfo\u003e`",
+      "range": {
+        "startLine": 608,
+        "startChar": 10,
+        "endLine": 608,
+        "endChar": 30
+      },
+      "revId": "8ee60a12f414d54ca704d230f459b8b65e94f44e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9da9c963_0f57419a",
+        "filename": "src/runtime/runtime-literals.cc",
+        "patchSetId": 66
+      },
+      "lineNbr": 608,
+      "author": {
+        "id": 4197404
+      },
+      "writtenOn": "2025-08-13T13:39:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cf5834c7_bff6b162",
       "range": {
         "startLine": 608,
         "startChar": 10,
