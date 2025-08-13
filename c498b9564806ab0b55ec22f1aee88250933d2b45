@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17d7dc67_658303cd",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4259,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-08-13T14:37:58Z",
+      "side": 1,
+      "message": "(4)",
+      "revId": "c498b9564806ab0b55ec22f1aee88250933d2b45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

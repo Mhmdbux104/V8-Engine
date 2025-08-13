@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a38e348e_72744daf",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4165,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-08-13T14:37:58Z",
+      "side": 1,
+      "message": "The loop became an inner loop with minor changes (0-th element contains next chunk link and thus it\u0027s skipped + the following changes).",
+      "range": {
+        "startLine": 4165,
+        "startChar": 0,
+        "endLine": 4165,
+        "endChar": 38
+      },
+      "revId": "6b08da019ab6ec821484569a38ea49048f8c9147",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a00aa209_305076c2",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4184,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-08-13T14:37:58Z",
+      "side": 1,
+      "message": "(1)",
+      "range": {
+        "startLine": 4184,
+        "startChar": 17,
+        "endLine": 4184,
+        "endChar": 23
+      },
+      "revId": "6b08da019ab6ec821484569a38ea49048f8c9147",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb112bc5_3fbe28df",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4193,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-08-13T14:37:58Z",
+      "side": 1,
+      "message": "(2)",
+      "range": {
+        "startLine": 4188,
+        "startChar": 0,
+        "endLine": 4193,
+        "endChar": 0
+      },
+      "revId": "6b08da019ab6ec821484569a38ea49048f8c9147",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6801fa30_6ae1e365",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4220,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-08-13T14:37:58Z",
+      "side": 1,
+      "message": "(3)",
+      "range": {
+        "startLine": 4220,
+        "startChar": 0,
+        "endLine": 4220,
+        "endChar": 65
+      },
+      "revId": "6b08da019ab6ec821484569a38ea49048f8c9147",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
