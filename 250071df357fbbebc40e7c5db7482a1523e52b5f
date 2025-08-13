@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4eb951e5_d04e92ec",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2025-08-13T04:29:36Z",
+      "side": 1,
+      "message": "nit: Add `Bug: 437026560`",
+      "revId": "250071df357fbbebc40e7c5db7482a1523e52b5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07a4e8bd_73abdcdc",
+        "filename": "include/v8-inspector.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2025-08-13T04:29:36Z",
+      "side": 1,
+      "message": "We probably wanna mark this one as `V8_DEPRECATED`.\n\nI\u0027m deferring to V8 API OWNERS though, also whether to use an overload or not. (ping @leszeks@chromium.org)",
+      "range": {
+        "startLine": 292,
+        "startChar": 15,
+        "endLine": 292,
+        "endChar": 32
+      },
+      "revId": "250071df357fbbebc40e7c5db7482a1523e52b5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
