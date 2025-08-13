@@ -90,6 +90,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b3a71569_06ccb19e",
+        "filename": "include/v8-inspector.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 4269674
+      },
+      "writtenOn": "2025-08-13T09:56:15Z",
+      "side": 1,
+      "message": "I can\u0027t mark old one as V8_DEPRECATED because we are still calling it in V8ConsoleMessage::createForConsoleAPI. It would trigger deprecation warning and v8 build failure.",
+      "parentUuid": "07a4e8bd_73abdcdc",
+      "range": {
+        "startLine": 292,
+        "startChar": 15,
+        "endLine": 292,
+        "endChar": 32
+      },
+      "revId": "250071df357fbbebc40e7c5db7482a1523e52b5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "00140dac_f775f92e",
         "filename": "include/v8-inspector.h",
         "patchSetId": 3
