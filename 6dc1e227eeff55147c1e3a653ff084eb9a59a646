@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3e98fd9_655dfe8f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-08-13T08:09:30Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "6dc1e227eeff55147c1e3a653ff084eb9a59a646",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8f10279_5c6cdf6c",
+        "filename": "src/heap/minor-mark-sweep.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 696,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-08-13T08:09:30Z",
+      "side": 1,
+      "message": "This method uses a scavenger specific flag. Should we rename `scavenger_conservative_object_pinning` to something like `minor_conservative_object_pinning`? Or have a separate flag for MinorMS? Leave it as is? Wdyt?\n(if renaming the flag, it should probably be a separate CL because of testing/fuzzing configurations)",
+      "range": {
+        "startLine": 696,
+        "startChar": 13,
+        "endLine": 696,
+        "endChar": 52
+      },
+      "revId": "6dc1e227eeff55147c1e3a653ff084eb9a59a646",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "087107fb_7e6b3c95",
+        "filename": "src/heap/minor-mark-sweep.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 698,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-08-13T08:09:30Z",
+      "side": 1,
+      "message": "Could we DCHECK this in the branch that returns `kSelective` in `ConservativeStackScanningModeForMinorGC` and `ConservativeStackScanningModeForMajorGC`?",
+      "range": {
+        "startLine": 698,
+        "startChar": 17,
+        "endLine": 698,
+        "endChar": 39
+      },
+      "revId": "6dc1e227eeff55147c1e3a653ff084eb9a59a646",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ecf983f6_c33cb113",
+        "filename": "src/heap/minor-mark-sweep.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 700,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-08-13T08:09:30Z",
+      "side": 1,
+      "message": "nit: Wrap in { }",
+      "range": {
+        "startLine": 700,
+        "startChar": 0,
+        "endLine": 700,
+        "endChar": 11
+      },
+      "revId": "6dc1e227eeff55147c1e3a653ff084eb9a59a646",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
