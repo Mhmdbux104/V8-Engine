@@ -127,6 +127,30 @@
       },
       "revId": "9660c1fd76b8900bd29a5d24832e0069bc0f8057",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17a9f871_ac346f1e",
+        "filename": "test/unittests/wasm/cross-compiler-determinism-fuzztest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-08-13T20:09:21Z",
+      "side": 1,
+      "message": "Hmpf, there was a typo in the suggestion. Fixed in PS5).",
+      "parentUuid": "17d11082_c691eca0",
+      "range": {
+        "startLine": 73,
+        "startChar": 6,
+        "endLine": 73,
+        "endChar": 64
+      },
+      "revId": "9660c1fd76b8900bd29a5d24832e0069bc0f8057",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
