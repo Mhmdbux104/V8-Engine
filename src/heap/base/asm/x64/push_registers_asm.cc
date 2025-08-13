@@ -32,12 +32,16 @@ asm(
 #else   // !__APPLE__
     ".globl PushAllRegistersAndIterateStack             \n"
     ".type PushAllRegistersAndIterateStack, %function   \n"
-    ".hidden PushAllRegistersAndIterateStack            \n"
+    // ".hidden PushAllRegistersAndIterateStack            \n"
     "PushAllRegistersAndIterateStack:                   \n"
 #endif  // !__APPLE__
     // rbp is callee-saved. Maintain proper frame pointer for debugging.
+    "  .cfi_startproc                                   \n"
     "  push %rbp                                        \n"
+    "  .cfi_def_cfa_offset 16                           \n"
+    "  .cfi_offset rbp, -16                             \n"
     "  mov %rsp, %rbp                                   \n"
+    "  .cfi_def_cfa_register rbp                        \n"
     // Dummy for alignment.
     "  push $0xCDCDCD                                   \n"
     "  push %rbx                                        \n"
@@ -63,4 +67,4 @@ asm(
     ".size PushAllRegistersAndIterateStack, "
     ".Lfunc_end0-PushAllRegistersAndIterateStack        \n"
 #endif  // !defined(__APPLE__)
-    );
+    ".cfi_endproc                                      \n");
