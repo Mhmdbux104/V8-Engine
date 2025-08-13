@@ -11,7 +11,15 @@ d8.file.execute("test/mjsunit/wasm/wasm-module-builder.js");
   let builder = new WasmModuleBuilder();
   let cont_index = builder.addCont(kSig_v_v);
   let gc_index = builder.addImport('m', 'gc', kSig_v_v);
-  let callee = builder.addFunction('callee', kSig_v_v).addBody([]).exportFunc();
+  let callee = builder.addFunction('callee', kSig_v_v).addBody([
+      kExprCallFunction, gc_index,
+  ]).exportFunc();
+  builder.addFunction("null_deref", kSig_v_v)
+      .addBody([
+          kExprRefNull, kNullFuncRefCode,
+          kExprContNew, cont_index,
+          kExprUnreachable,
+      ]).exportFunc();
   builder.addFunction("main", kSig_v_v)
       .addBody([
           kExprRefFunc, callee.index,
@@ -20,6 +28,7 @@ d8.file.execute("test/mjsunit/wasm/wasm-module-builder.js");
           kExprResume, cont_index, 0,
       ]).exportFunc();
   let instance = builder.instantiate({m: {gc}});
+  assertThrows(instance.exports.null_deref, WebAssembly.RuntimeError);
   instance.exports.main();
 })();
 

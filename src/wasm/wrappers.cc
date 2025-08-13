@@ -307,7 +307,6 @@ class WasmWrapperTSGraphBuilder : public WasmGraphBuilderBase {
 
   void BuildCallWasmFromWrapper(Zone* zone, const CanonicalSig* sig,
                                 V<Word32> callee,
-                                V<HeapObject> implicit_first_arg,
                                 const base::Vector<OpIndex> args,
                                 base::Vector<OpIndex> returns) {
     const TSCallDescriptor* descriptor = TSCallDescriptor::Create(
@@ -317,7 +316,6 @@ class WasmWrapperTSGraphBuilder : public WasmGraphBuilderBase {
         compiler::CanThrow::kYes, compiler::LazyDeoptOnThrow::kNo,
         __ graph_zone());
 
-    args[0] = implicit_first_arg;
     OpIndex call = __ Call(callee, OpIndex::Invalid(), base::VectorOf(args),
                            descriptor, OpEffects().CanCallAnything());
 
@@ -341,7 +339,8 @@ class WasmWrapperTSGraphBuilder : public WasmGraphBuilderBase {
             function_data, LoadOp::Kind::TaggedBase().Immutable(),
             WasmExportedFunctionData::kProtectedInternalOffset));
     auto [target, implicit_arg] = BuildFunctionTargetAndImplicitArg(internal);
-    BuildCallWasmFromWrapper(__ phase_zone(), sig_, target, implicit_arg, args,
+    args[0] = implicit_arg;
+    BuildCallWasmFromWrapper(__ phase_zone(), sig_, target, args,
                              base::VectorOf(rets));
 
     V<Object> jsval;
@@ -624,6 +623,27 @@ class WasmWrapperTSGraphBuilder : public WasmGraphBuilderBase {
     } else {
       __ Return(__ Word32Constant(0), base::VectorOf(wasm_values));
     }
+  }
+
+  void BuildWasmContinuationWrapper() {
+    __ Bind(__ NewBlock());
+    V<WordPtr> stack = __ Parameter(0, RegisterRepresentation::WordPtr());
+    V<WasmFuncRef> func_ref = __ Load(stack, LoadOp::Kind::RawAligned(),
+                                      MemoryRepresentation::TaggedPointer(),
+                                      StackMemory::func_ref_offset());
+    AbortIfNot(__ HasInstanceType(func_ref, WASM_FUNC_REF_TYPE),
+               AbortReason::kUnexpectedInstanceType);
+    V<WasmInternalFunction> internal_function =
+        V<WasmInternalFunction>::Cast(__ LoadTrustedPointerField(
+            func_ref, LoadOp::Kind::TaggedBase().Immutable(),
+            kWasmInternalFunctionIndirectPointerTag,
+            WasmFuncRef::kTrustedInternalOffset));
+    auto [target, instance] =
+        BuildFunctionTargetAndImplicitArg(internal_function);
+    OpIndex arg = instance;
+    BuildCallWasmFromWrapper(__ phase_zone(), sig_, target,
+                             base::VectorOf(&arg, 1), {});
+    __ Return(__ Word32Constant(0));
   }
 
   void BuildCapiCallWrapper() {
@@ -1281,6 +1301,8 @@ void BuildWasmWrapper(compiler::turboshaft::PipelineData* data,
                                  wrapper_info.suspend);
   } else if (wrapper_info.code_kind == CodeKind::WASM_TO_CAPI_FUNCTION) {
     builder.BuildCapiCallWrapper();
+  } else if (wrapper_info.code_kind == CodeKind::WASM_CONTINUATION_ADAPTER) {
+    builder.BuildWasmContinuationWrapper();
   } else {
     // TODO(thibaudm): Port remaining wrappers.
     UNREACHABLE();
