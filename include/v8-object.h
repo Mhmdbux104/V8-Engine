@@ -34,6 +34,14 @@ class PropertyCallbackInfo;
 using EmbedderDataTypeTag = uint16_t;
 
 /**
+ * A range of embedder data type tags.
+ */
+struct V8_EXPORT EmbedderDataTypeTagRange {
+  EmbedderDataTypeTag lower_bound;
+  EmbedderDataTypeTag upper_bound;
+};
+
+/**
  * A private symbol
  *
  * This is an experimental feature. Use at your own risk.

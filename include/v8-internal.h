@@ -1348,12 +1348,10 @@ class Internals {
 #endif
   }
 
-  template <ExternalPointerTagRange tag_range>
-  V8_INLINE static Address ReadExternalPointerField(v8::Isolate* isolate,
-                                                    Address heap_object_ptr,
-                                                    int offset) {
+  V8_INLINE static Address ReadExternalPointerField(
+      v8::Isolate* isolate, Address heap_object_ptr, int offset,
+      ExternalPointerTagRange tag_range) {
 #ifdef V8_ENABLE_SANDBOX
-    static_assert(!tag_range.IsEmpty());
     // See src/sandbox/external-pointer-table.h. Logic duplicated here so
     // it can be inlined and doesn't require an additional call.
     Address* table = IsSharedExternalPointerType(tag_range)
@@ -1372,10 +1370,18 @@ class Internals {
     } else {
       return 0;
     }
-    return entry;
 #else
     return ReadRawField<Address>(heap_object_ptr, offset);
 #endif  // V8_ENABLE_SANDBOX
+  }
+
+  template <ExternalPointerTagRange tag_range>
+  V8_INLINE static Address ReadExternalPointerField(v8::Isolate* isolate,
+                                                    Address heap_object_ptr,
+                                                    int offset) {
+    static_assert(!tag_range.IsEmpty());
+    return ReadExternalPointerField(isolate, heap_object_ptr, offset,
+                                    tag_range);
   }
 
 #ifdef V8_COMPRESS_POINTERS

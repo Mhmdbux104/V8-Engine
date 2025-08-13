@@ -195,6 +195,12 @@ i::ExternalPointerTag ToExternalPointerTag(v8::EmbedderDataTypeTag api_tag) {
   return static_cast<i::ExternalPointerTag>(tag_value);
 }
 
+i::ExternalPointerTagRange ToExternalPointerTagRange(
+    const v8::EmbedderDataTypeTagRange& api_tag_range) {
+  return {ToExternalPointerTag(api_tag_range.lower_bound),
+          ToExternalPointerTag(api_tag_range.upper_bound)};
+}
+
 v8::EmbedderDataTypeTag ToApiEmbedderDataTypeTag(i::ExternalPointerTag tag) {
   DCHECK_GE(tag, i::kFirstEmbedderDataTag);
   DCHECK_LE(tag, i::kLastEmbedderDataTag);
@@ -987,6 +993,23 @@ void* Context::SlowGetAlignedPointerFromEmbedderData(int index) {
   Utils::ApiCheck(i::EmbedderDataSlot(*data, index)
                       .DeprecatedToAlignedPointer(i_isolate, &result),
                   location, "Pointer is not aligned");
+  return result;
+}
+
+void* Context::SlowGetAlignedPointerFromEmbedderData(
+    int index, const EmbedderDataTypeTagRange tag_range) {
+  const char* location = "v8::Context::GetAlignedPointerFromEmbedderData()";
+  i::Isolate* i_isolate = i::Isolate::Current();
+  i::HandleScope handle_scope(i_isolate);
+  i::DirectHandle<i::EmbedderDataArray> data =
+      EmbedderDataFor(this, index, false, location);
+  if (data.is_null()) return nullptr;
+  void* result;
+  Utils::ApiCheck(
+      i::EmbedderDataSlot(*data, index)
+          .ToAlignedPointer(i_isolate, &result,
+                            ToExternalPointerTagRange(tag_range)),
+      location, "Pointer is not aligned or has an incorrect type");
   return result;
 }
 

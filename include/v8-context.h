@@ -309,6 +309,11 @@ class V8_EXPORT Context : public Data {
                                                     int index);
   V8_INLINE void* GetAlignedPointerFromEmbedderData(int index);
 
+  V8_INLINE void* GetAlignedPointerFromEmbedderData(
+      Isolate* isolate, int index, EmbedderDataTypeTagRange tag_range);
+  V8_INLINE void* GetAlignedPointerFromEmbedderData(
+      int index, EmbedderDataTypeTagRange tag_range);
+
   /**
    * Sets a 2-byte-aligned native pointer in the embedder data with the given
    * index, growing the data as needed. Note that index 0 currently has a
@@ -440,6 +445,8 @@ class V8_EXPORT Context : public Data {
       size_t index);
   Local<Value> SlowGetEmbedderData(int index);
   void* SlowGetAlignedPointerFromEmbedderData(int index);
+  void* SlowGetAlignedPointerFromEmbedderData(
+      int index, const EmbedderDataTypeTagRange tag_range);
 };
 
 // --- Implementation ---
@@ -468,25 +475,17 @@ Local<Value> Context::GetEmbedderData(int index) {
 }
 
 void* Context::GetAlignedPointerFromEmbedderData(Isolate* isolate, int index) {
-#if !defined(V8_ENABLE_CHECKS)
-  using A = internal::Address;
-  using I = internal::Internals;
-  A ctx = internal::ValueHelper::ValueAsAddress(this);
-  A embedder_data =
-      I::ReadTaggedPointerField(ctx, I::kNativeContextEmbedderDataOffset);
-  int value_offset = I::kEmbedderDataArrayHeaderSize +
-                     (I::kEmbedderDataSlotSize * index) +
-                     I::kEmbedderDataSlotExternalPointerOffset;
-  return reinterpret_cast<void*>(
-      I::ReadExternalPointerField<{internal::kFirstEmbedderDataTag,
-                                   internal::kLastEmbedderDataTag}>(
-          isolate, embedder_data, value_offset));
-#else
-  return SlowGetAlignedPointerFromEmbedderData(index);
-#endif
+  return GetAlignedPointerFromEmbedderData(isolate, index,
+                                           {0, V8_EMBEDDER_DATA_TAG_COUNT - 1});
 }
 
 void* Context::GetAlignedPointerFromEmbedderData(int index) {
+  return GetAlignedPointerFromEmbedderData(index,
+                                           {0, V8_EMBEDDER_DATA_TAG_COUNT - 1});
+}
+
+void* Context::GetAlignedPointerFromEmbedderData(
+    Isolate* isolate, int index, const EmbedderDataTypeTagRange tag_range) {
 #if !defined(V8_ENABLE_CHECKS)
   using A = internal::Address;
   using I = internal::Internals;
@@ -496,14 +495,28 @@ void* Context::GetAlignedPointerFromEmbedderData(int index) {
   int value_offset = I::kEmbedderDataArrayHeaderSize +
                      (I::kEmbedderDataSlotSize * index) +
                      I::kEmbedderDataSlotExternalPointerOffset;
-  Isolate* isolate = I::GetCurrentIsolateForSandbox();
-  return reinterpret_cast<void*>(
-      I::ReadExternalPointerField<{internal::kFirstEmbedderDataTag,
-                                   internal::kLastEmbedderDataTag}>(
-          isolate, embedder_data, value_offset));
+  internal::ExternalPointerTag lower_bound =
+      static_cast<internal::ExternalPointerTag>(
+          static_cast<uint16_t>(internal::kFirstEmbedderDataTag) +
+          static_cast<uint16_t>(tag_range.lower_bound));
+  internal::ExternalPointerTag upper_bound =
+      static_cast<internal::ExternalPointerTag>(
+          static_cast<uint16_t>(internal::kFirstEmbedderDataTag) +
+          static_cast<uint16_t>(tag_range.upper_bound));
+  DCHECK_LE(lower_bound, internal::kLastEmbedderDataTag);
+  DCHECK_LE(upper_bound, internal::kLastEmbedderDataTag);
+  DCHECK_LE(lower_bound, upper_bound);
+  return reinterpret_cast<void*>(I::ReadExternalPointerField(
+      isolate, embedder_data, value_offset, {lower_bound, upper_bound}));
 #else
-  return SlowGetAlignedPointerFromEmbedderData(index);
+  return SlowGetAlignedPointerFromEmbedderData(index, tag_range);
 #endif
+}
+
+void* Context::GetAlignedPointerFromEmbedderData(
+    int index, const EmbedderDataTypeTagRange tag_range) {
+  Isolate* isolate = internal::Internals::GetCurrentIsolateForSandbox();
+  return GetAlignedPointerFromEmbedderData(isolate, index, tag_range);
 }
 
 template <class T>
