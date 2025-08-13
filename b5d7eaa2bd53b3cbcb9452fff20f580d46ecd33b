@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2fa7514a_5631687a",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 18189,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-08-13T13:33:21Z",
+      "side": 1,
+      "message": "TIL, thanks",
+      "parentUuid": "0da30bea_b27e7634",
+      "range": {
+        "startLine": 18189,
+        "startChar": 2,
+        "endLine": 18189,
+        "endChar": 13
+      },
+      "revId": "b5d7eaa2bd53b3cbcb9452fff20f580d46ecd33b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a3420ad3_12503c67",
@@ -71,6 +95,30 @@
       "writtenOn": "2025-08-13T13:25:37Z",
       "side": 1,
       "message": "use a base::SmallVector to avoid malloc where possible.",
+      "range": {
+        "startLine": 1668,
+        "startChar": 3,
+        "endLine": 1668,
+        "endChar": 13
+      },
+      "revId": "b5d7eaa2bd53b3cbcb9452fff20f580d46ecd33b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "907f4f4a_04aab4e3",
+        "filename": "src/compiler/code-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1668,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-08-13T13:33:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a3420ad3_12503c67",
       "range": {
         "startLine": 1668,
         "startChar": 3,
