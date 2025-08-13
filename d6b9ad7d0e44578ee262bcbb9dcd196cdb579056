@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "335ce45d_f1fbf094",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-08-13T14:11:43Z",
+      "side": 1,
+      "message": "The initial CL is in PS1. To only look at the new changes, look at PS1..PS9.",
+      "revId": "d6b9ad7d0e44578ee262bcbb9dcd196cdb579056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
