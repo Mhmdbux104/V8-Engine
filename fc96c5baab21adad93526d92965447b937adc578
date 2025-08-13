@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ebf27cd_ca86ce59",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-08-13T12:36:36Z",
+      "side": 1,
+      "message": "PTALA, I should have fixed the ChromeOS bug",
+      "revId": "fc96c5baab21adad93526d92965447b937adc578",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
