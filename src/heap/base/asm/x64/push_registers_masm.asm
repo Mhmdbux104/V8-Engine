@@ -18,9 +18,13 @@ PushAllRegistersAndIterateStack proc frame
     ;; Source: https://docs.microsoft.com/en-us/cpp/build/x64-calling-convention
     ;;
     ;; rbp is callee-saved. Maintain proper frame pointer for debugging.
+    .cfi_startproc
     push rbp
+    .cfi_def_cfa_offset 16         // CFA is now RSP + 16 bytes
+    .cfi_offset rbp, -16           // Saved RBP is at CFA - 16 bytes
     .pushreg rbp
     mov rbp, rsp
+    .cfi_def_cfa_register rbp      // CFA is now defined by RBP + 16
     .setframe rbp, 0
     push 0CDCDCDh  ;; Dummy for alignment.
     .allocstack 8
@@ -65,6 +69,7 @@ PushAllRegistersAndIterateStack proc frame
     ;; Restore rbp as it was used as frame pointer.
     pop rbp
     ret
+    .cfi_endproc
     PushAllRegistersAndIterateStack endp
 
 end
