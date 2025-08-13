@@ -16,6 +16,23 @@
       "message": "Hi Jakob and Matthias, PTAL at this fix, Thanks!",
       "revId": "ccb0cc22cea069217296e28fb01e0dc3c3e6611a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6721b2b8_6f758d30",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-08-13T09:09:03Z",
+      "side": 1,
+      "message": "LGTM.\n\nRedirecting src/compiler/OWNERS review to Thibaud, as Matthias is out this week.",
+      "revId": "ccb0cc22cea069217296e28fb01e0dc3c3e6611a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
