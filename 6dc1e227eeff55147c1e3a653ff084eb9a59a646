@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf9f677e_358b0e0d",
+        "filename": "src/heap/minor-mark-sweep.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 696,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-08-13T12:38:30Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "005594f5_03403f75",
+      "range": {
+        "startLine": 696,
+        "startChar": 13,
+        "endLine": 696,
+        "endChar": 52
+      },
+      "revId": "6dc1e227eeff55147c1e3a653ff084eb9a59a646",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "087107fb_7e6b3c95",

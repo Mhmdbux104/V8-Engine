@@ -16,6 +16,46 @@
       "message": "PTAL again. Thanks!",
       "revId": "b5d92d1ee92c803dcfbcfda6569bc15301be9611",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "903e5c2a_dc70d945",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-08-13T12:38:30Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "b5d92d1ee92c803dcfbcfda6569bc15301be9611",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e58f99b7_b0d9175f",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5029,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-08-13T12:38:30Z",
+      "side": 1,
+      "message": "nit: Wrap in { }",
+      "range": {
+        "startLine": 5029,
+        "startChar": 67,
+        "endLine": 5029,
+        "endChar": 73
+      },
+      "revId": "b5d92d1ee92c803dcfbcfda6569bc15301be9611",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
