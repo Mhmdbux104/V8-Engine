@@ -59,7 +59,7 @@ void WriteBarrier::CombinedWriteBarrierInternal(Tagged<HeapObject> host,
 }
 
 // static
-inline WriteBarrierMode WriteBarrier::GetWriteBarrierModeForObject(
+inline WriteBarrierMode WriteBarrier::ComputeWriteBarrierModeForObject(
     Tagged<HeapObject> object, const DisallowGarbageCollection& promise) {
   if (v8_flags.disable_write_barriers) {
     return SKIP_WRITE_BARRIER;
@@ -73,6 +73,13 @@ inline WriteBarrierMode WriteBarrier::GetWriteBarrierModeForObject(
     return SKIP_WRITE_BARRIER;
   }
   return UPDATE_WRITE_BARRIER;
+}
+
+// static
+inline WriteBarrierModeScope WriteBarrier::GetWriteBarrierModeForObject(
+    Tagged<HeapObject> object, const DisallowGarbageCollection& promise) {
+  return WriteBarrierModeScope(
+      ComputeWriteBarrierModeForObject(object, promise));
 }
 
 // static

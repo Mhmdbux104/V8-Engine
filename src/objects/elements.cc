@@ -185,11 +185,12 @@ MaybeDirectHandle<Object> ThrowArrayLengthRangeError(Isolate* isolate) {
   THROW_NEW_ERROR(isolate, NewRangeError(MessageTemplate::kInvalidArrayLength));
 }
 
-WriteBarrierMode GetWriteBarrierMode(Tagged<FixedArrayBase> elements,
-                                     ElementsKind kind,
-                                     const DisallowGarbageCollection& promise) {
-  if (IsSmiElementsKind(kind)) return SKIP_WRITE_BARRIER;
-  if (IsDoubleElementsKind(kind)) return SKIP_WRITE_BARRIER;
+WriteBarrierModeScope GetWriteBarrierMode(
+    Tagged<FixedArrayBase> elements, ElementsKind kind,
+    const DisallowGarbageCollection& promise) {
+  if (IsSmiElementsKind(kind)) return WriteBarrierModeScope(SKIP_WRITE_BARRIER);
+  if (IsDoubleElementsKind(kind))
+    return WriteBarrierModeScope(SKIP_WRITE_BARRIER);
   return elements->GetWriteBarrierMode(promise);
 }
 
@@ -228,7 +229,7 @@ void CopyObjectToObjectElements(Isolate* isolate,
   DCHECK(IsSmiOrObjectElementsKind(from_kind));
   DCHECK(IsSmiOrObjectElementsKind(to_kind));
 
-  WriteBarrierMode write_barrier_mode =
+  auto write_barrier_mode =
       (IsObjectElementsKind(from_kind) && IsObjectElementsKind(to_kind))
           ? UPDATE_WRITE_BARRIER
           : SKIP_WRITE_BARRIER;
@@ -263,13 +264,13 @@ void CopyDictionaryToObjectElements(Isolate* isolate,
   if (to_start + copy_size > to_length) {
     copy_size = to_length - to_start;
   }
-  WriteBarrierMode write_barrier_mode = GetWriteBarrierMode(to, to_kind, no_gc);
+  auto write_barrier_mode = GetWriteBarrierMode(to, to_kind, no_gc);
   for (int i = 0; i < copy_size; i++) {
     InternalIndex entry = from->FindEntry(isolate, i + from_start);
     if (entry.is_found()) {
       Tagged<Object> value = from->ValueAt(entry);
       DCHECK(!IsTheHole(value, isolate));
-      to->set(i + to_start, value, write_barrier_mode);
+      to->set(i + to_start, value, write_barrier_mode.mode());
     } else {
       to->set_the_hole(isolate, i + to_start);
     }
@@ -2626,9 +2627,9 @@ class FastElementsAccessor : public ElementsAccessorBase<Subclass, KindTraits> {
               isolate->heap()->LeftTrimFixedArray(dst_elms, 1));
           raw_receiver->set_elements(dst_elms);
         } else {
-          WriteBarrierMode mode = IsFastNumberElementsKind(KindTraits::Kind)
-                                      ? SKIP_WRITE_BARRIER
-                                      : UPDATE_WRITE_BARRIER;
+          auto mode = IsFastNumberElementsKind(KindTraits::Kind)
+                          ? SKIP_WRITE_BARRIER
+                          : UPDATE_WRITE_BARRIER;
           dst_elms->MoveElements(isolate, 0, 1, new_length, mode);
           dst_elms->FillWithHoles(new_length, new_length + 1);
           Subclass::DecreaseLength(isolate, dst_elms, length, new_length);
@@ -2672,9 +2673,9 @@ class FastElementsAccessor : public ElementsAccessorBase<Subclass, KindTraits> {
     } else if (add_position == AT_START) {
       // If the backing store has enough capacity and we add elements to the
       // start we have to shift the existing objects.
-      WriteBarrierMode mode = IsFastNumberElementsKind(KindTraits::Kind)
-                                  ? SKIP_WRITE_BARRIER
-                                  : UPDATE_WRITE_BARRIER;
+      auto mode = IsFastNumberElementsKind(KindTraits::Kind)
+                      ? SKIP_WRITE_BARRIER
+                      : UPDATE_WRITE_BARRIER;
       Cast<BackingStore>(backing_store)
           ->MoveElements(isolate, add_size, 0, length, mode);
     }
@@ -2694,12 +2695,12 @@ class FastElementsAccessor : public ElementsAccessorBase<Subclass, KindTraits> {
     // Add the provided values.
     DisallowGarbageCollection no_gc;
     Tagged<FixedArrayBase> raw_backing_store = *dst_store;
-    WriteBarrierMode mode = raw_backing_store->GetWriteBarrierMode(no_gc);
+    auto mode = raw_backing_store->GetWriteBarrierMode(no_gc);
     for (uint32_t i = 0; i < copy_size; i++) {
       Tagged<Object> argument = (*args)[src_index + i];
       DCHECK(!IsTheHole(argument));
       Subclass::SetImpl(raw_backing_store, InternalIndex(dst_index + i),
-                        argument, mode);
+                        argument, mode.mode());
     }
   }
 };
@@ -5734,10 +5735,10 @@ MaybeDirectHandle<Object> ArrayConstructInitializeElements(
     case HOLEY_ELEMENTS:
     case PACKED_ELEMENTS: {
       DisallowGarbageCollection no_gc;
-      WriteBarrierMode mode = elms->GetWriteBarrierMode(no_gc);
+      auto mode = elms->GetWriteBarrierMode(no_gc);
       auto object_elms = Cast<FixedArray>(elms);
       for (int entry = 0; entry < number_of_elements; entry++) {
-        object_elms->set(entry, (*args)[entry], mode);
+        object_elms->set(entry, (*args)[entry], mode.mode());
       }
       break;
     }
