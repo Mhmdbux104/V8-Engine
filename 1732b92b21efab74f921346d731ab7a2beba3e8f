@@ -16,6 +16,24 @@
       "message": "This breaks the lite-mode builders:\nhttps://ci.chromium.org/ui/p/v8/builders/ci/V8%20Linux%20-%20arm%20-%20sim%20-%20lite%20-%20debug/36404/overview\n\nPlease fix the config to exclude this mode.",
       "revId": "1732b92b21efab74f921346d731ab7a2beba3e8f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "831d7fcc_24344716",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1285172
+      },
+      "writtenOn": "2025-08-13T02:23:35Z",
+      "side": 1,
+      "message": "Thanks for checking. I uploaded a CL, https://crrev.com/c/6844455, to fix the break.",
+      "parentUuid": "74ee1121_6ed1087a",
+      "revId": "1732b92b21efab74f921346d731ab7a2beba3e8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
