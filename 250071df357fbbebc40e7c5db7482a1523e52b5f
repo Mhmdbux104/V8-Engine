@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b155a42b_e0fcac76",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-08-13T09:41:16Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by Spellchecker: \"indentify\" is a possible misspelling of \"identify\".\n\nTo bypass Spellchecker, ad...\n\n\"indentify\" is a possible misspelling of \"identify\".\n\nTo bypass Spellchecker, add a footer with DISABLE_SPELLCHECKER",
+      "range": {
+        "startLine": 9,
+        "startChar": 27,
+        "endLine": 9,
+        "endChar": 36
+      },
+      "revId": "250071df357fbbebc40e7c5db7482a1523e52b5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4eb951e5_d04e92ec",
         "filename": "/COMMIT_MSG",
         "patchSetId": 3
@@ -36,6 +59,53 @@
         "startChar": 15,
         "endLine": 292,
         "endChar": 32
+      },
+      "revId": "250071df357fbbebc40e7c5db7482a1523e52b5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d82d1b08_dcfd3826",
+        "filename": "include/v8-inspector.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-08-13T09:41:16Z",
+      "side": 1,
+      "message": "marking this as `V8_DEPRECATED` won\u0027t do much, it will warn at the callsite but not the override site. What we can do, in a future version (once Chromium is updated) is mark this virtual as `final` so that it\u0027s a compile error to override it.",
+      "parentUuid": "07a4e8bd_73abdcdc",
+      "range": {
+        "startLine": 292,
+        "startChar": 15,
+        "endLine": 292,
+        "endChar": 32
+      },
+      "revId": "250071df357fbbebc40e7c5db7482a1523e52b5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00140dac_f775f92e",
+        "filename": "include/v8-inspector.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-08-13T09:41:16Z",
+      "side": 1,
+      "message": "can this, by default, call the old version? And then we skip calling the old version in `src/inspector/v8-console-message.cc`?",
+      "range": {
+        "startLine": 301,
+        "startChar": 70,
+        "endLine": 301,
+        "endChar": 73
       },
       "revId": "250071df357fbbebc40e7c5db7482a1523e52b5f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
