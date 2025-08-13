@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "089393c031ef9ff42ea106285add2c4dd81b642e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27402015_a4ab704b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2025-08-13T13:14:50Z",
+      "side": 1,
+      "message": "LGTM\nThanks for the cfi magic!",
+      "revId": "089393c031ef9ff42ea106285add2c4dd81b642e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
