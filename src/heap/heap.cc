@@ -1695,55 +1695,55 @@ void Heap::CollectGarbage(AllocationSpace space,
   //
   // TODO(chromium:1056170): Consider adding a component that keeps track
   // of relevant GC stack regions where interesting pointers can be found.
-  stack().SetMarkerIfNeededAndCallback([this, collector, gc_reason,
-                                        collector_reason, gc_callback_flags]() {
-    DisallowGarbageCollection no_gc_during_gc;
+  // stack().SetMarkerIfNeededAndCallback([this, collector, gc_reason,
+  //                                       collector_reason,
+  //                                       gc_callback_flags]() {
+  DisallowGarbageCollection no_gc_during_gc;
 
-    size_t committed_memory_before =
-        collector == GarbageCollector::MARK_COMPACTOR
-            ? CommittedOldGenerationMemory()
-            : 0;
+  size_t committed_memory_before = collector == GarbageCollector::MARK_COMPACTOR
+                                       ? CommittedOldGenerationMemory()
+                                       : 0;
 
-    tracer()->StartObservablePause(base::TimeTicks::Now());
-    VMState<GC> state(isolate());
-    DevToolsTraceEventScope devtools_trace_event_scope(
-        this, IsYoungGenerationCollector(collector) ? "MinorGC" : "MajorGC",
-        ToString(gc_reason));
+  tracer()->StartObservablePause(base::TimeTicks::Now());
+  VMState<GC> state(isolate());
+  DevToolsTraceEventScope devtools_trace_event_scope(
+      this, IsYoungGenerationCollector(collector) ? "MinorGC" : "MajorGC",
+      ToString(gc_reason));
 
-    GarbageCollectionPrologue(gc_reason, gc_callback_flags);
-    {
-      GCTracer::RecordGCPhasesInfo record_gc_phases_info(this, collector,
-                                                         gc_reason);
-      std::optional<TimedHistogramScope> histogram_timer_scope;
-      std::optional<OptionalTimedHistogramScope> histogram_timer_priority_scope;
-      TRACE_EVENT0("v8", record_gc_phases_info.trace_event_name());
-      if (record_gc_phases_info.type_timer()) {
-        histogram_timer_scope.emplace(record_gc_phases_info.type_timer(),
-                                      isolate_);
-      }
-      if (record_gc_phases_info.type_priority_timer()) {
-        histogram_timer_priority_scope.emplace(
-            record_gc_phases_info.type_priority_timer(), isolate_,
-            OptionalTimedHistogramScopeMode::TAKE_TIME);
-      }
+  GarbageCollectionPrologue(gc_reason, gc_callback_flags);
+  {
+    GCTracer::RecordGCPhasesInfo record_gc_phases_info(this, collector,
+                                                       gc_reason);
+    std::optional<TimedHistogramScope> histogram_timer_scope;
+    std::optional<OptionalTimedHistogramScope> histogram_timer_priority_scope;
+    TRACE_EVENT0("v8", record_gc_phases_info.trace_event_name());
+    if (record_gc_phases_info.type_timer()) {
+      histogram_timer_scope.emplace(record_gc_phases_info.type_timer(),
+                                    isolate_);
+    }
+    if (record_gc_phases_info.type_priority_timer()) {
+      histogram_timer_priority_scope.emplace(
+          record_gc_phases_info.type_priority_timer(), isolate_,
+          OptionalTimedHistogramScopeMode::TAKE_TIME);
+    }
 
-      PerformGarbageCollection(collector, gc_reason, collector_reason);
+    PerformGarbageCollection(collector, gc_reason, collector_reason);
 
-      // Clear flags describing the current GC now that the current GC is
-      // complete. Do this before GarbageCollectionEpilogue() since that could
-      // trigger another unforced GC.
-      is_current_gc_forced_ = false;
-      is_current_gc_for_heap_profiler_ = false;
+    // Clear flags describing the current GC now that the current GC is
+    // complete. Do this before GarbageCollectionEpilogue() since that could
+    // trigger another unforced GC.
+    is_current_gc_forced_ = false;
+    is_current_gc_for_heap_profiler_ = false;
 
-      if (collector == GarbageCollector::MARK_COMPACTOR ||
-          collector == GarbageCollector::SCAVENGER) {
-        tracer()->RecordGCPhasesHistograms(record_gc_phases_info.mode());
-      }
-      if ((collector == GarbageCollector::MARK_COMPACTOR ||
-           collector == GarbageCollector::MINOR_MARK_SWEEPER) &&
-          cpp_heap()) {
-        CppHeap::From(cpp_heap())->FinishAtomicSweepingIfRunning();
-      }
+    if (collector == GarbageCollector::MARK_COMPACTOR ||
+        collector == GarbageCollector::SCAVENGER) {
+      tracer()->RecordGCPhasesHistograms(record_gc_phases_info.mode());
+    }
+    if ((collector == GarbageCollector::MARK_COMPACTOR ||
+         collector == GarbageCollector::MINOR_MARK_SWEEPER) &&
+        cpp_heap()) {
+      CppHeap::From(cpp_heap())->FinishAtomicSweepingIfRunning();
+    }
     }
 
     GarbageCollectionEpilogue(collector);
@@ -1775,12 +1775,12 @@ void Heap::CollectGarbage(AllocationSpace space,
       tracer()->StopFullCycleIfFinished();
     }
     RecomputeLimits(collector, base::TimeTicks::Now());
-  });
+    // });
 
-  if ((collector == GarbageCollector::MARK_COMPACTOR) &&
-      ShouldOptimizeForLoadTime()) {
-    update_allocation_limits_after_loading_ = true;
-  }
+    if ((collector == GarbageCollector::MARK_COMPACTOR) &&
+        ShouldOptimizeForLoadTime()) {
+      update_allocation_limits_after_loading_ = true;
+    }
 
   // Epilogue callbacks. These callbacks may trigger GC themselves and thus
   // cannot be related exactly to garbage collection cycles.
