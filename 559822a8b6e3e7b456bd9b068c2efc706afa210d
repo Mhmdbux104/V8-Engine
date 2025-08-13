@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7004a5fc_9cc3a7e9",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3818,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-08-13T13:18:13Z",
+      "side": 1,
+      "message": "The problem here is that `HasInstanceType` is potentially better, since with static roots it will do a map check. assuming we can load eliminate the arg to the two map checks.",
+      "parentUuid": "07c0c2e0_a33ee880",
+      "range": {
+        "startLine": 3818,
+        "startChar": 11,
+        "endLine": 3818,
+        "endChar": 26
+      },
+      "revId": "559822a8b6e3e7b456bd9b068c2efc706afa210d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "49eef843_ddb820b9",
@@ -71,6 +95,30 @@
       "writtenOn": "2025-08-13T11:53:21Z",
       "side": 1,
       "message": "Suggestion: it might be useful to have `Switch` implementation accepting `const std::vector\u003cstd::pair\u003cBlahT, Label*\u003e\u003e\u0026` for `BlahT` convertible to `int32_t`.",
+      "range": {
+        "startLine": 18150,
+        "startChar": 0,
+        "endLine": 18161,
+        "endChar": 29
+      },
+      "revId": "559822a8b6e3e7b456bd9b068c2efc706afa210d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef2c0c3a_d120d81c",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 18161,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-08-13T13:18:13Z",
+      "side": 1,
+      "message": "It only works half-way since of course there is yet another layer of indirection. I also took the opportunity to match the api of my new functions with the one of  Switch (default case first).",
+      "parentUuid": "49eef843_ddb820b9",
       "range": {
         "startLine": 18150,
         "startChar": 0,
