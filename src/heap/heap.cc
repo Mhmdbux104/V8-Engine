@@ -4779,6 +4779,7 @@ void ClearStaleLeftTrimmedPointerVisitor::ClearLeftTrimmedOrForward(
 
 bool ClearStaleLeftTrimmedPointerVisitor::IsLeftTrimmed(FullObjectSlot p) {
   if (!IsHeapObject(*p)) return false;
+  if ((*p).IsInMainCageBase() && IsAnyHole(*p)) return false;
   Tagged<HeapObject> current = Cast<HeapObject>(*p);
   if (!current->map_word(cage_base(), kRelaxedLoad).IsForwardingAddress() &&
       IsFreeSpaceOrFiller(current, cage_base())) {
@@ -6860,6 +6861,7 @@ class UnreachableObjectsFilter : public HeapObjectsFilter {
       while (!marking_stack_.empty()) {
         Tagged<HeapObject> obj = marking_stack_.back();
         marking_stack_.pop_back();
+        if (HeapLayout::InReadOnlySpace(obj) && IsAnyHole(obj)) continue;
         VisitObject(filter_->heap_->isolate(), obj, this);
       }
     }

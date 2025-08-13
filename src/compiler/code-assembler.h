@@ -511,6 +511,7 @@ class V8_EXPORT_PRIVATE CodeAssembler {
           "Unnecessary CAST: types are convertible.");
 #ifdef DEBUG
       if (v8_flags.slow_debug_code) {
+        code_assembler_->Comment("CAST ", __PRETTY_FUNCTION__, location_);
         TNode<ExternalReference> function = code_assembler_->ExternalConstant(
             ExternalReference::check_object_type());
         code_assembler_->CallCFunction(

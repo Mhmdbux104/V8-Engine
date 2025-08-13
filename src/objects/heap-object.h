@@ -595,10 +595,10 @@ constexpr HeapObject Tagged<HeapObject>::ToRawPtr() const {
 #define IS_TYPE_FUNCTION_DECL(Type)                                            \
   V8_INLINE bool Is##Type(Tagged<HeapObject> obj);                             \
   V8_INLINE bool Is##Type(Tagged<HeapObject> obj, PtrComprCageBase cage_base); \
-  V8_INLINE bool Is##Type(HeapObject obj);                                     \
+  V8_INLINE bool Is##Type(HeapObject);                                         \
   V8_INLINE bool Is##Type(HeapObject obj, PtrComprCageBase cage_base);         \
   V8_INLINE bool Is##Type(const HeapObjectLayout* obj);                        \
-  V8_INLINE bool Is##Type(const HeapObjectLayout* obj,                         \
+  V8_INLINE bool Is##Type(const HeapObjectLayout* ob,                          \
                           PtrComprCageBase cage_base);
 HEAP_OBJECT_TYPE_LIST(IS_TYPE_FUNCTION_DECL)
 IS_TYPE_FUNCTION_DECL(HashTableBase)
@@ -623,7 +623,7 @@ IS_TYPE_FUNCTION_DECL(NullOrUndefined)
 #define DECL_STRUCT_PREDICATE(NAME, Name, name)                                \
   V8_INLINE bool Is##Name(Tagged<HeapObject> obj);                             \
   V8_INLINE bool Is##Name(Tagged<HeapObject> obj, PtrComprCageBase cage_base); \
-  V8_INLINE bool Is##Name(HeapObject obj);                                     \
+  V8_INLINE bool Is##Name(HeapObject);                                         \
   V8_INLINE bool Is##Name(HeapObject obj, PtrComprCageBase cage_base);         \
   V8_INLINE bool Is##Name(const HeapObjectLayout* obj);                        \
   V8_INLINE bool Is##Name(const HeapObjectLayout* obj,                         \
