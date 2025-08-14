@@ -18,6 +18,7 @@
 #include "src/objects/cpp-heap-object-wrapper.h"
 #include "src/objects/descriptor-array.h"
 #include "src/objects/maybe-object-inl.h"
+#include "src/objects/objects.h"
 
 namespace v8::internal {
 
@@ -59,7 +60,7 @@ void WriteBarrier::CombinedWriteBarrierInternal(Tagged<HeapObject> host,
 }
 
 // static
-inline WriteBarrierMode WriteBarrier::GetWriteBarrierModeForObject(
+inline WriteBarrierMode WriteBarrier::ComputeWriteBarrierModeForObject(
     Tagged<HeapObject> object, const DisallowGarbageCollection& promise) {
   if (v8_flags.disable_write_barriers) {
     return SKIP_WRITE_BARRIER;
@@ -70,9 +71,16 @@ inline WriteBarrierMode WriteBarrier::GetWriteBarrierModeForObject(
     return UPDATE_WRITE_BARRIER;
   }
   if (HeapLayout::InYoungGeneration(chunk, object)) {
-    return SKIP_WRITE_BARRIER;
+    return SKIP_WRITE_BARRIER_SCOPE;
   }
   return UPDATE_WRITE_BARRIER;
+}
+
+// static
+inline WriteBarrierModeScope WriteBarrier::GetWriteBarrierModeForObject(
+    Tagged<HeapObject> object, const DisallowGarbageCollection& promise) {
+  return WriteBarrierModeScope(
+      ComputeWriteBarrierModeForObject(object, promise));
 }
 
 // static
@@ -107,8 +115,10 @@ void WriteBarrier::ForRelocInfo(Tagged<InstructionStream> host,
 template <typename T>
 void WriteBarrier::ForValue(Tagged<HeapObject> host, MaybeObjectSlot slot,
                             Tagged<T> value, WriteBarrierMode mode) {
-  if (mode == SKIP_WRITE_BARRIER) {
-    SLOW_DCHECK(!WriteBarrier::IsRequired(host, value));
+  if (mode <= SKIP_WRITE_BARRIER_SCOPE) {
+    static_assert(SKIP_WRITE_BARRIER == 0 && SKIP_WRITE_BARRIER_SCOPE == 1);
+    SLOW_DCHECK_IMPLIES(mode == SKIP_WRITE_BARRIER,
+                        !WriteBarrier::IsRequired(host, value));
     return;
   }
   Tagged<HeapObject> value_object;
@@ -122,8 +132,10 @@ void WriteBarrier::ForValue(Tagged<HeapObject> host, MaybeObjectSlot slot,
 template <typename T>
 void WriteBarrier::ForValue(HeapObjectLayout* host, TaggedMemberBase* slot,
                             Tagged<T> value, WriteBarrierMode mode) {
-  if (mode == SKIP_WRITE_BARRIER) {
-    SLOW_DCHECK(!WriteBarrier::IsRequired(host, value));
+  if (mode <= SKIP_WRITE_BARRIER_SCOPE) {
+    static_assert(SKIP_WRITE_BARRIER == 0 && SKIP_WRITE_BARRIER_SCOPE == 1);
+    SLOW_DCHECK_IMPLIES(mode == SKIP_WRITE_BARRIER,
+                        !WriteBarrier::IsRequired(host, value));
     return;
   }
   Tagged<HeapObject> value_object;
@@ -138,8 +150,10 @@ void WriteBarrier::ForValue(HeapObjectLayout* host, TaggedMemberBase* slot,
 void WriteBarrier::ForEphemeronHashTable(Tagged<EphemeronHashTable> host,
                                          ObjectSlot slot, Tagged<Object> value,
                                          WriteBarrierMode mode) {
-  if (mode == SKIP_WRITE_BARRIER) {
-    SLOW_DCHECK(!WriteBarrier::IsRequired(host, value));
+  if (mode <= SKIP_WRITE_BARRIER_SCOPE) {
+    static_assert(SKIP_WRITE_BARRIER == 0 && SKIP_WRITE_BARRIER_SCOPE == 1);
+    SLOW_DCHECK_IMPLIES(mode == SKIP_WRITE_BARRIER,
+                        !WriteBarrier::IsRequired(host, value));
     return;
   }
 
