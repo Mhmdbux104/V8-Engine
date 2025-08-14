@@ -201,6 +201,7 @@ void WriteJsCode(Isolate* isolate, const CodeTraceContext& ctx,
     case CodeKind::WASM_TO_JS_FUNCTION:
     case CodeKind::JS_TO_WASM_FUNCTION:
     case CodeKind::C_WASM_ENTRY:
+    case CodeKind::WASM_CONTINUATION_ADAPTER:
       UNREACHABLE();
   }
 
@@ -294,6 +295,7 @@ void PerfettoLogger::CodeCreateEvent(CodeTag tag,
     case CodeKind::BASELINE:
     case CodeKind::MAGLEV:
     case CodeKind::TURBOFAN_JS:
+    case CodeKind::WASM_CONTINUATION_ADAPTER:
       UNREACHABLE();
   }
 
