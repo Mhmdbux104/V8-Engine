@@ -10,8 +10,10 @@
 
 #include "include/v8-internal.h"
 #include "src/common/globals.h"
+#include "src/heap/local-heap.h"
 #include "src/objects/cpp-heap-object-wrapper.h"
 #include "src/objects/heap-object.h"
+#include "src/objects/objects.h"
 
 namespace v8::internal {
 
@@ -26,6 +28,22 @@ class Map;
 class MarkCompactCollector;
 class MarkingBarrier;
 class RelocInfo;
+
+// A scoped object that determines the write barrier mode for a given object.
+// The mode is only valid for the lifetime of this object.
+class V8_NODISCARD WriteBarrierModeScope final {
+ public:
+  explicit WriteBarrierModeScope(WriteBarrierMode mode);
+  explicit WriteBarrierModeScope(Tagged<HeapObject> object,
+                                 WriteBarrierMode mode);
+
+  ~WriteBarrierModeScope();
+
+  WriteBarrierMode operator*() { return mode_; }
+
+ private:
+  const WriteBarrierMode mode_;
+};
 
 // Write barrier interface. It's preferred to use the macros defined in
 // `object-macros.h`.
@@ -45,7 +63,7 @@ class V8_EXPORT_PRIVATE WriteBarrier final {
   static int SharedMarkingFromCode(Address raw_host, Address raw_slot);
   static int SharedFromCode(Address raw_host, Address raw_slot);
 
-  static inline WriteBarrierMode GetWriteBarrierModeForObject(
+  static inline WriteBarrierModeScope GetWriteBarrierModeForObject(
       Tagged<HeapObject> object, const DisallowGarbageCollection& promise);
 
   template <typename T>
@@ -122,6 +140,8 @@ class V8_EXPORT_PRIVATE WriteBarrier final {
   static constexpr bool kUninterestingPagesCanBeSkipped = true;
 
  private:
+  static inline WriteBarrierMode ComputeWriteBarrierModeForObject(
+      Tagged<HeapObject> object, const DisallowGarbageCollection& promise);
   static bool PageFlagsAreConsistent(Tagged<HeapObject> object);
 
   static inline bool IsImmortalImmovableHeapObject(Tagged<HeapObject> object);
