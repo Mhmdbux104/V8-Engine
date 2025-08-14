@@ -43,6 +43,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "b985da2d_dfee36b7",
+        "filename": "src/wasm/fuzzing/random-module-generation.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4243,
+      "author": {
+        "id": 4208972
+      },
+      "writtenOn": "2025-08-14T12:53:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f75b292a_d2645007",
+      "range": {
+        "startLine": 4243,
+        "startChar": 11,
+        "endLine": 4243,
+        "endChar": 61
+      },
+      "revId": "91d312196fbb277c38281523c2532cbf987e04f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "01097f76_04fec108",
         "filename": "src/wasm/fuzzing/random-module-generation.cc",
         "patchSetId": 3
@@ -54,6 +78,30 @@
       "writtenOn": "2025-08-14T12:45:20Z",
       "side": 1,
       "message": "This looks surprising: wouldn\u0027t it make more sense if the `+1` happened after the `%`, like on line 4244? But I see that the old code already did it this way; hard to say if that\u0027s an oversight or an intentional choice to give the fuzzer a chance to generate `min_pages \u003d\u003d 0`. Fine to leave as is, I guess.",
+      "range": {
+        "startLine": 4248,
+        "startChar": 41,
+        "endLine": 4248,
+        "endChar": 44
+      },
+      "revId": "91d312196fbb277c38281523c2532cbf987e04f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a42f5e80_7ba678a0",
+        "filename": "src/wasm/fuzzing/random-module-generation.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4248,
+      "author": {
+        "id": 4208972
+      },
+      "writtenOn": "2025-08-14T12:53:18Z",
+      "side": 1,
+      "message": "Yeah, I assumed it was a deliberate choice so I just kept it.",
+      "parentUuid": "01097f76_04fec108",
       "range": {
         "startLine": 4248,
         "startChar": 41,
