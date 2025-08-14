@@ -9,9 +9,9 @@
 #error This header should only be included if WebAssembly is enabled.
 #endif  // !V8_ENABLE_WEBASSEMBLY
 
+#include "src/compiler/frame-states.h"
 #include "src/compiler/js-inlining.h"
 #include "src/compiler/turboshaft/assembler.h"
-#include "src/compiler/turboshaft/define-assembler-macros.inc"
 #include "src/compiler/turboshaft/index.h"
 #include "src/compiler/turboshaft/operations.h"
 #include "src/compiler/turboshaft/wasm-assembler-helpers.h"
@@ -20,9 +20,15 @@
 #include "src/wasm/compilation-environment-inl.h"
 #include "src/wasm/decoder.h"
 #include "src/wasm/function-body-decoder-impl.h"
+#include "src/wasm/turboshaft-graph-interface-inl.h"
 #include "src/wasm/wasm-module.h"
 #include "src/wasm/wasm-opcodes-inl.h"
 #include "src/wasm/wasm-subtyping.h"
+#include "src/wasm/wrappers-inl.h"
+
+namespace v8::internal::wasm {
+#include "src/compiler/turboshaft/define-assembler-macros.inc"
+}
 
 namespace v8::internal::compiler::turboshaft {
 
@@ -51,12 +57,29 @@ class WasmInJSInliningReducer : public Next {
     // We shouldn't have attached `JSWasmCallParameters` at this call, unless
     // we have TS Wasm-in-JS inlining enabled.
     CHECK(v8_flags.turboshaft_wasm_in_js_inlining);
-
+    CHECK(v8_flags.turbo_inline_js_wasm_calls);
     wasm::NativeModule* native_module =
         descriptor->js_wasm_call_parameters->native_module();
     uint32_t func_idx = descriptor->js_wasm_call_parameters->function_index();
 
-    V<Any> result = TryInlineWasmCall(native_module, func_idx, arguments);
+    V<Any> result;
+    if (v8_flags.turbolev) {
+      // TODO(353475584): Wrapper inlining in Turboshaft is only implemented for
+      // the Turbolev frontend right now.
+      V<JSFunction> js_closure = V<JSFunction>::Cast(callee);
+      V<Context> js_context = V<Context>::Cast(arguments[arguments.size() - 1]);
+
+      result = TryInlineJSWasmCallWrapperAndBody(
+          native_module, func_idx, arguments, js_closure, js_context,
+          descriptor->js_wasm_call_parameters->receiver_is_first_param(),
+          frame_state);
+    } else {
+      // TODO(353475584): Change this arm to UNREACHABLE once Turbolev is
+      // shipped.
+      CHECK(!v8_flags.turbolev);
+      result = TryInlineWasmCall(native_module, func_idx, arguments);
+    }
+
     if (!result.valid()) {
       result =
           Next::ReduceCall(callee, frame_state, arguments, descriptor, effects);
@@ -65,8 +88,19 @@ class WasmInJSInliningReducer : public Next {
   }
 
  private:
+  V<Any> TryInlineJSWasmCallWrapperAndBody(
+      wasm::NativeModule* native_module, uint32_t func_idx,
+      base::Vector<const OpIndex> arguments, V<JSFunction> js_closure,
+      V<Context> js_context, bool receiver_is_first_param,
+      OptionalV<turboshaft::FrameState> frame_state);
+
   V<Any> TryInlineWasmCall(wasm::NativeModule* native_module, uint32_t func_idx,
                            base::Vector<const OpIndex> arguments);
+
+  OptionalV<turboshaft::FrameState>
+  CreateJSWasmCallBuiltinContinuationFrameState(
+      V<Context> js_context, V<turboshaft::FrameState> outer_frame_state,
+      const wasm::CanonicalSig* signature);
 };
 
 using wasm::ArrayIndexImmediate;
@@ -1229,6 +1263,40 @@ class WasmInJsInliningInterface {
 };
 
 template <class Next>
+V<Any> WasmInJSInliningReducer<Next>::TryInlineJSWasmCallWrapperAndBody(
+    wasm::NativeModule* native_module, uint32_t func_idx,
+    base::Vector<const OpIndex> arguments, V<JSFunction> js_closure,
+    V<Context> js_context, bool receiver_is_first_param,
+    OptionalV<turboshaft::FrameState> outer_frame_state) {
+  const wasm::WasmModule* module = native_module->module();
+  DCHECK_LT(func_idx, module->functions.size());
+  const wasm::WasmFunction& func = module->functions[func_idx];
+  wasm::CanonicalTypeIndex sig_id = module->canonical_sig_id(func.sig_index);
+  const wasm::CanonicalSig* sig =
+      wasm::GetTypeCanonicalizer()->LookupFunctionSignature(sig_id);
+
+  DCHECK(outer_frame_state.has_value());
+  OptionalV<turboshaft::FrameState> frame_state =
+      CreateJSWasmCallBuiltinContinuationFrameState(
+          js_context, outer_frame_state.value(), sig);
+
+  std::optional<std::function<V<Any>(base::Vector<const OpIndex>)>>
+      execute_wasm_func;
+  if (v8_flags.turboshaft_wasm_in_js_inlining) {
+    execute_wasm_func = [this, native_module,
+                         func_idx](base::Vector<const OpIndex> inlined_args) {
+      return TryInlineWasmCall(native_module, func_idx, inlined_args);
+    };
+  }
+
+  v8::internal::wasm::WasmWrapperTSGraphBuilder<Assembler<ReducerList>> builder(
+      Asm().phase_zone(), Asm(), sig);
+  return builder.BuildJSToWasmWrapperImpl(receiver_is_first_param, js_closure,
+                                          js_context, arguments, frame_state,
+                                          execute_wasm_func);
+}
+
+template <class Next>
 V<Any> WasmInJSInliningReducer<Next>::TryInlineWasmCall(
     wasm::NativeModule* native_module, uint32_t func_idx,
     base::Vector<const OpIndex> arguments) {
@@ -1316,8 +1384,43 @@ V<Any> WasmInJSInliningReducer<Next>::TryInlineWasmCall(
   return emitting_decoder.interface().Result();
 }
 
+template <class Next>
+OptionalV<turboshaft::FrameState>
+WasmInJSInliningReducer<Next>::CreateJSWasmCallBuiltinContinuationFrameState(
+    V<Context> js_context, V<turboshaft::FrameState> outer_frame_state,
+    const wasm::CanonicalSig* signature) {
+  constexpr uint16_t kParameterCount = 0;
+  constexpr int kLocalCount = 0;
+  const FrameStateType frame_type =
+      FrameStateType::kJSToWasmBuiltinContinuation;
+  Handle<SharedFunctionInfo> shared = Handle<SharedFunctionInfo>();
+  Zone* zone = Asm().data()->compilation_zone();
+
+  const FrameStateFunctionInfo* frame_state_function_info =
+      zone->template New<compiler::JSToWasmFrameStateFunctionInfo>(
+          frame_type, kParameterCount, kLocalCount, shared, signature);
+  const FrameStateInfo* frame_state_info = zone->template New<FrameStateInfo>(
+      Builtins::GetContinuationBytecodeOffset(
+          Builtin::kJSToWasmLazyDeoptContinuation),
+      OutputFrameStateCombine::Ignore(), frame_state_function_info);
+
+  FrameStateData::Builder builder;
+  builder.AddParentFrameState(outer_frame_state);
+  builder.AddInput(
+      MachineType::AnyTagged(),
+      __ HeapConstant(
+          __ data()->isolate()->factory()->undefined_value()));  // Closure.
+  builder.AddInput(MachineType::AnyTagged(), js_context);
+
+  constexpr bool kInlined = true;
+  return __ FrameState(builder.Inputs(), kInlined,
+                       builder.AllocateFrameStateData(*frame_state_info, zone));
+}
+
 }  // namespace v8::internal::compiler::turboshaft
 
+namespace v8::internal::wasm {
 #include "src/compiler/turboshaft/undef-assembler-macros.inc"
+}
 
 #endif  // V8_COMPILER_TURBOSHAFT_WASM_IN_JS_INLINING_REDUCER_INL_H_
