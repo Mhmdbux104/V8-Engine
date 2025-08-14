@@ -33,6 +33,24 @@
       "message": "Rezvan, thank you for exposing a RISC-V bug with your new test! Can you review the structural changes to the status file as an owner for that?\n\nFlorian, can you take a look at the RISC-V specific status changes?",
       "revId": "980ad975428ec16f79496cc359809fca2926ad4a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "951e5306_1afe2bef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-08-14T17:20:33Z",
+      "side": 1,
+      "message": "Glad to hear that the test was helpful! Thanks.",
+      "parentUuid": "57aa3f7c_05199178",
+      "revId": "980ad975428ec16f79496cc359809fca2926ad4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
