@@ -1251,8 +1251,15 @@ void InstructionSelector::InitializeCallBuffer(
 #if defined(V8_TARGET_ARCH_X64) || defined(V8_TARGET_ARCH_ARM) || \
     defined(V8_TARGET_ARCH_ARM64)
       if (this->IsHeapConstant(callee)) {
-        buffer->instruction_args.push_back(g.UseImmediate(callee));
-        break;
+        const turboshaft::ConstantOp* constant =
+            TryCast<turboshaft::ConstantOp>(callee);
+        HeapObjectRef ref = MakeRef(broker_, constant->handle());
+        // TODO(olivf): We really should be able to dead-code eliminate this
+        // case, however currently we are not for `CheckClosure(const)`.
+        if (ref.IsJSFunction()) {
+          buffer->instruction_args.push_back(g.UseImmediate(callee));
+          break;
+        }
       }
 #endif
       buffer->instruction_args.push_back(
