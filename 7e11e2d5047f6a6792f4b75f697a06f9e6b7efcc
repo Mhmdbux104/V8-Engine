@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d82a45e3_850c595d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-08-14T13:35:23Z",
+      "side": 1,
+      "message": "For testing, in the Turbofan implementation we added a lot of cctests (https://chromium-review.googlesource.com/c/v8/v8/+/2649777/14/test/cctest/test-js-to-wasm.cc), and also a couple of mjsunit regression tests (https://chromium-review.googlesource.com/c/v8/v8/+/2649777/14/test/mjsunit/regress/wasm/regress-11335.js and https://chromium-review.googlesource.com/c/v8/v8/+/2649777/14/test/mjsunit/regress/wasm/regress-crbug-1168386.js).\n\n\nThe cctest TestRunner is configured with these flags:\n```\n  FastJSWasmCallTester()\n      : allocator_(),\n        zone_(\u0026allocator_, ZONE_NAME),\n        builder_(zone_.New\u003cWasmModuleBuilder\u003e(\u0026zone_)),\n        old_budget_(i::v8_flags.invocation_count_for_turbofan) {\n    builder_-\u003eAddMemory(16);\n    i::v8_flags.allow_natives_syntax \u003d true;\n    i::v8_flags.turbo_inline_js_wasm_calls \u003d true;\n    i::v8_flags.stress_background_compile \u003d false;\n    i::v8_flags.concurrent_osr \u003d false;  // Seems to mess with %ObserveNode.\n    i::v8_flags.invocation_count_for_turbofan \u003d 20;\n#ifdef V8_ENABLE_MAGLEV\n    i::v8_flags.maglev \u003d false;\n#endif  // V8_ENABLE_MAGLEV\n  }\n```\nI see that Maglev is explicitly disabled, but what about Turbolev? Is it possible to run the same tests with the `turbolev` flag enabled? Maybe it does happen already in some build configuration?",
+      "parentUuid": "a2c53637_a9a25293",
+      "revId": "7e11e2d5047f6a6792f4b75f697a06f9e6b7efcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "38ceb2c1_5559e24f",
         "filename": "src/compiler/turboshaft/turbolev-graph-builder.cc",
         "patchSetId": 7
@@ -71,6 +89,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4fbab46a_c4493709",
+        "filename": "src/compiler/turboshaft/turbolev-graph-builder.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1313,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-08-14T13:35:23Z",
+      "side": 1,
+      "message": "I found this old comment, from when we added that deoptimization check: https://chromium-review.googlesource.com/c/v8/v8/+/2557538/13..21/src/compiler/js-operator.h#b962\n\nWhich said:\n```\nGeorg Neis\n|feedback| seems unnecessary.\n\nPaolo Severini\nHowever it becomes useful if we use CheckedNumberOrOddballAsWord32 and CheckedNumberOrOddballAsFloat64.\n\nGeorg Neis\nRight. If we deopt then we need to take care not to create a deopt loop, i.e. we need to make sure we don\u0027t generate the same code again next time.\n\nSince the call feedback won\u0027t necessarily change when executing the call in the interpreter (we don\u0027t learn anything new), we have to force-disable the call optimization when we deopt. We do this by\n1) attaching the |feedback| to the UseInfo in order to make the deopt disable the speculation mode, and\n2) by only performing the reduction in JSCallReducer when speculation is enabled, along the lines of:\n\nconst CallParameters\u0026 p \u003d CallParametersOf(node-\u003eop());\nif (p.speculation_mode() \u003d\u003d SpeculationMode::kDisallowSpeculation) {\n  return;\n}\nStep (2) is still missing in this patchset.\n```\nI am still not totally sure I understand completely what George suggested, but this was the rationale :)",
+      "parentUuid": "05cffb28_0e9eda86",
+      "revId": "7e11e2d5047f6a6792f4b75f697a06f9e6b7efcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "01152234_541afa97",
         "filename": "src/compiler/turboshaft/turbolev-graph-builder.cc",
         "patchSetId": 7
@@ -82,6 +118,24 @@
       "writtenOn": "2025-08-07T14:26:13Z",
       "side": 1,
       "message": "nit: Couldn\u0027t we move this flag-check to the if above?",
+      "revId": "7e11e2d5047f6a6792f4b75f697a06f9e6b7efcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "477c37f7_2bd6228b",
+        "filename": "src/compiler/turboshaft/turbolev-graph-builder.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1324,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-08-14T13:35:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "01152234_541afa97",
       "revId": "7e11e2d5047f6a6792f4b75f697a06f9e6b7efcc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -105,6 +159,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "32c4d464_7e7e91c1",
+        "filename": "src/compiler/turboshaft/turbolev-graph-builder.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1328,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-08-14T13:35:23Z",
+      "side": 1,
+      "message": "Good point! In fact, the wrapper inlining does not depend on the module, it should only depend on the function signature. But for the inlining of the actual Wasm code in TurboFan, in `JSInliner::TryWasmInlining`, there is:\n```\n  if (native_module !\u003d wasm_native_module_) {\n    // Inlining of multiple wasm modules into the same JS function is not\n    // supported.\n    TRACE(\"- not inlining: another wasm module is already used for inlining\");\n    return {};\n  }\n```\nIf I am not wrong, similar code is not present in `WasmInJSInliningReducer` at the moment. What was the reason for this limitation in TurboFan?",
+      "parentUuid": "fc6aa68b_491ecd27",
+      "revId": "7e11e2d5047f6a6792f4b75f697a06f9e6b7efcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a9cb88e8_ff3e7d17",
         "filename": "src/compiler/turboshaft/wasm-in-js-inlining-reducer-inl.h",
         "patchSetId": 7
@@ -116,6 +188,24 @@
       "writtenOn": "2025-08-07T14:26:13Z",
       "side": 1,
       "message": "nit: This is redundant/always true, given the early return above.",
+      "revId": "7e11e2d5047f6a6792f4b75f697a06f9e6b7efcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e36aa50e_ef0be475",
+        "filename": "src/compiler/turboshaft/wasm-in-js-inlining-reducer-inl.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-08-14T13:35:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a9cb88e8_ff3e7d17",
       "revId": "7e11e2d5047f6a6792f4b75f697a06f9e6b7efcc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -168,6 +258,54 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6ace4c43_05ad8dd2",
+        "filename": "src/compiler/turboshaft/wasm-in-js-inlining-reducer-inl.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-08-14T13:35:23Z",
+      "side": 1,
+      "message": "I see that in turbolev-graph-builder we create the Call node by casting the callee to a V\u003cCallTarget\u003e https://crsrc.org/c/v8/src/src/compiler/turboshaft/turbolev-graph-builder.cc;drc\u003d98344435860d41977208fb875298162993ea091f;l\u003d6186, but I cannot find a way to check at compile time whether `callee` is a `JSFunction`?\n\nCopilot tells that it should not be possible, `V\u003cCallTarget\u003e` and `V\u003cJSFunction\u003e` are both type-erased to `OpIndex` at compile time. Am I missing something?",
+      "parentUuid": "e31fc278_013b6c45",
+      "range": {
+        "startLine": 61,
+        "startChar": 8,
+        "endLine": 61,
+        "endChar": 25
+      },
+      "revId": "7e11e2d5047f6a6792f4b75f697a06f9e6b7efcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2396e6ca_39b46a50",
+        "filename": "src/compiler/turboshaft/wasm-in-js-inlining-reducer-inl.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-08-14T13:35:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2941a8ae_74df9d00",
+      "range": {
+        "startLine": 61,
+        "startChar": 29,
+        "endLine": 61,
+        "endChar": 64
+      },
+      "revId": "7e11e2d5047f6a6792f4b75f697a06f9e6b7efcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "03cae0b7_0f8a1b83",
         "filename": "src/compiler/turboshaft/wasm-in-js-inlining-reducer-inl.h",
         "patchSetId": 7
@@ -179,6 +317,30 @@
       "writtenOn": "2025-08-07T14:26:13Z",
       "side": 1,
       "message": "nit / bikeshedding: I would prefer if we made clear that this function does wrapper inlining and (optionally) body inlining vs. only body inlining (because the wrapper is already inlined in the Turbofan frontend below). How about renaming:\n- `TryInlineJSWasmCallWrapper` -\u003e `TryInlineJsToWasmWrapperAndBody`\n- `TryInlineWasmCall` -\u003e `TryInlineWasmBody` (not super sure/happy about the `Body` part, any better term for distinguishing the Wasm callee itself from the wrapper? Maybe `TryInlineJsToWasmWrapperAndCallee`/`TryInlineWasmCallee`?)",
+      "range": {
+        "startLine": 65,
+        "startChar": 15,
+        "endLine": 65,
+        "endChar": 41
+      },
+      "revId": "7e11e2d5047f6a6792f4b75f697a06f9e6b7efcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39191f70_2c696cf7",
+        "filename": "src/compiler/turboshaft/wasm-in-js-inlining-reducer-inl.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-08-14T13:35:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "03cae0b7_0f8a1b83",
       "range": {
         "startLine": 65,
         "startChar": 15,
@@ -206,6 +368,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "948bad14_44a9ba78",
+        "filename": "src/compiler/turboshaft/wasm-in-js-inlining-reducer-inl.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 1378,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-08-14T13:35:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c3916508_798fb3da",
+      "revId": "7e11e2d5047f6a6792f4b75f697a06f9e6b7efcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "178e8b1c_d17d4627",
@@ -223,6 +403,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2521c46_99111b25",
+        "filename": "src/compiler/turboshaft/wasm-in-js-inlining-reducer-inl.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 1381,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-08-14T13:35:23Z",
+      "side": 1,
+      "message": "See reply below.",
+      "parentUuid": "178e8b1c_d17d4627",
+      "revId": "7e11e2d5047f6a6792f4b75f697a06f9e6b7efcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "792b273f_35323e8f",
@@ -236,6 +434,30 @@
       "writtenOn": "2025-08-07T14:26:13Z",
       "side": 1,
       "message": "nit: use `constexpr int kLocalCount \u003d 0` as for the other argument instead of the comment.",
+      "range": {
+        "startLine": 1386,
+        "startChar": 38,
+        "endLine": 1386,
+        "endChar": 56
+      },
+      "revId": "7e11e2d5047f6a6792f4b75f697a06f9e6b7efcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee24727d_055a73ae",
+        "filename": "src/compiler/turboshaft/wasm-in-js-inlining-reducer-inl.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 1386,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-08-14T13:35:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "792b273f_35323e8f",
       "range": {
         "startLine": 1386,
         "startChar": 38,
@@ -265,6 +487,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "79591acb_c11c73af",
+        "filename": "src/compiler/turboshaft/wasm-in-js-inlining-reducer-inl.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 1397,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-08-14T13:35:23Z",
+      "side": 1,
+      "message": "In Turbofan, in `CreateStubBuiltinContinuationFrameState`, https://crsrc.org/c/v8/src/compiler/frame-states.cc;bpv\u003d1;bpt\u003d1;l\u003d239, we call `CreateBuiltinContinuationFrameStateCommon` passing `jsgraph-\u003eUndefinedConstant()` as the closure argument. I guess that the FrameState for a wrapper does not need the `js_closure`.\n\nBut, even here, I was just trying to port the Turbofan code without understanding all its details.",
+      "parentUuid": "f8ea6d0c_721eaf91",
+      "revId": "7e11e2d5047f6a6792f4b75f697a06f9e6b7efcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e27f1804_b4a65324",
         "filename": "src/compiler/turboshaft/wasm-in-js-inlining-reducer-inl.h",
         "patchSetId": 7
@@ -276,6 +516,30 @@
       "writtenOn": "2025-08-07T14:26:13Z",
       "side": 1,
       "message": "nit: `constexpr bool kInlined \u003d true;` instead of comment.",
+      "range": {
+        "startLine": 1400,
+        "startChar": 41,
+        "endLine": 1400,
+        "endChar": 45
+      },
+      "revId": "7e11e2d5047f6a6792f4b75f697a06f9e6b7efcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "139e9da4_8e075541",
+        "filename": "src/compiler/turboshaft/wasm-in-js-inlining-reducer-inl.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 1400,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-08-14T13:35:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e27f1804_b4a65324",
       "range": {
         "startLine": 1400,
         "startChar": 41,
@@ -333,6 +597,30 @@
       "writtenOn": "2025-08-07T14:26:13Z",
       "side": 1,
       "message": "nit: Why is this ternary operator necessary, isn\u0027t `OptionalV\u003cFrameState\u003e::Nullopt()` exactly the value of `frame_state` when `needs_frame_state` is false?",
+      "range": {
+        "startLine": 324,
+        "startChar": 8,
+        "endLine": 324,
+        "endChar": 75
+      },
+      "revId": "7e11e2d5047f6a6792f4b75f697a06f9e6b7efcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68666df8_a1ee7a55",
+        "filename": "src/wasm/wrappers.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-08-14T13:35:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cecd01c4_eca4d5da",
       "range": {
         "startLine": 324,
         "startChar": 8,

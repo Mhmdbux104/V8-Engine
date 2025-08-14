@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c7db9ec_8c733027",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-08-14T13:35:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f1512109_ad1e7046",
+      "range": {
+        "startLine": 18,
+        "startChar": 111,
+        "endLine": 18,
+        "endChar": 114
+      },
+      "revId": "758770753a8bd98319bf0d1a5fd09d3076ecfe12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "945a47d6_27e81ff8",
@@ -41,6 +65,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0de29b71_560700e3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-08-14T13:35:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "945a47d6_27e81ff8",
+      "revId": "758770753a8bd98319bf0d1a5fd09d3076ecfe12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8d399236_ef7a624c",
@@ -54,6 +96,24 @@
       "writtenOn": "2025-08-07T14:26:13Z",
       "side": 1,
       "message": "What is the difference between those two conditions, i.e., examples where one is true but not the other?",
+      "revId": "758770753a8bd98319bf0d1a5fd09d3076ecfe12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "238149ca_5d2586d5",
+        "filename": "src/compiler/turboshaft/turbolev-graph-builder.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1319,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-08-14T13:35:23Z",
+      "side": 1,
+      "message": "It might be either the generic Builtin_JSToWasmWrapper or a compiled wrapper. Added a comment.",
+      "parentUuid": "8d399236_ef7a624c",
       "revId": "758770753a8bd98319bf0d1a5fd09d3076ecfe12",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

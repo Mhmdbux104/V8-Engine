@@ -52,6 +52,24 @@
       "parentUuid": "466ebb98_82721eb1",
       "revId": "35c51f22ed7c3c128336de7721b3ce4ae4267e8f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9c9eb8d_d6bd35aa",
+        "filename": "src/compiler/turboshaft/wasm-in-js-inlining-reducer-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1389,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-08-14T13:35:23Z",
+      "side": 1,
+      "message": "Here I am really not an expert, I looked at the TurboFan code in  compiler/frame-states.cc `CreateJSWasmCallBuiltinContinuationFrameState()`  https://crsrc.org/c/v8/src/compiler/frame-states.cc;bpv\u003d1;bpt\u003d1;l\u003d254, which calls `CreateStubBuiltinContinuationFrameState` \u003d\u003e `CreateBuiltinContinuationFrameStateCommon`, passing `shared \u003d Handle\u003cSharedFunctionInfo\u003e()`. There (https://crsrc.org/c/v8/src/compiler/frame-states.cc;bpv\u003d1;bpt\u003d1;l\u003d155), it creates a `FrameStateFunctionInfo` with `local_count \u003d 0` and the empty SFI.\n\nFurthermore, `CreateBuiltinContinuationFrameStateCommon` creates a `FrameState` passing `OutputFrameStateCombine::Ignore()`, in https://crsrc.org/c/v8/src/compiler/frame-states.cc;bpv\u003d1;bpt\u003d1;l\u003d183.\n\nTo be really honest, I am flying blind here, it would be great if somebody could explain to me what I am doing... :-)",
+      "parentUuid": "47b78594_493e1d84",
+      "revId": "35c51f22ed7c3c128336de7721b3ce4ae4267e8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
