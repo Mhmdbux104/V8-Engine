@@ -16,6 +16,40 @@
       "message": "Thanks for the review!",
       "revId": "2bf4de52c3b7e022cf321de5212ee95e0126bac3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9e08fba_ba6dfaa7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2025-08-14T13:53:32Z",
+      "side": 1,
+      "message": "LGTM with a suggestion.",
+      "revId": "2bf4de52c3b7e022cf321de5212ee95e0126bac3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ca57370_c215b96d",
+        "filename": "src/wasm/fuzzing/random-module-generation.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4243,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2025-08-14T13:53:32Z",
+      "side": 1,
+      "message": "Can you extend the comment to explain that this is for faster differential fuzzing?",
+      "revId": "2bf4de52c3b7e022cf321de5212ee95e0126bac3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
