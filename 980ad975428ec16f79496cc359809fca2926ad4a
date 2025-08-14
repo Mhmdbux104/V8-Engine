@@ -16,6 +16,23 @@
       "message": "LGTM.",
       "revId": "980ad975428ec16f79496cc359809fca2926ad4a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57aa3f7c_05199178",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-08-14T09:46:07Z",
+      "side": 1,
+      "message": "Rezvan, thank you for exposing a RISC-V bug with your new test! Can you review the structural changes to the status file as an owner for that?\n\nFlorian, can you take a look at the RISC-V specific status changes?",
+      "revId": "980ad975428ec16f79496cc359809fca2926ad4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
