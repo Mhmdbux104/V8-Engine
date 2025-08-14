@@ -582,8 +582,32 @@ bool MemoriesMatch(Isolate* isolate, const WasmModule* module,
     uint8_t* data = static_cast<uint8_t*>(buffer->backing_store());
     uint8_t* ref_data = static_cast<uint8_t*>(ref_buffer->backing_store());
 
-    if (memcmp(ref_data, data, memory_size) == 0) {
-      continue;
+    // To avoid slowing down the fuzzer too much, we check a few random
+    // chunks if the memory is bigger than 1 MB
+    constexpr size_t kMaxFullMemoryCheckSize = MB;
+    if (memory_size <= kMaxFullMemoryCheckSize) {
+      if (memcmp(ref_data, data, memory_size) == 0) {
+        continue;
+      }
+    } else {
+      base::RandomNumberGenerator* rng = isolate->fuzzer_rng();
+      constexpr int kNumRandomChunks = 16;
+
+      size_t num_pages = memory_size / kWasmPageSize;
+
+      bool found_mismatch = false;
+      for (int j = 0; j < kNumRandomChunks; ++j) {
+        int random_page = rng->NextInt(static_cast<int>(num_pages));
+        size_t offset = static_cast<size_t>(random_page) * kWasmPageSize;
+        if (memcmp(ref_data + offset, data + offset, kWasmPageSize) != 0) {
+          found_mismatch = true;
+          break;
+        }
+      }
+
+      if (!found_mismatch) {
+        continue;
+      }
     }
 
     memory_mismatches++;
