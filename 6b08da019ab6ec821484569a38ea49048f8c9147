@@ -47,6 +47,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f6ad798_4b9c07d1",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4184,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-08-14T13:49:49Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "a00aa209_305076c2",
+      "range": {
+        "startLine": 4184,
+        "startChar": 17,
+        "endLine": 4184,
+        "endChar": 23
+      },
+      "revId": "6b08da019ab6ec821484569a38ea49048f8c9147",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bb112bc5_3fbe28df",
@@ -70,6 +94,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d535471_37f892c7",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4193,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-08-14T13:49:49Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "bb112bc5_3fbe28df",
+      "range": {
+        "startLine": 4188,
+        "startChar": 0,
+        "endLine": 4193,
+        "endChar": 0
+      },
+      "revId": "6b08da019ab6ec821484569a38ea49048f8c9147",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6801fa30_6ae1e365",
@@ -83,6 +131,30 @@
       "writtenOn": "2025-08-13T14:37:58Z",
       "side": 1,
       "message": "(3)",
+      "range": {
+        "startLine": 4220,
+        "startChar": 0,
+        "endLine": 4220,
+        "endChar": 65
+      },
+      "revId": "6b08da019ab6ec821484569a38ea49048f8c9147",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "707ec651_56a7af10",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4220,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-08-14T13:49:49Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "6801fa30_6ae1e365",
       "range": {
         "startLine": 4220,
         "startChar": 0,
