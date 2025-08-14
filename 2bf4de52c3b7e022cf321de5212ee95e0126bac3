@@ -50,6 +50,24 @@
       "message": "Can you extend the comment to explain that this is for faster differential fuzzing?",
       "revId": "2bf4de52c3b7e022cf321de5212ee95e0126bac3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5248f99c_83403119",
+        "filename": "src/wasm/fuzzing/random-module-generation.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4243,
+      "author": {
+        "id": 4208972
+      },
+      "writtenOn": "2025-08-14T14:04:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ca57370_c215b96d",
+      "revId": "2bf4de52c3b7e022cf321de5212ee95e0126bac3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
