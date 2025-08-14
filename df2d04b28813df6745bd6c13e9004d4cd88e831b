@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0084164_20087253",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-08-14T11:16:01Z",
+      "side": 1,
+      "message": "Looks good to me.",
+      "revId": "df2d04b28813df6745bd6c13e9004d4cd88e831b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "423f858a_4ea65ce3",
+        "filename": "src/builtins/riscv/builtins-riscv.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3009,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-08-14T11:16:01Z",
+      "side": 1,
+      "message": "```suggestion\n  // callee-saved registers in Wasm, so no need to store anything else.\n```",
+      "revId": "df2d04b28813df6745bd6c13e9004d4cd88e831b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
