@@ -50,6 +50,7 @@ class PropertyKey;
 // UPDATE_WRITE_BARRIER is doing the full barrier, marking and generational.
 enum WriteBarrierMode {
   SKIP_WRITE_BARRIER,
+  SKIP_WRITE_BARRIER_SCOPE,
   UNSAFE_SKIP_WRITE_BARRIER,
   UPDATE_EPHEMERON_KEY_WRITE_BARRIER,
   UPDATE_WRITE_BARRIER
