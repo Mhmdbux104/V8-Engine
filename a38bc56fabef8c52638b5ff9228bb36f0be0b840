@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "991f009c_abbd35e0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 67
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-08-14T08:55:22Z",
+      "side": 1,
+      "message": "lgtm with nits",
+      "revId": "a38bc56fabef8c52638b5ff9228bb36f0be0b840",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d96e9602_41f92be0",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 67
+      },
+      "lineNbr": 2294,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-08-14T08:55:22Z",
+      "side": 1,
+      "message": "Typo: match.",
+      "range": {
+        "startLine": 2294,
+        "startChar": 12,
+        "endLine": 2294,
+        "endChar": 18
+      },
+      "revId": "a38bc56fabef8c52638b5ff9228bb36f0be0b840",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3e516ff_bf2e11fb",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 67
+      },
+      "lineNbr": 2298,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-08-14T08:55:22Z",
+      "side": 1,
+      "message": "Nit: we use `//` style comments in such cases (and in V8 Api we use Java-style comments `/** */`).",
+      "revId": "a38bc56fabef8c52638b5ff9228bb36f0be0b840",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
