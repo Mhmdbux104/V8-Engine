@@ -117,6 +117,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "decccbed_e996b585",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1263743
+      },
+      "writtenOn": "2025-08-15T09:15:08Z",
+      "side": 1,
+      "message": "Hi Jakob, Could you explain in detail? In latest source code, memory32 index is zero extended to 64bit, so it is covered in if branch; for memory64, it\u0027s covered in elseif branch",
+      "parentUuid": "db2886d0_0a797033",
+      "revId": "988298342535f4b360c03015b4a39f5b21330e8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "23e6d0a6_d9687a55",
