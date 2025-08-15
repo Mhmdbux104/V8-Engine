@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "545dabef_0e36ba44",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323632
+      },
+      "writtenOn": "2025-08-15T18:50:04Z",
+      "side": 1,
+      "message": "PTAL. Sry meant to do this last milestone. Thanks.",
+      "revId": "cfb5375a94783a35a76fdf919b672a940c021617",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
