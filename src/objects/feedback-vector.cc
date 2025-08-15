@@ -940,6 +940,43 @@ InlineCacheState FeedbackNexus::ic_state() const {
   return InlineCacheState::UNINITIALIZED;
 }
 
+InlineCacheHint FeedbackNexus::ic_hint() const {
+  Tagged<MaybeObject> feedback, extra;
+  std::tie(feedback, extra) = GetFeedbackPair();
+
+  if (IsSmi(extra)) {
+    int handler = extra.ToSmi().value();
+    LoadHandler::Kind handler_kind = LoadHandler::KindBits::decode(handler);
+    // LoadField.
+    if (handler_kind == LoadHandler::Kind::kField) {
+      int field_index = LoadHandler::FieldIndexBits::decode(handler);
+      bool is_inobject = LoadHandler::IsInobjectBits::decode(handler);
+      bool is_double = LoadHandler::IsDoubleBits::decode(handler);
+      return GetInlineCacheHintForFieldIndex(field_index, is_inobject,
+                                             is_double);
+    }
+  } else {
+    Tagged<HeapObject> heap_object;
+    // LoadConstantFromPrototype.
+    if (extra.GetHeapObjectIfStrong(&heap_object) &&
+        IsDataHandler(heap_object)) {
+      Tagged<DataHandler> handler = Cast<DataHandler>(heap_object);
+      Tagged<UnionOf<Smi, Code>> smi_handler = handler->smi_handler();
+      if (IsSmi(smi_handler)) {
+        int value = smi_handler.ToSmi().value();
+        LoadHandler::Kind handler_kind = LoadHandler::KindBits::decode(value);
+        if (handler_kind == LoadHandler::Kind::kConstantFromPrototype) {
+          return InlineCacheHint::kLoadICConstantFromPrototype;
+        }
+      }
+    }
+  }
+
+  // ICs that are not specialized for a specific handler are considered generic.
+  DCHECK_EQ(kind(), FeedbackSlotKind::kLoadProperty);
+  return InlineCacheHint::kLoadICGeneric;
+}
+
 void FeedbackNexus::ConfigurePropertyCellMode(DirectHandle<PropertyCell> cell) {
   DCHECK(IsGlobalICKind(kind()));
   SetFeedback(MakeWeak(*cell), UPDATE_WRITE_BARRIER, UninitializedSentinel(),
@@ -1524,4 +1561,5 @@ void FeedbackIterator::AdvancePolymorphic() {
   CHECK_EQ(index_, length);
   done_ = true;
 }
+
 }  // namespace v8::internal
