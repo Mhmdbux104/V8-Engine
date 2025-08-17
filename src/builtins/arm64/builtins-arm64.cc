@@ -1011,6 +1011,7 @@ static void Generate_JSEntryTrampolineHelper(MacroAssembler* masm,
     // x29 : frame pointer (fp).
 
     Builtin builtin = is_construct ? Builtin::kConstruct : Builtins::Call();
+    if (!is_construct) __ LoadRoot(x2, RootIndex::kUndefinedValue);
     __ CallBuiltin(builtin);
 
     // Exit the JS internal frame and remove the parameters (except function),
@@ -1704,6 +1705,7 @@ void Builtins::Generate_InterpreterPushArgsThenCallImpl(
   if (mode == InterpreterPushArgsMode::kWithFinalSpread) {
     __ TailCallBuiltin(Builtin::kCallWithSpread);
   } else {
+    __ LoadRoot(x2, RootIndex::kUndefinedValue);
     __ TailCallBuiltin(Builtins::Call(receiver_mode));
   }
 }
@@ -2442,9 +2444,18 @@ void Builtins::Generate_FunctionPrototypeApply(MacroAssembler* masm) {
   //  -- sp[0]   : thisArg
   // -----------------------------------
 
-  // 2. We don't need to check explicitly for callable receiver here,
-  // since that's the first thing the Call/CallWithArrayLike builtins
-  // will do.
+  // 2. Check if receiver has a [[Call]] internal method.
+  Label non_callable, non_smi;
+  Register flags = x6;
+  Register map = x7;
+
+  __ JumpIfSmi(receiver, &non_callable);
+  __ Bind(&non_smi);
+  __ LoadMap(map, receiver);
+  __ Ldrb(flags, FieldMemOperand(map, Map::kBitFieldOffset));
+  map = no_reg;
+  __ TestAndBranchIfAllClear(flags, Map::Bits1::IsCallableBit::kMask,
+                             &non_callable);
 
   // 3. Tail call with no arguments if argArray is null or undefined.
   Label no_arguments;
@@ -2461,7 +2472,16 @@ void Builtins::Generate_FunctionPrototypeApply(MacroAssembler* masm) {
   {
     __ Mov(x0, JSParameterCount(0));
     DCHECK_EQ(receiver, x1);
+    __ LoadRoot(x2, RootIndex::kFunction_prototype_apply_string);
     __ TailCallBuiltin(Builtins::Call());
+  }
+
+  __ Bind(&non_callable);
+  {
+    FrameScope scope(masm, StackFrame::INTERNAL);
+    __ LoadRoot(x2, RootIndex::kFunction_prototype_apply_string);
+    __ Push(receiver, x2), __ CallRuntime(Runtime::kThrowTargetNonFunction, 2);
+    __ Unreachable();
   }
 }
 
@@ -2475,7 +2495,20 @@ void Builtins::Generate_FunctionPrototypeCall(MacroAssembler* masm) {
   // 1. Get the callable to call (passed as receiver) from the stack.
   __ Peek(function, __ ReceiverOperand());
 
-  // 2. Handle case with no arguments.
+  // 2. Check if receiver has a [[Call]] internal method.
+  Label non_callable, non_smi;
+  Register flags = x6;
+  Register map = x7;
+
+  __ JumpIfSmi(function, &non_callable);
+  __ Bind(&non_smi);
+  __ LoadMap(map, function);
+  __ Ldrb(flags, FieldMemOperand(map, Map::kBitFieldOffset));
+  map = no_reg;
+  __ TestAndBranchIfAllClear(flags, Map::Bits1::IsCallableBit::kMask,
+                             &non_callable);
+
+  // 3. Handle case with no arguments.
   {
     Label non_zero;
     Register scratch = x10;
@@ -2486,12 +2519,13 @@ void Builtins::Generate_FunctionPrototypeCall(MacroAssembler* masm) {
     // We do not need to overwrite the padding slot above it with anything.
     __ Poke(scratch, 0);
     // Call function. The argument count is already zero.
+    __ LoadRoot(x2, RootIndex::kFunction_prototype_call_string);
     __ TailCallBuiltin(Builtins::Call());
     __ Bind(&non_zero);
   }
 
   Label arguments_ready;
-  // 3. Shift arguments. It depends if the arguments is even or odd.
+  // 4. Shift arguments. It depends if the arguments is even or odd.
   // That is if padding exists or not.
   {
     Label even;
@@ -2529,7 +2563,16 @@ void Builtins::Generate_FunctionPrototypeCall(MacroAssembler* masm) {
   //    receiver and call the callable.
   __ Bind(&arguments_ready);
   __ Sub(argc, argc, 1);
+  __ LoadRoot(x2, RootIndex::kFunction_prototype_call_string);
   __ TailCallBuiltin(Builtins::Call());
+
+  __ Bind(&non_callable);
+  {
+    FrameScope scope(masm, StackFrame::INTERNAL);
+    __ LoadRoot(x2, RootIndex::kFunction_prototype_call_string);
+    __ Push(function, x2), __ CallRuntime(Runtime::kThrowTargetNonFunction, 2);
+    __ Unreachable();
+  }
 }
 
 void Builtins::Generate_ReflectApply(MacroAssembler* masm) {
@@ -3099,6 +3142,7 @@ void Builtins::Generate_CallBoundFunctionImpl(MacroAssembler* masm) {
   // Call the [[BoundTargetFunction]] via the Call builtin.
   __ LoadTaggedField(
       x1, FieldMemOperand(x1, JSBoundFunction::kBoundTargetFunctionOffset));
+  __ LoadRoot(x2, RootIndex::kUndefinedValue);
   __ TailCallBuiltin(Builtins::Call());
 }
 
@@ -3109,11 +3153,13 @@ void Builtins::Generate_Call(MacroAssembler* masm, ConvertReceiverMode mode) {
   //  -- x1 : the target to call (can be any Object).
   // -----------------------------------
   Register target = x1;
+  Register temp = x2;
   Register map = x4;
   Register instance_type = x5;
   DCHECK(!AreAliased(x0, target, map, instance_type));
 
   Label non_callable, class_constructor;
+  Label known_caller;
   __ JumpIfSmi(target, &non_callable);
   __ LoadMap(map, target);
   __ CompareInstanceTypeRange(map, instance_type,
@@ -3159,6 +3205,12 @@ void Builtins::Generate_Call(MacroAssembler* masm, ConvertReceiverMode mode) {
   // 3. Call to something that is not callable.
   __ bind(&non_callable);
   {
+    __ JumpIfRoot(temp, RootIndex::kFunction_prototype_apply_string,
+                  &known_caller);
+
+    __ JumpIfRoot(temp, RootIndex::kFunction_prototype_call_string,
+                  &known_caller);
+
     FrameScope scope(masm, StackFrame::INTERNAL);
     __ PushArgument(target);
     __ CallRuntime(Runtime::kThrowCalledNonCallable);
@@ -3171,6 +3223,14 @@ void Builtins::Generate_Call(MacroAssembler* masm, ConvertReceiverMode mode) {
     FrameScope frame(masm, StackFrame::INTERNAL);
     __ PushArgument(target);
     __ CallRuntime(Runtime::kThrowConstructorNonCallableError);
+    __ Unreachable();
+  }
+
+  __ bind(&known_caller);
+  {
+    __ PushArgument(target);
+    __ Push(temp);
+    __ CallRuntime(Runtime::kThrowTargetNonFunction);
     __ Unreachable();
   }
 }
