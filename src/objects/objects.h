@@ -45,17 +45,21 @@ class RootVisitor;
 class PropertyKey;
 
 enum WriteBarrierMode {
-  // Skips the write barrier. Performs verification that skipping the write
-  // barrier is valid.
+  // Skips write barrier. Used for static write barrier removal. Usually used
+  // for avoiding write barriers on newly allocated objects. This is verified
+  // using WriteBarrier::IsRequired.
   SKIP_WRITE_BARRIER,
-  // Skips the write barrire after a runtime check that the object is in young
-  // generation. Must only be used within WriteBarrierModeScope.
+  // Skips the write barrier but is used for runtime write barrier removal. Only
+  // use this through GetWriteBarrierMode() which checks at runtime whether the
+  // object resides in the young generation. This allows to remove barriers in
+  // scenarios where static write barrier removal wouldn't be allowed.
   SKIP_WRITE_BARRIER_SCOPE,
-  // Skips the write barrier. Used to skip verfication in the MemoryOptimizer.
+  // Skips the write barrier in CSA/Turbofan. Used to skip Turbofan's
+  // verfication in the MemoryOptimizer.
   UNSAFE_SKIP_WRITE_BARRIER,
-  // Perform the special ephemeron key write barrier.
+  // Performs the special ephemeron key write barrier.
   UPDATE_EPHEMERON_KEY_WRITE_BARRIER,
-  // Perform regular write barrier.
+  // Performs regular write barrier.
   UPDATE_WRITE_BARRIER
 };
 
