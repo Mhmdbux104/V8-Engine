@@ -44,6 +44,31 @@ CodeEntry* EntryForVMState(StateTag tag) {
   }
 }
 
+bool UnwindInlineStack(CodeEntry* entry, int pc_offset,
+                       ProfileStackTrace& stack_trace) {
+  const std::vector<CodeEntryAndPosition>* inline_stack =
+      entry->GetInlineStack(pc_offset);
+  if (!inline_stack) return false;
+
+  LineAndColumn most_inlined_frame_pos = entry->GetSourcePosition(pc_offset);
+  for (auto inline_stack_entry : *inline_stack) {
+    stack_trace.push_back(inline_stack_entry);
+  }
+
+  // This is a bit of a messy hack. The position for the most-inlined
+  // frame (the function at the end of the chain of function calls) has
+  // the wrong position in inline_stack. The actual position in
+  // this function is stored in the SourcePositionTable in entry. We fix
+  // up the position for the most-inlined frame here.
+  // TODO(petermarshall): Remove this and use a tree with a node per
+  // inlining_id.
+  DCHECK(!inline_stack->empty());
+  size_t index = stack_trace.size() - inline_stack->size();
+  stack_trace[index].line_and_column = most_inlined_frame_pos;
+
+  return true;
+}
+
 }  // namespace
 
 Symbolizer::SymbolizedSample Symbolizer::SymbolizeTickSample(
@@ -89,12 +114,17 @@ Symbolizer::SymbolizedSample Symbolizer::SymbolizeTickSample(
         int pc_offset =
             static_cast<int>(attributed_pc - pc_entry_instruction_start);
         // TODO(petermarshall): pc_offset can still be negative in some cases.
+        bool inline_stack = UnwindInlineStack(pc_entry, pc_offset, stack_trace);
         src_pos = pc_entry->GetSourcePosition(pc_offset);
         if (src_pos.line == v8::CpuProfileNode::kNoLineNumberInfo) {
           src_pos = pc_entry->line_and_column();
         }
         src_pos_not_found = false;
-        stack_trace.push_back({pc_entry, src_pos});
+        // If we have an inline stack, we don't want to push the pc_entry
+        // again, as it is already represented in the inline stack.
+        if (!inline_stack) {
+          stack_trace.push_back({pc_entry, src_pos});
+        }
 
         if (pc_entry->builtin() == Builtin::kFunctionPrototypeApply ||
             pc_entry->builtin() == Builtin::kFunctionPrototypeCall) {
@@ -123,26 +153,7 @@ Symbolizer::SymbolizedSample Symbolizer::SymbolizeTickSample(
         // Find out if the entry has an inlining stack associated.
         int pc_offset = static_cast<int>(stack_pos - instruction_start);
         // TODO(petermarshall): pc_offset can still be negative in some cases.
-        const std::vector<CodeEntryAndPosition>* inline_stack =
-            entry->GetInlineStack(pc_offset);
-        if (inline_stack) {
-          LineAndColumn most_inlined_frame_pos =
-              entry->GetSourcePosition(pc_offset);
-          for (auto inline_stack_entry : *inline_stack) {
-            stack_trace.push_back(inline_stack_entry);
-          }
-
-          // This is a bit of a messy hack. The position for the most-inlined
-          // frame (the function at the end of the chain of function calls) has
-          // the wrong position in inline_stack. The actual position in
-          // this function is stored in the SourcePositionTable in entry. We fix
-          // up the position for the most-inlined frame here.
-          // TODO(petermarshall): Remove this and use a tree with a node per
-          // inlining_id.
-          DCHECK(!inline_stack->empty());
-          size_t index = stack_trace.size() - inline_stack->size();
-          stack_trace[index].line_and_column = most_inlined_frame_pos;
-        }
+        bool inline_stack = UnwindInlineStack(entry, pc_offset, stack_trace);
         // Skip unresolved frames (e.g. internal frame) and get source position
         // of the first JS caller.
         if (src_pos_not_found) {
