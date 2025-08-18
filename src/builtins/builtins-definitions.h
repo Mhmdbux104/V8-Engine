@@ -935,7 +935,7 @@ constexpr int kGearboxGenericBuiltinIdOffset = -2;
                                                                                \
   /* Compare ops with feedback collection */                                   \
   TFC(Equal_Baseline, Compare_Baseline)                                        \
-  TFC(StrictEqual_Baseline, Compare_Baseline)                                  \
+  TFC(StrictEqual_Baseline, Compare_WithHintValue)                             \
   TFC(LessThan_Baseline, Compare_Baseline)                                     \
   TFC(GreaterThan_Baseline, Compare_Baseline)                                  \
   TFC(LessThanOrEqual_Baseline, Compare_Baseline)                              \
