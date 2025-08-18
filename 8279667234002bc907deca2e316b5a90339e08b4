@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d13bc0dc_04826c5e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-08-18T07:33:20Z",
+      "side": 1,
+      "message": "ptal, I plan on reworking the acutal uses afterwards but I guess the flag could already be useful",
+      "revId": "8279667234002bc907deca2e316b5a90339e08b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
