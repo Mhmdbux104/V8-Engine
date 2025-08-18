@@ -179,6 +179,8 @@ constexpr int kGearboxGenericBuiltinIdOffset = -2;
   ASM(Call_ReceiverIsNullOrUndefined, CallTrampoline)                          \
   ASM(Call_ReceiverIsNotNullOrUndefined, CallTrampoline)                       \
   ASM(Call_ReceiverIsAny, CallTrampoline)                                      \
+  ASM(Call_ReceiverIsAny_From_Apply, CallTrampoline)                           \
+  ASM(Call_ReceiverIsAny_From_Call, CallTrampoline)                            \
   TFC(Call_ReceiverIsNullOrUndefined_Baseline_Compact,                         \
       CallTrampoline_Baseline_Compact)                                         \
   TFC(Call_ReceiverIsNullOrUndefined_Baseline, CallTrampoline_Baseline)        \

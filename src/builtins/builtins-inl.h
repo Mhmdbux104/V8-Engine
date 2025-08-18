@@ -78,13 +78,17 @@ constexpr Builtin Builtins::CallFunction(ConvertReceiverMode mode) {
 }
 
 // static
-constexpr Builtin Builtins::Call(ConvertReceiverMode mode) {
+constexpr Builtin Builtins::Call(ConvertReceiverMode mode, CallerKind kind) {
   switch (mode) {
     case ConvertReceiverMode::kNullOrUndefined:
       return Builtin::kCall_ReceiverIsNullOrUndefined;
     case ConvertReceiverMode::kNotNullOrUndefined:
       return Builtin::kCall_ReceiverIsNotNullOrUndefined;
     case ConvertReceiverMode::kAny:
+      if (kind == CallerKind::kApply)
+        return Builtin::kCall_ReceiverIsAny_From_Apply;
+      if (kind == CallerKind::kCall)
+        return Builtin::kCall_ReceiverIsAny_From_Call;
       return Builtin::kCall_ReceiverIsAny;
   }
   UNREACHABLE();

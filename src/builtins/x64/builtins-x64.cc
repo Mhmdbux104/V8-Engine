@@ -2205,19 +2205,15 @@ void Builtins::Generate_FunctionPrototypeApply(MacroAssembler* masm) {
   // ----------- S t a t e -------------
   //  -- rbx     : argArray
   //  -- rdi     : receiver
+  //  -- rcx     : caller
   //  -- rsp[0]  : return address
   //  -- rsp[8]  : thisArg
   // -----------------------------------
-
-  // 2. We don't need to check explicitly for callable receiver here,
-  // since that's the first thing the Call/CallWithArrayLike builtins
-  // will do.
 
   // 3. Tail call with no arguments if argArray is null or undefined.
   Label no_arguments;
   __ JumpIfRoot(rbx, RootIndex::kNullValue, &no_arguments, Label::kNear);
   __ JumpIfRoot(rbx, RootIndex::kUndefinedValue, &no_arguments, Label::kNear);
-
   // 4a. Apply the receiver to the given argArray.
   __ TailCallBuiltin(Builtin::kCallWithArrayLike);
 
@@ -2227,7 +2223,8 @@ void Builtins::Generate_FunctionPrototypeApply(MacroAssembler* masm) {
   __ bind(&no_arguments);
   {
     __ Move(rax, JSParameterCount(0));
-    __ TailCallBuiltin(Builtins::Call());
+    __ TailCallBuiltin(
+        Builtins::Call(ConvertReceiverMode::kAny, CallerKind::kApply));
   }
 }
 
@@ -2248,11 +2245,11 @@ void Builtins::Generate_FunctionPrototypeCall(MacroAssembler* masm) {
     __ movq(rdi, args.GetReceiverOperand());
   }
 
-  // 2. Save the return address and drop the callable.
+  // 3. Save the return address and drop the callable.
   __ PopReturnAddressTo(rbx);
   __ Pop(kScratchRegister);
 
-  // 3. Make sure we have at least one argument.
+  // 4. Make sure we have at least one argument.
   {
     Label done;
     __ cmpq(rax, Immediate(JSParameterCount(0)));
@@ -2262,7 +2259,7 @@ void Builtins::Generate_FunctionPrototypeCall(MacroAssembler* masm) {
     __ bind(&done);
   }
 
-  // 4. Push back the return address one slot down on the stack (overwriting the
+  // 5. Push back the return address one slot down on the stack (overwriting the
   // original callable), making the original first argument the new receiver.
   __ PushReturnAddressFrom(rbx);
   __ decq(rax);  // One fewer argument (first argument is new receiver).
@@ -2270,7 +2267,8 @@ void Builtins::Generate_FunctionPrototypeCall(MacroAssembler* masm) {
   // 5. Call the callable.
   // Since we did not create a frame for Function.prototype.call() yet,
   // we use a normal Call builtin here.
-  __ TailCallBuiltin(Builtins::Call());
+  __ TailCallBuiltin(
+      Builtins::Call(ConvertReceiverMode::kAny, CallerKind::kCall));
 }
 
 void Builtins::Generate_ReflectApply(MacroAssembler* masm) {
@@ -2784,7 +2782,8 @@ void Builtins::Generate_CallBoundFunctionImpl(MacroAssembler* masm) {
 }
 
 // static
-void Builtins::Generate_Call(MacroAssembler* masm, ConvertReceiverMode mode) {
+void Builtins::Generate_Call(MacroAssembler* masm, ConvertReceiverMode mode,
+                             CallerKind kind) {
   // ----------- S t a t e -------------
   //  -- rax : the number of arguments
   //  -- rdi : the target to call (can be any Object)
@@ -2793,6 +2792,7 @@ void Builtins::Generate_Call(MacroAssembler* masm, ConvertReceiverMode mode) {
   Register target = rdi;
   Register map = rcx;
   Register instance_type = rdx;
+
   DCHECK(!AreAliased(argc, target, map, instance_type));
 
   StackArgumentsAccessor args(argc);
@@ -2837,11 +2837,28 @@ void Builtins::Generate_Call(MacroAssembler* masm, ConvertReceiverMode mode) {
       Builtins::CallFunction(ConvertReceiverMode::kNotNullOrUndefined));
 
   // 3. Call to something that is not callable.
+
   __ bind(&non_callable);
+  if (kind == CallerKind::kUnknown) {
+    {
+      FrameScope scope(masm, StackFrame::INTERNAL);
+      __ Push(target);
+      __ CallRuntime(Runtime::kThrowCalledNonCallable);
+      __ Trap();  // Unreachable.
+    }
+  }
+
+  if (kind == CallerKind::kApply) {
+    __ LoadRoot(r10, RootIndex::kFunction_prototype_apply_string);
+  } else if (kind == CallerKind::kCall) {
+    __ LoadRoot(r10, RootIndex::kFunction_prototype_call_string);
+  }
+
   {
     FrameScope scope(masm, StackFrame::INTERNAL);
     __ Push(target);
-    __ CallRuntime(Runtime::kThrowCalledNonCallable);
+    __ Push(r10);
+    __ CallRuntime(Runtime::kThrowTargetNonFunction);
     __ Trap();  // Unreachable.
   }
 
