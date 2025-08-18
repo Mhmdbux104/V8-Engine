@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd9fa1a1_1169dc73",
+        "filename": "src/heap/memory-chunk-metadata.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-08-18T15:26:49Z",
+      "side": 1,
+      "message": "fyi: This part was missing. Executable pages are considered trusted as well.\n\nLuckily the flag was not used before this CL (`InTrustedSpace()` is actually dead code).",
+      "range": {
+        "startLine": 34,
+        "startChar": 16,
+        "endLine": 34,
+        "endChar": 61
+      },
+      "revId": "97088e56f6d7852e5c08df958e5b68e9a7c43ffa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
