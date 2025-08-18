@@ -16,6 +16,57 @@
       "message": "ptal",
       "revId": "f5ed8d043c1e901988d5faec21c951144cbb32a2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d90e913f_46277ae3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-08-18T13:21:33Z",
+      "side": 1,
+      "message": "Thanks, LGTM % redness with comment",
+      "revId": "f5ed8d043c1e901988d5faec21c951144cbb32a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13ba9997_3e1bd5c6",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1361,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-08-18T13:21:33Z",
+      "side": 1,
+      "message": "Worst case we trigger Isolate::Current() per reference here, right? Maybe we can avoid the TLS access here easily by using the heap_ field (we could also add isolate_)?",
+      "revId": "f5ed8d043c1e901988d5faec21c951144cbb32a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c84acb9_00a13576",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1391,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-08-18T13:21:33Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "f5ed8d043c1e901988d5faec21c951144cbb32a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
