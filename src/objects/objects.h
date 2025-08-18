@@ -44,14 +44,18 @@ class ReadOnlyRoots;
 class RootVisitor;
 class PropertyKey;
 
-// UNSAFE_SKIP_WRITE_BARRIER skips the write barrier.
-// SKIP_WRITE_BARRIER skips the write barrier and asserts that this is safe in
-// the MemoryOptimizer
-// UPDATE_WRITE_BARRIER is doing the full barrier, marking and generational.
 enum WriteBarrierMode {
+  // Skips the write barrier. Performs verification that skipping the write
+  // barrier is valid.
   SKIP_WRITE_BARRIER,
+  // Skips the write barrire after a runtime check that the object is in young
+  // generation. Must only be used within WriteBarrierModeScope.
+  SKIP_WRITE_BARRIER_SCOPE,
+  // Skips the write barrier. Used to skip verfication in the MemoryOptimizer.
   UNSAFE_SKIP_WRITE_BARRIER,
+  // Perform the special ephemeron key write barrier.
   UPDATE_EPHEMERON_KEY_WRITE_BARRIER,
+  // Perform regular write barrier.
   UPDATE_WRITE_BARRIER
 };
 
