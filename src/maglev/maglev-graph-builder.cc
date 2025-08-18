@@ -4488,11 +4488,24 @@ class KnownMapsMerger {
 
 }  // namespace
 
+// TODO(victorgomes): The semantics of BuildCheckMaps is quite overloaded. Split
+// this in simpler functions.
 ReduceResult MaglevGraphBuilder::BuildCheckMaps(
     ValueNode* object, base::Vector<const compiler::MapRef> maps,
     std::optional<ValueNode*> map,
     bool has_deprecated_map_without_migration_target,
-    bool migration_done_outside) {
+    bool migration_done_outside, bool emit_unconditional_deopt) {
+  auto abort = [&]() {
+    if (emit_unconditional_deopt) {
+      return EmitUnconditionalDeopt(DeoptimizeReason::kWrongMap);
+    }
+    // We're inside a block created by the MaglevSubGraphBuilder.
+    // We don't need to emit the uncoditional deopt, this branch
+    // will be completely wiped out. The caller is responsible
+    // to do that.
+    return ReduceResult::DoneWithAbort();
+  };
+
   // TODO(verwaest): Support other objects with possible known stable maps as
   // well.
   if (compiler::OptionalHeapObjectRef constant = TryGetConstant(object)) {
@@ -4518,7 +4531,7 @@ ReduceResult MaglevGraphBuilder::BuildCheckMaps(
     if (std::find(maps.begin(), maps.end(), heap_number_map) != maps.end()) {
       return ReduceResult::Done();
     }
-    return ReduceResult::DoneWithAbort();
+    return abort();
   }
 
   NodeInfo* known_info = GetOrCreateInfoFor(object);
@@ -4529,7 +4542,7 @@ ReduceResult MaglevGraphBuilder::BuildCheckMaps(
   merger.IntersectWithKnownNodeAspects(object, known_node_aspects());
 
   if (IsEmptyNodeType(IntersectType(merger.node_type(), GetType(object)))) {
-    return EmitUnconditionalDeopt(DeoptimizeReason::kWrongMap);
+    return abort();
   }
   // If the known maps are the subset of the maps to check, we are done.
   if (merger.known_maps_are_subset_of_requested_maps()) {
@@ -4552,9 +4565,7 @@ ReduceResult MaglevGraphBuilder::BuildCheckMaps(
     return ReduceResult::Done();
   }
 
-  if (merger.intersect_set().is_empty()) {
-    return EmitUnconditionalDeopt(DeoptimizeReason::kWrongMap);
-  }
+  if (merger.intersect_set().is_empty()) return abort();
 
   // TODO(v8:7700): Check if the {maps} - {known_maps} size is smaller than
   // {maps} \intersect {known_maps}, we can emit CheckNotMaps instead.
@@ -6637,7 +6648,9 @@ MaybeReduceResult MaglevGraphBuilder::TryBuildPolymorphicElementAccess(
       } else {
         map_check_result = BuildCheckMaps(
             object, base::VectorOf(access_info.lookup_start_object_maps()),
-            object_map);
+            object_map, /* has_deprecated_map_no_migration_target */ false,
+            /* migration_done_outside */ false,
+            /* emit_unconditional_deopt */ false);
       }
     } else {
       if (handle_transitions) {
