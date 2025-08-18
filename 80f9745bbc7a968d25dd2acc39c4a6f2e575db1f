@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "747c0ef1_56bc326d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-08-18T09:48:03Z",
+      "side": 1,
+      "message": "@ishell@chromium.org: PTAL as a `src/base` owner. The header-includes bot was unhappy. Feel free to CQ+2, I can\u0027t set auto-submit as I\u0027m not the owner of the CL. 😊",
+      "revId": "80f9745bbc7a968d25dd2acc39c4a6f2e575db1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
