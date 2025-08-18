@@ -3,6 +3,46 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "61b53d69_b97e3940",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 13
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-08-18T18:20:58Z",
+      "side": 1,
+      "message": "```suggestion\n[wasm][turbolev] Wasm-in-JS inlining in Turboshaft\n```",
+      "revId": "f2ae3058033c412c6dffc9330e6c889acbe25d31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f4c2ea6_9c5472f7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 13
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-08-18T18:20:58Z",
+      "side": 1,
+      "message": "This sounds somewhat outdated as it was split out of this CL.",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 70
+      },
+      "revId": "f2ae3058033c412c6dffc9330e6c889acbe25d31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "aeea82bf_2a80bbdf",
         "filename": "src/compiler/turboshaft/turbolev-graph-builder.cc",
         "patchSetId": 13
@@ -19,6 +59,288 @@
         "startChar": 25,
         "endLine": 1259,
         "endChar": 44
+      },
+      "revId": "f2ae3058033c412c6dffc9330e6c889acbe25d31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b78071ba_25ccef25",
+        "filename": "src/compiler/turboshaft/turbolev-graph-builder.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1259,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-08-18T18:20:58Z",
+      "side": 1,
+      "message": "I think that would be great. I\u0027m not familiar with the maglev code base though, so I\u0027m not sure where to put it.",
+      "parentUuid": "aeea82bf_2a80bbdf",
+      "range": {
+        "startLine": 1259,
+        "startChar": 25,
+        "endLine": 1259,
+        "endChar": 44
+      },
+      "revId": "f2ae3058033c412c6dffc9330e6c889acbe25d31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01ea1033_6b43205f",
+        "filename": "src/compiler/turboshaft/turbolev-graph-builder.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1334,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-08-18T18:20:58Z",
+      "side": 1,
+      "message": "@dlehmann@chromium.org: Probably we\u0027d want a new (experimental) flag for the new stuff, so that we could finch Turbolev without this optimization depending on requirements?",
+      "range": {
+        "startLine": 1334,
+        "startChar": 17,
+        "endLine": 1334,
+        "endChar": 43
+      },
+      "revId": "f2ae3058033c412c6dffc9330e6c889acbe25d31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bebe18d3_a9bba46b",
+        "filename": "src/compiler/turboshaft/wasm-in-js-inlining-reducer-inl.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-08-18T18:20:58Z",
+      "side": 1,
+      "message": "Macros shouldn\u0027t need a namespace?",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 30
+      },
+      "revId": "f2ae3058033c412c6dffc9330e6c889acbe25d31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7b52236_b2f60c8b",
+        "filename": "src/compiler/turboshaft/wasm-in-js-inlining-reducer-inl.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-08-18T18:20:58Z",
+      "side": 1,
+      "message": "@dlehmann@chromium.org: I guess we want to keep this, so we can deprecate the wasm-Turbofan stuff independently of whether Turbolev will already be shipped at that point in time?\n\nIt\u0027s certainly a bit unfortunate that we end up with all these different combinations while only one is shipping but we would need to test and fuzz all we have for any potential experiment we might want to finch.",
+      "range": {
+        "startLine": 77,
+        "startChar": 0,
+        "endLine": 80,
+        "endChar": 69
+      },
+      "revId": "f2ae3058033c412c6dffc9330e6c889acbe25d31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b30f1fb_906272ae",
+        "filename": "src/compiler/turboshaft/wasm-in-js-inlining-reducer-inl.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 1278,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-08-18T18:20:58Z",
+      "side": 1,
+      "message": "There isn\u0027t any branch before this. Either we are missing it or we shouldn\u0027t type the parameter as `OptionalV`.",
+      "range": {
+        "startLine": 1278,
+        "startChar": 2,
+        "endLine": 1278,
+        "endChar": 40
+      },
+      "revId": "f2ae3058033c412c6dffc9330e6c889acbe25d31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0aee53a2_228ece35",
+        "filename": "src/compiler/turboshaft/wasm-in-js-inlining-reducer-inl.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 1279,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-08-18T18:20:58Z",
+      "side": 1,
+      "message": "Why is this also marked as `OptionalV`?\n```suggestion\n  V\u003cturboshaft::FrameState\u003e frame_state \u003d\n```",
+      "range": {
+        "startLine": 1279,
+        "startChar": 2,
+        "endLine": 1279,
+        "endChar": 11
+      },
+      "revId": "f2ae3058033c412c6dffc9330e6c889acbe25d31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51cf1fb2_8405dc32",
+        "filename": "src/compiler/turboshaft/wasm-in-js-inlining-reducer-inl.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 1286,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-08-18T18:20:58Z",
+      "side": 1,
+      "message": "I don\u0027t know if I\u0027m smart enough to comprehend this.\n`this` is an `Assembler` which is a copying phase that contains the  `WasmInJSInliningReducer` and the `WasmLoweringReducer`. In line 1292 we create a new `WasmWrapperTSGraphBuilder` which reuses the existing assembler. The different reducers inherit from each other, so `Asm() \u003d\u003d this`. Now we bind `this` here but at least for the instantiation of the wrapper builder below we should just be able to pass `Asm()` and then call `TryInlineWasmCall` on the provided argument?\nThe only issue is that we need to pass the `native_module` and the `func_index` but as the graph builder isn\u0027t reused, all of this could just be passed in the constructor and we wouldn\u0027t need a `std::function` with bound arguments or a callback at all?\nWe\u0027d just need an extra argument in the `WasmWrapperTSGraphBuilder` that bundles these optional properties for the body inlining and some `if constexpr` for the case that `ReducerList` contains the `WasmInJSInliningReducer`, so that it compiles?\nIs that correct?",
+      "range": {
+        "startLine": 1286,
+        "startChar": 25,
+        "endLine": 1286,
+        "endChar": 29
+      },
+      "revId": "f2ae3058033c412c6dffc9330e6c889acbe25d31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0954d355_a39b8b37",
+        "filename": "src/compiler/turboshaft/wasm-in-js-inlining-reducer-inl.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 1388,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-08-18T18:20:58Z",
+      "side": 1,
+      "message": "```suggestion\nV\u003cturboshaft::FrameState\u003e\n```",
+      "revId": "f2ae3058033c412c6dffc9330e6c889acbe25d31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0fdd509a_1d3f53de",
+        "filename": "src/compiler/turboshaft/wasm-in-js-inlining-reducer-inl.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 1397,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-08-18T18:20:58Z",
+      "side": 1,
+      "message": "Nit: I think the convention is to basically always use `__ ` instead of `Asm().`.\n\n```suggestion\n  Zone* zone \u003d __ data()-\u003ecompilation_zone();\n```\n\nI don\u0027t know any good argument for this but as most of the code does it (inconsistently already), we should try to be as consistent as possible with this design choice.",
+      "revId": "f2ae3058033c412c6dffc9330e6c889acbe25d31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44af1f58_aa3ed604",
+        "filename": "src/wasm/wrappers-inl.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-08-18T18:20:58Z",
+      "side": 1,
+      "message": "I assume:\n```suggestion\n  DCHECK_EQ(js_closure.valid(), js_context.valid());`\n  const bool do_conversion \u003d true;\n```\nIIUC those are valid if we did the turbolev wrapper inlining? Why?",
+      "revId": "f2ae3058033c412c6dffc9330e6c889acbe25d31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19703fa1_82db9947",
+        "filename": "src/wasm/wrappers-inl.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-08-18T18:20:58Z",
+      "side": 1,
+      "message": "This would be the place where I hope we could do something like:\n```\nif constexpr(is_wasm_into_js_inlining) {\n  V\u003cObject\u003e result \u003d __ TryInlineWasmCall(/*...*/);\n  // ...\n}\n```\n(I forgot if this is good enough or if we need to use some indirection for the `TryInlineWasmCall` so that the `SFINAE` stuff would work.)",
+      "range": {
+        "startLine": 347,
+        "startChar": 4,
+        "endLine": 347,
+        "endChar": 6
+      },
+      "revId": "f2ae3058033c412c6dffc9330e6c889acbe25d31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5fe81955_a345c255",
+        "filename": "src/wasm/wrappers-inl.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-08-18T18:20:58Z",
+      "side": 1,
+      "message": "I think this is wrong. The `wasmval` could be e.g. a word64 which is not a tagged value.\n```suggestion\n      V\u003cAny\u003e wasmval \u003d execute_wasm_func.value()(inlined_args);\n```\nEdit: And checking the line below, this should probably be `OptionalV\u003cAny\u003e` to document the \"this can be invalid\" case.",
+      "range": {
+        "startLine": 350,
+        "startChar": 0,
+        "endLine": 351,
+        "endChar": 67
+      },
+      "revId": "f2ae3058033c412c6dffc9330e6c889acbe25d31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5098be10_884e1c15",
+        "filename": "src/wasm/wrappers-inl.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 400,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-08-18T18:20:58Z",
+      "side": 1,
+      "message": "Same three issues as above.\nAlso, as it really looks the same, could this just be a helper function defined on this wrapper builder and be called in the two places?",
+      "range": {
+        "startLine": 399,
+        "startChar": 0,
+        "endLine": 400,
+        "endChar": 65
       },
       "revId": "f2ae3058033c412c6dffc9330e6c889acbe25d31",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"

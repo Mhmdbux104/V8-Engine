@@ -107,6 +107,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d5b186e0_a67b5e5e",
+        "filename": "src/compiler/turboshaft/turbolev-graph-builder.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1313,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-08-18T18:20:58Z",
+      "side": 1,
+      "message": "I\u0027d assume it works like this:\nLet\u0027s say we have a wasm function expecting an `i32`. We call this function from JS providing `123`. We collect the feedback and tier-up causing inlining. We now switch to calling it with `undefined`. A deopt will be triggered, the wasm wrapper needs to throw some type error.\n\nNow when we optimize again, I assume we shouldn\u0027t inline the wrapper any more?\nIt should be easy to write a test case for this if it doesn\u0027t exist yet and to see what the turbofan behavior is, if that makes sense and if the new implementation behaves in the same way. 😊",
+      "parentUuid": "4fbab46a_c4493709",
+      "revId": "7e11e2d5047f6a6792f4b75f697a06f9e6b7efcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "01152234_541afa97",
         "filename": "src/compiler/turboshaft/turbolev-graph-builder.cc",
         "patchSetId": 7
@@ -171,6 +189,24 @@
       "side": 1,
       "message": "Good point! In fact, the wrapper inlining does not depend on the module, it should only depend on the function signature. But for the inlining of the actual Wasm code in TurboFan, in `JSInliner::TryWasmInlining`, there is:\n```\n  if (native_module !\u003d wasm_native_module_) {\n    // Inlining of multiple wasm modules into the same JS function is not\n    // supported.\n    TRACE(\"- not inlining: another wasm module is already used for inlining\");\n    return {};\n  }\n```\nIf I am not wrong, similar code is not present in `WasmInJSInliningReducer` at the moment. What was the reason for this limitation in TurboFan?",
       "parentUuid": "fc6aa68b_491ecd27",
+      "revId": "7e11e2d5047f6a6792f4b75f697a06f9e6b7efcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ba777a2_f2ca2c1c",
+        "filename": "src/compiler/turboshaft/turbolev-graph-builder.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1328,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-08-18T18:20:58Z",
+      "side": 1,
+      "message": "This is strictly needed for the wasm-gc features. If we don\u0027t keep this information around in the Turboshaft implementation, yet, this will be needed once the turboshaft reducer is able to inline things like `ref.cast` etc. (which currently it doesn\u0027t).\nWasm code uses module-relative indices for the runtime type information (e.g. to get the expected map pointer for a cast): https://source.chromium.org/chromium/chromium/src/+/main:v8/src/compiler/turboshaft/wasm-lowering-reducer.h;l\u003d113;drc\u003dddfa1b3d9201d319e893b4f5624eab43caae86b0\nOne of the reasons for this is code caching as canonical indices are not \"stable\" (we don\u0027t cache the canonical indices and we couldn\u0027t as we never delete them, so we\u0027d persist the memory \"leak\" then. 😊)\n\nSo if we inlined code from two modules, currently the code wouldn\u0027t know if a `ref.cast 3` refers to type index 3 in module A or module B.\nOne option to change this would be that every single instruction that uses module-relative indices would take the instance as an extra input. We have considered that in the past but as we don\u0027t support cross-module inlining, this would make the graph significantly larger with all the extra inputs for the niche case of wasm-into-js-inlining if we ever ended up with people wanting to inline stuff from multiple different modules (which we haven\u0027t seen any use case for so far, this might change with features like module-splitting.)",
+      "parentUuid": "32c4d464_7e7e91c1",
       "revId": "7e11e2d5047f6a6792f4b75f697a06f9e6b7efcc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -299,6 +335,30 @@
         "startChar": 29,
         "endLine": 61,
         "endChar": 64
+      },
+      "revId": "7e11e2d5047f6a6792f4b75f697a06f9e6b7efcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5c2ec97_82c9d201",
+        "filename": "src/compiler/turboshaft/wasm-in-js-inlining-reducer-inl.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-08-18T18:20:58Z",
+      "side": 1,
+      "message": "Hm, I\u0027m not sure if I get your point @dlehmann@chromium.org. The wrapper inlining never fails, so the flag should be the source of truth whether the wrapper was inlined or not?",
+      "parentUuid": "6ace4c43_05ad8dd2",
+      "range": {
+        "startLine": 61,
+        "startChar": 8,
+        "endLine": 61,
+        "endChar": 25
       },
       "revId": "7e11e2d5047f6a6792f4b75f697a06f9e6b7efcc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
@@ -499,6 +559,24 @@
       "side": 1,
       "message": "In Turbofan, in `CreateStubBuiltinContinuationFrameState`, https://crsrc.org/c/v8/src/compiler/frame-states.cc;bpv\u003d1;bpt\u003d1;l\u003d239, we call `CreateBuiltinContinuationFrameStateCommon` passing `jsgraph-\u003eUndefinedConstant()` as the closure argument. I guess that the FrameState for a wrapper does not need the `js_closure`.\n\nBut, even here, I was just trying to port the Turbofan code without understanding all its details.",
       "parentUuid": "f8ea6d0c_721eaf91",
+      "revId": "7e11e2d5047f6a6792f4b75f697a06f9e6b7efcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52670b49_eeae8a25",
+        "filename": "src/compiler/turboshaft/wasm-in-js-inlining-reducer-inl.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 1397,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-08-18T18:20:58Z",
+      "side": 1,
+      "message": "Yeah, wasm functions don\u0027t have a JS `this`, so we don\u0027t need it. However, every `FrameStateInfo` expects a closure as the first input. This `undefined` will then be iterated over by the `Deoptimizer` and will be completely ignored when it sees `FrameStateType::kJSToWasmBuiltinContinuation`.",
+      "parentUuid": "79591acb_c11c73af",
       "revId": "7e11e2d5047f6a6792f4b75f697a06f9e6b7efcc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
