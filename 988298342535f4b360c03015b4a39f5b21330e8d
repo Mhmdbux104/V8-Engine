@@ -135,6 +135,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2de836d_206a63ef",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-08-18T08:50:54Z",
+      "side": 1,
+      "message": "If we have test coverage for both, then it\u0027s fine. You could add a comment to the `if`-block reflecting what you wrote here.",
+      "parentUuid": "decccbed_e996b585",
+      "revId": "988298342535f4b360c03015b4a39f5b21330e8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "23e6d0a6_d9687a55",
