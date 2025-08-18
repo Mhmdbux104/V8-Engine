@@ -16,6 +16,46 @@
       "message": "Hi Jakob and Thibaud, PTAL, Thanks!",
       "revId": "a168ce36453e48db24483d478ed10480b229e3e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1618382_423b7133",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-08-18T09:18:55Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "a168ce36453e48db24483d478ed10480b229e3e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8abd5e17_ccb9a8da",
+        "filename": "test/cctest/wasm/test-run-wasm-simd.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 8018,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-08-18T09:18:55Z",
+      "side": 1,
+      "message": "nit: `earlier`",
+      "range": {
+        "startLine": 8018,
+        "startChar": 57,
+        "endLine": 8018,
+        "endChar": 63
+      },
+      "revId": "a168ce36453e48db24483d478ed10480b229e3e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
