@@ -65,6 +65,7 @@ namespace internal {
   V(StringEqual)                                     \
   V(Compare_Baseline)                                \
   V(Compare_WithFeedback)                            \
+  V(Compare_WithHintValue)                           \
   V(Construct_Baseline)                              \
   V(ConstructForwardVarargs)                         \
   V(ConstructForwardAllArgs)                         \
@@ -2832,6 +2833,21 @@ class Compare_BaselineDescriptor
                          MachineType::AnyTagged(),  // kRight
                          MachineType::UintPtr())    // kSlot
   DECLARE_DESCRIPTOR(Compare_BaselineDescriptor)
+
+  static constexpr inline auto registers();
+};
+
+class Compare_WithHintValueDescriptor
+    : public StaticCallInterfaceDescriptor<Compare_WithHintValueDescriptor> {
+ public:
+  INTERNAL_DESCRIPTOR()
+  SANDBOXING_MODE(kSandboxed)
+  DEFINE_PARAMETERS_NO_CONTEXT(kLeft, kRight, kSlot, kFeedbackOffset)
+  DEFINE_PARAMETER_TYPES(MachineType::AnyTagged(),  // kLeft
+                         MachineType::AnyTagged(),  // kRight
+                         MachineType::UintPtr(),    // kSlot
+                         MachineType::UintPtr())    // kFeedbackOffset
+  DECLARE_DESCRIPTOR(Compare_WithHintValueDescriptor)
 
   static constexpr inline auto registers();
 };

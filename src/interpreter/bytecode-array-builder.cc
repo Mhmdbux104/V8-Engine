@@ -570,7 +570,7 @@ BytecodeArrayBuilder& BytecodeArrayBuilder::CompareOperation(
       OutputTestEqual(reg, feedback_slot);
       break;
     case Token::kEqStrict:
-      OutputTestEqualStrict(reg, feedback_slot);
+      OutputTestEqualStrict(reg, feedback_slot, /*feedback_value=*/0);
       break;
     case Token::kLessThan:
       OutputTestLessThan(reg, feedback_slot);
