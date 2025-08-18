@@ -82,7 +82,7 @@ vars = {
   'ninja_version': 'version:3@1.12.1.chromium.4',
 
   # siso CIPD package version
-  'siso_version': 'git_revision:036cd5f39e6b81724e5af3ef37f4fa432b5405e6',
+  'siso_version': 'git_revision:7e3433bde6dcf9d760b0423c5f47c51e65c7c0fa',
 
   # Three lines of non-changing comments so that
   # the commit queue can handle CLs rolling Fuchsia sdk
@@ -92,7 +92,7 @@ vars = {
   # Three lines of non-changing comments so that
   # the commit queue can handle CLs rolling partition_alloc_version
   # and whatever else without interference from each other.
-  'partition_alloc_version': '5566f889c0c929938fb11a0c04235b3b7932a4c7',
+  'partition_alloc_version': 'f81bc9851284fe29f2a946f1dfd793b77941fd01',
 
   # Three lines of non-changing comments so that
   # the commit queue can handle CLs rolling android_sdk_build-tools_version
@@ -130,9 +130,9 @@ vars = {
 
 deps = {
   'build':
-    Var('chromium_url') + '/chromium/src/build.git' + '@' + 'cf767970ed99dcf7c7a2e11649bb52835ad32591',
+    Var('chromium_url') + '/chromium/src/build.git' + '@' + '5186bdb29837c8866a55ddd56bda74b0f3d2316e',
   'buildtools':
-    Var('chromium_url') + '/chromium/src/buildtools.git' + '@' + '85089564eaf73d42f6d5777cbfd0c242cb9a2486',
+    Var('chromium_url') + '/chromium/src/buildtools.git' + '@' + '7e649e5e2f323758ce921ce2dd042768d427fe3d',
   'buildtools/linux64': {
     'packages': [
       {
@@ -246,7 +246,7 @@ deps = {
     'condition': 'checkout_android',
   },
   'third_party/depot_tools':
-    Var('chromium_url') + '/chromium/tools/depot_tools.git' + '@' + 'f88b25b610eb24fdf240a1a7b4baa18f83e95146',
+    Var('chromium_url') + '/chromium/tools/depot_tools.git' + '@' + '57f57b09600f6969f7ac912079671830da88e127',
   'third_party/dragonbox/src':
     Var('chromium_url') + '/external/github.com/jk-jeon/dragonbox.git' + '@' + '6c7c925b571d54486b9ffae8d9d18a822801cbda',
   'third_party/fp16/src':
@@ -308,7 +308,7 @@ deps = {
   'third_party/libunwind/src':
     Var('chromium_url') + '/external/github.com/llvm/llvm-project/libunwind.git' + '@' + '84c5262b57147e9934c0a8f2302d989b44ec7093',
   'third_party/llvm-libc/src':
-    Var('chromium_url') + '/external/github.com/llvm/llvm-project/libc.git' + '@' + '1f220e5f30c8273fd40cbfda58564de84fc442f6',
+    Var('chromium_url') + '/external/github.com/llvm/llvm-project/libc.git' + '@' + '4585a1f0d6acd4c5c891f53f33aac9aadca0db07',
   'third_party/llvm-build/Release+Asserts': {
     'dep_type': 'gcs',
     'bucket': 'chromium-browser-clang',
