@@ -568,4 +568,35 @@ bool WriteBarrier::VerifyDispatchHandleMarkingState(Tagged<HeapObject> host,
 
 #endif  // ENABLE_SLOW_DCHECKS
 
+WriteBarrierModeScope::WriteBarrierModeScope(WriteBarrierMode mode)
+    : mode_(mode) {
+  DCHECK_EQ(LocalHeap::Current()->write_barrier_mode_for_object_, kNullAddress);
+}
+
+WriteBarrierModeScope::WriteBarrierModeScope(Tagged<HeapObject> object,
+                                             WriteBarrierMode mode)
+    : mode_(mode) {
+#if DEBUG
+  LocalHeap* local_heap = LocalHeap::Current();
+  DCHECK_EQ(local_heap->write_barrier_mode_for_object_, kNullAddress);
+  local_heap->write_barrier_mode_for_object_ = object.address();
+#endif
+}
+
+WriteBarrierModeScope::~WriteBarrierModeScope() {
+#if DEBUG
+  LocalHeap::Current()->write_barrier_mode_for_object_ = kNullAddress;
+#endif
+}
+
+#if V8_ENABLE_WRITE_BARRIER_VERIFICATION
+
+// static
+bool WriteBarrier::IsMostRecentYoungAllocation(Address object) {
+  LocalHeap* local_heap = LocalHeap::Current();
+  return local_heap->allocator()->IsMostRecentYoungAllocation(object);
+}
+
+#endif  // V8_ENABLE_WRITE_BARRIER_VERIFICATION
+
 }  // namespace v8::internal

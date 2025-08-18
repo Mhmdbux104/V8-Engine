@@ -8,6 +8,8 @@
 #include "src/heap/heap-write-barrier.h"
 // Include the non-inl header before the rest of the headers.
 
+#include <type_traits>
+
 // Clients of this interface shouldn't depend on lots of heap internals.
 // Do not include anything from src/heap here!
 
@@ -17,6 +19,7 @@
 #include "src/objects/compressed-slots-inl.h"
 #include "src/objects/cpp-heap-object-wrapper.h"
 #include "src/objects/descriptor-array.h"
+#include "src/objects/heap-object.h"
 #include "src/objects/maybe-object-inl.h"
 
 namespace v8::internal {
@@ -59,7 +62,7 @@ void WriteBarrier::CombinedWriteBarrierInternal(Tagged<HeapObject> host,
 }
 
 // static
-inline WriteBarrierMode WriteBarrier::GetWriteBarrierModeForObject(
+inline WriteBarrierMode WriteBarrier::ComputeWriteBarrierModeForObject(
     Tagged<HeapObject> object, const DisallowGarbageCollection& promise) {
   if (v8_flags.disable_write_barriers) {
     return SKIP_WRITE_BARRIER;
@@ -70,15 +73,16 @@ inline WriteBarrierMode WriteBarrier::GetWriteBarrierModeForObject(
     return UPDATE_WRITE_BARRIER;
   }
   if (HeapLayout::InYoungGeneration(chunk, object)) {
-    return SKIP_WRITE_BARRIER;
+    return SKIP_WRITE_BARRIER_SCOPE;
   }
   return UPDATE_WRITE_BARRIER;
 }
 
 // static
-bool WriteBarrier::IsImmortalImmovableHeapObject(Tagged<HeapObject> object) {
-  // All objects in readonly space are immortal and immovable.
-  return HeapLayout::InReadOnlySpace(object);
+inline WriteBarrierModeScope WriteBarrier::GetWriteBarrierModeForObject(
+    Tagged<HeapObject> object, const DisallowGarbageCollection& promise) {
+  WriteBarrierMode mode = ComputeWriteBarrierModeForObject(object, promise);
+  return WriteBarrierModeScope(object, mode);
 }
 
 // static
@@ -107,8 +111,15 @@ void WriteBarrier::ForRelocInfo(Tagged<InstructionStream> host,
 template <typename T>
 void WriteBarrier::ForValue(Tagged<HeapObject> host, MaybeObjectSlot slot,
                             Tagged<T> value, WriteBarrierMode mode) {
-  if (mode == SKIP_WRITE_BARRIER) {
-    SLOW_DCHECK(!WriteBarrier::IsRequired(host, value));
+  if (mode <= SKIP_WRITE_BARRIER_SCOPE) {
+    static_assert(SKIP_WRITE_BARRIER == 0 && SKIP_WRITE_BARRIER_SCOPE == 1);
+    if (mode == SKIP_WRITE_BARRIER) {
+      SLOW_DCHECK(!WriteBarrier::IsRequired(host, value));
+    } else {
+      DCHECK_EQ(mode, SKIP_WRITE_BARRIER_SCOPE);
+      SLOW_DCHECK(LocalHeap::Current()->CurrentObjectForWriteBarrierMode() ==
+                  host.address());
+    }
     return;
   }
   Tagged<HeapObject> value_object;
@@ -122,8 +133,15 @@ void WriteBarrier::ForValue(Tagged<HeapObject> host, MaybeObjectSlot slot,
 template <typename T>
 void WriteBarrier::ForValue(HeapObjectLayout* host, TaggedMemberBase* slot,
                             Tagged<T> value, WriteBarrierMode mode) {
-  if (mode == SKIP_WRITE_BARRIER) {
-    SLOW_DCHECK(!WriteBarrier::IsRequired(host, value));
+  if (mode <= SKIP_WRITE_BARRIER_SCOPE) {
+    static_assert(SKIP_WRITE_BARRIER == 0 && SKIP_WRITE_BARRIER_SCOPE == 1);
+    if (mode == SKIP_WRITE_BARRIER) {
+      SLOW_DCHECK(!WriteBarrier::IsRequired(host, value));
+    } else {
+      DCHECK_EQ(mode, SKIP_WRITE_BARRIER_SCOPE);
+      SLOW_DCHECK(LocalHeap::Current()->CurrentObjectForWriteBarrierMode() ==
+                  host->address());
+    }
     return;
   }
   Tagged<HeapObject> value_object;
@@ -138,8 +156,15 @@ void WriteBarrier::ForValue(HeapObjectLayout* host, TaggedMemberBase* slot,
 void WriteBarrier::ForEphemeronHashTable(Tagged<EphemeronHashTable> host,
                                          ObjectSlot slot, Tagged<Object> value,
                                          WriteBarrierMode mode) {
-  if (mode == SKIP_WRITE_BARRIER) {
-    SLOW_DCHECK(!WriteBarrier::IsRequired(host, value));
+  if (mode <= SKIP_WRITE_BARRIER_SCOPE) {
+    static_assert(SKIP_WRITE_BARRIER == 0 && SKIP_WRITE_BARRIER_SCOPE == 1);
+    if (mode == SKIP_WRITE_BARRIER) {
+      SLOW_DCHECK(!WriteBarrier::IsRequired(host, value));
+    } else {
+      DCHECK_EQ(mode, SKIP_WRITE_BARRIER_SCOPE);
+      SLOW_DCHECK(LocalHeap::Current()->CurrentObjectForWriteBarrierMode() ==
+                  host.address());
+    }
     return;
   }
 
@@ -390,34 +415,24 @@ void WriteBarrier::GenerationalBarrierForCppHeapPointer(
       host, value);
 }
 
-#if defined(ENABLE_SLOW_DCHECKS) || defined(V8_ENABLE_DEBUG_CODE)
-// static
-template <typename T>
-bool WriteBarrier::IsRequired(Tagged<HeapObject> host, T value) {
-  if (HeapLayout::InYoungGeneration(host)) {
-    return false;
-  }
-  if (IsSmi(value)) {
-    return false;
-  }
-  if (value.IsCleared()) {
-    return false;
-  }
-  Tagged<HeapObject> target = value.GetHeapObject();
-  if (ReadOnlyHeap::Contains(target)) {
-    return false;
-  }
-  return !IsImmortalImmovableHeapObject(target);
-}
-#endif
-
 #ifdef ENABLE_SLOW_DCHECKS
 // static
 template <typename T>
 bool WriteBarrier::IsRequired(const HeapObjectLayout* host, T value) {
-  if (HeapLayout::InYoungGeneration(host)) {
-    return false;
-  }
+  return IsRequiredCommon(host, value);
+}
+#endif
+
+#if V8_ENABLE_WRITE_BARRIER_VERIFICATION
+// static
+template <typename T>
+bool WriteBarrier::IsRequired(Tagged<HeapObject> host, T value) {
+  return IsRequiredCommon(host, value);
+}
+
+// static
+template <typename HostType, typename ValueType>
+bool WriteBarrier::IsRequiredCommon(HostType host, ValueType value) {
   if (IsSmi(value)) {
     return false;
   }
@@ -428,9 +443,13 @@ bool WriteBarrier::IsRequired(const HeapObjectLayout* host, T value) {
   if (ReadOnlyHeap::Contains(target)) {
     return false;
   }
-  return !IsImmortalImmovableHeapObject(target);
+  if constexpr (std::is_same_v<HostType, const HeapObjectLayout*>) {
+    return !IsMostRecentYoungAllocation(host->address());
+  } else {
+    return !IsMostRecentYoungAllocation(host.address());
+  }
 }
-#endif
+#endif  // V8_ENABLE_WRITE_BARRIER_VERIFICATION
 
 }  // namespace v8::internal
 

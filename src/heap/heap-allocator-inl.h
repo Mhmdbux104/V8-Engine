@@ -83,6 +83,7 @@ HeapAllocator::AllocateRaw(int size_in_bytes, AllocationOrigin origin,
   DCHECK_EQ(heap_->isolate(), Isolate::TryGetCurrent());
 #if DEBUG
   local_heap_->VerifyCurrent();
+  local_heap_->AssertNoWriteBarrierModeScope();
 #endif
 
   if (v8_flags.single_generation.value() && type == AllocationType::kYoung) {
@@ -154,6 +155,14 @@ HeapAllocator::AllocateRaw(int size_in_bytes, AllocationOrigin origin,
         break;
     }
   }
+
+#if V8_ENABLE_WRITE_BARRIER_VERIFICATION
+  if (type == AllocationType::kYoung && !allocation.IsFailure()) {
+    last_young_allocation_ = allocation.ToAddress();
+  } else {
+    last_young_allocation_ = kNullAddress;
+  }
+#endif  // V8_ENABLE_WRITE_BARRIER_VERIFICATION
 
   if (allocation.To(&object)) {
     if (heap::ShouldZapGarbage() && AllocationType::kCode == type) {
