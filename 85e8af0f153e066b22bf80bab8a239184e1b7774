@@ -16,6 +16,23 @@
       "message": "Still LGTM.",
       "revId": "85e8af0f153e066b22bf80bab8a239184e1b7774",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cea55944_98dbd4e2",
+        "filename": "test/mjsunit/wasm/stack-switching.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-08-18T14:47:13Z",
+      "side": 1,
+      "message": "Do we also have a test case for resuming a `nullcontref` or does the resume only accept non-nullable references?",
+      "revId": "85e8af0f153e066b22bf80bab8a239184e1b7774",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

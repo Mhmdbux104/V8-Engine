@@ -230,6 +230,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3e33de3_8c437544",
+        "filename": "src/compiler/wasm-compiler-definitions.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-08-18T14:47:13Z",
+      "side": 1,
+      "message": "Thanks, makes sense.",
+      "parentUuid": "4f1cfe74_78a36ba1",
+      "range": {
+        "startLine": 131,
+        "startChar": 30,
+        "endLine": 131,
+        "endChar": 61
+      },
+      "revId": "de82beb0c3df0b86acd5dab68ed1253c731d108b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cb72174f_432c2b1d",
@@ -314,6 +338,30 @@
       "side": 1,
       "message": "I added the `UNIMPLEMENTED()` in `GetWasmCallDescriptor()` instead, which can serve as a bottleneck for all users of the resume interface, caller or callee. That includes the `Resume` instruction, so I removed the redundant `UNIMPLEMENTED()` there.",
       "parentUuid": "c3fa9d50_980c2f79",
+      "range": {
+        "startLine": 1123,
+        "startChar": 2,
+        "endLine": 1123,
+        "endChar": 40
+      },
+      "revId": "de82beb0c3df0b86acd5dab68ed1253c731d108b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c287c247_bb2e7e2a",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1123,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-08-18T14:47:13Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "cc542eb6_b30febf0",
       "range": {
         "startLine": 1123,
         "startChar": 2,
@@ -514,6 +562,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "17d013d5_1622f829",
+        "filename": "src/execution/frames.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-08-18T14:47:13Z",
+      "side": 1,
+      "message": "Hm, `CONT_REF` sounds like the wasm type but the frame is more of an \"activation\" on the stack of that reference? It\u0027s still confusing in my opinion but I\u0027m also not sure if I have any good suggestions.\n\nCould you provide more context between which frames this is located on the \"call stack\"? Given that stack switching should not increase the nesting (unlike a regular call) but \"switch\" stack frames, I\u0027d assume this either is the \"end\" frame or a \"start\" frame for continuations?",
+      "parentUuid": "24cc48e6_ed640d61",
+      "range": {
+        "startLine": 126,
+        "startChar": 13,
+        "endLine": 126,
+        "endChar": 38
+      },
+      "revId": "de82beb0c3df0b86acd5dab68ed1253c731d108b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e71eb5f7_98bbbe8b",
         "filename": "src/runtime/runtime-wasm.cc",
         "patchSetId": 6
@@ -549,6 +621,30 @@
       "side": 1,
       "message": "Yes, right now each module has a single wrapper, and that only works because we don\u0027t support arguments and return values yet.\nThis is temporary, and eventually this should look more like the import wrapper cache, where they live in a separate code space and are indexed by their signature.",
       "parentUuid": "e71eb5f7_98bbbe8b",
+      "range": {
+        "startLine": 2337,
+        "startChar": 32,
+        "endLine": 2338,
+        "endChar": 60
+      },
+      "revId": "de82beb0c3df0b86acd5dab68ed1253c731d108b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac052742_e41b8973",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2338,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-08-18T14:47:13Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "bc548573_5fa186ae",
       "range": {
         "startLine": 2337,
         "startChar": 32,
@@ -606,6 +702,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b04ee1ca_8a7832d7",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3982,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-08-18T14:47:13Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "58ec39de_dfa8e6c3",
+      "range": {
+        "startLine": 3982,
+        "startChar": 31,
+        "endLine": 3982,
+        "endChar": 36
+      },
+      "revId": "de82beb0c3df0b86acd5dab68ed1253c731d108b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5fcaea41_78ebbdcf",
@@ -641,6 +761,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "460bff5e_563f655a",
+        "filename": "src/wasm/wasm-code-manager.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 1183,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-08-18T14:47:13Z",
+      "side": 1,
+      "message": "Great, I\u0027ll just believe this, whenever I look at the refcounting for `WasmCode` I get confused. 😊",
+      "parentUuid": "33d82375_a594eddd",
+      "revId": "de82beb0c3df0b86acd5dab68ed1253c731d108b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4f4609ed_340f077c",
@@ -672,6 +810,24 @@
       "side": 1,
       "message": "Done. And in fact the null check was missing from `cont.new`, I added it, together with a test.\n\n\u003e it is completely unclear to me what stack refers to here and what StackMemory is.\n\nThis is a C++ object that represents a wasm stack, and contains all of its metadata (jump buffer, stack size, stack limit, etc.). And now it also contains the func ref to be called when we `resume` it for the first time, which is installed by `cont.new`.",
       "parentUuid": "4f4609ed_340f077c",
+      "revId": "de82beb0c3df0b86acd5dab68ed1253c731d108b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9ad5be0_f5348481",
+        "filename": "src/wasm/wrappers.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 636,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-08-18T14:47:13Z",
+      "side": 1,
+      "message": "Culd we call it `stack_metadata` then? It\u0027s really confusing as I\u0027d assume that somewhere we also have a pointer to the actual stack memory for the side stack and this is not what `stack` refers to here.",
+      "parentUuid": "4a28a2cf_b3631774",
       "revId": "de82beb0c3df0b86acd5dab68ed1253c731d108b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
