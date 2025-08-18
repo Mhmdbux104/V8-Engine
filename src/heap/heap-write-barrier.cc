@@ -590,4 +590,14 @@ WriteBarrierModeScope::~WriteBarrierModeScope() {
 #endif
 }
 
+#if V8_ENABLE_WRITE_BARRIER_VERIFICATION
+
+// static
+bool WriteBarrier::IsMostRecentYoungAllocation(Address object) {
+  LocalHeap* local_heap = LocalHeap::Current();
+  return local_heap->allocator()->IsMostRecentYoungAllocation(object);
+}
+
+#endif  // V8_ENABLE_WRITE_BARRIER_VERIFICATION
+
 }  // namespace v8::internal
