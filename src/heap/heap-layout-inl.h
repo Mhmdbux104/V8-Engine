@@ -97,6 +97,16 @@ bool HeapLayout::IsOwnedByAnyHeap(Tagged<HeapObject> object) {
   return MemoryChunk::FromHeapObject(object)->Metadata()->heap();
 }
 
+// static
+bool SafeHeapLayout::InCodeSpace(Tagged<HeapObject> object) {
+  return MemoryChunk::FromHeapObject(object)->Metadata()->is_executable();
+}
+
+// static
+bool SafeHeapLayout::InTrustedSpace(Tagged<HeapObject> object) {
+  return MemoryChunk::FromHeapObject(object)->Metadata()->is_trusted();
+}
+
 }  // namespace v8::internal
 
 #endif  // V8_HEAP_HEAP_LAYOUT_INL_H_

@@ -70,6 +70,20 @@ class HeapLayout final : public AllStatic {
       const MemoryChunk* chunk);
 };
 
+// Same as `HeapLayout` with the difference that the data source live outside
+// the sandbox and as such cannot be corrupted by attackers.
+class SafeHeapLayout final : public AllStatic {
+ public:
+  // Returns whether `object` is in code space. Note that there's various kinds
+  // of different code spaces (regular, external, large object) which are all
+  // covered by this check.
+  static V8_INLINE bool InCodeSpace(Tagged<HeapObject> object);
+
+  // Returns whether `object` is allocated in trusted space. See
+  // src/sandbox/GLOSSARY.md for details.
+  static V8_INLINE bool InTrustedSpace(Tagged<HeapObject> object);
+};
+
 }  // namespace v8::internal
 
 #endif  // V8_HEAP_HEAP_LAYOUT_H_

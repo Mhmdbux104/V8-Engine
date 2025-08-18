@@ -2648,11 +2648,13 @@ bool V8HeapExplorer::IterateAndExtractReferences(
 }
 
 bool V8HeapExplorer::IsEssentialObject(Tagged<Object> object) {
-  if (!IsHeapObject(object)) return false;
+  if (!IsHeapObject(object)) {
+    return false;
+  }
   // Avoid comparing objects in other pointer compression cages to objects
   // inside the main cage as the comparison may only look at the lower 32 bits.
-  if (HeapLayout::InCodeSpace(Cast<HeapObject>(object)) ||
-      HeapLayout::InTrustedSpace(Cast<HeapObject>(object))) {
+  if (SafeHeapLayout::InCodeSpace(Cast<HeapObject>(object)) ||
+      SafeHeapLayout::InTrustedSpace(Cast<HeapObject>(object))) {
     return true;
   }
   Isolate* isolate = heap_->isolate();
