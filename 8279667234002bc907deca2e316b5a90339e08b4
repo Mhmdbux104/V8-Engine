@@ -16,6 +16,23 @@
       "message": "ptal, I plan on reworking the acutal uses afterwards but I guess the flag could already be useful",
       "revId": "8279667234002bc907deca2e316b5a90339e08b4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a2c3496_a250c0aa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-08-18T08:04:01Z",
+      "side": 1,
+      "message": "Thanks, LGTM",
+      "revId": "8279667234002bc907deca2e316b5a90339e08b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
