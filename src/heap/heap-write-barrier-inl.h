@@ -148,12 +148,20 @@ template <typename T>
 void WriteBarrier::VerifySkipWriteBarrier(Tagged<HeapObject> host,
                                           Tagged<T> value,
                                           WriteBarrierMode mode) {
-  if (mode == SKIP_WRITE_BARRIER) {
-    SLOW_DCHECK(!WriteBarrier::IsRequired(host, value));
-  } else {
-    DCHECK_EQ(mode, SKIP_WRITE_BARRIER_SCOPE);
-    SLOW_DCHECK(LocalHeap::Current()->CurrentObjectForWriteBarrierMode() ==
-                host.address());
+#ifdef ENABLE_SLOW_DCHECKS
+  static constexpr bool enable_slow_dchecks = true;
+#else
+  static constexpr bool enable_slow_dchecks = false;
+#endif  // ENABLE_SLOW_DCHECKS
+
+  if (enable_slow_dchecks || v8_flags.verify_write_barriers) {
+    if (mode == SKIP_WRITE_BARRIER) {
+      CHECK(!WriteBarrier::IsRequired(host, value));
+    } else {
+      CHECK_EQ(mode, SKIP_WRITE_BARRIER_SCOPE);
+      CHECK_EQ(LocalHeap::Current()->CurrentObjectForWriteBarrierMode(),
+               host.address());
+    }
   }
 }
 
