@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2feb7f4a_ffe20e96",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-08-19T15:07:46Z",
+      "side": 1,
+      "message": "Since we\u0027re discussing naming options: how about `UncheckedCast`? We already have precedent of that name in CSA.",
+      "range": {
+        "startLine": 18,
+        "startChar": 13,
+        "endLine": 18,
+        "endChar": 24
+      },
+      "revId": "b38a4c4dedd7c24b057a0462dd3efd3b9ae880c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f489c929_e3045e8c",
         "filename": "src/builtins/constants-table-builder.cc",
         "patchSetId": 9
@@ -43,6 +66,98 @@
         "startChar": 8,
         "endLine": 135,
         "endChar": 14
+      },
+      "revId": "b38a4c4dedd7c24b057a0462dd3efd3b9ae880c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f8dc8be_79f0990b",
+        "filename": "src/diagnostics/perf-jit.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-08-19T15:07:46Z",
+      "side": 1,
+      "message": "Looks like you\u0027d want\n```\nTagged\u003cCode\u003e code;\nif (!TryCast\u003cCode\u003e(abstract_code, \u0026code)) return;\n```\nhere.",
+      "range": {
+        "startLine": 243,
+        "startChar": 2,
+        "endLine": 243,
+        "endChar": 14
+      },
+      "revId": "b38a4c4dedd7c24b057a0462dd3efd3b9ae880c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dfd46b5a_83424e08",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1928,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-08-19T15:07:46Z",
+      "side": 1,
+      "message": "nit: `{ ... }`",
+      "range": {
+        "startLine": 1928,
+        "startChar": 6,
+        "endLine": 1928,
+        "endChar": 41
+      },
+      "revId": "b38a4c4dedd7c24b057a0462dd3efd3b9ae880c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69af0d87_853b7dc9",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 644,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-08-19T15:07:46Z",
+      "side": 1,
+      "message": "It doesn\u0027t make sense for this and line 704 to be different. I think it\u0027s fine if they both use `TrustedCast` as both `function_data` and its `-\u003einternal()` are already trusted objects.",
+      "range": {
+        "startLine": 644,
+        "startChar": 6,
+        "endLine": 644,
+        "endChar": 17
+      },
+      "revId": "b38a4c4dedd7c24b057a0462dd3efd3b9ae880c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db4db576_f992a9cf",
+        "filename": "test/cctest/compiler/test-concurrent-shared-function-info.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-08-19T15:07:46Z",
+      "side": 1,
+      "message": "Unnecessary? Same in line 46.",
+      "range": {
+        "startLine": 40,
+        "startChar": 13,
+        "endLine": 40,
+        "endChar": 37
       },
       "revId": "b38a4c4dedd7c24b057a0462dd3efd3b9ae880c8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
