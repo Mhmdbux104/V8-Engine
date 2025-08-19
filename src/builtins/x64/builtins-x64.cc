@@ -2227,7 +2227,8 @@ void Builtins::Generate_FunctionPrototypeApply(MacroAssembler* masm) {
   __ bind(&no_arguments);
   {
     __ Move(rax, JSParameterCount(0));
-    __ TailCallBuiltin(Builtins::Call());
+    __ TailCallBuiltin(
+        Builtins::Call(ConvertReceiverMode::kAny, CallerKind::kApply));
   }
 }
 
@@ -2270,7 +2271,8 @@ void Builtins::Generate_FunctionPrototypeCall(MacroAssembler* masm) {
   // 5. Call the callable.
   // Since we did not create a frame for Function.prototype.call() yet,
   // we use a normal Call builtin here.
-  __ TailCallBuiltin(Builtins::Call());
+  __ TailCallBuiltin(
+      Builtins::Call(ConvertReceiverMode::kAny, CallerKind::kCall));
 }
 
 void Builtins::Generate_ReflectApply(MacroAssembler* masm) {
@@ -2784,7 +2786,8 @@ void Builtins::Generate_CallBoundFunctionImpl(MacroAssembler* masm) {
 }
 
 // static
-void Builtins::Generate_Call(MacroAssembler* masm, ConvertReceiverMode mode) {
+void Builtins::Generate_Call(MacroAssembler* masm, ConvertReceiverMode mode,
+                             CallerKind kind) {
   // ----------- S t a t e -------------
   //  -- rax : the number of arguments
   //  -- rdi : the target to call (can be any Object)
@@ -2793,6 +2796,7 @@ void Builtins::Generate_Call(MacroAssembler* masm, ConvertReceiverMode mode) {
   Register target = rdi;
   Register map = rcx;
   Register instance_type = rdx;
+
   DCHECK(!AreAliased(argc, target, map, instance_type));
 
   StackArgumentsAccessor args(argc);
@@ -2837,11 +2841,23 @@ void Builtins::Generate_Call(MacroAssembler* masm, ConvertReceiverMode mode) {
       Builtins::CallFunction(ConvertReceiverMode::kNotNullOrUndefined));
 
   // 3. Call to something that is not callable.
+
   __ bind(&non_callable);
   {
     FrameScope scope(masm, StackFrame::INTERNAL);
     __ Push(target);
-    __ CallRuntime(Runtime::kThrowCalledNonCallable);
+    if (kind == CallerKind::kUnknown) {
+      __ CallRuntime(Runtime::kThrowCalledNonCallable);
+      __ Trap();  // Unreachable.
+    }
+
+    if (kind == CallerKind::kApply) {
+      __ LoadRoot(r10, RootIndex::kFunction_prototype_apply_string);
+    } else if (kind == CallerKind::kCall) {
+      __ LoadRoot(r10, RootIndex::kFunction_prototype_call_string);
+    }
+    __ Push(r10);
+    __ CallRuntime(Runtime::kThrowTargetNonFunction);
     __ Trap();  // Unreachable.
   }
 
