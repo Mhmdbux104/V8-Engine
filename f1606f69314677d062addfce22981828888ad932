@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4f07cdb_671fe30e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-08-19T11:45:57Z",
+      "side": 1,
+      "message": "PTAL! This was a misunderstanding on the semantics of CheckedTruncateFloat64ToInt32. I wonder if we should actually rename this node to CheckedFloat64ToInt32, since we are not truncating at all! It is a checked conversion!",
+      "revId": "f1606f69314677d062addfce22981828888ad932",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
