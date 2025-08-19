@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5263fc1c_0149eb08",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-08-19T14:49:09Z",
+      "side": 1,
+      "message": "PTAL.\n\nThe linked follow-up CL finally includes the improved test coverage I\u0027ve been promising (which flushed out these bugs); you\u0027ll get to review that next 😊\nI\u0027m splitting CLs to keep them smaller, and the fixes are more important.",
+      "revId": "8e354c3a41133134d5830d1846d9c54e6064d1ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b99f7c2c_2594e561",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1356,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-08-19T14:49:09Z",
+      "side": 1,
+      "message": "Fix #2: If we install the static method on the inner constructor, we\u0027ll never find it again.",
+      "range": {
+        "startLine": 1356,
+        "startChar": 31,
+        "endLine": 1356,
+        "endChar": 50
+      },
+      "revId": "8e354c3a41133134d5830d1846d9c54e6064d1ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "873242cd_d3c66291",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1505,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-08-19T14:49:09Z",
+      "side": 1,
+      "message": "Speculative sort-of-fix #3. We\u0027ll probably want this. I didn\u0027t realize before that we don\u0027t get it for free from line 1503.",
+      "range": {
+        "startLine": 1505,
+        "startChar": 7,
+        "endLine": 1505,
+        "endChar": 22
+      },
+      "revId": "8e354c3a41133134d5830d1846d9c54e6064d1ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b2f2967_9a0a5126",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1588,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-08-19T14:49:09Z",
+      "side": 1,
+      "message": "Fix #4. Uninitialized memory can lead to surprising results.",
+      "range": {
+        "startLine": 1588,
+        "startChar": 8,
+        "endLine": 1588,
+        "endChar": 30
+      },
+      "revId": "8e354c3a41133134d5830d1846d9c54e6064d1ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0a24a8f_7320e58d",
+        "filename": "src/wasm/string-builder-multiline.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-08-19T14:49:09Z",
+      "side": 1,
+      "message": "Bonus fix #5, noticed that while debugging.",
+      "range": {
+        "startLine": 133,
+        "startChar": 41,
+        "endLine": 133,
+        "endChar": 65
+      },
+      "revId": "8e354c3a41133134d5830d1846d9c54e6064d1ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
