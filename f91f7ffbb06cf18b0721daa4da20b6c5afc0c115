@@ -33,6 +33,24 @@
       "message": "Unrelated to this CL: Should we use int32_t as underlying type for the flags instead of size_t? We don\u0027t have more than 32-bit flags and on 32-bit it would be weird once we get there.",
       "revId": "f91f7ffbb06cf18b0721daa4da20b6c5afc0c115",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44b49de4_9837245b",
+        "filename": "src/heap/memory-chunk-metadata.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-08-19T15:04:49Z",
+      "side": 1,
+      "message": "Let me do that as a follow up, yeah.",
+      "parentUuid": "5a76f8a5_03604eff",
+      "revId": "f91f7ffbb06cf18b0721daa4da20b6c5afc0c115",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
