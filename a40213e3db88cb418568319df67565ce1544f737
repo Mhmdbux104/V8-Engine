@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7614d127_cdd51500",
+        "filename": "src/heap/heap-layout-inl.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-08-19T15:55:19Z",
+      "side": 1,
+      "message": "I have encountered another case where Isolate\u0027s don\u0027t match: string table tests with client Isolates.\n\nI think the `NoIsolateCheck()` version is probably the best compromise here for now.",
+      "range": {
+        "startLine": 87,
+        "startChar": 8,
+        "endLine": 87,
+        "endChar": 30
+      },
+      "revId": "a40213e3db88cb418568319df67565ce1544f737",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
