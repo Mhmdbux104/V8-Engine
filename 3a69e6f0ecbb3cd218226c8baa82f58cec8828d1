@@ -63,6 +63,29 @@
       },
       "revId": "3a69e6f0ecbb3cd218226c8baa82f58cec8828d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "177b90d0_18f2be39",
+        "filename": "src/tracing/perfetto-logger.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2025-08-19T15:19:42Z",
+      "side": 1,
+      "message": "we\u0027ll likely need an entry in this switch which requires updating v8.proto in perfetto [1], otherwise we\u0027d crash with the perfetto logger enabled.\n\n[1]https://github.com/google/perfetto/blob/78f26c40f07e5efce4abb1803da160c4dbb0e861/protos/perfetto/trace/chrome/v8.proto#L206",
+      "range": {
+        "startLine": 298,
+        "startChar": 0,
+        "endLine": 298,
+        "endChar": 36
+      },
+      "revId": "3a69e6f0ecbb3cd218226c8baa82f58cec8828d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
