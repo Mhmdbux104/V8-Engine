@@ -22,6 +22,30 @@
       },
       "revId": "38c2000787df329ac80615e0a59e3fc7d29401a3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd4c82e2_892a9a95",
+        "filename": "src/regexp/regexp-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3316,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-08-19T11:56:40Z",
+      "side": 1,
+      "message": "Changed the min value itself as discussed offline.",
+      "parentUuid": "d5f494d5_5965e18d",
+      "range": {
+        "startLine": 3305,
+        "startChar": 2,
+        "endLine": 3316,
+        "endChar": 54
+      },
+      "revId": "38c2000787df329ac80615e0a59e3fc7d29401a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
