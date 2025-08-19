@@ -25,13 +25,16 @@ inline MemOperand GetInstanceDataOperand() {
 }
 
 }  // namespace liftoff
+
+static constexpr int kPrepareStackFrameInstrSize = 2 * kInstrSize;
+
 int LiftoffAssembler::PrepareStackFrame() {
   int offset = pc_offset();
   // When the frame size is bigger than 4KB, we need two instructions for
   // stack checking, so we reserve space for this case.
   addi(sp, sp, 0);
   nop();
-  nop();
+  CHECK_EQ(kPrepareStackFrameInstrSize, pc_offset() - offset);
   return offset;
 }
 
@@ -77,9 +80,7 @@ void LiftoffAssembler::CheckTierUp(int declared_func_index, int budget_used,
   LoadWord(budget_array, MemOperand(instance_data, kArrayOffset));
 
   int budget_arr_offset = kInt32Size * declared_func_index;
-  // Pick a random register from kLiftoffAssemblerGpCacheRegs.
-  // TODO(miladfarca): Use ScratchRegisterScope when available.
-  Register budget = kScratchReg;
+  Register budget = temps.Acquire();
   MemOperand budget_addr(budget_array, budget_arr_offset);
   Lw(budget, budget_addr);
   Sub32(budget, budget, Operand{budget_used});
@@ -157,6 +158,7 @@ void LiftoffAssembler::PatchPrepareStackFrame(
     // This is the standard case for small frames: just subtract from SP and be
     // done with it.
     patching_assembler.AddWord(sp, sp, Operand(-frame_size));
+    CHECK_EQ(kInstrSize, patching_assembler.pc_offset());
     return;
   }
 
@@ -177,6 +179,7 @@ void LiftoffAssembler::PatchPrepareStackFrame(
 
   int imm32 = pc_offset() - offset;
   patching_assembler.GenPCRelativeJump(kScratchReg, imm32);
+  CHECK_EQ(kPrepareStackFrameInstrSize, patching_assembler.pc_offset());
 
   // If the frame is bigger than the stack, we throw the stack overflow
   // exception unconditionally. Thereby we can avoid the integer overflow
@@ -212,16 +215,18 @@ void LiftoffAssembler::PatchPrepareStackFrame(
     if (v8_flags.debug_code) stop();
   }
 
+  // Since we're using a raw branch offset in the following code, we have to
+  // protect against getting the trampoline pool emitted after computing the
+  // offset, but before emitting the jump.
+  BlockTrampolinePoolScope block_trampoline_pool(this, 3 * kInstrSize);
   bind(&continuation);
 
-  // Now allocate the stack space. Note that this might do more than just
-  // decrementing the SP;
+  // Now allocate the stack space.
   AddWord(sp, sp, Operand(-frame_size));
 
-  // Jump back to the start of the function, from {pc_offset()} to
-  // right after the reserved space for the {__ AddWord(sp, sp, -framesize)}
-  // (which is a Branch now).
-  int func_start_offset = offset + 2 * kInstrSize;
+  // Jump back to the start of the function, from {pc_offset()} to right after
+  // the reserved space in the prologue, which is a branch now.
+  int func_start_offset = offset + kPrepareStackFrameInstrSize;
   imm32 = func_start_offset - pc_offset();
   GenPCRelativeJump(kScratchReg, imm32);
 }
