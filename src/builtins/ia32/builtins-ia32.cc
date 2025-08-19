@@ -2167,7 +2167,8 @@ void Builtins::Generate_FunctionPrototypeApply(MacroAssembler* masm) {
   __ bind(&no_arguments);
   {
     __ Move(eax, JSParameterCount(0));
-    __ TailCallBuiltin(Builtins::Call());
+    __ TailCallBuiltin(
+        Builtins::Call(ConvertReceiverMode::kAny, CallerKind::kApply));
   }
 }
 
@@ -2208,7 +2209,8 @@ void Builtins::Generate_FunctionPrototypeCall(MacroAssembler* masm) {
   __ dec(eax);  // One fewer argument (first argument is new receiver).
 
   // 5. Call the callable.
-  __ TailCallBuiltin(Builtins::Call());
+  __ TailCallBuiltin(
+      Builtins::Call(ConvertReceiverMode::kAny, CallerKind::kCall));
 }
 
 void Builtins::Generate_ReflectApply(MacroAssembler* masm) {
@@ -2767,7 +2769,8 @@ void Builtins::Generate_CallBoundFunctionImpl(MacroAssembler* masm) {
 }
 
 // static
-void Builtins::Generate_Call(MacroAssembler* masm, ConvertReceiverMode mode) {
+void Builtins::Generate_Call(MacroAssembler* masm, ConvertReceiverMode mode,
+                             CallerKind kind) {
   // ----------- S t a t e -------------
   //  -- eax : the number of arguments
   //  -- edi : the target to call (can be any Object).
@@ -2832,10 +2835,25 @@ void Builtins::Generate_Call(MacroAssembler* masm, ConvertReceiverMode mode) {
 
   // 3. Call to something that is not callable.
   __ bind(&non_callable);
+  if (kind == CallerKind::kUnknown) {
+    {
+      FrameScope scope(masm, StackFrame::INTERNAL);
+      __ Push(target);
+      __ CallRuntime(Runtime::kThrowCalledNonCallable);
+      __ Trap();  // Unreachable.
+    }
+  }
+
+  if (kind == CallerKind::kApply) {
+    __ LoadRoot(ecx, RootIndex::kFunction_prototype_apply_string);
+  } else if (kind == CallerKind::kCall) {
+    __ LoadRoot(ecx, RootIndex::kFunction_prototype_call_string);
+  }
+
   {
     FrameScope scope(masm, StackFrame::INTERNAL);
-    __ Push(target);
-    __ CallRuntime(Runtime::kThrowCalledNonCallable);
+    __ Push(target, ecx);
+    __ CallRuntime(Runtime::kThrowTargetNonFunction);
     __ Trap();  // Unreachable.
   }
 

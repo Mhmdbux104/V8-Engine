@@ -2179,7 +2179,8 @@ void Builtins::Generate_FunctionPrototypeApply(MacroAssembler* masm) {
   {
     __ li(a0, JSParameterCount(0));
     DCHECK(receiver == a1);
-    __ TailCallBuiltin(Builtins::Call());
+    __ TailCallBuiltin(
+        Builtins::Call(ConvertReceiverMode::kAny, CallerKind::kApply));
   }
 }
 
@@ -2202,7 +2203,8 @@ void Builtins::Generate_FunctionPrototypeCall(MacroAssembler* masm) {
   __ addi_d(a0, a0, -1);
 
   // 4. Call the callable.
-  __ TailCallBuiltin(Builtins::Call());
+  __ TailCallBuiltin(
+      Builtins::Call(ConvertReceiverMode::kAny, CallerKind::kCall));
 }
 
 void Builtins::Generate_ReflectApply(MacroAssembler* masm) {
@@ -2684,7 +2686,8 @@ void Builtins::Generate_CallBoundFunctionImpl(MacroAssembler* masm) {
 }
 
 // static
-void Builtins::Generate_Call(MacroAssembler* masm, ConvertReceiverMode mode) {
+void Builtins::Generate_Call(MacroAssembler* masm, ConvertReceiverMode mode,
+                             CallerKind kind) {
   // ----------- S t a t e -------------
   //  -- a0 : the number of arguments
   //  -- a1 : the target to call (can be any Object).
@@ -2740,10 +2743,24 @@ void Builtins::Generate_Call(MacroAssembler* masm, ConvertReceiverMode mode) {
 
   // 3. Call to something that is not callable.
   __ bind(&non_callable);
+  if (kind == CallerKind::kUnknown) {
+    {
+      FrameScope scope(masm, StackFrame::INTERNAL);
+      __ Push(target);
+      __ CallRuntime(Runtime::kThrowCalledNonCallable);
+    }
+  }
+
+  if (kind == CallerKind::kApply) {
+    __ LoadRoot(t1, RootIndex::kFunction_prototype_apply_string);
+  } else if (kind == CallerKind::kCall) {
+    __ LoadRoot(t1, RootIndex::kFunction_prototype_call_string);
+  }
+
   {
     FrameScope scope(masm, StackFrame::INTERNAL);
-    __ Push(target);
-    __ CallRuntime(Runtime::kThrowCalledNonCallable);
+    __ Push(target, t1);
+    __ CallRuntime(Runtime::kThrowTargetNonFunction);
   }
 
   // 4. The function is a "classConstructor", need to raise an exception.
