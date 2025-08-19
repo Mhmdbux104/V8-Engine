@@ -23,6 +23,10 @@ namespace internal {
 
 #if defined(V8_EXTERNAL_CODE_SPACE) || defined(V8_ENABLE_SANDBOX)
 bool CheckObjectComparisonAllowed(Address a, Address b) {
+  return CheckObjectComparisonAllowed(Isolate::Current(), a, b);
+}
+
+bool CheckObjectComparisonAllowed(Isolate* isolate, Address a, Address b) {
   // LINT.IfChange(CheckObjectComparisonAllowed)
   if (!HAS_STRONG_HEAP_OBJECT_TAG(a) || !HAS_STRONG_HEAP_OBJECT_TAG(b)) {
     return true;
@@ -34,14 +38,16 @@ bool CheckObjectComparisonAllowed(Address a, Address b) {
   // each other. The main legitimate case when such "mixed" comparison could
   // happen is comparing two AbstractCode objects. If that's the case one must
   // use AbstractCode's == operator instead of Object's one or SafeEquals().
-  CHECK_EQ(HeapLayout::InCodeSpace(obj_a), HeapLayout::InCodeSpace(obj_b));
+  CHECK_EQ(HeapLayout::SafeInCodeSpace(isolate, obj_a),
+           HeapLayout::SafeInCodeSpace(isolate, obj_b));
 #ifdef V8_ENABLE_SANDBOX
-  CHECK_EQ(HeapLayout::InTrustedSpace(obj_a),
-           HeapLayout::InTrustedSpace(obj_b));
+  CHECK_EQ(HeapLayout::SafeInTrustedSpace(isolate, obj_a),
+           HeapLayout::SafeInTrustedSpace(isolate, obj_b));
 #endif
   return true;
   // LINT.ThenChange(src/codegen/code-stub-assembler.cc:CheckObjectComparisonAllowed)
 }
+
 #endif  // defined(V8_EXTERNAL_CODE_SPACE) || defined(V8_ENABLE_SANDBOX)
 
 template <HeapObjectReferenceType kRefType, typename StorageType>
