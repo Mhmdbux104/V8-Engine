@@ -125,6 +125,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0cf7d4f1_deee8321",
+        "filename": "src/compiler/turboshaft/turbolev-graph-builder.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1313,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-08-19T10:45:46Z",
+      "side": 1,
+      "message": "This doesn\u0027t work in the current implementation, apparently `FeedbackSource` retrieved by `node-\u003elazy_deopt_info()-\u003efeedback_to_update()` is always invalid?",
+      "parentUuid": "d5b186e0_a67b5e5e",
+      "revId": "7e11e2d5047f6a6792f4b75f697a06f9e6b7efcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "01152234_541afa97",
         "filename": "src/compiler/turboshaft/turbolev-graph-builder.cc",
         "patchSetId": 7
@@ -207,6 +225,24 @@
       "side": 1,
       "message": "This is strictly needed for the wasm-gc features. If we don\u0027t keep this information around in the Turboshaft implementation, yet, this will be needed once the turboshaft reducer is able to inline things like `ref.cast` etc. (which currently it doesn\u0027t).\nWasm code uses module-relative indices for the runtime type information (e.g. to get the expected map pointer for a cast): https://source.chromium.org/chromium/chromium/src/+/main:v8/src/compiler/turboshaft/wasm-lowering-reducer.h;l\u003d113;drc\u003dddfa1b3d9201d319e893b4f5624eab43caae86b0\nOne of the reasons for this is code caching as canonical indices are not \"stable\" (we don\u0027t cache the canonical indices and we couldn\u0027t as we never delete them, so we\u0027d persist the memory \"leak\" then. 😊)\n\nSo if we inlined code from two modules, currently the code wouldn\u0027t know if a `ref.cast 3` refers to type index 3 in module A or module B.\nOne option to change this would be that every single instruction that uses module-relative indices would take the instance as an extra input. We have considered that in the past but as we don\u0027t support cross-module inlining, this would make the graph significantly larger with all the extra inputs for the niche case of wasm-into-js-inlining if we ever ended up with people wanting to inline stuff from multiple different modules (which we haven\u0027t seen any use case for so far, this might change with features like module-splitting.)",
       "parentUuid": "32c4d464_7e7e91c1",
+      "revId": "7e11e2d5047f6a6792f4b75f697a06f9e6b7efcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f4c05a0_48e1c9ff",
+        "filename": "src/compiler/turboshaft/turbolev-graph-builder.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1328,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-08-19T10:45:46Z",
+      "side": 1,
+      "message": "This seems orthogonal to the wrapper inlining, given that the turboshaft reducer does not inline wasmgc operations yet; could we postpone this to when will add this capability?",
+      "parentUuid": "8ba777a2_f2ca2c1c",
       "revId": "7e11e2d5047f6a6792f4b75f697a06f9e6b7efcc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -577,6 +613,24 @@
       "side": 1,
       "message": "Yeah, wasm functions don\u0027t have a JS `this`, so we don\u0027t need it. However, every `FrameStateInfo` expects a closure as the first input. This `undefined` will then be iterated over by the `Deoptimizer` and will be completely ignored when it sees `FrameStateType::kJSToWasmBuiltinContinuation`.",
       "parentUuid": "79591acb_c11c73af",
+      "revId": "7e11e2d5047f6a6792f4b75f697a06f9e6b7efcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4375aac2_910982db",
+        "filename": "src/compiler/turboshaft/wasm-in-js-inlining-reducer-inl.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 1397,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-08-19T10:45:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "52670b49_eeae8a25",
       "revId": "7e11e2d5047f6a6792f4b75f697a06f9e6b7efcc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7486bc05_883770b1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 13
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-08-19T10:45:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "61b53d69_b97e3940",
+      "revId": "f2ae3058033c412c6dffc9330e6c889acbe25d31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0f4c2ea6_9c5472f7",
@@ -31,6 +49,30 @@
       "writtenOn": "2025-08-18T18:20:58Z",
       "side": 1,
       "message": "This sounds somewhat outdated as it was split out of this CL.",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 70
+      },
+      "revId": "f2ae3058033c412c6dffc9330e6c889acbe25d31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61879b48_507a3a1e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 13
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-08-19T10:45:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0f4c2ea6_9c5472f7",
       "range": {
         "startLine": 27,
         "startChar": 0,
@@ -88,6 +130,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1480157_a87c83b8",
+        "filename": "src/compiler/turboshaft/turbolev-graph-builder.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1259,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-08-19T10:45:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b78071ba_25ccef25",
+      "range": {
+        "startLine": 1259,
+        "startChar": 25,
+        "endLine": 1259,
+        "endChar": 44
+      },
+      "revId": "f2ae3058033c412c6dffc9330e6c889acbe25d31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "01ea1033_6b43205f",
@@ -101,6 +167,30 @@
       "writtenOn": "2025-08-18T18:20:58Z",
       "side": 1,
       "message": "@dlehmann@chromium.org: Probably we\u0027d want a new (experimental) flag for the new stuff, so that we could finch Turbolev without this optimization depending on requirements?",
+      "range": {
+        "startLine": 1334,
+        "startChar": 17,
+        "endLine": 1334,
+        "endChar": 43
+      },
+      "revId": "f2ae3058033c412c6dffc9330e6c889acbe25d31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "187aa60e_cf604229",
+        "filename": "src/compiler/turboshaft/turbolev-graph-builder.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1334,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-08-19T10:45:46Z",
+      "side": 1,
+      "message": "Added `turbolev_inline_js_wasm_wrappers`.",
+      "parentUuid": "01ea1033_6b43205f",
       "range": {
         "startLine": 1334,
         "startChar": 17,
@@ -134,6 +224,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbd25dd2_c0c986fa",
+        "filename": "src/compiler/turboshaft/wasm-in-js-inlining-reducer-inl.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-08-19T10:45:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bebe18d3_a9bba46b",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 30
+      },
+      "revId": "f2ae3058033c412c6dffc9330e6c889acbe25d31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b7b52236_b2f60c8b",
@@ -157,6 +271,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "27d48e9d_96fa4c0a",
+        "filename": "src/compiler/turboshaft/wasm-in-js-inlining-reducer-inl.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-08-19T10:45:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b7b52236_b2f60c8b",
+      "range": {
+        "startLine": 77,
+        "startChar": 0,
+        "endLine": 80,
+        "endChar": 69
+      },
+      "revId": "f2ae3058033c412c6dffc9330e6c889acbe25d31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3b30f1fb_906272ae",
@@ -170,6 +308,30 @@
       "writtenOn": "2025-08-18T18:20:58Z",
       "side": 1,
       "message": "There isn\u0027t any branch before this. Either we are missing it or we shouldn\u0027t type the parameter as `OptionalV`.",
+      "range": {
+        "startLine": 1278,
+        "startChar": 2,
+        "endLine": 1278,
+        "endChar": 40
+      },
+      "revId": "f2ae3058033c412c6dffc9330e6c889acbe25d31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28a4035e_a0cb8c1f",
+        "filename": "src/compiler/turboshaft/wasm-in-js-inlining-reducer-inl.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 1278,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-08-19T10:45:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3b30f1fb_906272ae",
       "range": {
         "startLine": 1278,
         "startChar": 2,
@@ -243,6 +405,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bdc3ad46_5dbff5bc",
+        "filename": "src/compiler/turboshaft/wasm-in-js-inlining-reducer-inl.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 1388,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-08-19T10:45:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0954d355_a39b8b37",
+      "revId": "f2ae3058033c412c6dffc9330e6c889acbe25d31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0fdd509a_1d3f53de",
@@ -256,6 +436,24 @@
       "writtenOn": "2025-08-18T18:20:58Z",
       "side": 1,
       "message": "Nit: I think the convention is to basically always use `__ ` instead of `Asm().`.\n\n```suggestion\n  Zone* zone \u003d __ data()-\u003ecompilation_zone();\n```\n\nI don\u0027t know any good argument for this but as most of the code does it (inconsistently already), we should try to be as consistent as possible with this design choice.",
+      "revId": "f2ae3058033c412c6dffc9330e6c889acbe25d31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f61a4a6b_103e2e24",
+        "filename": "src/compiler/turboshaft/wasm-in-js-inlining-reducer-inl.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 1397,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-08-19T10:45:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0fdd509a_1d3f53de",
       "revId": "f2ae3058033c412c6dffc9330e6c889acbe25d31",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -277,6 +475,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9739a9ec_0cfa5de0",
+        "filename": "src/wasm/wrappers-inl.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-08-19T10:45:46Z",
+      "side": 1,
+      "message": "`js_closure` and `js_context` are valid when we call from `WasmInJSInliningReducer -\u003e TryInlineJSWasmCallWrapperAndBody` but not when we call from `WasmWrapperTSGraphBuilder\u003cAssembler\u003e::BuildJSToWasmWrapper` when we compile the JSToWasm wrapper.\n\nIn that case, we retrieve closure and context from the `__ Parameter`s (lines 286-290).",
+      "parentUuid": "44af1f58_aa3ed604",
+      "revId": "f2ae3058033c412c6dffc9330e6c889acbe25d31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "19703fa1_82db9947",
@@ -290,6 +506,30 @@
       "writtenOn": "2025-08-18T18:20:58Z",
       "side": 1,
       "message": "This would be the place where I hope we could do something like:\n```\nif constexpr(is_wasm_into_js_inlining) {\n  V\u003cObject\u003e result \u003d __ TryInlineWasmCall(/*...*/);\n  // ...\n}\n```\n(I forgot if this is good enough or if we need to use some indirection for the `TryInlineWasmCall` so that the `SFINAE` stuff would work.)",
+      "range": {
+        "startLine": 347,
+        "startChar": 4,
+        "endLine": 347,
+        "endChar": 6
+      },
+      "revId": "f2ae3058033c412c6dffc9330e6c889acbe25d31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f442adb_ee189591",
+        "filename": "src/wasm/wrappers-inl.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-08-19T10:45:46Z",
+      "side": 1,
+      "message": "We can still need to compile some JS-to-Wasm wrappers, for unsupported signatures for example, so it is possible that this function is called with an empty `execute_wasm_func` even when the `turbolev_inline_js_wasm_wrappers` is true. So maybe this cannot be simplified as you suggest?",
+      "parentUuid": "19703fa1_82db9947",
       "range": {
         "startLine": 347,
         "startChar": 4,
@@ -323,6 +563,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d3afa61_ebdccc76",
+        "filename": "src/wasm/wrappers-inl.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-08-19T10:45:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5fe81955_a345c255",
+      "range": {
+        "startLine": 350,
+        "startChar": 0,
+        "endLine": 351,
+        "endChar": 67
+      },
+      "revId": "f2ae3058033c412c6dffc9330e6c889acbe25d31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5098be10_884e1c15",
@@ -336,6 +600,30 @@
       "writtenOn": "2025-08-18T18:20:58Z",
       "side": 1,
       "message": "Same three issues as above.\nAlso, as it really looks the same, could this just be a helper function defined on this wrapper builder and be called in the two places?",
+      "range": {
+        "startLine": 399,
+        "startChar": 0,
+        "endLine": 400,
+        "endChar": 65
+      },
+      "revId": "f2ae3058033c412c6dffc9330e6c889acbe25d31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29ea5ce6_c1d2a01b",
+        "filename": "src/wasm/wrappers-inl.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 400,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-08-19T10:45:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5098be10_884e1c15",
       "range": {
         "startLine": 399,
         "startChar": 0,
