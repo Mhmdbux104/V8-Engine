@@ -109,10 +109,10 @@ bool AbstractCode::has_instruction_stream(PtrComprCageBase cage_base) {
   return GetCode()->has_instruction_stream();
 }
 
-Tagged<Code> AbstractCode::GetCode() { return Cast<Code>(*this); }
+Tagged<Code> AbstractCode::GetCode() { return CheckedCast<Code>(*this); }
 
 Tagged<BytecodeArray> AbstractCode::GetBytecodeArray() {
-  return Cast<BytecodeArray>(*this);
+  return CheckedCast<BytecodeArray>(*this);
 }
 
 }  // namespace internal

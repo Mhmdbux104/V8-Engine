@@ -419,7 +419,7 @@ class MergeDeserializedCodeTest : public DeserializeTest {
     // tagged/compressed pointers from e.g. a FixedArray. Instead, we need to
     // use their in-sandbox wrapper object for that purpose.
     if (i::IsBytecodeArray(data)) {
-      data = i::Cast<i::BytecodeArray>(data)->wrapper();
+      data = i::CheckedCast<i::BytecodeArray>(data)->wrapper();
     }
     return data;
   }

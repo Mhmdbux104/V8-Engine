@@ -64,7 +64,7 @@ std::vector<SourcePositionInfo> SourcePosition::InliningStack(
 std::vector<SourcePositionInfo> SourcePosition::InliningStack(
     Isolate* isolate, Tagged<Code> code) const {
   Handle<DeoptimizationData> deopt_data(
-      Cast<DeoptimizationData>(code->deoptimization_data()), isolate);
+      CheckedCast<DeoptimizationData>(code->deoptimization_data()), isolate);
   SourcePosition pos = *this;
   std::vector<SourcePositionInfo> stack;
   while (pos.isInlined()) {
@@ -85,7 +85,7 @@ SourcePositionInfo SourcePosition::FirstInfo(Isolate* isolate,
                                              Tagged<Code> code) const {
   DisallowGarbageCollection no_gc;
   Tagged<DeoptimizationData> deopt_data =
-      Cast<DeoptimizationData>(code->deoptimization_data());
+      CheckedCast<DeoptimizationData>(code->deoptimization_data());
   SourcePosition pos = *this;
   if (pos.isInlined()) {
     InliningPosition inl =
@@ -130,7 +130,7 @@ void SourcePosition::PrintJson(std::ostream& out) const {
 
 void SourcePosition::Print(std::ostream& out, Tagged<Code> code) const {
   Tagged<DeoptimizationData> deopt_data =
-      Cast<DeoptimizationData>(code->deoptimization_data());
+      CheckedCast<DeoptimizationData>(code->deoptimization_data());
   if (!isInlined()) {
     Tagged<SharedFunctionInfo> function(deopt_data->GetSharedFunctionInfo());
     Print(out, function);
