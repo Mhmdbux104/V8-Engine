@@ -51,6 +51,24 @@
       "parentUuid": "cea55944_98dbd4e2",
       "revId": "85e8af0f153e066b22bf80bab8a239184e1b7774",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61694283_5fb71c49",
+        "filename": "test/mjsunit/wasm/stack-switching.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-08-19T09:55:45Z",
+      "side": 1,
+      "message": "\u003e Coincidentally, these two test cases were also just added to the spec tests.\n\nI have to admit that I saw the github thread yesterday, otherwise I probably wouldn\u0027t have had the idea to suggest that, so not fully coincidental (I didn\u0027t take a look though, so I wasn\u0027t sure if this is a runtime error or already doesn\u0027t compile.) 😊",
+      "parentUuid": "2257036b_670f3d92",
+      "revId": "85e8af0f153e066b22bf80bab8a239184e1b7774",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
