@@ -3302,7 +3302,18 @@ Trace* ChoiceNode::EmitFixedLengthLoop(
   // If we have unwound to the bottom then backtrack.
   macro_assembler->CheckFixedLengthLoop(trace->backtrack());
   // Otherwise try the second priority at an earlier position.
-  macro_assembler->AdvanceCurrentPosition(-text_length);
+  int advance_by = -text_length;
+  using MA = RegExpMacroAssembler;
+  if (text_length == MA::kMinCPOffset) {
+    // Observe the special case when the negated text_length overflows our
+    // bitfield. Due to FixedLengthLoopLengthForAlternative, this can only
+    // happen for this specific value:
+    static_assert(-MA::kMinCPOffset > MA::kMaxCPOffset);
+    static_assert(MA::kMaxCPOffset == -MA::kMinCPOffset - 1);
+    macro_assembler->AdvanceCurrentPosition(MA::kMaxCPOffset);
+    advance_by = 1;
+  }
+  macro_assembler->AdvanceCurrentPosition(advance_by);
   macro_assembler->GoTo(&after_body_match_attempt);
   return new_trace;
 }
