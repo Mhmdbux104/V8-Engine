@@ -67,6 +67,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b76ada1a_daf2eefd",
+        "filename": "src/maglev/maglev-truncation.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-08-19T15:45:56Z",
+      "side": 1,
+      "message": "Please also add a comment to this particular line that it only works for input count \u003c\u003d 2.\nYeah I think `kAllInputsFloat64` is a better name than `kDefault`.",
+      "parentUuid": "de4e2b48_e083ab4c",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 73
+      },
+      "revId": "33d69d5cb5ceecee941da56429a872435893bd6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "37545f58_f6ffab57",
         "filename": "src/maglev/maglev-truncation.cc",
         "patchSetId": 4
@@ -196,6 +220,30 @@
       "side": 1,
       "message": "We don\u0027t need it. We only need to increment the current_node_index_ here.",
       "parentUuid": "446a942e_37dbfddd",
+      "range": {
+        "startLine": 159,
+        "startChar": 4,
+        "endLine": 159,
+        "endChar": 19
+      },
+      "revId": "33d69d5cb5ceecee941da56429a872435893bd6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33e96164_74ebc9a4",
+        "filename": "src/maglev/maglev-truncation.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-08-19T15:45:56Z",
+      "side": 1,
+      "message": "Even if it\u0027s not needed right now, I would prefer it to be consistent with all other `Process` methods.",
+      "parentUuid": "6f4f1b83_2e80c959",
       "range": {
         "startLine": 159,
         "startChar": 4,
