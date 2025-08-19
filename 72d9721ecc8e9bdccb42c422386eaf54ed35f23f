@@ -16,6 +16,23 @@
       "message": "This fixes the TimeTicks.NowResolution unit test on my Macbook 😊",
       "revId": "72d9721ecc8e9bdccb42c422386eaf54ed35f23f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e866d686_164b9160",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-08-19T08:34:09Z",
+      "side": 1,
+      "message": "lgtm, thanks...",
+      "revId": "72d9721ecc8e9bdccb42c422386eaf54ed35f23f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
