@@ -586,6 +586,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "806d831f_dc3aad6b",
+        "filename": "src/execution/frames.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2025-08-19T09:48:09Z",
+      "side": 1,
+      "message": "The wrapper is the first thing that we call on a new stack, so yes, it can only appear as the first frame of a stack (and reciprocally, the first frame of a stack is always a wrapper).\n\n\u003e Given that stack switching should not increase the nesting\n\nNote that from the application\u0027s point of view, it does. There is a parent-child relationship between the stack that resumes and the stack that is resumed, and the child stack can return (or throw an exception) to its parent as if it was a single stack (like with JSPI).\n\nAnyway, here is another suggestion then: `WASM_STACK_ENTRY`. I think it might even make more sense than `CONTINUATION` because the wrapper is only needed when we first enter the stack, not for subsequent resumes.",
+      "parentUuid": "17d013d5_1622f829",
+      "range": {
+        "startLine": 126,
+        "startChar": 13,
+        "endLine": 126,
+        "endChar": 38
+      },
+      "revId": "de82beb0c3df0b86acd5dab68ed1253c731d108b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e71eb5f7_98bbbe8b",
         "filename": "src/runtime/runtime-wasm.cc",
         "patchSetId": 6
@@ -828,6 +852,24 @@
       "side": 1,
       "message": "Culd we call it `stack_metadata` then? It\u0027s really confusing as I\u0027d assume that somewhere we also have a pointer to the actual stack memory for the side stack and this is not what `stack` refers to here.",
       "parentUuid": "4a28a2cf_b3631774",
+      "revId": "de82beb0c3df0b86acd5dab68ed1253c731d108b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b1114a0_5267a3b9",
+        "filename": "src/wasm/wrappers.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 636,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2025-08-19T09:48:09Z",
+      "side": 1,
+      "message": "I don\u0027t think it\u0027s very different from calling a WasmCode object \"code\", or a WasmMemory object \"memory\", etc. which is also just metadata. But I don\u0027t mind either way, done.",
+      "parentUuid": "c9ad5be0_f5348481",
       "revId": "de82beb0c3df0b86acd5dab68ed1253c731d108b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
