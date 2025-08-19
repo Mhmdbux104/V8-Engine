@@ -16,6 +16,115 @@
       "message": "Jakob, please take another look since Clemens is out.",
       "revId": "f47796a2455ae315ffef43bf629259ecc8f2a997",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e47c0fc3_f68f90a9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-08-19T12:38:51Z",
+      "side": 1,
+      "message": "LGTM with nits.",
+      "revId": "f47796a2455ae315ffef43bf629259ecc8f2a997",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08a3e17b_16ef57f9",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 936,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-08-19T12:38:51Z",
+      "side": 1,
+      "message": "nit: shorter:\n```\nif (iterator \u003d\u003d compilation_priorities.end()) return {};\nreturn iterator-\u003esecond;\n```",
+      "range": {
+        "startLine": 934,
+        "startChar": 4,
+        "endLine": 936,
+        "endChar": 54
+      },
+      "revId": "f47796a2455ae315ffef43bf629259ecc8f2a997",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b0bf7ee_40f1f5ed",
+        "filename": "test/mjsunit/wasm/compilation-hints/compilation-priority.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-08-19T12:38:51Z",
+      "side": 1,
+      "message": "This line is essentially a dupe of 28.\n\nI\u0027d merge both tests, in the interest of keeping the test suite as efficient as possible. Don\u0027t worry about running out of binary ops; you can even give all functions the same body. So a single module builder can easily define four functions `f1`, `f2`, ... to test priority combinations `(2, 1)`, `(1, 0)`, `(1, undefined)`, and `(0, undefined)`.",
+      "range": {
+        "startLine": 62,
+        "startChar": 2,
+        "endLine": 62,
+        "endChar": 58
+      },
+      "revId": "f47796a2455ae315ffef43bf629259ecc8f2a997",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6da4cb5e_3f6cd29e",
+        "filename": "test/mjsunit/wasm/wasm-module-builder.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 1869,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-08-19T12:38:51Z",
+      "side": 1,
+      "message": "nit: you can use the shorthand notation here, just drop the highlighted character range. Same in the next line.",
+      "range": {
+        "startLine": 1869,
+        "startChar": 26,
+        "endLine": 1869,
+        "endChar": 48
+      },
+      "revId": "f47796a2455ae315ffef43bf629259ecc8f2a997",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2950dd6_8f8c6490",
+        "filename": "test/mjsunit/wasm/wasm-module-builder.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 2315,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-08-19T12:38:51Z",
+      "side": 1,
+      "message": "FWIW, I find this a surprising encoding; but if that\u0027s what the spec draft wants then of course it\u0027s beyond the scope of this CL to argue with that.",
+      "range": {
+        "startLine": 2314,
+        "startChar": 10,
+        "endLine": 2315,
+        "endChar": 58
+      },
+      "revId": "f47796a2455ae315ffef43bf629259ecc8f2a997",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
