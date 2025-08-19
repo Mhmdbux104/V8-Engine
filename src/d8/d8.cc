@@ -3148,6 +3148,7 @@ void Shell::CreateWasmMemoryMapDescriptor(
 }
 #endif  // V8_TARGET_OS_LINUX
 
+// This method returns an empty handle in case of an error.
 Local<String> Shell::ReadFromStdin(Isolate* isolate) {
   static const int kBufferSize = 256;
   char buffer[kBufferSize];
@@ -3167,23 +3168,29 @@ Local<String> Shell::ReadFromStdin(Isolate* isolate) {
     if (length == 0) {
       return accumulator;
     } else if (buffer[length - 1] != '\n') {
-      accumulator = String::Concat(
+      Local<String> s = String::Concat(
           isolate, accumulator,
           String::NewFromUtf8(isolate, buffer, NewStringType::kNormal, length)
               .ToLocalChecked());
+      if (s.IsEmpty()) return Local<String>();
+      accumulator = s;
     } else if (length > 1 && buffer[length - 2] == '\\') {
       buffer[length - 2] = '\n';
-      accumulator =
+      Local<String> s =
           String::Concat(isolate, accumulator,
                          String::NewFromUtf8(isolate, buffer,
                                              NewStringType::kNormal, length - 1)
                              .ToLocalChecked());
+      if (s.IsEmpty()) return Local<String>();
+      accumulator = s;
     } else {
-      return String::Concat(
-          isolate, accumulator,
-          String::NewFromUtf8(isolate, buffer, NewStringType::kNormal,
-                              length - 1)
-              .ToLocalChecked());
+      Local<String> s =
+          String::Concat(isolate, accumulator,
+                         String::NewFromUtf8(isolate, buffer,
+                                             NewStringType::kNormal, length - 1)
+                             .ToLocalChecked());
+      if (s.IsEmpty()) return Local<String>();
+      return s;
     }
   }
 }
@@ -3321,8 +3328,16 @@ bool Shell::FunctionAndArgumentsToString(Local<Function> function,
   }
   *source = String::NewFromUtf8Literal(isolate, "(");
   *source = String::Concat(isolate, *source, function_string);
+  if (source->IsEmpty()) {
+    ThrowError(isolate, "String limit exceeded");
+    return false;
+  }
   Local<String> middle = String::NewFromUtf8Literal(isolate, ")(");
   *source = String::Concat(isolate, *source, middle);
+  if (source->IsEmpty()) {
+    ThrowError(isolate, "String limit exceeded");
+    return false;
+  }
   if (!arguments.IsEmpty() && !arguments->IsUndefined()) {
     if (!arguments->IsArray()) {
       ThrowError(isolate, "'arguments' must be an array");
@@ -3333,6 +3348,10 @@ bool Shell::FunctionAndArgumentsToString(Local<Function> function,
     for (uint32_t i = 0; i < array->Length(); ++i) {
       if (i > 0) {
         *source = String::Concat(isolate, *source, comma);
+        if (source->IsEmpty()) {
+          ThrowError(isolate, "String limit exceeded");
+          return false;
+        }
       }
       MaybeLocal<Value> maybe_argument = array->Get(context, i);
       Local<Value> argument;
@@ -3346,10 +3365,18 @@ bool Shell::FunctionAndArgumentsToString(Local<Function> function,
         return false;
       }
       *source = String::Concat(isolate, *source, argument_string);
+      if (source->IsEmpty()) {
+        ThrowError(isolate, "String limit exceeded");
+        return false;
+      }
     }
   }
   Local<String> suffix = String::NewFromUtf8Literal(isolate, ")");
   *source = String::Concat(isolate, *source, suffix);
+  if (source->IsEmpty()) {
+    ThrowError(isolate, "String limit exceeded");
+    return false;
+  }
   return true;
 }
 
