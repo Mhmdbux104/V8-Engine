@@ -16,6 +16,41 @@
       "message": "Since I missed AI week, here is your AI generated review:\n\nThis is an excellent patch. It\u0027s a clear, concise, and correct fix for what appears to be a significant correctness bug in the Maglev JIT compiler. The approach of removing the faulty optimization is the right call, and the added regression test is crucial.\n\nLGTM! 👍",
       "revId": "7e04256842279a1855921d30a8310ee5324bdeb8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79780b08_64ff6acc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-08-19T12:04:52Z",
+      "side": 1,
+      "message": "😄",
+      "parentUuid": "6f43ed50_7e4016f7",
+      "revId": "7e04256842279a1855921d30a8310ee5324bdeb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1a1fed0_0b0545ce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-08-19T12:04:52Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "7e04256842279a1855921d30a8310ee5324bdeb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
