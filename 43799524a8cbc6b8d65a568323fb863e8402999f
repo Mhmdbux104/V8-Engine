@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "3566af26_4e38aef0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-08-19T09:28:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b13d4a1b_4ef684f1",
+      "revId": "43799524a8cbc6b8d65a568323fb863e8402999f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "e055e32a_1b9c6788",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -71,6 +89,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "60bc6564_72e90472",
+        "filename": "src/regexp/regexp.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-08-19T09:28:13Z",
+      "side": 1,
+      "message": "What do you dislike about this spot? AssembleFromBytecode is the new alternative path for CompileIrregexp on tier-up.\nI also renamed both CompileIrregexp and AssembleFromBytecode now to CompileIrregexpFromSource and CompileIrregExpFromBytecode to clarify the different purposes.",
+      "parentUuid": "417bc94a_c43f75a2",
+      "revId": "43799524a8cbc6b8d65a568323fb863e8402999f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ac60fc4e_15b48494",
         "filename": "src/regexp/regexp.cc",
         "patchSetId": 1
@@ -82,6 +118,24 @@
       "writtenOn": "2025-08-08T09:04:48Z",
       "side": 1,
       "message": "This method is a bit of a weird spot for the chokepoint. I\u0027d expect it to be in CompileIrregexp, and there we would switch between the compilation source {text, bytecode}. Wdyt? Is that nicely doable with the current fallback architecture?",
+      "revId": "43799524a8cbc6b8d65a568323fb863e8402999f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1adf5578_1ad6a65c",
+        "filename": "src/regexp/regexp.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 562,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-08-19T09:28:13Z",
+      "side": 1,
+      "message": "The fallback is the main reason I didn\u0027t do it in CompileIrregexp. As mentioned above, I also renamed CompileIrregexp and AssembleFromBytecode now. I think it is now clearer why the are separated.",
+      "parentUuid": "ac60fc4e_15b48494",
       "revId": "43799524a8cbc6b8d65a568323fb863e8402999f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -105,6 +159,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6e263fdc_fe8e0edf",
+        "filename": "src/regexp/regexp.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 563,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-08-19T09:28:13Z",
+      "side": 1,
+      "message": "It is a) for the !has_bytecode case (long subjects) and b) for --regexp-tier-up-ticks\u003d0 (where we always want to create jit code immediately without bytecode).",
+      "parentUuid": "807e2a66_ce89c249",
+      "revId": "43799524a8cbc6b8d65a568323fb863e8402999f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c0386311_b88e72ab",
         "filename": "src/regexp/regexp.cc",
         "patchSetId": 1
@@ -116,6 +188,24 @@
       "writtenOn": "2025-08-08T09:04:48Z",
       "side": 1,
       "message": "Either CreateNativeMacroAssembler or pull in the bytecode case too.",
+      "revId": "43799524a8cbc6b8d65a568323fb863e8402999f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "832905e1_51ea1e74",
+        "filename": "src/regexp/regexp.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 755,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-08-19T09:28:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c0386311_b88e72ab",
       "revId": "43799524a8cbc6b8d65a568323fb863e8402999f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -137,6 +227,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d39279a4_2e8a6a1c",
+        "filename": "src/regexp/regexp.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 810,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-08-19T09:28:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "749e3474_bf9097f4",
+      "revId": "43799524a8cbc6b8d65a568323fb863e8402999f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "45814786_a1968f89",
@@ -154,6 +262,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc1ae389_5723221a",
+        "filename": "src/regexp/regexp.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 811,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-08-19T09:28:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "45814786_a1968f89",
+      "revId": "43799524a8cbc6b8d65a568323fb863e8402999f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a6f3f15b_b3daeb4f",
@@ -167,6 +293,24 @@
       "writtenOn": "2025-08-08T09:04:48Z",
       "side": 1,
       "message": "nit: move below to the only use.",
+      "revId": "43799524a8cbc6b8d65a568323fb863e8402999f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9fe52cb0_34371fd0",
+        "filename": "src/regexp/regexp.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 817,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-08-19T09:28:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a6f3f15b_b3daeb4f",
       "revId": "43799524a8cbc6b8d65a568323fb863e8402999f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
