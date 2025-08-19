@@ -22,6 +22,30 @@
       },
       "revId": "c98d7b09e63a9fef470b85ddd5b2a17aa44f6bd9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47e1a00e_7fcc58a9",
+        "filename": "src/codegen/external-reference.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1057,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-08-19T13:41:38Z",
+      "side": 0,
+      "message": "The goal is definitely not to loosen something. A checked cast would always mean that it must be checked (be it sandbox or not...) and it should be seen as dangerous as removing a SBXCHECK.\n\nBut I guess I know what you mean and I thought about calling it a SbxCast. I kinda refrained because it\u0027s long winded and also kind non-symmetric because it would not make sense to have a SbxTryCast.\n\nBut if you prefer I can rename to SbxCast...",
+      "parentUuid": "8445dada_d1b738f1",
+      "range": {
+        "startLine": 1057,
+        "startChar": 2,
+        "endLine": 1057,
+        "endChar": 10
+      },
+      "revId": "c98d7b09e63a9fef470b85ddd5b2a17aa44f6bd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
