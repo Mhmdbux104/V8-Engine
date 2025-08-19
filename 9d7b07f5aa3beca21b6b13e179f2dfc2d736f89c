@@ -16,6 +16,23 @@
       "message": "Jakob, PTAL.",
       "revId": "9d7b07f5aa3beca21b6b13e179f2dfc2d736f89c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eeb1c465_951102ff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-08-19T18:21:15Z",
+      "side": 1,
+      "message": "OK, LGTM.\n\nThat said, I think we might want to look into some sort of replacement. For example, as long as we treat the contents of the compilation hints section essentially as boolean flags for eager compilation, it could make sense to internally still sort the functions by size and make sure the biggest compilation jobs are started first.\n\n+Clemens FYI.",
+      "revId": "9d7b07f5aa3beca21b6b13e179f2dfc2d736f89c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
