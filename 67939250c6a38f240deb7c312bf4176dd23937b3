@@ -16,6 +16,24 @@
       "message": "LGTM",
       "revId": "67939250c6a38f240deb7c312bf4176dd23937b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22d1397e_05bbdf22",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2025-08-19T16:46:06Z",
+      "side": 1,
+      "message": "nit: there is the same pattern l.2770, we should be consistent and change it there too.",
+      "parentUuid": "b9788c4f_32bafcab",
+      "revId": "67939250c6a38f240deb7c312bf4176dd23937b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
