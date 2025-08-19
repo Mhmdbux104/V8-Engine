@@ -161,6 +161,42 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1923a30c_232a49da",
+        "filename": "src/compiler/turboshaft/turbolev-graph-builder.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1313,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-08-19T18:15:48Z",
+      "side": 1,
+      "message": "There is a difference between Turbofan (with the old IR in the frontend phases) and Turbolev. Let\u0027s take this simple test as example:\n```\n(function testEagerDeopt() {\n  print(arguments.callee.name);\n\n  var builder \u003d new WasmModuleBuilder();\n\n  builder.addFunction(\"square\", kSig_d_d)\n    .addBody([\n      kExprLocalGet, 0,\n      kExprLocalGet, 0,\n      kExprF64Mul])\n    .exportAs(\"square\");\n\n  let instance \u003d builder.instantiate({});\n\n  function callSquare(n) {\n    return instance.exports.square(n);\n  }\n\n  %PrepareFunctionForOptimization(callSquare);\n  callSquare(1.1);\n  callSquare(2.2);\n\n  %OptimizeFunctionOnNextCall(callSquare);\n  callSquare(3.3);\n\n  let rObj \u003d callSquare({x:4});\n  assertEquals(NaN, rObj);\n\n  %OptimizeFunctionOnNextCall(callSquare);\n  callSquare(4.4);\n})();\n```\n\nRunning with the old IR:\n`d8 --test test\\mjsunit\\mjsunit.js wrapper-inlining-eager-deopt.js --random-seed\u003d-129961949 --no-always-sparkplug --no-maglev --no-wasm-inlining --allow-natives-syntax --trace-deopt --turbo-inline-js-wasm-calls`\nproduces this trace:\n```\n[bailout (kind: deopt-eager, reason: not a Number or Oddball): begin. deoptimizing 0x035d001b9681 \u003cJSFunction callSquare (sfi \u003d 0000035D00068385)\u003e, 0x02c100108219 \u003cCode TURBOFAN_JS\u003e, opt id 0, node id 66, bytecode offset 10, deopt exit 3, FP to SP delta 40, caller SP 0x005ffcbfe0f8, pc 0x7ffa6cc8767b]\n```\n\nInstead, with Turbolev and the wrapper inlining flag:\n```\nd8 --test test\\mjsunit\\mjsunit.js C:\\dev\\v8\\test\\mjsunit\\wasm\\wrapper-inlining-eager-deopt.js --random-seed\u003d-129961949  --turbolev --no-always-sparkplug --no-maglev --no-wasm-inlining --turbolev-inline-js-wasm-wrappers --allow-natives-syntax --no-trace-turbo --trace-deopt\n```\nThere is no deopt. I suspect that this happens for the same reason that here causes `node-\u003elazy_deopt_info()-\u003efeedback_to_update()` to always return an invalid `FeedbackSource`. Turbolev does not emit a DeoptimizationEntry for the case where the parameter is `not a Number or Oddball`.\n\n\nI wonder if it is really necessary to deoptimize: I see that the JS-\u003eWasm type conversion is done by calling `Builtin::WasmTaggedNonSmiToInt32` (for i32), `Builtin::WasmTaggedToFloat32/64` (for f32/f64) and `Builtin::BigIntToI64` (for i64) which should correctly convert an `Object` to `0` or `NaN` (at least, this is what seems to happen, so that the result is the same in Turbolev and in Turbofan`, with inlining.",
+      "parentUuid": "45a13221_531b7e1a",
+      "revId": "7e11e2d5047f6a6792f4b75f697a06f9e6b7efcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20807d6f_1344b621",
+        "filename": "src/compiler/turboshaft/turbolev-graph-builder.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1313,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-08-19T18:15:48Z",
+      "side": 1,
+      "message": "I tried with test\\mjsunit\\wasm\\wrapper-inlining-lazy-deopt.js, we always get an empty `FeedbackSource` and therefore `SpeculationMode` is always `kDisallowSpeculation`.",
+      "parentUuid": "45a13221_531b7e1a",
+      "revId": "7e11e2d5047f6a6792f4b75f697a06f9e6b7efcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "01152234_541afa97",
         "filename": "src/compiler/turboshaft/turbolev-graph-builder.cc",
         "patchSetId": 7
