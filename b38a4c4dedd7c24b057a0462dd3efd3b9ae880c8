@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2eb7f9d_cbb0fb0f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-08-19T17:28:04Z",
+      "side": 1,
+      "message": "Ack, naming is hard.",
+      "parentUuid": "af6287fc_13390ab2",
+      "range": {
+        "startLine": 18,
+        "startChar": 13,
+        "endLine": 18,
+        "endChar": 24
+      },
+      "revId": "b38a4c4dedd7c24b057a0462dd3efd3b9ae880c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f489c929_e3045e8c",

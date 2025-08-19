@@ -16,6 +16,29 @@
       "message": "lgtm",
       "revId": "f09f76f6174417d0e3d160e868034ead9016fb93",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "758fdf1d_b2574a4d",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 3347,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-08-19T17:28:04Z",
+      "side": 1,
+      "message": "This doesn\u0027t make sense. If it\u0027s in a DCHECK, it can\u0027t be relevant for the sandbox; that\u0027d be a bug.\n\nI didn\u0027t mean that `CheckedCast` should be wholesale renamed to `SbxCast`. Similar to how `CHECK` and `SBXCHECK` each have their place. I\u0027d even be fine with it if `SbxCast` was just an alias/rename of `CheckedCast`; the point is the documentation that\u0027s implied in the name.\n\nSo, to spell it out:\nWhen the old code did `SBXCHECK(IsFoo(obj))`, that should become `SbxCast\u003cFoo\u003e(obj)`. When the old code did `CHECK(IsFoo(obj))`, that should become `CheckedCast\u003cFoo\u003e(obj)`.",
+      "range": {
+        "startLine": 3347,
+        "startChar": 2,
+        "endLine": 3347,
+        "endChar": 17
+      },
+      "revId": "f09f76f6174417d0e3d160e868034ead9016fb93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
