@@ -658,6 +658,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "18d7fd34_c0baf684",
+        "filename": "src/execution/frames.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-08-19T11:49:21Z",
+      "side": 1,
+      "message": "Thanks, yeah, I think it\u0027d be nice to rename `BuildWasmContinuationWrapper` as well. I\u0027m not too worried that there might still be some leftovers afterwards, typically code navigation can resolve these questions and then we can rename any inconsistencies we stumble upon later on.",
+      "parentUuid": "27eb6a84_3c557dcd",
+      "range": {
+        "startLine": 126,
+        "startChar": 13,
+        "endLine": 126,
+        "endChar": 38
+      },
+      "revId": "de82beb0c3df0b86acd5dab68ed1253c731d108b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e71eb5f7_98bbbe8b",
         "filename": "src/runtime/runtime-wasm.cc",
         "patchSetId": 6
