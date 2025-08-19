@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "de4e2b48_e083ab4c",
+        "filename": "src/maglev/maglev-truncation.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-08-19T15:22:06Z",
+      "side": 1,
+      "message": "kDefault \u003d kAllInputsFloat64. Should I change the name?\nYes, it only works for single and binary inputs (it is also used for single inputs, like the truncate ones).\n\nI\u0027ve added a DCHECK.",
+      "parentUuid": "536bd189_e40ffc63",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 73
+      },
+      "revId": "33d69d5cb5ceecee941da56429a872435893bd6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "37545f58_f6ffab57",
@@ -54,6 +78,30 @@
       "writtenOn": "2025-08-19T15:04:06Z",
       "side": 1,
       "message": "Missing Pre-/PostProcessNode.",
+      "range": {
+        "startLine": 105,
+        "startChar": 35,
+        "endLine": 105,
+        "endChar": 42
+      },
+      "revId": "33d69d5cb5ceecee941da56429a872435893bd6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "275cdf5a_8020c8f5",
+        "filename": "src/maglev/maglev-truncation.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-08-19T15:22:06Z",
+      "side": 1,
+      "message": "Indeed! Thanks!",
+      "parentUuid": "37545f58_f6ffab57",
       "range": {
         "startLine": 105,
         "startChar": 35,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d2721d6_de1cfbfd",
+        "filename": "src/maglev/maglev-truncation.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-08-19T15:22:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f01fc789_d05a906f",
+      "range": {
+        "startLine": 114,
+        "startChar": 35,
+        "endLine": 114,
+        "endChar": 42
+      },
+      "revId": "33d69d5cb5ceecee941da56429a872435893bd6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "446a942e_37dbfddd",
@@ -100,6 +172,30 @@
       "writtenOn": "2025-08-19T15:04:06Z",
       "side": 1,
       "message": "`PreProcessNode` is missing.",
+      "range": {
+        "startLine": 159,
+        "startChar": 4,
+        "endLine": 159,
+        "endChar": 19
+      },
+      "revId": "33d69d5cb5ceecee941da56429a872435893bd6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f4f1b83_2e80c959",
+        "filename": "src/maglev/maglev-truncation.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-08-19T15:22:06Z",
+      "side": 1,
+      "message": "We don\u0027t need it. We only need to increment the current_node_index_ here.",
+      "parentUuid": "446a942e_37dbfddd",
       "range": {
         "startLine": 159,
         "startChar": 4,
