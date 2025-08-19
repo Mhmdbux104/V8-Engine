@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "595cf70d_dcc7b4af",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-08-19T13:25:48Z",
+      "side": 1,
+      "message": "Food for thought:\n- C++ has `dynamic_cast`\n- Chrome has `DynamicTo` [1]\n\nShould we rename this to `DynamicCast()`?\n\n[1]: https://source.chromium.org/chromium/chromium/src/+/main:third_party/blink/renderer/platform/wtf/casting.h;l\u003d27?q\u003dwtf%2Fcasting.h\u0026ss\u003dchromium",
+      "range": {
+        "startLine": 13,
+        "startChar": 18,
+        "endLine": 13,
+        "endChar": 25
+      },
+      "revId": "7944c1c1cecc9f558e34605e3591f064bebd7723",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c730df8_e092b481",
+        "filename": "src/objects/casting.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-08-19T13:25:48Z",
+      "side": 1,
+      "message": "Outdated comment.",
+      "range": {
+        "startLine": 154,
+        "startChar": 4,
+        "endLine": 154,
+        "endChar": 8
+      },
+      "revId": "7944c1c1cecc9f558e34605e3591f064bebd7723",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
