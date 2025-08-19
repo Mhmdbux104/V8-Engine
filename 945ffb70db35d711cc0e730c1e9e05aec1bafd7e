@@ -33,6 +33,24 @@
       "message": "This whole section is a bit iffy. The MemoryAllocationPermissionsTest.DoTest test also fails when running a simulator on macOS - and the C++ exception is taken care of more broadly, but only when `official_build` is set. I\u0027ll leave it for now, but it smells a bit 😊",
       "revId": "945ffb70db35d711cc0e730c1e9e05aec1bafd7e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a51e1d09_586756aa",
+        "filename": "test/unittests/unittests.status",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-08-19T11:31:20Z",
+      "side": 1,
+      "message": "Ack. Not sure where this came from. Nothing in Chrome ever compiled with exceptions...",
+      "parentUuid": "31b68ad3_30e4807a",
+      "revId": "945ffb70db35d711cc0e730c1e9e05aec1bafd7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
