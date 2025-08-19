@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d94acd9_d2f20182",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-08-19T08:13:27Z",
+      "side": 1,
+      "message": "Here is a test case for lazy deopts in wasm wrappers: test/mjsunit/wasm/wrapper-inlining-lazy-deopt.js\nDoes that run with turbolev and does it properly trigger the new inlining and deopt correctly?\n\nWe should probably add a new test case with the new wrapper inlining as a message test (or new filecheck test 😎) which enables tracing and ensures that the new inlining happens and traces something (I assume we don\u0027t have any tracing right now, we should add some.)\nYou could combine this with triggering a lazy deopt and use `--trace-deopt` or `--trace-deopt-verbose` and you should see (and could assert in your test case) that the continuation is on the \"deoptimization frame state info dump thingy\" with the corresponding result value.",
+      "revId": "37b35906e75f0660644845ad1c37c492da66215b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
