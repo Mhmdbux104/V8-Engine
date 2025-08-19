@@ -365,6 +365,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2060404e_3550dcdd",
+        "filename": "src/compiler/turboshaft/wasm-in-js-inlining-reducer-inl.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 1279,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-08-19T11:54:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0aee53a2_228ece35",
+      "range": {
+        "startLine": 1279,
+        "startChar": 2,
+        "endLine": 1279,
+        "endChar": 11
+      },
+      "revId": "f2ae3058033c412c6dffc9330e6c889acbe25d31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "51cf1fb2_8405dc32",
@@ -530,6 +554,30 @@
       "side": 1,
       "message": "We can still need to compile some JS-to-Wasm wrappers, for unsupported signatures for example, so it is possible that this function is called with an empty `execute_wasm_func` even when the `turbolev_inline_js_wasm_wrappers` is true. So maybe this cannot be simplified as you suggest?",
       "parentUuid": "19703fa1_82db9947",
+      "range": {
+        "startLine": 347,
+        "startChar": 4,
+        "endLine": 347,
+        "endChar": 6
+      },
+      "revId": "f2ae3058033c412c6dffc9330e6c889acbe25d31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d784b489_239f3ad9",
+        "filename": "src/wasm/wrappers-inl.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-08-19T11:54:54Z",
+      "side": 1,
+      "message": "This is the comment this refers to: https://chromium-review.googlesource.com/c/v8/v8/+/6818818/comment/51cf1fb2_8405dc32/\nHave you tried that? Do you think, it can\u0027t work? I\u0027m not sure I can fully follow why this can\u0027t work vs. the callback, I think, this only changes how information is shared between the wrapper builder and the wrapper inlining reducer?",
+      "parentUuid": "3f442adb_ee189591",
       "range": {
         "startLine": 347,
         "startChar": 4,

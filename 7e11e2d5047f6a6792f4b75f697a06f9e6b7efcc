@@ -143,6 +143,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "45a13221_531b7e1a",
+        "filename": "src/compiler/turboshaft/turbolev-graph-builder.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1313,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-08-19T11:54:54Z",
+      "side": 1,
+      "message": "What does that mean? Do we have a deopt loop in that case?",
+      "parentUuid": "0cf7d4f1_deee8321",
+      "revId": "7e11e2d5047f6a6792f4b75f697a06f9e6b7efcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "01152234_541afa97",
         "filename": "src/compiler/turboshaft/turbolev-graph-builder.cc",
         "patchSetId": 7
@@ -243,6 +261,24 @@
       "side": 1,
       "message": "This seems orthogonal to the wrapper inlining, given that the turboshaft reducer does not inline wasmgc operations yet; could we postpone this to when will add this capability?",
       "parentUuid": "8ba777a2_f2ca2c1c",
+      "revId": "7e11e2d5047f6a6792f4b75f697a06f9e6b7efcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10d62538_3f3cce68",
+        "filename": "src/compiler/turboshaft/turbolev-graph-builder.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1328,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-08-19T11:54:54Z",
+      "side": 1,
+      "message": "I guess, I should\u0027ve been clearer here: This is strictly needed for the proper body inlining (as the initial question was \"do we still have the limitation\" to which the answer is yes). We shouldn\u0027t touch this in this CL but Daniel should look into this when extending the current turboshaft implementation to inline wasm-gc instructions as the old implementation does.",
+      "parentUuid": "4f4c05a0_48e1c9ff",
       "revId": "7e11e2d5047f6a6792f4b75f697a06f9e6b7efcc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
