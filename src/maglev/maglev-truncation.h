@@ -11,6 +11,7 @@
 #include "src/maglev/maglev-graph-processor.h"
 #include "src/maglev/maglev-graph.h"
 #include "src/maglev/maglev-ir.h"
+#include "src/maglev/maglev-reducer.h"
 
 namespace v8 {
 namespace internal {
@@ -145,24 +146,25 @@ class PropagateTruncationProcessor {
 //  2. All of its inputs have already been converted/truncated to int32.
 class TruncationProcessor {
  public:
-  explicit TruncationProcessor(Graph* graph) : graph_(graph) {}
+  explicit TruncationProcessor(Graph* graph) : reducer_(this, graph) {}
 
   void PreProcessGraph(Graph* graph) {}
-  void PostProcessBasicBlock(BasicBlock* block) {}
-  BlockProcessResult PreProcessBasicBlock(BasicBlock* block) {
-    return BlockProcessResult::kContinue;
-  }
+  void PostProcessBasicBlock(BasicBlock* block);
+  BlockProcessResult PreProcessBasicBlock(BasicBlock* block);
   void PostPhiProcessing() {}
   void PostProcessGraph(Graph* graph) {}
 
   template <typename NodeT>
   ProcessResult Process(NodeT* node, const ProcessingState& state) {
+    PostProcessNode(node);
     return ProcessResult::kContinue;
   }
 
 #define PROCESS_BINOP(Op)                                                  \
   ProcessResult Process(Float64##Op* node, const ProcessingState& state) { \
+    PreProcessNode(node);                                                  \
     ProcessFloat64BinaryOp<Int32##Op>(node);                               \
+    PostProcessNode(node);                                                 \
     return ProcessResult::kContinue;                                       \
   }
   PROCESS_BINOP(Add)
@@ -177,22 +179,54 @@ class TruncationProcessor {
                         const ProcessingState& state);
 
  private:
-  Graph* graph_;
+  MaglevReducer<TruncationProcessor> reducer_;
+  int current_node_index_ = 0;
 
-  bool AllInputsAreValid(ValueNode* node);
+  enum InputsType {
+    kAllInputsInt32,
+    kSomeInputsInt32,
+    kDefault,
+  };
+
+  void PreProcessNode(Node*);
+  void PostProcessNode(Node*);
+
+  // Phis are treated differently since they are not stored directly in the
+  // basic block.
+  void PreProcessNode(Phi*);
+  void PostProcessNode(Phi*);
+
+  // Control nodes are singletons in the basic block.
+  void PreProcessNode(ControlNode*);
+  void PostProcessNode(ControlNode*);
+
+  InputsType CheckBinaryInputs(ValueNode* node);
   ValueNode* GetUnwrappedInput(ValueNode* node, int index);
   void UnwrapInputs(ValueNode* node);
+  void ConvertInputsToFloat64(ValueNode* node);
 
   template <typename NodeT>
   void ProcessFloat64BinaryOp(ValueNode* node) {
-    if (!node->can_truncate_to_int32() || !AllInputsAreValid(node)) return;
-    UnwrapInputs(node);
-    node->OverwriteWith<NodeT>();
+    if (!node->can_truncate_to_int32()) return;
+    switch (CheckBinaryInputs(node)) {
+      case kAllInputsInt32:
+        // Truncate node.
+        UnwrapInputs(node);
+        node->OverwriteWith<NodeT>();
+        break;
+      case kSomeInputsInt32:
+        // Convert nodes back to float64 and don't truncate.
+        ConvertInputsToFloat64(node);
+        break;
+      case kDefault:
+        // Don't truncate.
+        break;
+    }
   }
 
   ValueNode* GetTruncatedInt32Constant(double constant);
 
-  bool is_tracing_enabled() { return graph_->is_tracing_enabled(); }
+  bool is_tracing_enabled();
 };
 
 }  // namespace maglev
