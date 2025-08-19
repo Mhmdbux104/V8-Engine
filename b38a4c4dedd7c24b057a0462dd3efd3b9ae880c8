@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f489c929_e3045e8c",
+        "filename": "src/builtins/constants-table-builder.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-08-19T13:36:42Z",
+      "side": 1,
+      "message": "`if (Tagged\u003cCode\u003e code; TryCast(value, \u0026code) \u0026\u0026 code-\u003ekind() \u003d\u003d CodeKind:BUILTIN)` would also work?\n\nIt\u0027s C++, so everyone should be used to short-circuiting conditions.",
+      "range": {
+        "startLine": 135,
+        "startChar": 8,
+        "endLine": 135,
+        "endChar": 14
+      },
+      "revId": "b38a4c4dedd7c24b057a0462dd3efd3b9ae880c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
