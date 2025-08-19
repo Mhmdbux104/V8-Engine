@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5f494d5_5965e18d",
+        "filename": "src/regexp/regexp-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3316,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-08-19T11:44:27Z",
+      "side": 1,
+      "message": "What about handling this in `FixedLengthLoopLengthForAlternative` instead?\n\nI.e. change \n```\nif (length \u003c RegExpMacroAssembler::kMinCPOffset ||\n      length \u003e RegExpMacroAssembler::kMaxCPOffset) {\n```\nto\n```\nif (length \u003c\u003d RegExpMacroAssembler::kMinCPOffset ||\n      length \u003e RegExpMacroAssembler::kMaxCPOffset) {\n```",
+      "range": {
+        "startLine": 3305,
+        "startChar": 2,
+        "endLine": 3316,
+        "endChar": 54
+      },
+      "revId": "38c2000787df329ac80615e0a59e3fc7d29401a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
