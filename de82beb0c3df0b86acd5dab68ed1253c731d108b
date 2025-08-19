@@ -634,6 +634,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "27eb6a84_3c557dcd",
+        "filename": "src/execution/frames.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2025-08-19T10:55:41Z",
+      "side": 1,
+      "message": "Done, and also the CodeKind enum for consistency. What I\u0027m a bit worried about now is that there are still places where we refer to the code itself as \"continuation wrapper\", so it\u0027s less obvious that this is related to the \"stack entry\" now. Let me know if you think we should also rename those (e.g. BuildWasmContinuationWrapper, etc.).",
+      "parentUuid": "5b15ee31_0f7d1f0c",
+      "range": {
+        "startLine": 126,
+        "startChar": 13,
+        "endLine": 126,
+        "endChar": 38
+      },
+      "revId": "de82beb0c3df0b86acd5dab68ed1253c731d108b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e71eb5f7_98bbbe8b",
         "filename": "src/runtime/runtime-wasm.cc",
         "patchSetId": 6
