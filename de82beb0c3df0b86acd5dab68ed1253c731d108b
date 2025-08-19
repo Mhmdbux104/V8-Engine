@@ -704,6 +704,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "980a998c_51cd5ef1",
+        "filename": "src/execution/frames.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-08-19T12:37:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "70d122d8_47f35267",
+      "range": {
+        "startLine": 126,
+        "startChar": 13,
+        "endLine": 126,
+        "endChar": 38
+      },
+      "revId": "de82beb0c3df0b86acd5dab68ed1253c731d108b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e71eb5f7_98bbbe8b",
