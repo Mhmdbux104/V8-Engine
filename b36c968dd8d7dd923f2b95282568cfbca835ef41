@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5283a1f6_67844bbd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-08-19T13:41:13Z",
+      "side": 1,
+      "message": "ptal",
+      "revId": "b36c968dd8d7dd923f2b95282568cfbca835ef41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d74e1510_1c20c778",
+        "filename": "src/heap/heap-layout.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-08-19T13:41:13Z",
+      "side": 1,
+      "message": "I am reaching out to others on the state of `Untrusted\u003c\u003e` as I think this would be a good use case.",
+      "range": {
+        "startLine": 44,
+        "startChar": 24,
+        "endLine": 44,
+        "endChar": 39
+      },
+      "revId": "b36c968dd8d7dd923f2b95282568cfbca835ef41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
