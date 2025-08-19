@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3155bb2c_32760703",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 936,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2025-08-19T15:02:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "08a3e17b_16ef57f9",
+      "range": {
+        "startLine": 934,
+        "startChar": 4,
+        "endLine": 936,
+        "endChar": 54
+      },
+      "revId": "f47796a2455ae315ffef43bf629259ecc8f2a997",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4b0bf7ee_40f1f5ed",
@@ -81,6 +105,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a0ca8f8_acc33dd1",
+        "filename": "test/mjsunit/wasm/compilation-hints/compilation-priority.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2025-08-19T15:02:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4b0bf7ee_40f1f5ed",
+      "range": {
+        "startLine": 62,
+        "startChar": 2,
+        "endLine": 62,
+        "endChar": 58
+      },
+      "revId": "f47796a2455ae315ffef43bf629259ecc8f2a997",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6da4cb5e_3f6cd29e",
@@ -94,6 +142,30 @@
       "writtenOn": "2025-08-19T12:38:51Z",
       "side": 1,
       "message": "nit: you can use the shorthand notation here, just drop the highlighted character range. Same in the next line.",
+      "range": {
+        "startLine": 1869,
+        "startChar": 26,
+        "endLine": 1869,
+        "endChar": 48
+      },
+      "revId": "f47796a2455ae315ffef43bf629259ecc8f2a997",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "340be699_d9cd95e9",
+        "filename": "test/mjsunit/wasm/wasm-module-builder.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 1869,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2025-08-19T15:02:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6da4cb5e_3f6cd29e",
       "range": {
         "startLine": 1869,
         "startChar": 26,
