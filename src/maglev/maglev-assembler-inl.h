@@ -1129,7 +1129,7 @@ inline void SaveRegisterStateForCall::DefineSafepointWithLazyDeopt(
 
 inline void MaglevAssembler::AssertElidedWriteBarrier(
     Register object, Register value, RegisterSnapshot snapshot) {
-#if defined(V8_ENABLE_DEBUG_CODE) && !V8_DISABLE_WRITE_BARRIERS_BOOL
+#if V8_VERIFY_WRITE_BARRIERS
   if (!v8_flags.slow_debug_code) return;
 
   ZoneLabelRef ok(this);
@@ -1154,7 +1154,7 @@ inline void MaglevAssembler::AssertElidedWriteBarrier(
 
   JumpIfNotSmi(value, deferred_write_barrier_check);
   bind(*ok);
-#endif  // V8_ENABLE_DEBUG_CODE && !V8_DISABLE_WRITE_BARRIERS
+#endif  // V8_VERIFY_WRITE_BARRIERS
 }
 
 }  // namespace maglev
