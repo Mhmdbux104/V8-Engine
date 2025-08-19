@@ -1061,6 +1061,22 @@ void EmitSignExtendWord(InstructionSelector* selector, OpIndex node) {
     selector->Emit(kArchNop, g.DefineSameAsFirst(node), g.Use(value));
     return;
   }
+  if ((input_op.Is<Opmask::kWord64Add>() ||
+       input_op.Is<Opmask::kWord64Sub>())) {
+    if (selector->CanCover(node, value)) {
+      const WordBinopOp& binop = input_op.Cast<WordBinopOp>();
+      OpIndex left = binop.left();
+      OpIndex right = binop.right();
+      if (input_op.Is<Opmask::kWord64Add>()) {
+        selector->Emit(kRiscvAdd32, g.DefineSameAsFirst(node),
+                       g.UseRegister(left), g.UseRegister(right));
+      } else {
+        selector->Emit(kRiscvSub32, g.DefineSameAsFirst(node),
+                       g.UseRegister(left), g.UseRegister(right));
+      }
+      return;
+    }
+  }
   selector->Emit(kRiscvSignExtendWord, g.DefineAsRegister(node),
                  g.UseRegister(value));
 }
@@ -1171,6 +1187,21 @@ void InstructionSelector::VisitTruncateInt64ToInt32(OpIndex node) {
           return;
         }
       }
+    }
+    if ((Get(value).Is<Opmask::kWord64Add>() ||
+         Get(value).Is<Opmask::kWord64Sub>())) {
+      const WordBinopOp& binop = Get(value).Cast<WordBinopOp>();
+      OpIndex left = binop.left();
+      OpIndex right = binop.right();
+      InstructionCode opcode;
+      if (Get(value).Is<Opmask::kWord64Add>()) {
+        opcode = kRiscvAdd32;
+      } else {
+        opcode = kRiscvSub32;
+      }
+      Emit(opcode, g.DefineAsRegister(node), g.UseRegister(left),
+           g.UseOperand(right, opcode));
+      return;
     }
   }
   // Semantics of this machine IR is not clear. For example, x86 zero-extend
