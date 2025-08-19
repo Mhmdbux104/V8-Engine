@@ -37,6 +37,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "bc07d72b_caec71a5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-08-19T17:18:39Z",
+      "side": 1,
+      "message": "Thanks for the review! Questions answered, hopefully to your satisfaction; landing.",
+      "revId": "8e354c3a41133134d5830d1846d9c54e6064d1ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "b99f7c2c_2594e561",
         "filename": "src/runtime/runtime-wasm.cc",
         "patchSetId": 1
@@ -151,6 +168,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a223ff5a_4cf51170",
+        "filename": "src/wasm/string-builder-multiline.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-08-19T17:18:39Z",
+      "side": 1,
+      "message": "There were two related manifestations of the problem. The primary one is that we dynamically decide how many characters we need for the offsets column. When the last entry needed fewer digits than others, we\u0027d allocate less space, and the earlier larger entries would get their leading digits cut off. (There was no crash or OOB access though, the code was sufficiently robust to handle that safely at least.)\nThe other manifestation I saw is that some lines have 0 as their offset (because we don\u0027t have any more useful value for them), and those would only overwrite the last digit, still printing the remaining digits as the previous line did. You could probably construct a similar scenario right at the threshold between, say, 999 and 1000.\n\nThe whole thing is caused by `--single-wat` mode having this feature where it first prints the requested function (with offsets somewhere in the Code section), and then afterwards any types that occurred in the function, which have offsets somewhere in the Type section, which is very early in the module.",
+      "parentUuid": "a16ac571_b6543eed",
+      "range": {
+        "startLine": 133,
+        "startChar": 41,
+        "endLine": 133,
+        "endChar": 65
+      },
+      "revId": "8e354c3a41133134d5830d1846d9c54e6064d1ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d86da716_3bca98ab",
@@ -164,6 +205,24 @@
       "writtenOn": "2025-08-19T16:33:51Z",
       "side": 1,
       "message": "If the the first offset is _not_ larger then the last offset (i.e., this condition in 136 is not true), but some offset in the middle is larger then the last, won\u0027t `width` be too small and we thus still write only a partial offset in line 164? Can that never happen, or why is this \"approximate detection\" fine?",
+      "revId": "8e354c3a41133134d5830d1846d9c54e6064d1ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0351639e_af221a46",
+        "filename": "src/wasm/string-builder-multiline.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-08-19T17:18:39Z",
+      "side": 1,
+      "message": "For arbitrary callers creating arbitrary situations, that could happen, yes. Approximate detection is fine because I think we currently don\u0027t have any such callers, and even if I\u0027m wrong (or become wrong in the future) about that, it\u0027s low stakes because this feature isn\u0027t used in Chrome. So we don\u0027t need to over-engineer or over-think it, we can fix issues if and when they arise.",
+      "parentUuid": "d86da716_3bca98ab",
       "revId": "8e354c3a41133134d5830d1846d9c54e6064d1ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
