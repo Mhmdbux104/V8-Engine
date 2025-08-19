@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17e573c4_05839bdf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-08-19T15:02:04Z",
+      "side": 1,
+      "message": "Thanks, LGTM",
+      "revId": "f91f7ffbb06cf18b0721daa4da20b6c5afc0c115",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a76f8a5_03604eff",
+        "filename": "src/heap/memory-chunk-metadata.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-08-19T15:02:04Z",
+      "side": 1,
+      "message": "Unrelated to this CL: Should we use int32_t as underlying type for the flags instead of size_t? We don\u0027t have more than 32-bit flags and on 32-bit it would be weird once we get there.",
+      "revId": "f91f7ffbb06cf18b0721daa4da20b6c5afc0c115",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
