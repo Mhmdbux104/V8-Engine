@@ -59,6 +59,9 @@ class Arguments {
   template <class S = Object>
   V8_INLINE Handle<S> at(int index) const;
 
+  template <class S = Object>
+  V8_INLINE Handle<S> CheckedAt(int index) const;
+
   V8_INLINE FullObjectSlot slot_from_address_at(int index, int offset) const;
 
   V8_INLINE int smi_value_at(int index) const;

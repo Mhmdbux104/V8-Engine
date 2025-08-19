@@ -247,7 +247,8 @@ void Snapshot::ClearReconstructableDataForSerialization(
             i::Tagged<i::RegExpData> data = regexp->data(isolate);
             if (data->HasCompiledCode()) {
               DCHECK(Is<IrRegExpData>(regexp->data(isolate)));
-              Cast<IrRegExpData>(data)->DiscardCompiledCodeForSerialization();
+              SbxCast<IrRegExpData>(data)
+                  ->DiscardCompiledCodeForSerialization();
             }
           }
         }

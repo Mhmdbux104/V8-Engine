@@ -25,6 +25,13 @@ Arguments<T>::ChangeValueScope::ChangeValueScope(Isolate* isolate,
 }
 
 template <ArgumentsType T>
+template <class S>
+Handle<S> Arguments<T>::CheckedAt(int index) const {
+  Handle<Object> obj = Handle<Object>(address_of_arg_at(index));
+  return SbxCast<S>(obj);
+}
+
+template <ArgumentsType T>
 int Arguments<T>::smi_value_at(int index) const {
   Tagged<Object> obj = (*this)[index];
   int value = Smi::ToInt(obj);
