@@ -72,6 +72,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "22c034a3_c8c2d480",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-08-19T14:57:49Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "6795484d_d7ba96de",
+      "range": {
+        "startLine": 13,
+        "startChar": 18,
+        "endLine": 13,
+        "endChar": 25
+      },
+      "revId": "7944c1c1cecc9f558e34605e3591f064bebd7723",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2c730df8_e092b481",
@@ -85,6 +109,30 @@
       "writtenOn": "2025-08-19T13:25:48Z",
       "side": 1,
       "message": "Outdated comment.",
+      "range": {
+        "startLine": 154,
+        "startChar": 4,
+        "endLine": 154,
+        "endChar": 8
+      },
+      "revId": "7944c1c1cecc9f558e34605e3591f064bebd7723",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6253b7ad_1f74ef96",
+        "filename": "src/objects/casting.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-08-19T14:57:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2c730df8_e092b481",
       "range": {
         "startLine": 154,
         "startChar": 4,

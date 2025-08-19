@@ -22,6 +22,30 @@
       },
       "revId": "b38a4c4dedd7c24b057a0462dd3efd3b9ae880c8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1bb1bf47_87683e52",
+        "filename": "src/builtins/constants-table-builder.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-08-19T14:57:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f489c929_e3045e8c",
+      "range": {
+        "startLine": 135,
+        "startChar": 8,
+        "endLine": 135,
+        "endChar": 14
+      },
+      "revId": "b38a4c4dedd7c24b057a0462dd3efd3b9ae880c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
