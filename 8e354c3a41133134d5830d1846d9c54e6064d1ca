@@ -20,6 +20,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "9722263f_87f0701e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-08-19T16:33:51Z",
+      "side": 1,
+      "message": "LGTM with a clarification question regarding the disassembler bonus fix.",
+      "revId": "8e354c3a41133134d5830d1846d9c54e6064d1ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "b99f7c2c_2594e561",
         "filename": "src/runtime/runtime-wasm.cc",
         "patchSetId": 1
@@ -106,6 +123,47 @@
         "endLine": 133,
         "endChar": 65
       },
+      "revId": "8e354c3a41133134d5830d1846d9c54e6064d1ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a16ac571_b6543eed",
+        "filename": "src/wasm/string-builder-multiline.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-08-19T16:33:51Z",
+      "side": 1,
+      "message": "Just to double check my understanding: The error was that with non-ascending offsets, the `buffer` would still contain non-space characters from prior offsets, i.e., we would partially write a previous and the current offset to `out`, right?",
+      "parentUuid": "f0a24a8f_7320e58d",
+      "range": {
+        "startLine": 133,
+        "startChar": 41,
+        "endLine": 133,
+        "endChar": 65
+      },
+      "revId": "8e354c3a41133134d5830d1846d9c54e6064d1ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d86da716_3bca98ab",
+        "filename": "src/wasm/string-builder-multiline.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-08-19T16:33:51Z",
+      "side": 1,
+      "message": "If the the first offset is _not_ larger then the last offset (i.e., this condition in 136 is not true), but some offset in the middle is larger then the last, won\u0027t `width` be too small and we thus still write only a partial offset in line 164? Can that never happen, or why is this \"approximate detection\" fine?",
       "revId": "8e354c3a41133134d5830d1846d9c54e6064d1ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
