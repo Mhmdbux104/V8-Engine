@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "af6287fc_13390ab2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-08-19T15:42:25Z",
+      "side": 1,
+      "message": "`UncheckedCast` exists and is something else. It\u0027s when you are guaranteed to not even get a DCHECK, which is sometimes needed in GC or serializer code, when the object is not fully initialized.",
+      "parentUuid": "2feb7f4a_ffe20e96",
+      "range": {
+        "startLine": 18,
+        "startChar": 13,
+        "endLine": 18,
+        "endChar": 24
+      },
+      "revId": "b38a4c4dedd7c24b057a0462dd3efd3b9ae880c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f489c929_e3045e8c",
         "filename": "src/builtins/constants-table-builder.cc",
         "patchSetId": 9
@@ -94,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9579ca88_850dc1cc",
+        "filename": "src/diagnostics/perf-jit.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-08-19T15:42:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1f8dc8be_79f0990b",
+      "range": {
+        "startLine": 243,
+        "startChar": 2,
+        "endLine": 243,
+        "endChar": 14
+      },
+      "revId": "b38a4c4dedd7c24b057a0462dd3efd3b9ae880c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dfd46b5a_83424e08",
@@ -107,6 +155,30 @@
       "writtenOn": "2025-08-19T15:07:46Z",
       "side": 1,
       "message": "nit: `{ ... }`",
+      "range": {
+        "startLine": 1928,
+        "startChar": 6,
+        "endLine": 1928,
+        "endChar": 41
+      },
+      "revId": "b38a4c4dedd7c24b057a0462dd3efd3b9ae880c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3273e262_2ad4201f",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1928,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-08-19T15:42:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dfd46b5a_83424e08",
       "range": {
         "startLine": 1928,
         "startChar": 6,
@@ -140,6 +212,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "71dd7227_043b2172",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 644,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-08-19T15:42:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "69af0d87_853b7dc9",
+      "range": {
+        "startLine": 644,
+        "startChar": 6,
+        "endLine": 644,
+        "endChar": 17
+      },
+      "revId": "b38a4c4dedd7c24b057a0462dd3efd3b9ae880c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "db4db576_f992a9cf",
@@ -153,6 +249,30 @@
       "writtenOn": "2025-08-19T15:07:46Z",
       "side": 1,
       "message": "Unnecessary? Same in line 46.",
+      "range": {
+        "startLine": 40,
+        "startChar": 13,
+        "endLine": 40,
+        "endChar": 37
+      },
+      "revId": "b38a4c4dedd7c24b057a0462dd3efd3b9ae880c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82745653_a7dbd2f6",
+        "filename": "test/cctest/compiler/test-concurrent-shared-function-info.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-08-19T15:42:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "db4db576_f992a9cf",
       "range": {
         "startLine": 40,
         "startChar": 13,

@@ -98,6 +98,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c298b712_fa25c93e",
+        "filename": "src/codegen/external-reference.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1057,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-08-19T15:42:25Z",
+      "side": 0,
+      "message": "Ok, I actually more and more like SbxCast. It also allows us to add a static assert that the `to` is trusted in `SbxCast`. That should help us by failing if you try to assert the type of untrusted objects for sandbox security...",
+      "parentUuid": "d0bcbdf4_d7eb0d97",
+      "range": {
+        "startLine": 1057,
+        "startChar": 2,
+        "endLine": 1057,
+        "endChar": 10
+      },
+      "revId": "c98d7b09e63a9fef470b85ddd5b2a17aa44f6bd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7e8588c0_039c9b85",
         "filename": "src/compiler/basic-block-instrumentor.cc",
         "patchSetId": 9
@@ -109,6 +133,30 @@
       "writtenOn": "2025-08-19T15:07:46Z",
       "side": 0,
       "message": "Any reason to give up the `IndirectHandle`/`DirectHandle` distinction here?",
+      "range": {
+        "startLine": 176,
+        "startChar": 8,
+        "endLine": 176,
+        "endChar": 22
+      },
+      "revId": "c98d7b09e63a9fef470b85ddd5b2a17aa44f6bd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65e95066_6f31f8d3",
+        "filename": "src/compiler/basic-block-instrumentor.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-08-19T15:42:25Z",
+      "side": 0,
+      "message": "nope",
+      "parentUuid": "7e8588c0_039c9b85",
       "range": {
         "startLine": 176,
         "startChar": 8,
