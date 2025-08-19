@@ -16,6 +16,98 @@
       "message": "PTAL!",
       "revId": "33d69d5cb5ceecee941da56429a872435893bd6a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "536bd189_e40ffc63",
+        "filename": "src/maglev/maglev-truncation.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-08-19T15:04:06Z",
+      "side": 1,
+      "message": "This is a bit confusing, as the following transition is possible:\nkAllInputsInt32 -\u003e kSomeInputsInt32 -\u003e kDefault.\nI wouldn\u0027t expect a transition from `kSomeInputsInt32` to `kDefault` when looking at `ProcessFloat64BinaryOp`. I assume it just works now because we are only dealing with binary ops, so right now we actually never transition to `kDefault`?",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 73
+      },
+      "revId": "33d69d5cb5ceecee941da56429a872435893bd6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37545f58_f6ffab57",
+        "filename": "src/maglev/maglev-truncation.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-08-19T15:04:06Z",
+      "side": 1,
+      "message": "Missing Pre-/PostProcessNode.",
+      "range": {
+        "startLine": 105,
+        "startChar": 35,
+        "endLine": 105,
+        "endChar": 42
+      },
+      "revId": "33d69d5cb5ceecee941da56429a872435893bd6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f01fc789_d05a906f",
+        "filename": "src/maglev/maglev-truncation.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-08-19T15:04:06Z",
+      "side": 1,
+      "message": "Missing Pre-/PostProcessNode.",
+      "range": {
+        "startLine": 114,
+        "startChar": 35,
+        "endLine": 114,
+        "endChar": 42
+      },
+      "revId": "33d69d5cb5ceecee941da56429a872435893bd6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "446a942e_37dbfddd",
+        "filename": "src/maglev/maglev-truncation.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-08-19T15:04:06Z",
+      "side": 1,
+      "message": "`PreProcessNode` is missing.",
+      "range": {
+        "startLine": 159,
+        "startChar": 4,
+        "endLine": 159,
+        "endChar": 19
+      },
+      "revId": "33d69d5cb5ceecee941da56429a872435893bd6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
