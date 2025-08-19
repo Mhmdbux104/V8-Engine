@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9de01ae0_665b05f8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-08-19T13:29:24Z",
+      "side": 1,
+      "message": "Happy to do this in a follow-up. However, since this is an existing api, renaming would increase the size of this already big CL even more.",
+      "parentUuid": "595cf70d_dcc7b4af",
+      "range": {
+        "startLine": 13,
+        "startChar": 18,
+        "endLine": 13,
+        "endChar": 25
+      },
+      "revId": "7944c1c1cecc9f558e34605e3591f064bebd7723",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2c730df8_e092b481",
         "filename": "src/objects/casting.h",
         "patchSetId": 8
