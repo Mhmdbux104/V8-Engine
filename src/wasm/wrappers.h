@@ -30,6 +30,7 @@ class WasmWrapperTSGraphBuilder : public WasmGraphBuilderBase<Assembler> {
   using Operator = compiler::Operator;
   using Float32 = compiler::turboshaft::Float32;
   using Float64 = compiler::turboshaft::Float64;
+  using FrameState = compiler::turboshaft::FrameState;
   template <typename... Ts>
   using Label = v8::internal::compiler::turboshaft::Label<Ts...>;
   using LoadOp = compiler::turboshaft::LoadOp;
@@ -38,6 +39,8 @@ class WasmWrapperTSGraphBuilder : public WasmGraphBuilderBase<Assembler> {
   using OpEffects = compiler::turboshaft::OpEffects;
   using OpIndex = compiler::turboshaft::OpIndex;
   using OptionalOpIndex = compiler::turboshaft::OptionalOpIndex;
+  template <typename T>
+  using OptionalV = compiler::turboshaft::OptionalV<T>;
   using RegisterRepresentation = compiler::turboshaft::RegisterRepresentation;
   template <typename T>
   using ScopedVar = compiler::turboshaft::ScopedVar<T, Assembler>;
@@ -140,10 +143,19 @@ class WasmWrapperTSGraphBuilder : public WasmGraphBuilderBase<Assembler> {
                                 V<Word32> callee,
                                 V<HeapObject> implicit_first_arg,
                                 const base::Vector<OpIndex> args,
-                                base::Vector<OpIndex> returns);
+                                base::Vector<OpIndex> returns,
+                                OptionalV<FrameState> frame_state);
 
   OpIndex BuildCallAndReturn(V<Context> js_context, V<HeapObject> function_data,
-                             base::Vector<OpIndex> args, bool do_conversion);
+                             base::Vector<OpIndex> args, bool do_conversion,
+                             OptionalV<FrameState> frame_state);
+
+  V<Any> BuildJSToWasmWrapperImpl(
+      bool receiver_is_first_param, V<JSFunction> js_closure,
+      V<Context> js_context, base::Vector<const OpIndex> arguments,
+      OptionalV<FrameState> frame_state,
+      std::optional<std::function<OptionalV<Any>(base::Vector<const OpIndex>)>>
+          execute_wasm_func);
 
   void BuildJSToWasmWrapper(bool receiver_is_first_param);
 
@@ -654,6 +666,11 @@ class WasmWrapperTSGraphBuilder : public WasmGraphBuilderBase<Assembler> {
   }
 
  private:
+  V<Object> InlineWasmFunctionInsideWrapper(
+      std::optional<std::function<OptionalV<Any>(base::Vector<const OpIndex>)>>
+          execute_wasm_func,
+      V<Context> js_context, base::Vector<const OpIndex> inlined_args);
+
   const CanonicalSig* const sig_;
 };
 
