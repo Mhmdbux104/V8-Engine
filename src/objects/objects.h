@@ -710,6 +710,8 @@ V8_INLINE bool IsAnyHole(Tagged<Object> obj);
   V8_INLINE bool Is##Type(Tagged<Object> obj, Isolate* isolate);      \
   V8_INLINE bool Is##Type(Tagged<Object> obj, LocalIsolate* isolate); \
   V8_INLINE bool Is##Type(Tagged<Object> obj, ReadOnlyRoots roots);   \
+  V8_INLINE bool Is##Type(Tagged<Object> obj, ReadOnlyRoots roots,    \
+                          Isolate* isolate);                          \
   V8_INLINE bool Is##Type(Tagged<Object> obj);
 ODDBALL_LIST(IS_TYPE_FUNCTION_DECL)
 HOLE_LIST(IS_TYPE_FUNCTION_DECL)

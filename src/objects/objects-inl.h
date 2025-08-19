@@ -134,7 +134,7 @@ bool IsAnyHole(Tagged<Object> obj) { return IsHole(obj); }
 
 #define IS_TYPE_FUNCTION_DEF(Type, ...)                          \
   bool Is##Type(Tagged<Object> obj, Isolate* isolate) {          \
-    return Is##Type(obj, ReadOnlyRoots(isolate));                \
+    return Is##Type(obj, ReadOnlyRoots(isolate), isolate);       \
   }                                                              \
   bool Is##Type(Tagged<Object> obj, LocalIsolate* isolate) {     \
     return Is##Type(obj, ReadOnlyRoots(isolate));                \
@@ -166,11 +166,20 @@ IS_TYPE_FUNCTION_DEF(UndefinedContextCell)
     SLOW_DCHECK(CheckObjectComparisonAllowed(obj.ptr(), roots.Value().ptr())); \
     return V8HeapCompressionScheme::CompressObject(obj.ptr()) ==               \
            StaticReadOnlyRoot::k##CamelName;                                   \
+  }                                                                            \
+  bool Is##Type(Tagged<Object> obj, ReadOnlyRoots roots, Isolate* isolate) {   \
+    SLOW_DCHECK(CheckObjectComparisonAllowed(isolate, obj.ptr(),               \
+                                             roots.Value().ptr()));            \
+    return V8HeapCompressionScheme::CompressObject(obj.ptr()) ==               \
+           StaticReadOnlyRoot::k##CamelName;                                   \
   }
 #else
-#define IS_TYPE_FUNCTION_DEF(Type, Value, _)               \
-  bool Is##Type(Tagged<Object> obj, ReadOnlyRoots roots) { \
-    return obj == roots.Value();                           \
+#define IS_TYPE_FUNCTION_DEF(Type, Value, _)                                 \
+  bool Is##Type(Tagged<Object> obj, ReadOnlyRoots roots) {                   \
+    return obj == roots.Value();                                             \
+  }                                                                          \
+  bool Is##Type(Tagged<Object> obj, ReadOnlyRoots roots, Isolate* isolate) { \
+    return obj == roots.Value();                                             \
   }
 #endif
 ODDBALL_LIST(IS_TYPE_FUNCTION_DEF)

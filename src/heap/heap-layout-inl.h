@@ -82,8 +82,26 @@ bool HeapLayout::InCodeSpace(Tagged<HeapObject> object) {
 }
 
 // static
-bool HeapLayout::InTrustedSpace(Tagged<HeapObject> object) {
-  return MemoryChunk::FromHeapObject(object)->InTrustedSpace();
+bool HeapLayout::SafeInCodeSpace(Tagged<HeapObject> object) {
+  return MemoryChunk::FromHeapObject(object)->Metadata()->is_executable();
+}
+
+// static
+bool HeapLayout::SafeInCodeSpace(Isolate* isolate, Tagged<HeapObject> object) {
+  return MemoryChunk::FromHeapObject(object)
+      ->Metadata(isolate)
+      ->is_executable();
+}
+
+// static
+bool HeapLayout::SafeInTrustedSpace(Tagged<HeapObject> object) {
+  return MemoryChunk::FromHeapObject(object)->Metadata()->is_trusted();
+}
+
+// static
+bool HeapLayout::SafeInTrustedSpace(Isolate* isolate,
+                                    Tagged<HeapObject> object) {
+  return MemoryChunk::FromHeapObject(object)->Metadata(isolate)->is_trusted();
 }
 
 bool HeapLayout::InBlackAllocatedPage(Tagged<HeapObject> object) {

@@ -20,6 +20,8 @@ namespace internal {
 // objects in the code- or trusted space with "regular" objects by looking only
 // at compressed values is not correct. Full pointers must be compared instead.
 bool V8_EXPORT_PRIVATE CheckObjectComparisonAllowed(Address a, Address b);
+bool V8_EXPORT_PRIVATE CheckObjectComparisonAllowed(Isolate*, Address a,
+                                                    Address b);
 #endif
 
 // An TaggedImpl is a base class for Object (which is either a Smi or a strong
