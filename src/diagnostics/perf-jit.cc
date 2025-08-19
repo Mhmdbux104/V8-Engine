@@ -241,7 +241,7 @@ void PerfJitLogger::LogRecordedBuffer(
 
   // We only support non-interpreted functions.
   if (!IsCode(abstract_code, isolate_)) return;
-  Tagged<Code> code = Cast<Code>(abstract_code);
+  Tagged<Code> code = CheckedCast<Code>(abstract_code);
 
   // Debug info has to be emitted first.
   DirectHandle<SharedFunctionInfo> sfi;

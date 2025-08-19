@@ -43,11 +43,10 @@ Tagged<HeapObject> CallSiteInfo::code_object(IsolateForSandbox isolate) const {
   // the kUnknownIndirectPointerTag. Since we can then no longer rely on the
   // type-checking mechanism of trusted pointers we need to perform manual type
   // checks afterwards.
-  Tagged<HeapObject> code_object =
-      ReadTrustedPointerField<kUnknownIndirectPointerTag>(kCodeObjectOffset,
-                                                          isolate);
-  CHECK(IsCode(code_object) || IsBytecodeArray(code_object));
-  return code_object;
+  Tagged<Object> object =
+      ReadMaybeEmptyTrustedPointerField<kUnknownIndirectPointerTag>(
+          kCodeObjectOffset, isolate, kAcquireLoad);
+  return CheckedCast<Union<Code, BytecodeArray>>(object);
 }
 
 void CallSiteInfo::set_code_object(Tagged<HeapObject> code,
@@ -55,7 +54,7 @@ void CallSiteInfo::set_code_object(Tagged<HeapObject> code,
   DCHECK(IsCode(code) || IsBytecodeArray(code) || IsUndefined(code));
   if (IsCode(code) || IsBytecodeArray(code)) {
     WriteTrustedPointerField<kUnknownIndirectPointerTag>(
-        kCodeObjectOffset, Cast<ExposedTrustedObject>(code));
+        kCodeObjectOffset, CheckedCast<ExposedTrustedObject>(code));
     CONDITIONAL_TRUSTED_POINTER_WRITE_BARRIER(
         *this, kCodeObjectOffset, kUnknownIndirectPointerTag, code, mode);
   } else {
