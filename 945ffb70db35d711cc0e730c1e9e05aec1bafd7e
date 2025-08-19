@@ -51,6 +51,24 @@
       "parentUuid": "31b68ad3_30e4807a",
       "revId": "945ffb70db35d711cc0e730c1e9e05aec1bafd7e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b81c7b9f_a63fef68",
+        "filename": "test/unittests/unittests.status",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-08-19T11:32:15Z",
+      "side": 1,
+      "message": "The tests pass in debug and optdebug mode for me? Go figure.",
+      "parentUuid": "a51e1d09_586756aa",
+      "revId": "945ffb70db35d711cc0e730c1e9e05aec1bafd7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
