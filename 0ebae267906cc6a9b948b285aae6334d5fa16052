@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15165a35_1805da2c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-08-19T13:10:04Z",
+      "side": 1,
+      "message": "ptal @mlippautz@chromium.org for overall\n\n@jkummerow@chromium.org ptal at `TrustedCast\u003cWasm...` patterns (which used to be Cast\u003c...\u003e). The behavior is unchanged for these under this refactoring. But, maybe you spot some wasm casts which could and should be `CheckedCasts` instead.",
+      "revId": "0ebae267906cc6a9b948b285aae6334d5fa16052",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
