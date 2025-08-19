@@ -122,6 +122,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c18e83b2_88ee484c",
+        "filename": "src/codegen/external-reference.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1057,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-08-19T15:53:30Z",
+      "side": 0,
+      "message": "\u003e ...  \"this check is load-bearing for the sandbox\u0027s security\"...\n\nExactly, I think we loose this bit with CheckedCast.",
+      "parentUuid": "c298b712_fa25c93e",
+      "range": {
+        "startLine": 1057,
+        "startChar": 2,
+        "endLine": 1057,
+        "endChar": 10
+      },
+      "revId": "c98d7b09e63a9fef470b85ddd5b2a17aa44f6bd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7e8588c0_039c9b85",
         "filename": "src/compiler/basic-block-instrumentor.cc",
         "patchSetId": 9
