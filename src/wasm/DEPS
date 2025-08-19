@@ -62,16 +62,15 @@ specific_include_rules = {
   ],
   "wrappers\.h": [
     "+src/compiler/linkage.h",
-    "+src/compiler/turboshaft/assembler.h",
     "+src/compiler/turboshaft/define-assembler-macros.inc",
     "+src/compiler/turboshaft/index.h",
     "+src/compiler/turboshaft/operations.h",
-    "+src/compiler/turboshaft/wasm-assembler-helpers.h",
     "+src/compiler/turboshaft/undef-assembler-macros.inc",
   ],
   "wrappers-inl\.h": [
     "+src/compiler/turboshaft/define-assembler-macros.inc",
     "+src/compiler/turboshaft/undef-assembler-macros.inc",
+    "+src/compiler/turboshaft/wasm-assembler-helpers.h",
   ]
 
 }
