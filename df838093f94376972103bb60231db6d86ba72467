@@ -16,6 +16,115 @@
       "message": "Hi folks!",
       "revId": "df838093f94376972103bb60231db6d86ba72467",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00d380d9_77ee079f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-08-19T09:28:37Z",
+      "side": 1,
+      "message": "LGTM % nits",
+      "revId": "df838093f94376972103bb60231db6d86ba72467",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1debf8fc_b2de1d9f",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 9463,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-08-19T09:28:37Z",
+      "side": 1,
+      "message": "Nit: We could create a `ValueNode* BuildInt32Max(ValueNode* a, ValueNode* b)` and `BuildInt32Min` helper functions.",
+      "range": {
+        "startLine": 9457,
+        "startChar": 0,
+        "endLine": 9463,
+        "endChar": 43
+      },
+      "revId": "df838093f94376972103bb60231db6d86ba72467",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "946e9629_d11c91c6",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 9466,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-08-19T09:28:37Z",
+      "side": 1,
+      "message": "Nit: we could even initialize clamped_start like TF:\n`clamped_start \u003d BuildInt32Min(BuildInt32Max(start, GetInt32Constant(0)), receiver_length)`",
+      "range": {
+        "startLine": 9466,
+        "startChar": 13,
+        "endLine": 9466,
+        "endChar": 26
+      },
+      "revId": "df838093f94376972103bb60231db6d86ba72467",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8dd93c3f_ae9b9662",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 9477,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-08-19T09:28:37Z",
+      "side": 1,
+      "message": "Nit: Maybe add a TODO here: introduce a `ForInt32` helper.",
+      "range": {
+        "startLine": 9476,
+        "startChar": 0,
+        "endLine": 9477,
+        "endChar": 43
+      },
+      "revId": "df838093f94376972103bb60231db6d86ba72467",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed3b6d1d_c48c5c9a",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 9487,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-08-19T09:28:37Z",
+      "side": 1,
+      "message": "Just call return_false here and remove search_string_too_long",
+      "range": {
+        "startLine": 9487,
+        "startChar": 46,
+        "endLine": 9487,
+        "endChar": 68
+      },
+      "revId": "df838093f94376972103bb60231db6d86ba72467",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
