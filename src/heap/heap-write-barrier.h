@@ -119,14 +119,15 @@ class V8_EXPORT_PRIVATE WriteBarrier final {
   static inline void MarkingForTesting(Tagged<HeapObject> host, ObjectSlot,
                                        Tagged<Object> value);
 
-#if defined(ENABLE_SLOW_DCHECKS) || defined(V8_ENABLE_DEBUG_CODE)
+#if V8_VERIFY_WRITE_BARRIERS
   template <typename T>
   static inline bool IsRequired(Tagged<HeapObject> host, T value);
-#endif
 
-#ifdef ENABLE_SLOW_DCHECKS
   template <typename T>
   static inline bool IsRequired(const HeapObjectLayout* host, T value);
+#endif  // V8_VERIFY_WRITE_BARRIERS
+
+#ifdef ENABLE_SLOW_DCHECKS
   static bool VerifyDispatchHandleMarkingState(Tagged<HeapObject> host,
                                                JSDispatchHandle value,
                                                WriteBarrierMode mode);
@@ -141,9 +142,11 @@ class V8_EXPORT_PRIVATE WriteBarrier final {
   static inline WriteBarrierMode ComputeWriteBarrierModeForObject(
       Tagged<HeapObject> object, const DisallowGarbageCollection& promise);
 
+#if V8_VERIFY_WRITE_BARRIERS
   template <typename T>
   static void VerifySkipWriteBarrier(Tagged<HeapObject> host, Tagged<T> value,
                                      WriteBarrierMode mode);
+#endif  // V8_VERIFY_WRITE_BARRIERS
 
   static bool PageFlagsAreConsistent(Tagged<HeapObject> object);
 
