@@ -105,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "94b76cd1_aad9f08e",
+        "filename": "src/regexp/regexp.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-08-19T10:21:01Z",
+      "side": 1,
+      "message": "SG, yeah the naming changes sound good. Before, I was wondering what the difference between \u0027compile\u0027 and \u0027assemble\u0027 were.",
+      "parentUuid": "60bc6564_72e90472",
+      "revId": "43799524a8cbc6b8d65a568323fb863e8402999f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ac60fc4e_15b48494",
@@ -140,6 +158,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "46d9749e_d20e97da",
+        "filename": "src/regexp/regexp.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 562,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-08-19T10:21:01Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "1adf5578_1ad6a65c",
+      "revId": "43799524a8cbc6b8d65a568323fb863e8402999f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "807e2a66_ce89c249",
@@ -171,6 +207,24 @@
       "side": 1,
       "message": "It is a) for the !has_bytecode case (long subjects) and b) for --regexp-tier-up-ticks\u003d0 (where we always want to create jit code immediately without bytecode).",
       "parentUuid": "807e2a66_ce89c249",
+      "revId": "43799524a8cbc6b8d65a568323fb863e8402999f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e32d2b7b_1942478c",
+        "filename": "src/regexp/regexp.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 563,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-08-19T10:21:01Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "6e263fdc_fe8e0edf",
       "revId": "43799524a8cbc6b8d65a568323fb863e8402999f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
