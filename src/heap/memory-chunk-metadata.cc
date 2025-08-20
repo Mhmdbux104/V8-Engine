@@ -26,22 +26,20 @@ MemoryChunkMetadata::MemoryChunkMetadata(Heap* heap, BaseSpace* space,
       area_end_(area_end),
       heap_(heap),
       area_start_(area_start),
-      owner_(space),
-      flags_(IsExecutableField::update(
-          0, executability == Executability::EXECUTABLE)) {}
+      owner_(space) {
+  flags_ = IsExecutableField::update(
+      flags_, executability == Executability::EXECUTABLE);
+  flags_ = IsTrustedField::update(
+      flags_, IsAnyTrustedSpace(owner()->identity()) ||
+                  executability == Executability::EXECUTABLE);
+  flags_ = IsWritableSharedSpaceField::update(
+      flags_, IsAnyWritableSharedSpace(owner()->identity()));
+}
 
 MemoryChunkMetadata::~MemoryChunkMetadata() {
 #ifdef V8_ENABLE_SANDBOX
   MemoryChunk::ClearMetadataPointer(this);
 #endif
-}
-
-bool MemoryChunkMetadata::InSharedSpace() const {
-  return IsAnySharedSpace(owner()->identity());
-}
-
-bool MemoryChunkMetadata::InTrustedSpace() const {
-  return IsAnyTrustedSpace(owner()->identity());
 }
 
 #ifdef THREAD_SANITIZER
