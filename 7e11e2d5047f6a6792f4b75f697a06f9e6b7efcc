@@ -287,6 +287,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2883ece6_5059631f",
+        "filename": "src/compiler/turboshaft/turbolev-graph-builder.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1313,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-08-20T14:50:08Z",
+      "side": 1,
+      "message": "\u003e It works if we add a `FeedbackSource` data member to the maglev `CallKnownJSFunction` node and use that to calculate the SpeculationMode.\n\nGreat I guess, maybe I\u0027ll understand what this means when you upload the changed code. 😄\nI already wanted to comment on your previous message that I most certainly know less about the maglev graph builder than you because I don\u0027t think I have ever touched it. (And I don\u0027t know much about feedback collection in JS either...) 😊",
+      "parentUuid": "21a7d4ff_98375257",
+      "revId": "7e11e2d5047f6a6792f4b75f697a06f9e6b7efcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "01152234_541afa97",
         "filename": "src/compiler/turboshaft/turbolev-graph-builder.cc",
         "patchSetId": 7
