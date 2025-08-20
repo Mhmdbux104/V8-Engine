@@ -20,6 +20,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "f46f16cf_15c66e1d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2025-08-20T11:37:39Z",
+      "side": 1,
+      "message": "Cool! Yeah I really like the overall idea! It\u0027s also what we do for the (obviously dangerous) sandbox testing API: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/sandbox/testing.cc;l\u003d47;drc\u003dcd1ff840fbfcbdc73a307df53172e76b8582db3c\n\nI guess ideally, all runtime functions not excluded in official builds (e.g. because they might be useful for debugging) would be available for fuzzers to test (https://source.chromium.org/chromium/chromium/src/+/main:v8/src/runtime/runtime.cc;l\u003d196;drc\u003d5619ecfaa0cbe5fd32304cf98c3095e3d3f2aadb). That would be a nice state. However, I don\u0027t think this will work for \"normal\" fuzzing since many runtime functions expect to be called in a very specific way. It should be possible for sandbox fuzzing though.",
+      "revId": "b8fd862ca494bacd0a16667ed92a828c268493ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "f013a735_ac3b7067",
         "filename": "src/debug/debug-evaluate.cc",
         "patchSetId": 1
