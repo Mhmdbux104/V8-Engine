@@ -105,6 +105,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d69fc20_22bcbc79",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2711,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-08-20T13:41:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "59f64c52_1fbfd3e8",
+      "range": {
+        "startLine": 2711,
+        "startChar": 0,
+        "endLine": 2711,
+        "endChar": 17
+      },
+      "revId": "b8fd862ca494bacd0a16667ed92a828c268493ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6f017361_7d7ed3c6",
@@ -118,6 +142,30 @@
       "writtenOn": "2025-08-20T11:17:40Z",
       "side": 1,
       "message": "Similarly here: I guess they can be useful for debugging on release builds?\n\n(Not my area but I assume so.)",
+      "range": {
+        "startLine": 16215,
+        "startChar": 5,
+        "endLine": 16215,
+        "endChar": 19
+      },
+      "revId": "b8fd862ca494bacd0a16667ed92a828c268493ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f1e6fae_d0a159bd",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 16215,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-08-20T13:41:18Z",
+      "side": 1,
+      "message": "I think that would be an extremely rare occurrence, but of course I can\u0027t rule out that this might come in handy some day, and I\u0027m happy to be careful/conservative here. Done.",
+      "parentUuid": "6f017361_7d7ed3c6",
       "range": {
         "startLine": 16215,
         "startChar": 5,
