@@ -89,6 +89,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a9f2396_6adffb40",
+        "filename": "src/maglev/maglev-truncation.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-08-20T07:20:37Z",
+      "side": 1,
+      "message": "I changed the function to count the number of non-int32 inputs. More generic and easier to extend/understand.",
+      "parentUuid": "b76ada1a_daf2eefd",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 73
+      },
+      "revId": "33d69d5cb5ceecee941da56429a872435893bd6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "37545f58_f6ffab57",
@@ -244,6 +268,30 @@
       "side": 1,
       "message": "Even if it\u0027s not needed right now, I would prefer it to be consistent with all other `Process` methods.",
       "parentUuid": "6f4f1b83_2e80c959",
+      "range": {
+        "startLine": 159,
+        "startChar": 4,
+        "endLine": 159,
+        "endChar": 19
+      },
+      "revId": "33d69d5cb5ceecee941da56429a872435893bd6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e7c9117_724448af",
+        "filename": "src/maglev/maglev-truncation.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-08-20T07:20:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "33e96164_74ebc9a4",
       "range": {
         "startLine": 159,
         "startChar": 4,
