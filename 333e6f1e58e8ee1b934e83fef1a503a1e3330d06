@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96d77ad0_747dddc2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-08-20T13:46:16Z",
+      "side": 1,
+      "message": "PTAL again\nI realized just before landing that --trace-regexp-assembler was broken with my change. I changed the tracer now to take ownership of the unique_ptr of the base assembler.",
+      "revId": "333e6f1e58e8ee1b934e83fef1a503a1e3330d06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
