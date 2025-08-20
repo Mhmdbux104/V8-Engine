@@ -2016,6 +2016,17 @@ ReduceResult MaglevGraphBuilder::BuildGenericBinaryOperationNode() {
 }
 
 template <Operation kOperation>
+ReduceResult MaglevGraphBuilder::BuildBinaryOpWithEmbeddedFeedbackNode() {
+  static_assert(kOperation == Operation::kStrictEqual,
+                "not operation with embedded feedback");
+  ValueNode* left = LoadRegister(0);
+  ValueNode* right = GetAccumulator();
+  SetAccumulator(
+      AddNewNode<GenericNodeForOperation<kOperation>>({left, right}));
+  return ReduceResult::Done();
+}
+
+template <Operation kOperation>
 ReduceResult MaglevGraphBuilder::BuildGenericBinarySmiOperationNode() {
   ValueNode* left = GetAccumulator();
   int constant = iterator_.GetImmediateOperand(0);
@@ -2911,8 +2922,20 @@ ReduceResult MaglevGraphBuilder::VisitCompareOperation() {
     }
   };
 
-  FeedbackNexus nexus = FeedbackNexusForOperand(1);
-  switch (nexus.GetCompareOperationFeedback()) {
+  CompareOperationHint hint;
+  if (kOperation == Operation::kStrictEqual) {
+    hint = iterator_.GetEmbeddedCompareOperationHint();
+    if (v8_flags.trace_embedded_hint) {
+      std::cout
+          << "[Embedded Hint] Maglev: got embedded compare operation hint: "
+          << hint << std::endl;
+    }
+  } else {
+    auto nexus = FeedbackNexusForOperand(1);
+    hint = nexus.GetCompareOperationFeedback();
+  }
+
+  switch (hint) {
     case CompareOperationHint::kNone:
       return EmitUnconditionalDeopt(
           DeoptimizeReason::kInsufficientTypeFeedbackForCompareOperation);
@@ -2962,8 +2985,7 @@ ReduceResult MaglevGraphBuilder::VisitCompareOperation() {
       if (TryConstantFoldUint32ComparedToZero(left, right)) {
         return ReduceResult::Done();
       }
-      auto [allowed_input_type, conversion_type] =
-          GetConversionType(nexus.GetCompareOperationFeedback());
+      auto [allowed_input_type, conversion_type] = GetConversionType(hint);
       left = GetFloat64ForToNumber(left, allowed_input_type, conversion_type);
       right = GetFloat64ForToNumber(right, allowed_input_type, conversion_type);
       if (left->Is<Float64Constant>() && right->Is<Float64Constant>()) {
@@ -3100,7 +3122,11 @@ ReduceResult MaglevGraphBuilder::VisitCompareOperation() {
     }
   }
 
-  return BuildGenericBinaryOperationNode<kOperation>();
+  if constexpr (kOperation == Operation::kStrictEqual) {
+    return BuildBinaryOpWithEmbeddedFeedbackNode<kOperation>();
+  } else {
+    return BuildGenericBinaryOperationNode<kOperation>();
+  }
 }
 
 ReduceResult MaglevGraphBuilder::VisitLdar() {
