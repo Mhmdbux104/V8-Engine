@@ -64,6 +64,53 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "59f64c52_1fbfd3e8",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2711,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-08-20T11:17:40Z",
+      "side": 1,
+      "message": "I wonder about this as well: We shouldn\u0027t really make anybodys lives harder when they need official builds for debugging. The worst would be taking away some useful debugging feature for us while not actually winning anything.",
+      "parentUuid": "5bb56349_41e2437e",
+      "range": {
+        "startLine": 2711,
+        "startChar": 0,
+        "endLine": 2711,
+        "endChar": 17
+      },
+      "revId": "b8fd862ca494bacd0a16667ed92a828c268493ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f017361_7d7ed3c6",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 16215,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-08-20T11:17:40Z",
+      "side": 1,
+      "message": "Similarly here: I guess they can be useful for debugging on release builds?\n\n(Not my area but I assume so.)",
+      "range": {
+        "startLine": 16215,
+        "startChar": 5,
+        "endLine": 16215,
+        "endChar": 19
+      },
+      "revId": "b8fd862ca494bacd0a16667ed92a828c268493ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "b226f124_d3fc0adc",
