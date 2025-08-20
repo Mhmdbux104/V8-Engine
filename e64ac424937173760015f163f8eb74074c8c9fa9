@@ -84,6 +84,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bf7eb16d_1fea3bdb",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3152,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2025-08-20T17:35:14Z",
+      "side": 1,
+      "message": "actually we should probably throw in all those cases, since we\u0027re not just silently ignoring an OOM.\n\nIn [1] we\u0027re just returning undefined without any failure, not sure that\u0027s actually nice.\n\nThen again, this is neither security relevant nor super important :)",
+      "parentUuid": "5b883581_df41a8c4",
+      "range": {
+        "startLine": 3151,
+        "startChar": 0,
+        "endLine": 3152,
+        "endChar": 14
+      },
+      "revId": "e64ac424937173760015f163f8eb74074c8c9fa9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9e67485d_4428d5b5",
         "filename": "src/d8/d8.cc",
         "patchSetId": 1
