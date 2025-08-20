@@ -20,6 +20,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "a6c2947c_726887e6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-08-20T17:57:16Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "e5dfa8d3127dc2064e85ae0da2923d7a50735ad6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "7b0c8a4e_5a0109ff",
         "filename": "test/cctest/wasm/test-wasm-serialization.cc",
         "patchSetId": 1
