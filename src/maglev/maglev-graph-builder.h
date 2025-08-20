@@ -1551,6 +1551,8 @@ class MaglevGraphBuilder {
   template <Operation kOperation>
   ReduceResult BuildGenericBinaryOperationNode();
   template <Operation kOperation>
+  ReduceResult BuildBinaryOpWithEmbeddedFeedbackNode();
+  template <Operation kOperation>
   ReduceResult BuildGenericBinarySmiOperationNode();
 
   template <Operation kOperation>

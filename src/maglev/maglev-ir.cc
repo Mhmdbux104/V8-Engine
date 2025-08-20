@@ -1658,6 +1658,15 @@ constexpr Builtin BuiltinFor(Operation operation) {
   }
 }
 
+constexpr Builtin BuiltinForOpWithEmbeddedFeedback(Operation operation) {
+  switch (operation) {
+    case Operation::kStrictEqual:
+      return Builtin::kStrictEqual;
+    default:
+      UNREACHABLE();
+  }
+}
+
 }  // namespace
 
 template <class Derived, Operation kOperation>
@@ -1697,6 +1706,26 @@ void BinaryWithFeedbackNode<Derived, kOperation>::GenerateCode(
       right_input(),                    // right
       feedback().index(),               // feedback slot
       feedback().vector                 // feedback vector
+  );
+  masm->DefineExceptionHandlerAndLazyDeoptPoint(this);
+}
+
+template <class Derived, Operation kOperation>
+void BinaryWithEmbeddedFeedbackNode<Derived,
+                                    kOperation>::SetValueLocationConstraints() {
+  using D = BinaryOp_WithFeedbackDescriptor;
+  UseFixed(left_input(), D::GetRegisterParameter(D::kLeft));
+  UseFixed(right_input(), D::GetRegisterParameter(D::kRight));
+  DefineAsFixed(this, kReturnRegister0);
+}
+
+template <class Derived, Operation kOperation>
+void BinaryWithEmbeddedFeedbackNode<Derived, kOperation>::GenerateCode(
+    MaglevAssembler* masm, const ProcessingState& state) {
+  __ CallBuiltin<BuiltinForOpWithEmbeddedFeedback(kOperation)>(
+      masm->native_context().object(),  // context
+      left_input(),                     // left
+      right_input()                     // right
   );
   masm->DefineExceptionHandlerAndLazyDeoptPoint(this);
 }
