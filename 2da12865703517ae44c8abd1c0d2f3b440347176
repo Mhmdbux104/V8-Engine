@@ -55,6 +55,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "99a68a64_6a1efa34",
+        "filename": "src/compiler/backend/riscv/instruction-selector-riscv64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1059,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-08-20T07:50:38Z",
+      "side": 1,
+      "message": "Where is that done? The code here is guarded by `input_op.Is\u003cOpmask::kTruncateWord64ToWord32\u003e` which looks like the first pattern only (line 1058, not line 1059).",
+      "parentUuid": "b58cc270_9575c29d",
+      "revId": "2da12865703517ae44c8abd1c0d2f3b440347176",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "b114f86f_71649ed4",
         "filename": "src/compiler/backend/riscv/instruction-selector-riscv64.cc",
         "patchSetId": 1
