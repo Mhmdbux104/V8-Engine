@@ -16,6 +16,46 @@
       "message": "PTAL!",
       "revId": "9d43433c673b8bdb7322ea2625458d984d1e75c6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ec66997_80dffdda",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-08-20T13:39:55Z",
+      "side": 1,
+      "message": "LGTM with comment",
+      "revId": "9d43433c673b8bdb7322ea2625458d984d1e75c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88944745_56220663",
+        "filename": "test/mjsunit/maglev/regress-435488292.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-08-20T13:39:55Z",
+      "side": 1,
+      "message": "Do we need this flag? I assume with `%OptimizeFunctionOnNextCall()` we don\u0027t need to manipulate tiering heuristics?",
+      "range": {
+        "startLine": 5,
+        "startChar": 33,
+        "endLine": 5,
+        "endChar": 46
+      },
+      "revId": "9d43433c673b8bdb7322ea2625458d984d1e75c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
