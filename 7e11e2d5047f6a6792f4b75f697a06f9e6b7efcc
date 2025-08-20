@@ -251,6 +251,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a4d146d4_429f2919",
+        "filename": "src/compiler/turboshaft/turbolev-graph-builder.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1313,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-08-20T14:22:16Z",
+      "side": 1,
+      "message": "The code in the current patchset does not inline, in fact. I am doing my tests commenting out this code in turbolev-graph-builder.cc:\n```\n      FeedbackSource feedback \u003d node-\u003eeager_deopt_info()-\u003efeedback_to_update();\n      SpeculationMode speculation_mode \u003d\n          maglev::MaglevGraphBuilder::GetSpeculationMode(broker_, feedback);\n      // Avoid deoptimization loops if feedback says we should be conservative.\n      if (speculation_mode \u003d\u003d SpeculationMode::kAllowSpeculation) {\n```\nI should push this temporary change for clarity.\n\nInvestigating a little more I noticed that in Maglev/Turbolev the `CallKnownJSFunction` node is created by `MaglevGraphBuilder::BuildCallKnownJSFunction`, which accepts a `FeedbackSource\u0026` as argument, but it doesn not use it at all. Is this correct?\nhttps://crsrc.org/c/v8/src/maglev/maglev-graph-builder.cc;drc\u003d268085c30f11972850afbfd38b554d4b44f5ca12;l\u003d10965",
+      "parentUuid": "c7771629_75576ee8",
+      "revId": "7e11e2d5047f6a6792f4b75f697a06f9e6b7efcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "01152234_541afa97",
         "filename": "src/compiler/turboshaft/turbolev-graph-builder.cc",
         "patchSetId": 7
