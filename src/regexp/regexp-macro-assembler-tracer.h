@@ -14,7 +14,8 @@ namespace internal {
 // Decorator on a RegExpMacroAssembler that write all calls.
 class RegExpMacroAssemblerTracer: public RegExpMacroAssembler {
  public:
-  explicit RegExpMacroAssemblerTracer(RegExpMacroAssembler* assembler);
+  explicit RegExpMacroAssemblerTracer(
+      std::unique_ptr<RegExpMacroAssembler>&& assembler);
   ~RegExpMacroAssemblerTracer() override;
   void AbortedCodeGeneration() override;
   int stack_limit_slack_slot_count() override {
@@ -91,7 +92,7 @@ class RegExpMacroAssemblerTracer: public RegExpMacroAssembler {
   void WriteStackPointerToRegister(int reg) override;
 
  private:
-  RegExpMacroAssembler* assembler_;
+  std::unique_ptr<RegExpMacroAssembler> assembler_;
 };
 
 }  // namespace internal
