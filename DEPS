@@ -82,7 +82,7 @@ vars = {
   'ninja_version': 'version:3@1.12.1.chromium.4',
 
   # siso CIPD package version
-  'siso_version': 'git_revision:036cd5f39e6b81724e5af3ef37f4fa432b5405e6',
+  'siso_version': 'git_revision:7e3433bde6dcf9d760b0423c5f47c51e65c7c0fa',
 
   # Three lines of non-changing comments so that
   # the commit queue can handle CLs rolling Fuchsia sdk
@@ -92,7 +92,7 @@ vars = {
   # Three lines of non-changing comments so that
   # the commit queue can handle CLs rolling partition_alloc_version
   # and whatever else without interference from each other.
-  'partition_alloc_version': '5566f889c0c929938fb11a0c04235b3b7932a4c7',
+  'partition_alloc_version': '1a0ba72ed0a07107cf2398a93561f44c855c58b0',
 
   # Three lines of non-changing comments so that
   # the commit queue can handle CLs rolling android_sdk_build-tools_version
@@ -130,9 +130,9 @@ vars = {
 
 deps = {
   'build':
-    Var('chromium_url') + '/chromium/src/build.git' + '@' + 'cf767970ed99dcf7c7a2e11649bb52835ad32591',
+    Var('chromium_url') + '/chromium/src/build.git' + '@' + '25a0eb547bf3d4e382183fd014dbf1a0f5e5fd64',
   'buildtools':
-    Var('chromium_url') + '/chromium/src/buildtools.git' + '@' + '85089564eaf73d42f6d5777cbfd0c242cb9a2486',
+    Var('chromium_url') + '/chromium/src/buildtools.git' + '@' + '25a0bf5306b93dd3786121fb92ae74918c6ca45e',
   'buildtools/linux64': {
     'packages': [
       {
@@ -246,7 +246,7 @@ deps = {
     'condition': 'checkout_android',
   },
   'third_party/depot_tools':
-    Var('chromium_url') + '/chromium/tools/depot_tools.git' + '@' + 'f88b25b610eb24fdf240a1a7b4baa18f83e95146',
+    Var('chromium_url') + '/chromium/tools/depot_tools.git' + '@' + 'dc84b2708f7c92417bf2ac5d6dc0307d7e388f7f',
   'third_party/dragonbox/src':
     Var('chromium_url') + '/external/github.com/jk-jeon/dragonbox.git' + '@' + '6c7c925b571d54486b9ffae8d9d18a822801cbda',
   'third_party/fp16/src':
@@ -302,13 +302,13 @@ deps = {
   'third_party/jsoncpp/source':
     Var('chromium_url') + '/external/github.com/open-source-parsers/jsoncpp.git'+ '@' + '42e892d96e47b1f6e29844cc705e148ec4856448',
   'third_party/libc++/src':
-    Var('chromium_url') + '/external/github.com/llvm/llvm-project/libcxx.git' + '@' + '6f8fe913d64254ab2231e0e98d2b6b5650ef4917',
+    Var('chromium_url') + '/external/github.com/llvm/llvm-project/libcxx.git' + '@' + '91206b4d03e433ae34b50d06890df7d86fc50aff',
   'third_party/libc++abi/src':
     Var('chromium_url') + '/external/github.com/llvm/llvm-project/libcxxabi.git' + '@' + 'a6c815c69d55ec59d020abde636754d120b402ad',
   'third_party/libunwind/src':
     Var('chromium_url') + '/external/github.com/llvm/llvm-project/libunwind.git' + '@' + '84c5262b57147e9934c0a8f2302d989b44ec7093',
   'third_party/llvm-libc/src':
-    Var('chromium_url') + '/external/github.com/llvm/llvm-project/libc.git' + '@' + '1f220e5f30c8273fd40cbfda58564de84fc442f6',
+    Var('chromium_url') + '/external/github.com/llvm/llvm-project/libc.git' + '@' + '05f9daa0706f42f55d95ecba34defe8b7dd220a7',
   'third_party/llvm-build/Release+Asserts': {
     'dep_type': 'gcs',
     'bucket': 'chromium-browser-clang',
@@ -490,7 +490,7 @@ deps = {
   'third_party/perfetto':
     Var('android_url') + '/platform/external/perfetto.git' + '@' + '40b529923598b739b2892a536a7692eedbed5685',
   'third_party/protobuf':
-    Var('chromium_url') + '/chromium/src/third_party/protobuf.git' + '@' + '78c1ca719e3117e1c426a3da1e6938a5344061cb',
+    Var('chromium_url') + '/chromium/src/third_party/protobuf.git' + '@' + '28e24a669faf2214f28c7120922d9b81fb7d36ee',
   'third_party/re2/src':
     Var('chromium_url') + '/external/github.com/google/re2.git' + '@' + '6569a9a3df256f4c0c3813cb8ee2f8eef6e2c1fb',
   'third_party/requests': {
@@ -498,7 +498,7 @@ deps = {
       'condition': 'checkout_android',
   },
   'tools/rust':
-    Var('chromium_url') + '/chromium/src/tools/rust' + '@' + '5a5a94191ffc3ddbd4065c425f91257804b3e397',
+    Var('chromium_url') + '/chromium/src/tools/rust' + '@' + 'f2fba991585e8d84684aaf7a514c780ddd645fc8',
   'third_party/rust':
     Var('chromium_url') + '/chromium/src/third_party/rust' + '@' + 'b89024ac09738774cb209f22b9425a5544beb79f',
   'third_party/rust-toolchain': {
