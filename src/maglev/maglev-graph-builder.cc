@@ -16212,16 +16212,20 @@ ValueNode* MaglevGraphBuilder::GetRegisterInput(Register reg) {
 }
 
 void MaglevGraphBuilder::Print(const char* str) {
+#if !OFFICIAL_BUILD
   Handle<String> string_handle =
       local_isolate()->factory()->NewStringFromAsciiChecked(
           str, AllocationType::kOld);
   ValueNode* string_node = graph()->GetConstant(MakeRefAssumeMemoryFence(
       broker(), broker()->CanonicalPersistentHandle(string_handle)));
   CHECK(BuildCallRuntime(Runtime::kGlobalPrint, {string_node}).IsDone());
+#endif  // !OFFICIAL_BUILD
 }
 
 void MaglevGraphBuilder::Print(ValueNode* value) {
+#if !OFFICIAL_BUILD
   CHECK(BuildCallRuntime(Runtime::kDebugPrint, {value}).IsDone());
+#endif  // !OFFICIAL_BUILD
 }
 
 void MaglevGraphBuilder::Print(const char* str, ValueNode* value) {

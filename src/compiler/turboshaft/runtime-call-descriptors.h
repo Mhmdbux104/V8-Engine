@@ -114,7 +114,12 @@ struct RuntimeCallDescriptor {
   };
 
   struct DebugPrint : public Descriptor<DebugPrint> {
+#if OFFICIAL_BUILD
+    // DebugPrint is only available in non-official builds.
+    static constexpr auto kFunction = Runtime::kAbort;
+#else
     static constexpr auto kFunction = Runtime::kDebugPrint;
+#endif  // OFFICIAL_BUILD
     using arguments_t = std::tuple<V<Object>>;
     using result_t = Void;  // No actual result
 

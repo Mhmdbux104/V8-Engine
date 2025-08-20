@@ -403,8 +403,10 @@ bool Linkage::NeedsFrameStateInput(Runtime::FunctionId function) {
     case Runtime::kStringGreaterThan:
     case Runtime::kStringGreaterThanOrEqual:
     case Runtime::kToFastProperties:  // TODO(conradw): Is it safe?
+#if !OFFICIAL_BUILD
     case Runtime::kTraceEnter:
     case Runtime::kTraceExit:
+#endif  // !OFFICIAL_BUILD
       return false;
 
     // Some inline intrinsics are also safe to call without a FrameState.

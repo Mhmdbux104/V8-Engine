@@ -24,6 +24,70 @@
 namespace v8 {
 namespace internal {
 
+namespace {
+// This function is mostly used instead of (D)CHECKs for functions exposed to
+// fuzzers. TODO(353685107): consider being more permissive in functions using
+// this. For example, for fuzzing we could probably allow excess arguments,
+V8_WARN_UNUSED_RESULT Tagged<Object> CrashUnlessFuzzing(Isolate* isolate) {
+  CHECK(v8_flags.fuzzing);
+  return ReadOnlyRoots(isolate).undefined_value();
+}
+}  // namespace
+
+RUNTIME_FUNCTION(Runtime_Abort) {
+  SealHandleScope shs(isolate);
+  if (args.length() != 1) {
+    return CrashUnlessFuzzing(isolate);
+  }
+  int message_id = args.smi_value_at(0);
+  const char* message = GetAbortReason(static_cast<AbortReason>(message_id));
+  base::OS::PrintError("abort: %s\n", message);
+  isolate->PrintStack(stderr);
+  base::OS::Abort();
+  UNREACHABLE();
+}
+
+RUNTIME_FUNCTION(Runtime_AbortJS) {
+  HandleScope scope(isolate);
+  if (args.length() != 1) {
+    return CrashUnlessFuzzing(isolate);
+  }
+  DirectHandle<String> message = args.at<String>(0);
+  if (v8_flags.disable_abortjs) {
+    base::OS::PrintError("[disabled] abort: %s\n", message->ToCString().get());
+    return Tagged<Object>();
+  }
+  base::OS::PrintError("abort: %s\n", message->ToCString().get());
+  isolate->PrintStack(stderr);
+  base::OS::Abort();
+  UNREACHABLE();
+}
+
+RUNTIME_FUNCTION(Runtime_AbortCSADcheck) {
+  HandleScope scope(isolate);
+  if (args.length() != 1) {
+    return CrashUnlessFuzzing(isolate);
+  }
+  DirectHandle<String> message = args.at<String>(0);
+  if (base::ControlledCrashesAreHarmless()) {
+    base::OS::PrintError(
+        "Safely terminating process due to CSA check failure\n");
+    // Also prefix the error message (printed below). This has two purposes:
+    // (1) it makes it clear that this error is deemed "safe" (2) it causes
+    // fuzzers that pattern-match on stderr output to ignore these failures.
+    base::OS::PrintError("The following harmless failure was encountered: %s\n",
+                         message->ToCString().get());
+  } else {
+    std::unique_ptr<char[]> message_str = message->ToCString();
+    base::OS::PrintError("abort: CSA_DCHECK failed: %s\n\n", message_str.get());
+
+    isolate->PushStackTraceAndDie(reinterpret_cast<void*>(message->ptr()),
+                                  message_str.get());
+  }
+  base::OS::Abort();
+  UNREACHABLE();
+}
+
 RUNTIME_FUNCTION(Runtime_AccessCheck) {
   HandleScope scope(isolate);
   DCHECK_EQ(1, args.length());
@@ -726,17 +790,6 @@ RUNTIME_FUNCTION(Runtime_ReportMessageFromMicrotask) {
   MessageHandler::ReportMessage(isolate, no_location, message);
   isolate->clear_exception();
   return ReadOnlyRoots(isolate).undefined_value();
-}
-
-RUNTIME_FUNCTION(Runtime_GetInitializerFunction) {
-  HandleScope scope(isolate);
-  DCHECK_EQ(1, args.length());
-
-  DirectHandle<JSReceiver> constructor = args.at<JSReceiver>(0);
-  DirectHandle<Symbol> key = isolate->factory()->class_fields_symbol();
-  DirectHandle<Object> initializer =
-      JSReceiver::GetDataProperty(isolate, constructor, key);
-  return *initializer;
 }
 
 RUNTIME_FUNCTION(Runtime_DoubleToStringWithRadix) {

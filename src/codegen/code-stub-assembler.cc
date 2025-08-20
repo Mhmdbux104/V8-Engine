@@ -18511,10 +18511,12 @@ void CodeStubAssembler::PrintErr(const char* s) {
 }
 
 void CodeStubAssembler::PrintToStream(const char* s, int stream) {
+#if !OFFICIAL_BUILD
   std::string formatted(s);
   formatted += "\n";
   CallRuntime(Runtime::kGlobalPrint, NoContextConstant(),
               StringConstant(formatted.c_str()), SmiConstant(stream));
+#endif  // !OFFICIAL_BUILD
 }
 
 void CodeStubAssembler::Print(const char* prefix,
@@ -18542,6 +18544,7 @@ void CodeStubAssembler::PrintErr(const char* prefix,
 void CodeStubAssembler::PrintToStream(const char* prefix,
                                       TNode<MaybeObject> tagged_value,
                                       int stream) {
+#if !OFFICIAL_BUILD
   if (prefix != nullptr) {
     std::string formatted(prefix);
     formatted += ": ";
@@ -18556,10 +18559,12 @@ void CodeStubAssembler::PrintToStream(const char* prefix,
   TNode<Object> arg = UncheckedCast<Object>(tagged_value);
   CallRuntime(Runtime::kDebugPrint, NoContextConstant(), arg,
               SmiConstant(stream));
+#endif  // !OFFICIAL_BUILD
 }
 
 void CodeStubAssembler::PrintToStream(const char* prefix, TNode<Uint32T> value,
                                       int stream) {
+#if !OFFICIAL_BUILD
   if (prefix != nullptr) {
     std::string formatted(prefix);
     formatted += ": ";
@@ -18580,10 +18585,12 @@ void CodeStubAssembler::PrintToStream(const char* prefix, TNode<Uint32T> value,
   // Args are: <bits 63-48>, <bits 47-32>, <bits 31-16>, <bits 15-0>, stream.
   CallRuntime(Runtime::kDebugPrintWord, NoContextConstant(), chunks[3],
               chunks[2], chunks[1], chunks[0], SmiConstant(stream));
+#endif  // !OFFICIAL_BUILD
 }
 
 void CodeStubAssembler::PrintToStream(const char* prefix, TNode<UintPtrT> value,
                                       int stream) {
+#if !OFFICIAL_BUILD
   if (prefix != nullptr) {
     std::string formatted(prefix);
     formatted += ": ";
@@ -18604,10 +18611,12 @@ void CodeStubAssembler::PrintToStream(const char* prefix, TNode<UintPtrT> value,
   // Args are: <bits 63-48>, <bits 47-32>, <bits 31-16>, <bits 15-0>, stream.
   CallRuntime(Runtime::kDebugPrintWord, NoContextConstant(), chunks[3],
               chunks[2], chunks[1], chunks[0], SmiConstant(stream));
+#endif  // !OFFICIAL_BUILD
 }
 
 void CodeStubAssembler::PrintToStream(const char* prefix, TNode<Float64T> value,
                                       int stream) {
+#if !OFFICIAL_BUILD
   if (prefix != nullptr) {
     std::string formatted(prefix);
     formatted += ": ";
@@ -18634,6 +18643,7 @@ void CodeStubAssembler::PrintToStream(const char* prefix, TNode<Float64T> value,
   // Args are: <bits 63-48>, <bits 47-32>, <bits 31-16>, <bits 15-0>, stream.
   CallRuntime(Runtime::kDebugPrintFloat, NoContextConstant(), chunks[3],
               chunks[2], chunks[1], chunks[0], SmiConstant(stream));
+#endif  // !OFFICIAL_BUILD
 }
 
 IntegerLiteral CodeStubAssembler::ConstexprIntegerLiteralAdd(

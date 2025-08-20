@@ -75,8 +75,6 @@ constexpr bool CanTriggerGC(T... properties) {
   F(AtomicsStoreSharedStructOrArray, 3, 1)                     \
   F(AtomicsExchangeSharedStructOrArray, 3, 1)                  \
   F(AtomicsCompareExchangeSharedStructOrArray, 4, 1)           \
-  F(AtomicsSynchronizationPrimitiveNumWaitersForTesting, 1, 1) \
-  F(AtomicsSychronizationNumAsyncWaitersInIsolateForTesting, 0, 1)
 
 #define FOR_EACH_INTRINSIC_BIGINT(F, I)                               \
   F(BigIntCompareToNumber, 3, 1)                                      \
@@ -85,7 +83,6 @@ constexpr bool CanTriggerGC(T... properties) {
   F(BigIntEqualToNumber, 2, 1)                                        \
   F(BigIntEqualToString, 2, 1)                                        \
   F(BigIntExponentiate, 2, 1)                                         \
-  F(BigIntMaxLengthBits, 0, 1)                                        \
   F(BigIntToNumber, 1, 1)                                             \
   F(BigIntUnaryOp, 2, 1)                                              \
   F(ToBigInt, 1, 1)                                                   \
@@ -125,7 +122,6 @@ constexpr bool CanTriggerGC(T... properties) {
   F(CompileOptimizedOSRFromMaglevInlined, 2, 1)   \
   F(LogOrTraceOptimizedOSREntry, 0, 1)            \
   F(CompileLazy, 1, 1)                            \
-  F(CompileBaseline, 1, 1)                        \
   F(InstallBaselineCode, 1, 1)                    \
   F(InstallSFICode, 1, 1)                         \
   F(InstantiateAsmJs, 4, 1)                       \
@@ -210,7 +206,11 @@ constexpr bool CanTriggerGC(T... properties) {
 
 #define FOR_EACH_INTRINSIC_TRACE(F, I)       \
   FOR_EACH_INTRINSIC_TRACE_UNOPTIMIZED(F, I) \
-  FOR_EACH_INTRINSIC_TRACE_FEEDBACK(F, I)
+  FOR_EACH_INTRINSIC_TRACE_FEEDBACK(F, I)    \
+  IF_WASM(F, WasmTraceEnter, 0, 1)           \
+  IF_WASM(F, WasmTraceExit, 1, 1)            \
+  IF_WASM(F, WasmTraceGlobal, 1, 1)          \
+  IF_WASM(F, WasmTraceMemory, 1, 1)
 
 #define FOR_EACH_INTRINSIC_FUNCTION(F, I)  \
   F(Call, -1 /* >= 2 */, 1)                \
@@ -273,6 +273,9 @@ constexpr bool CanTriggerGC(T... properties) {
 
 #define FOR_EACH_INTRINSIC_INTERNAL(F, I)                  \
   FOR_EACH_THROWING_INTRINSIC_INTERNAL(F, I)               \
+  F(Abort, 1, 1)                                           \
+  F(AbortCSADcheck, 1, 1)                                  \
+  F(AbortJS, 1, 1)                                         \
   F(AccessCheck, 1, 1)                                     \
   F(AllocateByteArray, 1, 1)                               \
   F(AllocateInYoungGeneration, 2, 1)                       \
@@ -370,6 +373,7 @@ constexpr bool CanTriggerGC(T... properties) {
   F(HasProperty, 2, 1)                                                 \
   F(InitializeDisposableStack, 0, 1)                                   \
   F(InternalSetPrototype, 2, 1)                                        \
+  F(IsDictPropertyConstTrackingEnabled, 0, 1)                          \
   F(IsJSReceiver, 1, 1)                                                \
   F(JSReceiverPreventExtensionsDontThrow, 1, 1)                        \
   F(JSReceiverPreventExtensionsThrow, 1, 1)                            \
@@ -537,23 +541,29 @@ constexpr bool CanTriggerGC(T... properties) {
   F(SymbolDescriptiveString, 1, 1)         \
   F(SymbolIsPrivate, 1, 1)
 
+#if OFFICIAL_BUILD
+// Exclude test-only functions from official builds. The primary motivation
+// is to reduce the attack surface in partially-compromised situations.
+#define FOR_EACH_INTRINSIC_TEST(F, I)
+#else
 #define FOR_EACH_INTRINSIC_TEST(F, I)                                    \
-  F(Abort, 1, 1)                                                         \
-  F(AbortCSADcheck, 1, 1)                                                \
-  F(AbortJS, 1, 1)                                                       \
   F(ActiveTierIsIgnition, 1, 1)                                          \
-  F(ActiveTierIsSparkplug, 1, 1)                                         \
   F(ActiveTierIsMaglev, 1, 1)                                            \
+  F(ActiveTierIsSparkplug, 1, 1)                                         \
   F(ActiveTierIsTurbofan, 1, 1)                                          \
   F(ArrayBufferDetachForceWasm, 1, 1)                                    \
   F(ArrayIteratorProtector, 0, 1)                                        \
   F(ArraySpeciesProtector, 0, 1)                                         \
+  F(AtomicsSynchronizationPrimitiveNumWaitersForTesting, 1, 1)           \
+  F(AtomicsSychronizationNumAsyncWaitersInIsolateForTesting, 0, 1)       \
   F(BaselineOsr, -1, 1)                                                  \
   F(BenchMaglev, 2, 1)                                                   \
   F(BenchTurbofan, 2, 1)                                                 \
+  F(BigIntMaxLengthBits, 0, 1)                                           \
   F(CheckNoWriteBarrierNeeded, 2, 1)                                     \
   F(ClearFunctionFeedback, 1, 1)                                         \
   F(ClearMegamorphicStubCache, 0, 1)                                     \
+  F(CompileBaseline, 1, 1)                                               \
   F(CompleteInobjectSlackTracking, 1, 1)                                 \
   F(ConstructConsString, 2, 1)                                           \
   F(ConstructDouble, 2, 1)                                               \
@@ -567,6 +577,7 @@ constexpr bool CanTriggerGC(T... properties) {
   F(DebugPrintWord, 5, 1)                                                \
   F(DebugTrace, 0, 1)                                                    \
   F(DeoptimizeFunction, 1, 1)                                            \
+  I(DeoptimizeNow, 0, 1)                                                 \
   F(DisableOptimizationFinalization, 0, 1)                               \
   F(DisallowCodegenFromStrings, 1, 1)                                    \
   F(DisassembleFunction, 1, 1)                                           \
@@ -617,39 +628,34 @@ constexpr bool CanTriggerGC(T... properties) {
   F(IsBeingInterpreted, 0, 1)                                            \
   F(IsConcatSpreadableProtector, 0, 1)                                   \
   F(IsConcurrentRecompilationSupported, 0, 1)                            \
-  F(IsDictPropertyConstTrackingEnabled, 0, 1)                            \
   F(IsEfficiencyModeEnabled, 0, 1)                                       \
+  F(IsExperimentalUndefinedDoubleEnabled, 0, 1)                          \
   F(IsInPlaceInternalizableString, 1, 1)                                 \
   F(IsInternalizedString, 1, 1)                                          \
-  F(StringToCString, 1, 1)                                               \
-  F(StringUtf8Value, 1, 1)                                               \
-  F(IsExperimentalUndefinedDoubleEnabled, 0, 1)                          \
+  F(IsInWritableSharedSpace, 1, 1)                                       \
   F(IsMaglevEnabled, 0, 1)                                               \
   F(IsSameHeapObject, 2, 1)                                              \
   F(IsSharedString, 1, 1)                                                \
-  F(IsInWritableSharedSpace, 1, 1)                                       \
   F(IsSparkplugEnabled, 0, 1)                                            \
   F(IsTurbofanEnabled, 0, 1)                                             \
   F(IsWasmTieringPredictable, 0, 1)                                      \
+  F(LeakHole, 0, 1)                                                      \
   F(MapIteratorProtector, 0, 1)                                          \
   F(NeverOptimizeFunction, 1, 1)                                         \
   F(NewRegExpWithBacktrackLimit, 3, 1)                                   \
   F(NoElementsProtector, 0, 1)                                           \
   F(NotifyContextDisposed, 0, 1)                                         \
-  F(SetPriorityBestEffort, 0, 1)                                         \
-  F(SetPriorityUserVisible, 0, 1)                                        \
-  F(SetPriorityUserBlocking, 0, 1)                                       \
-  F(OptimizeMaglevOnNextCall, 1, 1)                                      \
   F(OptimizeFunctionOnNextCall, -1, 1)                                   \
+  F(OptimizeMaglevOnNextCall, 1, 1)                                      \
   F(OptimizeOsr, -1, 1)                                                  \
   F(PrepareFunctionForOptimization, -1, 1)                               \
   F(PretenureAllocationSite, 1, 1)                                       \
   F(PrintWithNameForAssert, 2, 1, RuntimeCallProperty::kCannotTriggerGC) \
   F(PromiseSpeciesProtector, 0, 1)                                       \
-  F(RegExpSpeciesProtector, 0, 1)                                        \
   F(RegexpHasBytecode, 2, 1)                                             \
   F(RegexpHasNativeCode, 2, 1)                                           \
   F(RegexpIsUnmodified, 1, 1)                                            \
+  F(RegExpSpeciesProtector, 0, 1)                                        \
   F(RegexpTypeTag, 1, 1)                                                 \
   F(RunningInSimulator, 0, 1)                                            \
   F(RuntimeEvaluateREPL, 1, 1)                                           \
@@ -659,11 +665,16 @@ constexpr bool CanTriggerGC(T... properties) {
   F(SetBatterySaverMode, 1, 1)                                           \
   F(SetForceSlowPath, 1, 1)                                              \
   F(SetIteratorProtector, 0, 1)                                          \
+  F(SetPriorityBestEffort, 0, 1)                                         \
+  F(SetPriorityUserBlocking, 0, 1)                                       \
+  F(SetPriorityUserVisible, 0, 1)                                        \
   F(SharedGC, 0, 1)                                                      \
   F(ShareObject, 1, 1)                                                   \
   F(SimulateNewspaceFull, 0, 1)                                          \
   F(StringIsFlat, 1, 1)                                                  \
   F(StringIteratorProtector, 0, 1)                                       \
+  F(StringToCString, 1, 1)                                               \
+  F(StringUtf8Value, 1, 1)                                               \
   F(StringWrapperToPrimitiveProtector, 0, 1)                             \
   F(SystemBreak, 0, 1)                                                   \
   F(TakeHeapSnapshot, -1, 1)                                             \
@@ -671,9 +682,8 @@ constexpr bool CanTriggerGC(T... properties) {
   F(TraceExit, 1, 1)                                                     \
   F(TurbofanStaticAssert, 1, 1)                                          \
   F(TypedArraySpeciesProtector, 0, 1)                                    \
-  F(WaitForBackgroundOptimization, 0, 1)                                 \
-  I(DeoptimizeNow, 0, 1)                                                 \
-  F(LeakHole, 0, 1)
+  F(WaitForBackgroundOptimization, 0, 1)
+#endif  // OFFICIAL_BUILD
 
 #define FOR_EACH_INTRINSIC_TYPEDARRAY(F, I)    \
   F(ArrayBufferDetach, -1, 1)                  \
@@ -756,15 +766,19 @@ constexpr bool CanTriggerGC(T... properties) {
   F(WasmConfigureAllPrototypesOpt, 3, 1)      \
   F(DebugCollectWasmCoverage, 0, 1)
 
+#if OFFICIAL_BUILD
+// Exclude test-only functions from official builds. The primary motivation
+// is to reduce the attack surface in partially-compromised situations.
+#define FOR_EACH_INTRINSIC_WASM_TEST(F, I)
+#else
 #define FOR_EACH_INTRINSIC_WASM_TEST(F, I)                      \
   F(BuildRefTypeBitfield, 2, 1)                                 \
   F(CheckIsOnCentralStack, 0, 1)                                \
   F(CountUnoptimizedWasmToJSWrapper, 1, 1)                      \
   F(DeserializeWasmModule, 2, 1)                                \
   F(DisallowWasmCodegen, 1, 1)                                  \
-  F(FlushLiftoffCode, 0, 1)                                     \
-  F(WasmTriggerCodeGC, 0, 1)                                    \
   F(EstimateCurrentMemoryConsumption, 0, 1)                     \
+  F(FlushLiftoffCode, 0, 1)                                     \
   F(FreezeWasmLazyCompilation, 1, 1)                            \
   F(GetWasmExceptionTagId, 2, 1)                                \
   F(GetWasmExceptionValues, 1, 1)                               \
@@ -796,11 +810,9 @@ constexpr bool CanTriggerGC(T... properties) {
   F(WasmStruct, 0, 1)                                           \
   F(WasmSwitchToTheCentralStackCount, 0, 1)                     \
   F(WasmTierUpFunction, 1, 1)                                   \
-  F(WasmTraceEnter, 0, 1)                                       \
-  F(WasmTraceExit, 1, 1)                                        \
-  F(WasmTraceMemory, 1, 1)                                      \
-  F(WasmTraceGlobal, 1, 1)                                      \
+  F(WasmTriggerCodeGC, 0, 1)                                    \
   F(WasmTriggerTierUpForTesting, 1, 1)
+#endif  // OFFICIAL_BUILD
 
 #define FOR_EACH_INTRINSIC_WASM_DRUMBRAKE_TEST(F, I) \
   F(WasmTraceBeginExecution, 0, 1)                   \

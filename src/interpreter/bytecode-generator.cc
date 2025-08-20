@@ -1771,8 +1771,10 @@ void BytecodeGenerator::GenerateBodyPrologue() {
   VisitNewTargetVariable(closure_scope()->new_target_var());
 
   FunctionLiteral* literal = info()->literal();
+#if !OFFICIAL_BUILD
   // Emit tracing call if requested to do so.
   if (v8_flags.trace) builder()->CallRuntime(Runtime::kTraceEnter);
+#endif  // !OFFICIAL_BUILD
 
   // Increment the function-scope block coverage counter.
   BuildIncrementBlockCoverageCounterIfEnabled(literal, SourceRangeKind::kBody);
@@ -4783,6 +4785,7 @@ void BytecodeGenerator::BuildVariableLoadForAccumulatorValue(
 }
 
 void BytecodeGenerator::BuildReturn(int source_position) {
+#if !OFFICIAL_BUILD
   if (v8_flags.trace) {
     RegisterAllocationScope register_scope(this);
     Register result = register_allocator()->NewRegister();
@@ -4790,6 +4793,7 @@ void BytecodeGenerator::BuildReturn(int source_position) {
     builder()->StoreAccumulatorInRegister(result).CallRuntime(
         Runtime::kTraceExit, result);
   }
+#endif  // !OFFICIAL_BUILD
   builder()->SetStatementPosition(source_position);
   builder()->Return();
 }

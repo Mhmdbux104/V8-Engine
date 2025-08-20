@@ -2707,8 +2707,9 @@ DEFINE_INT(stress_lazy_compilation, 0,
 DEFINE_VALUE_IMPLICATION(correctness_fuzzer_suppressions,
                          stress_lazy_compilation, 0)
 
-// codegen-ia32.cc / codegen-arm.cc
+#if !OFFICIAL_BUILD
 DEFINE_BOOL(trace, false, "trace javascript function calls")
+#endif  // !OFFICIAL_BUILD
 
 // codegen.cc
 DEFINE_BOOL(lazy, true, "use lazy compilation")
