@@ -11,10 +11,10 @@ namespace v8 {
 namespace internal {
 
 RegExpMacroAssemblerTracer::RegExpMacroAssemblerTracer(
-    RegExpMacroAssembler* assembler)
-    : RegExpMacroAssembler(*assembler), assembler_(assembler) {
+    std::unique_ptr<RegExpMacroAssembler>&& assembler)
+    : RegExpMacroAssembler(*assembler), assembler_(std::move(assembler)) {
   PrintF("RegExpMacroAssembler%s();\n",
-         ImplementationToString(assembler->Implementation()));
+         ImplementationToString(assembler_->Implementation()));
 }
 
 RegExpMacroAssemblerTracer::~RegExpMacroAssemblerTracer() = default;
