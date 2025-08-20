@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1e6802d_22a59028",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-08-20T17:39:04Z",
+      "side": 1,
+      "message": "Daniel: PTAL.\n\nMichael: please do an OWNERS review of `include/`.",
+      "revId": "e5dfa8d3127dc2064e85ae0da2923d7a50735ad6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b0c8a4e_5a0109ff",
+        "filename": "test/cctest/wasm/test-wasm-serialization.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 463,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-08-20T17:39:04Z",
+      "side": 1,
+      "message": "Here and in the other cctest: we should drop the OT machinery for imported strings because that feature has been shipping for a year, so as a first step towards that, rather than duplicating these tests, I\u0027ve repurposed them.",
+      "range": {
+        "startLine": 463,
+        "startChar": 23,
+        "endLine": 463,
+        "endChar": 62
+      },
+      "revId": "e5dfa8d3127dc2064e85ae0da2923d7a50735ad6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
