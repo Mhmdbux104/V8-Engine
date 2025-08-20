@@ -1,0 +1,251 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1236bbc_dc67e018",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-08-20T11:11:38Z",
+      "side": 1,
+      "message": "WDYT?\n\nThis CL is a bit scary, because it specifically modifies official builds, and we can\u0027t easily test those using our test suite (because the tests are precisely what depends on the things we\u0027re dropping from official builds). So it\u0027d probably be wise to land this right after a branch point, not ~10 days before one.",
+      "revId": "b8fd862ca494bacd0a16667ed92a828c268493ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f013a735_ac3b7067",
+        "filename": "src/debug/debug-evaluate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-08-20T11:11:38Z",
+      "side": 1,
+      "message": "The only thing that really changed here is this conditional, and the same in the three lines at the end. The rest is 80-col formatting to avoid future noisy formatting changes.",
+      "range": {
+        "startLine": 360,
+        "startChar": 2,
+        "endLine": 360,
+        "endChar": 23
+      },
+      "revId": "b8fd862ca494bacd0a16667ed92a828c268493ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5bb56349_41e2437e",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2711,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-08-20T11:11:38Z",
+      "side": 1,
+      "message": "I\u0027m on the fence about this one. Is `--trace` useful enough to preserve having it in official builds? If so, I\u0027d have to move `Runtime_Trace` out of `runtime-test.cc`.",
+      "range": {
+        "startLine": 2711,
+        "startChar": 0,
+        "endLine": 2711,
+        "endChar": 17
+      },
+      "revId": "b8fd862ca494bacd0a16667ed92a828c268493ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b226f124_d3fc0adc",
+        "filename": "src/runtime/runtime-internal.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-08-20T11:11:38Z",
+      "side": 1,
+      "message": "All the insertions here are moved without modification from `runtime-test.cc`.",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 9
+      },
+      "revId": "b8fd862ca494bacd0a16667ed92a828c268493ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c379ef5e_29c49b8e",
+        "filename": "src/runtime/runtime-trace.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-08-20T11:11:38Z",
+      "side": 1,
+      "message": "We do have several identical definitions of this function now, so we could move it to `runtime.h`, but given how short it is I\u0027m not sure it\u0027s worth it.",
+      "range": {
+        "startLine": 267,
+        "startChar": 37,
+        "endLine": 267,
+        "endChar": 55
+      },
+      "revId": "b8fd862ca494bacd0a16667ed92a828c268493ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "352926c8_dcd4d5e5",
+        "filename": "src/runtime/runtime.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-08-20T11:11:38Z",
+      "side": 1,
+      "message": "alpha-sorted; no actual changes aside from adding the `#if !OFFICIAL_BUILD` right above.",
+      "range": {
+        "startLine": 222,
+        "startChar": 20,
+        "endLine": 222,
+        "endChar": 32
+      },
+      "revId": "b8fd862ca494bacd0a16667ed92a828c268493ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f64c9a0_226c5a9e",
+        "filename": "src/runtime/runtime.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-08-20T11:11:38Z",
+      "side": 1,
+      "message": "Both of these `FOR_EACH_*` lists are now empty in official builds, so the compiler complained that no `case:` was generated here, hence the `#if` on line 324.",
+      "range": {
+        "startLine": 328,
+        "startChar": 4,
+        "endLine": 329,
+        "endChar": 47
+      },
+      "revId": "b8fd862ca494bacd0a16667ed92a828c268493ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1df76a70_ab9bd8a4",
+        "filename": "src/runtime/runtime.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-08-20T11:11:38Z",
+      "side": 1,
+      "message": "These four are used from Torque-generated builtins, so splitting them out of official builds would be somewhat more involved, and they\u0027re probably harmless to keep.",
+      "range": {
+        "startLine": 210,
+        "startChar": 13,
+        "endLine": 210,
+        "endChar": 27
+      },
+      "revId": "b8fd862ca494bacd0a16667ed92a828c268493ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9be3187_11a9eb91",
+        "filename": "src/runtime/runtime.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-08-20T11:11:38Z",
+      "side": 1,
+      "message": "These three are used from various builtins and compiler intrinsics, and should be pretty safe by definition 😊",
+      "range": {
+        "startLine": 276,
+        "startChar": 4,
+        "endLine": 276,
+        "endChar": 9
+      },
+      "revId": "b8fd862ca494bacd0a16667ed92a828c268493ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "442360c9_69f8fb78",
+        "filename": "src/runtime/runtime.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-08-20T11:11:38Z",
+      "side": 1,
+      "message": "This is both defined outside of runtime-test.cc and used outside of tests.",
+      "range": {
+        "startLine": 376,
+        "startChar": 4,
+        "endLine": 376,
+        "endChar": 38
+      },
+      "revId": "b8fd862ca494bacd0a16667ed92a828c268493ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca48a49a_64ee4e89",
+        "filename": "src/runtime/runtime.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 552,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-08-20T11:11:38Z",
+      "side": 1,
+      "message": "Aside from the reorganizations pointed out in other comments, I\u0027ve used the opportunity to alpha-sort this list.",
+      "range": {
+        "startLine": 552,
+        "startChar": 4,
+        "endLine": 552,
+        "endChar": 25
+      },
+      "revId": "b8fd862ca494bacd0a16667ed92a828c268493ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

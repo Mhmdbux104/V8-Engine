@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de434ed8_a33a9606",
+        "filename": "src/runtime/runtime-internal.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 731,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-08-20T11:11:38Z",
+      "side": 0,
+      "message": "...whereas this moved in the other direction.",
+      "range": {
+        "startLine": 731,
+        "startChar": 17,
+        "endLine": 731,
+        "endChar": 47
+      },
+      "revId": "d4afd756f61e58cf0fd9c69a0e577e6ea7ea2f1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d2dc74a_b8e86958",
+        "filename": "src/runtime/runtime-test-wasm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-08-20T11:11:38Z",
+      "side": 0,
+      "message": "All deletions here were moved without modification to `runtime-trace.cc`.",
+      "range": {
+        "startLine": 135,
+        "startChar": 0,
+        "endLine": 135,
+        "endChar": 9
+      },
+      "revId": "d4afd756f61e58cf0fd9c69a0e577e6ea7ea2f1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "945eef0d_f679e021",
+        "filename": "src/runtime/runtime.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-08-20T11:11:38Z",
+      "side": 0,
+      "message": "These two (and `BigIntMaxLengthBits` and `CompileBaseline` below) have always been defined in `runtime-test.cc`, so just cleaning up here.",
+      "range": {
+        "startLine": 78,
+        "startChar": 4,
+        "endLine": 78,
+        "endChar": 55
+      },
+      "revId": "d4afd756f61e58cf0fd9c69a0e577e6ea7ea2f1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
