@@ -37,6 +37,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "b58cc270_9575c29d",
+        "filename": "src/compiler/backend/riscv/instruction-selector-riscv64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1059,
+      "author": {
+        "id": 1464828
+      },
+      "writtenOn": "2025-08-20T07:47:39Z",
+      "side": 1,
+      "message": "Yes. It matches some cases like:\n```\n                  -- B112 start (no frame) --\n0x2cf80404c0   2e0  0006869b       sext.w    a3, a3\n0x2cf80404c4   2e4  0006869b       sext.w    a3, a3\n```",
+      "parentUuid": "70af3bcf_a6bbf0e0",
+      "revId": "2da12865703517ae44c8abd1c0d2f3b440347176",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "b114f86f_71649ed4",
         "filename": "src/compiler/backend/riscv/instruction-selector-riscv64.cc",
         "patchSetId": 1
