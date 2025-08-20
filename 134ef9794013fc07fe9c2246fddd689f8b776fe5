@@ -33,6 +33,29 @@
       "message": "Camillo, PTAL at this.\n(I missed that Marja was fully OOO for some time.)\nThanks!",
       "revId": "134ef9794013fc07fe9c2246fddd689f8b776fe5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "853ff8c7_9c1ec300",
+        "filename": "test/mjsunit/regress/regress-438732677.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2025-08-20T12:33:24Z",
+      "side": 1,
+      "message": "nit: use template strings\n\n```suggestion\nconst outer_module_source \u003d`\nconst inner_url \u003d \"data:text/javascript,${inner_module_source}\";\nimport(inner_url);\n`\n```",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 24
+      },
+      "revId": "134ef9794013fc07fe9c2246fddd689f8b776fe5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
