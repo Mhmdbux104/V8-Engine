@@ -56,6 +56,30 @@
       },
       "revId": "9d43433c673b8bdb7322ea2625458d984d1e75c6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1b983d7_1b53e5ab",
+        "filename": "test/mjsunit/maglev/regress-435488292.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-08-20T14:24:04Z",
+      "side": 1,
+      "message": "You\u0027re right! Done!",
+      "parentUuid": "88944745_56220663",
+      "range": {
+        "startLine": 5,
+        "startChar": 33,
+        "endLine": 5,
+        "endChar": 46
+      },
+      "revId": "9d43433c673b8bdb7322ea2625458d984d1e75c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
