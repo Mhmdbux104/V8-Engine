@@ -33,6 +33,98 @@
       "message": "Camillo, PTAL at this.\n(I missed that Marja was fully OOO for some time.)\nThanks!",
       "revId": "e64ac424937173760015f163f8eb74074c8c9fa9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c82c7501_466ed255",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3152,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2025-08-20T12:31:25Z",
+      "side": 1,
+      "message": "nit: If you drop the comment and return a MaybeLocal it\u0027s maybe more obvious?\n\n```suggestion\nMaybeLocal\u003cString\u003e Shell::ReadFromStdin(Isolate* isolate) {\n```",
+      "range": {
+        "startLine": 3151,
+        "startChar": 0,
+        "endLine": 3152,
+        "endChar": 14
+      },
+      "revId": "e64ac424937173760015f163f8eb74074c8c9fa9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e67485d_4428d5b5",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3175,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2025-08-20T12:31:25Z",
+      "side": 1,
+      "message": "nit: you could move this check to the end of the while loop and drop the tmp",
+      "range": {
+        "startLine": 3175,
+        "startChar": 0,
+        "endLine": 3175,
+        "endChar": 46
+      },
+      "revId": "e64ac424937173760015f163f8eb74074c8c9fa9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c0bb729_84d0dffd",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3193,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2025-08-20T12:31:25Z",
+      "side": 1,
+      "message": "not needed since we\u0027re always returning here",
+      "range": {
+        "startLine": 3192,
+        "startChar": 0,
+        "endLine": 3193,
+        "endChar": 15
+      },
+      "revId": "e64ac424937173760015f163f8eb74074c8c9fa9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99c9a410_b25b5503",
+        "filename": "test/mjsunit/regress/regress-437956096.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2025-08-20T12:31:25Z",
+      "side": 1,
+      "message": "nit: this would probably run much faster if you create the arg string only once no?",
+      "range": {
+        "startLine": 9,
+        "startChar": 35,
+        "endLine": 10,
+        "endChar": 35
+      },
+      "revId": "e64ac424937173760015f163f8eb74074c8c9fa9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
