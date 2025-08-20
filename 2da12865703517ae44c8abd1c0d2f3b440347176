@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd003ae0_2ef75395",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-08-20T04:52:28Z",
+      "side": 1,
+      "message": "Looks good to me with a few optional suggestions.",
+      "revId": "2da12865703517ae44c8abd1c0d2f3b440347176",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70af3bcf_a6bbf0e0",
+        "filename": "src/compiler/backend/riscv/instruction-selector-riscv64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1059,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-08-20T04:52:28Z",
+      "side": 1,
+      "message": "Are we actually matching this pattern?",
+      "revId": "2da12865703517ae44c8abd1c0d2f3b440347176",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b114f86f_71649ed4",
+        "filename": "src/compiler/backend/riscv/instruction-selector-riscv64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1070,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-08-20T04:52:28Z",
+      "side": 1,
+      "message": "I like the version where you just compute the opcode and share the call to `selector-\u003eEmit`:\n\n```\nInstructionCode opcode \u003d input_op.Is\u003cOpmask::kWord64Add\u003e()\n    ? kRiscvAdd32\n    : kRiscvSub32;\n```",
+      "revId": "2da12865703517ae44c8abd1c0d2f3b440347176",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ca6ab42_c3d9374c",
+        "filename": "src/compiler/backend/riscv/instruction-selector-riscv64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1191,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-08-20T04:52:28Z",
+      "side": 1,
+      "message": "Maybe only do the `Get(value)` call once and stuff it in a local variable?",
+      "revId": "2da12865703517ae44c8abd1c0d2f3b440347176",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1a44fa5_778dad59",
+        "filename": "src/compiler/backend/riscv/instruction-selector-riscv64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1196,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-08-20T04:52:28Z",
+      "side": 1,
+      "message": "Consider using a conditional ternary operator here to make it (even) easier to see that the opcode always gets a proper value.",
+      "revId": "2da12865703517ae44c8abd1c0d2f3b440347176",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
