@@ -144,6 +144,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9a749a0_3d2db5c4",
+        "filename": "src/codegen/external-reference.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1057,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-08-20T08:40:15Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "c18e83b2_88ee484c",
+      "range": {
+        "startLine": 1057,
+        "startChar": 2,
+        "endLine": 1057,
+        "endChar": 10
+      },
+      "revId": "c98d7b09e63a9fef470b85ddd5b2a17aa44f6bd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7e8588c0_039c9b85",
