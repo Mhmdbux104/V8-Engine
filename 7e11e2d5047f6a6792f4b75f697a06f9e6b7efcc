@@ -305,6 +305,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "05653a89_9a57c243",
+        "filename": "src/compiler/turboshaft/turbolev-graph-builder.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1313,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-08-20T15:44:17Z",
+      "side": 1,
+      "message": "Done. There is still no eager deopt, in Turbolev, but the inlining works.",
+      "parentUuid": "2883ece6_5059631f",
+      "revId": "7e11e2d5047f6a6792f4b75f697a06f9e6b7efcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "01152234_541afa97",
         "filename": "src/compiler/turboshaft/turbolev-graph-builder.cc",
         "patchSetId": 7

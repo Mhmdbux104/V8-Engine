@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "67e3df13_d9894802",
+        "filename": "src/compiler/turboshaft/wasm-in-js-inlining-reducer-inl.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 1281,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-08-20T15:44:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "42892e03_155cd1d6",
+      "range": {
+        "startLine": 1279,
+        "startChar": 0,
+        "endLine": 1281,
+        "endChar": 54
+      },
+      "revId": "f2fd7aedf7a51e16e2e59b7873ae373eb7fc49bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d1b9f778_99577944",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-08-20T14:13:17Z",
       "side": 1,
       "message": "```suggestion\n        inlined_function_data_-\u003enative_module,\n        inlined_function_data_-\u003efunction_index, inlined_args);\n```",
+      "range": {
+        "startLine": 272,
+        "startChar": 0,
+        "endLine": 273,
+        "endChar": 69
+      },
+      "revId": "f2fd7aedf7a51e16e2e59b7873ae373eb7fc49bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad1c940a_7c7410d1",
+        "filename": "src/wasm/wrappers-inl.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-08-20T15:44:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d1b9f778_99577944",
       "range": {
         "startLine": 272,
         "startChar": 0,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a988367a_e0547466",
+        "filename": "src/wasm/wrappers-inl.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-08-20T15:44:17Z",
+      "side": 1,
+      "message": "You are right, it can be moved inside `InlineWasmFunctionInsideWrapper`.",
+      "parentUuid": "e76b9172_5c2e1a94",
+      "range": {
+        "startLine": 369,
+        "startChar": 0,
+        "endLine": 379,
+        "endChar": 22
+      },
+      "revId": "f2fd7aedf7a51e16e2e59b7873ae373eb7fc49bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4badaece_1554b02f",
@@ -83,6 +155,30 @@
       "writtenOn": "2025-08-20T14:13:17Z",
       "side": 1,
       "message": "Can we do:\n```suggestion\n    NativeModule* native_module \u003d nullptr;\n    uint32_t function_index \u003d -1;\n```\nOr something similar? I\u0027m always afraid of uninitialized values and I prefer to get clear crashes on them. 😊",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 28
+      },
+      "revId": "f2fd7aedf7a51e16e2e59b7873ae373eb7fc49bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6255475e_f6de77b3",
+        "filename": "src/wasm/wrappers.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-08-20T15:44:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4badaece_1554b02f",
       "range": {
         "startLine": 61,
         "startChar": 0,
