@@ -16,6 +16,24 @@
       "message": "Giving owners-override as this was already approved in https://chromium-review.googlesource.com/c/v8/v8/+/6849502\n\n@tikuta@chromium.org: Right now the fact that this isn\u0027t fixed is what protects us from the autoroller landing the roll which breaks in the CI (not CQ) due to the other issue. Is the issue with the target_cpu vs. host_cpu vs. current_cpu fixed?\nIf yes, we can land this CL.",
       "revId": "045dc7a8740d932b14667f5def35876f6a4de4df",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8eaccaeb_52e958c9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2025-08-20T09:11:00Z",
+      "side": 1,
+      "message": "\u003e Is the issue with the target_cpu vs. host_cpu vs. current_cpu fixed?\n\nYes, I just relanded fix for that in https://crrev.com/c/6860943",
+      "parentUuid": "842ff092_cf806100",
+      "revId": "045dc7a8740d932b14667f5def35876f6a4de4df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
