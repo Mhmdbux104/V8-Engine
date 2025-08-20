@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b87ed11_c6f4653c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-08-20T06:57:13Z",
+      "side": 1,
+      "message": "ptal",
+      "revId": "e0f21c450db36fc5ef87764816dbf9b4dd1074f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1be65db_e7059ae6",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3372,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-08-20T06:57:13Z",
+      "side": 1,
+      "message": "This is the only real change here.",
+      "range": {
+        "startLine": 3372,
+        "startChar": 11,
+        "endLine": 3372,
+        "endChar": 31
+      },
+      "revId": "e0f21c450db36fc5ef87764816dbf9b4dd1074f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
