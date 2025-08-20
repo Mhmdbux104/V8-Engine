@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db3518e1_4fd856ec",
+        "filename": "test/unittests/unittests.status",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-08-20T05:26:15Z",
+      "side": 1,
+      "message": "This is now more specific than before when we skipped more tests using wildcards.",
+      "revId": "1ea7fd4c97c2a454abd7cdf1904057c4d3b370d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a56f2ee_b1e39789",
+        "filename": "test/unittests/unittests.status",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-08-20T05:26:15Z",
+      "side": 1,
+      "message": "With this change and the generalization of the skipping above, the unit tests now pass on macOS when using a simulator-enabled build.",
+      "revId": "1ea7fd4c97c2a454abd7cdf1904057c4d3b370d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
