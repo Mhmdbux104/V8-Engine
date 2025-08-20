@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8529ef77_42ab64a8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-08-20T16:17:12Z",
+      "side": 1,
+      "message": "ptal, fixes: https://chromium-review.googlesource.com/c/v8/v8/+/6865997/1..2\n\nI checked with saelo@ and we decided to avoid the complexity in the scopes for now and just use a CHECK here to work around the problem",
+      "revId": "cc5af64d2655c16e9ba6bd133421013bdf853fea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
