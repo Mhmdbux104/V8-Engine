@@ -60,6 +60,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5b883581_df41a8c4",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3152,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2025-08-20T16:03:55Z",
+      "side": 1,
+      "message": "I\u0027d rather not, as this is passed to `ReturnValue\u003cT\u003e::Set` which expects an empty handle and has its own logic [1]. The other call site also takes care of this [2].\n\n[1]: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/d8/d8.cc;drc\u003dd0b691733dbff2cc2bc558554ae4a5b70ee5c4df;l\u003d4993\n[2]: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/d8/d8.cc;drc\u003dd0b691733dbff2cc2bc558554ae4a5b70ee5c4df;l\u003d5052",
+      "parentUuid": "c82c7501_466ed255",
+      "range": {
+        "startLine": 3151,
+        "startChar": 0,
+        "endLine": 3152,
+        "endChar": 14
+      },
+      "revId": "e64ac424937173760015f163f8eb74074c8c9fa9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9e67485d_4428d5b5",
         "filename": "src/d8/d8.cc",
         "patchSetId": 1
@@ -71,6 +95,30 @@
       "writtenOn": "2025-08-20T12:31:25Z",
       "side": 1,
       "message": "nit: you could move this check to the end of the while loop and drop the tmp",
+      "range": {
+        "startLine": 3175,
+        "startChar": 0,
+        "endLine": 3175,
+        "endChar": 46
+      },
+      "revId": "e64ac424937173760015f163f8eb74074c8c9fa9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85bf463e_f33248d9",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3175,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2025-08-20T16:03:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9e67485d_4428d5b5",
       "range": {
         "startLine": 3175,
         "startChar": 0,
@@ -104,6 +152,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "80282be3_d62b336c",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3193,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2025-08-20T16:03:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5c0bb729_84d0dffd",
+      "range": {
+        "startLine": 3192,
+        "startChar": 0,
+        "endLine": 3193,
+        "endChar": 15
+      },
+      "revId": "e64ac424937173760015f163f8eb74074c8c9fa9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "99c9a410_b25b5503",
@@ -117,6 +189,30 @@
       "writtenOn": "2025-08-20T12:31:25Z",
       "side": 1,
       "message": "nit: this would probably run much faster if you create the arg string only once no?",
+      "range": {
+        "startLine": 9,
+        "startChar": 35,
+        "endLine": 10,
+        "endChar": 35
+      },
+      "revId": "e64ac424937173760015f163f8eb74074c8c9fa9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "12d32a70_5a633154",
+        "filename": "test/mjsunit/regress/regress-437956096.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2025-08-20T16:03:55Z",
+      "side": 1,
+      "message": "I took the test unchanged from the fuzzer...\nYes, you\u0027re right of course.",
+      "parentUuid": "99c9a410_b25b5503",
       "range": {
         "startLine": 9,
         "startChar": 35,
