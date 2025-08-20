@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "708c43a5_7ee6dab3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-08-20T11:14:14Z",
+      "side": 1,
+      "message": "@olivf: Could you PTAL at the maglev changes?",
+      "revId": "5e7cc1a46c4caa6ede1247eda2d8487eaaa74af0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
