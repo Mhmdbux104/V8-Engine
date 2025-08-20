@@ -215,6 +215,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b40dd485_55f79d91",
+        "filename": "src/compiler/turboshaft/turbolev-graph-builder.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1313,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-08-20T13:49:59Z",
+      "side": 1,
+      "message": "Yes, for i64 it throws the expected exception. So it really seems like we might change the implementation, but we need to test.\n\nRegarding testing, it is worth noting that in the old implementation the tests that the wrappers were actually inlined was done using `%ObserveNode`. This is a mechanism that allows a C++ callback to be called when the TurboGraph nodes are created or modified in the TF graph and verify the graph changes (for example `JSCall -\u003e JSWasm Call`, see https://crsrc.org/c/v8/test/cctest/test-js-to-wasm.cc#:~:text\u003dcompiler%3A%3AModificationObserver,%7D)%3B.\n\nWhen we ported the test to be a mjsunit test we kept the `%ObserveNode` directives, which however have no effect in mjsunit tests (see https://crsrc.org/c/v8/test/mjsunit/wasm/wrapper-inlining-lazy-deopt.js;drc\u003dea070fb280452a75b5c4a441632ef73b79668dbd;l\u003d67).\nSo, that mjsunit test only checks whether the possible inlining doesn\u0027t change the function result but not that the wrapper was actually inlined.\n\nIs there a way to verify the inlining in Turbolev/Turboshaft? Maybe we should add a flag `trace_js_wasm_wrappers_inlining` that traces something when a wrapper is inlined?\n\nHowever, the first issue is that for the point 1), no feedback seems to be collected by Turbolev in the `CallKnownJSFunction` node. In the old implementation the `SpeculationMode` was passed directly as argument to `JSOperatorBuilder::Call(...)`, together with the FeedbackSource, but the speculation_mode was not calculated from the feedback as we do in Turbolev.",
+      "parentUuid": "230bba55_07c5cd10",
+      "revId": "7e11e2d5047f6a6792f4b75f697a06f9e6b7efcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "01152234_541afa97",
         "filename": "src/compiler/turboshaft/turbolev-graph-builder.cc",
         "patchSetId": 7
