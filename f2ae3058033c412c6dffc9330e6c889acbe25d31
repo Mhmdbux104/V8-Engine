@@ -556,6 +556,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "530b1637_1c0dbdab",
+        "filename": "src/compiler/turboshaft/wasm-in-js-inlining-reducer-inl.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 1286,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-08-20T14:13:17Z",
+      "side": 1,
+      "message": "Happy to help, I have never used `requires` so far but looks much better than any `std::enable_if_t` that could be used to achieve a similar thing prior to C++20. 😊\n\nEdit: Oh no, now I did a quick code search in V8 to verify that we can indeed use it and there isn\u0027t a weird platform for which we can\u0027t use concepts, yet, and it seems `requires requires(` is a thing where the first requires is a requires-clause and the second requires is a requires-expression...\nMaybe even with C++20, things can\u0027t be nice. 😂\n\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/src/base/small-vector.h;l\u003d240;drc\u003d794c00750d7a35df2e44207ecb4740b52da36176",
+      "parentUuid": "79ff21ea_b4535379",
+      "range": {
+        "startLine": 1286,
+        "startChar": 25,
+        "endLine": 1286,
+        "endChar": 29
+      },
+      "revId": "f2ae3058033c412c6dffc9330e6c889acbe25d31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0954d355_a39b8b37",

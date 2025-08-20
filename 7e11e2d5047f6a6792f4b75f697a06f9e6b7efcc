@@ -233,6 +233,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c7771629_75576ee8",
+        "filename": "src/compiler/turboshaft/turbolev-graph-builder.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1313,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-08-20T14:13:17Z",
+      "side": 1,
+      "message": "\u003e So it really seems like we might change the implementation, but we need to test.\n\nYes, looking at things like `CanTransformFast` it seems that for parameters we don\u0027t make any assumptions, not sure about the callee.\n\n\u003e Is there a way to verify the inlining in Turbolev/Turboshaft? Maybe we should add a flag trace_js_wasm_wrappers_inlining that traces something when a wrapper is inlined?\n\nSee this comment, yes, I believe we need tracing: https://chromium-review.googlesource.com/c/v8/v8/+/6818818/comments/5d94acd9_d2f20182 😊\n\n\u003e However, the first issue is that for the point 1), no feedback seems to be collected by Turbolev in the CallKnownJSFunction node.\n\nHow do we ever inline the wrapper with `turbolev` then, i.e. how is the code in this CL reachable?",
+      "parentUuid": "b40dd485_55f79d91",
+      "revId": "7e11e2d5047f6a6792f4b75f697a06f9e6b7efcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "01152234_541afa97",
         "filename": "src/compiler/turboshaft/turbolev-graph-builder.cc",
         "patchSetId": 7

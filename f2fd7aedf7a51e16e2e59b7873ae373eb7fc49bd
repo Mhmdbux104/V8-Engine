@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42892e03_155cd1d6",
+        "filename": "src/compiler/turboshaft/wasm-in-js-inlining-reducer-inl.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 1281,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-08-20T14:13:17Z",
+      "side": 1,
+      "message": "I was very confused by this, so maybe we shouldn\u0027t use the same curly braces for default-constructing the optional vs. actually constructing the content.\n```suggestion\n      inlined_function_data;\n  if (v8_flags.turboshaft_wasm_in_js_inlining) {\n    inlined_function_data \u003d {native_module, func_idx};\n```\nThis might be obvious to anyone used to modern C++ but for me `a \u003d {}` and `a \u003d {1}` looks very similar and it\u0027s just the weirdness of curly braces being used for std::initializer_lists and for constructor calls and for C initializers that makes this surprisingly difficult to understand?",
+      "range": {
+        "startLine": 1279,
+        "startChar": 0,
+        "endLine": 1281,
+        "endChar": 54
+      },
+      "revId": "f2fd7aedf7a51e16e2e59b7873ae373eb7fc49bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1b9f778_99577944",
+        "filename": "src/wasm/wrappers-inl.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-08-20T14:13:17Z",
+      "side": 1,
+      "message": "```suggestion\n        inlined_function_data_-\u003enative_module,\n        inlined_function_data_-\u003efunction_index, inlined_args);\n```",
+      "range": {
+        "startLine": 272,
+        "startChar": 0,
+        "endLine": 273,
+        "endChar": 69
+      },
+      "revId": "f2fd7aedf7a51e16e2e59b7873ae373eb7fc49bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e76b9172_5c2e1a94",
+        "filename": "src/wasm/wrappers-inl.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-08-20T14:13:17Z",
+      "side": 1,
+      "message": "I\u0027m not sure if I commented this on this pattern or a different one but maybe we should make this a helper function and call it here and for the non-fast path?",
+      "range": {
+        "startLine": 369,
+        "startChar": 0,
+        "endLine": 379,
+        "endChar": 22
+      },
+      "revId": "f2fd7aedf7a51e16e2e59b7873ae373eb7fc49bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4badaece_1554b02f",
+        "filename": "src/wasm/wrappers.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-08-20T14:13:17Z",
+      "side": 1,
+      "message": "Can we do:\n```suggestion\n    NativeModule* native_module \u003d nullptr;\n    uint32_t function_index \u003d -1;\n```\nOr something similar? I\u0027m always afraid of uninitialized values and I prefer to get clear crashes on them. 😊",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 28
+      },
+      "revId": "f2fd7aedf7a51e16e2e59b7873ae373eb7fc49bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
