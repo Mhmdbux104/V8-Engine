@@ -16,6 +16,23 @@
       "message": "PTAL, one more.\nThanks!",
       "revId": "134ef9794013fc07fe9c2246fddd689f8b776fe5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54960af1_8cd42cdd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2025-08-20T10:03:47Z",
+      "side": 1,
+      "message": "Camillo, PTAL at this.\n(I missed that Marja was fully OOO for some time.)\nThanks!",
+      "revId": "134ef9794013fc07fe9c2246fddd689f8b776fe5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
