@@ -486,6 +486,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "59c43fd2_cbfb88ff",
+        "filename": "src/compiler/turboshaft/wasm-in-js-inlining-reducer-inl.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 1286,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-08-20T08:00:46Z",
+      "side": 1,
+      "message": "You could do something like this: https://godbolt.org/z/zzcTbzrzj\nNot sure if there is a more elegant way but it seems to work.",
+      "parentUuid": "c2473fb8_9a76be90",
+      "range": {
+        "startLine": 1286,
+        "startChar": 25,
+        "endLine": 1286,
+        "endChar": 29
+      },
+      "revId": "f2ae3058033c412c6dffc9330e6c889acbe25d31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0954d355_a39b8b37",
         "filename": "src/compiler/turboshaft/wasm-in-js-inlining-reducer-inl.h",
         "patchSetId": 13
