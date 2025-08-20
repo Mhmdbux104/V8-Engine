@@ -197,6 +197,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "230bba55_07c5cd10",
+        "filename": "src/compiler/turboshaft/turbolev-graph-builder.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1313,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-08-20T08:13:11Z",
+      "side": 1,
+      "message": "Taking these examples, if we use `Builtin::BigIntToI64` for `i64`, what happens if we don\u0027t provide a bigint but a number? Does it throw the correct exception?\nIf yes, then that would be totally fine not to deoptimize if we don\u0027t implement any assumptions on what the input can be. If we however assume that the input for an `i32` is something that can be converted to a number (e.g. not bigint, not symbol(?) etc.), then we\u0027d need to ensure that we have proper eager deopts there.\n\nIf we change the behavior, we\u0027ll need tests that for the different variable types each test that it works to:\n1) collect feedback with the correct type\n2) inline the wrapper\n3a) call it with a type convertible to the correct type\n3b) call it with a type not convertible to the correct type --\u003e conversion error\n3c) call a different wasm function with the same signature\n3d) call a different wasm function with a different signature\n3e) call a JS function\n\n3a-3e probably need to each be their own test cases with their own wasm modules and functions, so that they don\u0027t reuse existing feedback.\nIf anything for 3a-3e triggers a deopt in the new implementation, then after tiering up again, it shouldn\u0027t trigger a deopt if we repeat the corresponding action afterwards as the feedback should\u0027ve been updated during deoptimization.\n\nWe should spend the time on making sure this all behaves correctly.\nThis would be easier if we implemented it consistent to the old implementation as that already has decent coverage but I\u0027m not convinced that there are necessarily good reasons why the old implementation behaves how it does right now.",
+      "parentUuid": "20807d6f_1344b621",
+      "revId": "7e11e2d5047f6a6792f4b75f697a06f9e6b7efcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "01152234_541afa97",
         "filename": "src/compiler/turboshaft/turbolev-graph-builder.cc",
         "patchSetId": 7
