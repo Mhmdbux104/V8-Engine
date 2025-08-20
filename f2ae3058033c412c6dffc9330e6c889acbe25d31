@@ -462,6 +462,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c2473fb8_9a76be90",
+        "filename": "src/compiler/turboshaft/wasm-in-js-inlining-reducer-inl.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 1286,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-08-20T07:37:04Z",
+      "side": 1,
+      "message": "I could try to use `if constexpr (std::is_base_of_v\u003c...\u003e` to call `TryInlineWasmCall` only when Assembler\u003cReducersList\u003e contains `WasmInJSInliningReducer\u003cNext\u003e`, but how to specify `Next`, here?",
+      "parentUuid": "1f25ef2c_67255cb7",
+      "range": {
+        "startLine": 1286,
+        "startChar": 25,
+        "endLine": 1286,
+        "endChar": 29
+      },
+      "revId": "f2ae3058033c412c6dffc9330e6c889acbe25d31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0954d355_a39b8b37",
         "filename": "src/compiler/turboshaft/wasm-in-js-inlining-reducer-inl.h",
         "patchSetId": 13
