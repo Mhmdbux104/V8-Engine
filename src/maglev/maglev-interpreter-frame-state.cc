@@ -176,7 +176,8 @@ KnownNodeAspects::KnownNodeAspects(const KnownNodeAspects& other,
       may_have_aliasing_contexts_(
           KnownNodeAspects::ContextSlotLoadsAlias::kNone),
       effect_epoch_(other.effect_epoch_),
-      node_infos(zone) {
+      node_infos(zone),
+      virtual_objects_(other.virtual_objects_) {
   if (!other.any_map_for_any_node_is_unstable) {
     node_infos = other.node_infos;
 #ifdef DEBUG
