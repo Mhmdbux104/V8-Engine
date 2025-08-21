@@ -87,6 +87,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "78e959f9_6eead851",
+        "filename": "include/v8-isolate.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 616,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-08-21T13:43:58Z",
+      "side": 1,
+      "message": "Going by analogy again, we might need to add this to the list of features in `PublishDetectedFeatures` https://source.chromium.org/chromium/chromium/src/+/main:v8/src/wasm/module-compiler.cc;l\u003d1698 as well, right?",
+      "parentUuid": "1c4f9c70_727e96c9",
+      "revId": "e5dfa8d3127dc2064e85ae0da2923d7a50735ad6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "7b0c8a4e_5a0109ff",
