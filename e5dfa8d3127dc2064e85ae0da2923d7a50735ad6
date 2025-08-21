@@ -107,6 +107,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "c652676d_f169b134",
+        "filename": "include/v8-isolate.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 616,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-08-21T16:15:31Z",
+      "side": 1,
+      "message": "Another great catch! →https://chromium-review.googlesource.com/c/v8/v8/+/6871497",
+      "parentUuid": "78e959f9_6eead851",
+      "revId": "e5dfa8d3127dc2064e85ae0da2923d7a50735ad6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "7b0c8a4e_5a0109ff",
         "filename": "test/cctest/wasm/test-wasm-serialization.cc",
         "patchSetId": 1
