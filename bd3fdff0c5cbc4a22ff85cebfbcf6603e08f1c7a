@@ -22,6 +22,30 @@
       },
       "revId": "bd3fdff0c5cbc4a22ff85cebfbcf6603e08f1c7a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b32a2492_5e7bf0ab",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 7796,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-08-21T16:38:47Z",
+      "side": 1,
+      "message": "Got my CL chain out of order -- done.",
+      "parentUuid": "6ab368e6_fc4f1d21",
+      "range": {
+        "startLine": 7796,
+        "startChar": 42,
+        "endLine": 7796,
+        "endChar": 46
+      },
+      "revId": "bd3fdff0c5cbc4a22ff85cebfbcf6603e08f1c7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
