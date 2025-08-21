@@ -16,6 +16,23 @@
       "message": "We\u0027re seeing build bot issue where mksnapshot fails to allocate a proper code range: https://ci.chromium.org/ui/p/v8/builders/ci/V8%20Linux%20-%20riscv32%20-%20sim%20-%20builder/19531/overview.",
       "revId": "b4d50255ade45832e4fe38fd08e8c09bac947f56",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9150a9d1_77cc42a6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1572588
+      },
+      "writtenOn": "2025-08-21T07:01:20Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "b4d50255ade45832e4fe38fd08e8c09bac947f56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
