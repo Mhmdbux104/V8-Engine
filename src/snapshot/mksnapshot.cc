@@ -233,6 +233,14 @@ int main(int argc, char** argv) {
   // TODO(jgruber): Re-enable once a better fix is available.
   i::v8_flags.use_ic = false;
 
+#if V8_TARGET_ARCH_RISCV32
+  // TODO(kasperl@rivosinc.com): On riscv32, we're seeing build bot failures
+  // due to an inability to allocate a suitable code when running mksnapshot.
+  // We temporarily enable additional tracing to help debug the issue, but we
+  // should remove this again once the underlying issue has been resolved.
+  i::v8_flags.trace_code_range_allocation = true;
+#endif
+
   // Print the usage if an error occurs when parsing the command line
   // flags or if the help flag is set.
   using HelpOptions = i::FlagList::HelpOptions;
