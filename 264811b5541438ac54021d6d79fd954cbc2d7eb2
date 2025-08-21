@@ -16,6 +16,24 @@
       "message": "PTAL",
       "revId": "264811b5541438ac54021d6d79fd954cbc2d7eb2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "caf44596_41f69826",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2025-08-21T15:30:10Z",
+      "side": 1,
+      "message": "I forgot to add a test, I\u0027ll prepare one. I\u0027ll ping here when it\u0027s ready, feel free to wait until then to review.",
+      "parentUuid": "7ec65087_0d9fa239",
+      "revId": "264811b5541438ac54021d6d79fd954cbc2d7eb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
