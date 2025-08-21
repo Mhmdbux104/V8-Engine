@@ -56,6 +56,30 @@
       },
       "revId": "3e5548d57f7ecb1780e9aa0a72a56d77fd1a08d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db83243a_3925417d",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-08-21T09:17:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d51e4d4d_79ed4227",
+      "range": {
+        "startLine": 411,
+        "startChar": 54,
+        "endLine": 411,
+        "endChar": 68
+      },
+      "revId": "3e5548d57f7ecb1780e9aa0a72a56d77fd1a08d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
