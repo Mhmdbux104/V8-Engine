@@ -52,6 +52,46 @@
       "parentUuid": "caf44596_41f69826",
       "revId": "264811b5541438ac54021d6d79fd954cbc2d7eb2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "746df83f_3b654f20",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-08-21T18:21:43Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "264811b5541438ac54021d6d79fd954cbc2d7eb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba0995b1_0c716acc",
+        "filename": "src/builtins/arraybuffer.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-08-21T18:21:43Z",
+      "side": 1,
+      "message": "Ha, at first I thought \"that\u0027ll overflow exactly in the case you care about\", but it turns out it\u0027ll detect that and return a HeapNumber instead. Cool technology.",
+      "range": {
+        "startLine": 63,
+        "startChar": 12,
+        "endLine": 63,
+        "endChar": 18
+      },
+      "revId": "264811b5541438ac54021d6d79fd954cbc2d7eb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
