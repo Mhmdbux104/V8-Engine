@@ -332,6 +332,22 @@ class JSTypedArray
   static constexpr size_t kMaxByteLength = JSArrayBuffer::kMaxByteLength;
   static_assert(kMaxByteLength == v8::TypedArray::kMaxByteLength);
 
+<<<<<<< PATCH SET (f118c4df10e9459968720b5d752c0faddb491b8d [M138-LTS][typed-array] Read length & elements kind once for)
+<<<<<<< HEAD   (c9a52537959f64d55de753376a4d250acb666273 Version 13.8.258.33)
+  // [length]: length of typed array in elements.
+  DECL_PRIMITIVE_GETTER(length, size_t)
+||||||| BASE   (162dce842ad2f6445064a8868a86f4327554a3aa [sandbox][fuzzing] Add support for fuzzing with hardware san)
+=======
+  static constexpr std::pair<ExternalArrayType, size_t> TypeAndElementSizeFor(
+      ElementsKind);
+>>>>>>> CHANGE (0197c35257c251680eb0f56bee9f9a9eeea6ac2a [typed-array] Read length & elements kind once for copy)
+
+||||||| BASE      (c9a52537959f64d55de753376a4d250acb666273 Version 13.8.258.33)
+  // [length]: length of typed array in elements.
+  DECL_PRIMITIVE_GETTER(length, size_t)
+
+=======
+>>>>>>> BASE      (21cda6258d8844a3b79263aa7db589971b356445 [M138-LTS][float16array] Preserve bit pattern in slice())
   DECL_GETTER(base_pointer, Tagged<Object>)
   DECL_ACQUIRE_GETTER(base_pointer, Tagged<Object>)
 
@@ -340,7 +356,7 @@ class JSTypedArray
       Isolate* isolate, DirectHandle<JSTypedArray> o, DirectHandle<Object> key,
       PropertyDescriptor* desc, Maybe<ShouldThrow> should_throw);
 
-  ExternalArrayType type();
+  ExternalArrayType type() const;
   V8_EXPORT_PRIVATE size_t element_size() const;
 
   V8_EXPORT_PRIVATE Handle<JSArrayBuffer> GetBuffer(Isolate* isolate);
