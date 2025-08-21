@@ -3894,6 +3894,10 @@ TNode<Code> CodeStubAssembler::LoadInterpreterDataInterpreterTrampoline(
       data, offsetof(InterpreterData, interpreter_trampoline_)));
 }
 
+TNode<Int32T> CodeStubAssembler::LoadCodeParameterCount(TNode<Code> code) {
+  return LoadObjectField<Uint16T>(code, Code::kParameterCountOffset);
+}
+
 TNode<Int32T> CodeStubAssembler::LoadBytecodeArrayParameterCount(
     TNode<BytecodeArray> bytecode_array) {
   return LoadObjectField<Uint16T>(bytecode_array,

@@ -110,9 +110,18 @@ TF_BUILTIN(DebugBreakTrampoline, CodeStubAssembler) {
 
   BIND(&tailcall_to_shared);
   // Tail call into code object on the SharedFunctionInfo.
-  // TODO(saelo): this is not safe. We either need to validate the parameter
-  // count here or obtain the code from the dispatch table.
   TNode<Code> code = GetSharedFunctionInfoCode(shared);
+
+#ifdef V8_ENABLE_SANDBOX
+  // Check that the code has a matching parameter count. This ensures that
+  // the target code will correctly tear down parameters when leaving.
+  static_assert(V8_JS_LINKAGE_INCLUDES_DISPATCH_HANDLE_BOOL);
+  CSA_SBXCHECK(
+      this,
+      Word32Equal(LoadCodeParameterCount(code),
+                  LoadParameterCountFromJSDispatchTable(dispatch_handle)));
+#endif  // V8_ENABLE_SANDBOX
+
   TailCallJSCode(code, context, function, new_target, arg_count,
                  dispatch_handle);
 }
