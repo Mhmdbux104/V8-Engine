@@ -39,6 +39,30 @@
       },
       "revId": "21b3db79057fa575ffce04015cfa7415d10d999f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "41f1e929_730fdf52",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 12426,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-08-21T11:00:37Z",
+      "side": 1,
+      "message": "Indeed. And I think it should continue like that.\n\nAfter some thinking, the problem is not just here, but in TryGetPossibleMaps. It is reading the last object associated to the inlined allocation, an object that it might not be visible by the virtual object list. So I fixed that instead. We return no possible maps, which returns kMayBeInPrototypeChain.\n\nTryGetPossibleMaps was actually wrong already, we need to do a FindAllocatedWith, since we could have 2 branches, the first modify the object in the InlinedAllocation (last modified object), and then the second needs to find the correct (previous version) of the object.",
+      "parentUuid": "c0d1a88e_58173e22",
+      "range": {
+        "startLine": 12426,
+        "startChar": 17,
+        "endLine": 12426,
+        "endChar": 51
+      },
+      "revId": "21b3db79057fa575ffce04015cfa7415d10d999f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
