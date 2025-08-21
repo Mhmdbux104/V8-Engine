@@ -272,8 +272,9 @@ class Builtins {
 
   static inline constexpr Builtin CallFunction(
       ConvertReceiverMode = ConvertReceiverMode::kAny);
+  enum CallerKind { kUnknown, kApply, kCall };
   static inline constexpr Builtin Call(
-      ConvertReceiverMode = ConvertReceiverMode::kAny);
+      ConvertReceiverMode = ConvertReceiverMode::kAny, CallerKind = kUnknown);
   // Whether the given builtin is one of the JS function call builtins.
   static inline constexpr bool IsAnyCall(Builtin builtin);
 
@@ -481,7 +482,8 @@ class Builtins {
 
   static void Generate_CallBoundFunctionImpl(MacroAssembler* masm);
 
-  static void Generate_Call(MacroAssembler* masm, ConvertReceiverMode mode);
+  static void Generate_Call(MacroAssembler* masm, ConvertReceiverMode mode,
+                            CallerKind kind = CallerKind::kUnknown);
 
   static void Generate_CallOrConstructVarargs(MacroAssembler* masm,
                                               Builtin target_builtin);
