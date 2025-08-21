@@ -110,6 +110,30 @@
       },
       "revId": "3a69e6f0ecbb3cd218226c8baa82f58cec8828d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3d7c247_0dc08a46",
+        "filename": "src/tracing/perfetto-logger.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2025-08-21T08:50:42Z",
+      "side": 1,
+      "message": "Re other types: If I understood correctly they don\u0027t get reported here but end up in the WriteJsCode above.\n\nI\u0027m fine with TYPE_UNKNOWN if you have time to do the follow up work and fix it properly so this is consistently reported to perfetto.",
+      "parentUuid": "80821c90_7f6fec5d",
+      "range": {
+        "startLine": 298,
+        "startChar": 0,
+        "endLine": 298,
+        "endChar": 36
+      },
+      "revId": "3a69e6f0ecbb3cd218226c8baa82f58cec8828d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
