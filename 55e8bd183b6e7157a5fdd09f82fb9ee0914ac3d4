@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26fa6c2a_c932f75a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2025-08-21T08:47:43Z",
+      "side": 1,
+      "message": "FYI: OOO this week, will only be able to have a look next week",
+      "revId": "55e8bd183b6e7157a5fdd09f82fb9ee0914ac3d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
