@@ -1623,6 +1623,9 @@
   # counters are shared across isolates.
   'wasm/wasm-code-coverage': [SKIP],
 
+  # This test tests that some functions begin compiled in Liftoff, which does
+  # not hold given cross-isolate code cache.
+  'wasm/compilation-hints/compilation-priority': [SKIP],
 }],  # 'isolates'
 
 ##############################################################################
