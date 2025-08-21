@@ -1753,6 +1753,8 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
   TNode<Code> LoadInterpreterDataInterpreterTrampoline(
       TNode<InterpreterData> data);
 
+  TNode<Int32T> LoadCodeParameterCount(TNode<Code> code);
+
   TNode<Int32T> LoadBytecodeArrayParameterCount(
       TNode<BytecodeArray> bytecode_array);
   TNode<Int32T> LoadBytecodeArrayParameterCountWithoutReceiver(
