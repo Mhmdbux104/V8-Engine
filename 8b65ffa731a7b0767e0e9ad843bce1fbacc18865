@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9f552f2_181b5b0d",
+        "filename": "src/builtins/builtins-internal-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-08-21T15:19:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "93e39942_77eff4e4",
+      "revId": "8b65ffa731a7b0767e0e9ad843bce1fbacc18865",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "da0e6e8b_6aef28e4",
@@ -65,6 +83,24 @@
       "writtenOn": "2025-08-21T14:57:16Z",
       "side": 1,
       "message": "Is there a chance we could move this into `TailCallJSCode` to make that function secure by design?",
+      "revId": "8b65ffa731a7b0767e0e9ad843bce1fbacc18865",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9dd3bbae_0dfdccec",
+        "filename": "src/builtins/builtins-internal-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-08-21T15:19:14Z",
+      "side": 1,
+      "message": "With enabled leaptiering (which is the default for sandbox config) there\u0027re only two other usages (in `TailCallJSFunction` and `TieringBuiltinImpl`) and they doesn\u0027t require this check because they load the code from the dispatch table entry.\n\nI think we can leave it like this. Otherwise we\u0027d have to add two versions of `TailCallJSCode` (checked and non-checked) and there would still be a room for confusion which one to use.",
+      "parentUuid": "da0e6e8b_6aef28e4",
       "revId": "8b65ffa731a7b0767e0e9ad843bce1fbacc18865",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
