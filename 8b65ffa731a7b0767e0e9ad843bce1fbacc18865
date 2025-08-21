@@ -16,6 +16,57 @@
       "message": "PTAL",
       "revId": "8b65ffa731a7b0767e0e9ad843bce1fbacc18865",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f514fd2_96bea2fe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2025-08-21T14:57:16Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "8b65ffa731a7b0767e0e9ad843bce1fbacc18865",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93e39942_77eff4e4",
+        "filename": "src/builtins/builtins-internal-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2025-08-21T14:57:16Z",
+      "side": 1,
+      "message": "Could this be `#ifdef V8_ENABLE_SANDBOX` with a `static_assert` for `V8_JS_LINKAGE_INCLUDES_DISPATCH_HANDLE`? That maybe makes it more clear what this code is for.",
+      "revId": "8b65ffa731a7b0767e0e9ad843bce1fbacc18865",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da0e6e8b_6aef28e4",
+        "filename": "src/builtins/builtins-internal-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2025-08-21T14:57:16Z",
+      "side": 1,
+      "message": "Is there a chance we could move this into `TailCallJSCode` to make that function secure by design?",
+      "revId": "8b65ffa731a7b0767e0e9ad843bce1fbacc18865",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
