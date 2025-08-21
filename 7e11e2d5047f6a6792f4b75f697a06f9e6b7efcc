@@ -323,6 +323,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "02865cf7_32d4cd2c",
+        "filename": "src/compiler/turboshaft/turbolev-graph-builder.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1313,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-08-21T16:31:35Z",
+      "side": 1,
+      "message": "Sorry for chiming in so late. Just adding a strong +1 to Matthias\u0027 point that we should really add some tracing for the wrapper inlining and then message tests in this CL for confirming that wrappers are indeed inlined and all new paths in the compilers are covered. See https://source.chromium.org/chromium/chromium/src/+/main:v8/test/message/wasm-in-js-inlining-turboshaft.js for an example on how this is done for the body inlining.",
+      "parentUuid": "05653a89_9a57c243",
+      "revId": "7e11e2d5047f6a6792f4b75f697a06f9e6b7efcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "01152234_541afa97",
         "filename": "src/compiler/turboshaft/turbolev-graph-builder.cc",
         "patchSetId": 7
