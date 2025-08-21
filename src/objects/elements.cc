@@ -4028,8 +4028,6 @@ class TypedElementsAccessor
 
     uint8_t* source_data = static_cast<uint8_t*>(source->DataPtr());
     uint8_t* dest_data = static_cast<uint8_t*>(destination->DataPtr());
-    size_t source_byte_length = source->GetByteLength();
-    size_t dest_byte_length = destination->GetByteLength();
 
     bool source_shared = source->buffer()->is_shared();
     bool destination_shared = destination->buffer()->is_shared();
@@ -4050,24 +4048,6 @@ class TypedElementsAccessor
                      length * element_size);
       }
     } else {
-      std::unique_ptr<uint8_t[]> cloned_source_elements;
-
-      // If the typedarrays are overlapped, clone the source.
-      if (dest_data + dest_byte_length > source_data &&
-          source_data + source_byte_length > dest_data) {
-        cloned_source_elements.reset(new uint8_t[source_byte_length]);
-        if (source_shared) {
-          base::Relaxed_Memcpy(
-              reinterpret_cast<base::Atomic8*>(cloned_source_elements.get()),
-              reinterpret_cast<base::Atomic8*>(source_data),
-              source_byte_length);
-        } else {
-          std::memcpy(cloned_source_elements.get(), source_data,
-                      source_byte_length);
-        }
-        source_data = cloned_source_elements.get();
-      }
-
       switch (source->GetElementsKind()) {
 #define TYPED_ARRAY_CASE(Type, type, TYPE, ctype)                   \
   case TYPE##_ELEMENTS:                                             \
@@ -4325,7 +4305,15 @@ struct CopyBetweenBackingStoresImpl {
   static void Copy(SourceElementType* source_data_ptr,
                    ElementType* dest_data_ptr, size_t length,
                    IsSharedBuffer is_shared) {
-    for (; length > 0; --length, ++source_data_ptr, ++dest_data_ptr) {
+    ptrdiff_t direction = 1;
+    if (reinterpret_cast<Address>(dest_data_ptr) <
+        reinterpret_cast<Address>(source_data_ptr)) {
+      source_data_ptr += length - 1;
+      dest_data_ptr += length - 1;
+      direction = -1;
+    }
+    for (; length > 0;
+         --length, source_data_ptr += direction, dest_data_ptr += direction) {
       // We use scalar accessors to avoid boxing/unboxing, so there are no
       // allocations.
       SourceElementType source_elem =
@@ -4346,7 +4334,15 @@ template <ElementsKind DestKind, typename DestElementType,
 void CopyFromFloat16BackingStore(uint16_t* source_data_ptr,
                                  DestElementType* dest_data_ptr, size_t length,
                                  IsSharedBuffer is_shared) {
-  for (; length > 0; --length, ++source_data_ptr, ++dest_data_ptr) {
+  ptrdiff_t direction = 1;
+  if (reinterpret_cast<Address>(dest_data_ptr) <
+      reinterpret_cast<Address>(source_data_ptr)) {
+    source_data_ptr += length;
+    dest_data_ptr += length;
+    direction = -1;
+  }
+  for (; length > 0;
+       --length, source_data_ptr += direction, dest_data_ptr += direction) {
     // We use scalar accessors to avoid boxing/unboxing, so there are no
     // allocations.
     uint16_t source_elem = TypedElementsAccessor<SourceKind, uint16_t>::GetImpl(
