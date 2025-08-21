@@ -332,8 +332,14 @@ class JSTypedArray
   static constexpr size_t kMaxByteLength = JSArrayBuffer::kMaxByteLength;
   static_assert(kMaxByteLength == v8::TypedArray::kMaxByteLength);
 
+<<<<<<< PATCH SET (f910c8dba5b28e9957764da360108c4179e11094 [M138-LTS][typed-array] Read length & elements kind once for)
+  static constexpr std::pair<ExternalArrayType, size_t> TypeAndElementSizeFor(
+      ElementsKind);
+||||||| BASE      (21cda6258d8844a3b79263aa7db589971b356445 [M138-LTS][float16array] Preserve bit pattern in slice())
+=======
   // [length]: length of typed array in elements.
   DECL_PRIMITIVE_GETTER(length, size_t)
+>>>>>>> BASE      (789416b6bec9c740d9af32f1f75564b1a1b17f83 Version 13.8.258.35)
 
   DECL_GETTER(base_pointer, Tagged<Object>)
   DECL_ACQUIRE_GETTER(base_pointer, Tagged<Object>)
@@ -343,7 +349,7 @@ class JSTypedArray
       Isolate* isolate, DirectHandle<JSTypedArray> o, DirectHandle<Object> key,
       PropertyDescriptor* desc, Maybe<ShouldThrow> should_throw);
 
-  ExternalArrayType type();
+  ExternalArrayType type() const;
   V8_EXPORT_PRIVATE size_t element_size() const;
 
   V8_EXPORT_PRIVATE Handle<JSArrayBuffer> GetBuffer(Isolate* isolate);
