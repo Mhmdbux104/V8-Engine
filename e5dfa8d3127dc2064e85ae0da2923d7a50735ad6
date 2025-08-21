@@ -71,6 +71,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "1c4f9c70_727e96c9",
+        "filename": "include/v8-isolate.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 616,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-08-21T12:50:35Z",
+      "side": 1,
+      "message": "Great catch, I just noticed that myself while doing the Chromium-side changes. Added.",
+      "parentUuid": "1e73b8eb_86140733",
+      "revId": "e5dfa8d3127dc2064e85ae0da2923d7a50735ad6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "7b0c8a4e_5a0109ff",
         "filename": "test/cctest/wasm/test-wasm-serialization.cc",
         "patchSetId": 1
