@@ -16,6 +16,46 @@
       "message": "PTAL",
       "revId": "83e94fd6a2ebf7356d534013401bb111c2d065b4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b9660bf_1a996cd3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2025-08-21T14:29:43Z",
+      "side": 1,
+      "message": "Awesome, thanks!",
+      "revId": "83e94fd6a2ebf7356d534013401bb111c2d065b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f631c9f6_1c298a19",
+        "filename": "src/sandbox/testing.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 432,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2025-08-21T14:29:43Z",
+      "side": 1,
+      "message": "Nit: maybe \"determine the id of a specific builtin for use with Sandbox.setFunctionCodeToBuiltin()\"",
+      "range": {
+        "startLine": 431,
+        "startChar": 23,
+        "endLine": 432,
+        "endChar": 40
+      },
+      "revId": "83e94fd6a2ebf7356d534013401bb111c2d065b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
