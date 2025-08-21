@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b55e4f8_2a02a10b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2025-08-21T11:35:30Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "1517cb65c72dd873c10a878efa51c01c434fb6e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1a464e8_642f0d5a",
+        "filename": "src/heap/memory-chunk-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2025-08-21T11:35:30Z",
+      "side": 1,
+      "message": "ack",
+      "range": {
+        "startLine": 36,
+        "startChar": 37,
+        "endLine": 36,
+        "endChar": 57
+      },
+      "revId": "1517cb65c72dd873c10a878efa51c01c434fb6e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
