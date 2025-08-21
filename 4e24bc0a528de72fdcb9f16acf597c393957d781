@@ -39,6 +39,30 @@
       },
       "revId": "4e24bc0a528de72fdcb9f16acf597c393957d781",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8428923b_a81018e2",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 681,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-08-21T16:28:36Z",
+      "side": 1,
+      "message": "Ah of course -- this is encoded in the JSPrototype union alias, but we\u0027re not using that in the heapbroker. Fixed and added a documentation static assert.",
+      "parentUuid": "3f1f52f3_10f505c2",
+      "range": {
+        "startLine": 681,
+        "startChar": 42,
+        "endLine": 681,
+        "endChar": 52
+      },
+      "revId": "4e24bc0a528de72fdcb9f16acf597c393957d781",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
