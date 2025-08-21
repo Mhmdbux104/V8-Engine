@@ -1,0 +1,112 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7e06f02_e2f73b76",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-08-21T05:28:40Z",
+      "side": 1,
+      "message": "Looks good to me, but a few comments would help future readers of the code.",
+      "revId": "1f5b533085198abdd05233c1dc3721cab174e15b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d345a522_2576a655",
+        "filename": "src/compiler/backend/riscv/instruction-selector-riscv32.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 949,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-08-21T05:28:40Z",
+      "side": 1,
+      "message": "```suggestion\n      VisitStackPointerGreaterThan(value, cont);\n      return;\n```",
+      "revId": "1f5b533085198abdd05233c1dc3721cab174e15b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c395ea7_bc3fcdf7",
+        "filename": "src/compiler/backend/riscv/instruction-selector-riscv32.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 953,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-08-21T05:28:40Z",
+      "side": 1,
+      "message": "```suggestion\n      return VisitWordCompare(this, value, kRiscvTst32, cont, true);\n```",
+      "range": {
+        "startLine": 952,
+        "startChar": 0,
+        "endLine": 953,
+        "endChar": 13
+      },
+      "revId": "1f5b533085198abdd05233c1dc3721cab174e15b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e78d4bc0_2cdc9259",
+        "filename": "src/compiler/backend/riscv/instruction-selector-riscv64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1926,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-08-21T05:28:40Z",
+      "side": 1,
+      "message": "Could you add a comment here (and in the 32-bit version) that explains what we\u0027re matching and what we\u0027re changing it to?",
+      "revId": "1f5b533085198abdd05233c1dc3721cab174e15b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4b44626_df15dcf4",
+        "filename": "src/compiler/backend/riscv/instruction-selector-riscv64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1927,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-08-21T05:28:40Z",
+      "side": 1,
+      "message": "```suggestion\n      VisitStackPointerGreaterThan(value, cont);\n      return;\n```",
+      "revId": "1f5b533085198abdd05233c1dc3721cab174e15b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d90dc95f_2f2250b2",
+        "filename": "src/compiler/backend/riscv/instruction-selector-riscv64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1930,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-08-21T05:28:40Z",
+      "side": 1,
+      "message": "So this is independent of the stack pointer check? A comment here (and in the 32-bit version) would be great!",
+      "revId": "1f5b533085198abdd05233c1dc3721cab174e15b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
