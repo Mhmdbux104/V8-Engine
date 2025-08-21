@@ -19,6 +19,7 @@
 #include "src/objects/elements-kind.h"
 #include "src/objects/hash-table-inl.h"
 #include "src/objects/js-array-buffer-inl.h"
+#include "src/objects/js-array-buffer.h"
 #include "src/objects/js-array-inl.h"
 #include "src/objects/js-shared-array-inl.h"
 #include "src/objects/keys.h"
@@ -4018,44 +4019,61 @@ class TypedElementsAccessor
     DCHECK_LE(length, destination->GetLength() - offset);
     DCHECK_LE(length, source->GetLength());
 
-    ExternalArrayType source_type = source->type();
-    ExternalArrayType destination_type = destination->type();
+    ElementsKind source_kind = source->GetElementsKind();
+    // Make sure that we are in the right specialization for this destination.
+    DCHECK_EQ(Kind, destination->GetElementsKind());
 
-    bool same_type = source_type == destination_type;
-    bool same_size = source->element_size() == destination->element_size();
-    bool both_are_simple = HasSimpleRepresentation(source_type) &&
-                           HasSimpleRepresentation(destination_type);
+    auto source_type_and_size =
+        JSTypedArray::TypeAndElementSizeFor(source_kind);
+    constexpr auto destination_type_and_size =
+        JSTypedArray::TypeAndElementSizeFor(Kind);
+
+    ExternalArrayType source_type = source_type_and_size.first;
+    constexpr ExternalArrayType destination_type =
+        destination_type_and_size.first;
+
+    size_t source_size = source_type_and_size.second;
+    constexpr size_t destination_size = destination_type_and_size.second;
+    static_assert(sizeof(ElementType) == destination_size);
 
     uint8_t* source_data = static_cast<uint8_t*>(source->DataPtr());
-    uint8_t* dest_data = static_cast<uint8_t*>(destination->DataPtr());
-    size_t source_byte_length = source->GetByteLength();
-    size_t dest_byte_length = destination->GetByteLength();
+    uint8_t* dest_data = static_cast<uint8_t*>(destination->DataPtr()) +
+                         offset * destination_size;
 
     bool source_shared = source->buffer()->is_shared();
     bool destination_shared = destination->buffer()->is_shared();
+
+    // Don't read source or destination after reading the fields.
+    source = {};
+    destination = {};
+
+    bool same_type = source_type == destination_type;
+    bool same_size = source_size == destination_size;
+    bool both_are_simple = HasSimpleRepresentation(source_type) &&
+                           HasSimpleRepresentation(destination_type);
 
     // We can simply copy the backing store if the types are the same, or if
     // we are converting e.g. Uint8 <-> Int8, as the binary representation
     // will be the same. This is not the case for floats or clamped Uint8,
     // which have special conversion operations.
     if (same_type || (same_size && both_are_simple)) {
-      size_t element_size = source->element_size();
       if (source_shared || destination_shared) {
-        base::Relaxed_Memcpy(
-            reinterpret_cast<base::Atomic8*>(dest_data + offset * element_size),
-            reinterpret_cast<base::Atomic8*>(source_data),
-            length * element_size);
+        base::Relaxed_Memcpy(reinterpret_cast<base::Atomic8*>(dest_data),
+                             reinterpret_cast<base::Atomic8*>(source_data),
+                             length * source_size);
       } else {
-        std::memmove(dest_data + offset * element_size, source_data,
-                     length * element_size);
+        std::memmove(dest_data, source_data, length * source_size);
       }
     } else {
       std::unique_ptr<uint8_t[]> cloned_source_elements;
+      size_t source_byte_length = length * source_size;
+      size_t dest_byte_length = length * destination_size;
 
       // If the typedarrays are overlapped, clone the source.
       if (dest_data + dest_byte_length > source_data &&
           source_data + source_byte_length > dest_data) {
-        cloned_source_elements.reset(new uint8_t[source_byte_length]);
+        cloned_source_elements =
+            std::make_unique<uint8_t[]>(source_byte_length);
         if (source_shared) {
           base::Relaxed_Memcpy(
               reinterpret_cast<base::Atomic8*>(cloned_source_elements.get()),
@@ -4068,12 +4086,12 @@ class TypedElementsAccessor
         source_data = cloned_source_elements.get();
       }
 
-      switch (source->GetElementsKind()) {
+      switch (source_kind) {
 #define TYPED_ARRAY_CASE(Type, type, TYPE, ctype)                   \
   case TYPE##_ELEMENTS:                                             \
     CopyBetweenBackingStores<TYPE##_ELEMENTS, ctype>(               \
         reinterpret_cast<ctype*>(source_data),                      \
-        reinterpret_cast<ElementType*>(dest_data) + offset, length, \
+        reinterpret_cast<ElementType*>(dest_data), length,          \
         source_shared || destination_shared ? kShared : kUnshared); \
     break;
         TYPED_ARRAYS(TYPED_ARRAY_CASE)
