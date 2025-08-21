@@ -16,6 +16,24 @@
       "message": "As discussed in chat, using the `%IsWasmTieringPredictable()` might be better in terms of test coverage (as it would mean that we still have test coverage for instantiating a module for which we already have an entry in the `NativeModuleCache` which also has compilation hints).",
       "revId": "93494077ef3228b066169b2ab0255c859c17db59",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a726f6cd_c59a531d",
+        "filename": "test/mjsunit/mjsunit.status",
+        "patchSetId": 1
+      },
+      "lineNbr": 1628,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2025-08-21T15:13:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "76436435_9635e0a6",
+      "revId": "93494077ef3228b066169b2ab0255c859c17db59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
