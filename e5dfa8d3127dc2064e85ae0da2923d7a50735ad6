@@ -37,6 +37,40 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "929e0954_78feafb4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-08-21T10:46:32Z",
+      "side": 1,
+      "message": "LGTM with question about `UseCounterFeature` enum.",
+      "revId": "e5dfa8d3127dc2064e85ae0da2923d7a50735ad6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e73b8eb_86140733",
+        "filename": "include/v8-isolate.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 616,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-08-21T10:46:32Z",
+      "side": 1,
+      "message": "I just did a quick comparison with `WasmImportedStrings` and found this enum value here without an analog for `WasmCustomDescriptors`. Do we plan on having a use counter for them?",
+      "revId": "e5dfa8d3127dc2064e85ae0da2923d7a50735ad6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "7b0c8a4e_5a0109ff",
         "filename": "test/cctest/wasm/test-wasm-serialization.cc",
         "patchSetId": 1
@@ -48,6 +82,30 @@
       "writtenOn": "2025-08-20T17:39:04Z",
       "side": 1,
       "message": "Here and in the other cctest: we should drop the OT machinery for imported strings because that feature has been shipping for a year, so as a first step towards that, rather than duplicating these tests, I\u0027ve repurposed them.",
+      "range": {
+        "startLine": 463,
+        "startChar": 23,
+        "endLine": 463,
+        "endChar": 62
+      },
+      "revId": "e5dfa8d3127dc2064e85ae0da2923d7a50735ad6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44e1b427_246ba9c9",
+        "filename": "test/cctest/wasm/test-wasm-serialization.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 463,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-08-21T10:46:32Z",
+      "side": 1,
+      "message": "ACK",
+      "parentUuid": "7b0c8a4e_5a0109ff",
       "range": {
         "startLine": 463,
         "startChar": 23,
