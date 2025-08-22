@@ -22,6 +22,30 @@
       },
       "revId": "85122a6f85eb9f036b39b2b0edb31d7eeb0197cb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "338dd871_8050bf2a",
+        "filename": "src/logging/log.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1444,
+      "author": {
+        "id": 4144632
+      },
+      "writtenOn": "2025-08-22T13:43:15Z",
+      "side": 1,
+      "message": "I adapted it from ProfilerListener::CodeCreateEvent. Should I use std::optional instead of std::unique_ptr there as well?",
+      "parentUuid": "8633d3c5_69cddafe",
+      "range": {
+        "startLine": 1444,
+        "startChar": 29,
+        "endLine": 1444,
+        "endChar": 40
+      },
+      "revId": "85122a6f85eb9f036b39b2b0edb31d7eeb0197cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
