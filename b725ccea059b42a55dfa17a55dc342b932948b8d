@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a52e33e_cd086471",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-08-22T15:29:50Z",
+      "side": 1,
+      "message": "PTAL.\n\n+CC Matthias FYI.",
+      "revId": "b725ccea059b42a55dfa17a55dc342b932948b8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76aa8604_88c37ea5",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2946,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-08-22T15:29:50Z",
+      "side": 1,
+      "message": "The meat of the code is unchanged. I just had to adapt beginning and end (from `RuntimeArguments` to `FunctionCallbackInfo`) and add a bunch of `i::` all over the place.",
+      "range": {
+        "startLine": 2946,
+        "startChar": 12,
+        "endLine": 2946,
+        "endChar": 31
+      },
+      "revId": "b725ccea059b42a55dfa17a55dc342b932948b8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
