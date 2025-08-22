@@ -1260,16 +1260,22 @@ class V8_EXPORT_PRIVATE MacroAssembler : public MacroAssemblerBase {
   // AssembleArchBinarySearchSwitchRange Use JumpIfEqual and JumpIfLessThan.
   // In V8_COMPRESS_POINTERS, the compare is done with the lower 32 bits of the
   // input.
-  void JumpIfEqual(Register a, int32_t b, Label* dest) {
+  void JumpIfEqual(Register a, int32_t b, Label* dest,
+                   bool SignExtIfCompressPointer = true) {
 #ifdef V8_COMPRESS_POINTERS
-    SignExtendWord(a, a);
+    if (SignExtIfCompressPointer) {
+      SignExtendWord(a, a);
+    }
 #endif
     Branch(dest, eq, a, Operand(b));
   }
 
-  void JumpIfLessThan(Register a, int32_t b, Label* dest) {
+  void JumpIfLessThan(Register a, int32_t b, Label* dest,
+                      bool SignExtIfCompressPointer = true) {
 #ifdef V8_COMPRESS_POINTERS
-    SignExtendWord(a, a);
+    if (SignExtIfCompressPointer) {
+      SignExtendWord(a, a);
+    }
 #endif
     Branch(dest, lt, a, Operand(b));
   }
