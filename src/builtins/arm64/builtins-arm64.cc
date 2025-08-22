@@ -2770,7 +2770,8 @@ void Builtins::Generate_CallOrConstructVarargs(MacroAssembler* masm,
 #endif  // !V8_STATIC_ROOTS_BOOL
     __ LoadRoot(undefined_value, RootIndex::kUndefinedValue);
     // TODO(all): Consider using Ldp and Stp.
-    Register dst = x16;
+    UseScratchRegisterScope temps(masm);
+    Register dst = temps.AcquireX();
     __ SlotAddress(dst, argc);
     __ Add(argc, argc, len);  // Update new argc.
     __ Bind(&loop);
