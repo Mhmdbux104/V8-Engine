@@ -164,6 +164,24 @@
       "message": "The comment confuses me a bit. Do we guarantee that left is not the same as result by using `UseUniqueRegister`? Hope seems like a dangerous strategy 😊\n\n```suggestion\n    // If right node is an immediate, we will use left to check overflow\n```",
       "revId": "9b7a6cd1499f52698a1876376e8ffabed67bc635",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b3ae4dd_92e73442",
+        "filename": "src/compiler/backend/riscv/instruction-selector-riscv.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1464828
+      },
+      "writtenOn": "2025-08-22T03:48:46Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "a70f5051_782b355a",
+      "revId": "9b7a6cd1499f52698a1876376e8ffabed67bc635",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
