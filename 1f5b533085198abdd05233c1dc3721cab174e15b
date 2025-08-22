@@ -75,6 +75,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "75c32d51_ec37be70",
+        "filename": "src/compiler/backend/riscv/instruction-selector-riscv64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1926,
+      "author": {
+        "id": 1464828
+      },
+      "writtenOn": "2025-08-22T07:17:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e78d4bc0_2cdc9259",
+      "revId": "1f5b533085198abdd05233c1dc3721cab174e15b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d4b44626_df15dcf4",
@@ -92,6 +110,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb0e79cd_8f962a39",
+        "filename": "src/compiler/backend/riscv/instruction-selector-riscv64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1927,
+      "author": {
+        "id": 1464828
+      },
+      "writtenOn": "2025-08-22T07:17:50Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "d4b44626_df15dcf4",
+      "revId": "1f5b533085198abdd05233c1dc3721cab174e15b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d90dc95f_2f2250b2",
@@ -105,6 +141,24 @@
       "writtenOn": "2025-08-21T05:28:40Z",
       "side": 1,
       "message": "So this is independent of the stack pointer check? A comment here (and in the 32-bit version) would be great!",
+      "revId": "1f5b533085198abdd05233c1dc3721cab174e15b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be5ba277_db9e72fc",
+        "filename": "src/compiler/backend/riscv/instruction-selector-riscv64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1930,
+      "author": {
+        "id": 1464828
+      },
+      "writtenOn": "2025-08-22T07:17:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d90dc95f_2f2250b2",
       "revId": "1f5b533085198abdd05233c1dc3721cab174e15b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
