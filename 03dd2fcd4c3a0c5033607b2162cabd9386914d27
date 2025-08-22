@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2561fee1_5b3244d7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 41
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-08-22T10:24:59Z",
+      "side": 1,
+      "message": "I see -- the tail call to `Builtins::Call` from `FunctionPrototypeApply` and `FunctionPrototypeCall` mean that we lose any information about the caller, and `Function.prototype.call.call(undefined)` becomes effectively indistinguishable from `undefined()`, since FunctionPrototypeApply/Call doesn\u0027t have its own stack frame.\n\nAdding two new call builtins for this is a bit overkill, especially since they\u0027re only used in one place. How about instead calling Generate_Call inGenerate_FunctionPrototypeApply/Call, so that the call builtin contents are inlined into their (single) callers?",
+      "revId": "03dd2fcd4c3a0c5033607b2162cabd9386914d27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e6ff314_b73b259c",
+        "filename": "src/builtins/builtins-definitions.h",
+        "patchSetId": 41
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-08-22T10:24:59Z",
+      "side": 1,
+      "message": "nit: `_FromApply` and `_FromCall`, for consistency (but maybe you can remove these entirely)",
+      "range": {
+        "startLine": 182,
+        "startChar": 25,
+        "endLine": 182,
+        "endChar": 35
+      },
+      "revId": "03dd2fcd4c3a0c5033607b2162cabd9386914d27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "577e973b_0281a991",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 41
+      },
+      "lineNbr": 2859,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-08-22T10:24:59Z",
+      "side": 1,
+      "message": "don\u0027t emit this code for kUnknown",
+      "range": {
+        "startLine": 2857,
+        "startChar": 0,
+        "endLine": 2859,
+        "endChar": 31
+      },
+      "revId": "03dd2fcd4c3a0c5033607b2162cabd9386914d27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c566726b_dde96592",
+        "filename": "src/runtime/runtime-internal.cc",
+        "patchSetId": 41
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-08-22T10:24:59Z",
+      "side": 1,
+      "message": "while you\u0027re here, maybe fix this error to say \"which is undefined\" rather than \"which is _a_ undefined\" (i.e. check for `undefined` explicitly, same as for `null`)",
+      "range": {
+        "startLine": 311,
+        "startChar": 17,
+        "endLine": 311,
+        "endChar": 21
+      },
+      "revId": "03dd2fcd4c3a0c5033607b2162cabd9386914d27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
