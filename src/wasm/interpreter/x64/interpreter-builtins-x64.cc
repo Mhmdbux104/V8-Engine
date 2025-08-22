@@ -192,11 +192,11 @@ void LoadFunctionDataAndWasmInstance(MacroAssembler* masm,
           closure,
           wasm::ObjectAccess::SharedFunctionInfoOffsetInTaggedJSFunction()));
   closure = no_reg;
-  __ LoadTrustedPointerField(
+  __ LoadTrustedUnknownPointerField(
       function_data,
       FieldOperand(shared_function_info,
                    SharedFunctionInfo::kTrustedFunctionDataOffset),
-      kUnknownIndirectPointerTag, kScratchRegister);
+      kScratchRegister, {});
   shared_function_info = no_reg;
 
   Register trusted_instance_data = wasm_instance;
