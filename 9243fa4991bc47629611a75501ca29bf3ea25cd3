@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05b71361_3fd5f483",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-08-22T10:50:08Z",
+      "side": 1,
+      "message": "PTAL.\n\nI seem to recall a rule of thumb that in Turboshaft we should strike the right balance between having distinct Ops and having configurable Ops. So with that in mind, in this case I figured making StructGetOp _slightly_ more configurable was a good design; but obviously this could be done differently, and I can change it if you prefer.",
+      "revId": "9243fa4991bc47629611a75501ca29bf3ea25cd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
