@@ -138,6 +138,207 @@ bool TryEmitExtendingLoad(InstructionSelector* selector, OpIndex node,
   return false;
 }
 
+InstructionCode getShxaddCode(int64_t shift) {
+  DCHECK(base::IsInRange(shift, 1, 3));
+
+  switch (shift) {
+    case 1:
+      return kRiscvSh1add;
+    case 2:
+      return kRiscvSh2add;
+    case 3:
+      return kRiscvSh3add;
+  }
+}
+
+bool TryUseShxaddToFoldImpl(InstructionSelector* selector, OpIndex node,
+                            InstructionCode opcode, OpIndex base, OpIndex index,
+                            InstructionOperand output, OpIndex value, bool read,
+                            bool IndexIsImm) {
+  RiscvOperandGenerator g(selector);
+
+  const Operation& base_op = selector->Get(base);
+  const Operation& index_op = selector->Get(index);
+
+  const WordBinopOp* binop = IndexIsImm ? base_op.TryCast<WordBinopOp>()
+                                        : index_op.TryCast<WordBinopOp>();
+
+  if (binop && binop->kind == WordBinopOp::Kind::kAdd) {
+    OpIndex bin_left_node = binop->input(0);
+    OpIndex bin_right_node = binop->input(1);
+
+    const Operation& bin_rhs_op = selector->Get(bin_right_node);
+
+    const ShiftOp* bin_r_shift = bin_rhs_op.TryCast<ShiftOp>();
+    if (IndexIsImm && CpuFeatures::IsSupported(ZBA) && bin_r_shift &&
+        bin_r_shift->rep == RegisterRepresentation::Word64() &&
+        bin_r_shift->kind == ShiftOp::Kind::kShiftLeft) {
+      OpIndex bin_r_shift_ln = bin_r_shift->input(0);
+      OpIndex bin_r_shift_rn = bin_r_shift->input(1);
+
+      const Operation& bin_r_shift_rhs = selector->Get(bin_r_shift_rn);
+
+      if ((bin_r_shift_rhs.Is<Opmask::kWord32Constant>() ||
+           bin_r_shift_rhs.Is<Opmask::kWord64Constant>()) &&
+          selector->CanCover(node, bin_right_node)) {
+        /* Fold the following instructions:
+             slli t7, t7, 3
+             add  t1, t1, t7
+             ld   t3, 8(t1)
+           into
+             sh3add t1, t7, t1
+             ld   t3, 8(t1)
+        */
+        InstructionOperand addr_reg = g.TempRegister();
+        int64_t shift_offset =
+            bin_r_shift_rhs.Cast<ConstantOp>().signed_integral();
+        if (base::IsInRange(shift_offset, 1, 3)) {
+          InstructionCode shxadd = getShxaddCode(shift_offset);
+          selector->Emit(shxadd | AddressingModeField::encode(kMode_None),
+                         addr_reg, g.UseRegister(bin_r_shift_ln),
+                         g.UseRegister(base));
+          if (read)
+            selector->Emit(opcode | AddressingModeField::encode(kMode_MRI),
+                           output, addr_reg, g.UseImmediate(index));
+          else
+            selector->Emit(opcode | AddressingModeField::encode(kMode_MRI),
+                           output, g.UseRegisterOrImmediateZero(value),
+                           addr_reg, g.UseImmediate(index));
+          return true;
+        }
+      }
+    } else if (!IndexIsImm && (bin_rhs_op.Is<Opmask::kWord32Constant>() ||
+                               bin_rhs_op.Is<Opmask::kWord64Constant>())) {
+      int64_t constant = bin_rhs_op.Cast<ConstantOp>().signed_integral();
+      /* The range of offset in load instruction is -2048~2047. */
+      if (base::IsInRange(constant, -2048, 2047) &&
+          selector->CanCover(node, index)) {
+        int imm = static_cast<int32_t>(constant);
+        InstructionOperand addr_reg = g.TempRegister();
+
+        const Operation& bin_lhs_op = selector->Get(bin_left_node);
+
+        const ShiftOp* bin_l_shift = bin_lhs_op.TryCast<ShiftOp>();
+        if (CpuFeatures::IsSupported(ZBA) && bin_l_shift &&
+            bin_l_shift->rep == RegisterRepresentation::Word64() &&
+            bin_l_shift->kind == ShiftOp::Kind::kShiftLeft) {
+          OpIndex bin_l_shift_ln = bin_l_shift->input(0);
+          OpIndex bin_l_shift_rn = bin_l_shift->input(1);
+          const Operation& bin_l_shift_rh_op = selector->Get(bin_l_shift_rn);
+
+          if ((bin_l_shift_rh_op.Is<Opmask::kWord32Constant>() ||
+               bin_l_shift_rh_op.Is<Opmask::kWord64Constant>()) &&
+              selector->CanCover(node, bin_left_node)) {
+            /* Fold the following instructions:
+                 slli t7, t7, 3
+                 addi t1, t7, 15
+                 add  t1, t2, t1
+                 ld   t3, 0(t1)
+               into
+                 sh3add t1, t7, t2
+                 ld   t3, 15(t1)
+            */
+            int64_t shift_offset =
+                bin_l_shift_rh_op.Cast<ConstantOp>().signed_integral();
+            if (base::IsInRange(shift_offset, 1, 3)) {
+              InstructionCode shxadd = getShxaddCode(shift_offset);
+              selector->Emit(shxadd | AddressingModeField::encode(kMode_None),
+                             addr_reg, g.UseRegister(bin_l_shift_ln),
+                             g.UseRegister(base));
+              if (read)
+                selector->Emit(opcode | AddressingModeField::encode(kMode_MRI),
+                               output, addr_reg, g.UseImmediate(imm));
+              else
+                selector->Emit(opcode | AddressingModeField::encode(kMode_MRI),
+                               output, g.UseRegisterOrImmediateZero(value),
+                               addr_reg, g.UseImmediate(imm));
+              return true;
+            }
+          }
+        }
+        /* Fold the following instructions:
+             addi t1, t7, 15
+             add  t1, t2, t1
+             ld   t3, 0(t1)
+           into
+             add  t1, t7, t2
+             ld   t3, 15(t1)
+        */
+        selector->Emit(kRiscvAdd64 | AddressingModeField::encode(kMode_None),
+                       addr_reg, g.UseRegister(bin_left_node),
+                       g.UseRegister(base));
+        if (read)
+          selector->Emit(opcode | AddressingModeField::encode(kMode_MRI),
+                         output, addr_reg, g.TempImmediate(imm));
+        else
+          selector->Emit(opcode | AddressingModeField::encode(kMode_MRI),
+                         output, g.UseRegisterOrImmediateZero(value), addr_reg,
+                         g.TempImmediate(imm));
+        return true;
+      }
+    }
+  } else if (const ShiftOp* shift = index_op.TryCast<ShiftOp>()) {
+    if (CpuFeatures::IsSupported(ZBA) &&
+        shift->rep == RegisterRepresentation::Word64() &&
+        shift->kind == ShiftOp::Kind::kShiftLeft && !IndexIsImm) {
+      OpIndex shift_left_node = shift->input(0);
+      OpIndex shift_right_node = shift->input(1);
+
+      const Operation& shift_lhs = selector->Get(shift_left_node);
+      const Operation& shift_rhs = selector->Get(shift_right_node);
+
+      if ((shift_lhs.Is<Opmask::kChangeInt32ToInt64>() ||
+           shift_lhs.Is<Opmask::kChangeUint32ToUint64>()) &&
+          shift_rhs.Is<Opmask::kWord32Constant>() &&
+          selector->CanCover(node, index)) {
+        /* Fold the following instructions:
+             slli t7, t7, 3
+             add  t1, t1, t7
+             ld   t3, 0(t1)
+           into
+             sh3add t1, t7, t1
+             ld   t3, 0(t1)
+        */
+        InstructionOperand addr_reg = g.TempRegister();
+        int64_t shift_offset = shift_rhs.Cast<ConstantOp>().signed_integral();
+        if (base::IsInRange(shift_offset, 1, 3)) {
+          InstructionCode shxadd = getShxaddCode(shift_offset);
+          selector->Emit(shxadd | AddressingModeField::encode(kMode_None),
+                         addr_reg, g.UseRegister(shift_left_node),
+                         g.UseRegister(base));
+          if (read)
+            selector->Emit(opcode | AddressingModeField::encode(kMode_MRI),
+                           output, addr_reg, g.UseImmediate(0));
+          else
+            selector->Emit(opcode | AddressingModeField::encode(kMode_MRI),
+                           output, g.UseRegisterOrImmediateZero(value),
+                           addr_reg, g.UseImmediate(0));
+          return true;
+        }
+      }
+    }
+  }
+  return false;
+}
+
+bool TryUseShxaddToFoldLoad(InstructionSelector* selector, OpIndex node,
+                            InstructionCode opcode, OpIndex base, OpIndex index,
+                            OpIndex output, bool IndexIsImm) {
+  RiscvOperandGenerator g(selector);
+  return TryUseShxaddToFoldImpl(
+      selector, node, opcode, base, index,
+      g.DefineAsRegister(output.valid() ? output : node), OpIndex(), true,
+      IndexIsImm);
+}
+
+bool TryUseShxaddToFoldStore(InstructionSelector* selector, OpIndex node,
+                             InstructionCode opcode, OpIndex base,
+                             OpIndex index, InstructionOperand output,
+                             OpIndex value, bool IndexIsImm) {
+  return TryUseShxaddToFoldImpl(selector, node, opcode, base, index, output,
+                                value, false, IndexIsImm);
+}
+
 void EmitLoad(InstructionSelector* selector, OpIndex node,
               InstructionCode opcode, OpIndex output = OpIndex()) {
   RiscvOperandGenerator g(selector);
@@ -193,10 +394,16 @@ void EmitLoad(InstructionSelector* selector, OpIndex node,
   }
 
   if (g.CanBeImmediate(index, opcode)) {
+    if (TryUseShxaddToFoldLoad(selector, node, opcode, base, index, output,
+                               true))
+      return;
     selector->Emit(opcode | AddressingModeField::encode(kMode_MRI),
                    g.DefineAsRegister(output.valid() ? output : node),
                    g.UseRegister(base), g.UseImmediate(index));
   } else {
+    if (TryUseShxaddToFoldLoad(selector, node, opcode, base, index, output,
+                               false))
+      return;
     InstructionOperand addr_reg = g.TempRegister();
     selector->Emit(kRiscvAdd64 | AddressingModeField::encode(kMode_None),
                    addr_reg, g.UseRegister(index), g.UseRegister(base));
@@ -481,10 +688,16 @@ void InstructionSelector::VisitStore(OpIndex node) {
   }
 
   if (g.CanBeImmediate(index, code)) {
+    if (TryUseShxaddToFoldStore(this, node, code, base, index, g.NoOutput(),
+                                value, true))
+      return;
     Emit(code | AddressingModeField::encode(kMode_MRI), g.NoOutput(),
          g.UseRegisterOrImmediateZero(value), g.UseRegister(base),
          g.UseImmediate(index));
   } else {
+    if (TryUseShxaddToFoldStore(this, node, code, base, index, g.NoOutput(),
+                                value, false))
+      return;
     InstructionOperand addr_reg = g.TempRegister();
     Emit(kRiscvAdd64 | AddressingModeField::encode(kMode_None), addr_reg,
          g.UseRegister(index), g.UseRegister(base));
