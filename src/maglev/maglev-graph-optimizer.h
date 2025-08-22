@@ -59,6 +59,18 @@ class MaglevGraphOptimizer {
     return current_node_;
   }
 
+  // Iterates the deopt frames unwrapping its inputs, ie, removing Identity or
+  // ReturnedValue nodes.
+  void UnwrapDeoptFrames();
+
+  // Returns a variant of the node with the value representation given. It
+  // returns nullptr if we need to convert from `bailout_if_representation`.
+  ValueNode* GetUntaggedValueWithRepresentation(ValueNode* node,
+                                                ValueRepresentation repr,
+                                                NodeType allowed_type);
+  ValueNode* GetConstantWithRepresentation(ValueNode* node,
+                                           ValueRepresentation repr);
+
   void PreProcessNode(Node*);
   void PostProcessNode(Node*);
 
