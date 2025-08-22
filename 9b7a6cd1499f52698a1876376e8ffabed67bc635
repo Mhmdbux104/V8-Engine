@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e27959f_ead5ba12",
+        "filename": "src/compiler/backend/riscv/code-generator-riscv.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 4125,
+      "author": {
+        "id": 1464828
+      },
+      "writtenOn": "2025-08-22T04:40:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7974a9a3_e95c5df9",
+      "revId": "9b7a6cd1499f52698a1876376e8ffabed67bc635",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "38a1aac1_cea2bba3",
@@ -140,6 +158,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c96a903_7d77292c",
+        "filename": "src/compiler/backend/riscv/code-generator-riscv.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 4345,
+      "author": {
+        "id": 1464828
+      },
+      "writtenOn": "2025-08-22T04:40:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ef19790_38b5e931",
+      "revId": "9b7a6cd1499f52698a1876376e8ffabed67bc635",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bf9e8de5_10d105cd",
@@ -153,6 +189,24 @@
       "writtenOn": "2025-08-04T05:03:10Z",
       "side": 1,
       "message": "Avoid doing any work if imm is zero?",
+      "revId": "9b7a6cd1499f52698a1876376e8ffabed67bc635",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c927363_39ba1e8a",
+        "filename": "src/compiler/backend/riscv/code-generator-riscv.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 4351,
+      "author": {
+        "id": 1464828
+      },
+      "writtenOn": "2025-08-22T04:40:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bf9e8de5_10d105cd",
       "revId": "9b7a6cd1499f52698a1876376e8ffabed67bc635",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
