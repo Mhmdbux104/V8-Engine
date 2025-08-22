@@ -33,7 +33,6 @@
 
 // Has to be the last include (doesn't have include guards):
 #include "src/objects/object-macros.h"
-
 namespace v8 {
 namespace internal {
 
@@ -170,8 +169,8 @@ class Object : public AllStatic {
                                              Isolate* isolate,
                                              Representation representation);
 
-  V8_EXPORT_PRIVATE static Handle<UnionOf<JSAny, Hole>> NewStorageFor(
-      Isolate* isolate, Handle<UnionOf<JSAny, Hole>> object,
+  V8_EXPORT_PRIVATE static Handle<UnionOf<Hole, JSAny>> NewStorageFor(
+      Isolate* isolate, Handle<UnionOf<Hole, JSAny>> object,
       Representation representation);
 
   template <AllocationType allocation_type = AllocationType::kYoung,
