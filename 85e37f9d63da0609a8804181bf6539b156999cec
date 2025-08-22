@@ -16,6 +16,24 @@
       "message": "LGTM, thanks a lot!\n@jkummerow@chromium.org: Pleas provide owners-review, I\u0027ll still land this with owners-override as the `DEPS` roll has been blocked for other reasons before and they are finally resolved, now we had new issues and we should really get this into V8.",
       "revId": "85e37f9d63da0609a8804181bf6539b156999cec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9ecef69_aabe9aae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-08-22T08:06:40Z",
+      "side": 1,
+      "message": "Maybe the UI is just being weird and I\u0027m an owner of the `DEPS` file?",
+      "parentUuid": "f6e0c0ef_072d9bcf",
+      "revId": "85e37f9d63da0609a8804181bf6539b156999cec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
