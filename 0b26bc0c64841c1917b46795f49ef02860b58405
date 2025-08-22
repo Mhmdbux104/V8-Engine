@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d2ccf29_94303606",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-08-22T10:40:29Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "0b26bc0c64841c1917b46795f49ef02860b58405",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bef7590f_14b05183",
@@ -66,6 +83,24 @@
       "side": 1,
       "message": "For some reason, `constexpr` doesn\u0027t work with destructuring, so I can\u0027t do this for `destination` -- if I can\u0027t do it there, I should probably not do it for `source` either for symmetry?",
       "parentUuid": "bef7590f_14b05183",
+      "revId": "0b26bc0c64841c1917b46795f49ef02860b58405",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79d9fd09_fe7e88c8",
+        "filename": "src/objects/elements.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4039,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-08-22T10:40:29Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "0f7ac89a_a4b6ee5a",
       "revId": "0b26bc0c64841c1917b46795f49ef02860b58405",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -118,6 +153,24 @@
       "side": 1,
       "message": "I think only for detached and variable length cases, which we\u0027ve already checked when calculating the length?",
       "parentUuid": "b39b902d_d8f47166",
+      "revId": "0b26bc0c64841c1917b46795f49ef02860b58405",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b2e2dcc_149aebfe",
+        "filename": "src/objects/elements.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4082,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-08-22T10:40:29Z",
+      "side": 1,
+      "message": "Ah, right. Sorry for the noise.",
+      "parentUuid": "638d0789_b17887b1",
       "revId": "0b26bc0c64841c1917b46795f49ef02860b58405",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
