@@ -25,7 +25,7 @@ Maybe<bool> SyntheticModule::SetExport(Isolate* isolate,
   DirectHandle<ObjectHashTable> exports(module->exports(), isolate);
   DirectHandle<Object> export_object(exports->Lookup(export_name), isolate);
 
-  if (!IsCell(*export_object)) {
+  if (IsTheHole(*export_object) || !IsCell(*export_object)) {
     isolate->Throw(*isolate->factory()->NewReferenceError(
         MessageTemplate::kModuleExportUndefined, export_name));
     return Nothing<bool>();

@@ -12,6 +12,25 @@
 
 namespace v8::internal::compiler {
 
+std::optional<RootIndex> JSHeapBroker::FindRootIndex(HeapObjectRef object) {
+#ifdef V8_STATIC_ROOTS_BOOL
+  Tagged<HeapObject> raw_obj = *object.object();
+  bool in_ro_space =
+      raw_obj.IsInMainCageBase() && static_cast<Tagged_t>(raw_obj.ptr()) <=
+                                        StaticReadOnlyRoot::kLastAllocatedRoot;
+#else
+  constexpr bool known_static_root = false;
+#endif
+
+  // No root constant is a JSReceiver, and no JSReceiver is in RO space.
+  if (!in_ro_space && object.IsJSReceiver()) return {};
+  RootIndex root_index;
+  if (root_index_map_.Lookup(*object.object(), &root_index)) {
+    return root_index;
+  }
+  return {};
+}
+
 V8_INLINE
 JSHeapBroker::RecursiveMutexGuardIfNeeded::RecursiveMutexGuardIfNeeded(
     LocalIsolate* local_isolate, base::Mutex* mutex, int* mutex_depth_address)

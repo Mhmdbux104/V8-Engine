@@ -786,10 +786,11 @@ Representation Object::OptimalRepresentation(Tagged<Object> obj,
     return Representation::Smi();
   }
   Tagged<HeapObject> heap_object = Cast<HeapObject>(obj);
+  if (IsUninitializedHole(heap_object)) {
+    return Representation::None();
+  }
   if (IsHeapNumber(heap_object, cage_base)) {
     return Representation::Double();
-  } else if (IsUninitializedHole(heap_object)) {
-    return Representation::None();
   }
   return Representation::HeapObject();
 }
