@@ -16,6 +16,24 @@
       "message": "DecompressTagged had in \"#if V8_TARGET_ARCH_RISCV64\"(line:7725)\n```suggestion\n\n```",
       "revId": "73a795ba14e88a4ab8cf469c84bcd7069caf8e0a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2cf4798e_62dcddb4",
+        "filename": "src/codegen/riscv/macro-assembler-riscv.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 7806,
+      "author": {
+        "id": 4043735
+      },
+      "writtenOn": "2025-08-22T08:25:07Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "97b1be04_8814ed97",
+      "revId": "73a795ba14e88a4ab8cf469c84bcd7069caf8e0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
