@@ -8625,15 +8625,24 @@ TNode<BoolT> CodeStubAssembler::IsInternalizedStringInstanceType(
 
 TNode<BoolT> CodeStubAssembler::IsSharedStringInstanceType(
     TNode<Int32T> instance_type) {
+  Label out(this);
+
   TNode<BoolT> is_shared = Word32Equal(
       Word32And(instance_type,
                 Int32Constant(kIsNotStringMask | kSharedStringMask)),
       Int32Constant(kStringTag | kSharedStringTag));
+
   // TODO(v8:12007): Internalized strings do not have kSharedStringTag until
   // the shared string table ships.
-  return Word32Or(is_shared,
-                  Word32And(HasSharedStringTableFlag(),
-                            IsInternalizedStringInstanceType(instance_type)));
+  TVARIABLE(BoolT, var_result, is_shared);
+  GotoIf(is_shared, &out);
+
+  var_result = Word32And(HasSharedStringTableFlag(),
+                         IsInternalizedStringInstanceType(instance_type));
+  Goto(&out);
+
+  BIND(&out);
+  return var_result.value();
 }
 
 TNode<BoolT> CodeStubAssembler::IsUniqueName(TNode<HeapObject> object) {
@@ -8812,12 +8821,18 @@ TNode<BoolT> CodeStubAssembler::IsJSRegExp(TNode<HeapObject> object) {
 }
 
 TNode<BoolT> CodeStubAssembler::IsNumeric(TNode<Object> object) {
-  return Select<BoolT>(
-      TaggedIsSmi(object), [=, this] { return Int32TrueConstant(); },
-      [=, this] {
-        return UncheckedCast<BoolT>(
-            Word32Or(IsHeapNumber(CAST(object)), IsBigInt(CAST(object))));
-      });
+  Label out(this);
+  TVARIABLE(BoolT, var_result, Int32TrueConstant());
+
+  GotoIf(TaggedIsSmi(object), &out);
+
+  GotoIf(IsHeapNumber(CAST(object)), &out);
+
+  var_result = IsBigInt(CAST(object));
+  Goto(&out);
+
+  BIND(&out);
+  return var_result.value();
 }
 
 TNode<BoolT> CodeStubAssembler::IsNumberNormalized(TNode<Number> number) {
