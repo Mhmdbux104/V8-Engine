@@ -16,6 +16,46 @@
       "message": "Hi, PTAL.",
       "revId": "635e8c85cadae548c4acd02d33a1ffefb6029cac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d78c4a2_a601acf7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-08-22T14:20:07Z",
+      "side": 1,
+      "message": "I was about the submit the same changes to fix the build with `v8_enable_drumbrake` but I had to replace a few more `Cast\u003c\u003e` with `TrustedCast` also in wasm-interpreter.cc, wasm-interpreter-objects.cc and wasm-interpreter-objects-inl.h\", so I am a little surprised.",
+      "revId": "635e8c85cadae548c4acd02d33a1ffefb6029cac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98cb1b4b_ea6a7620",
+        "filename": "src/objects/tagged.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 773,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-08-22T14:20:07Z",
+      "side": 1,
+      "message": "This change is not related to the Wasm interpreter, and it is probably not correct.",
+      "range": {
+        "startLine": 773,
+        "startChar": 10,
+        "endLine": 773,
+        "endChar": 35
+      },
+      "revId": "635e8c85cadae548c4acd02d33a1ffefb6029cac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
