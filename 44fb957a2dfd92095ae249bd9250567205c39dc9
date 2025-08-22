@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "09c24a95_ca6cde1d",
+        "filename": "src/compiler/backend/riscv/instruction-selector-riscv64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 4043735
+      },
+      "writtenOn": "2025-08-22T10:17:09Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "c548c08a_51425582",
+      "revId": "44fb957a2dfd92095ae249bd9250567205c39dc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f9abcb8f_e2272c01",
         "filename": "src/compiler/backend/riscv/instruction-selector-riscv64.cc",
         "patchSetId": 1
@@ -31,6 +49,24 @@
       "writtenOn": "2025-08-22T07:54:00Z",
       "side": 1,
       "message": "```suggestion\n    if (IndexIsImm \u0026\u0026 CpuFeatures::IsSupported(ZBA) \u0026\u0026 bin_rhs_op.Is\u003cOpmask::kWord64ShiftLeft\u003e){\n```",
+      "revId": "44fb957a2dfd92095ae249bd9250567205c39dc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d82d1dbb_6f6d31f8",
+        "filename": "src/compiler/backend/riscv/instruction-selector-riscv64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 4043735
+      },
+      "writtenOn": "2025-08-22T10:17:09Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "f9abcb8f_e2272c01",
       "revId": "44fb957a2dfd92095ae249bd9250567205c39dc9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -54,6 +90,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6fabd3c9_1c7e7b73",
+        "filename": "src/compiler/backend/riscv/instruction-selector-riscv64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 4043735
+      },
+      "writtenOn": "2025-08-22T10:17:09Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "32e377ae_b304d8a8",
+      "revId": "44fb957a2dfd92095ae249bd9250567205c39dc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1fd9b7af_4c241574",
         "filename": "src/compiler/backend/riscv/instruction-selector-riscv64.cc",
         "patchSetId": 1
@@ -71,6 +125,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1c878b9d_98280e2c",
+        "filename": "src/compiler/backend/riscv/instruction-selector-riscv64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 4043735
+      },
+      "writtenOn": "2025-08-22T10:17:09Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "1fd9b7af_4c241574",
+      "revId": "44fb957a2dfd92095ae249bd9250567205c39dc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4921e451_a645cc8b",
         "filename": "src/compiler/backend/riscv/instruction-selector-riscv64.cc",
         "patchSetId": 1
@@ -82,6 +154,24 @@
       "writtenOn": "2025-08-22T07:54:00Z",
       "side": 1,
       "message": "```suggestion\n                           addr_reg, g.UseImmediate(index));\n                       }\n```",
+      "revId": "44fb957a2dfd92095ae249bd9250567205c39dc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46fd2094_93824d31",
+        "filename": "src/compiler/backend/riscv/instruction-selector-riscv64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 4043735
+      },
+      "writtenOn": "2025-08-22T10:17:09Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "4921e451_a645cc8b",
       "revId": "44fb957a2dfd92095ae249bd9250567205c39dc9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
