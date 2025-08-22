@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1fa0e757_e6b7243c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2025-08-22T09:11:41Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "2858a75d59e96700839c14ccb228f44ac3362a17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bfabc76f_573ae961",
@@ -31,6 +48,30 @@
       "writtenOn": "2025-08-22T09:09:09Z",
       "side": 1,
       "message": "I am not familar with the metadata here but trust you on this one.",
+      "range": {
+        "startLine": 107,
+        "startChar": 60,
+        "endLine": 107,
+        "endChar": 71
+      },
+      "revId": "2858a75d59e96700839c14ccb228f44ac3362a17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "053720b5_24ebf4d4",
+        "filename": "src/fuzzilli/cov.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2025-08-22T09:11:41Z",
+      "side": 1,
+      "message": "Yeah these come from our llvm instrumentation: https://clang.llvm.org/docs/SanitizerCoverage.html they are passed into `__sanitizer_cov_trace_pc_guard_init` and point to some memory (presumably) in the .bss. It\u0027s certainly a bit hacky to just mark that memory as sandbox-accessible, but since this is only used in fuzzer builds, that should be fine...",
+      "parentUuid": "bfabc76f_573ae961",
       "range": {
         "startLine": 107,
         "startChar": 60,
