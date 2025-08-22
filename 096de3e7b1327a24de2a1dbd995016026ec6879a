@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "97fa1c9b_6a082aa4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2025-08-22T15:22:04Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "096de3e7b1327a24de2a1dbd995016026ec6879a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3590b43_e65eb250",
+        "filename": "src/heap/heap-write-barrier-inl.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2025-08-22T15:22:04Z",
+      "side": 1,
+      "message": "nit: perhaps could be extracted into a helper function for readability to avoid static_asserts in multiple places, e.g. `IsSkipWriteBarrierMode()`",
+      "range": {
+        "startLine": 117,
+        "startChar": 0,
+        "endLine": 118,
+        "endChar": 76
+      },
+      "revId": "096de3e7b1327a24de2a1dbd995016026ec6879a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59444260_186f8460",
+        "filename": "src/objects/objects.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2025-08-22T15:22:04Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by Spellchecker: \"verfication\" is a possible misspelling of \"verification\".\n\nTo bypass Spellcheck...\n\n\"verfication\" is a possible misspelling of \"verification\".\n\nTo bypass Spellchecker, add a footer with DISABLE_SPELLCHECKER",
+      "range": {
+        "startLine": 58,
+        "startChar": 5,
+        "endLine": 58,
+        "endChar": 16
+      },
+      "revId": "096de3e7b1327a24de2a1dbd995016026ec6879a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
