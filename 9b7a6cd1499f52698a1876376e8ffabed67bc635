@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebe330ff_8c081028",
+        "filename": "src/compiler/backend/riscv/code-generator-riscv.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 4125,
+      "author": {
+        "id": 1464828
+      },
+      "writtenOn": "2025-08-22T04:24:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6bd1d37e_3f4e9353",
+      "revId": "9b7a6cd1499f52698a1876376e8ffabed67bc635",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "38a1aac1_cea2bba3",
@@ -52,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0aafafab_da1218ec",
+        "filename": "src/compiler/backend/riscv/code-generator-riscv.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 4137,
+      "author": {
+        "id": 1464828
+      },
+      "writtenOn": "2025-08-22T04:24:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "38a1aac1_cea2bba3",
+      "revId": "9b7a6cd1499f52698a1876376e8ffabed67bc635",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3f213c3d_64f26a6a",
@@ -65,6 +101,24 @@
       "writtenOn": "2025-08-04T05:03:10Z",
       "side": 1,
       "message": "```suggestion\n      Condition cc \u003d cond_map[is_add][imm \u003c 0][overflow_cond];\n```",
+      "revId": "9b7a6cd1499f52698a1876376e8ffabed67bc635",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70547797_c90ec276",
+        "filename": "src/compiler/backend/riscv/code-generator-riscv.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 4138,
+      "author": {
+        "id": 1464828
+      },
+      "writtenOn": "2025-08-22T04:24:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f213c3d_64f26a6a",
       "revId": "9b7a6cd1499f52698a1876376e8ffabed67bc635",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -126,6 +180,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "abe63bc7_d1272fc1",
+        "filename": "src/compiler/backend/riscv/code-generator-riscv.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 4358,
+      "author": {
+        "id": 1464828
+      },
+      "writtenOn": "2025-08-22T04:24:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e210578f_9ca4bdca",
+      "range": {
+        "startLine": 4357,
+        "startChar": 6,
+        "endLine": 4358,
+        "endChar": 34
+      },
+      "revId": "9b7a6cd1499f52698a1876376e8ffabed67bc635",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6db3ca3c_986853d3",
@@ -139,6 +217,30 @@
       "writtenOn": "2025-08-04T05:03:10Z",
       "side": 1,
       "message": "```suggestion\n      // Toggle result for not overflow.\n      if (condition \u003d\u003d kNotOverflow) {\n        __ Xor(result, result, 1);\n      }\n```",
+      "range": {
+        "startLine": 4365,
+        "startChar": 6,
+        "endLine": 4366,
+        "endChar": 34
+      },
+      "revId": "9b7a6cd1499f52698a1876376e8ffabed67bc635",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "41a04248_738c9fcc",
+        "filename": "src/compiler/backend/riscv/code-generator-riscv.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 4366,
+      "author": {
+        "id": 1464828
+      },
+      "writtenOn": "2025-08-22T04:24:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6db3ca3c_986853d3",
       "range": {
         "startLine": 4365,
         "startChar": 6,
@@ -180,6 +282,24 @@
       "side": 1,
       "message": "Fix applied.",
       "parentUuid": "a70f5051_782b355a",
+      "revId": "9b7a6cd1499f52698a1876376e8ffabed67bc635",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8014e22_94dfc4ad",
+        "filename": "src/compiler/backend/riscv/instruction-selector-riscv.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1464828
+      },
+      "writtenOn": "2025-08-22T04:24:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9b3ae4dd_92e73442",
       "revId": "9b7a6cd1499f52698a1876376e8ffabed67bc635",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
