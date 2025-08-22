@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a562441_f54ad711",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-08-22T09:09:09Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "2858a75d59e96700839c14ccb228f44ac3362a17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bfabc76f_573ae961",
+        "filename": "src/fuzzilli/cov.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-08-22T09:09:09Z",
+      "side": 1,
+      "message": "I am not familar with the metadata here but trust you on this one.",
+      "range": {
+        "startLine": 107,
+        "startChar": 60,
+        "endLine": 107,
+        "endChar": 71
+      },
+      "revId": "2858a75d59e96700839c14ccb228f44ac3362a17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
