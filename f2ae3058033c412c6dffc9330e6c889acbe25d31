@@ -756,6 +756,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6eedb219_46f31146",
+        "filename": "src/wasm/wrappers-inl.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-08-22T16:52:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d784b489_239f3ad9",
+      "range": {
+        "startLine": 347,
+        "startChar": 4,
+        "endLine": 347,
+        "endChar": 6
+      },
+      "revId": "f2ae3058033c412c6dffc9330e6c889acbe25d31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5fe81955_a345c255",

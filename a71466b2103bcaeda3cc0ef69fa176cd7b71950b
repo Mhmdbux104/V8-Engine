@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65aa92d9_d9234b63",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 19
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-08-22T16:52:38Z",
+      "side": 1,
+      "message": "I added a few message test that verify that the wrapper is actually inlined.\n\nThe existing tests test/mjsunit/wasm/wrapper-inlining-lazy-deopt.js and test/mjsunit/regress/wasm/regress-381458039.js, in the turbolev variant, should validate that lazy deopt works correctly.",
+      "revId": "a71466b2103bcaeda3cc0ef69fa176cd7b71950b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

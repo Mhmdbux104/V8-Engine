@@ -88,6 +88,24 @@
       "parentUuid": "c9c9eb8d_d6bd35aa",
       "revId": "35c51f22ed7c3c128336de7721b3ce4ae4267e8f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eaa9c8b5_3bff0380",
+        "filename": "src/compiler/turboshaft/wasm-in-js-inlining-reducer-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1389,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-08-22T16:52:38Z",
+      "side": 1,
+      "message": "@mliedtke@chromium.org You are right that I originally wrote the code for the lazy deoptimization with wrapper inlining, but I was really guided by experts in your team back then 😄 \nThanks for the thorough explanation. I will add tests...",
+      "parentUuid": "fc681e43_47207897",
+      "revId": "35c51f22ed7c3c128336de7721b3ce4ae4267e8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
