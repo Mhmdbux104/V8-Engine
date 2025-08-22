@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9d54253_f0dd675d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 23
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-08-22T08:17:23Z",
+      "side": 1,
+      "message": "Looks good to me with a few comments!",
+      "revId": "7c944ae682055b029655a5f1f4be46eda52a9c2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02858490_2369ed31",
+        "filename": "src/compiler/backend/riscv/code-generator-riscv.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 4438,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-08-22T08:17:23Z",
+      "side": 1,
+      "message": "```suggestion\n          if (imm \u003e 0) {\n```",
+      "revId": "7c944ae682055b029655a5f1f4be46eda52a9c2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "add27a55_f1c06216",
+        "filename": "src/compiler/backend/riscv/code-generator-riscv.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 4444,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-08-22T08:17:23Z",
+      "side": 1,
+      "message": "```suggestion\n          if (imm \u003e 0) {\n```",
+      "revId": "7c944ae682055b029655a5f1f4be46eda52a9c2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "893d72a1_ded4ef95",
+        "filename": "src/compiler/backend/riscv/code-generator-riscv.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 4451,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-08-22T08:17:23Z",
+      "side": 1,
+      "message": "Can\u0027t we toggle this in the \"set\" operations instead by moving the xor to be a compile-time operation in the `if (imm \u003e 0)` condition?",
+      "revId": "7c944ae682055b029655a5f1f4be46eda52a9c2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29993743_ba95d386",
+        "filename": "src/compiler/backend/riscv/code-generator-riscv.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 4461,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-08-22T08:17:23Z",
+      "side": 1,
+      "message": "Should kRiscvAdd32/kRiscvSub32 be called kRiscvAdd32Imm/kRiscvSub32Imm? I think that would make them a bit easier to understand.",
+      "revId": "7c944ae682055b029655a5f1f4be46eda52a9c2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb5a0be3_1595e2f7",
+        "filename": "src/compiler/backend/riscv/instruction-selector-riscv.h",
+        "patchSetId": 23
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-08-22T08:17:23Z",
+      "side": 1,
+      "message": "I\u0027m still confused about the hope part. Are you saying that we hope that we can emit good output (because no overlap) or we hope this works?\n\n```suggestion\n    // so we hope left isn\u0027t overlapped by output.\n```",
+      "revId": "7c944ae682055b029655a5f1f4be46eda52a9c2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "529bfdbc_38e4a8d9",
+        "filename": "src/compiler/backend/riscv/instruction-selector-riscv64.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 1944,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-08-22T08:17:23Z",
+      "side": 1,
+      "message": "I think these nested ternary operators are a bit hard to read. Maybe compute the inner one outside and store the result in a local? Repeated below.",
+      "revId": "7c944ae682055b029655a5f1f4be46eda52a9c2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
