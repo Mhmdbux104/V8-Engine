@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a7724fc_989b26b3",
+        "filename": "src/compiler/backend/riscv/code-generator-riscv.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5003,
+      "author": {
+        "id": 1464828
+      },
+      "writtenOn": "2025-08-22T07:57:53Z",
+      "side": 1,
+      "message": "I think `SllWord(t0, t0, kSystemPointerSizeLog2);` has no any effect. Can we delete it ?",
+      "revId": "f8c5f1ef7e74d7bfa70ccde561ef2989d1fccb21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
