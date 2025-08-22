@@ -7803,7 +7803,14 @@ void MacroAssembler::DecompressTagged(const Register& destination,
 void MacroAssembler::DecompressTagged(const Register& destination,
                                       const Register& source) {
   ASM_CODE_COMMENT(this);
-  And(destination, source, Operand(0xFFFFFFFF));
+#if V8_TARGET_ARCH_RISCV64
+  if (CpuFeatures::IsSupported(ZBA)) {
+    ZeroExtendWord(destination, source);
+  } else
+#endif
+  {
+    And(destination, source, Operand(0xFFFFFFFF));
+  }
   AddWord(destination, kPtrComprCageBaseRegister, Operand(destination));
 }
 
