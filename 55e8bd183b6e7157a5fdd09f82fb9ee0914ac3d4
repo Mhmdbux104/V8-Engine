@@ -16,6 +16,29 @@
       "message": "FYI: OOO this week, will only be able to have a look next week",
       "revId": "55e8bd183b6e7157a5fdd09f82fb9ee0914ac3d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc5af5dd_1b1e4921",
+        "filename": "src/profiler/symbolizer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-08-22T13:04:05Z",
+      "side": 1,
+      "message": "how about moving all this into `UnwindInlineStack`, since it\u0027s also roughly the same logic at both callsites? It wouldn\u0027t surprise me if there were some other oddities around inline stack due to small differences between this code and the following (e.g. how below, the `position` pushed onto the stack doesn\u0027t pick up `entry-\u003eline_and_column` when the source position is empty)",
+      "range": {
+        "startLine": 123,
+        "startChar": 0,
+        "endLine": 125,
+        "endChar": 28
+      },
+      "revId": "55e8bd183b6e7157a5fdd09f82fb9ee0914ac3d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
