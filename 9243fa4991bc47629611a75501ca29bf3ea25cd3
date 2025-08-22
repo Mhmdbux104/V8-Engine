@@ -16,6 +16,63 @@
       "message": "PTAL.\n\nI seem to recall a rule of thumb that in Turboshaft we should strike the right balance between having distinct Ops and having configurable Ops. So with that in mind, in this case I figured making StructGetOp _slightly_ more configurable was a good design; but obviously this could be done differently, and I can change it if you prefer.",
       "revId": "9243fa4991bc47629611a75501ca29bf3ea25cd3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f99d4ae_a4a38576",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-08-22T12:42:59Z",
+      "side": 1,
+      "message": "LGTM after the fix for the validate and the nit comments below. 😊",
+      "revId": "9243fa4991bc47629611a75501ca29bf3ea25cd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3094f25_246c814f",
+        "filename": "src/compiler/turboshaft/wasm-gc-typed-optimization-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-08-22T12:42:59Z",
+      "side": 1,
+      "message": "Can this ever happen? `struct_get.type_index` is the static type of the wasm module, right? And we can\u0027t legally emit a `struct.get_desc` for a non-described struct type?",
+      "range": {
+        "startLine": 272,
+        "startChar": 6,
+        "endLine": 272,
+        "endChar": 35
+      },
+      "revId": "9243fa4991bc47629611a75501ca29bf3ea25cd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d9acfb9_fd3aa7c3",
+        "filename": "test/mjsunit/wasm/custom-descriptors.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-08-22T12:42:59Z",
+      "side": 1,
+      "message": "Let\u0027s do sth. like 20, so that we at least run the unrolled loop twice.",
+      "revId": "9243fa4991bc47629611a75501ca29bf3ea25cd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
