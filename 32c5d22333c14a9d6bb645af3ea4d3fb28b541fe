@@ -46,6 +46,30 @@
       },
       "revId": "32c5d22333c14a9d6bb645af3ea4d3fb28b541fe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72f67004_40b002ed",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 10611,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-08-22T13:56:42Z",
+      "side": 0,
+      "message": "Acknowledged",
+      "parentUuid": "b4c8ec78_ba6761bf",
+      "range": {
+        "startLine": 10611,
+        "startChar": 59,
+        "endLine": 10611,
+        "endChar": 77
+      },
+      "revId": "32c5d22333c14a9d6bb645af3ea4d3fb28b541fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
