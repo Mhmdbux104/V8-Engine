@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c548c08a_51425582",
+        "filename": "src/compiler/backend/riscv/instruction-selector-riscv64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1464828
+      },
+      "writtenOn": "2025-08-22T07:54:00Z",
+      "side": 1,
+      "message": "Here are many similar variable names（bin_rhs_op/bin_r_shift/bin_r_shift_ln/bin_r_shift_rn.） that are easily confused. Could we change them to more distinct ones?",
+      "revId": "44fb957a2dfd92095ae249bd9250567205c39dc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9abcb8f_e2272c01",
+        "filename": "src/compiler/backend/riscv/instruction-selector-riscv64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1464828
+      },
+      "writtenOn": "2025-08-22T07:54:00Z",
+      "side": 1,
+      "message": "```suggestion\n    if (IndexIsImm \u0026\u0026 CpuFeatures::IsSupported(ZBA) \u0026\u0026 bin_rhs_op.Is\u003cOpmask::kWord64ShiftLeft\u003e){\n```",
+      "revId": "44fb957a2dfd92095ae249bd9250567205c39dc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32e377ae_b304d8a8",
+        "filename": "src/compiler/backend/riscv/instruction-selector-riscv64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1464828
+      },
+      "writtenOn": "2025-08-22T07:54:00Z",
+      "side": 1,
+      "message": "```suggestion\n          if (read) {\n```",
+      "revId": "44fb957a2dfd92095ae249bd9250567205c39dc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1fd9b7af_4c241574",
+        "filename": "src/compiler/backend/riscv/instruction-selector-riscv64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1464828
+      },
+      "writtenOn": "2025-08-22T07:54:00Z",
+      "side": 1,
+      "message": "```suggestion\n          }else{\n```",
+      "revId": "44fb957a2dfd92095ae249bd9250567205c39dc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4921e451_a645cc8b",
+        "filename": "src/compiler/backend/riscv/instruction-selector-riscv64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1464828
+      },
+      "writtenOn": "2025-08-22T07:54:00Z",
+      "side": 1,
+      "message": "```suggestion\n                           addr_reg, g.UseImmediate(index));\n                       }\n```",
+      "revId": "44fb957a2dfd92095ae249bd9250567205c39dc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
