@@ -81,7 +81,7 @@ void IsolateGroup::MemoryChunkMetadataTableEntry::SetMetadata(
   // with the sentinel. Check the RO flag directly here (not calling
   // IsReadOnlySpace()), because the latter will try to access not yet
   // initialized (i.e. this) metadata table entry.
-  if (metadata && (metadata->Chunk()->IsFlagSet(MemoryChunk::READ_ONLY_HEAP) ||
+  if (metadata && (metadata->Chunk()->InReadOnlySpace() ||
                    metadata->Chunk()->InWritableSharedSpace())) {
     isolate_ =
         reinterpret_cast<Isolate*>(kReadOnlyOrSharedEntryIsolateSentinel);
