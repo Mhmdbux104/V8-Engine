@@ -1930,16 +1930,25 @@ void InstructionSelector::VisitWordCompareZero(OpIndex user, OpIndex value,
                 TryCast<OverflowCheckedBinopOp>(node);
             binop && CanDoBranchIfOverflowFusion(node)) {
           const bool is64 = binop->rep == WordRepresentation::Word64();
+          OpIndex right_node = binop->input(1);
+          RiscvOperandGenerator g(this);
+          const bool use_32 = g.CanBeImmediate(right_node, kRiscvAdd32);
           switch (binop->kind) {
             case OverflowCheckedBinopOp::Kind::kSignedAdd:
               cont->OverwriteAndNegateIfEqual(kOverflow);
-              return VisitBinop<Int32BinopMatcher>(
-                  this, node, is64 ? kRiscvAddOvfWord : kRiscvAdd64, cont);
+              return VisitBinop<Int32BinopMatcher>(this, node,
+                                                   is64     ? kRiscvAddOvfWord
+                                                   : use_32 ? kRiscvAdd32
+                                                            : kRiscvAdd64,
+                                                   cont);
             case OverflowCheckedBinopOp::Kind::kSignedSub:
               cont->OverwriteAndNegateIfEqual(kOverflow);
 
-              return VisitBinop<Int32BinopMatcher>(
-                  this, node, is64 ? kRiscvSubOvfWord : kRiscvSub64, cont);
+              return VisitBinop<Int32BinopMatcher>(this, node,
+                                                   is64     ? kRiscvSubOvfWord
+                                                   : use_32 ? kRiscvSub32
+                                                            : kRiscvSub64,
+                                                   cont);
             case OverflowCheckedBinopOp::Kind::kSignedMul:
               cont->OverwriteAndNegateIfEqual(kOverflow);
               return VisitBinop<Int32BinopMatcher>(
@@ -2039,9 +2048,12 @@ void InstructionSelector::VisitInt32AddWithOverflow(OpIndex node) {
   OptionalOpIndex ovf = FindProjection(node, 1);
   if (ovf.valid() && IsUsed(ovf.value())) {
     FlagsContinuation cont = FlagsContinuation::ForSet(kOverflow, ovf.value());
-    // If enable COMPRESS_POINTERS, smi will zero extend to
-    // 64 bit, kRiscvAdd64 can't process smi overflow.
-    return VisitBinop<Int32BinopMatcher>(this, node, kRiscvAdd64, &cont);
+    const Operation& binop = Get(node);
+    OpIndex right_node = binop.input(1);
+    RiscvOperandGenerator g(this);
+    const bool use_32 = g.CanBeImmediate(right_node, kRiscvAdd32);
+    return VisitBinop<Int32BinopMatcher>(
+        this, node, use_32 ? kRiscvAdd32 : kRiscvAdd64, &cont);
   }
   FlagsContinuation cont;
   VisitBinop<Int32BinopMatcher>(this, node, kRiscvAdd64, &cont);
@@ -2049,11 +2061,14 @@ void InstructionSelector::VisitInt32AddWithOverflow(OpIndex node) {
 
 void InstructionSelector::VisitInt32SubWithOverflow(OpIndex node) {
   OptionalOpIndex ovf = FindProjection(node, 1);
-  if (ovf.valid()) {
+  if (ovf.valid() && IsUsed(ovf.value())) {
     FlagsContinuation cont = FlagsContinuation::ForSet(kOverflow, ovf.value());
-    // If enable COMPRESS_POINTERS, smi will zero extend to
-    // 64 bit, kRiscvSub64 can't process smi overflow.
-    return VisitBinop<Int32BinopMatcher>(this, node, kRiscvSub64, &cont);
+    const Operation& binop = Get(node);
+    OpIndex right_node = binop.input(1);
+    RiscvOperandGenerator g(this);
+    const bool use_32 = g.CanBeImmediate(right_node, kRiscvSub32);
+    return VisitBinop<Int32BinopMatcher>(
+        this, node, use_32 ? kRiscvSub32 : kRiscvSub64, &cont);
   }
   FlagsContinuation cont;
   VisitBinop<Int32BinopMatcher>(this, node, kRiscvSub64, &cont);
