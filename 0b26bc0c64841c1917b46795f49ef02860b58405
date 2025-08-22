@@ -84,6 +84,24 @@
       "message": "I\u0027m afraid `JSTypedArray::GetByteLength()` is more complicated than this.",
       "revId": "0b26bc0c64841c1917b46795f49ef02860b58405",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "638d0789_b17887b1",
+        "filename": "src/objects/elements.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4082,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-08-22T09:49:24Z",
+      "side": 1,
+      "message": "I think only for detached and variable length cases, which we\u0027ve already checked when calculating the length?",
+      "parentUuid": "b39b902d_d8f47166",
+      "revId": "0b26bc0c64841c1917b46795f49ef02860b58405",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
