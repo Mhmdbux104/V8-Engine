@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6e0c0ef_072d9bcf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-08-22T08:04:51Z",
+      "side": 1,
+      "message": "LGTM, thanks a lot!\n@jkummerow@chromium.org: Pleas provide owners-review, I\u0027ll still land this with owners-override as the `DEPS` roll has been blocked for other reasons before and they are finally resolved, now we had new issues and we should really get this into V8.",
+      "revId": "85e37f9d63da0609a8804181bf6539b156999cec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
