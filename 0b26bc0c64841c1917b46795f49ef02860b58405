@@ -16,6 +16,74 @@
       "message": "PTAL anew, with a different approach.",
       "revId": "0b26bc0c64841c1917b46795f49ef02860b58405",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff33220d_5d809076",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-08-22T09:30:10Z",
+      "side": 1,
+      "message": "looks good modulo JSTypedArray::GetByteLength() issue",
+      "revId": "0b26bc0c64841c1917b46795f49ef02860b58405",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bef7590f_14b05183",
+        "filename": "src/objects/elements.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4039,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-08-22T09:30:10Z",
+      "side": 1,
+      "message": "Here and below: we could have saved a couple of lines:\n```\n  auto [source_type, source_size] \u003d JSTypedArray::TypeAndElementSizeFor(Kind);\n```",
+      "revId": "0b26bc0c64841c1917b46795f49ef02860b58405",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "788c9a87_d001f0b8",
+        "filename": "src/objects/elements.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4060,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-08-22T09:30:10Z",
+      "side": 1,
+      "message": "Nice!",
+      "revId": "0b26bc0c64841c1917b46795f49ef02860b58405",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b39b902d_d8f47166",
+        "filename": "src/objects/elements.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4082,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-08-22T09:30:10Z",
+      "side": 1,
+      "message": "I\u0027m afraid `JSTypedArray::GetByteLength()` is more complicated than this.",
+      "revId": "0b26bc0c64841c1917b46795f49ef02860b58405",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
