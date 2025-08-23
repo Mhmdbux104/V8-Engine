@@ -44,8 +44,8 @@ enum StateTag : uint16_t {
   EXTERNAL,
   ATOMICS_WAIT,
   IDLE,
-  IDLE_EXTERNAL,
   LOGGING,
+  IDLE_EXTERNAL,
 };
 // LINT.ThenChange(../tools/profile.mjs, ../tools/tickprocessor.mjs)
 
