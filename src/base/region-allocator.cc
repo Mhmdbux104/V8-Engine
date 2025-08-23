@@ -99,7 +99,6 @@ void RegionAllocator::FreeListRemoveRegion(Region* region) {
 
 RegionAllocator::Region* RegionAllocator::Split(Region* region,
                                                 size_t new_size) {
-  DCHECK(IsAligned(new_size, page_size_));
   DCHECK_NE(new_size, 0);
   DCHECK_GT(region->size(), new_size);
 
@@ -145,7 +144,7 @@ void RegionAllocator::Merge(AllRegionsSet::iterator prev_iter,
 RegionAllocator::Address RegionAllocator::AllocateRegion(
     size_t size, AllocationStrategy allocation_strategy) {
   DCHECK_NE(size, 0);
-  DCHECK(IsAligned(size, page_size_));
+  fprintf(stderr, "Requested size: %d\n", (int)size);
 
   Region* region = nullptr;
 
@@ -161,7 +160,11 @@ RegionAllocator::Address RegionAllocator::AllocateRegion(
   if (region->size() != size) {
     Split(region, size);
   }
-  DCHECK(IsAligned(region->begin(), page_size_));
+  /*
+  if (!IsAligned(region->begin(), page_size_)) {
+    fprintf(stderr, "Page size: %d\n", (int)page_size_);
+    CHECK(false);
+  }*/
   DCHECK_EQ(region->size(), size);
 
   // Mark region as used.

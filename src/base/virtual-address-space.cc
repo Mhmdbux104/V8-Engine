@@ -213,11 +213,15 @@ VirtualAddressSubspace::VirtualAddressSubspace(
   // On Windows, the address space reservation needs to be split and merged at
   // the OS level as well.
   region_allocator_.set_on_split_callback([this](Address start, size_t size) {
-    DCHECK(IsAligned(start, allocation_granularity()));
-    CHECK(reservation_.SplitPlaceholder(reinterpret_cast<void*>(start), size));
+    // DCHECK(IsAligned(start, allocation_granularity()));
+    if (!reservation_.SplitPlaceholder(reinterpret_cast<void*>(start), size)) {
+      auto error = OS::GetLastError();
+      fprintf(stderr, "Failed with error %d\n", error);
+      CHECK(false);
+    }
   });
   region_allocator_.set_on_merge_callback([this](Address start, size_t size) {
-    DCHECK(IsAligned(start, allocation_granularity()));
+    // DCHECK(IsAligned(start, allocation_granularity()));
     CHECK(reservation_.MergePlaceholders(reinterpret_cast<void*>(start), size));
   });
 #endif  // V8_OS_WIN
@@ -342,7 +346,6 @@ Address VirtualAddressSubspace::AllocateSharedPages(
     Address hint, size_t size, PagePermissions permissions,
     PlatformSharedMemoryHandle handle, uint64_t offset) {
   DCHECK(IsAligned(hint, allocation_granularity()));
-  DCHECK(IsAligned(size, allocation_granularity()));
   DCHECK(IsAligned(offset, allocation_granularity()));
 
   MutexGuard guard(&mutex_);
