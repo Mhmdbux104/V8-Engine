@@ -98,6 +98,30 @@
       },
       "revId": "635e8c85cadae548c4acd02d33a1ffefb6029cac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ca6cf6d_7aabdbd0",
+        "filename": "src/objects/tagged.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 773,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-08-24T12:43:43Z",
+      "side": 1,
+      "message": "I created https://chromium-review.googlesource.com/c/v8/v8/+/6878189 that fixes the build issues.",
+      "parentUuid": "86e541f7_4e0e391d",
+      "range": {
+        "startLine": 773,
+        "startChar": 10,
+        "endLine": 773,
+        "endChar": 35
+      },
+      "revId": "635e8c85cadae548c4acd02d33a1ffefb6029cac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
