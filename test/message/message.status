@@ -151,6 +151,12 @@
 }],  # variant in (stress_maglev, stress_maglev_non_eager_inlining, stress_maglev_future, stress_maglev_no_turbofan, maglev_no_turbofan)
 
 ##############################################################################
+# Turbolev-only test only available with WebAssembly.
+['not has_webassembly or (variant != turbolev)', {
+  'js-wasm-wrapper-inlining-turbolev': [SKIP],
+}],  # not has_webassembly or (variant != turbolev)
+
+##############################################################################
 # On 32 bit platforms we have int64 lowering.
 ['(arch != x64 and arch != arm64) or no_simd_hardware', {
   'wasm-trace-deopt-64': [SKIP],
