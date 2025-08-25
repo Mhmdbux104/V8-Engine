@@ -75,6 +75,7 @@
   'mjsunit/fail/assert-promise-result-wasm-compile-fail': [SKIP],
   'mjsunit/fail/assert-in-promise-fail-recursive': [FAIL],
   'fail/wasm-*': [SKIP],
+  'js-wasm-wrapper-inlining-turbolev': [SKIP],
   'wasm-*': [SKIP],
   'asm-*': [SKIP],
 }],  # not has_webassembly or (variant == jitless and not has_wasm_interpreter)
@@ -86,6 +87,7 @@
 
   # Tests that require compilation
   'fail/wasm-async-compile-fail': [SKIP],
+  'js-wasm-wrapper-inlining-turbolev': [SKIP],
   'wasm-speculative-inlining': [SKIP],
   'wasm-trace-turbofan': [SKIP],
 
