@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5095d2b1_d190f8f2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-08-25T05:52:49Z",
+      "side": 1,
+      "message": "Cool stuff!",
+      "revId": "79594e0d2c1c8bec614b26d97ebc1338125825ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05b33765_b3953683",
+        "filename": "src/compiler/backend/riscv/instruction-selector-riscv64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-08-25T05:52:49Z",
+      "side": 1,
+      "message": "Also, just drop this as an argument and compute it within this method.\n\n```suggestion\n                            bool index_is_imm) {\n```",
+      "revId": "79594e0d2c1c8bec614b26d97ebc1338125825ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71f10fd0_72b00ed7",
+        "filename": "src/compiler/backend/riscv/instruction-selector-riscv64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-08-25T05:52:49Z",
+      "side": 1,
+      "message": "There is so much nesting here. Maybe look for ways to return false early when the necessary conditions aren\u0027t met?\n\nInstead of something like this:\n```\nif (x) {\n  ...\n  if (y) {\n    ...\n    if (z) {\n      ...\n      return true;\n    }\n  }\n} \nreturn false;\n```\n\nmaybe experiment with:\n```\nif (!x) return false;\n...\nif (!y) return false;\n...\nif (!z) return false;\n...\nreturn true;\n```\n\nIt\u0027s not always better, but sometimes it does make it a lot easier to reason about the code.",
+      "revId": "79594e0d2c1c8bec614b26d97ebc1338125825ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6367756_9575afc0",
+        "filename": "src/compiler/backend/riscv/instruction-selector-riscv64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-08-25T05:52:49Z",
+      "side": 1,
+      "message": "```suggestion\n                            OpIndex output, bool index_is_imm) {\n```",
+      "revId": "79594e0d2c1c8bec614b26d97ebc1338125825ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6fa6976_6ee2d3d7",
+        "filename": "src/compiler/backend/riscv/instruction-selector-riscv64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-08-25T05:52:49Z",
+      "side": 1,
+      "message": "```suggestion\n                             OpIndex value, bool index_is_imm) {\n```",
+      "revId": "79594e0d2c1c8bec614b26d97ebc1338125825ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57aa39f8_8977f411",
+        "filename": "src/compiler/backend/riscv/instruction-selector-riscv64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-08-25T05:52:49Z",
+      "side": 1,
+      "message": "Maybe move the call to `TryUseShxaddToFoldLoad` out before the check for `g.CanBeImmediate` and stop passing the `index_is_imm` to the method? You can always compute that within `TryUseShxaddToFoldLoad`.",
+      "revId": "79594e0d2c1c8bec614b26d97ebc1338125825ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6283fa82_1f1eaafc",
+        "filename": "src/compiler/backend/riscv/instruction-selector-riscv64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 684,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-08-25T05:52:49Z",
+      "side": 1,
+      "message": "Move this out before the check for `g.CanBeImmediate` and stop passing `index_is_imm`?",
+      "revId": "79594e0d2c1c8bec614b26d97ebc1338125825ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
