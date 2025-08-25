@@ -16,6 +16,24 @@
       "message": "This should be fixed by https://chromium-review.googlesource.com/c/v8/v8/+/6878189.",
       "revId": "9b88b8c09c4327e44e62139828174e494cae8143",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e515736_a782c0f4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1285172
+      },
+      "writtenOn": "2025-08-25T00:15:42Z",
+      "side": 1,
+      "message": "Thank you!",
+      "parentUuid": "1d91fe6c_bd35cf77",
+      "revId": "9b88b8c09c4327e44e62139828174e494cae8143",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
