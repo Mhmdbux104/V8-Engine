@@ -1,0 +1,21 @@
+Inlining JS-to-Wasm wrapper for Wasm function [0] squareI32 of module {ADDRESS}
+Considering wasm function [0] squareI32 of module {ADDRESS} for inlining
+- inlining
+Considering wasm function [0] squareI32 of module {ADDRESS} for inlining
+- inlining
+Inlining JS-to-Wasm wrapper for Wasm function [0] squareI64 of module {ADDRESS}
+Considering wasm function [0] squareI64 of module {ADDRESS} for inlining
+- not inlining: unsupported operation: i64.mul
+Inlining JS-to-Wasm wrapper for Wasm function [0] squareF32 of module {ADDRESS}
+Considering wasm function [0] squareF32 of module {ADDRESS} for inlining
+- inlining
+Considering wasm function [0] squareF32 of module {ADDRESS} for inlining
+- inlining
+Inlining JS-to-Wasm wrapper for Wasm function [0] squareF64 of module {ADDRESS}
+Considering wasm function [0] squareF64 of module {ADDRESS} for inlining
+- inlining
+Considering wasm function [0] squareF64 of module {ADDRESS} for inlining
+- inlining
+Inlining JS-to-Wasm wrapper for Wasm function [0] refTest of module {ADDRESS}
+Considering wasm function [0] refTest of module {ADDRESS} for inlining
+- inlining
