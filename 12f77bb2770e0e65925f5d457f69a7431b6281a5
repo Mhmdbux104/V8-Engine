@@ -33,6 +33,23 @@
       "message": "Pi",
       "revId": "12f77bb2770e0e65925f5d457f69a7431b6281a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33390a01_4fddfa3c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2025-08-25T08:14:49Z",
+      "side": 1,
+      "message": "Oli is OOO for the next weeks, taking over",
+      "revId": "12f77bb2770e0e65925f5d457f69a7431b6281a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
