@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9322e8e2_c0d9c3b1",
+        "filename": "src/maglev/maglev-graph-optimizer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-08-25T11:18:19Z",
+      "side": 1,
+      "message": "Thanks! Done. Not sure why git cl format didn\u0027t format this!",
+      "parentUuid": "930844ee_ff8aaa7c",
+      "range": {
+        "startLine": 53,
+        "startChar": 49,
+        "endLine": 54,
+        "endChar": 1
+      },
+      "revId": "83255f6eeb4824543120827454e13b6b28fdc83b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "be665338_288b4074",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "143c3821_cde0ac19",
+        "filename": "src/maglev/maglev-graph-processor.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-08-25T11:18:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be665338_288b4074",
+      "range": {
+        "startLine": 73,
+        "startChar": 26,
+        "endLine": 73,
+        "endChar": 28
+      },
+      "revId": "83255f6eeb4824543120827454e13b6b28fdc83b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "893e0a84_59552f6a",
@@ -77,6 +125,30 @@
       "writtenOn": "2025-08-25T10:06:45Z",
       "side": 1,
       "message": "I don\u0027t understand this comment in this context. If anything, isn\u0027t the DCHECK checking the opposite (All nodes have a valid index)?",
+      "range": {
+        "startLine": 88,
+        "startChar": 0,
+        "endLine": 88,
+        "endChar": 55
+      },
+      "revId": "83255f6eeb4824543120827454e13b6b28fdc83b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f47d3c9_4f33e03b",
+        "filename": "src/maglev/maglev-graph-processor.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-08-25T11:18:19Z",
+      "side": 1,
+      "message": "I wanted to check node index is invalid. I guess checking \u003e\u003d 0 is also good.",
+      "parentUuid": "893e0a84_59552f6a",
       "range": {
         "startLine": 88,
         "startChar": 0,
