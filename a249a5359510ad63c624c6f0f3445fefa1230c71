@@ -22,6 +22,30 @@
       },
       "revId": "a249a5359510ad63c624c6f0f3445fefa1230c71",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "774dd00b_9c39f36a",
+        "filename": "test/message/js-wasm-wrapper-inlining-turbolev.out",
+        "patchSetId": 25
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-08-25T16:44:56Z",
+      "side": 1,
+      "message": "I cannot really explain the reason, but the difference is caused by the line\n```\n  // Non convertible arguments throws an exception.\n  assertThrows(\n    () \u003d\u003e callSquare(2n), TypeError);\n```\nonly present in the first test. \n\nWithout that exception, the code is marked for deopt from:\n```\nv8.dll!v8::internal::DependentCode::DeoptimizeDependencyGroups(v8::internal::Isolate * isolate, v8::base::Flags\u003cv8::internal::DependentCode::DependencyGroup,unsigned int,unsigned int\u003e groups) Line 178\tC++\nv8.dll!v8::internal::DependentCode::DeoptimizeDependencyGroups\u003cv8::internal::ContextCell\u003e(v8::internal::Isolate * isolate, v8::internal::Tagged\u003cv8::internal::ContextCell\u003e object, v8::base::Flags\u003cv8::internal::DependentCode::DependencyGroup,unsigned int,unsigned int\u003e groups) Line 39\tC++\nv8.dll!v8::internal::__RT_impl_Runtime_NotifyContextCellStateWillChange(v8::internal::Arguments\u003c0\u003e args, v8::internal::Isolate * isolate) Line 773\tC++\nv8.dll!v8::internal::Runtime_NotifyContextCellStateWillChange(int args_length, unsigned __int64 * args_object, v8::internal::Isolate * isolate) Line 767\tC++\n```\n\nwith that exception, for some reason, the code is deoptimized while running.",
+      "parentUuid": "00a871f9_62de6c82",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 173
+      },
+      "revId": "a249a5359510ad63c624c6f0f3445fefa1230c71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
