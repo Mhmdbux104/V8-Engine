@@ -342,9 +342,8 @@ class GlobalHandlesWeakRootsUpdatingVisitor final : public RootVisitor {
     CHECK(first_word.IsForwardingAddress());
     Tagged<HeapObject> dest = first_word.ToForwardingAddress(heap_object);
     if (heap_object == dest) {
-      DCHECK(
-          HeapLayout::InAnyLargeSpace(heap_object) ||
-          MemoryChunkMetadata::FromHeapObject(heap_object)->is_quarantined());
+      DCHECK(HeapLayout::InAnyLargeSpace(heap_object) ||
+             BasePage::FromHeapObject(heap_object)->is_quarantined());
       return;
     }
     UpdateHeapObjectReferenceSlot(FullHeapObjectSlot(p), dest);
@@ -1169,7 +1168,7 @@ void Scavenger::IterateAndScavengePromotedObject(
   visitor.Visit(map, target, object_size);
 
   if (IsJSArrayBufferMap(map)) {
-    DCHECK(!MemoryChunkMetadata::FromHeapObject(target)->is_large());
+    DCHECK(!BasePage::FromHeapObject(target)->is_large());
     GCSafeCast<JSArrayBuffer>(target, heap_)->YoungMarkExtensionPromoted();
   }
 }
@@ -1457,7 +1456,7 @@ void Scavenger::PinAndPushObject(MutablePageMetadata* metadata,
 void Scavenger::PushPinnedObject(Tagged<HeapObject> object, Tagged<Map> map,
                                  SafeHeapObjectSize object_size) {
   DCHECK(HeapLayout::IsSelfForwarded(object));
-  DCHECK(!MemoryChunkMetadata::FromHeapObject(object)->will_be_promoted());
+  DCHECK(!BasePage::FromHeapObject(object)->will_be_promoted());
   DCHECK_EQ(object_size.value(), object->SafeSizeFromMap(map).value());
   local_pinned_list_.Push(ObjectAndMap(object, map));
   copied_size_ += object_size.value();
@@ -1467,7 +1466,7 @@ void Scavenger::PushPinnedPromotedObject(Tagged<HeapObject> object,
                                          Tagged<Map> map,
                                          SafeHeapObjectSize object_size) {
   DCHECK(HeapLayout::IsSelfForwarded(object));
-  DCHECK(MemoryChunkMetadata::FromHeapObject(object)->will_be_promoted());
+  DCHECK(BasePage::FromHeapObject(object)->will_be_promoted());
   DCHECK_EQ(object_size.value(), object->SafeSizeFromMap(map).value());
   local_promoted_list_.Push({object, map, object_size});
   promoted_size_ += object_size.value();

@@ -43,7 +43,7 @@ inline bool SemiSpace::Contains(Tagged<T> o) const {
 
 bool SemiSpace::ContainsSlow(Address a) const {
   for (const PageMetadata* p : *this) {
-    if (p == MemoryChunkMetadata::FromAddress(a)) return true;
+    if (p == BasePage::FromAddress(a)) return true;
   }
   return false;
 }

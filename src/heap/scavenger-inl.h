@@ -398,7 +398,7 @@ SlotCallbackResult Scavenger::ScavengeObject(THeapObjectSlot p,
     // copied, it is unfortunately not safe to access `dest` to check whether it
     // is pinned or not.
 #ifdef DEBUG
-    const auto* metadata = MemoryChunkMetadata::FromHeapObject(dest);
+    const auto* metadata = BasePage::FromHeapObject(dest);
     DCHECK_IMPLIES(HeapLayout::InYoungGeneration(dest),
                    Heap::InToPage(dest) || metadata->is_large() ||
                        metadata->is_quarantined());
@@ -431,13 +431,12 @@ SlotCallbackResult Scavenger::CheckAndScavengeObject(Heap* heap, TSlot slot) {
 
     SlotCallbackResult result =
         ScavengeObject(THeapObjectSlot(slot), heap_object);
-    DCHECK_IMPLIES(
-        result == REMOVE_SLOT,
-        !HeapLayout::InYoungGeneration((*slot).GetHeapObject()) ||
-            MemoryChunk::FromHeapObject((*slot).GetHeapObject())
-                ->IsLargePage() ||
-            MemoryChunkMetadata::FromHeapObject((*slot).GetHeapObject())
-                ->will_be_promoted());
+    DCHECK_IMPLIES(result == REMOVE_SLOT,
+                   !HeapLayout::InYoungGeneration((*slot).GetHeapObject()) ||
+                       MemoryChunk::FromHeapObject((*slot).GetHeapObject())
+                           ->IsLargePage() ||
+                       BasePage::FromHeapObject((*slot).GetHeapObject())
+                           ->will_be_promoted());
     return result;
   } else if (Heap::InToPage(object)) {
     // Already updated slot. This can happen when processing of the work list

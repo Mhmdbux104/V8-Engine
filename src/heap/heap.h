@@ -2656,8 +2656,7 @@ class CodePageMemoryModificationScopeForDebugging {
   // access the page header. Hence, use the VirtualMemory for tracking instead.
   explicit CodePageMemoryModificationScopeForDebugging(
       Heap* heap, VirtualMemory* reservation, base::AddressRegion region);
-  explicit CodePageMemoryModificationScopeForDebugging(
-      MemoryChunkMetadata* chunk);
+  explicit CodePageMemoryModificationScopeForDebugging(BasePage* chunk);
   ~CodePageMemoryModificationScopeForDebugging();
 
  private:
