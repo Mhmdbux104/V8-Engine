@@ -69,6 +69,24 @@
       "parentUuid": "07fffe7a_bc913788",
       "revId": "b9afe9387f5530c9d41731f47c965895cf52447f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de9ee6e8_b105c9da",
+        "filename": "test/fuzzer/wasm/fuzzer-common.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-08-25T13:23:15Z",
+      "side": 1,
+      "message": "Ah, the question is not if the native module is the same but if the `WasmModule` is the same. Can you resolve that one more indirection just so that we have certainty here? 😊",
+      "parentUuid": "e28be73d_daecac20",
+      "revId": "b9afe9387f5530c9d41731f47c965895cf52447f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
