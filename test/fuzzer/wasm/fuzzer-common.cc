@@ -398,16 +398,17 @@ void ClearJsToWasmWrappersForTesting(Isolate* isolate) {
 }
 #endif  // V8_ENABLE_DRUMBRAKE
 
-struct ReferenceExecutionResult {
-  int result = -1;
-  std::unique_ptr<const char[]> exception;
-  bool should_execute_non_reference = false;
+struct ExecutionResult {
   DirectHandle<WasmInstanceObject> instance;
+  std::string exception;
+  int32_t result = -1;
+  bool should_execute_non_reference = false;
 };
 
-ReferenceExecutionResult ExecuteReferenceRun(
-    Isolate* isolate, base::Vector<const uint8_t> wire_bytes,
-    int exported_main_function_index, int32_t max_executed_instructions) {
+ExecutionResult ExecuteReferenceRun(Isolate* isolate,
+                                    base::Vector<const uint8_t> wire_bytes,
+                                    int exported_main_function_index,
+                                    int32_t max_executed_instructions) {
   // The reference module uses a special compilation mode of Liftoff for
   // termination and nondeterminism detected, and that would be undone by
   // flushing that code.
@@ -510,7 +511,50 @@ ReferenceExecutionResult ExecuteReferenceRun(
     return {};
   }
 
-  return {result_ref, std::move(exception), true, instance_ref};
+  std::string exception_str = "";
+  if (exception) {
+    exception_str = exception.get();
+  }
+  return {instance_ref, exception_str, result_ref, true};
+}
+
+// instantiate and run the module for the actual, not-reference run
+static std::optional<ExecutionResult> ExecuteNonReferenceRun(
+    Isolate* isolate, const WasmModule* module,
+    DirectHandle<WasmModuleObject> module_object, int exported_main) {
+  DirectHandle<WasmInstanceObject> instance;
+  {
+    ErrorThrower thrower(isolate, "ExecuteNonReferenceRun");
+    if (!GetWasmEngine()
+             ->SyncInstantiate(isolate, &thrower, module_object, {},
+                               {})  // no imports & memory
+             .ToHandle(&instance)) {
+      CHECK(thrower.error());
+      // The only reason to fail this instantiation should be OOM, because
+      // there is a previous instantiation in the reference run
+      if (strstr(thrower.error_msg(), "Out of memory")) {
+        // The initial memory size might be too large for instantiation
+        // (especially on 32 bit systems), therefore do not treat it as a fuzzer
+        // failure.
+        return {};
+      }
+      FATAL("Instantiation failed unexpectedly: %s", thrower.error_msg());
+    }
+    CHECK(!thrower.error());
+  }
+
+  std::unique_ptr<const char[]> exception;
+  const FunctionSig* sig = module->functions[exported_main].sig;
+  DirectHandleVector<Object> compiled_args =
+      testing::MakeDefaultArguments(isolate, sig);
+  int32_t result = testing::CallWasmFunctionForTesting(
+      isolate, instance, "main", base::VectorOf(compiled_args), &exception);
+
+  std::string exception_str = "";
+  if (exception) {
+    exception_str = exception.get();
+  }
+  return {{instance, exception_str, result, false}};
 }
 
 int FindExportedMainFunction(const WasmModule* module,
@@ -656,7 +700,7 @@ int ExecuteAgainstReference(Isolate* isolate,
   // start function can contain an infinite loop which we cannot handle.
   if (module->start_function_index >= 0) return -1;
 
-  ReferenceExecutionResult ref_result = ExecuteReferenceRun(
+  ExecutionResult ref_result = ExecuteReferenceRun(
       isolate, wire_bytes, exported_main, max_executed_instructions);
   if (!ref_result.should_execute_non_reference) return -1;
 
@@ -685,35 +729,12 @@ int ExecuteAgainstReference(Isolate* isolate,
   }
 #endif  // V8_ENABLE_DRUMBRAKE
 
-  // Instantiate a fresh instance for the actual (non-ref) execution.
-  DirectHandle<WasmInstanceObject> instance;
-  {
-    ErrorThrower thrower(isolate, "ExecuteAgainstReference (second)");
-    // We instantiated before, so the second instantiation must also succeed.
-    if (!GetWasmEngine()
-             ->SyncInstantiate(isolate, &thrower, module_object, {},
-                               {})  // no imports & memory
-             .ToHandle(&instance)) {
-      DCHECK(thrower.error());
-      // The only reason to fail the second instantiation should be OOM.
-      if (strstr(thrower.error_msg(), "Out of memory")) {
-        // The initial memory size might be too large for instantiation
-        // (especially on 32 bit systems), therefore do not treat it as a fuzzer
-        // failure.
-        return -1;
-      }
-      FATAL("Second instantiation failed unexpectedly: %s",
-            thrower.error_msg());
-    }
-    DCHECK(!thrower.error());
+  std::optional<ExecutionResult> result_opt =
+      ExecuteNonReferenceRun(isolate, module, module_object, exported_main);
+  if (!result_opt) {
+    return -1;
   }
-
-  std::unique_ptr<const char[]> exception;
-  const FunctionSig* sig = module->functions[exported_main].sig;
-  DirectHandleVector<Object> compiled_args =
-      testing::MakeDefaultArguments(isolate, sig);
-  int32_t result = testing::CallWasmFunctionForTesting(
-      isolate, instance, "main", base::VectorOf(compiled_args), &exception);
+  const ExecutionResult& result = *result_opt;
 
   // Also the second run can hit nondeterminism which was not hit before (when
   // growing memory). In that case, do not compare results.
@@ -721,33 +742,90 @@ int ExecuteAgainstReference(Isolate* isolate,
   // terminate. If this happens often enough we should do something about this.
   if (WasmEngine::clear_nondeterminism()) return -1;
 
-  if ((ref_result.exception != nullptr) != (exception != nullptr)) {
+  if (ref_result.exception.empty() != result.exception.empty()) {
     FATAL("Exception mismatch! Expected: <%s>; got: <%s>",
-          ref_result.exception ? ref_result.exception.get() : "<no exception>",
-          exception ? exception.get() : "<no exception>");
+          !ref_result.exception.empty() ? ref_result.exception.c_str()
+                                        : "<no exception>",
+          !result.exception.empty() ? result.exception.c_str()
+                                    : "<no exception>");
   }
 
-  if (!exception) {
-    CHECK_EQ(ref_result.result, result);
+  if (result.exception.empty()) {
+    CHECK_EQ(ref_result.result, result.result);
   }
 
   Tagged<WasmTrustedInstanceData> instance_data =
-      instance->trusted_data(isolate);
+      result.instance->trusted_data(isolate);
   Tagged<WasmTrustedInstanceData> ref_instance_data =
       ref_result.instance->trusted_data(isolate);
 
-  if (!GlobalsMatch(isolate, module, instance_data, ref_instance_data)) {
-    FATAL(
-        "Global value mismatch! The value of at least one global variable "
-        "differs between the reference and the actual run.");
-  }
-  if (!MemoriesMatch(isolate, module, instance_data, ref_instance_data)) {
-    FATAL(
-        "Memory mismatch! At least one byte of one linear memory differs "
-        "between the reference and the actual run.");
+  bool globals_match =
+      GlobalsMatch(isolate, module, instance_data, ref_instance_data);
+  bool memories_match =
+      MemoriesMatch(isolate, module, instance_data, ref_instance_data);
+  if (globals_match && memories_match) {
+    return 0;
   }
 
-  return 0;
+  std::cerr << "Mismatch detected in global variables or memory - rerunning "
+               "with tracing enabled.\n";
+
+  bool should_trace_globals = !globals_match;
+  bool should_trace_memory = !memories_match;
+
+  // Disable module cache so that the module is actually recompiled and the
+  // runtime calls for tracing are generated
+  FlagScope<bool> no_native_module_cache(&v8_flags.wasm_native_module_cache,
+                                         false);
+  FlagScope<bool> trace_globals_scope(&v8_flags.trace_wasm_globals,
+                                      should_trace_globals);
+  FlagScope<bool> trace_memory_scope(&v8_flags.trace_wasm_memory,
+                                     should_trace_memory);
+
+  if (isolate->has_exception()) isolate->clear_exception();
+  if (WasmEngine::clear_nondeterminism()) return -1;
+
+  std::cerr << "\nReference run trace\n";
+  ExecutionResult ref_result_traced =
+      ExecuteReferenceRun(isolate, base::VectorOf(wire_bytes), exported_main,
+                          max_executed_instructions);
+  CHECK(ref_result_traced.should_execute_non_reference);
+
+  DirectHandle<WasmModuleObject> module_object_traced;
+
+  {
+    ErrorThrower thrower(isolate, "ExecuteAgainstReference (traced compile)");
+    auto enabled_features = WasmEnabledFeatures::FromIsolate(isolate);
+    MaybeDirectHandle<WasmModuleObject> maybe_module =
+        GetWasmEngine()->SyncCompile(isolate, enabled_features,
+                                     CompileTimeImportsForFuzzing(), &thrower,
+                                     base::OwnedCopyOf(wire_bytes));
+    module_object_traced = maybe_module.ToHandleChecked();
+    CHECK(!thrower.error());
+  }
+
+  std::optional<ExecutionResult> result_traced_opt = ExecuteNonReferenceRun(
+      isolate, module, module_object_traced, exported_main);
+  CHECK(result_traced_opt);
+  const ExecutionResult& result_traced = *result_traced_opt;
+
+  std::cerr << "\n";
+
+  Tagged<WasmTrustedInstanceData> instance_data_traced =
+      result_traced.instance->trusted_data(isolate);
+  Tagged<WasmTrustedInstanceData> ref_instance_data_traced =
+      ref_result_traced.instance->trusted_data(isolate);
+
+  bool globals_match_traced = GlobalsMatch(
+      isolate, module, instance_data_traced, ref_instance_data_traced);
+  bool memories_match_traced = MemoriesMatch(
+      isolate, module, instance_data_traced, ref_instance_data_traced);
+
+  if (globals_match_traced && memories_match_traced) {
+    FATAL("Mismatch disappeared when re-running with tracing enabled.");
+  }
+
+  FATAL("Execution mismatch. Tracing has been printed.");
 }
 
 void GenerateTestCase(Isolate* isolate, ModuleWireBytes wire_bytes,
