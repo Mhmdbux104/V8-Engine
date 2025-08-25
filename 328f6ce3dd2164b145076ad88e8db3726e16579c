@@ -16,6 +16,23 @@
       "message": "I\u0027ll get the reviews started but I\u0027ll wait until crbug.com/440182383 is closed to submit. PTAL",
       "revId": "328f6ce3dd2164b145076ad88e8db3726e16579c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89fc0ee0_e46c3e96",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1339017
+      },
+      "writtenOn": "2025-08-25T12:40:10Z",
+      "side": 1,
+      "message": "Gentle ping, thanks",
+      "revId": "328f6ce3dd2164b145076ad88e8db3726e16579c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
