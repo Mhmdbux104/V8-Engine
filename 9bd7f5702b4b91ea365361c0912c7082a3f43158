@@ -105,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6e94eb0_7901d758",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4363,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-08-25T15:13:02Z",
+      "side": 1,
+      "message": "It would be great to unify as much as possible the interpreter with the existing code. When we started this feature, the idea was to touch the V8 code as little as possible, even to minimize the possibility of merge conflicts, given that we didn\u0027t know if it could ever be ported upstream. \nFor example for the landing pads we didn\u0027t even think of modifying `Builtins::Generate_WasmTrapHandlerLandingPad`, and the interpreter landing pad is C++ code (`TrapMemOutOfBounds` in wasm-interpreter.cc).\n\nDEFINITELY, if we could find the time, it would be great to reuse and unify the Torque generic wrappers, replacing those written in asm for DrumBrake, which are so difficult to maintain.",
+      "parentUuid": "9caf79a9_fee1d210",
+      "revId": "9bd7f5702b4b91ea365361c0912c7082a3f43158",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e3ea4563_5dbc2cf6",
@@ -154,6 +172,24 @@
       "side": 1,
       "message": "No need to create one on crbug.com, I think, but if there is a publicly accessible link for the \"downstream issue\", could you add it?",
       "parentUuid": "fed7932a_b8af4fa7",
+      "revId": "9bd7f5702b4b91ea365361c0912c7082a3f43158",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c602cab8_be9013d1",
+        "filename": "test/mjsunit/mjsunit.status",
+        "patchSetId": 1
+      },
+      "lineNbr": 871,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-08-25T15:13:02Z",
+      "side": 1,
+      "message": "Unfortunately Edge bugs are not publicly accessible.",
+      "parentUuid": "028dac04_68b1006a",
       "revId": "9bd7f5702b4b91ea365361c0912c7082a3f43158",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
