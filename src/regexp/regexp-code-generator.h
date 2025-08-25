@@ -42,7 +42,12 @@ class RegExpCodeGenerator final {
   V8_NODISCARD Result Assemble(DirectHandle<String> source, RegExpFlags flags);
 
  private:
+  template <typename Operands, typename Operands::Operand operand_id>
+  auto GetArgumentValue(const uint8_t* pc);
   void PreVisitBytecodes();
+  void VisitBytecodes();
+  template <RegExpBytecode bc>
+  void Visit();
   void EnsureLabel(uint32_t offset);
 
   Isolate* isolate_;
@@ -52,6 +57,7 @@ class RegExpCodeGenerator final {
   RegExpBytecodeIterator iter_;
   Label* labels_;
   BitVector labels_used_;
+  bool has_unsupported_bytecode_;
 };
 
 }  // namespace internal
