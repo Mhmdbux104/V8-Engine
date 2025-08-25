@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec1949b6_ffc249f5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4043735
+      },
+      "writtenOn": "2025-08-25T11:52:16Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "72d0aa8a_0b5fed42",
+      "revId": "79594e0d2c1c8bec614b26d97ebc1338125825ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "05b33765_b3953683",
@@ -52,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "2112669a_a95b7024",
+        "filename": "src/compiler/backend/riscv/instruction-selector-riscv64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 4043735
+      },
+      "writtenOn": "2025-08-25T11:52:16Z",
+      "side": 1,
+      "message": "I added `bool index_is_imm \u003d g.CanBeImmediate(index, opcode)\u0027 in TryUseShxaddToFoldImpl function. Please help to review again. Thanks.",
+      "parentUuid": "05b33765_b3953683",
+      "revId": "79594e0d2c1c8bec614b26d97ebc1338125825ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "71f10fd0_72b00ed7",
@@ -65,6 +101,24 @@
       "writtenOn": "2025-08-25T05:52:49Z",
       "side": 1,
       "message": "There is so much nesting here. Maybe look for ways to return false early when the necessary conditions aren\u0027t met?\n\nInstead of something like this:\n```\nif (x) {\n  ...\n  if (y) {\n    ...\n    if (z) {\n      ...\n      return true;\n    }\n  }\n} \nreturn false;\n```\n\nmaybe experiment with:\n```\nif (!x) return false;\n...\nif (!y) return false;\n...\nif (!z) return false;\n...\nreturn true;\n```\n\nIt\u0027s not always better, but sometimes it does make it a lot easier to reason about the code.",
+      "revId": "79594e0d2c1c8bec614b26d97ebc1338125825ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c70a2533_2ed1d3e9",
+        "filename": "src/compiler/backend/riscv/instruction-selector-riscv64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 4043735
+      },
+      "writtenOn": "2025-08-25T11:52:16Z",
+      "side": 1,
+      "message": "Done. I reduced the max nest depth to 4. Please help to review again. Thanks.",
+      "parentUuid": "71f10fd0_72b00ed7",
       "revId": "79594e0d2c1c8bec614b26d97ebc1338125825ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -88,6 +142,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a5de2492_b6e9a667",
+        "filename": "src/compiler/backend/riscv/instruction-selector-riscv64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 4043735
+      },
+      "writtenOn": "2025-08-25T11:52:16Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "c6367756_9575afc0",
+      "revId": "79594e0d2c1c8bec614b26d97ebc1338125825ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d6fa6976_6ee2d3d7",
         "filename": "src/compiler/backend/riscv/instruction-selector-riscv64.cc",
         "patchSetId": 2
@@ -99,6 +171,24 @@
       "writtenOn": "2025-08-25T05:52:49Z",
       "side": 1,
       "message": "```suggestion\n                             OpIndex value, bool index_is_imm) {\n```",
+      "revId": "79594e0d2c1c8bec614b26d97ebc1338125825ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90946876_9c5d3b61",
+        "filename": "src/compiler/backend/riscv/instruction-selector-riscv64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 4043735
+      },
+      "writtenOn": "2025-08-25T11:52:16Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "d6fa6976_6ee2d3d7",
       "revId": "79594e0d2c1c8bec614b26d97ebc1338125825ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -122,6 +212,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "767b11be_99c40b34",
+        "filename": "src/compiler/backend/riscv/instruction-selector-riscv64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 4043735
+      },
+      "writtenOn": "2025-08-25T11:52:16Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "57aa39f8_8977f411",
+      "revId": "79594e0d2c1c8bec614b26d97ebc1338125825ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6283fa82_1f1eaafc",
         "filename": "src/compiler/backend/riscv/instruction-selector-riscv64.cc",
         "patchSetId": 2
@@ -133,6 +241,24 @@
       "writtenOn": "2025-08-25T05:52:49Z",
       "side": 1,
       "message": "Move this out before the check for `g.CanBeImmediate` and stop passing `index_is_imm`?",
+      "revId": "79594e0d2c1c8bec614b26d97ebc1338125825ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0811f14_32b1ae5e",
+        "filename": "src/compiler/backend/riscv/instruction-selector-riscv64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 684,
+      "author": {
+        "id": 4043735
+      },
+      "writtenOn": "2025-08-25T11:52:16Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "6283fa82_1f1eaafc",
       "revId": "79594e0d2c1c8bec614b26d97ebc1338125825ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
