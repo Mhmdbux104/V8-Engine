@@ -68,7 +68,7 @@ SemiSpace::~SemiSpace() {
 
 bool SemiSpace::ContainsSlow(Address address) const {
   for (const PageMetadata* page : *this) {
-    if (page == MemoryChunkMetadata::FromAddress(address)) {
+    if (page == BasePage::FromAddress(address)) {
       return true;
     }
   }
