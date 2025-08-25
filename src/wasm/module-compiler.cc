@@ -96,6 +96,21 @@ class V8_NODISCARD BackgroundCompileScope {
 
 enum CompilationTier { kBaseline = 0, kTopTier = 1, kNumTiers = kTopTier + 1 };
 
+struct UnitWithPriority {
+  UnitWithPriority(uint32_t priority, WasmCompilationUnit unit)
+      : priority(priority), unit(unit) {}
+
+  uint32_t priority;
+  WasmCompilationUnit unit;
+
+  bool operator<(const UnitWithPriority& other) const {
+    return priority < other.priority;
+  }
+  bool operator>(const UnitWithPriority& other) const {
+    return priority > other.priority;
+  }
+};
+
 // A set of work-stealing queues (vectors of units). Each background compile
 // task owns one of the queues and steals from all others once its own queue
 // runs empty.
@@ -173,7 +188,8 @@ class CompilationUnitQueues {
   std::optional<WasmCompilationUnit> GetNextUnit(Queue* queue,
                                                  CompilationTier tier) {
     DCHECK_LT(tier, CompilationTier::kNumTiers);
-    if (auto unit = GetNextUnitOfTier(queue, tier)) {
+    if (std::optional<WasmCompilationUnit> unit =
+            GetNextUnitOfTier(queue, tier)) {
       [[maybe_unused]] size_t old_units_count =
           num_units_[tier].fetch_sub(1, std::memory_order_relaxed);
       DCHECK_LE(1, old_units_count);
@@ -182,8 +198,8 @@ class CompilationUnitQueues {
     return {};
   }
 
-  void AddUnits(base::Vector<WasmCompilationUnit> baseline_units,
-                base::Vector<WasmCompilationUnit> top_tier_units,
+  void AddUnits(base::Vector<UnitWithPriority> baseline_units,
+                base::Vector<UnitWithPriority> top_tier_units,
                 const WasmModule* module) {
     DCHECK_LT(0, baseline_units.size() + top_tier_units.size());
     // Add to the individual queues in a round-robin fashion. No special care is
@@ -206,11 +222,11 @@ class CompilationUnitQueues {
          {std::make_pair(CompilationTier::kBaseline, baseline_units),
           std::make_pair(CompilationTier::kTopTier, top_tier_units)}) {
       int tier = pair.first;
-      base::Vector<WasmCompilationUnit> units = pair.second;
+      base::Vector<UnitWithPriority> units = pair.second;
       if (units.empty()) continue;
       num_units_[tier].fetch_add(units.size(), std::memory_order_relaxed);
-      for (WasmCompilationUnit unit : units) {
-        queue->units[tier].push_back(unit);
+      for (UnitWithPriority unit : units) {
+        queue->units[tier].push(unit);
       }
     }
   }
@@ -234,7 +250,7 @@ class CompilationUnitQueues {
     }
 
     {
-      auto* queue = queues_[queue_to_add].get();
+      QueueImpl* queue = queues_[queue_to_add].get();
       base::MutexGuard guard(&queue->mutex);
       queue->top_tier_priority_units.emplace(priority, unit);
       num_priority_units_.fetch_add(1, std::memory_order_relaxed);
@@ -259,18 +275,6 @@ class CompilationUnitQueues {
   size_t EstimateCurrentMemoryConsumption() const;
 
  private:
-  struct TopTierPriorityUnit {
-    TopTierPriorityUnit(int priority, WasmCompilationUnit unit)
-        : priority(priority), unit(unit) {}
-
-    size_t priority;
-    WasmCompilationUnit unit;
-
-    bool operator<(const TopTierPriorityUnit& other) const {
-      return priority < other.priority;
-    }
-  };
-
   struct QueueImpl : public Queue {
     explicit QueueImpl(int next_steal_task_id)
         : next_steal_task_id(next_steal_task_id) {}
@@ -284,8 +288,15 @@ class CompilationUnitQueues {
     base::Mutex mutex;
 
     // All fields below are protected by {mutex}.
-    std::vector<WasmCompilationUnit> units[CompilationTier::kNumTiers];
-    std::priority_queue<TopTierPriorityUnit> top_tier_priority_units;
+
+    // Functions that are not compiled through TriggerTierUp. 0 is considered
+    // the highest priority.
+    std::priority_queue<UnitWithPriority, std::vector<UnitWithPriority>,
+                        std::greater<UnitWithPriority>>
+        units[CompilationTier::kNumTiers];
+    // Only for functions that are compiled through TriggerTierUp. A higher
+    // number is considered a higher priority.
+    std::priority_queue<UnitWithPriority> top_tier_priority_units;
     int next_steal_task_id;
   };
 
@@ -311,9 +322,9 @@ class CompilationUnitQueues {
     {
       base::MutexGuard mutex_guard(&queue->mutex);
       if (!queue->units[tier].empty()) {
-        auto unit = queue->units[tier].back();
-        queue->units[tier].pop_back();
-        return unit;
+        auto unit = queue->units[tier].top();
+        queue->units[tier].pop();
+        return unit.unit;
       }
       steal_task_id = queue->next_steal_task_id;
     }
@@ -385,26 +396,41 @@ class CompilationUnitQueues {
   // Hold a shared lock on {queues_mutex_} when calling this method.
   std::optional<WasmCompilationUnit> StealUnitsAndGetFirst(
       QueueImpl* queue, int steal_from_task_id, int wanted_tier) {
-    auto* steal_queue = queues_[steal_from_task_id].get();
+    QueueImpl* steal_queue = queues_[steal_from_task_id].get();
     // Cannot steal from own queue.
     if (steal_queue == queue) return {};
-    std::vector<WasmCompilationUnit> stolen;
-    std::optional<WasmCompilationUnit> returned_unit;
+    std::vector<UnitWithPriority> stolen;
+    std::optional<UnitWithPriority> returned_unit;
     {
       base::MutexGuard guard(&steal_queue->mutex);
-      auto* steal_from_vector = &steal_queue->units[wanted_tier];
-      if (steal_from_vector->empty()) return {};
-      size_t remaining = steal_from_vector->size() / 2;
-      auto steal_begin = steal_from_vector->begin() + remaining;
-      returned_unit = *steal_begin;
-      stolen.assign(steal_begin + 1, steal_from_vector->end());
-      steal_from_vector->erase(steal_begin, steal_from_vector->end());
+      auto* steal_from_queue = &steal_queue->units[wanted_tier];
+      if (steal_from_queue->empty()) return {};
+      returned_unit = steal_from_queue->top();
+      steal_from_queue->pop();
+      std::vector<UnitWithPriority> units_to_requeue;
+      // We want to steal half the units of {steal_from_queue}. To ensure
+      // {steal_from_queue} and {target_queue} are balanced, we want to steal
+      // every second unit in priority order. To do this we have to empty and
+      // refill {steal_from_queue}.
+      while (!steal_from_queue->empty()) {
+        stolen.push_back(steal_from_queue->top());
+        steal_from_queue->pop();
+        if (!steal_from_queue->empty()) {
+          units_to_requeue.push_back(steal_from_queue->top());
+          steal_from_queue->pop();
+        }
+      }
+      for (UnitWithPriority unit_to_requeue : units_to_requeue) {
+        steal_from_queue->push(unit_to_requeue);
+      }
     }
     base::MutexGuard guard(&queue->mutex);
     auto* target_queue = &queue->units[wanted_tier];
-    target_queue->insert(target_queue->end(), stolen.begin(), stolen.end());
+    for (UnitWithPriority stolen_unit : stolen) {
+      target_queue->push(stolen_unit);
+    }
     queue->next_steal_task_id = steal_from_task_id + 1;
-    return returned_unit;
+    return returned_unit->unit;
   }
 
   // Steal one priority unit from {steal_from_task_id} to {task_id}. Return
@@ -460,7 +486,7 @@ class CompilationUnitQueues {
 
 size_t CompilationUnitQueues::EstimateCurrentMemoryConsumption() const {
   UPDATE_WHEN_CLASS_CHANGES(CompilationUnitQueues, 88);
-  UPDATE_WHEN_CLASS_CHANGES(QueueImpl, 112);
+  UPDATE_WHEN_CLASS_CHANGES(QueueImpl, 128);
   // Not including sizeof(CompilationUnitQueues) because that's included in
   // sizeof(CompilationStateImpl).
   size_t result = 0;
@@ -469,10 +495,10 @@ size_t CompilationUnitQueues::EstimateCurrentMemoryConsumption() const {
     result += ContentSize(queues_) + queues_.size() * sizeof(QueueImpl);
     for (const auto& q : queues_) {
       base::MutexGuard guard(&q->mutex);
-      for (std::vector<WasmCompilationUnit>& units : q->units) {
-        result += ContentSize(units);
+      for (auto& units : q->units) {
+        result += units.size() * sizeof(UnitWithPriority);
       }
-      result += q->top_tier_priority_units.size() * sizeof(TopTierPriorityUnit);
+      result += q->top_tier_priority_units.size() * sizeof(UnitWithPriority);
     }
   }
   // For {top_tier_compiled_}.
@@ -561,8 +587,8 @@ class CompilationStateImpl {
   void AddCallback(std::unique_ptr<CompilationEventCallback> callback);
 
   // Inserts new functions to compile and kicks off compilation.
-  void CommitCompilationUnits(base::Vector<WasmCompilationUnit> baseline_units,
-                              base::Vector<WasmCompilationUnit> top_tier_units);
+  void CommitCompilationUnits(base::Vector<UnitWithPriority> baseline_units,
+                              base::Vector<UnitWithPriority> top_tier_units);
   void CommitTopTierCompilationUnit(WasmCompilationUnit);
   void AddTopTierPriorityCompilationUnit(WasmCompilationUnit, size_t);
 
@@ -989,12 +1015,14 @@ class CompilationUnitBuilder {
   explicit CompilationUnitBuilder(NativeModule* native_module)
       : native_module_(native_module) {}
 
-  void AddBaselineUnit(int func_index, ExecutionTier tier) {
-    baseline_units_.emplace_back(func_index, tier, kNotForDebugging);
+  void AddBaselineUnit(int func_index, ExecutionTier tier, uint32_t priority) {
+    baseline_units_.emplace_back(
+        priority, WasmCompilationUnit(func_index, tier, kNotForDebugging));
   }
 
-  void AddTopTierUnit(int func_index, ExecutionTier tier) {
-    tiering_units_.emplace_back(func_index, tier, kNotForDebugging);
+  void AddTopTierUnit(int func_index, ExecutionTier tier, uint32_t priority) {
+    tiering_units_.emplace_back(
+        priority, WasmCompilationUnit(func_index, tier, kNotForDebugging));
   }
 
   void Commit() {
@@ -1017,8 +1045,8 @@ class CompilationUnitBuilder {
   }
 
   NativeModule* const native_module_;
-  std::vector<WasmCompilationUnit> baseline_units_;
-  std::vector<WasmCompilationUnit> tiering_units_;
+  std::vector<UnitWithPriority> baseline_units_;
+  std::vector<UnitWithPriority> tiering_units_;
 };
 
 DecodeResult ValidateSingleFunction(Zone* zone, const WasmModule* module,
@@ -3631,7 +3659,7 @@ void CompilationStateImpl::ApplyPgoInfoLate(ProfileInformation* pgo_info) {
     // TODO(clemensb): Rename "baseline finished" to "initial compile finished".
     // TODO(clemensb): Avoid scheduling both a Liftoff and a TurboFan unit, or
     // prioritize Liftoff when executing the units.
-    builder.AddTopTierUnit(func_index, ExecutionTier::kLiftoff);
+    builder.AddTopTierUnit(func_index, ExecutionTier::kLiftoff, kMaxUInt32);
   }
 
   // Functions that were tiered up during PGO generation are eagerly compiled to
@@ -3653,7 +3681,7 @@ void CompilationStateImpl::ApplyPgoInfoLate(ProfileInformation* pgo_info) {
 
     // Set top tier to TurboFan and schedule a compilation unit.
     progress = RequiredTopTierField::update(progress, ExecutionTier::kTurbofan);
-    builder.AddTopTierUnit(func_index, ExecutionTier::kTurbofan);
+    builder.AddTopTierUnit(func_index, ExecutionTier::kTurbofan, kMaxUInt32);
   }
   builder.Commit();
 }
@@ -3737,12 +3765,23 @@ void CompilationStateImpl::InitializeCompilationUnitForSingleFunction(
   ExecutionTier reached_tier =
       CompilationStateImpl::ReachedTierField::decode(function_progress);
 
+  uint32_t compilation_priority = kMaxUInt32;
+
+  if (native_module_->enabled_features().has_compilation_hints()) {
+    if (std::optional<CompilationPriority> module_priority =
+            native_module_->module()->GetCompilationPriority(function_index)) {
+      compilation_priority = module_priority->compilation_priority;
+    }
+  }
+
   if (reached_tier < required_baseline_tier) {
-    builder->AddBaselineUnit(function_index, required_baseline_tier);
+    builder->AddBaselineUnit(function_index, required_baseline_tier,
+                             compilation_priority);
   }
   if (reached_tier < required_top_tier &&
       required_baseline_tier != required_top_tier) {
-    builder->AddTopTierUnit(function_index, required_top_tier);
+    builder->AddTopTierUnit(function_index, required_top_tier,
+                            compilation_priority);
   }
 }
 
@@ -3849,8 +3888,8 @@ void CompilationStateImpl::AddCallback(
 }
 
 void CompilationStateImpl::CommitCompilationUnits(
-    base::Vector<WasmCompilationUnit> baseline_units,
-    base::Vector<WasmCompilationUnit> top_tier_units) {
+    base::Vector<UnitWithPriority> baseline_units,
+    base::Vector<UnitWithPriority> top_tier_units) {
   base::MutexGuard guard{&mutex_};
   if (!baseline_units.empty() || !top_tier_units.empty()) {
     compilation_unit_queues_.AddUnits(baseline_units, top_tier_units,
@@ -3868,7 +3907,8 @@ void CompilationStateImpl::CommitCompilationUnits(
 
 void CompilationStateImpl::CommitTopTierCompilationUnit(
     WasmCompilationUnit unit) {
-  CommitCompilationUnits({}, {&unit, 1});
+  auto priority_unit = UnitWithPriority{kMaxInt, unit};
+  CommitCompilationUnits({}, {&priority_unit, 1});
 }
 
 void CompilationStateImpl::AddTopTierPriorityCompilationUnit(
@@ -4251,7 +4291,9 @@ void CompilationStateImpl::TierUpAllFunctions() {
     int func_index = module->num_imported_functions + i;
     WasmCode* code = native_module_->GetCode(func_index);
     if (!code || !code->is_turbofan()) {
-      builder.AddTopTierUnit(func_index, ExecutionTier::kTurbofan);
+      // This is only called from the C API during serialization.
+      // Do not assign priorities to functions.
+      builder.AddTopTierUnit(func_index, ExecutionTier::kTurbofan, kMaxUInt32);
     }
   }
   builder.Commit();
