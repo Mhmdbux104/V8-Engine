@@ -122,6 +122,30 @@
       },
       "revId": "635e8c85cadae548c4acd02d33a1ffefb6029cac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20f6f8db_ccc1461d",
+        "filename": "src/objects/tagged.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 773,
+      "author": {
+        "id": 1285172
+      },
+      "writtenOn": "2025-08-25T00:14:57Z",
+      "side": 1,
+      "message": "Thanks a lot! I\u0027ll abandon this.",
+      "parentUuid": "6ca6cf6d_7aabdbd0",
+      "range": {
+        "startLine": 773,
+        "startChar": 10,
+        "endLine": 773,
+        "endChar": 35
+      },
+      "revId": "635e8c85cadae548c4acd02d33a1ffefb6029cac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
