@@ -16,6 +16,75 @@
       "message": "PTAL!",
       "revId": "83255f6eeb4824543120827454e13b6b28fdc83b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "930844ee_ff8aaa7c",
+        "filename": "src/maglev/maglev-graph-optimizer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-08-25T10:06:45Z",
+      "side": 1,
+      "message": "```suggestion\nvoid MaglevGraphOptimizer::PostProcessNode(Phi*) {}\n```",
+      "range": {
+        "startLine": 53,
+        "startChar": 49,
+        "endLine": 54,
+        "endChar": 1
+      },
+      "revId": "83255f6eeb4824543120827454e13b6b28fdc83b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be665338_288b4074",
+        "filename": "src/maglev/maglev-graph-processor.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-08-25T10:06:45Z",
+      "side": 1,
+      "message": "I think a sentinel for this magic value makes the code way easier to read.",
+      "range": {
+        "startLine": 73,
+        "startChar": 26,
+        "endLine": 73,
+        "endChar": 28
+      },
+      "revId": "83255f6eeb4824543120827454e13b6b28fdc83b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "893e0a84_59552f6a",
+        "filename": "src/maglev/maglev-graph-processor.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-08-25T10:06:45Z",
+      "side": 1,
+      "message": "I don\u0027t understand this comment in this context. If anything, isn\u0027t the DCHECK checking the opposite (All nodes have a valid index)?",
+      "range": {
+        "startLine": 88,
+        "startChar": 0,
+        "endLine": 88,
+        "endChar": 55
+      },
+      "revId": "83255f6eeb4824543120827454e13b6b28fdc83b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
