@@ -126,7 +126,7 @@ ALL_VARIANT_FLAGS = {
 # disabled (i.e. not part of the binary), or when all codegen is disallowed (in
 # jitless mode).
 kIncompatibleFlagsForNoTurbofan = [
-    "--turbofan", "--liftoff", "--validate-asm", "--maglev",
+    "--turbofan", "--liftoff", "--validate-asm", "--maglev", "--turbolev",
     "--stress-concurrent-inlining"
 ]
 

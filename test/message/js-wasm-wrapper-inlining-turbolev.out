@@ -1,0 +1,33 @@
+Inlining JS-to-Wasm wrapper for Wasm function [0] squareI32 of module {ADDRESS}
+Considering wasm function [0] squareI32 of module {ADDRESS} for inlining
+- inlining
+Considering wasm function [0] squareI32 of module {ADDRESS} for inlining
+- inlining
+[bailout (kind: deopt-eager, reason: wrong map): begin. deoptimizing {ADDRESS} <JSFunction callSquare (sfi = {ADDRESS})>, {ADDRESS} <Code TURBOFAN_JS>, opt id 0, node id {NUMBER}, bytecode offset {NUMBER}, deopt exit 1, FP to SP delta {NUMBER}, caller SP {ADDRESS}, pc {ADDRESS}]
+
+Inlining JS-to-Wasm wrapper for Wasm function [0] squareI32 of module {ADDRESS}
+Considering wasm function [0] squareI32 of module {ADDRESS} for inlining
+- inlining
+Considering wasm function [0] squareI32 of module {ADDRESS} for inlining
+- inlining
+[marking dependent code {ADDRESS} <Code TURBOFAN_JS> ({ADDRESS} <SharedFunctionInfo callSquare>) (opt id 1) for deoptimization, reason: dependent context cell state changed]
+
+Inlining JS-to-Wasm wrapper for Wasm function [0] squareI64 of module {ADDRESS}
+Considering wasm function [0] squareI64 of module {ADDRESS} for inlining
+- not inlining: unsupported operation: i64.mul
+
+Inlining JS-to-Wasm wrapper for Wasm function [0] squareF32 of module {ADDRESS}
+Considering wasm function [0] squareF32 of module {ADDRESS} for inlining
+- inlining
+Considering wasm function [0] squareF32 of module {ADDRESS} for inlining
+- inlining
+
+Inlining JS-to-Wasm wrapper for Wasm function [0] squareF64 of module {ADDRESS}
+Considering wasm function [0] squareF64 of module {ADDRESS} for inlining
+- inlining
+Considering wasm function [0] squareF64 of module {ADDRESS} for inlining
+- inlining
+
+Inlining JS-to-Wasm wrapper for Wasm function [0] refTest of module {ADDRESS}
+Considering wasm function [0] refTest of module {ADDRESS} for inlining
+- inlining
