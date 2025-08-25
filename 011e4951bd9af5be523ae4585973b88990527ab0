@@ -97,6 +97,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "41595ac0_f8cfad49",
+        "filename": "test/fuzzer/wasm/fuzzer-common.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 518,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-08-25T15:45:00Z",
+      "side": 1,
+      "message": "Ah, I missed the part that this is nullptr if we don\u0027t have an exception. Let\u0027s undo this change.",
+      "parentUuid": "7e74594d_8639eb2e",
+      "range": {
+        "startLine": 518,
+        "startChar": 2,
+        "endLine": 518,
+        "endChar": 31
+      },
+      "revId": "011e4951bd9af5be523ae4585973b88990527ab0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3a9502c5_728d8205",
         "filename": "test/fuzzer/wasm/fuzzer-common.cc",
         "patchSetId": 3
