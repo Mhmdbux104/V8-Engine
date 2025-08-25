@@ -167,6 +167,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "caaf16ef_395a9b48",
+        "filename": "test/message/js-wasm-wrapper-inlining-turbolev.js",
+        "patchSetId": 23
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-08-25T13:31:24Z",
+      "side": 1,
+      "message": "OK, I was mistaken then how to test it, I don\u0027t really care about \"exotic\" objects, then can we change it to:\n\n```suggestion\n  instance.exports \u003d {squareI32: (a) \u003d\u003e a + a};\n})();\n```\n\nand if that also is an exotic object, then\n```suggestion\n  instance \u003d {exports: {squareI32: (a) \u003d\u003e a + a}};\n})();\n```\nMy comment is about testing what happens if the callee changes which so far isn\u0027t done in these test cases.\n\nPlease also cover the other cases from the original comment.",
+      "parentUuid": "7f0fcee7_370a72a6",
+      "revId": "c7156e96caf565fec604d28a3ed896d132987246",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "54d87fdc_53c27632",
         "filename": "test/message/js-wasm-wrapper-inlining-turbolev.js",
         "patchSetId": 23
@@ -278,6 +296,24 @@
       "side": 1,
       "message": "I just removed it because `%ObserveNode` is a noop in mjsunit tests, so the presence of that directive could look puzzling to an unexperienced reader. But I can revert the change if you prefer so.",
       "parentUuid": "4d6951d1_9060853e",
+      "revId": "c7156e96caf565fec604d28a3ed896d132987246",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e2e48c0_13459a31",
+        "filename": "test/mjsunit/regress/wasm/regress-381458039.js",
+        "patchSetId": 23
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-08-25T13:31:24Z",
+      "side": 1,
+      "message": "Ah, I didn\u0027t know it was a noop.",
+      "parentUuid": "1051d79c_e630fe87",
       "revId": "c7156e96caf565fec604d28a3ed896d132987246",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
