@@ -16,6 +16,24 @@
       "message": "It seems the correct fix would be to extend https://source.chromium.org/chromium/chromium/src/+/main:v8/tools/testrunner/local/variants.py;l\u003d127;drc\u003df9bdd5ea89d8748ea9ecb024c769f6df8121a1fd with `--turbolev`?\nThen `--turbolev` tests should be skipped automaticly for `variant\u003djitless`.",
       "revId": "961d8aa87689bdcc5c53dc3e47c3cbf26b6df147",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "228e1cbf_76551df0",
+        "filename": "test/message/message.status",
+        "patchSetId": 24
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-08-25T15:02:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f0b0f213_66ddb4fc",
+      "revId": "961d8aa87689bdcc5c53dc3e47c3cbf26b6df147",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
