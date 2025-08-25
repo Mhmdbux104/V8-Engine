@@ -16,6 +16,46 @@
       "message": "PTAL",
       "revId": "92e12ca597ffa15b9b811ca8d5b0e91279cf0cb6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "211da698_812bd192",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 22
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-08-25T13:58:48Z",
+      "side": 1,
+      "message": "lgtm % comment that can safe you are  revert/reland",
+      "revId": "92e12ca597ffa15b9b811ca8d5b0e91279cf0cb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02f73c65_a85709e2",
+        "filename": "test/unittests/heap/write-barrier-unittest.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-08-25T13:58:48Z",
+      "side": 1,
+      "message": "Just to double check: There\u0027s also an `EXPECT_DEATH_IF_SUPPORTED()` which is used already. I am not sure which platforms do _not_ support death tests though (maybe iOS nateively?)",
+      "range": {
+        "startLine": 86,
+        "startChar": 2,
+        "endLine": 86,
+        "endChar": 14
+      },
+      "revId": "92e12ca597ffa15b9b811ca8d5b0e91279cf0cb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
