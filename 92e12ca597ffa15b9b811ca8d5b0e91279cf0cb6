@@ -56,6 +56,30 @@
       },
       "revId": "92e12ca597ffa15b9b811ca8d5b0e91279cf0cb6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4437ea57_3562262e",
+        "filename": "test/unittests/heap/write-barrier-unittest.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-08-25T14:30:42Z",
+      "side": 1,
+      "message": "Thanks, seems like iOS is indeed not supported [0]. I have found a commit explicitly mentioning fixing iOS as well [2]. So seems we runs those tests on iOS as well.\n\n0: https://source.chromium.org/chromium/chromium/src/+/main:third_party/googletest/src/googletest/include/gtest/internal/gtest-port.h;l\u003d669;drc\u003d556bf9a0e1a02a85a75ffbb9d3fb26af77ce8195\n2: https://chromium-review.googlesource.com/c/v8/v8/+/3160341",
+      "parentUuid": "02f73c65_a85709e2",
+      "range": {
+        "startLine": 86,
+        "startChar": 2,
+        "endLine": 86,
+        "endChar": 14
+      },
+      "revId": "92e12ca597ffa15b9b811ca8d5b0e91279cf0cb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
