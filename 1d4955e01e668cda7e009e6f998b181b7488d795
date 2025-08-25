@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1428876_230e8fc6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2025-08-25T10:10:02Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "1d4955e01e668cda7e009e6f998b181b7488d795",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "be9e9973_e79b89ca",
@@ -31,6 +48,24 @@
       "writtenOn": "2025-08-25T10:08:58Z",
       "side": 1,
       "message": "This should probably also be wrapped in #ifndef V8_ENABLE_STICKY_MARK_BITS",
+      "revId": "1d4955e01e668cda7e009e6f998b181b7488d795",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6b27729_dcddb961",
+        "filename": "src/heap/new-spaces.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2025-08-25T10:10:02Z",
+      "side": 1,
+      "message": "nvm, this path is anyway not taken with sticky mark bits.",
+      "parentUuid": "be9e9973_e79b89ca",
       "revId": "1d4955e01e668cda7e009e6f998b181b7488d795",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
