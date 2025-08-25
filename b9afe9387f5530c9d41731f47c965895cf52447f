@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f78e20c7_1a552bb0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-08-25T12:04:12Z",
+      "side": 1,
+      "message": "Let\u0027s add a short description about the fix, something like\n\u003e Compare the CanonicalValueType for reference types instead of the map pointer (as differently to the init-expression fuzzer the new comparisons compare objects from different wasm modules).",
+      "revId": "b9afe9387f5530c9d41731f47c965895cf52447f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07fffe7a_bc913788",
+        "filename": "test/fuzzer/wasm/fuzzer-common.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-08-25T12:04:12Z",
+      "side": 1,
+      "message": "While we already named it `ValuesEquivalent`, I\u0027m a bit worried that at some point this will compare things from different modules and not different instantiations of the same module.\nMaybe we could follow the `trusted_instance_data()` to get to the module and check that the module is the same? (Is it the same or is it just similar? I\u0027m not sure if we need the native module cache to actually have the same module.)",
+      "revId": "b9afe9387f5530c9d41731f47c965895cf52447f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
