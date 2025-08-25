@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "74ce1248_4a775f55",
+        "filename": "test/message/js-wasm-wrapper-inlining-turbolev.js",
+        "patchSetId": 23
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-08-25T13:24:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a02ca559_eaa241ab",
+      "range": {
+        "startLine": 29,
+        "startChar": 2,
+        "endLine": 29,
+        "endChar": 16
+      },
+      "revId": "c7156e96caf565fec604d28a3ed896d132987246",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7454430e_25dfc0dd",
@@ -37,6 +61,24 @@
       "writtenOn": "2025-08-25T08:44:05Z",
       "side": 1,
       "message": "```suggestion\n  assertEquals(9, callSquare(3));\n```\nAnd then the same on the test cases below.",
+      "revId": "c7156e96caf565fec604d28a3ed896d132987246",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a71659c_03365a9e",
+        "filename": "test/message/js-wasm-wrapper-inlining-turbolev.js",
+        "patchSetId": 23
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-08-25T13:24:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7454430e_25dfc0dd",
       "revId": "c7156e96caf565fec604d28a3ed896d132987246",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f97a586a_3d01280c",
+        "filename": "test/message/js-wasm-wrapper-inlining-turbolev.js",
+        "patchSetId": 23
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-08-25T13:24:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "399df315_bc5119d6",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 51
+      },
+      "revId": "c7156e96caf565fec604d28a3ed896d132987246",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f6d5038d_22ec188c",
@@ -81,6 +147,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f0fcee7_370a72a6",
+        "filename": "test/message/js-wasm-wrapper-inlining-turbolev.js",
+        "patchSetId": 23
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-08-25T13:24:54Z",
+      "side": 1,
+      "message": "Interesting... Currently, after the line ` instance.exports.squareI32 \u003d (a) \u003d\u003e a + a;` the test \n```\nd8 --test test\\message\\js-wasm-wrapper-inlining-turbolev.js --random-seed\u003d1903860576 --nohard-abort --verify-heap --testing-d8-test-runner --allow-natives-syntax\n```\n(without inlining) does fail with:\n```\ntest/mjsunit/mjsunit.js:418: Failure: expected \u003c6\u003e found \u003c9\u003e\n```\nBut even if we directly call\n`assertEquals(6, instance.exports.squareI32(3));`\nwe still get 9 and the assertion fails...\n\nThis is strange but probably the correct behavior. ChatGPT says that \n_V8 makes the exported functions “exotic” objects (WebAssembly.Function instances), and `Object.getOwnPropertyDescriptor(instance.exports, \"callSquare\")` returns:_\n```\n{\n  value: [Function: foo],\n  writable: true,\n  enumerable: true,\n  configurable: false   // \u003c- not replaceable\n}\n```",
+      "parentUuid": "f6d5038d_22ec188c",
+      "revId": "c7156e96caf565fec604d28a3ed896d132987246",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "54d87fdc_53c27632",
@@ -94,6 +178,24 @@
       "writtenOn": "2025-08-25T08:44:05Z",
       "side": 1,
       "message": "```suggestion\n  // Invalid arguments throw an exception.\n```",
+      "revId": "c7156e96caf565fec604d28a3ed896d132987246",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39d801af_99410bd2",
+        "filename": "test/message/js-wasm-wrapper-inlining-turbolev.js",
+        "patchSetId": 23
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-08-25T13:24:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "54d87fdc_53c27632",
       "revId": "c7156e96caf565fec604d28a3ed896d132987246",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -121,6 +223,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8b6d379_0f429403",
+        "filename": "test/message/message.status",
+        "patchSetId": 23
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-08-25T13:24:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "60b9b1b1_804a62d8",
+      "range": {
+        "startLine": 155,
+        "startChar": 25,
+        "endLine": 155,
+        "endChar": 47
+      },
+      "revId": "c7156e96caf565fec604d28a3ed896d132987246",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4d6951d1_9060853e",
@@ -134,6 +260,24 @@
       "writtenOn": "2025-08-25T08:44:05Z",
       "side": 1,
       "message": "So what\u0027s the reason to remove it? Does the `%ObserveNode` make the test case incompatible with turbolev?",
+      "revId": "c7156e96caf565fec604d28a3ed896d132987246",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1051d79c_e630fe87",
+        "filename": "test/mjsunit/regress/wasm/regress-381458039.js",
+        "patchSetId": 23
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-08-25T13:24:54Z",
+      "side": 1,
+      "message": "I just removed it because `%ObserveNode` is a noop in mjsunit tests, so the presence of that directive could look puzzling to an unexperienced reader. But I can revert the change if you prefer so.",
+      "parentUuid": "4d6951d1_9060853e",
       "revId": "c7156e96caf565fec604d28a3ed896d132987246",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
