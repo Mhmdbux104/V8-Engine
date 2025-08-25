@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f2df003_eda5541c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3562289
+      },
+      "writtenOn": "2025-08-25T15:05:46Z",
+      "side": 1,
+      "message": "It looks like this CL requires TRACE() macro added by https://chromium-review.googlesource.com/c/v8/v8/+/6049419. So I cherry-pick the CL to here [2]. Could you rebase this CL based on it?\n\n[2] https://chromium-review.googlesource.com/c/v8/v8/+/6880307",
+      "revId": "d98187f0a3c61ddb8d013ba98f09b1314ddd7f26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
