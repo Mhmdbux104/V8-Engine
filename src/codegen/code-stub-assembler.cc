@@ -13,6 +13,7 @@
 #include "src/base/macros.h"
 #include "src/builtins/builtins-inl.h"
 #include "src/codegen/code-stub-assembler-inl.h"
+#include "src/codegen/machine-type.h"
 #include "src/codegen/tnode.h"
 #include "src/common/globals.h"
 #include "src/execution/frame-constants.h"
@@ -13270,6 +13271,25 @@ void CodeStubAssembler::ReportFeedbackUpdate(
   CallRuntime(Runtime::kTraceUpdateFeedback, NoContextConstant(),
               feedback_vector, SmiTag(Signed(slot_id)), StringConstant(reason));
 #endif  // V8_TRACE_FEEDBACK_UPDATES
+}
+
+void CodeStubAssembler::UpdateEmbeddedFeedback(
+    TNode<Smi> feedback, TNode<BytecodeArray> bytecode_array,
+    TNode<IntPtrT> hint_offset) {
+  Label end(this);
+
+  TNode<Smi> previous_feedback =
+      SmiFromInt32(Load<Uint16T>(bytecode_array, hint_offset));
+  TNode<Smi> combined_feedback = SmiOr(previous_feedback, feedback);
+
+  GotoIf(SmiEqual(previous_feedback, combined_feedback), &end);
+  {
+    StoreNoWriteBarrier(MachineRepresentation::kWord16, bytecode_array,
+                        hint_offset, SmiToInt32(combined_feedback));
+    Goto(&end);
+  }
+
+  BIND(&end);
 }
 
 void CodeStubAssembler::OverwriteFeedback(TVariable<Smi>* existing_feedback,

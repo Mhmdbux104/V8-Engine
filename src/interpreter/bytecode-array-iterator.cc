@@ -8,6 +8,7 @@
 #include "src/interpreter/interpreter-intrinsics.h"
 #include "src/objects/feedback-vector.h"
 #include "src/objects/objects-inl.h"
+#include "src/objects/type-hints.h"
 
 namespace v8 {
 namespace internal {
@@ -362,6 +363,22 @@ void BytecodeArrayIterator::UpdatePointers() {
     cursor_ = end - distance_to_end;
     end_ = end;
   }
+}
+
+CompareOperationHint BytecodeArrayIterator::GetEmbeddedCompareOperationHint() {
+  DCHECK(current_bytecode() == Bytecode::kTestEqualStrict);
+  DCHECK_EQ(Bytecodes::GetOperandType(current_bytecode(), 1),
+            OperandType::kFlag16);
+  uint32_t type_feedback = GetFlag16Operand(1);
+  auto hint = v8::internal::CompareOperationHintFromFeedback(type_feedback);
+  return hint;
+}
+
+int BytecodeArrayIterator::GetEmbeddedFeedbackOffset(int operand_index) {
+  DCHECK_EQ(Bytecodes::GetOperandType(current_bytecode(), operand_index),
+            OperandType::kFlag16);
+  return BytecodeArray::kHeaderSize - kHeapObjectTag + current_offset() +
+         current_operand_offset(operand_index);
 }
 
 JumpTableTargetOffsets::JumpTableTargetOffsets(
