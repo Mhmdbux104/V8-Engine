@@ -50,6 +50,23 @@
       "message": "lgtm",
       "revId": "5d93294df7ac96812001f315666428b0d2485119",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a975da4d_cd33248e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 21
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-08-25T10:35:21Z",
+      "side": 1,
+      "message": "Thanks for the reviews!",
+      "revId": "5d93294df7ac96812001f315666428b0d2485119",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
