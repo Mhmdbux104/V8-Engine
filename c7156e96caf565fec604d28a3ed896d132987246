@@ -1,0 +1,141 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a02ca559_eaa241ab",
+        "filename": "test/message/js-wasm-wrapper-inlining-turbolev.js",
+        "patchSetId": 23
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-08-25T08:44:05Z",
+      "side": 1,
+      "message": "```suggestion\n  assertEquals(1, callSquare(1));\n```",
+      "range": {
+        "startLine": 29,
+        "startChar": 2,
+        "endLine": 29,
+        "endChar": 16
+      },
+      "revId": "c7156e96caf565fec604d28a3ed896d132987246",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7454430e_25dfc0dd",
+        "filename": "test/message/js-wasm-wrapper-inlining-turbolev.js",
+        "patchSetId": 23
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-08-25T08:44:05Z",
+      "side": 1,
+      "message": "```suggestion\n  assertEquals(9, callSquare(3));\n```\nAnd then the same on the test cases below.",
+      "revId": "c7156e96caf565fec604d28a3ed896d132987246",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "399df315_bc5119d6",
+        "filename": "test/message/js-wasm-wrapper-inlining-turbolev.js",
+        "patchSetId": 23
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-08-25T08:44:05Z",
+      "side": 1,
+      "message": "```suggestion\n  // Non convertible arguments throw an exception.\n```",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 51
+      },
+      "revId": "c7156e96caf565fec604d28a3ed896d132987246",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6d5038d_22ec188c",
+        "filename": "test/message/js-wasm-wrapper-inlining-turbolev.js",
+        "patchSetId": 23
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-08-25T08:44:05Z",
+      "side": 1,
+      "message": "So what happens with\n```suggestion\n  instance.exports.squareI32 \u003d (a) \u003d\u003e a + a;\n  assertEquals(6, callSquare(3));\n})();\n```\nDoes that trigger a deopt?\nWhat happens if we replace it with another wasm function with the same signature?\nWhat happens if we repace it with the same wasm function but from a second instance of the same wasm module?",
+      "revId": "c7156e96caf565fec604d28a3ed896d132987246",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54d87fdc_53c27632",
+        "filename": "test/message/js-wasm-wrapper-inlining-turbolev.js",
+        "patchSetId": 23
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-08-25T08:44:05Z",
+      "side": 1,
+      "message": "```suggestion\n  // Invalid arguments throw an exception.\n```",
+      "revId": "c7156e96caf565fec604d28a3ed896d132987246",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60b9b1b1_804a62d8",
+        "filename": "test/message/message.status",
+        "patchSetId": 23
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-08-25T08:44:05Z",
+      "side": 1,
+      "message": "Can we remove this? Note that you already provide the `--turbolev` flag in your test case, so ideally your test case would work with all compatible variants.",
+      "range": {
+        "startLine": 155,
+        "startChar": 25,
+        "endLine": 155,
+        "endChar": 47
+      },
+      "revId": "c7156e96caf565fec604d28a3ed896d132987246",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d6951d1_9060853e",
+        "filename": "test/mjsunit/regress/wasm/regress-381458039.js",
+        "patchSetId": 23
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-08-25T08:44:05Z",
+      "side": 1,
+      "message": "So what\u0027s the reason to remove it? Does the `%ObserveNode` make the test case incompatible with turbolev?",
+      "revId": "c7156e96caf565fec604d28a3ed896d132987246",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
