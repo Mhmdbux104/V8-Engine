@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7685f400_fa926515",
+        "filename": "test/fuzzer/wasm/fuzzer-common.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 516,
+      "author": {
+        "id": 4208972
+      },
+      "writtenOn": "2025-08-25T15:36:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "893d7ce6_61284621",
+      "range": {
+        "startLine": 516,
+        "startChar": 7,
+        "endLine": 516,
+        "endChar": 22
+      },
+      "revId": "011e4951bd9af5be523ae4585973b88990527ab0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "36c6cee0_41bdf146",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-08-25T10:31:30Z",
       "side": 1,
       "message": "Nit: Can we use `std::string` instead?\nThis would only result in a copy if we have an exception string which would not be the case for all nominal runs.",
+      "range": {
+        "startLine": 518,
+        "startChar": 2,
+        "endLine": 518,
+        "endChar": 31
+      },
+      "revId": "011e4951bd9af5be523ae4585973b88990527ab0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e74594d_8639eb2e",
+        "filename": "test/fuzzer/wasm/fuzzer-common.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 518,
+      "author": {
+        "id": 4208972
+      },
+      "writtenOn": "2025-08-25T15:36:31Z",
+      "side": 1,
+      "message": "I don\u0027t think the way I used std::string is the best way to do it 😄. I am also unsure whether there is a benefit of using std::string here",
+      "parentUuid": "36c6cee0_41bdf146",
       "range": {
         "startLine": 518,
         "startChar": 2,
@@ -64,6 +112,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8be94c25_0a68b49d",
+        "filename": "test/fuzzer/wasm/fuzzer-common.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 519,
+      "author": {
+        "id": 4208972
+      },
+      "writtenOn": "2025-08-25T15:36:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a9502c5_728d8205",
+      "revId": "011e4951bd9af5be523ae4585973b88990527ab0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4f3a84d9_018bd1b8",
@@ -77,6 +143,30 @@
       "writtenOn": "2025-08-25T10:31:30Z",
       "side": 1,
       "message": "Nit: Let\u0027s convert this and the `DCHECK` below to `CHECK`s. Most fuzzers should run with `DCHECK`s enabled but even if they are disabled, we should still catch these inconsistencies if they happen.\n(I\u0027m aware that you just moved the code. 😊)",
+      "range": {
+        "startLine": 533,
+        "startChar": 6,
+        "endLine": 533,
+        "endChar": 12
+      },
+      "revId": "011e4951bd9af5be523ae4585973b88990527ab0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "535039a0_e45de7b9",
+        "filename": "test/fuzzer/wasm/fuzzer-common.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 533,
+      "author": {
+        "id": 4208972
+      },
+      "writtenOn": "2025-08-25T15:36:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4f3a84d9_018bd1b8",
       "range": {
         "startLine": 533,
         "startChar": 6,
@@ -110,6 +200,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab9a8285_c75bc3e4",
+        "filename": "test/fuzzer/wasm/fuzzer-common.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 787,
+      "author": {
+        "id": 4208972
+      },
+      "writtenOn": "2025-08-25T15:36:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "acd388cb_f210015b",
+      "range": {
+        "startLine": 787,
+        "startChar": 7,
+        "endLine": 787,
+        "endChar": 46
+      },
+      "revId": "011e4951bd9af5be523ae4585973b88990527ab0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7d8d94cf_e9b6a723",
@@ -133,6 +247,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e32bf40_26cfdb3e",
+        "filename": "test/fuzzer/wasm/fuzzer-common.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 799,
+      "author": {
+        "id": 4208972
+      },
+      "writtenOn": "2025-08-25T15:36:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7d8d94cf_e9b6a723",
+      "range": {
+        "startLine": 799,
+        "startChar": 4,
+        "endLine": 799,
+        "endChar": 10
+      },
+      "revId": "011e4951bd9af5be523ae4585973b88990527ab0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e098db8f_4fc5bd1c",
@@ -146,6 +284,30 @@
       "writtenOn": "2025-08-25T10:31:30Z",
       "side": 1,
       "message": "```suggestion\n  CHECK(result_traced_opt);\n```",
+      "range": {
+        "startLine": 804,
+        "startChar": 0,
+        "endLine": 806,
+        "endChar": 3
+      },
+      "revId": "011e4951bd9af5be523ae4585973b88990527ab0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a72b5ee1_2eaefb9b",
+        "filename": "test/fuzzer/wasm/fuzzer-common.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 806,
+      "author": {
+        "id": 4208972
+      },
+      "writtenOn": "2025-08-25T15:36:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e098db8f_4fc5bd1c",
       "range": {
         "startLine": 804,
         "startChar": 0,
