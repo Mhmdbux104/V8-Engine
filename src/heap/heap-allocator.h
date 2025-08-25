@@ -146,6 +146,8 @@ class V8_EXPORT_PRIVATE HeapAllocator final {
 #if V8_VERIFY_WRITE_BARRIERS
   bool IsMostRecentYoungAllocation(Address object_address);
   void ResetMostRecentYoungAllocation();
+
+  Address* last_young_allocation_address() { return &last_young_allocation_; }
 #endif  // V8_VERIFY_WRITE_BARRIERS
 
  private:
