@@ -16,6 +16,69 @@
       "message": "totally LGTM now ：）",
       "revId": "846b09a8b60301bbbb2332606dff93f23a3c7b22",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78a6b3d8_89c5f6ce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 24
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-08-25T05:41:09Z",
+      "side": 1,
+      "message": "Still looks good to me!",
+      "revId": "846b09a8b60301bbbb2332606dff93f23a3c7b22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15f1e329_9a2b012a",
+        "filename": "src/compiler/backend/riscv/instruction-selector-riscv64.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 1949,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-08-25T05:41:09Z",
+      "side": 1,
+      "message": "Per style guide:\n\n```suggestion\n                if (use_32) {\n                  opcode \u003d kRiscvAdd32;\n                } else {\n                  opcode \u003d kRiscvAdd64;\n                }\n```",
+      "range": {
+        "startLine": 1946,
+        "startChar": 16,
+        "endLine": 1949,
+        "endChar": 39
+      },
+      "revId": "846b09a8b60301bbbb2332606dff93f23a3c7b22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4658872_a16d36cd",
+        "filename": "src/compiler/backend/riscv/instruction-selector-riscv64.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 1960,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-08-25T05:41:09Z",
+      "side": 1,
+      "message": "```suggestion\n                if (use_32) {\n                  opcode \u003d kRiscvSub32;\n                } else {\n                  opcode \u003d kRiscvSub64;\n                }\n```",
+      "range": {
+        "startLine": 1957,
+        "startChar": 16,
+        "endLine": 1960,
+        "endChar": 39
+      },
+      "revId": "846b09a8b60301bbbb2332606dff93f23a3c7b22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

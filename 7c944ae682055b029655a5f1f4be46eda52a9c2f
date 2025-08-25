@@ -122,6 +122,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b08ffe53_2a5207ab",
+        "filename": "src/compiler/backend/riscv/code-generator-riscv.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 4461,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-08-25T05:41:09Z",
+      "side": 1,
+      "message": "I\u0027m suggesting a rename because kRiscvAdd32/kRiscvSub32 only work when an operand is an immediate. Are the opcodes used for something other than that?",
+      "parentUuid": "3bdbdc08_f98764f9",
+      "revId": "7c944ae682055b029655a5f1f4be46eda52a9c2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cb5a0be3_1595e2f7",
