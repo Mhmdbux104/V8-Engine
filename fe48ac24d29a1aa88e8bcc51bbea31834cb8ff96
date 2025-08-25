@@ -16,6 +16,24 @@
       "message": "Are kRiscvAddOvf32 and kRiscvSubOvf32 still used somewhere? Can we get rid of them?",
       "revId": "fe48ac24d29a1aa88e8bcc51bbea31834cb8ff96",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbaed498_97c43e63",
+        "filename": "src/compiler/backend/riscv/code-generator-riscv.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 4417,
+      "author": {
+        "id": 1464828
+      },
+      "writtenOn": "2025-08-25T03:05:32Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "2a50c2c6_5f5602c7",
+      "revId": "fe48ac24d29a1aa88e8bcc51bbea31834cb8ff96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
