@@ -50,6 +50,24 @@
       "message": "AFAICT manual register allocation is better given that we don\u0027t check that `dst` does not overlap with other values that must be alive in the loop. We should probably at least `DCHECK(!AreAliased(...));`.\n\nAnyway, this change doesn\u0027t seem to belong to this CL.",
       "revId": "7287bd53c70a5644347aad29ecdfc6a0d65060d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "318e7a6e_905a3a6d",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2774,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-08-25T09:40:31Z",
+      "side": 1,
+      "message": "This change is in this CL because it reveals a bug in this code -- the `CompareRoot` below has to load the value of kTheHoleValue for the compare, and because it can no longer fit in an arm64 immediate, it loads it into a temporary register.\n\nActually, this makes me realise that we should just load it into a register earlier, same as we do for non-static roots. Refactored the code to do that, and added some alias checking to prevent similar issues in other macro ops.",
+      "parentUuid": "95948bb4_1e07b38b",
+      "revId": "7287bd53c70a5644347aad29ecdfc6a0d65060d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
