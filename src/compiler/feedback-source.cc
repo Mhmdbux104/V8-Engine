@@ -33,6 +33,24 @@ std::ostream& operator<<(std::ostream& os, const FeedbackSource& p) {
   return os << "FeedbackSource(INVALID)";
 }
 
+EmbeddedFeedbackSource::EmbeddedFeedbackSource(
+    IndirectHandle<BytecodeArray> bytecode_array_, int offset_)
+    : bytecode_array(bytecode_array_), offset(offset_) {
+  DCHECK(!bytecode_array.is_null());
+}
+
+bool operator!=(EmbeddedFeedbackSource const& lhs,
+                EmbeddedFeedbackSource const& rhs) {
+  return !(lhs == rhs);
+}
+
+std::ostream& operator<<(std::ostream& os, const EmbeddedFeedbackSource& p) {
+  if (p.IsValid()) {
+    return os << "EmbeddedFeedbackSource(" << p.offset << ")";
+  }
+  return os << "EmbeddedFeedbackSource(INVALID)";
+}
+
 }  // namespace compiler
 }  // namespace internal
 }  // namespace v8
