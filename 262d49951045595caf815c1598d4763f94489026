@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de959eaf_da23f4cb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-08-25T10:37:59Z",
+      "side": 1,
+      "message": "Let me know what you think! Without this change, I can hit the unimplemented simd128 case using:\n\n```\nout.gn/riscv64.optdebug.sim/d8 \\\n  --test \\\n  test/mjsunit/mjsunit.js \\\n  test/mjsunit/regress/wasm/regress-388934347-a.js \\\n  --random-seed\u003d2037286807 \\\n  --nohard-abort \\\n  --verify-heap \\\n  --enable-slow-asserts \\\n  --testing-d8-test-runner \\\n  --no-liftoff \\\n  --stress-lazy-source-positions \\\n  --no-wasm-generic-wrapper \\\n  --no-wasm-lazy-compilation \\\n  --allow-natives-syntax \\\n  --no-enable-ssse3 \\\n  --no-wasm-lazy-compilation \\\n  --single-threaded \\\n  --wasm-allow-mixed-eh-for-testing \\\n  --experimental-fuzzing\n```",
+      "revId": "262d49951045595caf815c1598d4763f94489026",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
