@@ -586,6 +586,8 @@ class V8_EXPORT_PRIVATE MacroAssembler
   void StubPrologue(StackFrame::Type type);
   void Prologue();
 
+  void ClearInternalState() {}
+
   // Helpers for argument handling
   void DropArguments(Register count, Register scratch);
   void DropArgumentsAndPushNewReceiver(Register argc, Register receiver,
