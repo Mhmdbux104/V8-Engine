@@ -39,6 +39,30 @@
       },
       "revId": "55e8bd183b6e7157a5fdd09f82fb9ee0914ac3d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0937ae6a_130e8568",
+        "filename": "src/profiler/symbolizer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 4144632
+      },
+      "writtenOn": "2025-08-25T15:52:49Z",
+      "side": 1,
+      "message": "I tried to make as few changes as possible to fix the main issue. I also thought the logic in both branches looked quite similar, but at first I was hesitant to touch it. After your comment, I did an additional refactoring: now less logic is duplicated and the common part is collected in `UnwindInlineStack`. The `src_pos` is computed in a single place, right before returning the result.\n\nAs for the `src_pos` computation itself, it looks unreliable and probably doesn’t work correctly in all scenarios. I haven’t checked whether this is actually a problem yet, but even if it is, I think it should be addressed in a separate patch.",
+      "parentUuid": "dc5af5dd_1b1e4921",
+      "range": {
+        "startLine": 123,
+        "startChar": 0,
+        "endLine": 125,
+        "endChar": 28
+      },
+      "revId": "55e8bd183b6e7157a5fdd09f82fb9ee0914ac3d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
