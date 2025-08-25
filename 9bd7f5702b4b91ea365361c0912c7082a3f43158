@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "71321cd9_0cc12c9e",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4363,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-08-25T14:35:33Z",
+      "side": 1,
+      "message": "DrumBrake uses its own landing pad, which gets potentially overwritten by this one, in worker-thread scenarios.",
+      "parentUuid": "9b410d46_82e2e04e",
+      "revId": "9bd7f5702b4b91ea365361c0912c7082a3f43158",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e3ea4563_5dbc2cf6",
@@ -48,6 +66,24 @@
       "writtenOn": "2025-08-25T14:14:43Z",
       "side": 1,
       "message": "Is that OK, what is the additional top frame?",
+      "revId": "9bd7f5702b4b91ea365361c0912c7082a3f43158",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fed7932a_b8af4fa7",
+        "filename": "test/mjsunit/mjsunit.status",
+        "patchSetId": 1
+      },
+      "lineNbr": 871,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-08-25T14:35:33Z",
+      "side": 1,
+      "message": "It\u0027s not ideal that in this case we get the Wasm function as first frame, but it\u0027s not a real issue, I think. Tracking this with a \u0027downstream\u0027 bug, probably I should create one also upstream?",
+      "parentUuid": "e3ea4563_5dbc2cf6",
       "revId": "9bd7f5702b4b91ea365361c0912c7082a3f43158",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
