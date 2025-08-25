@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "893d7ce6_61284621",
+        "filename": "test/fuzzer/wasm/fuzzer-common.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 516,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-08-25T10:31:30Z",
+      "side": 1,
+      "message": "This seems like mostly a redefinition of `ReferenceExecutionResult`. I\u0027d argue we should only have one definition.",
+      "range": {
+        "startLine": 516,
+        "startChar": 7,
+        "endLine": 516,
+        "endChar": 22
+      },
+      "revId": "011e4951bd9af5be523ae4585973b88990527ab0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36c6cee0_41bdf146",
+        "filename": "test/fuzzer/wasm/fuzzer-common.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 518,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-08-25T10:31:30Z",
+      "side": 1,
+      "message": "Nit: Can we use `std::string` instead?\nThis would only result in a copy if we have an exception string which would not be the case for all nominal runs.",
+      "range": {
+        "startLine": 518,
+        "startChar": 2,
+        "endLine": 518,
+        "endChar": 31
+      },
+      "revId": "011e4951bd9af5be523ae4585973b88990527ab0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a9502c5_728d8205",
+        "filename": "test/fuzzer/wasm/fuzzer-common.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 519,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-08-25T10:31:30Z",
+      "side": 1,
+      "message": "```suggestion\n  int32_t result \u003d -1;\n```\nJust in case, uninitialized memory is always a pain. 😊",
+      "revId": "011e4951bd9af5be523ae4585973b88990527ab0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f3a84d9_018bd1b8",
+        "filename": "test/fuzzer/wasm/fuzzer-common.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 533,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-08-25T10:31:30Z",
+      "side": 1,
+      "message": "Nit: Let\u0027s convert this and the `DCHECK` below to `CHECK`s. Most fuzzers should run with `DCHECK`s enabled but even if they are disabled, we should still catch these inconsistencies if they happen.\n(I\u0027m aware that you just moved the code. 😊)",
+      "range": {
+        "startLine": 533,
+        "startChar": 6,
+        "endLine": 533,
+        "endChar": 12
+      },
+      "revId": "011e4951bd9af5be523ae4585973b88990527ab0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "acd388cb_f210015b",
+        "filename": "test/fuzzer/wasm/fuzzer-common.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 787,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-08-25T10:31:30Z",
+      "side": 1,
+      "message": "This should never be the case? Otherwise how would we have ended up detecting a difference between the two runs?\nThis should probably be a `CHECK`.",
+      "range": {
+        "startLine": 787,
+        "startChar": 7,
+        "endLine": 787,
+        "endChar": 46
+      },
+      "revId": "011e4951bd9af5be523ae4585973b88990527ab0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d8d94cf_e9b6a723",
+        "filename": "test/fuzzer/wasm/fuzzer-common.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 799,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-08-25T10:31:30Z",
+      "side": 1,
+      "message": "```suggestion\n    CHECK(!thrower.error());\n```",
+      "range": {
+        "startLine": 799,
+        "startChar": 4,
+        "endLine": 799,
+        "endChar": 10
+      },
+      "revId": "011e4951bd9af5be523ae4585973b88990527ab0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e098db8f_4fc5bd1c",
+        "filename": "test/fuzzer/wasm/fuzzer-common.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 806,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-08-25T10:31:30Z",
+      "side": 1,
+      "message": "```suggestion\n  CHECK(result_traced_opt);\n```",
+      "range": {
+        "startLine": 804,
+        "startChar": 0,
+        "endLine": 806,
+        "endChar": 3
+      },
+      "revId": "011e4951bd9af5be523ae4585973b88990527ab0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
