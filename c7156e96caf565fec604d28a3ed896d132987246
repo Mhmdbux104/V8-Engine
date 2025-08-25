@@ -203,6 +203,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0b09de61_e2ec1af1",
+        "filename": "test/message/js-wasm-wrapper-inlining-turbolev.js",
+        "patchSetId": 23
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-08-25T15:17:06Z",
+      "side": 1,
+      "message": "Given the weirdness about the `exports` object, I\u0027d prefer if we change the test cases to:\n```\nlet square \u003d instance.exports.squareI32;\n\nfunction callSquare(n) {\n  return square(n);\n}\n\n// [...]\n\nsquare \u003d ...;\n```\nso that we test what happens if we replace the callee without really changing too much otherwise.\n\n\u003e What could be a good test with multiple modules?\n\nYou just added one with 2 modules?\nI think, there\u0027s one more test case that would be interesting:\nThe second module imports and re-exports the exported function from the first module.\nWe replace the function variable used in `callSquare` with the re-exported function which is \"the same\" function. I don\u0027t care if it triggers a deopt or if it doesn\u0027t, it would only be relevant that it doesn\u0027t crash or does anything else weird.\n\nIn each of these cases, we should also add a new tier-up followed by the same call which should not trigger another deoptimization:\n```\n  %OptimizeFunctionOnNextCall(callSquare);\n  assertEquals(6, callSquare(3));\n```",
+      "parentUuid": "b451244f_04277708",
+      "revId": "c7156e96caf565fec604d28a3ed896d132987246",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "54d87fdc_53c27632",
         "filename": "test/message/js-wasm-wrapper-inlining-turbolev.js",
         "patchSetId": 23
