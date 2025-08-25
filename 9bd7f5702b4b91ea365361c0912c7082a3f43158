@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cdae04c0_050d87d0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-08-25T14:14:43Z",
+      "side": 1,
+      "message": "Two quick questions, also needs an OWNER to review `src/execution/isolate.cc`. @Victor, could you take a look at this file?",
+      "revId": "9bd7f5702b4b91ea365361c0912c7082a3f43158",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b410d46_82e2e04e",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4363,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-08-25T14:14:43Z",
+      "side": 1,
+      "message": "I am not an expert in DrumBrake, but isn\u0027t there a mode to use the trap handler for linear memory bounds checks (https://crsrc.org/c/v8/src/wasm/interpreter/wasm-interpreter.cc;drc\u003d2c073a142ee5bcd6418f76c359be2f73fd479857;l\u003d548), why does this not require this landing pad?",
+      "revId": "9bd7f5702b4b91ea365361c0912c7082a3f43158",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3ea4563_5dbc2cf6",
+        "filename": "test/mjsunit/mjsunit.status",
+        "patchSetId": 1
+      },
+      "lineNbr": 871,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-08-25T14:14:43Z",
+      "side": 1,
+      "message": "Is that OK, what is the additional top frame?",
+      "revId": "9bd7f5702b4b91ea365361c0912c7082a3f43158",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
