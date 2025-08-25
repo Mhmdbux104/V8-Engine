@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e9f0ba4_a14ba749",
+        "filename": "test/message/js-wasm-wrapper-inlining-turbolev.js",
+        "patchSetId": 26
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-08-25T17:10:22Z",
+      "side": 1,
+      "message": "OK, given the amount of test cases, we need to add a print to each test case, so that we can easily compare the actual output with the test file.\nE.g. the `print(arguments.callee.name);`",
+      "revId": "acc858d869fd4664cc136b75a7d368d9f86f9003",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d82b193b_cc5bf7cd",
+        "filename": "test/message/js-wasm-wrapper-inlining-turbolev.js",
+        "patchSetId": 26
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-08-25T17:10:22Z",
+      "side": 1,
+      "message": "```suggestion\n  assertEquals(9, callSquare(3));\n  assertTrue(%IsTurbofanFunction(callSquare);\n```",
+      "revId": "acc858d869fd4664cc136b75a7d368d9f86f9003",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "921a67a3_d9a0d1c2",
+        "filename": "test/message/js-wasm-wrapper-inlining-turbolev.js",
+        "patchSetId": 26
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-08-25T17:10:22Z",
+      "side": 1,
+      "message": "I\u0027m not sure if you misunderstood my latest comment on https://chromium-review.googlesource.com/c/v8/v8/+/6818818/comment/f6d5038d_22ec188c/, I\u0027d like to have extra code that tests that after we deopted, we will have update the feedback vector and we will not trigger a deopt for the same reason again.\n```suggestion\n  assertEquals(6, callSquare(3));\n  assertFalse(%IsTurbofanFunction(callSquare));\n  // Optimizing again does not trigger another deoptimization.\n  %OptimizeFunctionOnNextCall(callSquare);\n  assertEquals(6, callSquare(3));\n  assertTrue(%IsTurbofanFunction(callSquare);\n```\n\nAnd I\u0027d like to have this extra checking code after each expected deopt in each test case in this file. 😊",
+      "revId": "acc858d869fd4664cc136b75a7d368d9f86f9003",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

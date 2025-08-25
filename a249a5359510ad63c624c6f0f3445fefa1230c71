@@ -46,6 +46,30 @@
       },
       "revId": "a249a5359510ad63c624c6f0f3445fefa1230c71",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14bd47dc_862ee598",
+        "filename": "test/message/js-wasm-wrapper-inlining-turbolev.out",
+        "patchSetId": 25
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-08-25T17:10:22Z",
+      "side": 1,
+      "message": "OK, but right now this is the test case:\n```\n  // Convertible arguments do not trigger a deopt, but are converted to 0.\n  assertEquals(0, callSquare({ x: 4 }));\n  assertEquals(0, callSquare(\"test\"));\n  assertEquals(0, callSquare(undefined));\n\n  // Non convertible arguments throws an exception.\n  assertThrows(\n    () \u003d\u003e callSquare(2n), TypeError);\n\n  // Eager-deopt expected if we change the callee.\n  square \u003d (a) \u003d\u003e a + a;\n  assertEquals(6, callSquare(3));\n```\nWe only tier-up once there and so we can only do the \"Inlining JS-to-Wasm wrapper\" once, so the quoted first test case should only match to lines 1-6 of this .out file?\n\nI think we\u0027ll need more printing before the `assertThrows` and afterwards, so that we can cleanly attribute what the deopts belong to, e.g.:\n```\n  print(\"Test inputs of different convertible type\");\n  // Convertible arguments do not trigger a deopt, but are converted to 0.\n  assertEquals(0, callSquare({ x: 4 }));\n  assertEquals(0, callSquare(\"test\"));\n  assertEquals(0, callSquare(undefined));\n\n  // Non convertible arguments throws an exception.\n  print(\"Test input of unconvertible type\");\n  assertThrows(\n    () \u003d\u003e callSquare(2n), TypeError);\n\n  // Eager-deopt expected if we change the callee.\n  print(\"Test different callee\");\n  square \u003d (a) \u003d\u003e a + a;\n  assertEquals(6, callSquare(3));\n```\nAnd then if we have any deopt before the last call to `square`, we need to separate the next steps out to a different test case that starts from scratch again because the deopt changes the feedback vector and even if we optimize again afterwards, this might affect the generated code.",
+      "parentUuid": "774dd00b_9c39f36a",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 173
+      },
+      "revId": "a249a5359510ad63c624c6f0f3445fefa1230c71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
