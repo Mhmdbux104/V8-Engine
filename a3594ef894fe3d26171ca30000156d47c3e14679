@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6a4de3c_d723025f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-08-26T13:11:08Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "a3594ef894fe3d26171ca30000156d47c3e14679",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6349bda6_d55038c5",
@@ -41,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "23bce242_9b89cec2",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-08-26T13:11:08Z",
+      "side": 1,
+      "message": "I support the idea of having multiple representations for floats.\n\nI also think we should have more conversion nodes that show the intent. I don\u0027t like magical implicit conversion. What I am saying is that maybe this should be CheckedFloat64ToInt32 and if we have a HoleyFloat64 we need to do an UnsafeHoleyFloat64ToFloat64 (even if codegen is empty) beforehand.",
+      "parentUuid": "6349bda6_d55038c5",
+      "range": {
+        "startLine": 280,
+        "startChar": 11,
+        "endLine": 280,
+        "endChar": 23
+      },
+      "revId": "a3594ef894fe3d26171ca30000156d47c3e14679",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6d0c6618_eb9ad872",
@@ -54,6 +95,30 @@
       "writtenOn": "2025-08-26T12:17:24Z",
       "side": 1,
       "message": "does this mean these shouldn\u0027t actually trigger the truncation pass? And `TruncateCheckedNumberOrOddballToInt32` etc should?",
+      "range": {
+        "startLine": 606,
+        "startChar": 0,
+        "endLine": 607,
+        "endChar": 44
+      },
+      "revId": "a3594ef894fe3d26171ca30000156d47c3e14679",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4e3df54_074f300d",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 607,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-08-26T13:11:08Z",
+      "side": 1,
+      "message": "I was thinking about that as well. I have a TODO for TruncateCheckedNumberOrOddballToInt32, because we need to propagate the fact that we should check for NumberOrOddball-ness. So, currently this is disabled.\n\nUnsafeHoleyFloat64ToInt32 should be safe, since if we emitted this, it must be the case that the float is convertible to int32.\n\nRe: CheckedHoleyFloat64ToInt32, maybe we shouldn\u0027t? I am not sure. Currently it is triggering the truncation pass, but maglev-truncation.h is not doing anything about it. So it is safe.\n\nI won\u0027t change this for now. I will investigate further in a follow up.",
+      "parentUuid": "6d0c6618_eb9ad872",
       "range": {
         "startLine": 606,
         "startChar": 0,
