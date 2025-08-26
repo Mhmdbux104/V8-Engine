@@ -70,6 +70,30 @@
       },
       "revId": "a249a5359510ad63c624c6f0f3445fefa1230c71",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a13190d_75f542ca",
+        "filename": "test/message/js-wasm-wrapper-inlining-turbolev.out",
+        "patchSetId": 25
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-08-26T11:04:16Z",
+      "side": 1,
+      "message": "Done; a small complications are that the `[marking dependent code...` only happens in debug builds, in release builds it deopts \"normally\". We can used a wildcard `*deopt*` to cover both cases.",
+      "parentUuid": "14bd47dc_862ee598",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 173
+      },
+      "revId": "a249a5359510ad63c624c6f0f3445fefa1230c71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
