@@ -38,6 +38,12 @@ inline ExternalReference SpaceAllocationLimitAddress(
   return ExternalReference::old_space_allocation_limit_address(isolate);
 }
 
+#if V8_VERIFY_WRITE_BARRIERS
+inline ExternalReference LastYoungAllocationAddress(Isolate* isolate) {
+  return ExternalReference::last_young_allocation_address(isolate);
+}
+#endif  // V8_VERIFY_WRITE_BARRIERS
+
 inline Builtin AllocateBuiltin(AllocationType alloc_type) {
   if (alloc_type == AllocationType::kYoung) {
     return Builtin::kAllocateInYoungGeneration;
