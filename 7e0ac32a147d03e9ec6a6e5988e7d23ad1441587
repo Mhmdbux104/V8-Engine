@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aba0ac87_4e4b0849",
+        "filename": "test/fuzzer/wasm/fuzzer-common.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 587,
+      "author": {
+        "id": 4208972
+      },
+      "writtenOn": "2025-08-26T14:40:08Z",
+      "side": 1,
+      "message": "Ah, good to know! Thanks.",
+      "parentUuid": "6300fd02_20027229",
+      "range": {
+        "startLine": 587,
+        "startChar": 11,
+        "endLine": 587,
+        "endChar": 23
+      },
+      "revId": "7e0ac32a147d03e9ec6a6e5988e7d23ad1441587",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "999dc3b6_1ec9871c",
@@ -54,6 +78,30 @@
       "writtenOn": "2025-08-26T14:11:33Z",
       "side": 1,
       "message": "What about writing this as `if (ref_result.exception ? strcmp(...) !\u003d 0 : result.exception)`? Should be shorter and a bit more clear.",
+      "range": {
+        "startLine": 752,
+        "startChar": 0,
+        "endLine": 754,
+        "endChar": 74
+      },
+      "revId": "7e0ac32a147d03e9ec6a6e5988e7d23ad1441587",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8cd8b7c5_97e43fa6",
+        "filename": "test/fuzzer/wasm/fuzzer-common.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 754,
+      "author": {
+        "id": 4208972
+      },
+      "writtenOn": "2025-08-26T14:40:08Z",
+      "side": 1,
+      "message": "I think this would crash if `ref_result.execption` is not null, but `result.exception` is, because of the `result.exception.get()` as the parameter to `strcmp`, right?",
+      "parentUuid": "999dc3b6_1ec9871c",
       "range": {
         "startLine": 752,
         "startChar": 0,
