@@ -16,6 +16,24 @@
       "message": "Why do we need this neg implication but OTOH we don\u0027t have something like this for turbofan or maglev?",
       "revId": "9ebb4f53f94977cf0545adc4606503178330eb39",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6782c1e4_98b1abf4",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 2156,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-08-26T17:27:56Z",
+      "side": 1,
+      "message": "After we made the changes in variants.py, adding `--turbolev` to `kIncompatibleFlagsForNoTurbofan`, a few tests started to fail with the jitless variant with:\n\n```\nRule INCOMPATIBLE_FLAGS_PER_VARIANT[\"jitless\"] in tools/testrunner/local/variants.py expected a flag contradiction error with --turbolev.\n```\nThe issue seems to be that test fails (flags conflict) with `--jitless --turbofan` or `--jitless --maglev` but not for `--jitless --turbolev`. Probably this fix is not the best, but why is not the current change to variants.py sufficient?",
+      "parentUuid": "c102bd0d_2499840d",
+      "revId": "9ebb4f53f94977cf0545adc4606503178330eb39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
