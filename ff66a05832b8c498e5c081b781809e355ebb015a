@@ -128,6 +128,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "666b9d9e_c86bdab3",
+        "filename": "test/fuzzer/wasm/fuzzer-common.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 549,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-08-26T12:00:28Z",
+      "side": 1,
+      "message": "No concern with dropping it but it sounds kind of right to have the inner curly brace as the C-style initialization of the struct and the outer is to call the `std::optional` constructor, however, `std::optional\u003cT\u003e` has implicit conversion from `T`, so I don\u0027t mind. 😊",
+      "parentUuid": "59788434_4a67ca89",
+      "revId": "ff66a05832b8c498e5c081b781809e355ebb015a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a058a8b9_72e3fbf6",
         "filename": "test/fuzzer/wasm/fuzzer-common.cc",
         "patchSetId": 5
@@ -162,6 +180,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9c596363_c79a98e6",
+        "filename": "test/fuzzer/wasm/fuzzer-common.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 737,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-08-26T12:00:28Z",
+      "side": 1,
+      "message": "It should probably be fine to change this, the deopt fuzzer compares the exception strings for equality and so far I\u0027m not aware of any wrong alerts for it.",
+      "parentUuid": "b1fd4b50_311e77ad",
+      "revId": "ff66a05832b8c498e5c081b781809e355ebb015a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d7466ee0_82f9eca3",
         "filename": "test/fuzzer/wasm/fuzzer-common.cc",
         "patchSetId": 5
@@ -173,6 +209,24 @@
       "writtenOn": "2025-08-26T11:42:53Z",
       "side": 1,
       "message": "We shouldn\u0027t use `std::cout` or `std::cerr`. We have our own `OS::PrintError` function for this which also works on Android.",
+      "revId": "ff66a05832b8c498e5c081b781809e355ebb015a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ffcc605b_58eb0196",
+        "filename": "test/fuzzer/wasm/fuzzer-common.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 760,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-08-26T12:00:28Z",
+      "side": 1,
+      "message": "There is a decent amount of tracing using `std::cerr` (e.g. some turboshaft parts) and more surprisingly there is also a decent amount of tracing using `std::cout`. (More than there seem to be usages of `Os::PrintError`.)\nMost tracing however uses `PrintF` afaict.\nIt would be nice if we (V8) had some common concept here...",
+      "parentUuid": "d7466ee0_82f9eca3",
       "revId": "ff66a05832b8c498e5c081b781809e355ebb015a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
