@@ -127,6 +127,30 @@
       },
       "revId": "a3594ef894fe3d26171ca30000156d47c3e14679",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30e257cf_bc2c0e88",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 607,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-08-26T13:18:53Z",
+      "side": 1,
+      "message": "Right, the problem is that neither HoleyFloat64 nor Float64 are a subset of each others domains -- some operations don\u0027t care about holey-input NaN-bits, and some care very much (e.g. stores into double arrays care very much about holes). What we\u0027re doing here isn\u0027t an implicit conversion, it\u0027s another form of truncation (truncating away the NaN-bits into a don\u0027t-care-NaN)",
+      "parentUuid": "f4e3df54_074f300d",
+      "range": {
+        "startLine": 606,
+        "startChar": 0,
+        "endLine": 607,
+        "endChar": 44
+      },
+      "revId": "a3594ef894fe3d26171ca30000156d47c3e14679",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
