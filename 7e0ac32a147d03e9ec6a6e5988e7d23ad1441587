@@ -158,6 +158,30 @@
       },
       "revId": "7e0ac32a147d03e9ec6a6e5988e7d23ad1441587",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c96be7ad_fc98f558",
+        "filename": "test/fuzzer/wasm/fuzzer-common.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 754,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-08-26T15:05:09Z",
+      "side": 1,
+      "message": "D\u0027oh, of course. That condition could be added to the second term, but that would make it nicer than the current code.\nLGTM then.",
+      "parentUuid": "24471bda_013454f3",
+      "range": {
+        "startLine": 752,
+        "startChar": 0,
+        "endLine": 754,
+        "endChar": 74
+      },
+      "revId": "7e0ac32a147d03e9ec6a6e5988e7d23ad1441587",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
