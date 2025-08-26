@@ -8,6 +8,7 @@
 #include "src/regexp/regexp-bytecodes.h"
 // Include the non-inl header before the rest of the headers.
 
+#include <array>
 #include <limits>
 #include <type_traits>
 
@@ -124,6 +125,22 @@ class RegExpBytecodeOperandsBase {
   }
   static consteval RegExpBytecodeOperandType Type(Operand op) {
     return Traits::kOperandTypes[Index(op)];
+  }
+
+  template <typename Func>
+  static constexpr void ForEachOperand(Func&& f) {
+    [&]<size_t... I>(std::index_sequence<I...>) {
+      (..., f.template operator()<static_cast<Operand>(I)>());
+    }(std::make_index_sequence<kCount>{});
+  }
+
+  template <RegExpBytecodeOperandType OpType, typename Func>
+  static constexpr void ForEachOperandOfType(Func&& f) {
+    ForEachOperand([&]<auto operand>() {
+      if constexpr (Type(operand) == OpType) {
+        f.template operator()<operand>();
+      }
+    });
   }
 
  private:
