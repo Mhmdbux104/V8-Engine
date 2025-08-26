@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23b2951b_6cbf69a1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-08-26T09:40:01Z",
+      "side": 1,
+      "message": "@gdeepti@chromium.org: PTAL.\nI ran into an issue with the fuzzing code in Fuzzilli for this: https://chrome-internal-review.googlesource.com/c/v8/fuzzilli/+/8536419\n@thibaudm@chromium.org said you took over the formal ownership of this feature, so let\u0027s update the documentation in the code to reflect that. 😊",
+      "revId": "2ab892652d9c63435c7ffe26a2a86450ff298d2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
