@@ -94,6 +94,30 @@
       },
       "revId": "a249a5359510ad63c624c6f0f3445fefa1230c71",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e945f8a_7f50e707",
+        "filename": "test/message/js-wasm-wrapper-inlining-turbolev.out",
+        "patchSetId": 25
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-08-26T12:09:59Z",
+      "side": 1,
+      "message": "\u003e only happens in debug builds, in release builds it deopts \"normally\". \n\nYou could\u0027ve been able to anticipate this question (😊):\nWhy does it differ in debug and release builds?\nThese are all super-complicated things, it\u0027s somewhat crucial that we make sure that we test the right things and that we are convinced that the code does the right thing in all cases.",
+      "parentUuid": "4a13190d_75f542ca",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 173
+      },
+      "revId": "a249a5359510ad63c624c6f0f3445fefa1230c71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
