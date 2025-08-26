@@ -16,6 +16,24 @@
       "message": "Hi Zeng, thanks for your patch.\nIs there any actual performance data based on specific benchmarks or CI cases？",
       "revId": "1d925d51b947ad667b7bac06de3fa9d90f8c36c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c90bde0_a0526319",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4043735
+      },
+      "writtenOn": "2025-08-26T06:28:52Z",
+      "side": 1,
+      "message": "Sorry, I just run benchmarks on some of the patches that included this one, and didn\u0027t test them one by one to see their impact on performance.\n\nOn the basis of enabling the static root and compressed pointer, I added some of my own patches and got the following result. I found there are many useless slli instruction like `slli a5, a5, 32` if enabling compressed pointer. These slli instructions, some of them created by switch table which need to be removed, some of them created by VisitFullWord32Compare function need to be optimizted.\n\nJust from this patch alone, regardless of whether it has a significant impact on performance or not, as long as it\u0027s correct, I think it should be merged. After all, it can reduce the number of instructions.\n\noctane +12%, kraken +7%, sunspider +8%.",
+      "parentUuid": "9e4848e2_e85e7097",
+      "revId": "1d925d51b947ad667b7bac06de3fa9d90f8c36c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
