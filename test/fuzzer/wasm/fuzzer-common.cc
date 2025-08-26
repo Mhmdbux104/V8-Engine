@@ -19,6 +19,7 @@
 #include "include/v8-local-handle.h"
 #include "include/v8-metrics.h"
 #include "src/execution/isolate.h"
+#include "src/objects/objects.h"
 #include "src/utils/ostreams.h"
 #include "src/wasm/baseline/liftoff-compiler.h"
 #include "src/wasm/compilation-environment-inl.h"
@@ -172,6 +173,10 @@ bool ValuesEquivalent(const WasmValue& init_lhs, const WasmValue& init_rhs,
 
         switch (lhs.type().heap_representation_non_shared()) {
           case HeapType::kFunc: {
+            if (IsWasmNull(lhs_ref) || IsWasmNull(rhs_ref)) {
+              break;
+            }
+
             auto lhs_func = Cast<WasmFuncRef>(lhs_ref);
             auto rhs_func = Cast<WasmFuncRef>(rhs_ref);
             if (lhs_func->internal(isolate)->function_index() !=
