@@ -33,6 +33,23 @@
       "message": "Ugh, this fails CI, one of the patches I landed upstream today breaks some things. Will try and fix.",
       "revId": "370255d65126c4a52a93445ea4eba3ce28301497",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e8ad989_ba28c996",
+        "filename": "DEPS",
+        "patchSetId": 1
+      },
+      "lineNbr": 505,
+      "author": {
+        "id": 1526357
+      },
+      "writtenOn": "2025-08-26T23:41:51Z",
+      "side": 1,
+      "message": "I\u0027m going to need to update this again to https://chromium-review.googlesource.com/c/chromium/src/+/6886224, but aside from that this is reviewable.",
+      "revId": "370255d65126c4a52a93445ea4eba3ce28301497",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
