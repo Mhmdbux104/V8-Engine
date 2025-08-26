@@ -34,6 +34,24 @@
       "parentUuid": "9e4848e2_e85e7097",
       "revId": "1d925d51b947ad667b7bac06de3fa9d90f8c36c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06a93b83_cca63dc2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1572588
+      },
+      "writtenOn": "2025-08-26T09:18:12Z",
+      "side": 1,
+      "message": "Thanks for the explanation. I just want to get a bit more information about the effectiveness of this CL.",
+      "parentUuid": "4c90bde0_a0526319",
+      "revId": "1d925d51b947ad667b7bac06de3fa9d90f8c36c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
