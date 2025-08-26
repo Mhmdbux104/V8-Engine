@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40a4bda7_a3d3a1bc",
+        "filename": "src/compiler/backend/riscv/instruction-selector-riscv64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1464828
+      },
+      "writtenOn": "2025-08-26T02:01:18Z",
+      "side": 1,
+      "message": "kRiscvSh1add don\u0027t be defined",
+      "revId": "4f0afb4778191d53b92930e3a0c65578aad59bff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
