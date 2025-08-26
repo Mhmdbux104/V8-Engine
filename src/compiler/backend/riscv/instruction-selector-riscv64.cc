@@ -138,6 +138,215 @@ bool TryEmitExtendingLoad(InstructionSelector* selector, OpIndex node,
   return false;
 }
 
+InstructionCode GetShxaddCode(int64_t shift) {
+  DCHECK(base::IsInRange(shift, 1, 3));
+
+  switch (shift) {
+    case 1:
+      return kRiscvSh1add;
+    case 2:
+      return kRiscvSh2add;
+    case 3:
+      return kRiscvSh3add;
+  }
+}
+
+void EmitInstrToFoldImpl(InstructionSelector* selector,
+                         InstructionCode addr_opcode, InstructionCode opcode,
+                         OpIndex addr_left_node, OpIndex base,
+                         InstructionOperand output, OpIndex value,
+                         InstructionOperand imm, bool read) {
+  RiscvOperandGenerator g(selector);
+
+  InstructionOperand addr_reg = g.TempRegister();
+
+  selector->Emit(addr_opcode | AddressingModeField::encode(kMode_None),
+                 addr_reg, g.UseRegister(addr_left_node), g.UseRegister(base));
+  if (read) {
+    selector->Emit(opcode | AddressingModeField::encode(kMode_MRI), output,
+                   addr_reg, imm);
+  } else {
+    selector->Emit(opcode | AddressingModeField::encode(kMode_MRI), output,
+                   g.UseRegisterOrImmediateZero(value), addr_reg, imm);
+  }
+}
+
+void EmitInstrToFold(InstructionSelector* selector, InstructionCode addr_opcode,
+                     InstructionCode opcode, OpIndex addr_left_node,
+                     OpIndex base, InstructionOperand output, OpIndex value,
+                     int32_t imm, bool read) {
+  RiscvOperandGenerator g(selector);
+  EmitInstrToFoldImpl(selector, addr_opcode, opcode, addr_left_node, base,
+                      output, value, g.TempImmediate(imm), read);
+}
+
+void EmitInstrToFold(InstructionSelector* selector, InstructionCode addr_opcode,
+                     InstructionCode opcode, OpIndex addr_left_node,
+                     OpIndex base, InstructionOperand output, OpIndex value,
+                     OpIndex index, bool read) {
+  RiscvOperandGenerator g(selector);
+  EmitInstrToFoldImpl(selector, addr_opcode, opcode, addr_left_node, base,
+                      output, value, g.UseImmediate(index), read);
+}
+
+bool TryUseShxaddToFoldImpl(InstructionSelector* selector, OpIndex node,
+                            InstructionCode opcode, OpIndex base, OpIndex index,
+                            InstructionOperand output, OpIndex value,
+                            bool read) {
+  RiscvOperandGenerator g(selector);
+
+  const Operation& base_op = selector->Get(base);
+  const Operation& index_op = selector->Get(index);
+
+  bool index_is_imm = g.CanBeImmediate(index, opcode);
+
+  const WordBinopOp* binop = index_is_imm ? base_op.TryCast<WordBinopOp>()
+                                          : index_op.TryCast<WordBinopOp>();
+
+  if (binop && binop->kind == WordBinopOp::Kind::kAdd) {
+    OpIndex bin_left_node = binop->input(0);
+    OpIndex bin_right_node = binop->input(1);
+
+    const Operation& bin_rhs_op = selector->Get(bin_right_node);
+
+    if (index_is_imm && CpuFeatures::IsSupported(ZBA) &&
+        bin_rhs_op.Is<Opmask::kWord64ShiftLeft>()) {
+      const Operation& shift_rhs = selector->Get(bin_rhs_op.input(1));
+
+      if (!shift_rhs.Is<Opmask::kWord32Constant>() &&
+          !shift_rhs.Is<Opmask::kWord64Constant>()) {
+        return false;
+      }
+
+      if (!selector->CanCover(node, bin_right_node)) {
+        return false;
+      }
+
+      // Case 1, fold the following instructions:
+      //   slli t7, t7, 3
+      //   add  t1, t1, t7
+      //   ld   t3, 8(t1)
+      // into
+      //   sh3add t1, t7, t1
+      //   ld   t3, 8(t1)
+      int64_t shift_offset = shift_rhs.Cast<ConstantOp>().signed_integral();
+      if (!base::IsInRange(shift_offset, 1, 3)) {
+        return false;
+      }
+
+      EmitInstrToFold(selector, GetShxaddCode(shift_offset), opcode,
+                      bin_rhs_op.input(0), base, output, value, index, read);
+      return true;
+    } else if (!index_is_imm && (bin_rhs_op.Is<Opmask::kWord32Constant>() ||
+                                 bin_rhs_op.Is<Opmask::kWord64Constant>())) {
+      int64_t constant = bin_rhs_op.Cast<ConstantOp>().signed_integral();
+      // The range of offset in load instruction is -2048~2047.
+      if (!base::IsInRange(constant, -2048, 2047) ||
+          !selector->CanCover(node, index)) {
+        return false;
+      }
+
+      int32_t imm = static_cast<int32_t>(constant);
+
+      const Operation& bin_lhs_op = selector->Get(bin_left_node);
+
+      if (!CpuFeatures::IsSupported(ZBA) ||
+          !bin_lhs_op.Is<Opmask::kWord64ShiftLeft>()) {
+        // Case 2, fold the following instructions:
+        //   addi t1, t7, 15
+        //   add  t1, t2, t1
+        //   ld   t3, 0(t1)
+        // into
+        //   add  t1, t7, t2
+        //   ld   t3, 15(t1)
+        EmitInstrToFold(selector, kRiscvAdd64, opcode, bin_left_node, base,
+                        output, value, imm, read);
+        return true;
+      }
+
+      const Operation& shift_rhs = selector->Get(bin_lhs_op.input(1));
+
+      if ((shift_rhs.Is<Opmask::kWord32Constant>() ||
+           shift_rhs.Is<Opmask::kWord64Constant>()) &&
+          selector->CanCover(node, bin_left_node)) {
+        // Case 3, fold the following instructions:
+        //   slli t7, t7, 3
+        //   addi t1, t7, 15
+        //   add  t1, t2, t1
+        //   ld   t3, 0(t1)
+        // into
+        //   sh3add t1, t7, t2
+        //   ld   t3, 15(t1)
+        int64_t shift_offset = shift_rhs.Cast<ConstantOp>().signed_integral();
+        if (base::IsInRange(shift_offset, 1, 3)) {
+          EmitInstrToFold(selector, GetShxaddCode(shift_offset), opcode,
+                          bin_lhs_op.input(0), base, output, value, imm, read);
+
+          return true;
+        }
+      }
+      // Like case 2.
+      EmitInstrToFold(selector, kRiscvAdd64, opcode, bin_left_node, base,
+                      output, value, imm, read);
+      return true;
+    }
+  } else if (!index_is_imm && index_op.Is<Opmask::kWord64ShiftLeft>() &&
+             CpuFeatures::IsSupported(ZBA)) {
+    OpIndex shift_left_node = index_op.input(0);
+    OpIndex shift_right_node = index_op.input(1);
+
+    const Operation& shift_lhs = selector->Get(shift_left_node);
+    const Operation& shift_rhs = selector->Get(shift_right_node);
+
+    if (!shift_lhs.Is<Opmask::kChangeInt32ToInt64>() &&
+        !shift_lhs.Is<Opmask::kChangeUint32ToUint64>()) {
+      return false;
+    }
+
+    if (!shift_rhs.Is<Opmask::kWord32Constant>()) {
+      return false;
+    }
+
+    if (!selector->CanCover(node, index)) {
+      return false;
+    }
+
+    // Case 4, fold the following instructions:
+    //   slli t7, t7, 3
+    //   add  t1, t1, t7
+    //   ld   t3, 0(t1)
+    // into
+    //   sh3add t1, t7, t1
+    //   ld   t3, 0(t1)
+    int64_t shift_offset = shift_rhs.Cast<ConstantOp>().signed_integral();
+    if (!base::IsInRange(shift_offset, 1, 3)) {
+      return false;
+    }
+
+    EmitInstrToFold(selector, GetShxaddCode(shift_offset), opcode,
+                    shift_left_node, base, output, value, 0, read);
+    return true;
+  }
+  return false;
+}
+
+bool TryUseShxaddToFoldLoad(InstructionSelector* selector, OpIndex node,
+                            InstructionCode opcode, OpIndex base, OpIndex index,
+                            OpIndex output) {
+  RiscvOperandGenerator g(selector);
+  return TryUseShxaddToFoldImpl(
+      selector, node, opcode, base, index,
+      g.DefineAsRegister(output.valid() ? output : node), OpIndex(), true);
+}
+
+bool TryUseShxaddToFoldStore(InstructionSelector* selector, OpIndex node,
+                             InstructionCode opcode, OpIndex base,
+                             OpIndex index, InstructionOperand output,
+                             OpIndex value) {
+  return TryUseShxaddToFoldImpl(selector, node, opcode, base, index, output,
+                                value, false);
+}
+
 void EmitLoad(InstructionSelector* selector, OpIndex node,
               InstructionCode opcode, OpIndex output = OpIndex()) {
   RiscvOperandGenerator g(selector);
@@ -189,6 +398,10 @@ void EmitLoad(InstructionSelector* selector, OpIndex node,
     inputs[0] = g.UseImmediate64(index_constant);
     opcode |= AddressingModeField::encode(kMode_Root);
     selector->Emit(opcode, 1, &output_op, input_count, inputs);
+    return;
+  }
+
+  if (TryUseShxaddToFoldLoad(selector, node, opcode, base, index, output)) {
     return;
   }
 
@@ -478,6 +691,11 @@ void InstructionSelector::VisitStore(OpIndex node) {
   } else if (store_view.access_kind() ==
              MemoryAccessKind::kProtectedByTrapHandler) {
     code |= AccessModeField::encode(kMemoryAccessProtectedMemOutOfBounds);
+  }
+
+  if (TryUseShxaddToFoldStore(this, node, code, base, index, g.NoOutput(),
+                              value)) {
+    return;
   }
 
   if (g.CanBeImmediate(index, code)) {
