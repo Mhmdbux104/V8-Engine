@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc5ff595_afb2621e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1583582
+      },
+      "writtenOn": "2025-08-26T12:02:32Z",
+      "side": 1,
+      "message": "@mlippautz@chromium.org and @pthier@chromium.org, would you please mind reapproving this? It lost the labels as a result due to gerrit being overzealous.",
+      "revId": "3b3be3e10d84c68e3a13f0ef7ed343b40ae101d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
