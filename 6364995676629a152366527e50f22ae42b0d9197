@@ -16,6 +16,23 @@
       "message": "PTAL at the src/maglev and src/codegen",
       "revId": "6364995676629a152366527e50f22ae42b0d9197",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "795298e8_0d10e523",
+        "filename": "src/codegen/external-reference.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 855,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-08-26T10:05:12Z",
+      "side": 1,
+      "message": "This is a bit weird but I can\u0027t put UNREACHABLE() here at the moment. I am checking a few ways to avoid this atm.",
+      "revId": "6364995676629a152366527e50f22ae42b0d9197",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
