@@ -16,6 +16,40 @@
       "message": "ptal, fixes here: https://chromium-review.googlesource.com/c/v8/v8/+/6883751/1..2",
       "revId": "26f7966c6dcfd5f0978aae4af46f3de90aa66bf9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "848838df_c85207bb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-08-26T09:45:11Z",
+      "side": 1,
+      "message": "LGTM with comment",
+      "revId": "26f7966c6dcfd5f0978aae4af46f3de90aa66bf9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4b5ffca_c89338d9",
+        "filename": "src/heap/cppgc-js/unified-heap-marking-visitor.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-08-26T09:45:11Z",
+      "side": 1,
+      "message": "Should we make this cleanup conditional as well? E.g. using `current_isolate_scope_has_value()`. Not sure this can cause any trouble though.",
+      "revId": "26f7966c6dcfd5f0978aae4af46f3de90aa66bf9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
