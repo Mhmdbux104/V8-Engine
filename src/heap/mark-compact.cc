@@ -5117,8 +5117,8 @@ void MarkCompactCollector::Evacuate() {
 
     for (PageMetadata* p : old_space_evacuation_pages_) {
       if (p->Chunk()->CompactionWasAborted()) {
-        sweeper_->AddPage(p->owner_identity(), p);
         p->ClearFlagMaybeExecutable(MemoryChunk::COMPACTION_WAS_ABORTED);
+        sweeper_->AddPage(p->owner_identity(), p);
       }
     }
   }
@@ -5888,6 +5888,8 @@ void MarkCompactCollector::ReportAbortedEvacuationCandidateDueToFlags(
     return;
   }
   page->SetFlagMaybeExecutable(MemoryChunk::COMPACTION_WAS_ABORTED);
+  page->ClearFlagMaybeExecutable(MemoryChunk::EVACUATION_CANDIDATE);
+  page->set_is_evacuation_candidate(false);
   aborted_evacuation_candidates_due_to_flags_.push_back(page);
 }
 
@@ -5938,6 +5940,8 @@ size_t MarkCompactCollector::PostProcessAbortedEvacuationCandidates() {
     PageMetadata* page = start_and_page.second;
     DCHECK(!page->Chunk()->CompactionWasAborted());
     page->SetFlagMaybeExecutable(MemoryChunk::COMPACTION_WAS_ABORTED);
+    page->ClearFlagMaybeExecutable(MemoryChunk::EVACUATION_CANDIDATE);
+    page->set_is_evacuation_candidate(false);
   }
   for (auto start_and_page : aborted_evacuation_candidates_due_to_oom_) {
     ReRecordPage(heap_, start_and_page.first, start_and_page.second);

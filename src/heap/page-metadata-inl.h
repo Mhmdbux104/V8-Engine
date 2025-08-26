@@ -60,8 +60,8 @@ void PageMetadata::ClearEvacuationCandidate() {
     DCHECK_NULL(slot_set<OLD_TO_OLD>());
     DCHECK_NULL(typed_slot_set<OLD_TO_OLD>());
   }
-  ClearFlagMaybeExecutable(MemoryChunk::EVACUATION_CANDIDATE);
-  set_is_evacuation_candidate(false);
+  // ClearFlagMaybeExecutable(MemoryChunk::EVACUATION_CANDIDATE);
+  // set_is_evacuation_candidate(false);
   InitializeFreeListCategories();
 }
 
