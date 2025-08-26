@@ -75,6 +75,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "739ab4ba_373d4234",
+        "filename": "test/fuzzer/wasm/fuzzer-common.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 4208972
+      },
+      "writtenOn": "2025-08-26T13:42:40Z",
+      "side": 1,
+      "message": "No real reason. The reason it is reordered is because initially I had two structs, one for the reference run result and one for the actual run, because the actual run doesn\u0027t need the should_execute_non_reference field. They had different orders, because I guess when I created the struct for the actual run I just ordered it by habit such that the size of the struct is minimal instead of looking at the order of the already existing struct. And when I merged them I just kept this order.",
+      "parentUuid": "1611a7df_5c389d79",
+      "range": {
+        "startLine": 401,
+        "startChar": 0,
+        "endLine": 406,
+        "endChar": 2
+      },
+      "revId": "ff66a05832b8c498e5c081b781809e355ebb015a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fbaca71e_4c9d2ac1",
@@ -92,6 +116,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "052a1d89_8e7bc510",
+        "filename": "test/fuzzer/wasm/fuzzer-common.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 517,
+      "author": {
+        "id": 4208972
+      },
+      "writtenOn": "2025-08-26T13:42:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fbaca71e_4c9d2ac1",
+      "revId": "ff66a05832b8c498e5c081b781809e355ebb015a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1b323562_0d1e234d",
@@ -105,6 +147,24 @@
       "writtenOn": "2025-08-26T11:42:53Z",
       "side": 1,
       "message": "nit: missing punctuation.",
+      "revId": "ff66a05832b8c498e5c081b781809e355ebb015a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c5073ae_ec66f0a1",
+        "filename": "test/fuzzer/wasm/fuzzer-common.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 530,
+      "author": {
+        "id": 4208972
+      },
+      "writtenOn": "2025-08-26T13:42:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1b323562_0d1e234d",
       "revId": "ff66a05832b8c498e5c081b781809e355ebb015a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -146,6 +206,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "81ce1b8a_e41403e1",
+        "filename": "test/fuzzer/wasm/fuzzer-common.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 549,
+      "author": {
+        "id": 4208972
+      },
+      "writtenOn": "2025-08-26T13:42:40Z",
+      "side": 1,
+      "message": "Yeah the double curly braces are for the construction of the `std::optional`. For the implicit conversion to work I would need to do `ExecutionResult{...}`. I kept the double braces for now.",
+      "parentUuid": "666b9d9e_c86bdab3",
+      "revId": "ff66a05832b8c498e5c081b781809e355ebb015a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a058a8b9_72e3fbf6",
         "filename": "test/fuzzer/wasm/fuzzer-common.cc",
         "patchSetId": 5
@@ -157,6 +235,24 @@
       "writtenOn": "2025-08-26T11:42:53Z",
       "side": 1,
       "message": "This should have a comment because the connection to OOM is lost after the refactoring.",
+      "revId": "ff66a05832b8c498e5c081b781809e355ebb015a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5eb813de_157f0359",
+        "filename": "test/fuzzer/wasm/fuzzer-common.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 727,
+      "author": {
+        "id": 4208972
+      },
+      "writtenOn": "2025-08-26T13:42:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a058a8b9_72e3fbf6",
       "revId": "ff66a05832b8c498e5c081b781809e355ebb015a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -198,6 +294,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "06017cfa_fe845269",
+        "filename": "test/fuzzer/wasm/fuzzer-common.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 737,
+      "author": {
+        "id": 4208972
+      },
+      "writtenOn": "2025-08-26T13:42:40Z",
+      "side": 1,
+      "message": "I changed it to compare the actual messages.",
+      "parentUuid": "9c596363_c79a98e6",
+      "revId": "ff66a05832b8c498e5c081b781809e355ebb015a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d7466ee0_82f9eca3",
         "filename": "test/fuzzer/wasm/fuzzer-common.cc",
         "patchSetId": 5
@@ -231,6 +345,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2dc7163_bd410005",
+        "filename": "test/fuzzer/wasm/fuzzer-common.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 760,
+      "author": {
+        "id": 4208972
+      },
+      "writtenOn": "2025-08-26T13:42:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ffcc605b_58eb0196",
+      "revId": "ff66a05832b8c498e5c081b781809e355ebb015a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bd2c6d1a_b6677f95",
@@ -248,6 +380,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a99b4ca_64483d4d",
+        "filename": "test/fuzzer/wasm/fuzzer-common.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 767,
+      "author": {
+        "id": 4208972
+      },
+      "writtenOn": "2025-08-26T13:42:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bd2c6d1a_b6677f95",
+      "revId": "ff66a05832b8c498e5c081b781809e355ebb015a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5d83ba6a_f94ff0f8",
@@ -261,6 +411,30 @@
       "writtenOn": "2025-08-26T11:42:53Z",
       "side": 1,
       "message": "Isn\u0027t `wire_bytes` already a `base::Vector`?",
+      "range": {
+        "startLine": 780,
+        "startChar": 35,
+        "endLine": 780,
+        "endChar": 61
+      },
+      "revId": "ff66a05832b8c498e5c081b781809e355ebb015a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0ca2b7f_3af8c2c3",
+        "filename": "test/fuzzer/wasm/fuzzer-common.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 780,
+      "author": {
+        "id": 4208972
+      },
+      "writtenOn": "2025-08-26T13:42:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5d83ba6a_f94ff0f8",
       "range": {
         "startLine": 780,
         "startChar": 35,
