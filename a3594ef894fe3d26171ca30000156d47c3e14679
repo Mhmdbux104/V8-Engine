@@ -175,6 +175,30 @@
       },
       "revId": "a3594ef894fe3d26171ca30000156d47c3e14679",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "840ca6b9_47ba6292",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 607,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-08-26T14:38:31Z",
+      "side": 1,
+      "message": "Yeah so we could have explicit no-op `Float64ToSloppyFloat64` and `HoleyFloat64ToSloppyFloat64` rather than implicit ones; not sure whether that\u0027s useful or not, cf. Word32 representation for bitwise ops.",
+      "parentUuid": "7d6c468f_67a52c1e",
+      "range": {
+        "startLine": 606,
+        "startChar": 0,
+        "endLine": 607,
+        "endChar": 44
+      },
+      "revId": "a3594ef894fe3d26171ca30000156d47c3e14679",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
