@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6270c97c_63db8ecf",
+        "filename": "src/compiler/backend/riscv/code-generator-riscv.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4995,
+      "author": {
+        "id": 4043735
+      },
+      "writtenOn": "2025-08-26T07:58:02Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "ba9e308f_c7d2e0e2",
+      "range": {
+        "startLine": 4990,
+        "startChar": 6,
+        "endLine": 4995,
+        "endChar": 44
+      },
+      "revId": "7f281a4cbf626210ad0912ce6a82fc29fbacf5e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b3477551_f5d037a3",
@@ -60,6 +84,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6d35203a_e00f3284",
+        "filename": "src/compiler/backend/riscv/code-generator-riscv.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5014,
+      "author": {
+        "id": 4043735
+      },
+      "writtenOn": "2025-08-26T07:58:02Z",
+      "side": 1,
+      "message": "I added a TODO label here.",
+      "parentUuid": "b3477551_f5d037a3",
+      "revId": "7f281a4cbf626210ad0912ce6a82fc29fbacf5e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2228c60d_8173e8b8",
         "filename": "src/compiler/backend/riscv/code-generator-riscv.cc",
         "patchSetId": 2
@@ -71,6 +113,24 @@
       "writtenOn": "2025-08-26T06:22:39Z",
       "side": 1,
       "message": "Looks like this can be dropped too.",
+      "revId": "7f281a4cbf626210ad0912ce6a82fc29fbacf5e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "180e92e8_f1722f3f",
+        "filename": "src/compiler/backend/riscv/code-generator-riscv.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5018,
+      "author": {
+        "id": 4043735
+      },
+      "writtenOn": "2025-08-26T07:58:02Z",
+      "side": 1,
+      "message": "Since the pop_reg and t0 register don\u0027t need to be retained here, so can we directly use CalcScaledAddress here? @yahan@iscas.ac.cn",
+      "parentUuid": "2228c60d_8173e8b8",
       "revId": "7f281a4cbf626210ad0912ce6a82fc29fbacf5e9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
