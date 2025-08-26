@@ -173,6 +173,10 @@ class MemoryChunkMetadata {
     return IsEvacuationCandidateField::decode(flags_);
   }
 
+  bool evacuation_was_aborted() const {
+    return EvacuationWasAbortedField::decode(flags_);
+  }
+
   bool never_evacuate() const { return NeverEvacuateField::decode(flags_); }
 
   bool never_allocate_on_chunk() const {
@@ -216,6 +220,10 @@ class MemoryChunkMetadata {
   MemoryChunkMetadata(Heap* heap, BaseSpace* space, size_t chunk_size,
                       Address area_start, Address area_end,
                       VirtualMemory reservation, Executability executability);
+
+  void set_evacuation_was_aborted(bool value) {
+    flags_ = EvacuationWasAbortedField::update(flags_, value);
+  }
 
   void set_is_evacuation_candidate(bool value) {
     flags_ = IsEvacuationCandidateField::update(flags_, value);
@@ -290,8 +298,11 @@ class MemoryChunkMetadata {
   // selected for compaction. Slots to such chunks are recorded by the write
   // barrier.
   using IsEvacuationCandidateField = IsQuarantinedField::Next<bool, 1>;
+  // Evacuation was aborted on the chunk. These chunks are still evacuation
+  // candidates.
+  using EvacuationWasAbortedField = IsEvacuationCandidateField::Next<bool, 1>;
   // Indicates whether the memory chunk should never be evacuated.
-  using NeverEvacuateField = IsEvacuationCandidateField::Next<bool, 1>;
+  using NeverEvacuateField = EvacuationWasAbortedField::Next<bool, 1>;
   // Indicates whether the memory chunk can be used for allocation.
   using NeverAllocateOnChunk = NeverEvacuateField::Next<bool, 1>;
   // This flag is intended to be used for testing. Works only when

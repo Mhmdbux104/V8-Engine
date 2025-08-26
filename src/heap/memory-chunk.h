@@ -221,8 +221,7 @@ class V8_EXPORT_PRIVATE MemoryChunk final {
 
   bool ShouldSkipEvacuationSlotRecording() const {
     MainThreadFlags flags = GetFlags();
-    return ((flags & kSkipEvacuationSlotsRecordingMask) != 0) &&
-           ((flags & COMPACTION_WAS_ABORTED) == 0);
+    return ((flags & kSkipEvacuationSlotsRecordingMask) != 0);
   }
 
   bool IsFromPage() const {
