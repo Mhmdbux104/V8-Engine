@@ -134,6 +134,30 @@
       },
       "revId": "7e0ac32a147d03e9ec6a6e5988e7d23ad1441587",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24471bda_013454f3",
+        "filename": "test/fuzzer/wasm/fuzzer-common.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 754,
+      "author": {
+        "id": 4208972
+      },
+      "writtenOn": "2025-08-26T14:59:59Z",
+      "side": 1,
+      "message": "In the case I described it evaluates to true, because `ref_result.exception` is not a `nullptr`, but `result.exception` could be a `nullptr`. In that case the `result.exception.get()` (the second parameter to `strcmp`) would crash because of calling `.get()` on a `nullptr`.",
+      "parentUuid": "f557c684_6cce01b0",
+      "range": {
+        "startLine": 752,
+        "startChar": 0,
+        "endLine": 754,
+        "endChar": 74
+      },
+      "revId": "7e0ac32a147d03e9ec6a6e5988e7d23ad1441587",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
