@@ -182,6 +182,30 @@
       },
       "revId": "3a69e6f0ecbb3cd218226c8baa82f58cec8828d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a96a9fcd_4e068fcd",
+        "filename": "src/tracing/perfetto-logger.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2025-08-26T14:40:45Z",
+      "side": 1,
+      "message": "Ping @cbruni@chromium.org",
+      "parentUuid": "92c49270_45d5bcab",
+      "range": {
+        "startLine": 298,
+        "startChar": 0,
+        "endLine": 298,
+        "endChar": 36
+      },
+      "revId": "3a69e6f0ecbb3cd218226c8baa82f58cec8828d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
