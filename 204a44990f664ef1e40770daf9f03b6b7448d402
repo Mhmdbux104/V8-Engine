@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "75b1483f_2b30ba07",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-08-26T16:20:19Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "f8efc079_c5749b51",
+      "range": {
+        "startLine": 256,
+        "startChar": 0,
+        "endLine": 262,
+        "endChar": 30
+      },
+      "revId": "204a44990f664ef1e40770daf9f03b6b7448d402",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d7df86cf_6ad3cbdc",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "69c49599_9f8f4b64",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 560,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-08-26T16:20:19Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "d7df86cf_6ad3cbdc",
+      "range": {
+        "startLine": 560,
+        "startChar": 47,
+        "endLine": 560,
+        "endChar": 52
+      },
+      "revId": "204a44990f664ef1e40770daf9f03b6b7448d402",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e12f7811_16b62d22",
@@ -60,6 +108,24 @@
       "writtenOn": "2025-08-26T15:58:08Z",
       "side": 1,
       "message": "Avoid potential underflow.",
+      "revId": "204a44990f664ef1e40770daf9f03b6b7448d402",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b7631e6_77c7551e",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1149,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-08-26T16:20:19Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "e12f7811_16b62d22",
       "revId": "204a44990f664ef1e40770daf9f03b6b7448d402",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

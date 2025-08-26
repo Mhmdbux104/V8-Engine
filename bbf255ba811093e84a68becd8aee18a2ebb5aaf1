@@ -18,6 +18,46 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3acb633_2d7ab6f6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-08-26T16:20:19Z",
+      "side": 1,
+      "message": "I think this is fine, but I have a question (see below). Maybe the pragma isn\u0027t working? Or I am misunderstanding something.",
+      "revId": "bbf255ba811093e84a68becd8aee18a2ebb5aaf1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ffcef964_182b06ea",
+        "filename": "src/heap/factory-base.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 882,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-08-26T16:20:19Z",
+      "side": 1,
+      "message": "I am just wondering why this works? `NewRawStringWithMap`\u0027s length is still `int`. So shouldn\u0027t `START_PROHIBIT_SIGN_CONVERSION` in `intl-objects.cc` create a compile-error because of the sign-conversion when calling `NewRawOneByteString`?",
+      "range": {
+        "startLine": 882,
+        "startChar": 9,
+        "endLine": 882,
+        "endChar": 28
+      },
+      "revId": "bbf255ba811093e84a68becd8aee18a2ebb5aaf1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "464f04cc_5aa7bde6",
@@ -31,6 +71,24 @@
       "writtenOn": "2025-08-26T16:00:50Z",
       "side": 1,
       "message": "This is to avoid the need to static_cast `char` (signed) to `uc32` (unsigned) in `IsTwoLetterLanguage()` in intl-objects.cc.",
+      "revId": "bbf255ba811093e84a68becd8aee18a2ebb5aaf1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "545d6bd6_78ce3742",
+        "filename": "src/strings/char-predicates-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-08-26T16:20:19Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "464f04cc_5aa7bde6",
       "revId": "bbf255ba811093e84a68becd8aee18a2ebb5aaf1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
