@@ -33,6 +33,188 @@
       "message": "PTAL.",
       "revId": "ff66a05832b8c498e5c081b781809e355ebb015a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "208d7bb8_c1707cdf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-08-26T11:42:53Z",
+      "side": 1,
+      "message": "Generally LGTM, but left some comments which should be addressed before landing.",
+      "revId": "ff66a05832b8c498e5c081b781809e355ebb015a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1611a7df_5c389d79",
+        "filename": "test/fuzzer/wasm/fuzzer-common.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-08-26T11:42:53Z",
+      "side": 1,
+      "message": "Just curious: Was there any reason to reorder the fields?",
+      "range": {
+        "startLine": 401,
+        "startChar": 0,
+        "endLine": 406,
+        "endChar": 2
+      },
+      "revId": "ff66a05832b8c498e5c081b781809e355ebb015a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbaca71e_4c9d2ac1",
+        "filename": "test/fuzzer/wasm/fuzzer-common.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 517,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-08-26T11:42:53Z",
+      "side": 1,
+      "message": "Please make this a proper sentence (see https://google.github.io/styleguide/cppguide.html#Punctuation_Spelling_and_Grammar).",
+      "revId": "ff66a05832b8c498e5c081b781809e355ebb015a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b323562_0d1e234d",
+        "filename": "test/fuzzer/wasm/fuzzer-common.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 530,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-08-26T11:42:53Z",
+      "side": 1,
+      "message": "nit: missing punctuation.",
+      "revId": "ff66a05832b8c498e5c081b781809e355ebb015a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59788434_4a67ca89",
+        "filename": "test/fuzzer/wasm/fuzzer-common.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 549,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-08-26T11:42:53Z",
+      "side": 1,
+      "message": "Why the double curly braces?\nThis seems unusual (and is done differently above), so if there is no special reason let\u0027s drop one pair of braces.",
+      "revId": "ff66a05832b8c498e5c081b781809e355ebb015a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a058a8b9_72e3fbf6",
+        "filename": "test/fuzzer/wasm/fuzzer-common.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 727,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-08-26T11:42:53Z",
+      "side": 1,
+      "message": "This should have a comment because the connection to OOM is lost after the refactoring.",
+      "revId": "ff66a05832b8c498e5c081b781809e355ebb015a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1fd4b50_311e77ad",
+        "filename": "test/fuzzer/wasm/fuzzer-common.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 737,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-08-26T11:42:53Z",
+      "side": 1,
+      "message": "I wonder if there is a reason to not compare the actual exception message.\nCan you leave a TODO to change this?",
+      "revId": "ff66a05832b8c498e5c081b781809e355ebb015a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7466ee0_82f9eca3",
+        "filename": "test/fuzzer/wasm/fuzzer-common.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 760,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-08-26T11:42:53Z",
+      "side": 1,
+      "message": "We shouldn\u0027t use `std::cout` or `std::cerr`. We have our own `OS::PrintError` function for this which also works on Android.",
+      "revId": "ff66a05832b8c498e5c081b781809e355ebb015a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd2c6d1a_b6677f95",
+        "filename": "test/fuzzer/wasm/fuzzer-common.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 767,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-08-26T11:42:53Z",
+      "side": 1,
+      "message": "nit: missing punctuation.",
+      "revId": "ff66a05832b8c498e5c081b781809e355ebb015a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d83ba6a_f94ff0f8",
+        "filename": "test/fuzzer/wasm/fuzzer-common.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 780,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-08-26T11:42:53Z",
+      "side": 1,
+      "message": "Isn\u0027t `wire_bytes` already a `base::Vector`?",
+      "range": {
+        "startLine": 780,
+        "startChar": 35,
+        "endLine": 780,
+        "endChar": 61
+      },
+      "revId": "ff66a05832b8c498e5c081b781809e355ebb015a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
