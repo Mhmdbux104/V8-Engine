@@ -110,6 +110,30 @@
       },
       "revId": "7e0ac32a147d03e9ec6a6e5988e7d23ad1441587",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f557c684_6cce01b0",
+        "filename": "test/fuzzer/wasm/fuzzer-common.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 754,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-08-26T14:45:09Z",
+      "side": 1,
+      "message": "No, the second term is only evaluated if the first term evaluates to `true`.",
+      "parentUuid": "8cd8b7c5_97e43fa6",
+      "range": {
+        "startLine": 752,
+        "startChar": 0,
+        "endLine": 754,
+        "endChar": 74
+      },
+      "revId": "7e0ac32a147d03e9ec6a6e5988e7d23ad1441587",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
