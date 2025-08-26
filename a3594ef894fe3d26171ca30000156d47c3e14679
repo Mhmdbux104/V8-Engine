@@ -16,6 +16,52 @@
       "message": "PTAL!",
       "revId": "a3594ef894fe3d26171ca30000156d47c3e14679",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6349bda6_d55038c5",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-08-26T12:17:24Z",
+      "side": 1,
+      "message": "future: I\u0027m starting to wonder whether we shouldn\u0027t have a third float64 representation for \"sloppyfloat64\", which is a float64 that might have holey nans or might have other nans bit patterns from typed arrays, but we don\u0027t care because we\u0027re reading all of them as nans. Requiring holeyfloat64 kind of implies that we care about the holey bit pattern.",
+      "range": {
+        "startLine": 280,
+        "startChar": 11,
+        "endLine": 280,
+        "endChar": 23
+      },
+      "revId": "a3594ef894fe3d26171ca30000156d47c3e14679",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d0c6618_eb9ad872",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 607,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-08-26T12:17:24Z",
+      "side": 1,
+      "message": "does this mean these shouldn\u0027t actually trigger the truncation pass? And `TruncateCheckedNumberOrOddballToInt32` etc should?",
+      "range": {
+        "startLine": 606,
+        "startChar": 0,
+        "endLine": 607,
+        "endChar": 44
+      },
+      "revId": "a3594ef894fe3d26171ca30000156d47c3e14679",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
