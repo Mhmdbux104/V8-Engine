@@ -33,6 +33,23 @@
       "message": "LGTM, nice!",
       "revId": "1e8a8e2ab22145b4bd6671caf8298984d082b6ee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2d5c0d8_31232883",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-08-26T08:57:23Z",
+      "side": 1,
+      "message": "Turns out there was one more issue, fixed in https://crrev.com/c/6880993.\nI\u0027ll rebase this CL on top of that fix.",
+      "revId": "1e8a8e2ab22145b4bd6671caf8298984d082b6ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
