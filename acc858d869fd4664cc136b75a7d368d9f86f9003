@@ -122,6 +122,24 @@
       "parentUuid": "ddf052bb_450287da",
       "revId": "acc858d869fd4664cc136b75a7d368d9f86f9003",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3879c25b_57e03ae7",
+        "filename": "test/message/js-wasm-wrapper-inlining-turbolev.js",
+        "patchSetId": 26
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-08-26T15:33:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "35d3e2f3_4899b6da",
+      "revId": "acc858d869fd4664cc136b75a7d368d9f86f9003",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

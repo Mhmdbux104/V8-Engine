@@ -118,6 +118,30 @@
       },
       "revId": "a249a5359510ad63c624c6f0f3445fefa1230c71",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72a778fb_609bf8b2",
+        "filename": "test/message/js-wasm-wrapper-inlining-turbolev.out",
+        "patchSetId": 25
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-08-26T15:33:27Z",
+      "side": 1,
+      "message": "One strange thing is this: in Debug builds, in test `testJsWasmWrapperInliningWithDifferentModules` adding a `print(arguments.callee.name);` causes the deopt behavior to change.\nWithout the print, we have the interpreter (running that test function), which executes a `StaCurrentContextSlotHandler` -\u003e `StoreContextElement` -\u003e `StoreScriptContextElementImpl` -\u003e `NotifyContextCellStateWillChange` -\u003e Deoptimizer::TraceMarkForDeoptimization`. In the interpreter bytecode there is:\n```\nCreateFunctionContextWithCells\n...\nStaCurrentContextSlot\n```\n\nWith the print, `NotifyContextCellStateWillChange` is not called. In the bytecode, there is:\n```\nCreateFunctionContext\n...\nStaCurrentContextSlotNoCell\n```\n\nThis explains the different behavior, but it\u0027s not clear why.\n\nInstead, I don\u0027t see any difference between debug and release builds, both with and w/o print instructions; in fact, the difference in the bytecode are the same.",
+      "parentUuid": "2e945f8a_7f50e707",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 173
+      },
+      "revId": "a249a5359510ad63c624c6f0f3445fefa1230c71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
