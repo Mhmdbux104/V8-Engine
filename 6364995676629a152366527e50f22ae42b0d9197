@@ -52,6 +52,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "58782e2c_7682cc8b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 21
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-08-26T16:28:18Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "6364995676629a152366527e50f22ae42b0d9197",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "795298e8_0d10e523",
@@ -83,6 +100,41 @@
       "side": 1,
       "message": "As an alternative we could unconditionally add the last_young_allocation_ field. Wdyt?",
       "parentUuid": "795298e8_0d10e523",
+      "revId": "6364995676629a152366527e50f22ae42b0d9197",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "200ad806_4d2e7373",
+        "filename": "src/codegen/external-reference.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 855,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-08-26T16:28:18Z",
+      "side": 1,
+      "message": "I think it\u0027s okay to condunconditionally add the field.",
+      "parentUuid": "881e54ff_73ce8892",
+      "revId": "6364995676629a152366527e50f22ae42b0d9197",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "becd31e8_0a0616e0",
+        "filename": "src/heap/heap-allocator.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-08-26T16:28:18Z",
+      "side": 1,
+      "message": "Maybe slightly more readable if you turn the condition around?\n```\nif (!last_young_allocation_) {\n  return false;\n}\n\n// rest\n```",
       "revId": "6364995676629a152366527e50f22ae42b0d9197",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
