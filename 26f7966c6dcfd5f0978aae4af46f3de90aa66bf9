@@ -50,6 +50,24 @@
       "message": "Should we make this cleanup conditional as well? E.g. using `current_isolate_scope_has_value()`. Not sure this can cause any trouble though.",
       "revId": "26f7966c6dcfd5f0978aae4af46f3de90aa66bf9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e83cf65_527730ea",
+        "filename": "src/heap/cppgc-js/unified-heap-marking-visitor.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-08-26T10:45:31Z",
+      "side": 1,
+      "message": "It\u0027s not an officially supported configuration and we don\u0027t have real testing for this here. I\u0027d rather not touch it.",
+      "parentUuid": "a4b5ffca_c89338d9",
+      "revId": "26f7966c6dcfd5f0978aae4af46f3de90aa66bf9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
