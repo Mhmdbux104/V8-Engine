@@ -142,6 +142,30 @@
       },
       "revId": "a249a5359510ad63c624c6f0f3445fefa1230c71",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bca26fb4_d55cac3e",
+        "filename": "test/message/js-wasm-wrapper-inlining-turbolev.out",
+        "patchSetId": 25
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-08-26T16:26:45Z",
+      "side": 1,
+      "message": "As suggested by Matthias, the difference between debug and release build disappears when we replace\n`print(arguments.callee.name);` \nwith a simple string:\n`print(\"Test inputs of different convertible type\");`.",
+      "parentUuid": "72a778fb_609bf8b2",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 173
+      },
+      "revId": "a249a5359510ad63c624c6f0f3445fefa1230c71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
