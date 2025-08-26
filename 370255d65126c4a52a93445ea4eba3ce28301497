@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85288119_55679f26",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1526357
+      },
+      "writtenOn": "2025-08-26T21:39:49Z",
+      "side": 1,
+      "message": "Better to get this landed before 9PM PT to avoid breaking the autoroll",
+      "revId": "370255d65126c4a52a93445ea4eba3ce28301497",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
