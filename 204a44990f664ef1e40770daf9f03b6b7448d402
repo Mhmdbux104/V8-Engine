@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8efc079_c5749b51",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-08-26T15:58:08Z",
+      "side": 1,
+      "message": "Just moved this piece down closer to the place where it matters: `length - offset`.",
+      "range": {
+        "startLine": 256,
+        "startChar": 0,
+        "endLine": 262,
+        "endChar": 30
+      },
+      "revId": "204a44990f664ef1e40770daf9f03b6b7448d402",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7df86cf_6ad3cbdc",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 560,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-08-26T15:58:08Z",
+      "side": 1,
+      "message": "The `index` argument is expected to be `uint32_t`.",
+      "range": {
+        "startLine": 560,
+        "startChar": 47,
+        "endLine": 560,
+        "endChar": 52
+      },
+      "revId": "204a44990f664ef1e40770daf9f03b6b7448d402",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e12f7811_16b62d22",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1149,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-08-26T15:58:08Z",
+      "side": 1,
+      "message": "Avoid potential underflow.",
+      "revId": "204a44990f664ef1e40770daf9f03b6b7448d402",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
