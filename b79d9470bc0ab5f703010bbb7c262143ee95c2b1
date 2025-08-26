@@ -1,0 +1,174 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47a4a6a1_333de72e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-08-26T06:37:17Z",
+      "side": 1,
+      "message": "There are lots of new conditional code introduced with this one. Is there any way to test that we\u0027ve exercised all paths? Can we extend the assembler tests to check that these rewrites all work?",
+      "revId": "b79d9470bc0ab5f703010bbb7c262143ee95c2b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2dc9a2ae_ce7cfb76",
+        "filename": "src/codegen/riscv/assembler-riscv-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-08-26T06:37:17Z",
+      "side": 1,
+      "message": "```suggestion\n    code_target_index \u003d BranchlongOffset(instr1, instr2);\n```",
+      "revId": "b79d9470bc0ab5f703010bbb7c262143ee95c2b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0eada26a_48e2136e",
+        "filename": "src/codegen/riscv/assembler-riscv-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-08-26T06:37:17Z",
+      "side": 1,
+      "message": "```suggestion\n    builtin_id \u003d BranchlongOffset(instr1, instr2);\n```",
+      "revId": "b79d9470bc0ab5f703010bbb7c262143ee95c2b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5623f053_78a60366",
+        "filename": "src/codegen/riscv/assembler-riscv.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-08-26T06:37:17Z",
+      "side": 1,
+      "message": "```suggestion\n    DCHECK_EQ(0, reinterpret_cast\u003cInstruction*\u003e(pc_)-\u003eRdValue());\n```",
+      "revId": "b79d9470bc0ab5f703010bbb7c262143ee95c2b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e034c2d_5999248d",
+        "filename": "src/codegen/riscv/assembler-riscv.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-08-26T06:37:17Z",
+      "side": 1,
+      "message": "```suggestion\n    DCHECK_EQ(0, reinterpret_cast\u003cInstruction*\u003e(pc_)-\u003eImm20UValue());\n```",
+      "revId": "b79d9470bc0ab5f703010bbb7c262143ee95c2b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "066b3492_32e65b17",
+        "filename": "src/codegen/riscv/assembler-riscv.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 438,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-08-26T06:37:17Z",
+      "side": 1,
+      "message": "```suggestion\n      DCHECK(IsAddi(instr) \u0026\u0026 IsJal(instr_I));\n```",
+      "revId": "b79d9470bc0ab5f703010bbb7c262143ee95c2b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbc1c9a0_55f3bdfb",
+        "filename": "src/codegen/riscv/assembler-riscv.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 637,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-08-26T06:37:17Z",
+      "side": 1,
+      "message": "```suggestion\n      DCHECK(IsAddi(instr) \u0026\u0026 IsJal(instr_I));\n```",
+      "revId": "b79d9470bc0ab5f703010bbb7c262143ee95c2b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51f52fa8_5187a21b",
+        "filename": "src/codegen/riscv/assembler-riscv.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1410,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-08-26T06:37:17Z",
+      "side": 1,
+      "message": "It is a bit weird and inconsistent that we sometimes add `4` and sometimes `1 * kInstrSize`. Would be nice to clean up at some point.",
+      "revId": "b79d9470bc0ab5f703010bbb7c262143ee95c2b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51c082df_edb3da04",
+        "filename": "src/codegen/riscv/assembler-riscv.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1621,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-08-26T06:37:17Z",
+      "side": 1,
+      "message": "`num` is a really poor name for this, but that\u0027s not your fault 😊\n\nIt is also used below.",
+      "revId": "b79d9470bc0ab5f703010bbb7c262143ee95c2b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39c8b497_a1e20333",
+        "filename": "src/codegen/riscv/assembler-riscv.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1631,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-08-26T06:37:17Z",
+      "side": 1,
+      "message": "```suggestion\n        DEBUG_PRINTF(\"\\ttarget_at_put: Replace by JAL pos:(%lx) \\n\", pc);\n```",
+      "revId": "b79d9470bc0ab5f703010bbb7c262143ee95c2b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
