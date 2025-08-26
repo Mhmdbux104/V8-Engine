@@ -476,6 +476,10 @@ class RegExpBytecodes final : public AllStatic {
     DCHECK_LT(byte, kCount);
     return static_cast<RegExpBytecode>(byte);
   }
+
+  template <typename Func>
+  static decltype(auto) DispatchOnBytecode(RegExpBytecode bytecode, Func&& f);
+
   static constexpr const char* Name(RegExpBytecode bytecode);
   static constexpr const char* Name(uint8_t bytecode);
 
