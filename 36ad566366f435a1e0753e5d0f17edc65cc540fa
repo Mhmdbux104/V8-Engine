@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4d54a7f_99af5560",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-08-26T09:52:40Z",
+      "side": 1,
+      "message": "Let\u0027s measure performance of this before landing, to avoid surprises.\nTwo minor comments, and one comment out the interpretation of `priority` which should be unified IMO.",
+      "revId": "36ad566366f435a1e0753e5d0f17edc65cc540fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb2649da_032f979a",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-08-26T09:52:40Z",
+      "side": 1,
+      "message": "nit: New code should use the spaceship operator for defining comparisons, see https://source.chromium.org/chromium/chromium/src/+/main:v8/src/wasm/value-type.h;l\u003d68;drc\u003d4978c3036807ab64bcfe34453ef1de4948c60e26 for an example.",
+      "range": {
+        "startLine": 106,
+        "startChar": 0,
+        "endLine": 111,
+        "endChar": 3
+      },
+      "revId": "36ad566366f435a1e0753e5d0f17edc65cc540fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "056147f1_61906263",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-08-26T09:52:40Z",
+      "side": 1,
+      "message": "Why is this inverted? Can we fix this, and document on `UnitWithPriority` how the `priority` is interpreted?",
+      "range": {
+        "startLine": 292,
+        "startChar": 62,
+        "endLine": 293,
+        "endChar": 28
+      },
+      "revId": "36ad566366f435a1e0753e5d0f17edc65cc540fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2f3cbc4_efd67fef",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 499,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-08-26T09:52:40Z",
+      "side": 1,
+      "message": "Maybe add a little comment that this does not account for over-allocation, in contrast to the `ContentSize` helper we used before (which uses `capacity()` instead of `size()`, but this is not available on priority queues).",
+      "revId": "36ad566366f435a1e0753e5d0f17edc65cc540fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
