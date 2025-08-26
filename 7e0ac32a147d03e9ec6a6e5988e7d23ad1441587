@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f4da753_842d9d40",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-08-26T14:11:33Z",
+      "side": 1,
+      "message": "Thanks, LGTM with two more suggestions.",
+      "revId": "7e0ac32a147d03e9ec6a6e5988e7d23ad1441587",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6300fd02_20027229",
+        "filename": "test/fuzzer/wasm/fuzzer-common.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 587,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-08-26T14:11:33Z",
+      "side": 1,
+      "message": "nit: `ostringstream` is slightly more efficient and prevents you from accidentally using `\u003c\u003c` instead of `\u003e\u003e`.\n(more occurrences below)",
+      "range": {
+        "startLine": 587,
+        "startChar": 11,
+        "endLine": 587,
+        "endChar": 23
+      },
+      "revId": "7e0ac32a147d03e9ec6a6e5988e7d23ad1441587",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "999dc3b6_1ec9871c",
+        "filename": "test/fuzzer/wasm/fuzzer-common.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 754,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-08-26T14:11:33Z",
+      "side": 1,
+      "message": "What about writing this as `if (ref_result.exception ? strcmp(...) !\u003d 0 : result.exception)`? Should be shorter and a bit more clear.",
+      "range": {
+        "startLine": 752,
+        "startChar": 0,
+        "endLine": 754,
+        "endChar": 74
+      },
+      "revId": "7e0ac32a147d03e9ec6a6e5988e7d23ad1441587",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
