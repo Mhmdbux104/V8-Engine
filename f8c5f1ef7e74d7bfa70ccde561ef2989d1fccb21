@@ -34,6 +34,24 @@
       "parentUuid": "0a7724fc_989b26b3",
       "revId": "f8c5f1ef7e74d7bfa70ccde561ef2989d1fccb21",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a47b84b5_d22384d7",
+        "filename": "src/compiler/backend/riscv/code-generator-riscv.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5003,
+      "author": {
+        "id": 1464828
+      },
+      "writtenOn": "2025-08-26T02:19:51Z",
+      "side": 1,
+      "message": "Yes, we can delete it.",
+      "parentUuid": "2e53f01b_d3493f14",
+      "revId": "f8c5f1ef7e74d7bfa70ccde561ef2989d1fccb21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
