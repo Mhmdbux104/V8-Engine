@@ -203,6 +203,10 @@ class MemoryChunkMetadata {
     return IsWritableSharedSpaceField::decode(flags_);
   }
 
+  void set_is_evacuation_candidate(bool value) {
+    flags_ = IsEvacuationCandidateField::update(flags_, value);
+  }
+
  protected:
 #ifdef THREAD_SANITIZER
   // Perform a dummy acquire load to tell TSAN that there is no data race in
@@ -216,10 +220,6 @@ class MemoryChunkMetadata {
   MemoryChunkMetadata(Heap* heap, BaseSpace* space, size_t chunk_size,
                       Address area_start, Address area_end,
                       VirtualMemory reservation, Executability executability);
-
-  void set_is_evacuation_candidate(bool value) {
-    flags_ = IsEvacuationCandidateField::update(flags_, value);
-  }
 
   void set_never_evacuate() {
     flags_ = NeverEvacuateField::update(flags_, true);
