@@ -195,16 +195,18 @@ template <typename Assembler>
 void WasmWrapperTSGraphBuilder<Assembler>::BuildCallWasmFromWrapper(
     Zone* zone, const CanonicalSig* sig, V<Word32> callee,
     V<HeapObject> implicit_first_arg, const base::Vector<OpIndex> args,
-    base::Vector<OpIndex> returns) {
+    base::Vector<OpIndex> returns, OptionalV<FrameState> frame_state) {
+  const bool needs_frame_state = frame_state.valid();
   const TSCallDescriptor* descriptor = TSCallDescriptor::Create(
       compiler::GetWasmCallDescriptor(
-          __ graph_zone(), sig, compiler::WasmCallKind::kWasmIndirectFunction),
+          __ graph_zone(), sig, compiler::WasmCallKind::kWasmIndirectFunction,
+          needs_frame_state),
       compiler::CanThrow::kYes, compiler::LazyDeoptOnThrow::kNo,
       __ graph_zone());
 
   args[0] = implicit_first_arg;
-  OpIndex call = __ Call(callee, OpIndex::Invalid(), base::VectorOf(args),
-                         descriptor, OpEffects().CanCallAnything());
+  OpIndex call = __ Call(callee, frame_state, base::VectorOf(args), descriptor,
+                         OpEffects().CanCallAnything());
 
   if (sig->return_count() == 1) {
     returns[0] = call;
@@ -219,7 +221,8 @@ void WasmWrapperTSGraphBuilder<Assembler>::BuildCallWasmFromWrapper(
 template <typename Assembler>
 auto WasmWrapperTSGraphBuilder<Assembler>::BuildCallAndReturn(
     V<Context> js_context, V<HeapObject> function_data,
-    base::Vector<OpIndex> args, bool do_conversion) -> OpIndex {
+    base::Vector<OpIndex> args, bool do_conversion,
+    OptionalV<FrameState> frame_state) -> OpIndex {
   const int rets_count = static_cast<int>(sig_->return_count());
   base::SmallVector<OpIndex, 1> rets(rets_count);
 
@@ -230,7 +233,7 @@ auto WasmWrapperTSGraphBuilder<Assembler>::BuildCallAndReturn(
   auto [target, implicit_arg] =
       this->BuildFunctionTargetAndImplicitArg(internal);
   BuildCallWasmFromWrapper(__ phase_zone(), sig_, target, implicit_arg, args,
-                           base::VectorOf(rets));
+                           base::VectorOf(rets), frame_state);
 
   V<Object> jsval;
   if (sig_->return_count() == 0) {
@@ -258,30 +261,65 @@ auto WasmWrapperTSGraphBuilder<Assembler>::BuildCallAndReturn(
 }
 
 template <typename Assembler>
-void WasmWrapperTSGraphBuilder<Assembler>::BuildJSToWasmWrapper(
-    bool receiver_is_first_param) {
+auto WasmWrapperTSGraphBuilder<Assembler>::InlineWasmFunctionInsideWrapper(
+    V<Context> js_context, V<WasmFunctionData> function_data,
+    base::Vector<OpIndex> inlined_args, bool do_conversion,
+    OptionalV<FrameState> frame_state) -> V<Object> {
+  if constexpr (requires(const Assembler& assembler) {
+                  assembler.has_wasm_in_js_inlining_reducer;
+                }) {
+    DCHECK(inlined_function_data_.has_value());
+    OptionalV<Any> wasmval = static_cast<Assembler*>(&Asm())->TryInlineWasmCall(
+        inlined_function_data_->native_module,
+        inlined_function_data_->function_index, inlined_args);
+    if (wasmval.has_value()) {
+      DCHECK_LE(sig_->return_count(), 1);
+      if (sig_->return_count() == 0) {
+        return LOAD_ROOT(UndefinedValue);
+      } else {  // sig_->return_count() == 1.
+        return ToJS(wasmval.value(), sig_->GetReturn(), js_context);
+      }
+    }
+  }
+
+  // If the wasm function was not inlined, we need to call it.
+  return BuildCallAndReturn(js_context, function_data, inlined_args,
+                            do_conversion, frame_state);
+}
+
+template <typename Assembler>
+auto WasmWrapperTSGraphBuilder<Assembler>::BuildJSToWasmWrapperImpl(
+    bool receiver_is_first_param, V<JSFunction> js_closure,
+    V<Context> js_context, base::Vector<const OpIndex> arguments,
+    OptionalV<FrameState> frame_state) -> V<Any> {
   const bool do_conversion = true;
-  const compiler::turboshaft::OptionalOpIndex frame_state =
-      compiler::turboshaft::OptionalOpIndex::Nullopt();
   const int wasm_param_count = static_cast<int>(sig_->parameter_count());
+  const int args_count = wasm_param_count + 1;  // +1 for wasm_code.
 
   __ Bind(__ NewBlock());
 
-  // Create the js_closure and js_context parameters.
-  V<JSFunction> js_closure =
-      __ Parameter(compiler::Linkage::kJSCallClosureParamIndex,
-                   RegisterRepresentation::Tagged());
-  V<Context> js_context = __ Parameter(
-      compiler::Linkage::GetJSCallContextParamIndex(wasm_param_count + 1),
-      RegisterRepresentation::Tagged());
-  V<SharedFunctionInfo> shared = __ Load(js_closure, LoadOp::Kind::TaggedBase(),
-                                         MemoryRepresentation::TaggedPointer(),
-                                         JSFunction::kSharedFunctionInfoOffset);
-  V<WasmFunctionData> function_data =
-      V<WasmFunctionData>::Cast(__ LoadTrustedPointerField(
-          shared, LoadOp::Kind::TaggedBase(),
-          kWasmFunctionDataIndirectPointerTag,
-          SharedFunctionInfo::kTrustedFunctionDataOffset));
+  base::SmallVector<OpIndex, 16> params(args_count);
+  const int param_offset = receiver_is_first_param ? 0 : 1;
+  if (js_closure.valid()) {
+    // Prepare Param() nodes. Param() nodes can only be created once, so we
+    // need to use the same nodes along all possible transformation paths.
+    for (int i = 0; i < wasm_param_count; ++i) {
+      params[i] = arguments[i + param_offset];
+    }
+  } else {
+    // Create the js_closure and js_context parameters.
+    js_closure = __ Parameter(compiler::Linkage::kJSCallClosureParamIndex,
+                              RegisterRepresentation::Tagged());
+    js_context = __ Parameter(
+        compiler::Linkage::GetJSCallContextParamIndex(wasm_param_count + 1),
+        RegisterRepresentation::Tagged());
+
+    // Prepare Param() nodes.
+    for (int i = 0; i < wasm_param_count; ++i) {
+      params[i] =
+          __ Parameter(i + param_offset, RegisterRepresentation::Tagged());
+    }
+  }
 
   if (!IsJSCompatibleSignature(sig_)) {
     // Throw a TypeError. Use the js_context of the calling javascript
@@ -290,10 +328,8 @@ void WasmWrapperTSGraphBuilder<Assembler>::BuildJSToWasmWrapper(
     __ WasmCallRuntime(__ phase_zone(), Runtime::kWasmThrowJSTypeError, {},
                        js_context);
     __ Unreachable();
-    return;
+    return OpIndex::Invalid();
   }
-
-  const int args_count = wasm_param_count + 1;  // +1 for wasm_code.
 
   // Check whether the signature of the function allows for a fast
   // transformation (if any params exist that need transformation).
@@ -301,14 +337,18 @@ void WasmWrapperTSGraphBuilder<Assembler>::BuildJSToWasmWrapper(
   bool include_fast_path =
       do_conversion && wasm_param_count > 0 && QualifiesForFastTransform();
 
-  // Prepare Param() nodes. Param() nodes can only be created once,
-  // so we need to use the same nodes along all possible transformation paths.
-  base::SmallVector<OpIndex, 16> params(args_count);
-  const int param_offset = receiver_is_first_param ? 0 : 1;
-  for (int i = 0; i < wasm_param_count; ++i) {
-    params[i] =
-        __ Parameter(i + param_offset, RegisterRepresentation::Tagged());
-  }
+  V<SharedFunctionInfo> shared = __ Load(js_closure, LoadOp::Kind::TaggedBase(),
+                                         MemoryRepresentation::TaggedPointer(),
+                                         JSFunction::kSharedFunctionInfoOffset);
+  V<WasmFunctionData> function_data =
+      V<WasmFunctionData>::Cast(__ LoadTrustedPointerField(
+          shared, LoadOp::Kind::TaggedBase(),
+          kWasmFunctionDataIndirectPointerTag,
+          SharedFunctionInfo::kTrustedFunctionDataOffset));
+  V<WasmTrustedInstanceData> instance_data =
+      V<WasmTrustedInstanceData>::Cast(__ LoadProtectedPointerField(
+          function_data, LoadOp::Kind::TaggedBase(),
+          WasmExportedFunctionData::kProtectedInstanceDataOffset));
 
   Label<Object> done(&Asm());
   V<Object> jsval;
@@ -324,18 +364,24 @@ void WasmWrapperTSGraphBuilder<Assembler>::BuildJSToWasmWrapper(
     // Convert JS parameters to wasm numbers using the fast transformation
     // and build the call.
     base::SmallVector<OpIndex, 16> args(args_count);
+    args[0] = instance_data;
     for (int i = 0; i < wasm_param_count; ++i) {
       OpIndex wasm_param = FromJSFast(params[i], sig_->GetParam(i));
       args[i + 1] = wasm_param;
     }
-    jsval = BuildCallAndReturn(js_context, function_data, base::VectorOf(args),
-                               do_conversion);
+
+    // Inline the wasm function, if possible.
+    jsval = InlineWasmFunctionInsideWrapper(
+        js_context, function_data, VectorOf(args), do_conversion, frame_state);
+
     GOTO(done, jsval);
     __ Bind(slow_path);
   }
+
   // Convert JS parameters to wasm numbers using the default transformation
   // and build the call.
   base::SmallVector<OpIndex, 16> args(args_count);
+  args[0] = instance_data;
   for (int i = 0; i < wasm_param_count; ++i) {
     if (do_conversion) {
       args[i + 1] =
@@ -354,16 +400,28 @@ void WasmWrapperTSGraphBuilder<Assembler>::BuildJSToWasmWrapper(
     }
   }
 
-  jsval = BuildCallAndReturn(js_context, function_data, base::VectorOf(args),
-                             do_conversion);
+  // Inline the wasm function, if possible.
+  jsval = InlineWasmFunctionInsideWrapper(
+      js_context, function_data, VectorOf(args), do_conversion, frame_state);
+
   // If both the default and a fast transformation paths are present,
   // get the return value based on the path used.
   if (include_fast_path) {
     GOTO(done, jsval);
     BIND(done, result);
-    __ Return(result);
+    return result;
   } else {
-    __ Return(jsval);
+    return jsval;
+  }
+}
+
+template <typename Assembler>
+void WasmWrapperTSGraphBuilder<Assembler>::BuildJSToWasmWrapper(
+    bool receiver_is_first_param) {
+  V<Any> result = BuildJSToWasmWrapperImpl(
+      receiver_is_first_param, OpIndex::Invalid(), OpIndex::Invalid(), {}, {});
+  if (result != OpIndex::Invalid()) {  // Invalid signature.
+    __ Return(result);
   }
 }
 
