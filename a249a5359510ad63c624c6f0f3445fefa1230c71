@@ -166,6 +166,30 @@
       },
       "revId": "a249a5359510ad63c624c6f0f3445fefa1230c71",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19f9fd47_b1591c21",
+        "filename": "test/message/js-wasm-wrapper-inlining-turbolev.out",
+        "patchSetId": 25
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-08-26T16:51:11Z",
+      "side": 1,
+      "message": "Oh, well, sorry for that, that\u0027s on me. 😊",
+      "parentUuid": "bca26fb4_d55cac3e",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 173
+      },
+      "revId": "a249a5359510ad63c624c6f0f3445fefa1230c71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

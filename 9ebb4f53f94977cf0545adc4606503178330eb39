@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c102bd0d_2499840d",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 2156,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-08-26T16:51:11Z",
+      "side": 1,
+      "message": "Why do we need this neg implication but OTOH we don\u0027t have something like this for turbofan or maglev?",
+      "revId": "9ebb4f53f94977cf0545adc4606503178330eb39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
