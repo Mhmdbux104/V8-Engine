@@ -10,6 +10,9 @@
 
 namespace v8::internal {
 
+class Smi;
+class Hole;
+
 // Union<Ts...> represents a union of multiple V8 types.
 //
 // Unions are required to be non-nested (i.e. no unions of unions), and to
@@ -106,6 +109,34 @@ struct FlattenUnionHelper<Union<OutputTs...>, Smi, Ts...> {
       base::has_type_v<Smi, OutputTs...>,
       typename FlattenUnionHelper<Union<OutputTs...>, Ts...>::type,
       typename FlattenUnionHelper<Union<Smi, OutputTs...>, Ts...>::type>;
+};
+
+// Recursive case: Hole input, normalize to always be the first element.
+//
+// This is a small optimization to try reduce the number of template
+// specializations -- ideally we would fully sort the types but this probably
+// costs more templates than it saves.
+template <typename... OutputTs, typename... Ts>
+struct FlattenUnionHelper<Union<OutputTs...>, Hole, Ts...> {
+  // Don't accumulate duplicate types.
+  using type = std::conditional_t<
+      base::has_type_v<Hole, OutputTs...>,
+      typename FlattenUnionHelper<Union<OutputTs...>, Ts...>::type,
+      typename FlattenUnionHelper<Union<Hole, OutputTs...>, Ts...>::type>;
+};
+
+// Recursive case: Hole input, normalize to always be the first element.
+//
+// This is a small optimization to try reduce the number of template
+// specializations -- ideally we would fully sort the types but this probably
+// costs more templates than it saves.
+template <typename... OutputTs, typename... Ts>
+struct FlattenUnionHelper<Union<OutputTs...>, TheHole, Ts...> {
+  // Don't accumulate duplicate types.
+  using type = std::conditional_t<
+      base::has_type_v<TheHole, OutputTs...>,
+      typename FlattenUnionHelper<Union<OutputTs...>, Ts...>::type,
+      typename FlattenUnionHelper<Union<TheHole, OutputTs...>, Ts...>::type>;
 };
 
 // Recursive case: Union input, flatten and continue.
