@@ -1228,6 +1228,10 @@ class MarkCompactWeakObjectRetainer : public WeakObjectRetainer {
   MarkingState* const marking_state_;
 };
 
+// Visitor that can handle all recording of slots. In additon to regular slots
+// recording for MarkCompact this includes:
+// - Full handling of old to shared pointers.
+// - Handling of aborted pages.
 class RecordMigratedSlotVisitor
     : public HeapVisitor<RecordMigratedSlotVisitor> {
  public:
@@ -1298,7 +1302,7 @@ class RecordMigratedSlotVisitor
     // the old-to-new remembered set.
     DCHECK(!HeapLayout::InYoungGeneration(target));
     DCHECK(!HeapLayout::InWritableSharedSpace(target));
-    heap_->mark_compact_collector()->RecordRelocSlot(host, rinfo, target);
+    RecordRelocSlot(host, rinfo, target);
   }
 
   inline void VisitEmbeddedPointer(Tagged<InstructionStream> host,
@@ -1307,7 +1311,7 @@ class RecordMigratedSlotVisitor
     Tagged<HeapObject> object = rinfo->target_object(cage_base());
     WriteBarrier::GenerationalForRelocInfo(host, rinfo, object);
     WriteBarrier::SharedForRelocInfo(host, rinfo, object);
-    heap_->mark_compact_collector()->RecordRelocSlot(host, rinfo, object);
+    RecordRelocSlot(host, rinfo, object);
   }
 
   // Entries that are skipped for recording.
@@ -1337,6 +1341,28 @@ class RecordMigratedSlotVisitor
   }
 
  protected:
+  inline void RecordRelocSlot(Tagged<InstructionStream> host, RelocInfo* rinfo,
+                              Tagged<HeapObject> target) {
+    MemoryChunk* source_chunk = MemoryChunk::FromHeapObject(host);
+    MemoryChunk* target_chunk = MemoryChunk::FromHeapObject(target);
+    if (!(target_chunk->IsEvacuationCandidate() &&
+          !(source_chunk->ShouldSkipEvacuationSlotRecording() &&
+            source_chunk->CompactionWasAborted()))) {
+      return;
+    }
+    MarkCompactCollector::RecordRelocSlotInfo info =
+        MarkCompactCollector::ProcessRelocInfo(host, rinfo, target);
+
+    // Access to TypeSlots need to be protected, since LocalHeaps might
+    // publish code in the background thread.
+    std::optional<base::MutexGuard> opt_guard;
+    if (v8_flags.concurrent_sparkplug) {
+      opt_guard.emplace(info.page_metadata->mutex());
+    }
+    RememberedSet<OLD_TO_OLD>::InsertTyped(info.page_metadata, info.slot_type,
+                                           info.offset);
+  }
+
   inline void RecordMigratedSlot(Tagged<HeapObject> host,
                                  Tagged<MaybeObject> value, Address slot) {
     if (!value.IsStrongOrWeak()) {
@@ -5043,7 +5069,7 @@ void MarkCompactCollector::EvacuatePagesInParallel() {
 
   const size_t aborted_pages = PostProcessAbortedEvacuationCandidates();
 
-  if (v8_flags.trace_evacuation) {
+  if (V8_UNLIKELY(v8_flags.trace_evacuation)) {
     TraceEvacuation(heap_->isolate(), pages_count, wanted_num_tasks, live_bytes,
                     aborted_pages);
   }
@@ -5888,6 +5914,8 @@ void MarkCompactCollector::ReportAbortedEvacuationCandidateDueToFlags(
     return;
   }
   page->SetFlagMaybeExecutable(MemoryChunk::COMPACTION_WAS_ABORTED);
+  // page->ClearFlagMaybeExecutable(MemoryChunk::EVACUATION_CANDIDATE);
+  // page->set_is_evacuation_candidate(false);
   aborted_evacuation_candidates_due_to_flags_.push_back(page);
 }
 
@@ -5957,6 +5985,8 @@ size_t MarkCompactCollector::PostProcessAbortedEvacuationCandidates() {
       // OLD_TO_OLD still requires the EVACUATION_CANDIDATE flag. After clearing
       // the evacuation candidate flag the page is again in a regular state.
       p->ClearEvacuationCandidate();
+      // p->ClearFlagMaybeExecutable(MemoryChunk::EVACUATION_CANDIDATE);
+      // p->set_is_evacuation_candidate(false);
       aborted_pages_verified++;
     } else {
       DCHECK(chunk->IsEvacuationCandidate());
