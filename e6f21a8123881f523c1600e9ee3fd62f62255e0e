@@ -16,6 +16,29 @@
       "message": "PTAL!",
       "revId": "e6f21a8123881f523c1600e9ee3fd62f62255e0e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8213ab6b_d80ed3ef",
+        "filename": "src/maglev/maglev-reducer-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 529,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-08-27T08:56:10Z",
+      "side": 1,
+      "message": "add a TODO to avoid tagging constants at runtime",
+      "range": {
+        "startLine": 529,
+        "startChar": 53,
+        "endLine": 529,
+        "endChar": 69
+      },
+      "revId": "e6f21a8123881f523c1600e9ee3fd62f62255e0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
