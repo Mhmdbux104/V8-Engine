@@ -50,6 +50,7 @@ class RegExpCodeGenerator final {
   void Visit();
   void EnsureLabel(uint32_t offset);
   Label* GetLabel(uint32_t offset) const;
+  MacroAssembler* NativeMasm();
 
   Isolate* isolate_;
   Zone zone_;
