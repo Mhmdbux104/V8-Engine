@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ec8f61b_9eac8842",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-08-27T15:32:25Z",
+      "side": 1,
+      "message": "PTAL. I also uploaded https://crrev.com/c/6890672 to verify that the CQ catches this.",
+      "revId": "798d654a9d1fa8ea9207e2e75319a03b2f668a97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
