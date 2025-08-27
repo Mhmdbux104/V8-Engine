@@ -62,9 +62,9 @@ void MarkingBarrier::MarkValue(Tagged<HeapObject> host,
     }
   }
 
-  DCHECK_IMPLIES(HeapLayout::InWritableSharedSpace(host),
+  DCHECK_IMPLIES(TrustedHeapLayout::InWritableSharedSpace(host),
                  is_shared_space_isolate_);
-  DCHECK_IMPLIES(HeapLayout::InWritableSharedSpace(value),
+  DCHECK_IMPLIES(TrustedHeapLayout::InWritableSharedSpace(value),
                  is_shared_space_isolate_);
 
   DCHECK(is_activated_);

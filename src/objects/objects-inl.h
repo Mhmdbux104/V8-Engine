@@ -1794,11 +1794,11 @@ AllocationAlignment HeapObject::RequiredAlignment(InSharedSpace in_shared_space,
     int instance_type = map->instance_type();
     if (instance_type == WASM_STRUCT_TYPE) {
       // The map of a shared wasm struct needs to be in the shared space.
-      DCHECK(HeapLayout::InWritableSharedSpace(map));
+      DCHECK(TrustedHeapLayout::InWritableSharedSpace(map));
       return kDoubleAligned;
     } else if (instance_type == WASM_ARRAY_TYPE) {
       // The map of a shared wasm array needs to be in the shared space.
-      DCHECK(HeapLayout::InWritableSharedSpace(map));
+      DCHECK(TrustedHeapLayout::InWritableSharedSpace(map));
       return kDoubleUnaligned;
     }
   }

@@ -64,6 +64,10 @@ class HeapLayout final : public AllStatic {
 // sandbox builds.
 class TrustedHeapLayout final : public AllStatic {
  public:
+  // Returns whether `object` is in a writable shared space. The is agnostic to
+  // how the shared space itself is managed.
+  static V8_INLINE bool InWritableSharedSpace(Tagged<HeapObject> object);
+
   // Returns whether `object` is in code space. Note that there's various kinds
   // of different code spaces (regular, external, large object) which are all
   // covered by this check.

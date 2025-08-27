@@ -106,6 +106,11 @@ bool TrustedHeapLayout::IsOwnedByAnyHeap(Tagged<HeapObject> object) {
   return MemoryChunk::FromHeapObject(object)->Metadata()->heap();
 }
 
+// static
+bool TrustedHeapLayout::InWritableSharedSpace(Tagged<HeapObject> object) {
+  return MemoryChunk::FromHeapObject(object)->Metadata()->is_writable_shared();
+}
+
 }  // namespace v8::internal
 
 #endif  // V8_HEAP_HEAP_LAYOUT_INL_H_

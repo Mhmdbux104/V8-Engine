@@ -1790,7 +1790,7 @@ void VerifyElementIsShared(Tagged<Object> element) {
   // string was in shared space.
   if (IsThinString(element)) {
     CHECK(v8_flags.shared_string_table);
-    CHECK(HeapLayout::InWritableSharedSpace(Cast<ThinString>(element)));
+    CHECK(TrustedHeapLayout::InWritableSharedSpace(Cast<ThinString>(element)));
   } else {
     CHECK(IsShared(element));
   }
@@ -1800,7 +1800,7 @@ void VerifyElementIsShared(Tagged<Object> element) {
 
 void JSSharedStruct::JSSharedStructVerify(Isolate* isolate) {
   CHECK(IsJSSharedStruct(*this));
-  CHECK(HeapLayout::InWritableSharedSpace(*this));
+  CHECK(TrustedHeapLayout::InWritableSharedSpace(*this));
   JSObjectVerify(isolate);
   CHECK(HasFastProperties());
   // Shared structs can only point to primitives or other shared HeapObjects,
@@ -1833,7 +1833,7 @@ void JSSharedStruct::JSSharedStructVerify(Isolate* isolate) {
 
 void JSAtomicsMutex::JSAtomicsMutexVerify(Isolate* isolate) {
   CHECK(IsJSAtomicsMutex(*this));
-  CHECK(HeapLayout::InWritableSharedSpace(*this));
+  CHECK(TrustedHeapLayout::InWritableSharedSpace(*this));
   JSObjectVerify(isolate);
 }
 

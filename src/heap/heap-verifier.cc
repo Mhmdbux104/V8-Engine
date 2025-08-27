@@ -658,11 +658,11 @@ class OldToSharedSlotVerifyingVisitor : public SlotVerifyingVisitor {
                               Tagged<MaybeObject> target) override {
     Tagged<HeapObject> target_heap_object;
     return target.GetHeapObject(&target_heap_object) &&
-           HeapLayout::InWritableSharedSpace(target_heap_object) &&
+           TrustedHeapLayout::InWritableSharedSpace(target_heap_object) &&
            !(v8_flags.black_allocated_pages &&
              HeapLayout::InBlackAllocatedPage(target_heap_object)) &&
            !HeapLayout::InYoungGeneration(host) &&
-           !HeapLayout::InWritableSharedSpace(host);
+           !TrustedHeapLayout::InWritableSharedSpace(host);
   }
 };
 
@@ -781,7 +781,7 @@ void HeapVerification::VerifyRememberedSetFor(Tagged<HeapObject> object) {
     CHECK_NULL(chunk->slot_set<TRUSTED_TO_SHARED_TRUSTED>());
   }
 
-  if (HeapLayout::InWritableSharedSpace(object)) {
+  if (TrustedHeapLayout::InWritableSharedSpace(object)) {
     CHECK_NULL(chunk->slot_set<OLD_TO_SHARED>());
     CHECK_NULL(chunk->typed_slot_set<OLD_TO_SHARED>());
 
@@ -829,7 +829,7 @@ void HeapVerifier::VerifyReadOnlyHeap(Heap* heap) {
 // static
 void HeapVerifier::VerifyObjectLayoutChangeIsAllowed(
     Heap* heap, Tagged<HeapObject> object) {
-  if (HeapLayout::InWritableSharedSpace(object)) {
+  if (TrustedHeapLayout::InWritableSharedSpace(object)) {
     // Out of objects in the shared heap, only strings can change layout.
     CHECK(IsString(object));
     // Shared strings only change layout under GC, never concurrently.

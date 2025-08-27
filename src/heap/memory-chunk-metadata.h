@@ -199,9 +199,7 @@ class MemoryChunkMetadata {
   bool is_trusted() const { return IsTrustedField::decode(flags_); }
 #endif
 
-  bool is_writable_shared() const {
-    return IsWritableSharedSpaceField::decode(flags_);
-  }
+  inline bool is_writable_shared() const;
 
  protected:
 #ifdef THREAD_SANITIZER

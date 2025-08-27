@@ -27,7 +27,8 @@ void EvacuationVerifier::VerifyHeapObjectImpl(Tagged<HeapObject> heap_object) {
 }
 
 bool EvacuationVerifier::ShouldVerifyObject(Tagged<HeapObject> heap_object) {
-  const bool in_shared_heap = HeapLayout::InWritableSharedSpace(heap_object);
+  const bool in_shared_heap =
+      TrustedHeapLayout::InWritableSharedSpace(heap_object);
   return heap_->isolate()->is_shared_space_isolate() ? in_shared_heap
                                                      : !in_shared_heap;
 }

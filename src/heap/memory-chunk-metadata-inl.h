@@ -10,8 +10,7 @@
 
 #include "src/heap/memory-chunk-inl.h"
 
-namespace v8 {
-namespace internal {
+namespace v8::internal {
 
 // static
 MemoryChunkMetadata* MemoryChunkMetadata::FromAddress(Address a) {
@@ -70,7 +69,12 @@ AllocationSpace MemoryChunkMetadata::owner_identity() const {
   return owner()->identity();
 }
 
-}  // namespace internal
-}  // namespace v8
+bool MemoryChunkMetadata::is_writable_shared() const {
+  const bool value = IsWritableSharedSpaceField::decode(flags_);
+  DCHECK_EQ(value, Chunk()->InWritableSharedSpace());
+  return value;
+}
+
+}  // namespace v8::internal
 
 #endif  // V8_HEAP_MEMORY_CHUNK_METADATA_INL_H_

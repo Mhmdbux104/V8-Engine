@@ -658,7 +658,7 @@ size_t MarkingVisitorBase<ConcreteVisitor>::VisitEphemeronHashTable(
     // Objects in the shared heap are prohibited from being used as keys in
     // WeakMaps and WeakSets and therefore cannot be ephemeron keys. See also
     // MarkCompactCollector::ProcessEphemeron.
-    DCHECK(!HeapLayout::InWritableSharedSpace(key));
+    DCHECK(!TrustedHeapLayout::InWritableSharedSpace(key));
     if (MarkingHelper::IsMarkedOrAlwaysLive(
             heap_, concrete_visitor()->marking_state(), key)) {
       VisitPointer(table, value_slot);
@@ -909,7 +909,7 @@ void FullMarkingVisitorBase<ConcreteVisitor>::MarkPointerTableEntry(
     table->Mark(space, handle);
   } else {
     bool use_shared_table = IsSharedTrustedPointerType(tag);
-    DCHECK_EQ(use_shared_table, HeapLayout::InWritableSharedSpace(host));
+    DCHECK_EQ(use_shared_table, TrustedHeapLayout::InWritableSharedSpace(host));
     TrustedPointerTable* table = use_shared_table
                                      ? this->shared_trusted_pointer_table_
                                      : this->trusted_pointer_table_;

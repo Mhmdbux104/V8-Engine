@@ -194,7 +194,8 @@ class FullMarkingVerifier : public MarkingVerifierBase {
   }
 
   V8_INLINE bool ShouldVerifyObject(Tagged<HeapObject> heap_object) {
-    const bool in_shared_heap = HeapLayout::InWritableSharedSpace(heap_object);
+    const bool in_shared_heap =
+        TrustedHeapLayout::InWritableSharedSpace(heap_object);
     return heap_->isolate()->is_shared_space_isolate() ? true : !in_shared_heap;
   }
 
@@ -1067,7 +1068,7 @@ class MarkCompactCollector::SharedHeapObjectVisitor final
     Tagged<HeapObject> heap_object;
     if (!object.GetHeapObject(&heap_object)) return;
     if (!HeapLayout::InWritableSharedSpace(heap_object)) return;
-    DCHECK(HeapLayout::InWritableSharedSpace(heap_object));
+    DCHECK(TrustedHeapLayout::InWritableSharedSpace(heap_object));
     MemoryChunk* host_chunk = MemoryChunk::FromHeapObject(host);
     MutablePageMetadata* host_page_metadata =
         MutablePageMetadata::cast(host_chunk->Metadata());
@@ -1297,7 +1298,7 @@ class RecordMigratedSlotVisitor
     // The target is always in old space, we don't have to record the slot in
     // the old-to-new remembered set.
     DCHECK(!HeapLayout::InYoungGeneration(target));
-    DCHECK(!HeapLayout::InWritableSharedSpace(target));
+    DCHECK(!TrustedHeapLayout::InWritableSharedSpace(target));
     heap_->mark_compact_collector()->RecordRelocSlot(host, rinfo, target);
   }
 
@@ -2291,7 +2292,7 @@ MarkCompactCollector::ApplyEphemeronSemantics(Tagged<HeapObject> key,
   // Objects in the shared heap are prohibited from being used as keys in
   // WeakMaps and WeakSets and therefore cannot be ephemeron keys, because that
   // would enable thread local -> shared heap edges.
-  DCHECK(!HeapLayout::InWritableSharedSpace(key));
+  DCHECK(!TrustedHeapLayout::InWritableSharedSpace(key));
   // Usually values that should not be marked are not added to the ephemeron
   // worklist. However, minor collection during incremental marking may promote
   // strings from the younger generation into the shared heap. This
@@ -3328,7 +3329,7 @@ void MarkCompactCollector::FlushBytecodeFromSFI(
       shared_info->GetBytecodeArray(heap_->isolate());
 
 #ifdef V8_ENABLE_SANDBOX
-  DCHECK(!HeapLayout::InWritableSharedSpace(shared_info));
+  DCHECK(!TrustedHeapLayout::InWritableSharedSpace(shared_info));
   // Zap the old entry in the trusted pointer table.
   TrustedPointerTable& table = heap_->isolate()->trusted_pointer_table();
   IndirectPointerSlot self_indirect_pointer_slot =

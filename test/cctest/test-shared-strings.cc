@@ -1161,7 +1161,7 @@ UNINITIALIZED_TEST(PagePromotionRecordingOldToShared) {
 
     DirectHandle<String> shared_string = factory->NewStringFromAsciiChecked(
         raw_one_byte, AllocationType::kSharedOld);
-    CHECK(HeapLayout::InWritableSharedSpace(*shared_string));
+    CHECK(TrustedHeapLayout::InWritableSharedSpace(*shared_string));
 
     young_object->set(0, *shared_string);
 
@@ -2082,7 +2082,7 @@ UNINITIALIZED_TEST(SharedStringInGlobalHandle) {
   HandleScope handle_scope(i_isolate);
   DirectHandle<String> shared_string =
       factory->NewStringFromAsciiChecked("foobar", AllocationType::kSharedOld);
-  CHECK(HeapLayout::InWritableSharedSpace(*shared_string));
+  CHECK(TrustedHeapLayout::InWritableSharedSpace(*shared_string));
   v8::Local<v8::String> lh_shared_string = Utils::ToLocal(shared_string);
   v8::Global<v8::String> gh_shared_string(test.main_isolate(),
                                           lh_shared_string);
@@ -2124,7 +2124,7 @@ class WorkerIsolateThread : public v8::base::Thread {
         HandleScope handle_scope(i_client);
         DirectHandle<String> shared_string = factory->NewStringFromAsciiChecked(
             "foobar", AllocationType::kSharedOld);
-        CHECK(HeapLayout::InWritableSharedSpace(*shared_string));
+        CHECK(TrustedHeapLayout::InWritableSharedSpace(*shared_string));
         v8::Local<v8::String> lh_shared_string = Utils::ToLocal(shared_string);
         gh_shared_string.Reset(test_->main_isolate(), lh_shared_string);
         gh_shared_string.SetWeak();
@@ -2650,7 +2650,7 @@ class ProtectExternalStringTableAddStringClientIsolateThread
         DirectHandle<String> string =
             i_isolate_->factory()->NewStringFromAsciiChecked(
                 text, AllocationType::kOld);
-        CHECK(HeapLayout::InWritableSharedSpace(*string));
+        CHECK(TrustedHeapLayout::InWritableSharedSpace(*string));
         CHECK(!string->IsShared());
         CHECK(
             string->MakeExternal(i_isolate_, new StaticOneByteResource(text)));

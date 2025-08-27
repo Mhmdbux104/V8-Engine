@@ -545,7 +545,7 @@ class PromotedPageRecordMigratedSlotVisitor final
 
  private:
   V8_INLINE void VerifyHost(Tagged<HeapObject> host) {
-    DCHECK(!HeapLayout::InWritableSharedSpace(host));
+    DCHECK(!TrustedHeapLayout::InWritableSharedSpace(host));
     DCHECK(!HeapLayout::InYoungGeneration(host));
     DCHECK(!MutablePageMetadata::FromHeapObject(host)->SweepingDone());
     DCHECK_EQ(MutablePageMetadata::FromHeapObject(host), host_page_);

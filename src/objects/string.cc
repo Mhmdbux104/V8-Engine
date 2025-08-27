@@ -493,7 +493,7 @@ bool String::MakeExternal(Isolate* isolate,
     int new_size = this->SizeFromMap(new_map);
 
     if (has_pointers) {
-      DCHECK(!HeapLayout::InWritableSharedSpace(this));
+      DCHECK(!TrustedHeapLayout::InWritableSharedSpace(this));
       isolate->heap()->NotifyObjectLayoutChange(
           this, no_gc, InvalidateRecordedSlots::kYes,
           InvalidateExternalPointerSlots::kNo, new_size);

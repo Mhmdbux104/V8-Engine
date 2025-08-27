@@ -56,7 +56,7 @@ void MarkingBarrier::Write(Tagged<HeapObject> host, IndirectPointerSlot slot) {
   // space. No other edges indirect pointers are currently possible in shared
   // space.
   DCHECK_IMPLIES(
-      HeapLayout::InWritableSharedSpace(host),
+      TrustedHeapLayout::InWritableSharedSpace(host),
       MemoryChunk::FromHeapObject(value)->Metadata()->owner()->identity() ==
           SHARED_TRUSTED_SPACE);
 
@@ -68,8 +68,8 @@ void MarkingBarrier::Write(Tagged<HeapObject> host, IndirectPointerSlot slot) {
     if (HeapLayout::InWritableSharedSpace(value)) {
       // References to the shared trusted space may only originate from the
       // shared space.
-      CHECK(HeapLayout::InWritableSharedSpace(host));
-      DCHECK(MemoryChunk::FromHeapObject(value)->Metadata()->is_trusted());
+      CHECK(TrustedHeapLayout::InWritableSharedSpace(host));
+      DCHECK(TrustedHeapLayout::InTrustedSpace(value));
       MarkValueShared(value);
     } else {
       MarkValueLocal(value);
@@ -107,7 +107,7 @@ void MarkingBarrier::WriteWithoutHost(Tagged<HeapObject> value) {
 void MarkingBarrier::Write(Tagged<InstructionStream> host,
                            RelocInfo* reloc_info, Tagged<HeapObject> value) {
   DCHECK(IsCurrentMarkingBarrier(host));
-  DCHECK(!HeapLayout::InWritableSharedSpace(host));
+  DCHECK(!TrustedHeapLayout::InWritableSharedSpace(host));
   DCHECK(is_activated_ || shared_heap_worklists_.has_value());
   DCHECK(MemoryChunk::FromHeapObject(host)->IsMarking());
 
@@ -128,7 +128,7 @@ void MarkingBarrier::Write(Tagged<InstructionStream> host,
 void MarkingBarrier::Write(Tagged<JSArrayBuffer> host,
                            ArrayBufferExtension* extension) {
   DCHECK(IsCurrentMarkingBarrier(host));
-  DCHECK(!HeapLayout::InWritableSharedSpace(host));
+  DCHECK(!TrustedHeapLayout::InWritableSharedSpace(host));
   DCHECK(MemoryChunk::FromHeapObject(host)->IsMarking());
 
   if (is_minor()) {
@@ -155,7 +155,7 @@ void MarkingBarrier::Write(Tagged<DescriptorArray> descriptor_array,
   unsigned gc_epoch;
   MarkingWorklists::Local* worklist;
   if (V8_UNLIKELY(uses_shared_heap_) &&
-      HeapLayout::InWritableSharedSpace(descriptor_array) &&
+      TrustedHeapLayout::InWritableSharedSpace(descriptor_array) &&
       !is_shared_space_isolate_) {
     gc_epoch = isolate()
                    ->shared_space_isolate()

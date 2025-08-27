@@ -2079,7 +2079,8 @@ RUNTIME_FUNCTION(Runtime_IsInWritableSharedSpace) {
   }
   if (!IsHeapObject(args[0])) return ReadOnlyRoots(isolate).false_value();
   DirectHandle<HeapObject> obj = args.at<HeapObject>(0);
-  return isolate->heap()->ToBoolean(HeapLayout::InWritableSharedSpace(*obj));
+  return isolate->heap()->ToBoolean(
+      TrustedHeapLayout::InWritableSharedSpace(*obj));
 }
 
 RUNTIME_FUNCTION(Runtime_ShareObject) {

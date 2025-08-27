@@ -210,7 +210,7 @@ int WriteBarrier::MarkingFromCode(Address raw_host, Address raw_slot) {
   // current isolate is enabled. However, we might still reach objects in the
   // shared space but only from the shared space isolate (= the main isolate).
   MarkingBarrier* barrier = CurrentMarkingBarrier(host);
-  DCHECK_IMPLIES(HeapLayout::InWritableSharedSpace(host),
+  DCHECK_IMPLIES(TrustedHeapLayout::InWritableSharedSpace(host),
                  barrier->heap()->isolate()->is_shared_space_isolate());
   barrier->AssertMarkingIsActivated();
 #endif  // DEBUG
@@ -229,7 +229,7 @@ int WriteBarrier::IndirectPointerMarkingFromCode(Address raw_host,
   IndirectPointerSlot slot(raw_slot, tag);
 
 #if DEBUG
-  DCHECK(!HeapLayout::InWritableSharedSpace(host));
+  DCHECK(!TrustedHeapLayout::InWritableSharedSpace(host));
   MarkingBarrier* barrier = CurrentMarkingBarrier(host);
   DCHECK(barrier->heap()->isolate()->isolate_data()->is_marking());
 
@@ -247,7 +247,7 @@ int WriteBarrier::SharedMarkingFromCode(Address raw_host, Address raw_slot) {
   Address raw_value = (*slot).ptr();
   Tagged<MaybeObject> value(raw_value);
 
-  DCHECK(HeapLayout::InWritableSharedSpace(host));
+  DCHECK(TrustedHeapLayout::InWritableSharedSpace(host));
 
 #if DEBUG
   Heap* heap = MutablePageMetadata::FromHeapObject(host)->heap();
@@ -339,7 +339,7 @@ void WriteBarrier::CombinedGenerationalAndSharedEphemeronBarrierSlow(
         table, slot);
   } else {
     DCHECK(MemoryChunk::FromHeapObject(value)->InWritableSharedSpace());
-    DCHECK(!HeapLayout::InWritableSharedSpace(table));
+    DCHECK(!TrustedHeapLayout::InWritableSharedSpace(table));
     SharedHeapBarrierSlow(table, slot);
   }
 }
@@ -352,7 +352,7 @@ void WriteBarrier::CombinedGenerationalAndSharedBarrierSlow(
 
   } else {
     DCHECK(MemoryChunk::FromHeapObject(value)->InWritableSharedSpace());
-    DCHECK(!HeapLayout::InWritableSharedSpace(object));
+    DCHECK(!TrustedHeapLayout::InWritableSharedSpace(object));
     SharedHeapBarrierSlow(object, slot);
   }
 }
@@ -428,7 +428,7 @@ void ForRangeImpl(Heap* heap, MemoryChunk* source_chunk,
         Tagged<HeapObject> value_heap_object;
         if (value.GetHeapObject(&value_heap_object)) {
           CHECK(!HeapLayout::InYoungGeneration(value_heap_object));
-          CHECK(!HeapLayout::InWritableSharedSpace(value_heap_object));
+          CHECK(!TrustedHeapLayout::InWritableSharedSpace(value_heap_object));
         }
 #endif  // DEBUG
         continue;
@@ -444,7 +444,7 @@ void ForRangeImpl(Heap* heap, MemoryChunk* source_chunk,
       if (HeapLayout::InYoungGeneration(value_heap_object)) {
         RememberedSet<OLD_TO_NEW>::Insert<AccessMode::NON_ATOMIC>(
             source_page_metadata, source_chunk->Offset(slot.address()));
-      } else if (HeapLayout::InWritableSharedSpace(value_heap_object)) {
+      } else if (TrustedHeapLayout::InWritableSharedSpace(value_heap_object)) {
         RememberedSet<OLD_TO_SHARED>::Insert<AccessMode::ATOMIC>(
             source_page_metadata, source_chunk->Offset(slot.address()));
       } else if (kModeMask == kDoGenerationalOrShared) {

@@ -2480,7 +2480,7 @@ void Map::SetPrototype(Isolate* isolate, DirectHandle<Map> map,
   } else {
     DCHECK(IsNull(*prototype, isolate) || IsJSProxy(*prototype) ||
            IsWasmObject(*prototype) ||
-           HeapLayout::InWritableSharedSpace(*prototype));
+           TrustedHeapLayout::InWritableSharedSpace(*prototype));
   }
 
   WriteBarrierMode wb_mode =
