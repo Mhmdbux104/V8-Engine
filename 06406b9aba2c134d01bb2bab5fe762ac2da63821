@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02db27c1_d7a73cb6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-08-27T12:55:16Z",
+      "side": 1,
+      "message": "Sorry about sending this twice! I thought my first attempt was very broken, but it turns out I just put the new case next to the tail-call variants instead of the ordinary calls 😊\n\nI abandoned the old CL to avoid accidentally submitting it. Maybe I could have just removed a plus or two? Still getting familiar with Gerrit.",
+      "revId": "06406b9aba2c134d01bb2bab5fe762ac2da63821",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
