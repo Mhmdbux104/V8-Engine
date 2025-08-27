@@ -815,7 +815,8 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       break;
     }
     case kArchTailCallWasm:
-    case kArchTailCallWasmIndirect: {
+    case kArchTailCallWasmIndirect:
+    case kArchResumeWasmContinuation: {
       if (instr->InputAt(0)->IsImmediate()) {
         DCHECK_EQ(arch_opcode, kArchTailCallWasm);
         Constant constant = i.ToConstant(instr->InputAt(0));
@@ -829,6 +830,9 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
               i.InputInt64(instr->WasmSignatureHashInputIndex()),
               CallJumpMode::kTailCall);
         } else {
+          // TODO(thibaudm): Use a WasmCodePointer for
+          // kArchResumeWasmContinuation. Can this be merged with
+          // kArchCallWasmFunctionIndirect?
           __ Jump(kScratchReg);
         }
       }
