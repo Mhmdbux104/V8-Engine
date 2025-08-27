@@ -43,12 +43,13 @@ class RegExpCodeGenerator final {
 
  private:
   template <typename Operands, typename Operands::Operand operand_id>
-  auto GetArgumentValue(const uint8_t* pc);
+  auto GetArgumentValue(const uint8_t* pc) const;
   void PreVisitBytecodes();
   void VisitBytecodes();
   template <RegExpBytecode bc>
   void Visit();
   void EnsureLabel(uint32_t offset);
+  Label* GetLabel(uint32_t offset) const;
 
   Isolate* isolate_;
   Zone zone_;
