@@ -70,6 +70,24 @@
       "parentUuid": "82b5b843_fdc2613d",
       "revId": "9ebb4f53f94977cf0545adc4606503178330eb39",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0acb62ee_ccb5795b",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 2156,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-08-27T14:43:49Z",
+      "side": 1,
+      "message": "This causes a couple of test failures in tests that explicitly set `--jitless` (https://ci.chromium.org/ui/p/v8/builders/try/v8_linux64_dbg/b8705382226904428369/overview) and on v8_linux_rel it causes a lot of failures with tests run with the `jitless` variant, which pass with both flags `--jitless --turbolev` and that do not fail as expected (https://ci.chromium.org/ui/p/v8/builders/try/v8_linux_rel/b8705382226904428017/overview).\n\nThis looks strange: for example mjsunit\\regress\\regress-376770786.js has\n`// Flags: --allow-natives-syntax --turboshaft --turbolev`\nand in the `jitless` variant runs:\n`d8 --test test/mjsunit/mjsunit.js test/mjsunit/regress/regress-376770786.js --random-seed\u003d-2039571735 --nohard-abort --testing-d8-test-runner --jitless --wasm-jitless-if-available-for-testing --allow-natives-syntax --turboshaft --turbolev`\nand does not FAIL as expected.\n\nDoes it happen because `V8_ENABLE_MAGLEV` is not enabled in that bot ( v8_linux_rel, ia86)?\n\nI am reverting this change to see if I can finally make all tests pass.",
+      "parentUuid": "aacea925_17f70424",
+      "revId": "9ebb4f53f94977cf0545adc4606503178330eb39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

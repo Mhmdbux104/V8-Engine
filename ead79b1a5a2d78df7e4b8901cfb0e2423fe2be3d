@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab6367e8_4b5e48e1",
+        "filename": "src/compiler/turboshaft/wasm-in-js-inlining-reducer-inl.h",
+        "patchSetId": 29
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-08-27T14:43:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "30d73c85_6c99da11",
+      "revId": "ead79b1a5a2d78df7e4b8901cfb0e2423fe2be3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c169e484_387b2f2d",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-08-27T12:14:30Z",
       "side": 1,
       "message": "Right now, this flag is always true here, otherwise we wouldn\u0027t have run the reducer in the first place. See https://source.chromium.org/chromium/chromium/src/+/main:v8/src/compiler/turboshaft/pipelines.h;drc\u003d74de4c19ec043f7d1e09a2ec5e6154f08cb5ea29;l\u003d187\nIf we want to be able to run the wrapper inlining in Turbolev/Turboshaft independent of the body inlining for testing (even though we agreed to not ship this configuration for performance regression reasons), you would need to change the condition in `pipelines.h` to `if (v8_flags.turboshaft_wasm_in_js_inlining || v8_flags.turbolev_inline_js_wasm_wrappers) {` and move the `CHECK(v8_flags.turboshaft_wasm_in_js_inlining)` in `REDUCE(Call) (...)` (see comment above)",
+      "revId": "ead79b1a5a2d78df7e4b8901cfb0e2423fe2be3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d87bc5a8_a9c95c4b",
+        "filename": "src/compiler/turboshaft/wasm-in-js-inlining-reducer-inl.h",
+        "patchSetId": 29
+      },
+      "lineNbr": 1280,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-08-27T14:43:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c169e484_387b2f2d",
       "revId": "ead79b1a5a2d78df7e4b8901cfb0e2423fe2be3d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfe1d0b1_c2c4c798",
+        "filename": "src/wasm/wrappers-inl.h",
+        "patchSetId": 29
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-08-27T14:43:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "adbb3337_22edf88b",
+      "revId": "ead79b1a5a2d78df7e4b8901cfb0e2423fe2be3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "486694dd_61c099ed",
@@ -65,6 +119,24 @@
       "writtenOn": "2025-08-27T12:14:30Z",
       "side": 1,
       "message": "Why is this needed now, but was not before? IIUC, `BuildCallWasmFromWrapper` and `BuildCallAndReturn` were doing this before, see https://source.chromium.org/chromium/chromium/src/+/main:v8/src/wasm/wrappers-inl.h;drc\u003d545281df210771e78a03d6fdbcb623404da3ce54;l\u003d205 and https://source.chromium.org/chromium/chromium/src/+/main:v8/src/wasm/wrappers-inl.h;l\u003d232-233;drc\u003d545281df210771e78a03d6fdbcb623404da3ce54;bpv\u003d1;bpt\u003d1\n\nIIUC that means for the case that we don\u0027t inline, we load the `instance_data` twice now, once here and once in `BuildCallAndReturn`. Can we avoid that?",
+      "revId": "ead79b1a5a2d78df7e4b8901cfb0e2423fe2be3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83700209_eb93eb05",
+        "filename": "src/wasm/wrappers-inl.h",
+        "patchSetId": 29
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-08-27T14:43:49Z",
+      "side": 1,
+      "message": "We are here initializing args[] starting from index 1, which leaves args[0] undefined so at least we should set it to OpIndex::Invalid() even if it is later overwritten.\n\nI remember that there was a case where it did not work without passing the instance as first argument, but this week I am not at home and I don\u0027t have access to my notes, unfortunately I don\u0027t remember the details. But I suspect the issue might have been only in some early iteration of this code, before posting it for review.",
+      "parentUuid": "486694dd_61c099ed",
       "revId": "ead79b1a5a2d78df7e4b8901cfb0e2423fe2be3d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
