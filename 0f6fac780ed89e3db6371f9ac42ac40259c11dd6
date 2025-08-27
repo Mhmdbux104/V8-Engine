@@ -16,6 +16,52 @@
       "message": "PTAL!",
       "revId": "0f6fac780ed89e3db6371f9ac42ac40259c11dd6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96579472_a15291df",
+        "filename": "test/mjsunit/turbolev/regress-441327847.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-08-27T09:08:18Z",
+      "side": 1,
+      "message": "That flag will probably change all the time. Please specifiy the exact flags this test requires.",
+      "range": {
+        "startLine": 6,
+        "startChar": 10,
+        "endLine": 6,
+        "endChar": 27
+      },
+      "revId": "0f6fac780ed89e3db6371f9ac42ac40259c11dd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40d5c615_a3f2ffde",
+        "filename": "test/mjsunit/turbolev/regress-441327847.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-08-27T09:08:18Z",
+      "side": 1,
+      "message": "Needs `%PrepareFunctionForOptimization` (Just saw the bots are also already complaining...)",
+      "range": {
+        "startLine": 26,
+        "startChar": 3,
+        "endLine": 26,
+        "endChar": 29
+      },
+      "revId": "0f6fac780ed89e3db6371f9ac42ac40259c11dd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
