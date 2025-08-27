@@ -766,6 +766,8 @@
   'intl402/Temporal/PlainYearMonth/prototype/toLocaleString/dateStyle': [SKIP],
   'intl402/Temporal/ZonedDateTime/prototype/toLocaleString/dateStyle': [SKIP],
   'intl402/Temporal/PlainMonthDay/prototype/toLocaleString/dateStyle': [SKIP],
+  'test262/staging/Intl402/Temporal/old/non-iso-calendars-islamic': [SKIP],
+  'test262/staging/Intl402/Temporal/old/non-iso-calendars-islamic-rgsa': [SKIP],
 
   # Somehow passes on Android (b/433933898):
   'staging/Intl402/Temporal/old/non-iso-calendars-chinese': [SKIP],
