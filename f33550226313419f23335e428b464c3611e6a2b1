@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "19fc56ef_f8752e9e",
+        "filename": "src/api/api-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-08-27T16:49:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c8420eba_d12f449f",
+      "range": {
+        "startLine": 195,
+        "startChar": 59,
+        "endLine": 195,
+        "endChar": 74
+      },
+      "revId": "f33550226313419f23335e428b464c3611e6a2b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ec331263_3de0d665",
@@ -54,6 +78,30 @@
       "writtenOn": "2025-08-27T13:23:29Z",
       "side": 1,
       "message": "since this will be a constant in the compilation, you could drop this input entirely and pass in the native context as part of codegen (see uses of `masm-\u003enative_context()` in `maglev-ir.cc`)",
+      "range": {
+        "startLine": 10636,
+        "startChar": 26,
+        "endLine": 10636,
+        "endChar": 54
+      },
+      "revId": "f33550226313419f23335e428b464c3611e6a2b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "539efa2f_44f58712",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 10636,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-08-27T16:49:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ec331263_3de0d665",
       "range": {
         "startLine": 10636,
         "startChar": 26,
