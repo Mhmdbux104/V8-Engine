@@ -962,6 +962,11 @@ class QueryObjectPredicate {
   virtual bool Filter(v8::Local<v8::Object> object) = 0;
 };
 
+struct HolderDetails {
+  v8::Global<v8::Data> holder;
+  std::optional<std::string> name;
+};
+
 /**
  * Interface for controlling heap profiling. Instance of the
  * profiler can be retrieved using v8::Isolate::GetHeapProfiler.
@@ -971,6 +976,8 @@ class V8_EXPORT HeapProfiler {
   void QueryObjects(v8::Local<v8::Context> context,
                     QueryObjectPredicate* predicate,
                     std::vector<v8::Global<v8::Object>>* objects);
+
+  std::optional<std::vector<HolderDetails>> QueryHolders(Local<Object> object);
 
   enum SamplingFlags {
     kSamplingNoFlags = 0,

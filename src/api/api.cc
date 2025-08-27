@@ -11818,6 +11818,28 @@ void HeapProfiler::QueryObjects(Local<Context> v8_context,
                          objects);
 }
 
+std::optional<std::vector<HolderDetails>> HeapProfiler::QueryHolders(
+    Local<Object> object) {
+  i::Isolate* i_isolate = i::Isolate::Current();
+  v8::Isolate* isolate = reinterpret_cast<v8::Isolate*>(i_isolate);
+  i::HeapProfiler* profiler = reinterpret_cast<i::HeapProfiler*>(this);
+  DCHECK_EQ(i_isolate, profiler->isolate());
+  EnterV8NoScriptNoExceptionScope api_scope(i_isolate);
+  auto i_obj = Utils::OpenDirectHandle(*object);
+  auto i_holders = profiler->QueryHolders(i_obj);
+  if (!i_holders) return std::nullopt;
+
+  std::vector<HolderDetails> holders;
+  for (const auto& holder : *i_holders) {
+    v8::Local<v8::Data> local_holder =
+        Utils::ToLocal(i::direct_handle(holder.holder, i_isolate));
+    v8::Global<v8::Data> global_holder(isolate, local_holder);
+    holders.emplace_back(
+        HolderDetails{std::move(global_holder), std::move(holder.name)});
+  }
+  return holders;
+}
+
 const HeapSnapshot* HeapProfiler::GetHeapSnapshot(int index) {
   return reinterpret_cast<const HeapSnapshot*>(
       reinterpret_cast<i::HeapProfiler*>(this)->GetSnapshot(index));

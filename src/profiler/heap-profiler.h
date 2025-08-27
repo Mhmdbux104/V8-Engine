@@ -52,6 +52,11 @@ class HeapProfilerNativeMoveListener {
   HeapProfiler* profiler_;
 };
 
+struct HolderDetails {
+  Tagged<HeapObject> holder;
+  std::string name;
+};
+
 class HeapProfiler : public HeapObjectAllocationTracker {
   using HeapSnapshotMode = v8::HeapProfiler::HeapSnapshotMode;
 
@@ -147,6 +152,9 @@ class HeapProfiler : public HeapObjectAllocationTracker {
   void QueryObjects(DirectHandle<Context> context,
                     QueryObjectPredicate* predicate,
                     std::vector<v8::Global<v8::Object>>* objects);
+  std::optional<std::vector<i::HolderDetails>> QueryHolders(
+      DirectHandle<HeapObject> object);
+
   void set_native_move_listener(
       std::unique_ptr<HeapProfilerNativeMoveListener> listener) {
     native_move_listener_ = std::move(listener);

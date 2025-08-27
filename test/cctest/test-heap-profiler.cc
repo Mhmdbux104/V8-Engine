@@ -4341,6 +4341,79 @@ TEST(QueryObjects) {
   }
 }
 
+TEST(QueryHolders) {
+  LocalContext env;
+  v8::Isolate* isolate = env.isolate();
+  v8::HandleScope scope(isolate);
+  v8::Local<v8::Context> context = env.local();
+
+  v8::Local<v8::Object> held = v8::Object::New(isolate);
+  context->Global()->Set(context, v8_str("held_object"), held).Check();
+  CompileRun(R"(
+      globalThis.array = [held_object];
+      globalThis.object = { held_object };
+      globalThis.deepObject = { child: { held_object } };
+      globalThis.deepArray = [ [ held_object ]]
+
+      globalThis.closureHolder = (function() {
+        let captured = held_object;  // This creates a context variable
+        return function() { return captured; };
+      })();
+    )");
+
+  v8::HeapProfiler* heap_profiler = isolate->GetHeapProfiler();
+
+  auto holders = heap_profiler->QueryHolders(held).value();
+
+  CHECK_EQ(holders.size(), 6);
+  auto array =
+      context->Global()->Get(context, v8_str("array")).ToLocalChecked();
+  auto object =
+      context->Global()->Get(context, v8_str("object")).ToLocalChecked();
+  auto deep_object = context->Global()
+                         ->Get(context, v8_str("deepObject"))
+                         .ToLocalChecked()
+                         .As<v8::Object>();
+  auto deep_array = context->Global()
+                        ->Get(context, v8_str("deepArray"))
+                        .ToLocalChecked()
+                        .As<v8::Array>();
+
+  i::Tagged<i::JSGlobalObject> global_object;
+  CHECK(i::TryCast<i::JSGlobalObject>(
+      *v8::Utils::OpenDirectHandle(*holders[0].holder.Get(isolate)),
+      &global_object));
+  CHECK_EQ(*v8::Utils::OpenDirectHandle(*context->Global()),
+           global_object->global_proxy());
+  CHECK_EQ("Object", holders[0].name.value());
+
+  CHECK_EQ(array, holders[1].holder.Get(isolate));
+  CHECK_EQ("Array", holders[1].name.value());
+  CHECK_EQ(object, holders[2].holder.Get(isolate));
+  CHECK_EQ("Object", holders[2].name.value());
+  CHECK_EQ(deep_object->Get(context, v8_str("child")).ToLocalChecked(),
+           holders[3].holder.Get(isolate));
+  CHECK_EQ("Object", holders[3].name.value());
+  CHECK_EQ(deep_array->Get(context, 0).ToLocalChecked(),
+           holders[4].holder.Get(isolate));
+  CHECK_EQ("Array", holders[4].name.value());
+
+  v8::Local<v8::Data> context_holder = holders[5].holder.Get(isolate);
+  CHECK(context_holder->IsContext());
+  CHECK_EQ("system / Context", holders[5].name.value());
+
+  auto closure_holder = context->Global()
+                            ->Get(context, v8_str("closureHolder"))
+                            .ToLocalChecked()
+                            .As<v8::Function>();
+  i::Tagged<i::Context> holder_context;
+  CHECK(i::TryCast<i::Context>(*v8::Utils::OpenDirectHandle(*context_holder),
+                               &holder_context));
+  CHECK_EQ(i::Cast<i::JSFunction>(*v8::Utils::OpenDirectHandle(*closure_holder))
+               ->context(),
+           holder_context);
+}
+
 TEST(WeakReference) {
   v8::Isolate* isolate = CcTest::isolate();
   i::Isolate* i_isolate = CcTest::i_isolate();

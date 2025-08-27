@@ -384,4 +384,49 @@ void HeapProfiler::QueryObjects(DirectHandle<Context> context,
   });
 }
 
+std::optional<std::vector<i::HolderDetails>> HeapProfiler::QueryHolders(
+    DirectHandle<HeapObject> object) {
+  HeapSnapshot* snapshot =
+      TakeSnapshot(v8::HeapProfiler::HeapSnapshotOptions{});
+
+  if (!snapshot) return std::nullopt;
+
+  auto id = ids_->FindEntry(object->address());
+  if (!id) return std::nullopt;
+
+  HandleScope handle_scope(isolate());
+
+  std::vector<HolderDetails> holders;
+
+  for (auto edge : snapshot->edges()) {
+    if (edge.to()->id() != id) continue;
+
+    HeapEntry* holder_entry = snapshot->GetEntryById(edge.from()->id());
+    if (!holder_entry) continue;
+
+    DirectHandle<HeapObject> holder = FindHeapObjectById(edge.from()->id());
+    if (holder.is_null()) continue;
+
+    switch (edge.type()) {
+      case HeapGraphEdge::kWeak:
+      case HeapGraphEdge::kInternal:
+      case HeapGraphEdge::kHidden:
+        break;
+
+      case HeapGraphEdge::kContextVariable: {
+        DCHECK(IsContext(*holder));
+
+        holders.emplace_back(HolderDetails{*holder, holder_entry->name()});
+      } break;
+
+      case HeapGraphEdge::kElement:
+      case HeapGraphEdge::kProperty:
+      case HeapGraphEdge::kShortcut:
+        holders.emplace_back(HolderDetails{*holder, holder_entry->name()});
+        break;
+    }
+  }
+  return holders;
+}
+
 }  // namespace v8::internal
