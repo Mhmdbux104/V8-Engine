@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "35d4f3ab_3f7840e3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-08-27T08:02:42Z",
+      "side": 1,
+      "message": "ptal",
+      "revId": "7a090a1db1c3cf14288ad38defbfdd5aa9b79147",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e8fbd38_b8c1e271",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 4499,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-08-27T08:02:42Z",
+      "side": 1,
+      "message": "I merged phases for adding aborted to the sweeper and releasing successful evacuated pages.",
+      "range": {
+        "startLine": 4499,
+        "startChar": 5,
+        "endLine": 4499,
+        "endChar": 12
+      },
+      "revId": "7a090a1db1c3cf14288ad38defbfdd5aa9b79147",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "accd7648_d02ef020",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 5118,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-08-27T08:02:42Z",
+      "side": 0,
+      "message": "This part is merged with the other iteration over the pages.",
+      "range": {
+        "startLine": 5118,
+        "startChar": 9,
+        "endLine": 5118,
+        "endChar": 21
+      },
+      "revId": "4ec7b0ce443fded7195c065163022ddd8b48ead0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba2f5715_99e652f7",
+        "filename": "src/heap/memory-chunk.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-08-27T08:02:42Z",
+      "side": 0,
+      "message": "As discussed, this was the tricky part.",
+      "range": {
+        "startLine": 225,
+        "startChar": 21,
+        "endLine": 225,
+        "endChar": 43
+      },
+      "revId": "4ec7b0ce443fded7195c065163022ddd8b48ead0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
