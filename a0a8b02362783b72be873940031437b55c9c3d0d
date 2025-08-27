@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29775c76_97b8143c",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 6606,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-08-27T17:01:34Z",
+      "side": 0,
+      "message": "I just moved this piece down to `CallKnownApiFunction::GenerateCallApiCallbackOptimizedInline` since it\u0027s not relevant for non-inlined path.",
+      "range": {
+        "startLine": 6595,
+        "startChar": 0,
+        "endLine": 6606,
+        "endChar": 77
+      },
+      "revId": "a0a8b02362783b72be873940031437b55c9c3d0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
