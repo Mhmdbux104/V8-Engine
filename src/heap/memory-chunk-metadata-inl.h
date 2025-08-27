@@ -70,6 +70,11 @@ AllocationSpace MemoryChunkMetadata::owner_identity() const {
   return owner()->identity();
 }
 
+bool MemoryChunkMetadata::is_read_only() const {
+  DCHECK_IMPLIES(!owner(), !IsWritable());
+  return owner_identity() == RO_SPACE;
+}
+
 }  // namespace internal
 }  // namespace v8
 

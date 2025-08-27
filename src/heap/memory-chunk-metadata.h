@@ -82,6 +82,8 @@ class MemoryChunkMetadata {
 
   bool IsMutablePageMetadata() const { return owner() != nullptr; }
 
+  inline bool is_read_only() const;
+
   bool Contains(Address addr) const {
     return addr >= area_start() && addr < area_end();
   }
