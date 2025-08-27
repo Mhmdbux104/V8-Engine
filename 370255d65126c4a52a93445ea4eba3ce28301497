@@ -50,6 +50,24 @@
       "message": "I\u0027m going to need to update this again to https://chromium-review.googlesource.com/c/chromium/src/+/6886224, but aside from that this is reviewable.",
       "revId": "370255d65126c4a52a93445ea4eba3ce28301497",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f1ff6e9_6cf6d6ed",
+        "filename": "DEPS",
+        "patchSetId": 1
+      },
+      "lineNbr": 505,
+      "author": {
+        "id": 1526357
+      },
+      "writtenOn": "2025-08-27T00:46:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6e8ad989_ba28c996",
+      "revId": "370255d65126c4a52a93445ea4eba3ce28301497",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
