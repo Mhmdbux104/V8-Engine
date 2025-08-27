@@ -200,6 +200,18 @@ bool IsAnyHole(Tagged<HeapObject> obj, PtrComprCageBase) {
   return IsAnyHole(obj);
 }
 
+bool SafeIsAnyHole(Tagged<HeapObject> obj) {
+#if V8_STATIC_ROOTS_BOOL
+  if (!obj.IsInMainCageBase()) return false;
+#endif
+  return IsAnyHole(obj);
+}
+
+bool SafeIsAnyHole(Tagged<Object> obj) {
+  Tagged<HeapObject> ho;
+  return TryCast<HeapObject>(obj, &ho) && SafeIsAnyHole(ho);
+}
+
 bool IsHole(Tagged<HeapObject> obj) { return IsAnyHole(obj); }
 
 bool IsHole(Tagged<HeapObject> obj, PtrComprCageBase) { return IsAnyHole(obj); }
@@ -786,10 +798,11 @@ Representation Object::OptimalRepresentation(Tagged<Object> obj,
     return Representation::Smi();
   }
   Tagged<HeapObject> heap_object = Cast<HeapObject>(obj);
+  if (IsUninitializedHole(heap_object)) {
+    return Representation::None();
+  }
   if (IsHeapNumber(heap_object, cage_base)) {
     return Representation::Double();
-  } else if (IsUninitializedHole(heap_object)) {
-    return Representation::None();
   }
   return Representation::HeapObject();
 }
