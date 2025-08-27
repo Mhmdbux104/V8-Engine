@@ -63,6 +63,30 @@
       },
       "revId": "55e8bd183b6e7157a5fdd09f82fb9ee0914ac3d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7df32dd9_f41e6c7c",
+        "filename": "src/profiler/symbolizer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-08-27T13:37:32Z",
+      "side": 1,
+      "message": "Yeah I like this refactoring a lot, thanks.",
+      "parentUuid": "0937ae6a_130e8568",
+      "range": {
+        "startLine": 123,
+        "startChar": 0,
+        "endLine": 125,
+        "endChar": 28
+      },
+      "revId": "55e8bd183b6e7157a5fdd09f82fb9ee0914ac3d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
