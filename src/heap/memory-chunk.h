@@ -99,13 +99,9 @@ class V8_EXPORT_PRIVATE MemoryChunk final {
     // this chunk are being relocated.
     EVACUATION_CANDIDATE = 1u << 11,
 
-    // Indicates that the compaction on this chunk has been aborted and needs
-    // special handling by the sweeper.
-    COMPACTION_WAS_ABORTED = 1u << 12,
-
     // The chunk is in the the new space of the young generation and already
     // survived at least one garbage collection cycle.
-    NEW_SPACE_BELOW_AGE_MARK = 1u << 13,
+    NEW_SPACE_BELOW_AGE_MARK = 1u << 12,
   };
 
   using MainThreadFlags = base::Flags<Flag, uintptr_t>;
@@ -174,10 +170,6 @@ class V8_EXPORT_PRIVATE MemoryChunk final {
     return IsFlagSet(BLACK_ALLOCATED);
   }
 
-  V8_INLINE bool CompactionWasAborted() const {
-    return IsFlagSet(COMPACTION_WAS_ABORTED);
-  }
-
   V8_INLINE bool ContainsOnlyOldObjects() const {
     return IsFlagSet(CONTAINS_ONLY_OLD);
   }
@@ -220,9 +212,7 @@ class V8_EXPORT_PRIVATE MemoryChunk final {
   V8_INLINE bool IsEvacuationCandidate() const;
 
   bool ShouldSkipEvacuationSlotRecording() const {
-    MainThreadFlags flags = GetFlags();
-    return ((flags & kSkipEvacuationSlotsRecordingMask) != 0) &&
-           ((flags & COMPACTION_WAS_ABORTED) == 0);
+    return ((GetFlags() & kSkipEvacuationSlotsRecordingMask) != 0);
   }
 
   bool IsFromPage() const {
