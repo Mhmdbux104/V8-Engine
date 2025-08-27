@@ -16,6 +16,23 @@
       "message": "PTAL.",
       "revId": "28b6859ea2b6d013689ba9fdd48f3de621dc335d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3336ebde_ea0beb71",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-08-27T16:12:25Z",
+      "side": 1,
+      "message": "LGTM.\nI\u0027ll look into the SIMD error so this CL can actually land.",
+      "revId": "28b6859ea2b6d013689ba9fdd48f3de621dc335d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
