@@ -22,6 +22,30 @@
       },
       "revId": "55288f80539689ad15265c5ab018770f49574356",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbe46723_76d0130f",
+        "filename": "include/cppgc/cross-thread-persistent.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-08-27T11:19:04Z",
+      "side": 0,
+      "message": "Yeah I think a change from const ref param to value param should only be visible to API users via virtual functions",
+      "parentUuid": "8bbc5f4c_c9ab4697",
+      "range": {
+        "startLine": 106,
+        "startChar": 12,
+        "endLine": 106,
+        "endChar": 26
+      },
+      "revId": "55288f80539689ad15265c5ab018770f49574356",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
