@@ -83,11 +83,12 @@ BUILTIN(AsyncDisposeFromSyncDispose) {
   DirectHandle<JSPromise> promise = isolate->factory()->NewJSPromise();
 
   //        c. Let result be Completion(Call(method, O)).
-  DirectHandle<JSFunction> sync_method(
-      Cast<JSFunction>(isolate->context()->GetNoCell(static_cast<int>(
+  DirectHandle<JSReceiver> sync_method(
+      Cast<JSReceiver>(isolate->context()->GetNoCell(static_cast<int>(
           JSDisposableStackBase::AsyncDisposeFromSyncDisposeContextSlots::
               kMethod))),
       isolate);
+  DCHECK(IsCallable(*sync_method));
 
   MaybeDirectHandle<Object> result =
       Execution::Call(isolate, sync_method, receiver, {});
