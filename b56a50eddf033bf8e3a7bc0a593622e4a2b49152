@@ -39,6 +39,30 @@
       },
       "revId": "b56a50eddf033bf8e3a7bc0a593622e4a2b49152",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37b8791a_75f82d74",
+        "filename": "src/objects/code-kind.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2025-08-27T09:15:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1b025676_c013f9af",
+      "range": {
+        "startLine": 25,
+        "startChar": 4,
+        "endLine": 25,
+        "endChar": 20
+      },
+      "revId": "b56a50eddf033bf8e3a7bc0a593622e4a2b49152",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
