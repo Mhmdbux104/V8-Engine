@@ -436,22 +436,22 @@ std::shared_ptr<v8::TaskRunner> TestPlatform::GetForegroundTaskRunner(
   return CcTest::default_platform()->GetForegroundTaskRunner(isolate, priority);
 }
 
-void TestPlatform::PostTaskOnWorkerThreadImpl(
-    v8::TaskPriority priority, std::unique_ptr<v8::Task> task,
-    const v8::SourceLocation& location) {
+void TestPlatform::PostTaskOnWorkerThreadImpl(v8::TaskPriority priority,
+                                              std::unique_ptr<v8::Task> task,
+                                              v8::SourceLocation location) {
   CcTest::default_platform()->PostTaskOnWorkerThread(priority, std::move(task));
 }
 
 void TestPlatform::PostDelayedTaskOnWorkerThreadImpl(
     v8::TaskPriority priority, std::unique_ptr<v8::Task> task,
-    double delay_in_seconds, const v8::SourceLocation& location) {
+    double delay_in_seconds, v8::SourceLocation location) {
   CcTest::default_platform()->PostDelayedTaskOnWorkerThread(
       priority, std::move(task), delay_in_seconds);
 }
 
 std::unique_ptr<v8::JobHandle> TestPlatform::CreateJobImpl(
     v8::TaskPriority priority, std::unique_ptr<v8::JobTask> job_task,
-    const v8::SourceLocation& location) {
+    v8::SourceLocation location) {
   return CcTest::default_platform()->CreateJob(priority, std::move(job_task),
                                                location);
 }
