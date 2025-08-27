@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef9121ab_8a115369",
+        "filename": "src/builtins/builtins-internal-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-08-27T13:51:48Z",
+      "side": 1,
+      "message": "`constexpr` doesn\u0027t guard against the flags being #ifdef\u0027ed out :/",
+      "parentUuid": "ccb12b3a_7c018286",
+      "revId": "c5dd8377f20469212ad8c359056c49e03df449f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d4259969_17fde42f",
@@ -69,6 +87,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "797fde2f_3dbb956c",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 14411,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-08-27T13:51:48Z",
+      "side": 1,
+      "message": "Changed to constexpr but the #ifdef needs to stay, see above.",
+      "parentUuid": "d4259969_17fde42f",
+      "revId": "c5dd8377f20469212ad8c359056c49e03df449f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "001797da_8780663a",
@@ -82,6 +118,24 @@
       "writtenOn": "2025-08-27T13:42:54Z",
       "side": 1,
       "message": "Nit: support",
+      "revId": "c5dd8377f20469212ad8c359056c49e03df449f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c66b0bc8_c5705a15",
+        "filename": "src/heap/memory-chunk.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-08-27T13:51:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "001797da_8780663a",
       "revId": "c5dd8377f20469212ad8c359056c49e03df449f6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
