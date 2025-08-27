@@ -46,6 +46,30 @@
       },
       "revId": "55288f80539689ad15265c5ab018770f49574356",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa71f8ae_0d50a8fe",
+        "filename": "include/cppgc/cross-thread-persistent.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-08-27T13:07:30Z",
+      "side": 0,
+      "message": "As you predicted, it was an issue for virtual functions. Fixed.",
+      "parentUuid": "fbe46723_76d0130f",
+      "range": {
+        "startLine": 106,
+        "startChar": 12,
+        "endLine": 106,
+        "endChar": 26
+      },
+      "revId": "55288f80539689ad15265c5ab018770f49574356",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
