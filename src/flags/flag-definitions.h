@@ -874,6 +874,7 @@ DEFINE_NEG_IMPLICATION(jitless, sparkplug)
 DEFINE_NEG_IMPLICATION(jitless, always_sparkplug)
 #endif  // V8_ENABLE_SPARKPLUG
 #ifdef V8_ENABLE_MAGLEV
+DEFINE_NEG_IMPLICATION(jitless, turbolev)
 DEFINE_NEG_IMPLICATION(jitless, maglev)
 #endif  // V8_ENABLE_MAGLEV
 // Doesn't work without an executable code space.
@@ -1604,6 +1605,10 @@ DEFINE_EXPERIMENTAL_FEATURE(
 // Wasm pipeline (since the inlinee gets compiled with the JS pipeline).
 DEFINE_IMPLICATION(turboshaft_wasm_in_js_inlining, turboshaft)
 DEFINE_IMPLICATION(turboshaft_wasm_in_js_inlining, turbo_inline_js_wasm_calls)
+
+DEFINE_EXPERIMENTAL_FEATURE(
+    turbolev_inline_js_wasm_wrappers,
+    "inline JS-to-Wasm wrappers via Turboshaft/Turbolev.")
 
 DEFINE_BOOL(turboshaft_load_elimination, true,
             "enable Turboshaft's low-level load elimination for JS")
