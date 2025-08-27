@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c05b352_d98b1c6c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2025-08-27T08:58:32Z",
+      "side": 1,
+      "message": "LGMT with nit",
+      "revId": "b56a50eddf033bf8e3a7bc0a593622e4a2b49152",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b025676_c013f9af",
+        "filename": "src/objects/code-kind.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2025-08-27T08:58:32Z",
+      "side": 1,
+      "message": "This is exposed somewhat through the logger [1]. Might be better to append to the end only here.\n\n\n[1] https://source.chromium.org/chromium/chromium/src/+/main:v8/src/logging/log.cc;drc\u003d545281df210771e78a03d6fdbcb623404da3ce54;bpv\u003d1;bpt\u003d1;l\u003d1392",
+      "range": {
+        "startLine": 25,
+        "startChar": 4,
+        "endLine": 25,
+        "endChar": 20
+      },
+      "revId": "b56a50eddf033bf8e3a7bc0a593622e4a2b49152",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
