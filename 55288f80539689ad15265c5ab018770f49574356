@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8bbc5f4c_c9ab4697",
+        "filename": "include/cppgc/cross-thread-persistent.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-08-27T11:10:27Z",
+      "side": 0,
+      "message": "Technically anything that\u0027s not in `internal` namespaces is public API and may be used in ways that\u0027s breaking. I would not expect it to be a problem except for any virtual functions where it won\u0027t compile?",
+      "range": {
+        "startLine": 106,
+        "startChar": 12,
+        "endLine": 106,
+        "endChar": 26
+      },
+      "revId": "55288f80539689ad15265c5ab018770f49574356",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
