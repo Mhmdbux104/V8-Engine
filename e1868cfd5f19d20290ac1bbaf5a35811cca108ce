@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b435bfb5_a28fdba8",
+        "filename": "src/codegen/riscv/macro-assembler-riscv.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1266,
+      "author": {
+        "id": 4043735
+      },
+      "writtenOn": "2025-08-27T08:29:44Z",
+      "side": 1,
+      "message": "Sorry, I\u0027m a bit unclear on what you meant. Could you help explain it more?\n\nJumpIfEqual will be called from AssembleArchBinarySearchSwitchRange and HasInPrototypeChain::GenerateCode. In AssembleArchBinarySearchSwitchRange, the signext_if_compress_pointer shoule be set to false, but in HasInPrototypeChain::GenerateCode it should keep the default value as true.",
+      "parentUuid": "03c1b027_3a8c1f6a",
+      "revId": "e1868cfd5f19d20290ac1bbaf5a35811cca108ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fd0bde16_bed6ac58",
         "filename": "src/codegen/riscv/macro-assembler-riscv.h",
         "patchSetId": 3
@@ -48,6 +66,24 @@
       "writtenOn": "2025-08-27T05:47:31Z",
       "side": 1,
       "message": "It would be nice if there was a comment here that explained why we\u0027re doing it. Maybe the comment from macro-assembler-riscv.h is more meaningful here now?",
+      "revId": "e1868cfd5f19d20290ac1bbaf5a35811cca108ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f8adeca_7f459a0a",
+        "filename": "src/compiler/backend/riscv/code-generator-riscv.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4725,
+      "author": {
+        "id": 4043735
+      },
+      "writtenOn": "2025-08-27T08:29:44Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "c994254b_00347615",
       "revId": "e1868cfd5f19d20290ac1bbaf5a35811cca108ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
