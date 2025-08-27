@@ -122,6 +122,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0715c235_d73229a9",
+        "filename": "src/codegen/external-reference.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 855,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-08-27T07:51:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "200ad806_4d2e7373",
+      "revId": "6364995676629a152366527e50f22ae42b0d9197",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "becd31e8_0a0616e0",
@@ -135,6 +153,24 @@
       "writtenOn": "2025-08-26T16:28:18Z",
       "side": 1,
       "message": "Maybe slightly more readable if you turn the condition around?\n```\nif (!last_young_allocation_) {\n  return false;\n}\n\n// rest\n```",
+      "revId": "6364995676629a152366527e50f22ae42b0d9197",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70e3b54c_533025f3",
+        "filename": "src/heap/heap-allocator.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-08-27T07:51:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "becd31e8_0a0616e0",
       "revId": "6364995676629a152366527e50f22ae42b0d9197",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
