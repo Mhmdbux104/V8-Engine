@@ -16,6 +16,74 @@
       "message": "Another simple one that just makes it clear what to worry about",
       "revId": "c5dd8377f20469212ad8c359056c49e03df449f6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b8be03d_5660866a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-08-27T13:42:54Z",
+      "side": 1,
+      "message": "Thanks, LGTM",
+      "revId": "c5dd8377f20469212ad8c359056c49e03df449f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ccb12b3a_7c018286",
+        "filename": "src/builtins/builtins-internal-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-08-27T13:42:54Z",
+      "side": 1,
+      "message": "Nit: Do we gain something here from #if\u0027ing this? v8_flags.sticky_mark_bits should be equal to V8_ENABLE_STICKY_MARK_BITS_BOOL afaiu.",
+      "revId": "c5dd8377f20469212ad8c359056c49e03df449f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4259969_17fde42f",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 14411,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-08-27T13:42:54Z",
+      "side": 1,
+      "message": "Same here. Maybe we can make the if above constexpr as well.",
+      "revId": "c5dd8377f20469212ad8c359056c49e03df449f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "001797da_8780663a",
+        "filename": "src/heap/memory-chunk.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-08-27T13:42:54Z",
+      "side": 1,
+      "message": "Nit: support",
+      "revId": "c5dd8377f20469212ad8c359056c49e03df449f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
