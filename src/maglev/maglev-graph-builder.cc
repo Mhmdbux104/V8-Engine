@@ -10623,6 +10623,9 @@ MaybeReduceResult MaglevGraphBuilder::TryReduceCallForApiFunction(
                  : CallKnownApiFunction::kNoProfiling)
           : CallKnownApiFunction::kGeneric;
 
+  // We do not inline Api calls cross native context, so target native context
+  // is the one.
+  ValueNode* context_node = GetConstant(broker()->target_native_context());
   return AddNewNode<CallKnownApiFunction>(
       input_count,
       [&](CallKnownApiFunction* call) {
@@ -10630,7 +10633,7 @@ MaybeReduceResult MaglevGraphBuilder::TryReduceCallForApiFunction(
           call->set_arg(i, GetTaggedValue(args[i]));
         }
       },
-      mode, api_callback, GetTaggedValue(GetContext()),
+      mode, api_callback, GetTaggedValue(context_node),
       GetTaggedValue(receiver));
 }
 
