@@ -36,8 +36,8 @@ void DefaultWorkerThreadsTaskRunner::Terminate() {
   thread_pool_.clear();
 }
 
-void DefaultWorkerThreadsTaskRunner::PostTaskImpl(
-    std::unique_ptr<Task> task, const SourceLocation& location) {
+void DefaultWorkerThreadsTaskRunner::PostTaskImpl(std::unique_ptr<Task> task,
+                                                  SourceLocation location) {
   base::MutexGuard guard(&lock_);
   if (terminated_) return;
   queue_.Append(std::move(task));
@@ -50,7 +50,7 @@ void DefaultWorkerThreadsTaskRunner::PostTaskImpl(
 
 void DefaultWorkerThreadsTaskRunner::PostDelayedTaskImpl(
     std::unique_ptr<Task> task, double delay_in_seconds,
-    const SourceLocation& location) {
+    SourceLocation location) {
   base::MutexGuard guard(&lock_);
   if (terminated_) return;
   queue_.AppendDelayed(std::move(task), delay_in_seconds);
@@ -62,7 +62,7 @@ void DefaultWorkerThreadsTaskRunner::PostDelayedTaskImpl(
 }
 
 void DefaultWorkerThreadsTaskRunner::PostIdleTaskImpl(
-    std::unique_ptr<IdleTask> task, const SourceLocation& location) {
+    std::unique_ptr<IdleTask> task, SourceLocation location) {
   // There are no idle worker tasks.
   UNREACHABLE();
 }

@@ -213,21 +213,22 @@ class MockPlatform : public v8::Platform {
 
   void PostTaskOnWorkerThreadImpl(TaskPriority priority,
                                   std::unique_ptr<Task> task,
-                                  const SourceLocation& location) override {
+                                  SourceLocation location) override {
     UNREACHABLE();
   }
 
-  void PostDelayedTaskOnWorkerThreadImpl(
-      TaskPriority priority, std::unique_ptr<Task> task,
-      double delay_in_seconds, const SourceLocation& location) override {
+  void PostDelayedTaskOnWorkerThreadImpl(TaskPriority priority,
+                                         std::unique_ptr<Task> task,
+                                         double delay_in_seconds,
+                                         SourceLocation location) override {
     UNREACHABLE();
   }
 
   bool IdleTasksEnabled(v8::Isolate* isolate) override { return true; }
 
-  std::unique_ptr<JobHandle> CreateJobImpl(
-      TaskPriority priority, std::unique_ptr<JobTask> job_task,
-      const SourceLocation& location) override {
+  std::unique_ptr<JobHandle> CreateJobImpl(TaskPriority priority,
+                                           std::unique_ptr<JobTask> job_task,
+                                           SourceLocation location) override {
     return deferred_post_job_.CreateJob(priority, std::move(job_task));
   }
 
@@ -286,23 +287,22 @@ class MockPlatform : public v8::Platform {
     explicit MockForegroundTaskRunner(MockPlatform* platform)
         : platform_(platform) {}
 
-    void PostTaskImpl(std::unique_ptr<v8::Task>,
-                      const SourceLocation&) override {
+    void PostTaskImpl(std::unique_ptr<v8::Task>, SourceLocation) override {
       UNREACHABLE();
     }
 
     void PostNonNestableTaskImpl(std::unique_ptr<v8::Task>,
-                                 const SourceLocation&) override {
+                                 SourceLocation) override {
       UNREACHABLE();
     }
 
     void PostDelayedTaskImpl(std::unique_ptr<Task>, double,
-                             const SourceLocation&) override {
+                             SourceLocation) override {
       UNREACHABLE();
     }
 
     void PostIdleTaskImpl(std::unique_ptr<IdleTask> task,
-                          const SourceLocation&) override {
+                          SourceLocation) override {
       DCHECK(IdleTasksEnabled());
       base::MutexGuard lock(&platform_->idle_task_mutex_);
       ASSERT_TRUE(platform_->idle_task_ == nullptr);

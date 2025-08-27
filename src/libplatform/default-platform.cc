@@ -211,9 +211,9 @@ std::shared_ptr<TaskRunner> DefaultPlatform::GetForegroundTaskRunner(
   return foreground_task_runner_map_[isolate];
 }
 
-void DefaultPlatform::PostTaskOnWorkerThreadImpl(
-    TaskPriority priority, std::unique_ptr<Task> task,
-    const SourceLocation& location) {
+void DefaultPlatform::PostTaskOnWorkerThreadImpl(TaskPriority priority,
+                                                 std::unique_ptr<Task> task,
+                                                 SourceLocation location) {
   // If this DCHECK fires, then this means that either
   // - V8 is running without the --single-threaded flag but the platform was
   //   created as a single-threaded platform or
@@ -226,7 +226,7 @@ void DefaultPlatform::PostTaskOnWorkerThreadImpl(
 
 void DefaultPlatform::PostDelayedTaskOnWorkerThreadImpl(
     TaskPriority priority, std::unique_ptr<Task> task, double delay_in_seconds,
-    const SourceLocation& location) {
+    SourceLocation location) {
   // If this DCHECK fires, then this means that either
   // - V8 is running without the --single-threaded flag but
   //   but the platform was created as a single-threaded platform.
@@ -244,7 +244,7 @@ bool DefaultPlatform::IdleTasksEnabled(Isolate* isolate) {
 
 std::unique_ptr<JobHandle> DefaultPlatform::CreateJobImpl(
     TaskPriority priority, std::unique_ptr<JobTask> job_task,
-    const SourceLocation& location) {
+    SourceLocation location) {
   size_t num_worker_threads = NumberOfWorkerThreads();
   if (priority == TaskPriority::kBestEffort && num_worker_threads > 2) {
     num_worker_threads = 2;

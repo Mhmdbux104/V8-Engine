@@ -36,7 +36,7 @@ class MockPlatform final : public TestPlatform {
 
   std::unique_ptr<v8::JobHandle> CreateJobImpl(
       v8::TaskPriority priority, std::unique_ptr<v8::JobTask> job_task,
-      const v8::SourceLocation& location) override {
+      v8::SourceLocation location) override {
     auto orig_job_handle = v8::platform::NewDefaultJobHandle(
         this, priority, std::move(job_task), 1);
     auto job_handle =
@@ -52,7 +52,7 @@ class MockPlatform final : public TestPlatform {
 
   void PostTaskOnWorkerThreadImpl(v8::TaskPriority priority,
                                   std::unique_ptr<v8::Task> task,
-                                  const v8::SourceLocation& location) override {
+                                  v8::SourceLocation location) override {
     task_runner_->PostTask(std::move(task));
   }
 
@@ -64,33 +64,33 @@ class MockPlatform final : public TestPlatform {
   class MockTaskRunner final : public TaskRunner {
    public:
     void PostTaskImpl(std::unique_ptr<v8::Task> task,
-                      const SourceLocation& location) override {
+                      SourceLocation location) override {
       base::MutexGuard lock_scope(&tasks_lock_);
       tasks_.push(std::move(task));
     }
 
     void PostNonNestableTaskImpl(std::unique_ptr<Task> task,
-                                 const SourceLocation& location) override {
+                                 SourceLocation location) override {
       PostTask(std::move(task));
     }
 
     void PostDelayedTaskImpl(std::unique_ptr<Task> task,
                              double delay_in_seconds,
-                             const SourceLocation& location) override {
+                             SourceLocation location) override {
       base::MutexGuard lock_scope(&tasks_lock_);
       delayed_tasks_.emplace_back(
           std::move(task), base::TimeTicks::Now() +
                                base::TimeDelta::FromSecondsD(delay_in_seconds));
     }
 
-    void PostNonNestableDelayedTaskImpl(
-        std::unique_ptr<Task> task, double delay_in_seconds,
-        const SourceLocation& location) override {
+    void PostNonNestableDelayedTaskImpl(std::unique_ptr<Task> task,
+                                        double delay_in_seconds,
+                                        SourceLocation location) override {
       PostDelayedTask(std::move(task), delay_in_seconds);
     }
 
     void PostIdleTaskImpl(std::unique_ptr<IdleTask> task,
-                          const SourceLocation& location) override {
+                          SourceLocation location) override {
       UNREACHABLE();
     }
 

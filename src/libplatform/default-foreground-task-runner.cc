@@ -57,7 +57,7 @@ std::unique_ptr<Task> DefaultForegroundTaskRunner::PostTaskLocked(
 }
 
 void DefaultForegroundTaskRunner::PostTaskImpl(std::unique_ptr<Task> task,
-                                               const SourceLocation& location) {
+                                               SourceLocation location) {
   base::MutexGuard guard(&mutex_);
   task = PostTaskLocked(std::move(task), kNestable);
 }
@@ -79,20 +79,20 @@ void DefaultForegroundTaskRunner::PostDelayedTaskLocked(
 
 void DefaultForegroundTaskRunner::PostDelayedTaskImpl(
     std::unique_ptr<Task> task, double delay_in_seconds,
-    const SourceLocation& location) {
+    SourceLocation location) {
   base::MutexGuard guard(&mutex_);
   PostDelayedTaskLocked(std::move(task), delay_in_seconds, kNestable);
 }
 
 void DefaultForegroundTaskRunner::PostNonNestableDelayedTaskImpl(
     std::unique_ptr<Task> task, double delay_in_seconds,
-    const SourceLocation& location) {
+    SourceLocation location) {
   base::MutexGuard guard(&mutex_);
   PostDelayedTaskLocked(std::move(task), delay_in_seconds, kNonNestable);
 }
 
 void DefaultForegroundTaskRunner::PostIdleTaskImpl(
-    std::unique_ptr<IdleTask> task, const SourceLocation& location) {
+    std::unique_ptr<IdleTask> task, SourceLocation location) {
   CHECK_EQ(IdleTaskSupport::kEnabled, idle_task_support_);
   base::MutexGuard guard(&mutex_);
   if (terminated_) return;
@@ -104,7 +104,7 @@ bool DefaultForegroundTaskRunner::IdleTasksEnabled() {
 }
 
 void DefaultForegroundTaskRunner::PostNonNestableTaskImpl(
-    std::unique_ptr<Task> task, const SourceLocation& location) {
+    std::unique_ptr<Task> task, SourceLocation location) {
   base::MutexGuard guard(&mutex_);
   task = PostTaskLocked(std::move(task), kNonNestable);
 }

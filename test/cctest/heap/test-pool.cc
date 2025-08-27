@@ -30,7 +30,7 @@ class MockPlatformForPool : public TestPlatform {
 
   void PostTaskOnWorkerThreadImpl(TaskPriority priority,
                                   std::unique_ptr<Task> task,
-                                  const SourceLocation& location) override {
+                                  SourceLocation location) override {
     worker_tasks_.push_back(std::move(task));
   }
 

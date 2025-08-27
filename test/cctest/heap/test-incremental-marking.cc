@@ -51,7 +51,7 @@ class MockPlatform : public TestPlatform {
 
   void PostTaskOnWorkerThreadImpl(TaskPriority priority,
                                   std::unique_ptr<Task> task,
-                                  const SourceLocation& location) override {
+                                  SourceLocation location) override {
     worker_tasks_.push_back(std::move(task));
   }
 
@@ -65,29 +65,29 @@ class MockPlatform : public TestPlatform {
   class MockTaskRunner : public v8::TaskRunner {
    public:
     void PostTaskImpl(std::unique_ptr<v8::Task> task,
-                      const SourceLocation& location) override {
+                      SourceLocation location) override {
       task_ = std::move(task);
     }
 
     void PostNonNestableTaskImpl(std::unique_ptr<Task> task,
-                                 const SourceLocation& location) override {
+                                 SourceLocation location) override {
       PostTask(std::move(task));
     }
 
     void PostDelayedTaskImpl(std::unique_ptr<Task> task,
                              double delay_in_seconds,
-                             const SourceLocation& location) override {
+                             SourceLocation location) override {
       PostTask(std::move(task));
     }
 
-    void PostNonNestableDelayedTaskImpl(
-        std::unique_ptr<Task> task, double delay_in_seconds,
-        const SourceLocation& location) override {
+    void PostNonNestableDelayedTaskImpl(std::unique_ptr<Task> task,
+                                        double delay_in_seconds,
+                                        SourceLocation location) override {
       PostTask(std::move(task));
     }
 
     void PostIdleTaskImpl(std::unique_ptr<IdleTask> task,
-                          const SourceLocation& location) override {
+                          SourceLocation location) override {
       UNREACHABLE();
     }
 

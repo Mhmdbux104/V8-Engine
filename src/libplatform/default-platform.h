@@ -59,14 +59,15 @@ class V8_PLATFORM_EXPORT DefaultPlatform : public NON_EXPORTED_BASE(Platform) {
       v8::Isolate* isolate, TaskPriority priority) override;
   void PostTaskOnWorkerThreadImpl(TaskPriority priority,
                                   std::unique_ptr<Task> task,
-                                  const SourceLocation& location) override;
-  void PostDelayedTaskOnWorkerThreadImpl(
-      TaskPriority priority, std::unique_ptr<Task> task,
-      double delay_in_seconds, const SourceLocation& location) override;
+                                  SourceLocation location) override;
+  void PostDelayedTaskOnWorkerThreadImpl(TaskPriority priority,
+                                         std::unique_ptr<Task> task,
+                                         double delay_in_seconds,
+                                         SourceLocation location) override;
   bool IdleTasksEnabled(Isolate* isolate) override;
-  std::unique_ptr<JobHandle> CreateJobImpl(
-      TaskPriority priority, std::unique_ptr<JobTask> job_state,
-      const SourceLocation& location) override;
+  std::unique_ptr<JobHandle> CreateJobImpl(TaskPriority priority,
+                                           std::unique_ptr<JobTask> job_state,
+                                           SourceLocation location) override;
   double MonotonicallyIncreasingTime() override;
   double CurrentClockTimeMillis() override;
   v8::TracingController* GetTracingController() override;

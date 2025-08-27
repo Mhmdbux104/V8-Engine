@@ -34,20 +34,17 @@ class MockGarbageCollector : public GarbageCollector {
 class MockTaskRunner : public cppgc::TaskRunner {
  public:
   MOCK_METHOD(void, PostTaskImpl,
-              (std::unique_ptr<cppgc::Task>, const SourceLocation&),
-              (override));
+              (std::unique_ptr<cppgc::Task>, SourceLocation), (override));
   MOCK_METHOD(void, PostNonNestableTaskImpl,
-              (std::unique_ptr<cppgc::Task>, const SourceLocation&),
-              (override));
+              (std::unique_ptr<cppgc::Task>, SourceLocation), (override));
   MOCK_METHOD(void, PostDelayedTaskImpl,
-              (std::unique_ptr<cppgc::Task>, double, const SourceLocation&),
+              (std::unique_ptr<cppgc::Task>, double, SourceLocation),
               (override));
   MOCK_METHOD(void, PostNonNestableDelayedTaskImpl,
-              (std::unique_ptr<cppgc::Task>, double, const SourceLocation&),
+              (std::unique_ptr<cppgc::Task>, double, SourceLocation),
               (override));
   MOCK_METHOD(void, PostIdleTaskImpl,
-              (std::unique_ptr<cppgc::IdleTask>, const SourceLocation&),
-              (override));
+              (std::unique_ptr<cppgc::IdleTask>, SourceLocation), (override));
 
   bool IdleTasksEnabled() override { return true; }
   bool NonNestableTasksEnabled() const override { return true; }
