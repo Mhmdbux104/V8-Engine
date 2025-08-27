@@ -5566,13 +5566,52 @@ void InstructionSelector::VisitI8x4Shuffle(OpIndex node) {
   auto view = this->simd_shuffle_view(node);
   OpIndex input0 = view.input(0);
   OpIndex input1 = view.input(1);
-  constexpr size_t shuffle_bytes = 4;
-  std::array<uint8_t, shuffle_bytes> shuffle;
-  std::copy(view.data(), view.data() + shuffle_bytes, shuffle.begin());
+  constexpr size_t kShuffleBytes = 4;
+  std::array<uint8_t, kShuffleBytes> shuffle;
+  std::copy(view.data(), view.data() + kShuffleBytes, shuffle.begin());
   std::array<uint8_t, 2> shuffle16x2;
   uint8_t shuffle32x1;
 
-  if (wasm::SimdShuffle::TryMatch32x1Shuffle(shuffle.data(), &shuffle32x1)) {
+  // Patterns for deinterleaving four 4xi8 structures.
+  static constexpr std::array<uint8_t, 4> even_even_lanes = {0, 4, 8, 12};
+  static constexpr std::array<uint8_t, 4> odd_even_lanes = {1, 5, 9, 13};
+  static constexpr std::array<uint8_t, 4> even_odd_lanes = {2, 6, 10, 14};
+  static constexpr std::array<uint8_t, 4> odd_odd_lanes = {3, 7, 11, 15};
+
+  if (std::equal(even_even_lanes.begin(), even_even_lanes.end(),
+                 shuffle.begin())) {
+    Emit(kArm64S128UnzipLeft | LaneSizeField::encode(8),
+         g.DefineAsRegister(node), g.UseRegister(input0),
+         g.UseRegister(input1));
+    Emit(kArm64S128UnzipLeft | LaneSizeField::encode(8),
+         g.DefineSameAsFirst(node), g.UseRegister(node), g.UseRegister(node));
+    return;
+  } else if (std::equal(odd_even_lanes.begin(), odd_even_lanes.end(),
+                        shuffle.begin())) {
+    Emit(kArm64S128UnzipRight | LaneSizeField::encode(8),
+         g.DefineAsRegister(node), g.UseRegister(input0),
+         g.UseRegister(input1));
+    Emit(kArm64S128UnzipLeft | LaneSizeField::encode(8),
+         g.DefineSameAsFirst(node), g.UseRegister(node), g.UseRegister(node));
+    return;
+  } else if (std::equal(even_odd_lanes.begin(), even_odd_lanes.end(),
+                        shuffle.begin())) {
+    Emit(kArm64S128UnzipLeft | LaneSizeField::encode(8),
+         g.DefineAsRegister(node), g.UseRegister(input0),
+         g.UseRegister(input1));
+    Emit(kArm64S128UnzipRight | LaneSizeField::encode(8),
+         g.DefineSameAsFirst(node), g.UseRegister(node), g.UseRegister(node));
+    return;
+  } else if (std::equal(odd_odd_lanes.begin(), odd_odd_lanes.end(),
+                        shuffle.begin())) {
+    Emit(kArm64S128UnzipRight | LaneSizeField::encode(8),
+         g.DefineAsRegister(node), g.UseRegister(input0),
+         g.UseRegister(input1));
+    Emit(kArm64S128UnzipRight | LaneSizeField::encode(8),
+         g.DefineSameAsFirst(node), g.UseRegister(node), g.UseRegister(node));
+    return;
+  } else if (wasm::SimdShuffle::TryMatch32x1Shuffle(shuffle.data(),
+                                                    &shuffle32x1)) {
     Emit(kArm64S32x1Shuffle, g.DefineAsRegister(node), g.UseRegister(input0),
          g.UseRegister(input1), g.UseImmediate(shuffle32x1));
   } else if (wasm::SimdShuffle::TryMatch16x2Shuffle(shuffle.data(),
