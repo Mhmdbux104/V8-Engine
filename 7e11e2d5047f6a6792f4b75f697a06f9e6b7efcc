@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c6acccd_216a04f6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-08-27T12:14:30Z",
+      "side": 1,
+      "message": "I think this is resolved since you added mjsunit tests that set `--turbolev` explicitly below and the overall test suite is run with the `turbolev` variant as well.",
+      "parentUuid": "d82a45e3_850c595d",
+      "revId": "7e11e2d5047f6a6792f4b75f697a06f9e6b7efcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "38ceb2c1_5559e24f",
@@ -66,6 +84,24 @@
       "writtenOn": "2025-08-07T14:26:13Z",
       "side": 1,
       "message": "Note to self / for posterity: We can compare this with the Turbofan logic whether to inline wrappers or not in https://crsrc.org/c/v8/src/compiler/js-call-reducer.cc;drc\u003d7994d874b87ff7c6d60f5c53bb7d655f97a64f92;l\u003d3926",
+      "revId": "7e11e2d5047f6a6792f4b75f697a06f9e6b7efcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e3ccde8_bb745713",
+        "filename": "src/compiler/turboshaft/turbolev-graph-builder.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1308,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-08-27T12:14:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "38ceb2c1_5559e24f",
       "revId": "7e11e2d5047f6a6792f4b75f697a06f9e6b7efcc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -634,6 +670,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "35a78d38_6c5d5b23",
+        "filename": "src/compiler/turboshaft/wasm-in-js-inlining-reducer-inl.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-08-27T12:14:30Z",
+      "side": 1,
+      "message": "@Paolo: Right, my bad, `V\u003cT\u003e` is just a type-safe wrapper around `OpIndex`. (One can get the operation type via the graph/operation buffer, i.e., something like `Asm().output_graph().Get(callee).opcode`, but I just realized this won\u0027t be very helpful since it\u0027s just something like `turboshaft::Operation::Load` or so.) \n\n@Matthias and Paolo: I wanted to make sure that the decision in the frontend whether to inline the wrapper there (i.e., `turbolev-graph-builder.cc` checking the `turbolev_inline_js_wasm_wrappers` flag value) is consistent with the call kind we see here later. In other words, there should only ever be two possible combinations: If the call is to a JSFunction (I suppose what I wanted is `descriptor-\u003edescriptor-\u003ekind() \u003d\u003d CallDescriptor::kCallJSFunction`), we know the frontend has _not_ yet inlined the wrapper, but because there is an attached `js_wasm_call_parameters`, the `turbolev_inline_js_wasm_wrappers` flag must be on. If the call is to a Wasm function, the wrapper has already been inlined by the frontend, and we only do the body inlining here. In other words, the suggestion was to let the frontend decide based on the flag whether to inline wrappers or not, and then here we just ensure that `(descriptor-\u003edescriptor-\u003ekind() \u003d\u003d CallDescriptor::kCallJSFunction) \u003d\u003d v8_flags.turbolev_inline_js_wasm_wrappers`.\n\nNow I\u0027m doubting whether that\u0027s actually clearer, so let\u0027s ignore this suggestion.",
+      "parentUuid": "c5c2ec97_82c9d201",
+      "range": {
+        "startLine": 61,
+        "startChar": 8,
+        "endLine": 61,
+        "endChar": 25
+      },
+      "revId": "7e11e2d5047f6a6792f4b75f697a06f9e6b7efcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "03cae0b7_0f8a1b83",
@@ -933,6 +993,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "34c00751_e69ea0c4",
+        "filename": "src/wasm/turboshaft-graph-interface.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-08-27T12:14:30Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "8b12d7c3_7eef1b0b",
+      "revId": "7e11e2d5047f6a6792f4b75f697a06f9e6b7efcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ecfdc388_2104ae88",
@@ -946,6 +1024,24 @@
       "writtenOn": "2025-08-07T14:26:13Z",
       "side": 1,
       "message": "Note to self: this is new vs. before/the .cc file.",
+      "revId": "7e11e2d5047f6a6792f4b75f697a06f9e6b7efcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b186ca5_591f6baf",
+        "filename": "src/wasm/wrappers.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-08-27T12:14:30Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "ecfdc388_2104ae88",
       "revId": "7e11e2d5047f6a6792f4b75f697a06f9e6b7efcc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -1010,6 +1106,24 @@
       "writtenOn": "2025-08-07T14:26:13Z",
       "side": 1,
       "message": "TODO(dlehmann) review in detail.",
+      "revId": "7e11e2d5047f6a6792f4b75f697a06f9e6b7efcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9dc664ca_44828ddd",
+        "filename": "src/wasm/wrappers.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-08-27T12:14:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b8d4afa1_5ef83908",
       "revId": "7e11e2d5047f6a6792f4b75f697a06f9e6b7efcc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
