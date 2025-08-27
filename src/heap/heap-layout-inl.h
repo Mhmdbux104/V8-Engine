@@ -76,20 +76,6 @@ bool HeapLayout::InAnySharedSpace(Tagged<HeapObject> object) {
   return HeapLayout::InWritableSharedSpace(object);
 }
 
-// static
-bool HeapLayout::SafeInCodeSpace(Tagged<HeapObject> object) {
-  return MemoryChunk::FromHeapObject(object)
-      ->MetadataNoIsolateCheck()
-      ->is_executable();
-}
-
-// static
-bool HeapLayout::SafeInTrustedSpace(Tagged<HeapObject> object) {
-  return MemoryChunk::FromHeapObject(object)
-      ->MetadataNoIsolateCheck()
-      ->is_trusted();
-}
-
 bool HeapLayout::InBlackAllocatedPage(Tagged<HeapObject> object) {
   DCHECK(v8_flags.black_allocated_pages);
   return MemoryChunk::FromHeapObject(object)->GetFlags() &
@@ -104,6 +90,20 @@ bool HeapLayout::IsOwnedByAnyHeap(Tagged<HeapObject> object) {
 // static
 bool HeapLayout::InAnyLargeSpace(Tagged<HeapObject> object) {
   return MemoryChunk::FromHeapObject(object)->IsLargePage();
+}
+
+// static
+bool TrustedHeapLayout::InCodeSpace(Tagged<HeapObject> object) {
+  return MemoryChunk::FromHeapObject(object)
+      ->MetadataNoIsolateCheck()
+      ->is_executable();
+}
+
+// static
+bool TrustedHeapLayout::InTrustedSpace(Tagged<HeapObject> object) {
+  return MemoryChunk::FromHeapObject(object)
+      ->MetadataNoIsolateCheck()
+      ->is_trusted();
 }
 
 }  // namespace v8::internal
