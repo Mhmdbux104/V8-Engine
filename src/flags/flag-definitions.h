@@ -1624,6 +1624,8 @@ DEFINE_BOOL(turbolev, false,
             "use Turbolev (≈ Maglev + Turboshaft combined) as the 4th tier "
             "compiler instead of Turbofan")
 
+DEFINE_BOOL(print_turbolev_frontend, false, "print frontend (maglev graphs)")
+
 DEFINE_EXPERIMENTAL_FEATURE(
     turbolev_future,
     "enable Turbolev features that we want to ship in the not-too-far future")
