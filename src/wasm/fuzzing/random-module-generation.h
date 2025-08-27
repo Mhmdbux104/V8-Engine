@@ -43,6 +43,11 @@ struct ExportData {
 
 struct WasmModuleGenerationOptions
     : public base::EnumSet<WasmModuleGenerationOption> {
+  // Construct from a `base::EnumSet`.
+  constexpr WasmModuleGenerationOptions(
+      base::EnumSet<WasmModuleGenerationOption> options)
+      : base::EnumSet<WasmModuleGenerationOption>(options) {}
+
   bool generate_simd() const { return contains(kGenerateSIMD); }
   bool generate_wasm_gc() const { return contains(kGenerateWasmGC); }
 
