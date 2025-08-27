@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22b8d428_8a691ab4",
+        "filename": "src/compiler/turboshaft/wasm-in-js-inlining-reducer-inl.h",
+        "patchSetId": 31
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-08-27T14:54:10Z",
+      "side": 1,
+      "message": "nit: move down or remove comment, it was \"attached\" to the CHECK.",
+      "revId": "e8f951fb90c6bfabb9f9a69fef6dd3b06e48698c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "624efd18_d7861218",
+        "filename": "src/compiler/turboshaft/wasm-in-js-inlining-reducer-inl.h",
+        "patchSetId": 31
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-08-27T14:54:10Z",
+      "side": 1,
+      "message": "nit to make the invariant more clear that we cannot have wrapper inlining without Turbolev:\n```suggestion\nif (v8_flags.turbolev_inline_js_wasm_wrappers \u0026\u0026 frame_state.has_value()) {\n  CHECK(v8_flags.turbolev);\n  ...\n```",
+      "range": {
+        "startLine": 63,
+        "startChar": 8,
+        "endLine": 63,
+        "endChar": 25
+      },
+      "revId": "e8f951fb90c6bfabb9f9a69fef6dd3b06e48698c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a5e7c4a_27484bb3",
+        "filename": "src/wasm/wrappers-inl.h",
+        "patchSetId": 31
+      },
+      "lineNbr": 618,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-08-27T14:54:10Z",
+      "side": 1,
+      "message": "In the future, it would be nice to upload a patchset just with rebasing/merging in the changes from upstream/main, and then address comments in a separate patchset, to make reviewing a bit easier. This is from https://crrev.com/c/6827264.",
+      "revId": "e8f951fb90c6bfabb9f9a69fef6dd3b06e48698c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
