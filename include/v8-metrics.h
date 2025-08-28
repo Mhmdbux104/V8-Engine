@@ -66,6 +66,7 @@ struct GarbageCollectionFullCycle {
   GarbageCollectionSizes memory_cpp;
   GarbageCollectionLimits old_generation_consumed;
   GarbageCollectionLimits global_consumed;
+  int64_t external_memory_bytes;
   double collection_rate_in_percent = -1.0;
   double collection_rate_cpp_in_percent = -1.0;
   double efficiency_in_bytes_per_us = -1.0;

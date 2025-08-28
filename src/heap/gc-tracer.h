@@ -229,6 +229,9 @@ class V8_EXPORT_PRIVATE GCTracer {
     size_t global_consumed_limit = 0;
     size_t global_consumed_current = 0;
 
+    // External memory at the start of GC.
+    size_t external_memory_bytes = 0;
+
     // Total amount of space either wasted or contained in one of free lists
     // before the current GC.
     size_t start_holes_size = 0;
