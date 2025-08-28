@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06811398_fce25721",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-08-28T12:51:23Z",
+      "side": 1,
+      "message": "PTAL; there will be some follow-ups to remove redundant index passing from some APIs.",
+      "revId": "5640c3fcaacc61f0b69937a4c2da8cbcff34c871",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
