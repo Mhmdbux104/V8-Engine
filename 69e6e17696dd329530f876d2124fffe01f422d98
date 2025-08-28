@@ -16,6 +16,29 @@
       "message": "PTAL, thanks!",
       "revId": "69e6e17696dd329530f876d2124fffe01f422d98",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6007f6ec_86bee1d7",
+        "filename": "src/builtins/builtins-async-disposable-stack.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-08-28T08:56:38Z",
+      "side": 1,
+      "message": "We have a `JSCallable` union, which is `Union\u003cJSBoundFunction, JSFunction, JSObject, JSProxy, JSWrappedFunction\u003e` -- would that be a better fit?",
+      "range": {
+        "startLine": 86,
+        "startChar": 15,
+        "endLine": 86,
+        "endChar": 25
+      },
+      "revId": "69e6e17696dd329530f876d2124fffe01f422d98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
