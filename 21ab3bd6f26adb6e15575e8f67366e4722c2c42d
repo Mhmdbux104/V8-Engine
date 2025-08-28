@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4240f41e_31c5a08e",
+        "filename": "src/regexp/regexp-bytecodes.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-08-28T06:28:47Z",
+      "side": 1,
+      "message": "Driveby: consider renaming CHECK_LT to avoid the naming conflict with `CHECK_LT(...)`. Same below.",
+      "revId": "21ab3bd6f26adb6e15575e8f67366e4722c2c42d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d84dc7e_b74eca66",
+        "filename": "src/regexp/regexp-bytecodes.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-08-28T06:28:47Z",
+      "side": 1,
+      "message": "May be worth expanding on what \u0027addtl logic\u0027 (such as for the newly moved bytecodes) could be.",
+      "revId": "21ab3bd6f26adb6e15575e8f67366e4722c2c42d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6e58d7e_9f28fd26",
+        "filename": "src/regexp/regexp-bytecodes.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-08-28T06:28:47Z",
+      "side": 1,
+      "message": "TODO: Consistently use either Ref or Reference in these methods.",
+      "revId": "21ab3bd6f26adb6e15575e8f67366e4722c2c42d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ced0c6a1_15f48569",
+        "filename": "src/regexp/regexp-code-generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-08-28T06:28:47Z",
+      "side": 1,
+      "message": "To preserve code navigation, have you thought about spelling out these implementations instead of this macro list? Imo it\u0027s worth preserving, given how much such things inconvenience us elsewhere.\n\nEach impl could be very short, with everything but the DispatchByOperand call inside a convenience macro.",
+      "revId": "21ab3bd6f26adb6e15575e8f67366e4722c2c42d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a721b19e_a855b2f7",
+        "filename": "src/regexp/regexp-code-generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-08-28T06:28:47Z",
+      "side": 1,
+      "message": "Please use a dedicated flag.",
+      "revId": "21ab3bd6f26adb6e15575e8f67366e4722c2c42d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76df02fe_690c0235",
+        "filename": "src/regexp/regexp-code-generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-08-28T06:28:47Z",
+      "side": 1,
+      "message": "Reading this, I wonder if labels_used_ is beneficial. We could simply check `labels_[...] \u003d\u003d nullptr` instead and have one data structure instead of two.",
+      "revId": "21ab3bd6f26adb6e15575e8f67366e4722c2c42d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50c33154_1d84b370",
+        "filename": "src/regexp/regexp-code-generator.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-08-28T06:28:47Z",
+      "side": 1,
+      "message": "Suggestion: GetOperandOrLabel",
+      "revId": "21ab3bd6f26adb6e15575e8f67366e4722c2c42d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
