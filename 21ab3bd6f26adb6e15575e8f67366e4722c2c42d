@@ -141,6 +141,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "19fab13d_146eaece",
+        "filename": "src/regexp/regexp-code-generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-08-28T11:59:39Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "d9318f37_3bdad79a",
+      "revId": "21ab3bd6f26adb6e15575e8f67366e4722c2c42d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a721b19e_a855b2f7",
@@ -172,6 +190,24 @@
       "side": 1,
       "message": "Used `--trace-regexp-assembler` now here and in `regexp.cc`.",
       "parentUuid": "a721b19e_a855b2f7",
+      "revId": "21ab3bd6f26adb6e15575e8f67366e4722c2c42d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5d78568_9197a3fd",
+        "filename": "src/regexp/regexp-code-generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-08-28T11:59:39Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "5679fb59_21122162",
       "revId": "21ab3bd6f26adb6e15575e8f67366e4722c2c42d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -225,6 +261,24 @@
       "side": 1,
       "message": "We don\u0027t know the jump targets without the `PreVisit`.\nSure it would work, but then we would need to `Bind` for each bytecode.\nThis is \"problematic\" on arm64 with CFI, where each bind adds a `bti` instruction.\nI renamed `labels_used_` to `jump_targets_`. During our offline discussion I figured that this is a more descriptive name.",
       "parentUuid": "bee5334d_4e580ee3",
+      "revId": "21ab3bd6f26adb6e15575e8f67366e4722c2c42d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fff4c98c_cd2e7569",
+        "filename": "src/regexp/regexp-code-generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-08-28T11:59:39Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "30567b71_5fcbc112",
       "revId": "21ab3bd6f26adb6e15575e8f67366e4722c2c42d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
