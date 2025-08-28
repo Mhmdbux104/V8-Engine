@@ -82,6 +82,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4756bba_bf78f08c",
+        "filename": "src/wasm/canonical-types.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 540,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-08-28T14:24:00Z",
+      "side": 1,
+      "message": "Thanks, makes sense!",
+      "parentUuid": "2b868182_306b40da",
+      "range": {
+        "startLine": 540,
+        "startChar": 36,
+        "endLine": 540,
+        "endChar": 63
+      },
+      "revId": "5640c3fcaacc61f0b69937a4c2da8cbcff34c871",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "76eb7f57_2ffc26c7",
