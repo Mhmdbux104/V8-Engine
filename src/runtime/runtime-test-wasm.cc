@@ -24,6 +24,7 @@
 #include "src/wasm/wasm-engine.h"
 #include "src/wasm/wasm-module.h"
 #include "src/wasm/wasm-objects-inl.h"
+#include "src/wasm/wasm-opcodes-inl.h"
 #include "src/wasm/wasm-result.h"
 #include "src/wasm/wasm-serialization.h"
 
@@ -538,9 +539,107 @@ void PrintRep(Address address, const char* str) {
 
 }  // namespace
 
+static thread_local base::LeakyObject<std::vector<wasm::GlobalTrace>>
+    global_trace;
+static thread_local base::LeakyObject<std::vector<wasm::MemoryTrace>>
+    memory_trace;
+
+std::vector<wasm::GlobalTrace> GetGlobalTrace() { return *global_trace.get(); }
+
+std::vector<wasm::MemoryTrace> GetMemoryTrace() { return *memory_trace.get(); }
+
+void ClearTraces() {
+  global_trace.get()->clear();
+  memory_trace.get()->clear();
+}
+
+std::string BuildMemoryTraceString(wasm::MemoryTrace& trace,
+                                   wasm::NativeModule* native_module) {
+  std::ostringstream ss;
+
+  const uint8_t* pc =
+      native_module->wire_bytes().begin() + trace.frame_position;
+  wasm::WasmOpcode opcode = static_cast<wasm::WasmOpcode>(*pc);
+
+  if (wasm::WasmOpcodes::IsPrefixOpcode(opcode)) {
+    uint32_t index = *reinterpret_cast<const uint32_t*>(pc + 1);
+    if (index > 0xFF) {
+      opcode = wasm::WasmOpcode((*pc) << 12 | index);
+    } else {
+      opcode = wasm::WasmOpcode((*pc) << 8 | index);
+    }
+  }
+
+  ss << std::left << std::setw(8) << ExecutionTierToString(trace.tier)
+     << std::right << " func " << trace.function_index << ", mem "
+     << trace.mem_index << ": " << wasm::WasmOpcodes::OpcodeName(opcode) << " "
+     << (trace.is_store ? "to" : "from") << " " << std::hex << std::setw(16)
+     << std::setfill('0') << trace.offset << std::dec << std::setfill(' ')
+     << " val: ";
+
+  switch (trace.representation) {
+    case MachineRepresentation::kWord8:
+      ss << static_cast<unsigned int>(trace.i8_val);
+      break;
+    case MachineRepresentation::kWord16:
+      ss << trace.i16_val;
+      break;
+    case MachineRepresentation::kWord32:
+      ss << trace.i32_val;
+      break;
+    case MachineRepresentation::kWord64:
+      ss << trace.i64_val;
+      break;
+    case MachineRepresentation::kFloat32:
+      ss << trace.f32_val;
+      break;
+    case MachineRepresentation::kFloat64:
+      ss << trace.f64_val;
+      break;
+    case MachineRepresentation::kSimd128: {
+      uint32_t* p = reinterpret_cast<uint32_t*>(trace.simd_val);
+      ss << std::hex << p[0] << p[1] << p[2] << p[3] << std::dec;
+      break;
+    }
+    default:
+      break;
+  }
+
+  return ss.str();
+}
+
+std::string BuildGlobalTraceString(wasm::GlobalTrace& trace,
+                                   wasm::NativeModule* native_module) {
+  std::ostringstream ss;
+
+  const uint8_t* pc =
+      native_module->wire_bytes().begin() + trace.frame_position;
+  wasm::WasmOpcode opcode = static_cast<wasm::WasmOpcode>(*pc);
+
+  if (wasm::WasmOpcodes::IsPrefixOpcode(opcode)) {
+    uint32_t index = *reinterpret_cast<const uint32_t*>(pc + 1);
+    if (index > 0xFF) {
+      opcode = wasm::WasmOpcode((*pc) << 12 | index);
+    } else {
+      opcode = wasm::WasmOpcode((*pc) << 8 | index);
+    }
+  }
+
+  const wasm::WasmModule* module = native_module->module();
+  wasm::CanonicalValueType type =
+      module->canonical_type(module->globals[trace.global_index].type);
+  wasm::WasmValue value = wasm::WasmValue(trace.value_bytes, type);
+
+  ss << std::left << std::setw(11) << ExecutionTierToString(trace.tier)
+     << std::right << " func:" << std::setw(6) << trace.function_index << " "
+     << wasm::WasmOpcodes::OpcodeName(opcode) << " " << trace.global_index
+     << " val: " << value.to_string();
+
+  return ss.str();
+}
+
 RUNTIME_FUNCTION(Runtime_WasmTraceGlobal) {
   CHECK(v8_flags.trace_wasm_globals);
-
   SealHandleScope scope(isolate);
   if (args.length() != 1 || !IsSmi(args[0])) {
     return CrashUnlessFuzzing(isolate);
@@ -561,15 +660,27 @@ RUNTIME_FUNCTION(Runtime_WasmTraceGlobal) {
   const wasm::WasmGlobal& global =
       instance->module()->globals[info->global_index];
 
-  const char* tier = wasm::ExecutionTierToString(frame->wasm_code()->tier());
+  wasm::ExecutionTier tier = frame->wasm_code()->tier();
 
   wasm::WasmValue value =
       instance->trusted_data(isolate)->GetGlobalValue(isolate, global);
 
-  PrintF("%-11s func:%6d:0x%-4x global.%s %d val: %s\n", tier,
-         frame->function_index(), frame->position(),
-         info->is_store ? "set" : "get", info->global_index,
-         value.to_string().c_str());
+  wasm::GlobalTrace trace = {};
+  trace.function_index = frame->function_index();
+  trace.global_index = info->global_index;
+  trace.frame_position = frame->position();
+  trace.tier = tier;
+  trace.kind = global.type.kind();
+  trace.is_store = info->is_store;
+  value.CopyTo(trace.value_bytes);
+
+  if (v8_flags.fuzzing) {
+    global_trace.get()->push_back(trace);
+  } else {
+    std::string trace_string =
+        BuildGlobalTraceString(trace, frame->native_module());
+    PrintF("%s\n", trace_string.c_str());
+  }
 
   return ReadOnlyRoots(isolate).undefined_value();
 }
@@ -595,50 +706,34 @@ RUNTIME_FUNCTION(Runtime_WasmTraceMemory) {
 #endif  // V8_ENABLE_DRUMBRAKE
   WasmFrame* frame = WasmFrame::cast(it.frame());
 
-  const char* tier = wasm::ExecutionTierToString(frame->wasm_code()->tier());
+  wasm::ExecutionTier tier = frame->wasm_code()->tier();
+  MachineRepresentation mem_rep =
+      static_cast<MachineRepresentation>(info->mem_rep);
 
-  PrintF("%-11s func:%6d:0x%-4x mem:%d %s %016" PRIuPTR " val: ", tier,
-         frame->function_index(), frame->position(), info->mem_index,
-         // Note: The extra leading space makes " store to" the same width as
-         // "load from".
-         info->is_store ? " store to" : "load from", info->offset);
   const Address address =
       reinterpret_cast<Address>(frame->trusted_instance_data()
                                     ->memory_object(info->mem_index)
                                     ->array_buffer()
                                     ->backing_store()) +
       info->offset;
-  switch (static_cast<MachineRepresentation>(info->mem_rep)) {
-    case MachineRepresentation::kWord8:
-      PrintRep<uint8_t>(address, "i8");
-      break;
-    case MachineRepresentation::kWord16:
-      PrintRep<uint16_t>(address, "i16");
-      break;
-    case MachineRepresentation::kWord32:
-      PrintRep<uint32_t>(address, "i32");
-      break;
-    case MachineRepresentation::kWord64:
-      PrintRep<uint64_t>(address, "i64");
-      break;
-    case MachineRepresentation::kFloat32:
-      PrintRep<float, uint32_t>(address, "f32");
-      break;
-    case MachineRepresentation::kFloat64:
-      PrintRep<double, uint64_t>(address, "f64");
-      break;
-    case MachineRepresentation::kSimd128: {
-      const auto a = base::ReadLittleEndianValue<uint32_t>(address);
-      const auto b = base::ReadLittleEndianValue<uint32_t>(address + 4);
-      const auto c = base::ReadLittleEndianValue<uint32_t>(address + 8);
-      const auto d = base::ReadLittleEndianValue<uint32_t>(address + 12);
-      PrintF("s128:%u %u %u %u / %08x %08x %08x %08x\n", a, b, c, d, a, b, c,
-             d);
-      break;
-    }
-    default:
-      PrintF("unknown\n");
-      break;
+
+  wasm::MemoryTrace trace = {};
+  trace.offset = info->offset;
+  trace.function_index = frame->function_index();
+  trace.mem_index = info->mem_index;
+  trace.tier = tier;
+  trace.representation = mem_rep;
+  trace.is_store = info->is_store;
+  trace.frame_position = frame->position();
+  memcpy(trace.value_bytes, reinterpret_cast<void*>(address),
+         ElementSizeInBytes(mem_rep));
+
+  if (v8_flags.fuzzing) {
+    memory_trace.get()->push_back(trace);
+  } else {
+    std::string trace_string =
+        BuildMemoryTraceString(trace, frame->native_module());
+    PrintF("%s\n", trace_string.c_str());
   }
 
   return ReadOnlyRoots(isolate).undefined_value();
