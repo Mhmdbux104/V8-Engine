@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77011ac5_dd792aa6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-08-28T08:20:30Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "3b466d20d12637f193f7e9561ca692bb19088af3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0b25170_305c67e0",
+        "filename": "src/wasm/fuzzing/random-module-generation.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-08-28T08:20:30Z",
+      "side": 1,
+      "message": "So IIUC this is intentionally an implicit conversion?",
+      "revId": "3b466d20d12637f193f7e9561ca692bb19088af3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
