@@ -16,6 +16,91 @@
       "message": "PTAL",
       "revId": "8f0a40c5b3dbd415d1bcf9f34f80cf78b6438c33",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "388c1f2f_10474900",
+        "filename": "src/regexp/regexp-bytecodes.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-08-28T07:13:09Z",
+      "side": 1,
+      "message": "Double-checking: the kStackCheckFlag is unconditionally emitted as 4 bytes.  Will size and offset calculations in this file handle this correctly, given that it\u0027s specified as 1 byte above? Also, big endian.",
+      "revId": "8f0a40c5b3dbd415d1bcf9f34f80cf78b6438c33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e88b55b9_40091253",
+        "filename": "src/regexp/regexp-bytecodes.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-08-28T07:13:09Z",
+      "side": 1,
+      "message": "A cleanup task for later: names could be clearer. For example, CheckPositionInBounds, CheckCharacterEqual, CheckCharacterNotEqual, ...",
+      "revId": "8f0a40c5b3dbd415d1bcf9f34f80cf78b6438c33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47d66e21_1cb05807",
+        "filename": "src/regexp/regexp-bytecodes.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-08-28T07:13:09Z",
+      "side": 1,
+      "message": "Double-checking: is this correct? cp_offset is packed signed 24 bits.",
+      "revId": "8f0a40c5b3dbd415d1bcf9f34f80cf78b6438c33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f1e7868_51a5a0bf",
+        "filename": "src/regexp/regexp-code-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-08-28T07:13:09Z",
+      "side": 1,
+      "message": "Maybe worth an IsPadding predicate, unless this is the only use.",
+      "revId": "8f0a40c5b3dbd415d1bcf9f34f80cf78b6438c33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a2ad855_2ef8e84a",
+        "filename": "src/regexp/regexp-macro-assembler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-08-28T07:13:09Z",
+      "side": 1,
+      "message": "sizeof(bool) is implementation-defined, shall we make this uint8_t instead?",
+      "revId": "8f0a40c5b3dbd415d1bcf9f34f80cf78b6438c33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
