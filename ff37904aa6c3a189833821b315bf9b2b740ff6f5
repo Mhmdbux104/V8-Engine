@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "efb0e5a1_4b90774a",
+        "filename": "src/diagnostics/objects-debug.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-08-28T13:51:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c5681343_e7ff7451",
+      "range": {
+        "startLine": 394,
+        "startChar": 6,
+        "endLine": 394,
+        "endChar": 57
+      },
+      "revId": "ff37904aa6c3a189833821b315bf9b2b740ff6f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "02c3d78f_d3252183",
@@ -129,6 +153,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7dd2a185_5e1d5289",
+        "filename": "src/objects/tagged-impl-inl.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-08-28T13:51:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9d657efa_1ff56335",
+      "range": {
+        "startLine": 29,
+        "startChar": 9,
+        "endLine": 29,
+        "endChar": 49
+      },
+      "revId": "ff37904aa6c3a189833821b315bf9b2b740ff6f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "34851f5a_752e724f",
@@ -146,6 +194,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0dbd49b_79296842",
+        "filename": "src/runtime/runtime-literals.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-08-28T13:51:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "34851f5a_752e724f",
+      "revId": "ff37904aa6c3a189833821b315bf9b2b740ff6f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cbd2ae43_805b4ee7",
@@ -159,6 +225,30 @@
       "writtenOn": "2025-08-28T12:39:19Z",
       "side": 1,
       "message": "Nit: it might be nicer to unindent the thing instead:\n```\n  if (!value.GetHeapObject(isolate, \u0026value_heap_object) ||\n      IsAnyHole(value_heap_object)) {\n    continue;\n  }\n```",
+      "range": {
+        "startLine": 491,
+        "startChar": 0,
+        "endLine": 492,
+        "endChar": 46
+      },
+      "revId": "ff37904aa6c3a189833821b315bf9b2b740ff6f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb946ef8_978fdb4a",
+        "filename": "src/runtime/runtime-literals.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 492,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-08-28T13:51:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cbd2ae43_805b4ee7",
       "range": {
         "startLine": 491,
         "startChar": 0,
