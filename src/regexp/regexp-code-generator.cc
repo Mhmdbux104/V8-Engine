@@ -46,14 +46,14 @@ RegExpCodeGenerator::Result RegExpCodeGenerator::Assemble(
 }
 
 template <typename Operands, typename Operands::Operand Operand>
-auto RegExpCodeGenerator::GetArgumentValue(const uint8_t* pc) {
+auto RegExpCodeGenerator::GetArgumentValue(const uint8_t* pc) const {
   constexpr RegExpBytecodeOperandType op_type = Operands::Type(Operand);
   auto value = Operands::template Get<Operand>(pc);
 
   // If the operand is a Label, we return the Label created during the first
   // pass instead of an offset to the bytecode.
   if constexpr (op_type == ReBcOpType::kLabel) {
-    return &labels_[value];
+    return GetLabel(value);
   } else {
     return value;
   }
@@ -96,6 +96,212 @@ BASIC_BYTECODE_LIST(GENERATE_VISIT_METHOD)
 
 #undef GENERATE_VISIT_METHOD
 
+template <>
+void RegExpCodeGenerator::Visit<RegExpBytecode::kBacktrack>() {
+  __ Backtrack();
+}
+
+namespace {
+
+Handle<ByteArray> CreateBitTableByteArray(Isolate* isolate,
+                                          const uint8_t* table_data) {
+  Handle<ByteArray> table =
+      isolate->factory()->NewByteArray(RegExpMacroAssembler::kTableSize);
+  for (int i = 0; i < RegExpMacroAssembler::kTableSize / kBitsPerByte; i++) {
+    uint8_t byte = *table_data;
+    table_data++;
+    for (int j = 0; j < kBitsPerByte; j++) {
+      bool bit_set = (byte & (i << j)) != 0;
+      table->set(i + j, bit_set);
+    }
+  }
+  return table;
+}
+
+}  // namespace
+
+template <>
+void RegExpCodeGenerator::Visit<RegExpBytecode::kCheckBitInTable>() {
+  using Operands = RegExpBytecodeOperands<RegExpBytecode::kCheckBitInTable>;
+  const uint8_t* pc = iter_.current_address();
+  auto on_bit_set = Operands::Get<Operands::on_bit_set>(pc);
+  auto table_data = Operands::Get<Operands::table>(pc);
+  Handle<ByteArray> table = CreateBitTableByteArray(isolate_, table_data);
+  __ CheckBitInTable(table, GetLabel(on_bit_set));
+}
+
+template <>
+void RegExpCodeGenerator::Visit<
+    RegExpBytecode::kLoadCurrentCharacterUnchecked>() {
+  using Operands =
+      RegExpBytecodeOperands<RegExpBytecode::kLoadCurrentCharacterUnchecked>;
+  const uint8_t* pc = iter_.current_address();
+  auto cp_offset = Operands::Get<Operands::cp_offset>(pc);
+  constexpr int chars = 1;
+  __ LoadCurrentCharacterImpl(cp_offset, nullptr, false, chars, chars);
+}
+
+template <>
+void RegExpCodeGenerator::Visit<RegExpBytecode::kLoad2CurrentChars>() {
+  using Operands = RegExpBytecodeOperands<RegExpBytecode::kLoad2CurrentChars>;
+  const uint8_t* pc = iter_.current_address();
+  auto cp_offset = Operands::Get<Operands::cp_offset>(pc);
+  auto on_failure = Operands::Get<Operands::on_failure>(pc);
+  constexpr int chars = 2;
+  __ LoadCurrentCharacterImpl(cp_offset, GetLabel(on_failure), true, chars,
+                              chars);
+}
+
+template <>
+void RegExpCodeGenerator::Visit<RegExpBytecode::kLoad2CurrentCharsUnchecked>() {
+  using Operands =
+      RegExpBytecodeOperands<RegExpBytecode::kLoad2CurrentCharsUnchecked>;
+  const uint8_t* pc = iter_.current_address();
+  auto cp_offset = Operands::Get<Operands::cp_offset>(pc);
+  constexpr int chars = 2;
+  __ LoadCurrentCharacterImpl(cp_offset, nullptr, false, chars, chars);
+}
+
+template <>
+void RegExpCodeGenerator::Visit<RegExpBytecode::kLoad4CurrentChars>() {
+  using Operands = RegExpBytecodeOperands<RegExpBytecode::kLoad4CurrentChars>;
+  const uint8_t* pc = iter_.current_address();
+  auto cp_offset = Operands::Get<Operands::cp_offset>(pc);
+  auto on_failure = Operands::Get<Operands::on_failure>(pc);
+  constexpr int chars = 4;
+  __ LoadCurrentCharacterImpl(cp_offset, GetLabel(on_failure), true, chars,
+                              chars);
+}
+
+template <>
+void RegExpCodeGenerator::Visit<RegExpBytecode::kLoad4CurrentCharsUnchecked>() {
+  using Operands =
+      RegExpBytecodeOperands<RegExpBytecode::kLoad4CurrentCharsUnchecked>;
+  const uint8_t* pc = iter_.current_address();
+  auto cp_offset = Operands::Get<Operands::cp_offset>(pc);
+  constexpr int chars = 4;
+  __ LoadCurrentCharacterImpl(cp_offset, nullptr, false, chars, chars);
+}
+
+template <>
+void RegExpCodeGenerator::Visit<RegExpBytecode::kCheck4Chars>() {
+  using Operands = RegExpBytecodeOperands<RegExpBytecode::kCheck4Chars>;
+  const uint8_t* pc = iter_.current_address();
+  auto characters = Operands::Get<Operands::characters>(pc);
+  auto on_equal = Operands::Get<Operands::on_equal>(pc);
+  __ CheckCharacter(characters, GetLabel(on_equal));
+}
+
+template <>
+void RegExpCodeGenerator::Visit<RegExpBytecode::kCheckNot4Chars>() {
+  using Operands = RegExpBytecodeOperands<RegExpBytecode::kCheckNot4Chars>;
+  const uint8_t* pc = iter_.current_address();
+  auto characters = Operands::Get<Operands::characters>(pc);
+  auto on_not_equal = Operands::Get<Operands::on_not_equal>(pc);
+  __ CheckNotCharacter(characters, GetLabel(on_not_equal));
+}
+
+template <>
+void RegExpCodeGenerator::Visit<RegExpBytecode::kAndCheck4Chars>() {
+  using Operands = RegExpBytecodeOperands<RegExpBytecode::kAndCheck4Chars>;
+  const uint8_t* pc = iter_.current_address();
+  auto characters = Operands::Get<Operands::characters>(pc);
+  auto mask = Operands::Get<Operands::mask>(pc);
+  auto on_equal = Operands::Get<Operands::on_equal>(pc);
+  __ CheckCharacterAfterAnd(characters, mask, GetLabel(on_equal));
+}
+
+template <>
+void RegExpCodeGenerator::Visit<RegExpBytecode::kAndCheckNot4Chars>() {
+  using Operands = RegExpBytecodeOperands<RegExpBytecode::kAndCheckNot4Chars>;
+  const uint8_t* pc = iter_.current_address();
+  auto characters = Operands::Get<Operands::characters>(pc);
+  auto mask = Operands::Get<Operands::mask>(pc);
+  auto on_not_equal = Operands::Get<Operands::on_not_equal>(pc);
+  __ CheckNotCharacterAfterAnd(characters, mask, GetLabel(on_not_equal));
+}
+
+template <>
+void RegExpCodeGenerator::Visit<RegExpBytecode::kAdvanceCpAndGoto>() {
+  using Operands = RegExpBytecodeOperands<RegExpBytecode::kAdvanceCpAndGoto>;
+  const uint8_t* pc = iter_.current_address();
+  auto by = Operands::Get<Operands::by>(pc);
+  auto on_goto = Operands::Get<Operands::on_goto>(pc);
+  __ AdvanceCurrentPosition(by);
+  __ GoTo(GetLabel(on_goto));
+}
+
+template <>
+void RegExpCodeGenerator::Visit<RegExpBytecode::kCheckNotBackRef>() {
+  using Operands = RegExpBytecodeOperands<RegExpBytecode::kCheckNotBackRef>;
+  const uint8_t* pc = iter_.current_address();
+  auto start_reg = Operands::Get<Operands::start_reg>(pc);
+  auto on_not_equal = Operands::Get<Operands::on_not_equal>(pc);
+  __ CheckNotBackReference(start_reg, false, GetLabel(on_not_equal));
+}
+
+template <>
+void RegExpCodeGenerator::Visit<RegExpBytecode::kCheckNotBackRefNoCase>() {
+  using Operands =
+      RegExpBytecodeOperands<RegExpBytecode::kCheckNotBackRefNoCase>;
+  const uint8_t* pc = iter_.current_address();
+  auto start_reg = Operands::Get<Operands::start_reg>(pc);
+  auto on_not_equal = Operands::Get<Operands::on_not_equal>(pc);
+  __ CheckNotBackReferenceIgnoreCase(start_reg, false, false,
+                                     GetLabel(on_not_equal));
+}
+
+template <>
+void RegExpCodeGenerator::Visit<
+    RegExpBytecode::kCheckNotBackRefNoCaseUnicode>() {
+  using Operands =
+      RegExpBytecodeOperands<RegExpBytecode::kCheckNotBackRefNoCaseUnicode>;
+  const uint8_t* pc = iter_.current_address();
+  auto start_reg = Operands::Get<Operands::start_reg>(pc);
+  auto on_not_equal = Operands::Get<Operands::on_not_equal>(pc);
+  __ CheckNotBackReferenceIgnoreCase(start_reg, false, true,
+                                     GetLabel(on_not_equal));
+}
+
+template <>
+void RegExpCodeGenerator::Visit<RegExpBytecode::kCheckNotBackRefBackward>() {
+  using Operands =
+      RegExpBytecodeOperands<RegExpBytecode::kCheckNotBackRefBackward>;
+  const uint8_t* pc = iter_.current_address();
+  auto start_reg = Operands::Get<Operands::start_reg>(pc);
+  auto on_not_equal = Operands::Get<Operands::on_not_equal>(pc);
+  __ CheckNotBackReference(start_reg, true, GetLabel(on_not_equal));
+}
+
+template <>
+void RegExpCodeGenerator::Visit<
+    RegExpBytecode::kCheckNotBackRefNoCaseBackward>() {
+  using Operands =
+      RegExpBytecodeOperands<RegExpBytecode::kCheckNotBackRefNoCaseBackward>;
+  const uint8_t* pc = iter_.current_address();
+  auto start_reg = Operands::Get<Operands::start_reg>(pc);
+  auto on_not_equal = Operands::Get<Operands::on_not_equal>(pc);
+  __ CheckNotBackReferenceIgnoreCase(start_reg, true, false,
+                                     GetLabel(on_not_equal));
+}
+
+template <>
+void RegExpCodeGenerator::Visit<
+    RegExpBytecode::kCheckNotBackRefNoCaseUnicodeBackward>() {
+  using Operands = RegExpBytecodeOperands<
+      RegExpBytecode::kCheckNotBackRefNoCaseUnicodeBackward>;
+  const uint8_t* pc = iter_.current_address();
+  auto start_reg = Operands::Get<Operands::start_reg>(pc);
+  auto on_not_equal = Operands::Get<Operands::on_not_equal>(pc);
+  __ CheckNotBackReferenceIgnoreCase(start_reg, true, true,
+                                     GetLabel(on_not_equal));
+}
+
+template <>
+void RegExpCodeGenerator::Visit<RegExpBytecode::kCheckNotRegsEqual>() {
+  UNREACHABLE();
+}
+
 template <RegExpBytecode bc>
 void RegExpCodeGenerator::Visit() {
   if (v8_flags.trace_regexp_assembler) {
@@ -130,6 +336,11 @@ void RegExpCodeGenerator::VisitBytecodes() {
     RegExpBytecodes::DispatchOnBytecode(
         iter_.current_bytecode(), [this]<RegExpBytecode bc>() { Visit<bc>(); });
   }
+}
+
+Label* RegExpCodeGenerator::GetLabel(uint32_t offset) const {
+  DCHECK(jump_targets_.Contains(offset));
+  return &labels_[offset];
 }
 
 }  // namespace internal
