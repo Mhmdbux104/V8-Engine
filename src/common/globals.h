@@ -453,6 +453,8 @@ constexpr uint32_t kDefaultMaxWasmCodeSpaceSizeMb = 1024;
 // Align IsolateData to a most common CPU cache line size.
 constexpr size_t kIsolateDataAlignment = 64;
 
+constexpr size_t kReadOnlyReservationSize = 16 * 1024 * 1024;
+
 #if V8_HOST_ARCH_64_BIT
 constexpr int kSystemPointerSizeLog2 = 3;
 constexpr intptr_t kIntptrSignBit =
