@@ -16,6 +16,24 @@
       "message": "I am using chunk here for now ;)",
       "revId": "9d38555fe6e963ac08bcdc4f0899c553109d7a97",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3d6df1d_8a44413f",
+        "filename": "src/heap/heap-allocator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 455,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-08-28T07:20:40Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "bcb160ae_60ca2d25",
+      "revId": "9d38555fe6e963ac08bcdc4f0899c553109d7a97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
