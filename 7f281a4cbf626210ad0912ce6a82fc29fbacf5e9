@@ -100,6 +100,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c6f78de_950a7364",
+        "filename": "src/compiler/backend/riscv/code-generator-riscv.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5014,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-08-28T05:44:37Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "6d35203a_e00f3284",
+      "revId": "7f281a4cbf626210ad0912ce6a82fc29fbacf5e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2228c60d_8173e8b8",
@@ -131,6 +149,24 @@
       "side": 1,
       "message": "Since the pop_reg and t0 register don\u0027t need to be retained here, so can we directly use CalcScaledAddress here? @yahan@iscas.ac.cn",
       "parentUuid": "2228c60d_8173e8b8",
+      "revId": "7f281a4cbf626210ad0912ce6a82fc29fbacf5e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87b10afb_f8e0f4d3",
+        "filename": "src/compiler/backend/riscv/code-generator-riscv.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5018,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-08-28T05:44:37Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "180e92e8_f1722f3f",
       "revId": "7f281a4cbf626210ad0912ce6a82fc29fbacf5e9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
