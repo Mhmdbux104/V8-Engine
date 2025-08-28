@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8e681e0_599efd96",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-08-28T13:58:14Z",
+      "side": 1,
+      "message": "As discussed with both of you, I think a non-fixed seed has advantages over the current fixed seed. Does this need more consideration or should we just land this and see what happens?\nIs there a bug I can link?",
+      "revId": "353444a34ae602b9231b6a25bd639fb6b5f3bec8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
