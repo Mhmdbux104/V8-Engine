@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b868182_306b40da",
+        "filename": "src/wasm/canonical-types.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 540,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-08-28T14:22:33Z",
+      "side": 1,
+      "message": "Yes, we use the offset both with the module-specific `recgroup_start` and the `canonical_recgroup_start`.\nAlternatives would be:\n1. Compute the canonical index as roughly `canonical_recgroup_start + (module_type_idx - recgroup_start)`, or\n2. Pass four values: module recgroup start, module index, canonical recgroup start, canonical index. We would have to compute everything in the caller then.\n\nFrom these alternatives, I prefered the current implementation.\nAlso, this is a private method only with only two or three callers, so it does not need to be super failure-proof IMO.",
+      "parentUuid": "61a57cfa_9ba7acbc",
+      "range": {
+        "startLine": 540,
+        "startChar": 36,
+        "endLine": 540,
+        "endChar": 63
+      },
+      "revId": "5640c3fcaacc61f0b69937a4c2da8cbcff34c871",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "76eb7f57_2ffc26c7",
@@ -71,6 +95,24 @@
       "writtenOn": "2025-08-28T13:40:37Z",
       "side": 1,
       "message": "To double check / clarify: We cannot add a (slow) `DCHECK(wasm::GetTypeCanonicalizer().LookupFunctionSignature(index) \u003d\u003d sig)` here to avoid user error (passing the wrong index), because at the point where we build this signature, it hasn\u0027t been inserted into the type canonicalizer yet, and that\u0027s why you added the checks like `DCHECK_EQ(canonical.function_sig-\u003eindex(), new_canonical_index);` above, right?",
+      "revId": "5640c3fcaacc61f0b69937a4c2da8cbcff34c871",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5b33040_4d8b8404",
+        "filename": "src/wasm/value-type.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-08-28T14:22:33Z",
+      "side": 1,
+      "message": "Right. The follow-up CL adds one more strategic `DCHECK` to verify consistency: https://chromium-review.googlesource.com/c/v8/v8/+/6895243/2/src/wasm/canonical-types.cc",
+      "parentUuid": "76eb7f57_2ffc26c7",
       "revId": "5640c3fcaacc61f0b69937a4c2da8cbcff34c871",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
