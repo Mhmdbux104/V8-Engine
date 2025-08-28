@@ -239,8 +239,8 @@ static void SandboxIsWritableImpl(
     return;
   }
 
-  MemoryChunkMetadata* chunk = MemoryChunkMetadata::FromHeapObject(obj);
-  bool is_writable = chunk->IsWritable();
+  BasePage* page = BasePage::FromHeapObject(obj);
+  bool is_writable = page->IsWritable();
   info.GetReturnValue().Set(is_writable);
 }
 

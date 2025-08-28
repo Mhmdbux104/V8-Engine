@@ -27,8 +27,8 @@ MutablePageMetadata::MutablePageMetadata(Heap* heap, BaseSpace* space,
                                          VirtualMemory reservation,
                                          PageSize page_size,
                                          Executability executability)
-    : MemoryChunkMetadata(heap, space, chunk_size, area_start, area_end,
-                          std::move(reservation), executability) {
+    : BasePage(heap, space, chunk_size, area_start, area_end,
+               std::move(reservation), executability) {
   DCHECK_NE(space->identity(), RO_SPACE);
 
   if (page_size == PageSize::kRegular) {
