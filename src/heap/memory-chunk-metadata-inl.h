@@ -14,35 +14,32 @@ namespace v8 {
 namespace internal {
 
 // static
-MemoryChunkMetadata* MemoryChunkMetadata::FromAddress(Address a) {
+BasePage* BasePage::FromAddress(Address a) {
   return MemoryChunk::FromAddress(a)->Metadata();
 }
 
 // static
-MemoryChunkMetadata* MemoryChunkMetadata::FromAddress(const Isolate* i,
-                                                      Address a) {
+BasePage* BasePage::FromAddress(const Isolate* i, Address a) {
   return MemoryChunk::FromAddress(a)->Metadata(i);
 }
 
 // static
-MemoryChunkMetadata* MemoryChunkMetadata::FromHeapObject(Tagged<HeapObject> o) {
+BasePage* BasePage::FromHeapObject(Tagged<HeapObject> o) {
   return FromAddress(o.ptr());
 }
 
 // static
-MemoryChunkMetadata* MemoryChunkMetadata::FromHeapObject(const Isolate* i,
-                                                         Tagged<HeapObject> o) {
+BasePage* BasePage::FromHeapObject(const Isolate* i, Tagged<HeapObject> o) {
   return FromAddress(i, o.ptr());
 }
 
 // static
-MemoryChunkMetadata* MemoryChunkMetadata::FromHeapObject(
-    const HeapObjectLayout* o) {
+BasePage* BasePage::FromHeapObject(const HeapObjectLayout* o) {
   return FromAddress(reinterpret_cast<Address>(o));
 }
 
 // static
-void MemoryChunkMetadata::UpdateHighWaterMark(Address mark) {
+void BasePage::UpdateHighWaterMark(Address mark) {
   if (mark == kNullAddress) {
     return;
   }
@@ -50,7 +47,7 @@ void MemoryChunkMetadata::UpdateHighWaterMark(Address mark) {
   // top points to the next address after the chunk, which effectively belongs
   // to another chunk. See the comment to
   // PageMetadata::FromAllocationAreaAddress.
-  MemoryChunkMetadata* chunk = MemoryChunkMetadata::FromAddress(mark - 1);
+  BasePage* chunk = BasePage::FromAddress(mark - 1);
   intptr_t new_mark = static_cast<intptr_t>(mark - chunk->ChunkAddress());
   intptr_t old_mark = chunk->high_water_mark_.load(std::memory_order_relaxed);
   while ((new_mark > old_mark) &&
@@ -59,7 +56,7 @@ void MemoryChunkMetadata::UpdateHighWaterMark(Address mark) {
   }
 }
 
-AllocationSpace MemoryChunkMetadata::owner_identity() const {
+AllocationSpace BasePage::owner_identity() const {
   {
     AllowSandboxAccess temporary_sandbox_access;
     DCHECK_EQ(owner() == nullptr, Chunk()->InReadOnlySpace());

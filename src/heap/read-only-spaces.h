@@ -26,7 +26,7 @@ class MemoryAllocator;
 class ReadOnlyHeap;
 class SnapshotByteSource;
 
-class ReadOnlyPageMetadata : public MemoryChunkMetadata {
+class ReadOnlyPageMetadata : public BasePage {
  public:
   ReadOnlyPageMetadata(Heap* heap, BaseSpace* space, size_t chunk_size,
                        Address area_start, Address area_end,
@@ -195,7 +195,7 @@ class ReadOnlySpace : public BaseSpace {
   size_t Capacity() const { return capacity_; }
 
   // Returns the index within pages_. The chunk must be part of this space.
-  size_t IndexOf(const MemoryChunkMetadata* chunk) const;
+  size_t IndexOf(const BasePage* chunk) const;
 
   bool ContainsSlow(Address addr) const;
   V8_EXPORT_PRIVATE void ShrinkPages();
@@ -270,10 +270,9 @@ namespace base {
 // structures, e.g. std::unordered_set<ReadOnlyPageMetadata*,
 // base::hash<ReadOnlyPageMetadata*>
 template <>
-struct hash<i::ReadOnlyPageMetadata*> : hash<i::MemoryChunkMetadata*> {};
+struct hash<i::ReadOnlyPageMetadata*> : hash<i::BasePage*> {};
 template <>
-struct hash<const i::ReadOnlyPageMetadata*>
-    : hash<const i::MemoryChunkMetadata*> {};
+struct hash<const i::ReadOnlyPageMetadata*> : hash<const i::BasePage*> {};
 }  // namespace base
 
 }  // namespace v8

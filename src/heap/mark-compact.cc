@@ -1424,9 +1424,8 @@ class RecordMigratedSlotVisitor
       return;
     }
 
-    MemoryChunkMetadata* host_page = host_chunk->Metadata(heap_->isolate());
-    const MemoryChunkMetadata* value_page =
-        value_chunk->Metadata(heap_->isolate());
+    BasePage* host_page = host_chunk->Metadata(heap_->isolate());
+    const BasePage* value_page = value_chunk->Metadata(heap_->isolate());
     if (value_page->is_writable_shared() && !host_page->is_writable_shared()) {
       if (value_page->is_trusted() && host_page->is_trusted()) {
         RememberedSet<TRUSTED_TO_SHARED_TRUSTED>::Insert<
