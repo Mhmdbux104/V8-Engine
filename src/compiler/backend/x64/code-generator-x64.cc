@@ -5,10 +5,12 @@
 #include <limits>
 #include <optional>
 
+#include "src/base/compiler-specific.h"
 #include "src/base/logging.h"
 #include "src/base/overflowing-math.h"
 #include "src/builtins/builtins.h"
 #include "src/codegen/assembler.h"
+#include "src/codegen/bailout-reason.h"
 #include "src/codegen/cpu-features.h"
 #include "src/codegen/external-reference.h"
 #include "src/codegen/interface-descriptors-inl.h"
@@ -469,6 +471,43 @@ class OutOfLineRecordWrite final : public OutOfLineCode {
 #if V8_ENABLE_STICKY_MARK_BITS_BOOL
   Label stub_call_;
 #endif  // V8_ENABLE_STICKY_MARK_BITS_BOOL
+};
+
+class OutOfLineVerifySkippedWriteBarrier final : public OutOfLineCode {
+ public:
+  OutOfLineVerifySkippedWriteBarrier(CodeGenerator* gen, Register object,
+                                     Operand operand, Register value,
+                                     Register scratch0, Register scratch1,
+                                     StubCallMode stub_mode)
+      : OutOfLineCode(gen),
+        object_(object),
+        operand_(operand),
+        value_(value),
+        scratch0_(scratch0),
+        scratch1_(scratch1),
+        stub_mode_(stub_mode),
+        zone_(gen->zone()) {}
+
+  void Generate() final {
+    if (COMPRESS_POINTERS_BOOL) {
+      __ DecompressTagged(value_, value_);
+    }
+
+    SaveFPRegsMode const save_fp_mode = frame()->DidAllocateDoubleRegisters()
+                                            ? SaveFPRegsMode::kSave
+                                            : SaveFPRegsMode::kIgnore;
+
+    __ CallVerifySkippedWriteBarrierStub(object_, value_, save_fp_mode);
+  }
+
+ private:
+  Register const object_;
+  Operand const operand_;
+  Register const value_;
+  Register const scratch0_;
+  Register const scratch1_;
+  StubCallMode const stub_mode_ V8_ALLOW_UNUSED;
+  Zone* zone_;
 };
 
 template <std::memory_order order>
@@ -1907,6 +1946,51 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
                        not_zero, ool->entry());
 #endif  // !V8_ENABLE_STICKY_MARK_BITS_BOOL
       __ bind(ool->exit());
+      break;
+    }
+    case kArchStoreNoWriteBarrier:  // Fall through.
+    case kArchAtomicStoreNoWriteBarrier: {
+      // {EmitTSANAwareStore} calls RecordTrapInfoIfNeeded. No need to do it
+      // here.
+      Register object = i.InputRegister(0);
+      size_t index = 0;
+      Operand operand = i.MemoryOperand(&index);
+      Register value = i.InputRegister(index);
+
+      if (v8_flags.verify_write_barriers) {
+        Register scratch0 = i.TempRegister(0);
+        Register scratch1 = i.TempRegister(1);
+
+        auto ool = zone()->New<OutOfLineVerifySkippedWriteBarrier>(
+            this, object, operand, value, scratch0, scratch1,
+            DetermineStubCallMode());
+        __ jmp(ool->entry());
+        __ bind(ool->exit());
+      }
+
+      if (arch_opcode == kArchStoreNoWriteBarrier) {
+        EmitTSANAwareStore<std::memory_order_relaxed>(
+            zone(), this, masm(), operand, value, i, DetermineStubCallMode(),
+            MachineRepresentation::kTagged, instr);
+      } else {
+        DCHECK_EQ(arch_opcode, kArchAtomicStoreNoWriteBarrier);
+        EmitTSANAwareStore<std::memory_order_seq_cst>(
+            zone(), this, masm(), operand, value, i, DetermineStubCallMode(),
+            MachineRepresentation::kTagged, instr);
+      }
+      break;
+    }
+    case kArchStoreIndirectNoWriteBarrier: {
+      size_t index = 0;
+      Operand operand = i.MemoryOperand(&index);
+      Register value = i.InputRegister(index++);
+      IndirectPointerTag tag =
+          static_cast<IndirectPointerTag>(i.InputInt64(index));
+      DCHECK(IsValidIndirectPointerTag(tag));
+
+      EmitTSANAwareStore<std::memory_order_relaxed>(
+          zone(), this, masm(), operand, value, i, DetermineStubCallMode(),
+          MachineRepresentation::kIndirectPointer, instr);
       break;
     }
     case kArchStoreIndirectWithWriteBarrier: {
