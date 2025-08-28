@@ -139,6 +139,24 @@
       "parentUuid": "486694dd_61c099ed",
       "revId": "ead79b1a5a2d78df7e4b8901cfb0e2423fe2be3d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49666272_4dd395a3",
+        "filename": "src/wasm/wrappers-inl.h",
+        "patchSetId": 29
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-08-28T12:45:38Z",
+      "side": 1,
+      "message": "Mhm, I am not sure just initializing `args[0]` to `OpIndex::Invalid()` is correct. There are two possible paths in `InlineWasmFunctionInsideWrapper`: When we don\u0027t inline the body, `args[0]` is set to `implicit_first_arg` in `BuildCallWasmFromWrapper` (https://source.chromium.org/chromium/chromium/src/+/main:v8/src/wasm/wrappers-inl.h;drc\u003d50ade2d8d071e10bc5d53234bb2c0b311c515940;l\u003d205) so the added initialization in `BuildJSToWasmWrapperImpl` line 384 is superfluous. In the other (new) case where we _do_ inline, the next consumer of `args[0]` is in `TryInlineWasmCall` at https://crsrc.org/c/v8/src/compiler/turboshaft/wasm-in-js-inlining-reducer-inl.h;drc\u003d50ade2d8d071e10bc5d53234bb2c0b311c515940;l\u003d1278, which gets passed to the decoder/interface, stored in this field: https://crsrc.org/c/v8/src/compiler/turboshaft/wasm-in-js-inlining-reducer-inl.h;drc\u003d50ade2d8d071e10bc5d53234bb2c0b311c515940;l\u003d1225, and finally used, e.g., in the global.get/set handlers here https://crsrc.org/c/v8/src/compiler/turboshaft/wasm-in-js-inlining-reducer-inl.h;drc\u003d50ade2d8d071e10bc5d53234bb2c0b311c515940;l\u003d550. IIUC, this still contains an invalid value not the correct instance, so this will break body inlining now.\n\nCan you please add a test case as Matthias suggests above or run v8/test/message/wasm-in-js-inlining-turboshaft.js with the both the body and wrapper inlining (i.e., `--turbolev --turboshaft-wasm-in-js-inlining --turbolev-inline-wasm-js-wrappers`)? I would expect it to fail currently. This worked before because the wrapper inlining in the Turbofan frontend did correctly load the instance into the 0th argument.\n\nIn other words: We should load the instance, but do it just once in the case we do not inline (probably best in `InlineWasmFunctionInsideWrapper`?).",
+      "parentUuid": "83700209_eb93eb05",
+      "revId": "ead79b1a5a2d78df7e4b8901cfb0e2423fe2be3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "55dc78bb_8426316f",
+        "filename": "src/wasm/wrappers-inl.h",
+        "patchSetId": 34
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-08-28T12:45:38Z",
+      "side": 1,
+      "message": "Indeed, good idea.",
+      "parentUuid": "28d76871_ec94ca15",
+      "revId": "d5d09540ed46553e22e71b01449a2332928e0ec6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "aa02735b_2316cfa6",
         "filename": "test/message/js-wasm-wrapper-inlining-turbolev-64.js",
         "patchSetId": 34
