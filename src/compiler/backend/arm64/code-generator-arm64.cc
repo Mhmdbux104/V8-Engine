@@ -1341,6 +1341,11 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       __ Bind(ool->exit());
       break;
     }
+    case kArchStoreNoWriteBarrier:
+    case kArchAtomicStoreNoWriteBarrier:
+    case kArchStoreIndirectNoWriteBarrier: {
+      UNREACHABLE();
+    }
     case kArchStackSlot: {
       FrameOffset offset =
           frame_access_state()->GetFrameOffset(i.InputInt32(0));
