@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b799ced6_d719d936",
+        "filename": "src/regexp/regexp-bytecodes.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-08-28T12:47:51Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "727b5843_7a12b799",
+      "range": {
+        "startLine": 152,
+        "startChar": 0,
+        "endLine": 155,
+        "endChar": 77
+      },
+      "revId": "141dad8d6b3f8b7b99fb99cc97f356ef8df17dd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c07cbb05_79cc6931",
@@ -37,6 +61,24 @@
       "writtenOn": "2025-08-28T11:59:39Z",
       "side": 1,
       "message": "```suggestion\n  // E.g. converts an uint32_t bytecode offset to a Label*.\n```",
+      "revId": "141dad8d6b3f8b7b99fb99cc97f356ef8df17dd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7226d907_62fa3f84",
+        "filename": "src/regexp/regexp-code-generator.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-08-28T12:47:51Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "c07cbb05_79cc6931",
       "revId": "141dad8d6b3f8b7b99fb99cc97f356ef8df17dd9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
