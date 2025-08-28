@@ -240,18 +240,21 @@ MaybeDirectHandle<Object> RegExp::Compile(Isolate* isolate,
   }
 
   bool has_been_compiled = false;
+  bool is_linear_executable = false;
 
-  if (v8_flags.default_to_experimental_regexp_engine &&
-      ExperimentalRegExp::CanBeHandled(parse_result.tree, pattern, flags,
-                                       parse_result.capture_count)) {
+  if (v8_flags.enable_experimental_regexp_engine ||
+      v8_flags.enable_experimental_regexp_engine_on_excessive_backtracks) {
+    is_linear_executable = ExperimentalRegExp::CanBeHandled(
+        parse_result.tree, pattern, flags, parse_result.capture_count);
+  }
+  if (v8_flags.default_to_experimental_regexp_engine && is_linear_executable) {
     DCHECK(v8_flags.enable_experimental_regexp_engine);
     ExperimentalRegExp::Initialize(isolate, re, pattern, flags,
                                    parse_result.capture_count);
     has_been_compiled = true;
   } else if (flags & JSRegExp::kLinear) {
     DCHECK(v8_flags.enable_experimental_regexp_engine);
-    if (!ExperimentalRegExp::CanBeHandled(parse_result.tree, pattern, flags,
-                                          parse_result.capture_count)) {
+    if (!is_linear_executable) {
       // TODO(mbid): The error could provide a reason for why the regexp can't
       // be executed in linear time (e.g. due to back references).
       return RegExp::ThrowRegExpException(isolate, flags, pattern,
@@ -282,8 +285,10 @@ MaybeDirectHandle<Object> RegExp::Compile(Isolate* isolate,
   }
   if (!has_been_compiled) {
     const bool can_be_zero_length = parse_result.tree->min_match() == 0;
-    const int bit_field =
-        IrRegExpData::Bits::CanBeZeroLengthBit::encode(can_be_zero_length);
+    using Bits = IrRegExpData::Bits;
+    const uint32_t bit_field =
+        Bits::CanBeZeroLengthBit::encode(can_be_zero_length) |
+        Bits::IsLinearExecutableBit::encode(is_linear_executable);
     RegExpImpl::IrregexpInitialize(isolate, re, pattern, flags,
                                    parse_result.capture_count, backtrack_limit,
                                    bit_field);
@@ -843,6 +848,21 @@ bool RegExpImpl::CompileIrregexpFromBytecode(
   }
   uint32_t backtrack_limit = re_data->backtrack_limit();
   macro_assembler->set_backtrack_limit(backtrack_limit);
+  if (v8_flags.enable_experimental_regexp_engine_on_excessive_backtracks &&
+      re_data->is_linear_executable()) {
+    if (backtrack_limit == JSRegExp::kNoBacktrackLimit) {
+      backtrack_limit = v8_flags.regexp_backtracks_before_fallback;
+    } else {
+      backtrack_limit = std::min(
+          backtrack_limit, v8_flags.regexp_backtracks_before_fallback.value());
+    }
+    re_data->set_backtrack_limit(backtrack_limit);
+    macro_assembler->set_backtrack_limit(backtrack_limit);
+    macro_assembler->set_can_fallback(true);
+  } else {
+    macro_assembler->set_backtrack_limit(backtrack_limit);
+    macro_assembler->set_can_fallback(false);
+  }
 
   RegExpCodeGenerator code_gen{isolate, macro_assembler.get(), bytecode};
   DirectHandle<String> pattern(re_data->source(), isolate);
