@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "925e656d_f8d9954f",
+        "filename": "src/regexp/regexp-code-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-08-28T15:28:22Z",
+      "side": 1,
+      "message": "Not stritcly necessary. But a small little helper never hurts and I thought it is appropriate in this case.\nAnd since we kept the PreVisit phase as discussed previously, having the `DCHECK` is nice.",
+      "parentUuid": "19cba0c7_c99be4b3",
+      "revId": "0bc81670515668538d660c6d70a1f41a89949e66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9606cc74_f34c6994",
         "filename": "src/regexp/regexp-code-generator.cc",
         "patchSetId": 1
@@ -48,6 +66,24 @@
       "writtenOn": "2025-08-28T08:15:05Z",
       "side": 1,
       "message": "Could be nicer to add the return_code arg to `Backtrack` and move it to the simple bytecodes list.",
+      "revId": "0bc81670515668538d660c6d70a1f41a89949e66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca3f90d2_624fc00f",
+        "filename": "src/regexp/regexp-code-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-08-28T15:28:22Z",
+      "side": 1,
+      "message": "Yeah maybe. I see a lot of this synchronizing bytecode/macro-assembler work as a follow up after we got rid of the old bytecode layout.",
+      "parentUuid": "9606cc74_f34c6994",
       "revId": "0bc81670515668538d660c6d70a1f41a89949e66",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -71,6 +107,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2b89937f_d309f8c3",
+        "filename": "src/regexp/regexp-code-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-08-28T15:28:22Z",
+      "side": 1,
+      "message": "Not it\u0027s in bits: https://crsrc.org/c/v8/src/regexp/regexp-macro-assembler.h;drc\u003dd1e6b0dafa60b5a8b590967445937be993d64150;l\u003d41\n1 \u003c\u003c 7 \u003d 128 \u003d 16 bytes.\n\nBut the algorithm was broken nevertheless. Fixed it now.",
+      "parentUuid": "5a0ee56f_b3305ee2",
+      "revId": "0bc81670515668538d660c6d70a1f41a89949e66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4215ac1d_4d5f3f8b",
         "filename": "src/regexp/regexp-code-generator.cc",
         "patchSetId": 1
@@ -82,6 +136,24 @@
       "writtenOn": "2025-08-28T08:15:05Z",
       "side": 1,
       "message": "It\u0027d be nice to make this common setup code a bit more concise. Even just a shorter local alias for RegExpBytecode and RegExpBytecodeOperands would help. And perhaps a macro for the setup boilerplate.",
+      "revId": "0bc81670515668538d660c6d70a1f41a89949e66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0479b908_b38e490c",
+        "filename": "src/regexp/regexp-code-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-08-28T15:28:22Z",
+      "side": 1,
+      "message": "Yeah macro for boilerplate was already on my todo list. Will do in a follow-up.",
+      "parentUuid": "4215ac1d_4d5f3f8b",
       "revId": "0bc81670515668538d660c6d70a1f41a89949e66",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -105,6 +177,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "276b5a5b_2529eb45",
+        "filename": "src/regexp/regexp-code-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-08-28T15:28:22Z",
+      "side": 1,
+      "message": "Added `static_assert`s for length.\nFor `auto` I agree when the variable is used for something (e.g. for `table_data` here). If we don\u0027t do anything with the variable except passing it to the macro assembler, I think `auto` is better.",
+      "parentUuid": "816360c8_5ca311c3",
+      "revId": "0bc81670515668538d660c6d70a1f41a89949e66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fe330b2a_36c37ee9",
         "filename": "src/regexp/regexp-code-generator.cc",
         "patchSetId": 1
@@ -116,6 +206,24 @@
       "writtenOn": "2025-08-28T08:15:05Z",
       "side": 1,
       "message": "Use GetArgumentValue instead?",
+      "revId": "0bc81670515668538d660c6d70a1f41a89949e66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5370663_eb98c96a",
+        "filename": "src/regexp/regexp-code-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-08-28T15:28:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fe330b2a_36c37ee9",
       "revId": "0bc81670515668538d660c6d70a1f41a89949e66",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -133,6 +241,24 @@
       "writtenOn": "2025-08-28T08:15:05Z",
       "side": 1,
       "message": "nit: static constexpr int kChars",
+      "revId": "0bc81670515668538d660c6d70a1f41a89949e66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09d23af4_5974e51f",
+        "filename": "src/regexp/regexp-code-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-08-28T15:28:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ebdccee2_082e2f23",
       "revId": "0bc81670515668538d660c6d70a1f41a89949e66",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -156,6 +282,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ca47cb1d_50043582",
+        "filename": "src/regexp/regexp-code-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-08-28T15:28:22Z",
+      "side": 1,
+      "message": "Yes. This is again something I would like to do after we got rid of the old bytecode layout. Refactorings on the new layout will be much easier then.",
+      "parentUuid": "fed0b535_88565529",
+      "revId": "0bc81670515668538d660c6d70a1f41a89949e66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e748ffd6_4d453bbd",
         "filename": "src/regexp/regexp-code-generator.cc",
         "patchSetId": 1
@@ -167,6 +311,24 @@
       "writtenOn": "2025-08-28T08:15:05Z",
       "side": 1,
       "message": "Needs a comment why.",
+      "revId": "0bc81670515668538d660c6d70a1f41a89949e66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9aa3fa1_b8beaba2",
+        "filename": "src/regexp/regexp-code-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-08-28T15:28:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e748ffd6_4d453bbd",
       "revId": "0bc81670515668538d660c6d70a1f41a89949e66",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
