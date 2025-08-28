@@ -56,6 +56,30 @@
       },
       "revId": "2e6dfb607529e86834e8a94773fffea4747d0b3a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5375cd1_abae1320",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 4211,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-08-28T14:03:16Z",
+      "side": 1,
+      "message": "This is a slot in non-RO space that points to a heap object -- probably between the slot being recorded and being updated, it was set to the hole? Let me double check what it was that failed beforehand.",
+      "parentUuid": "01c3675b_7914f6d4",
+      "range": {
+        "startLine": 4211,
+        "startChar": 18,
+        "endLine": 4211,
+        "endChar": 33
+      },
+      "revId": "2e6dfb607529e86834e8a94773fffea4747d0b3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
