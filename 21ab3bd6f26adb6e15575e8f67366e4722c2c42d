@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f58dfb8_33341227",
+        "filename": "src/regexp/regexp-bytecodes.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-08-28T11:44:30Z",
+      "side": 1,
+      "message": "The old style (Snake case) bytecodes will be replaced by the new ones soon (tm). So I don\u0027t think it is worth putting any more time into renaming them.",
+      "parentUuid": "4240f41e_31c5a08e",
+      "revId": "21ab3bd6f26adb6e15575e8f67366e4722c2c42d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4d84dc7e_b74eca66",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b3aef86_9d05ceba",
+        "filename": "src/regexp/regexp-bytecodes.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-08-28T11:44:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4d84dc7e_b74eca66",
+      "revId": "21ab3bd6f26adb6e15575e8f67366e4722c2c42d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d6e58d7e_9f28fd26",
@@ -48,6 +84,24 @@
       "writtenOn": "2025-08-28T06:28:47Z",
       "side": 1,
       "message": "TODO: Consistently use either Ref or Reference in these methods.",
+      "revId": "21ab3bd6f26adb6e15575e8f67366e4722c2c42d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b59cc321_e398287e",
+        "filename": "src/regexp/regexp-bytecodes.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-08-28T11:44:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d6e58d7e_9f28fd26",
       "revId": "21ab3bd6f26adb6e15575e8f67366e4722c2c42d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -71,6 +125,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d9318f37_3bdad79a",
+        "filename": "src/regexp/regexp-code-generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-08-28T11:44:30Z",
+      "side": 1,
+      "message": "My plan was to change this after all bytecodes are implemented. I wanted to change the current templated `Visit\u003cName\u003e` to `VisitName` for better debuggability and navigation. But for now the templated version is very convenient as long as not all bytecodes are implemented.\nI will check the explicit declaration in a follow-up when I introduce a Macro for all the boilerplate.",
+      "parentUuid": "ced0c6a1_15f48569",
+      "revId": "21ab3bd6f26adb6e15575e8f67366e4722c2c42d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a721b19e_a855b2f7",
         "filename": "src/regexp/regexp-code-generator.cc",
         "patchSetId": 4
@@ -82,6 +154,24 @@
       "writtenOn": "2025-08-28T06:28:47Z",
       "side": 1,
       "message": "Please use a dedicated flag.",
+      "revId": "21ab3bd6f26adb6e15575e8f67366e4722c2c42d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5679fb59_21122162",
+        "filename": "src/regexp/regexp-code-generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-08-28T11:44:30Z",
+      "side": 1,
+      "message": "Used `--trace-regexp-assembler` now here and in `regexp.cc`.",
+      "parentUuid": "a721b19e_a855b2f7",
       "revId": "21ab3bd6f26adb6e15575e8f67366e4722c2c42d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -123,6 +213,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "30567b71_5fcbc112",
+        "filename": "src/regexp/regexp-code-generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-08-28T11:44:30Z",
+      "side": 1,
+      "message": "We don\u0027t know the jump targets without the `PreVisit`.\nSure it would work, but then we would need to `Bind` for each bytecode.\nThis is \"problematic\" on arm64 with CFI, where each bind adds a `bti` instruction.\nI renamed `labels_used_` to `jump_targets_`. During our offline discussion I figured that this is a more descriptive name.",
+      "parentUuid": "bee5334d_4e580ee3",
+      "revId": "21ab3bd6f26adb6e15575e8f67366e4722c2c42d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "50c33154_1d84b370",
         "filename": "src/regexp/regexp-code-generator.h",
         "patchSetId": 4
@@ -134,6 +242,24 @@
       "writtenOn": "2025-08-28T06:28:47Z",
       "side": 1,
       "message": "Suggestion: GetOperandOrLabel",
+      "revId": "21ab3bd6f26adb6e15575e8f67366e4722c2c42d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c76e589_0339c4a5",
+        "filename": "src/regexp/regexp-code-generator.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-08-28T11:44:30Z",
+      "side": 1,
+      "message": "Discussed offline: If new operand types that require special handling are added we would need to change the name.\nAdded a comment.",
+      "parentUuid": "50c33154_1d84b370",
       "revId": "21ab3bd6f26adb6e15575e8f67366e4722c2c42d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
