@@ -1616,9 +1616,9 @@ void BaselineCompiler::VisitTestEqualStrict() {
                               iterator().current_offset() +
                               iterator().current_operand_offset(1);
 
-  CallBuiltin<Builtin::kStrictEqual_Baseline>(RegisterOperand(0),
-                                              kInterpreterAccumulatorRegister,
-                                              feedback_slot_offset);
+  CallBuiltin<Builtin::kStrictEqual_None_Baseline>(
+      RegisterOperand(0), kInterpreterAccumulatorRegister,
+      feedback_slot_offset);
 }
 
 void BaselineCompiler::VisitTestLessThan() {

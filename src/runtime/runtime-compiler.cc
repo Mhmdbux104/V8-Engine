@@ -5,6 +5,7 @@
 #include <optional>
 
 #include "src/asmjs/asm-js.h"
+#include "src/codegen/assembler-inl.h"
 #include "src/codegen/compilation-cache.h"
 #include "src/codegen/compiler.h"
 #include "src/common/assert-scope.h"
@@ -18,6 +19,10 @@
 #include "src/objects/objects-inl.h"
 #include "src/objects/shared-function-info.h"
 #include "src/runtime/runtime-utils.h"
+
+#if V8_TARGET_ARCH_X64 || V8_TARGET_ARCH_ARM64
+#include "src/common/code-memory-access.h"
+#endif  // V8_TARGET_ARCH_X64 || V8_TARGET_ARCH_ARM64
 
 namespace v8::internal {
 
@@ -845,6 +850,86 @@ RUNTIME_FUNCTION(Runtime_ResolvePossiblyDirectEval) {
   return CompileGlobalEval(isolate, args.at<Object>(1), outer_info,
                            language_mode, args.smi_value_at(4),
                            args.smi_value_at(5));
+}
+
+#define TYPED_STRICTEQUAL_STUB(V)           \
+  V(NullOrUndefined, NullOrUndefined)       \
+  V(SignedSmall, SignedSmall)               \
+  V(Number, Number)                         \
+  V(InternalizedString, InternalizedString) \
+  V(String, String)                         \
+  V(Receiver, Receiver)                     \
+  V(Any, Any)
+
+Builtin GetTypedBinaryOpBuiltin(CompareOperationFeedback::Type hint,
+                                Address current_builtin) noexcept {
+  Builtin target_builtin = Builtin::kIllegal;
+  switch (hint) {
+#define TYPED_STRICTEQUAL_CASE(type, builtin_name)                    \
+  case CompareOperationFeedback::Type::k##type:                       \
+    target_builtin = Builtin::kStrictEqual_##builtin_name##_Baseline; \
+    break;
+    TYPED_STRICTEQUAL_STUB(TYPED_STRICTEQUAL_CASE)
+#undef TYPED_STRICTEQUAL_CASE
+    default:
+      target_builtin = Builtin::kStrictEqual_General_Baseline;
+  }
+  return target_builtin;
+}
+
+Builtin GetCurrentBuiltin(Isolate* isolate, Address current_address) noexcept {
+  if (current_address ==
+      Builtins::EntryOf(Builtin::kStrictEqual_None_Baseline, isolate)) {
+    return Builtin::kStrictEqual_None_Baseline;
+  }
+#define TYPED_STRICTEQUAL_ENTRY(type, not_used)                              \
+  if (current_address ==                                                     \
+      Builtins::EntryOf(Builtin::kStrictEqual_##type##_Baseline, isolate)) { \
+    return Builtin::kStrictEqual_##type##_Baseline;                          \
+  }
+  TYPED_STRICTEQUAL_STUB(TYPED_STRICTEQUAL_ENTRY)
+#undef TYPED_STRICTEQUAL_ENTRY
+  if (current_address ==
+      Builtins::EntryOf(Builtin::kStrictEqual_General_Baseline, isolate)) {
+    return Builtin::kStrictEqual_General_Baseline;
+  }
+  return Builtin::kIllegal;
+}
+
+RUNTIME_FUNCTION(Runtime_MaybePatchBinaryBaselineCode) {
+  HandleScope scope(isolate);
+  DCHECK_EQ(2, args.length());
+
+  DirectHandle<Boolean> compare_result = args.at<Boolean>(1);
+  if (!isolate->is_short_builtin_calls_enabled()) return *compare_result;
+  auto hint = static_cast<CompareOperationFeedback::Type>(args.smi_value_at(0));
+
+  DisallowGarbageCollection no_gc;
+  const Address entry = Isolate::c_entry_fp(isolate->thread_local_top());
+  Address* pc_address =
+      reinterpret_cast<Address*>(entry + ExitFrameConstants::kCallerPCOffset);
+  Address pc = StackFrame::ReadPC(pc_address) - 4;
+
+  Address current = Assembler::target_address_at(pc, kNullAddress);
+  Builtin target_builtin = GetTypedBinaryOpBuiltin(hint, current);
+
+  if (target_builtin != Builtin::kIllegal) {
+    Address target = Builtins::EntryOf(target_builtin, isolate);
+
+    if (v8_flags.trace_sparkplugplus) {
+      Builtin current_builtin = GetCurrentBuiltin(isolate, current);
+      printf(
+          "[SparkplugPlus] patching from current builtin: %s to target "
+          "builtin:%s\n",
+          Builtins::name(current_builtin), Builtins::name(target_builtin));
+    }
+
+    WritableJitAllocation jit_allocation =
+        WritableJitAllocation::ForPatchableBaselineJIT(pc, 4);
+    Assembler::set_target_address_at(pc, kNullAddress, target, &jit_allocation,
+                                     FLUSH_ICACHE_IF_NEEDED);
+  }
+  return *compare_result;
 }
 
 }  // namespace v8::internal
