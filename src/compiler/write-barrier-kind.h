@@ -17,6 +17,7 @@ namespace compiler {
 enum WriteBarrierKind : uint8_t {
   kNoWriteBarrier,
   kAssertNoWriteBarrier,
+  kSkippedWriteBarrier,
   kMapWriteBarrier,
   kPointerWriteBarrier,
   kIndirectPointerWriteBarrier,
@@ -34,6 +35,8 @@ inline std::ostream& operator<<(std::ostream& os, WriteBarrierKind kind) {
       return os << "NoWriteBarrier";
     case kAssertNoWriteBarrier:
       return os << "AssertNoWriteBarrier";
+    case kSkippedWriteBarrier:
+      return os << "SkippedWriteBarrier";
     case kMapWriteBarrier:
       return os << "MapWriteBarrier";
     case kPointerWriteBarrier:
