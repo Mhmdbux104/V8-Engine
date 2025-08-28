@@ -33,6 +33,29 @@
       "message": "lgtm",
       "revId": "2e6dfb607529e86834e8a94773fffea4747d0b3a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01c3675b_7914f6d4",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 4211,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-08-28T14:01:13Z",
+      "side": 1,
+      "message": "Doesn\u0027t this suggest we record a slot in RO space? What\u0027s going on here?",
+      "range": {
+        "startLine": 4211,
+        "startChar": 18,
+        "endLine": 4211,
+        "endChar": 33
+      },
+      "revId": "2e6dfb607529e86834e8a94773fffea4747d0b3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
