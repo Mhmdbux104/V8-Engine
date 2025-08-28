@@ -16,6 +16,23 @@
       "message": "@szuend@chromium.org @leszeks@chromium.org I updated change request. Can I get some review. Thanks",
       "revId": "533b1759802ff8afd7da32ebdd1b91eff571db24",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5694b17_40c67bf5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-08-28T09:26:43Z",
+      "side": 1,
+      "message": "lgtm modulo open comments",
+      "revId": "533b1759802ff8afd7da32ebdd1b91eff571db24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
