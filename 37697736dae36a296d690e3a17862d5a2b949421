@@ -39,6 +39,30 @@
       },
       "revId": "37697736dae36a296d690e3a17862d5a2b949421",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "493731aa_2a6dd892",
+        "filename": "src/heap/gc-tracer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2025-08-28T14:34:26Z",
+      "side": 1,
+      "message": "The naming was to fit GarbageCollectionFullCycle::global_consumed; because the current \"global consumed\" memory is checked against the limit and max.\nBut in isolation the naming doesn\u0027t make much sense, updated.",
+      "parentUuid": "b2751c51_80d9a9db",
+      "range": {
+        "startLine": 232,
+        "startChar": 11,
+        "endLine": 232,
+        "endChar": 30
+      },
+      "revId": "37697736dae36a296d690e3a17862d5a2b949421",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
