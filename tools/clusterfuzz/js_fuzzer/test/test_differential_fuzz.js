@@ -259,8 +259,13 @@ describe('Differential fuzzing with fuzzilli', () => {
         scriptMutator.defaultSettings(), helpers.DB_DIR);
 
     // Configure 3 output tests and V8 engine.
-    const testRunner = new mutator.runnerClass(
-        program.input_dir, 'v8', 3);
+    const settings = {
+      input_dir: program.input_dir,
+      diff_fuzz: true,
+      engine: 'v8',
+      no_of_files: 3,
+    };
+    const testRunner = new mutator.runnerClass(settings);
     for (const [i, inputs] of testRunner.enumerateInputs()) {
       const mutated = mutator.mutateMultiple(inputs);
       helpers.assertExpectedResult(
