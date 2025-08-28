@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1ed810d_2616bb7b",
+        "filename": "src/regexp/regexp-code-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-08-28T11:40:55Z",
+      "side": 1,
+      "message": "Can be moved to below line 47.",
+      "revId": "38e17bd5469c316c7266f880910755c63e8e741d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70ac772f_4fc2aa47",
+        "filename": "src/regexp/regexp-code-generator.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-08-28T11:40:55Z",
+      "side": 1,
+      "message": "From our offline discussion, the important part is collecting jump targets so we can Bind labels for backward jumps. Otherwise we could just default initialize all labels as suggested elsewhere.",
+      "revId": "38e17bd5469c316c7266f880910755c63e8e741d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5bc1e5c_336206d8",
+        "filename": "src/regexp/regexp-code-generator.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-08-28T11:40:55Z",
+      "side": 1,
+      "message": "```suggestion\n  // Labels are allocated for all offsets that are jump targets.\n```",
+      "range": {
+        "startLine": 58,
+        "startChar": 34,
+        "endLine": 58,
+        "endChar": 41
+      },
+      "revId": "38e17bd5469c316c7266f880910755c63e8e741d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
