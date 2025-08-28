@@ -34,6 +34,24 @@
       "parentUuid": "5d94acd9_d2f20182",
       "revId": "37b35906e75f0660644845ad1c37c492da66215b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "478f60f6_a4d5bbc3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-08-28T08:56:18Z",
+      "side": 1,
+      "message": "It is absolutely possible. As said, we\u0027d only need a single test case for that (e.g. using i32 as the result type, so that it works on all platforms), and then you can take a look at wasm-deopt-multi-instance.js. It uses `--trace-deopt-verbose` but is only interested in the \"Wasm deoptimization: allocating feedback vector for function\"  trace that gets only printed with the verbose flag.\n\nThat\u0027s why I proposed `test/filecheck` above, it\u0027s just the way more flexible way of writing tracing test cases than `test/message`.\n\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/test/filecheck/wasm-deopt-multi-instance.js;l\u003d6;drc\u003d8d161a06cdbfa8a14d261ed30d6bb465911982c3\n\nYou should probably only need `CHECK` and maybe `CHECK_NEXT`, the different options are explained here: https://llvm.org/docs/CommandGuide/FileCheck.html#tutorial\n\nDoes that make sense? I\u0027d just like to see the value being traced as part of the continuation tracing which should work?",
+      "parentUuid": "00d52f92_4e54ee90",
+      "revId": "37b35906e75f0660644845ad1c37c492da66215b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

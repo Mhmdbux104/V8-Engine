@@ -88,6 +88,29 @@
       "parentUuid": "aacea925_17f70424",
       "revId": "9ebb4f53f94977cf0545adc4606503178330eb39",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8cb94fb4_25f77aad",
+        "filename": "src/wasm/wrappers-inl.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-08-28T08:56:18Z",
+      "side": 1,
+      "message": "Ah, removing this is a good reminder: The wrapper takes care of passing through the wasm instance. The instance is used for a multitude of things, so we should check that the instance gets passed through correctly.\nProbably easiest test case:\nInline a function that executes e.g. a `global.get` and returns the value. `global.get` needs the instance to load the global, so if the wrapper handles it correctly, it shouldn\u0027t crash and retrieve the correct value that was stored in the global.",
+      "range": {
+        "startLine": 384,
+        "startChar": 12,
+        "endLine": 384,
+        "endChar": 25
+      },
+      "revId": "9ebb4f53f94977cf0545adc4606503178330eb39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
