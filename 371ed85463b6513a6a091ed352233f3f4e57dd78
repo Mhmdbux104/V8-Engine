@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea866ed2_c47c764d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-08-28T09:42:13Z",
+      "side": 1,
+      "message": "Thanks, LGTM",
+      "revId": "371ed85463b6513a6a091ed352233f3f4e57dd78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59c6534c_90f58e74",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1352,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-08-28T09:42:13Z",
+      "side": 1,
+      "message": "As discussed offline: We suspect this condition is always false.",
+      "revId": "371ed85463b6513a6a091ed352233f3f4e57dd78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
