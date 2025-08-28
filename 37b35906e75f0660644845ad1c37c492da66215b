@@ -52,6 +52,24 @@
       "parentUuid": "00d52f92_4e54ee90",
       "revId": "37b35906e75f0660644845ad1c37c492da66215b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7673ada_b1d82112",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-08-28T15:48:23Z",
+      "side": 1,
+      "message": "Ok, but it is possible with a filecheck test (I didn\u0027t know they were supported!), not with a message test! :-)",
+      "parentUuid": "478f60f6_a4d5bbc3",
+      "revId": "37b35906e75f0660644845ad1c37c492da66215b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

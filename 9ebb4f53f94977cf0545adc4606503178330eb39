@@ -111,6 +111,30 @@
       },
       "revId": "9ebb4f53f94977cf0545adc4606503178330eb39",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9e60e43_5be37440",
+        "filename": "src/wasm/wrappers-inl.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-08-28T15:48:23Z",
+      "side": 1,
+      "message": "I added a test. We need to retrieve and store the WasmInstance in `args[0]` here otherwise we have an error:\n```\nBuildJSToWasmWrapperImpl -\u003e InlineWasmFunctionInsideWrapper(..., VectorOf(args), ...) -\u003e TryInlineWasmCall(..., inlined_args) -\u003e TryInlineWasmCall()\n```\nHere it retrieves the WasmInstance from `args[0]`:\n```\n  V\u003cWasmTrustedInstanceData\u003e trusted_instance_data \u003d\n      arguments[wasm::kWasmInstanceDataParameterIndex];\n```\nwhich is passed to the Decoder.",
+      "parentUuid": "8cb94fb4_25f77aad",
+      "range": {
+        "startLine": 384,
+        "startChar": 12,
+        "endLine": 384,
+        "endChar": 25
+      },
+      "revId": "9ebb4f53f94977cf0545adc4606503178330eb39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

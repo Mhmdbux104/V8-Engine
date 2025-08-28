@@ -157,6 +157,24 @@
       "parentUuid": "83700209_eb93eb05",
       "revId": "ead79b1a5a2d78df7e4b8901cfb0e2423fe2be3d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19ef246c_1bfa64b0",
+        "filename": "src/wasm/wrappers-inl.h",
+        "patchSetId": 29
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-08-28T15:48:23Z",
+      "side": 1,
+      "message": "As you say, the case with inlining is broken, we need to retrieve and pass the Wasm instance as `args[0]`, but only when inlining.",
+      "parentUuid": "49666272_4dd395a3",
+      "revId": "ead79b1a5a2d78df7e4b8901cfb0e2423fe2be3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbc9d1af_b1f9fd92",
+        "filename": "src/wasm/wrappers-inl.h",
+        "patchSetId": 34
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-08-28T15:48:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "28d76871_ec94ca15",
+      "revId": "d5d09540ed46553e22e71b01449a2332928e0ec6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aa02735b_2316cfa6",
@@ -49,6 +67,30 @@
       "writtenOn": "2025-08-28T08:56:18Z",
       "side": 1,
       "message": "So IIUC you don\u0027t exclude `js-wasm-wrapper-inlining-turbolev-32.js` on 64 bit platforms, so the test cases defined in this file are run anyways.\nI\u0027d propose the following:\n1) Do one file for everything that works on all platforms the same which doesn\u0027t require any special rules in the `message.status` file. (Basically what is right nwo in the .include and the `-32.out` but removing `32` from the name, it is not limited to 32 bit platforms.\n2) In the `-64.js` file, do not include the other test cases, there is no reason for that. Only test the i64 inlining there.",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 74
+      },
+      "revId": "d5d09540ed46553e22e71b01449a2332928e0ec6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd316447_ba49e6ca",
+        "filename": "test/message/js-wasm-wrapper-inlining-turbolev-64.js",
+        "patchSetId": 34
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-08-28T15:48:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aa02735b_2316cfa6",
       "range": {
         "startLine": 12,
         "startChar": 0,
