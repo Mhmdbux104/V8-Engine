@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a7cc143_b3825306",
+        "filename": "src/codegen/riscv/macro-assembler-riscv.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1266,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-08-28T05:41:23Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "41a8dc4c_66548b70",
+      "revId": "e1868cfd5f19d20290ac1bbaf5a35811cca108ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fd0bde16_bed6ac58",
@@ -67,6 +85,24 @@
       "writtenOn": "2025-08-27T05:47:31Z",
       "side": 1,
       "message": "Can we assert that it is sign extended if we\u0027re not doing it here?",
+      "revId": "e1868cfd5f19d20290ac1bbaf5a35811cca108ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1143061b_4dfda770",
+        "filename": "src/codegen/riscv/macro-assembler-riscv.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1276,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-08-28T05:41:23Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "fd0bde16_bed6ac58",
       "revId": "e1868cfd5f19d20290ac1bbaf5a35811cca108ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -102,6 +138,24 @@
       "side": 1,
       "message": "Done.",
       "parentUuid": "c994254b_00347615",
+      "revId": "e1868cfd5f19d20290ac1bbaf5a35811cca108ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69b62967_2c851b57",
+        "filename": "src/compiler/backend/riscv/code-generator-riscv.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4725,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-08-28T05:41:23Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "4f8adeca_7f459a0a",
       "revId": "e1868cfd5f19d20290ac1bbaf5a35811cca108ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
