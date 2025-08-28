@@ -538,9 +538,22 @@ void PrintRep(Address address, const char* str) {
 
 }  // namespace
 
+static thread_local base::LeakyObject<std::vector<wasm::GlobalTrace>>
+    global_trace;
+static thread_local base::LeakyObject<std::vector<wasm::MemoryTrace>>
+    memory_trace;
+
+std::vector<wasm::GlobalTrace> GetGlobalTrace() { return *global_trace.get(); }
+
+std::vector<wasm::MemoryTrace> GetMemoryTrace() { return *memory_trace.get(); }
+
+void ClearTraces() {
+  global_trace.get()->clear();
+  memory_trace.get()->clear();
+}
+
 RUNTIME_FUNCTION(Runtime_WasmTraceGlobal) {
   CHECK(v8_flags.trace_wasm_globals);
-
   SealHandleScope scope(isolate);
   if (args.length() != 1 || !IsSmi(args[0])) {
     return CrashUnlessFuzzing(isolate);
@@ -561,15 +574,28 @@ RUNTIME_FUNCTION(Runtime_WasmTraceGlobal) {
   const wasm::WasmGlobal& global =
       instance->module()->globals[info->global_index];
 
-  const char* tier = wasm::ExecutionTierToString(frame->wasm_code()->tier());
+  wasm::ExecutionTier tier = frame->wasm_code()->tier();
 
   wasm::WasmValue value =
       instance->trusted_data(isolate)->GetGlobalValue(isolate, global);
 
-  PrintF("%-11s func:%6d:0x%-4x global.%s %d val: %s\n", tier,
+#if 0
+  const char* tier_string = wasm::ExecutionTierToString(tier);
+  PrintF("%-11s func:%6d:0x%-4x global.%s %d val: %s\n", tier_string,
          frame->function_index(), frame->position(),
          info->is_store ? "set" : "get", info->global_index,
          value.to_string().c_str());
+#endif
+
+  wasm::GlobalTrace trace = {};
+  trace.function_index = frame->function_index();
+  trace.global_index = info->global_index;
+  trace.frame_position = frame->position();
+  trace.tier = tier;
+  trace.kind = global.type.kind();
+  trace.is_store = info->is_store;
+  value.CopyTo(trace.value_bytes);
+  global_trace.get()->push_back(trace);
 
   return ReadOnlyRoots(isolate).undefined_value();
 }
@@ -595,13 +621,16 @@ RUNTIME_FUNCTION(Runtime_WasmTraceMemory) {
 #endif  // V8_ENABLE_DRUMBRAKE
   WasmFrame* frame = WasmFrame::cast(it.frame());
 
-  const char* tier = wasm::ExecutionTierToString(frame->wasm_code()->tier());
+  wasm::ExecutionTier tier = frame->wasm_code()->tier();
 
-  PrintF("%-11s func:%6d:0x%-4x mem:%d %s %016" PRIuPTR " val: ", tier,
+#if 0
+  const char* tier_string = wasm::ExecutionTierToString(tier);
+
+  PrintF("%-11s func:%6d:0x%-4x mem:%d %s %016" PRIuPTR " val: ", tier_string,
          frame->function_index(), frame->position(), info->mem_index,
-         // Note: The extra leading space makes " store to" the same width as
+         // Note: The extra trailing space makes "store to " the same width as
          // "load from".
-         info->is_store ? " store to" : "load from", info->offset);
+         info->is_store ? "store to " : "load from", info->offset);
   const Address address =
       reinterpret_cast<Address>(frame->trusted_instance_data()
                                     ->memory_object(info->mem_index)
@@ -640,6 +669,29 @@ RUNTIME_FUNCTION(Runtime_WasmTraceMemory) {
       PrintF("unknown\n");
       break;
   }
+#endif
+
+  MachineRepresentation mem_rep =
+      static_cast<MachineRepresentation>(info->mem_rep);
+
+  const Address address =
+      reinterpret_cast<Address>(frame->trusted_instance_data()
+                                    ->memory_object(info->mem_index)
+                                    ->array_buffer()
+                                    ->backing_store()) +
+      info->offset;
+
+  wasm::MemoryTrace trace = {};
+  trace.offset = info->offset;
+  trace.function_index = frame->function_index();
+  trace.mem_index = info->mem_index;
+  trace.tier = tier;
+  trace.representation = mem_rep;
+  trace.is_store = info->is_store;
+  trace.frame_position = frame->position();
+  memcpy(trace.value_bytes, reinterpret_cast<void*>(address),
+         ElementSizeInBytes(mem_rep));
+  memory_trace.get()->push_back(trace);
 
   return ReadOnlyRoots(isolate).undefined_value();
 }
