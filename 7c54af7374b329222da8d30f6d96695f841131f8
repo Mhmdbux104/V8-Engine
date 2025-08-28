@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f1b2559_885246b7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2025-08-28T08:44:16Z",
+      "side": 1,
+      "message": "code-generator.cc LGTM, didn\u0027t look at the risc specific changes.\n-Ilya, he is not working on Chrome anymore.",
+      "revId": "7c54af7374b329222da8d30f6d96695f841131f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
