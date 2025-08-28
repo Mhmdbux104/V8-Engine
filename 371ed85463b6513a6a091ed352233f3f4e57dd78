@@ -33,6 +33,24 @@
       "message": "As discussed offline: We suspect this condition is always false.",
       "revId": "371ed85463b6513a6a091ed352233f3f4e57dd78",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24e0d417_8249f338",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1352,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-08-28T11:08:24Z",
+      "side": 1,
+      "message": "Added a verify method with a description and called it from both slot recording calls.",
+      "parentUuid": "59c6534c_90f58e74",
+      "revId": "371ed85463b6513a6a091ed352233f3f4e57dd78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
