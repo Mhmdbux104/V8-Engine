@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "50fb45a8_bf4f5c87",
+        "filename": "src/regexp/regexp-bytecodes-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-08-28T09:54:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "238bcb5d_8bb6a105",
+      "revId": "2148b654a50a7529795daa351e3643896ecf84ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "031b0cb1_246d4a57",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-08-28T05:56:34Z",
       "side": 1,
       "message": "Suggestion: rename this operand type to kBytecodeOffset, that makes it a lot clearer what the contents are.",
+      "revId": "2148b654a50a7529795daa351e3643896ecf84ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1b680f6_87d90704",
+        "filename": "src/regexp/regexp-code-generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-08-28T09:54:03Z",
+      "side": 1,
+      "message": "Added a TODO to rename `Label` to `JumpTarget`",
+      "parentUuid": "031b0cb1_246d4a57",
       "revId": "2148b654a50a7529795daa351e3643896ecf84ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a788e294_7f4d777b",
+        "filename": "src/regexp/regexp-code-generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-08-28T09:54:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a1c742d_a082fb5f",
+      "revId": "2148b654a50a7529795daa351e3643896ecf84ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6a72c69c_d465fc11",
@@ -69,6 +123,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d3ed95b_aac774d9",
+        "filename": "src/regexp/regexp-code-generator.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-08-28T09:54:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a72c69c_d465fc11",
+      "revId": "2148b654a50a7529795daa351e3643896ecf84ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5de02060_3da4660c",
@@ -82,6 +154,24 @@
       "writtenOn": "2025-08-28T05:56:34Z",
       "side": 1,
       "message": "Same here.",
+      "revId": "2148b654a50a7529795daa351e3643896ecf84ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84f05f3b_9e12bee9",
+        "filename": "src/regexp/regexp-code-generator.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-08-28T09:54:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5de02060_3da4660c",
       "revId": "2148b654a50a7529795daa351e3643896ecf84ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
