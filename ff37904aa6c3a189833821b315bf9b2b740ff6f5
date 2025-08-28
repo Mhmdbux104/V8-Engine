@@ -83,6 +83,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ad731a0a_19e89e31",
+        "filename": "src/objects/tagged-impl-inl.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-08-28T13:46:45Z",
+      "side": 1,
+      "message": "Oh I just copied this from the `.h` as-is -- I assume it was written like this because we used to have a cage bias?",
+      "parentUuid": "02c3d78f_d3252183",
+      "range": {
+        "startLine": 29,
+        "startChar": 9,
+        "endLine": 29,
+        "endChar": 49
+      },
+      "revId": "ff37904aa6c3a189833821b315bf9b2b740ff6f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "34851f5a_752e724f",
         "filename": "src/runtime/runtime-literals.cc",
         "patchSetId": 12
