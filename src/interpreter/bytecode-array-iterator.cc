@@ -364,7 +364,8 @@ void BytecodeArrayIterator::UpdatePointers() {
   }
 }
 
-CompareOperationHint BytecodeArrayIterator::GetEmbeddedCompareOperationHint() {
+CompareOperationHint BytecodeArrayIterator::GetEmbeddedCompareOperationHint()
+    const {
   DCHECK(current_bytecode() == Bytecode::kTestEqualStrict);
   DCHECK_EQ(Bytecodes::GetOperandType(current_bytecode(), 1),
             OperandType::kFlag16);
@@ -373,7 +374,7 @@ CompareOperationHint BytecodeArrayIterator::GetEmbeddedCompareOperationHint() {
   return hint;
 }
 
-int BytecodeArrayIterator::GetEmbeddedFeedbackOffset(int operand_index) {
+int BytecodeArrayIterator::GetEmbeddedFeedbackOffset(int operand_index) const {
   DCHECK_EQ(Bytecodes::GetOperandType(current_bytecode(), operand_index),
             OperandType::kFlag16);
   return BytecodeArray::kHeaderSize - kHeapObjectTag + current_offset() +

@@ -1616,9 +1616,28 @@ void BaselineCompiler::VisitTestEqualStrict() {
                               iterator().current_offset() +
                               iterator().current_operand_offset(1);
 
-  CallBuiltin<Builtin::kStrictEqual_Baseline>(RegisterOperand(0),
-                                              kInterpreterAccumulatorRegister,
-                                              feedback_slot_offset);
+#define TYPED_STRICTEQUAL_CASE(type)                         \
+  case CompareOperationFeedback::Type::k##type:              \
+    CallBuiltin<Builtin::kStrictEqual_##type##_Baseline>(    \
+        RegisterOperand(0), kInterpreterAccumulatorRegister, \
+        feedback_slot_offset);                               \
+    break;
+  switch (static_cast<CompareOperationFeedback::Type>(Flag16(1))) {
+    TYPED_STRICTEQUAL_CASE(None)
+    TYPED_STRICTEQUAL_CASE(NullOrUndefined)
+    TYPED_STRICTEQUAL_CASE(Number)
+    TYPED_STRICTEQUAL_CASE(SignedSmall)
+    TYPED_STRICTEQUAL_CASE(InternalizedString)
+    TYPED_STRICTEQUAL_CASE(String)
+    TYPED_STRICTEQUAL_CASE(Receiver)
+    TYPED_STRICTEQUAL_CASE(Any)
+    default:
+      CallBuiltin<Builtin::kStrictEqual_General_Baseline>(
+          RegisterOperand(0), kInterpreterAccumulatorRegister,
+          feedback_slot_offset);
+      break;
+  }
+#undef TYPED_STRICTEQUAL_CASE
 }
 
 void BaselineCompiler::VisitTestLessThan() {

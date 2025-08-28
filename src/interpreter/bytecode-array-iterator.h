@@ -181,8 +181,8 @@ class V8_EXPORT_PRIVATE BytecodeArrayIterator {
 
   void UpdatePointers();
 
-  CompareOperationHint GetEmbeddedCompareOperationHint();
-  int GetEmbeddedFeedbackOffset(int operand_index);
+  CompareOperationHint GetEmbeddedCompareOperationHint() const;
+  int GetEmbeddedFeedbackOffset(int operand_index) const;
 
   inline bool done() const { return cursor_ >= end_; }
 
