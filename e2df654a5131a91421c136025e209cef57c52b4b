@@ -33,6 +33,24 @@
       "message": "LGTM modulo merge conflict (or just rebase?), nice cleanups / optimization!",
       "revId": "e2df654a5131a91421c136025e209cef57c52b4b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e49c8a40_d0e1f05e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-08-28T15:27:20Z",
+      "side": 1,
+      "message": "Rebase should be sufficient; it\u0027s often enough to just hit Submit in Gerrit, and it will work despite the reported merge conflict.",
+      "parentUuid": "bd414d21_7e836b87",
+      "revId": "e2df654a5131a91421c136025e209cef57c52b4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
