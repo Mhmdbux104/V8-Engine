@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "238bcb5d_8bb6a105",
+        "filename": "src/regexp/regexp-bytecodes-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-08-28T05:56:34Z",
+      "side": 1,
+      "message": "Also here, these impls are quite dense and it would help future readers to have short usage examples in a comment.",
+      "revId": "2148b654a50a7529795daa351e3643896ecf84ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "031b0cb1_246d4a57",
+        "filename": "src/regexp/regexp-code-generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-08-28T05:56:34Z",
+      "side": 1,
+      "message": "Suggestion: rename this operand type to kBytecodeOffset, that makes it a lot clearer what the contents are.",
+      "revId": "2148b654a50a7529795daa351e3643896ecf84ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a1c742d_a082fb5f",
+        "filename": "src/regexp/regexp-code-generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-08-28T05:56:34Z",
+      "side": 1,
+      "message": "Will you need this function elsewhere? Otherwise I\u0027d just inline it above.",
+      "revId": "2148b654a50a7529795daa351e3643896ecf84ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a72c69c_d465fc11",
+        "filename": "src/regexp/regexp-code-generator.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-08-28T05:56:34Z",
+      "side": 1,
+      "message": "Comments, please. Or rename PreVisit... to CreateLabels or so.",
+      "revId": "2148b654a50a7529795daa351e3643896ecf84ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5de02060_3da4660c",
+        "filename": "src/regexp/regexp-code-generator.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-08-28T05:56:34Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "2148b654a50a7529795daa351e3643896ecf84ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
