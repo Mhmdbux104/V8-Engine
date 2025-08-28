@@ -42,9 +42,17 @@ class RegExpCodeGenerator final {
   V8_NODISCARD Result Assemble(DirectHandle<String> source, RegExpFlags flags);
 
  private:
+  // Returns the value for |operand_id| of bytecode at |pc| in the format
+  // expected by the macro assembler.
+  // I.e. converts an uint32_t bytecode offset to a Label*.
+  template <typename Operands, typename Operands::Operand operand_id>
+  auto GetArgumentValue(const uint8_t* pc);
   // Visit all bytecodes before any code is emmited.
   // Allocates labels for all jump targets to support forward jumps.
   void PreVisitBytecodes();
+  void VisitBytecodes();
+  template <RegExpBytecode bc>
+  void Visit();
 
   Isolate* isolate_;
   Zone zone_;
@@ -57,6 +65,7 @@ class RegExpCodeGenerator final {
   // BitVector indicating if a label for a specific offset is allocated.
   // Labels are allocated for all ofssets that are jump targets.
   BitVector labels_used_;
+  bool has_unsupported_bytecode_;
 };
 
 }  // namespace internal
