@@ -105,6 +105,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bee5334d_4e580ee3",
+        "filename": "src/regexp/regexp-code-generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-08-28T07:25:27Z",
+      "side": 1,
+      "message": "Oh I see.. you want to distinguish between unused-but-constructed labels and unconstructed labels? Would it make sense to initialize (i.e. zero) the entire label list instead? That would \u0027instantiate\u0027 a Label for each bytecode position. Maybe you could then skip the preprocessing pass entirely?",
+      "parentUuid": "76df02fe_690c0235",
+      "revId": "21ab3bd6f26adb6e15575e8f67366e4722c2c42d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "50c33154_1d84b370",
         "filename": "src/regexp/regexp-code-generator.h",
         "patchSetId": 4
