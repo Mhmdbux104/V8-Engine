@@ -16,6 +16,159 @@
       "message": "PTAL",
       "revId": "0bc81670515668538d660c6d70a1f41a89949e66",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19cba0c7_c99be4b3",
+        "filename": "src/regexp/regexp-code-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-08-28T08:15:05Z",
+      "side": 1,
+      "message": "Is this necessary? Did you run into bugs involving missing labels? Imo we could just keep the direct access here, especially if you go with the suggestion of a pre-initialized label list as mentioned in an earlier cl.",
+      "revId": "0bc81670515668538d660c6d70a1f41a89949e66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9606cc74_f34c6994",
+        "filename": "src/regexp/regexp-code-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-08-28T08:15:05Z",
+      "side": 1,
+      "message": "Could be nicer to add the return_code arg to `Backtrack` and move it to the simple bytecodes list.",
+      "revId": "0bc81670515668538d660c6d70a1f41a89949e66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a0ee56f_b3305ee2",
+        "filename": "src/regexp/regexp-code-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-08-28T08:15:05Z",
+      "side": 1,
+      "message": "Not sure I understand. kTableSize is already in bytes, no?",
+      "revId": "0bc81670515668538d660c6d70a1f41a89949e66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4215ac1d_4d5f3f8b",
+        "filename": "src/regexp/regexp-code-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-08-28T08:15:05Z",
+      "side": 1,
+      "message": "It\u0027d be nice to make this common setup code a bit more concise. Even just a shorter local alias for RegExpBytecode and RegExpBytecodeOperands would help. And perhaps a macro for the setup boilerplate.",
+      "revId": "0bc81670515668538d660c6d70a1f41a89949e66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "816360c8_5ca311c3",
+        "filename": "src/regexp/regexp-code-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-08-28T08:15:05Z",
+      "side": 1,
+      "message": "Shall we add a static_assert on the number of operands in each of these methods? That way we\u0027d have local documentation, and we would avoid forgetting to update a method when adding new operands. \n\nAlso, I do think that spelling out the operand types instead of `auto` would be clearer in these functions.",
+      "revId": "0bc81670515668538d660c6d70a1f41a89949e66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe330b2a_36c37ee9",
+        "filename": "src/regexp/regexp-code-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-08-28T08:15:05Z",
+      "side": 1,
+      "message": "Use GetArgumentValue instead?",
+      "revId": "0bc81670515668538d660c6d70a1f41a89949e66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ebdccee2_082e2f23",
+        "filename": "src/regexp/regexp-code-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-08-28T08:15:05Z",
+      "side": 1,
+      "message": "nit: static constexpr int kChars",
+      "revId": "0bc81670515668538d660c6d70a1f41a89949e66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fed0b535_88565529",
+        "filename": "src/regexp/regexp-code-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-08-28T08:15:05Z",
+      "side": 1,
+      "message": "This works only if cp has been preloaded with 4 chars, right? Should we perhaps merge this with CHECK_CHAR and just change the uint16_t operand to uint32_t? Not for this CL.",
+      "revId": "0bc81670515668538d660c6d70a1f41a89949e66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e748ffd6_4d453bbd",
+        "filename": "src/regexp/regexp-code-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-08-28T08:15:05Z",
+      "side": 1,
+      "message": "Needs a comment why.",
+      "revId": "0bc81670515668538d660c6d70a1f41a89949e66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
