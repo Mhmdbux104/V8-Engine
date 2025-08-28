@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd946ad0_49ae46fe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 35
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-08-28T17:35:04Z",
+      "side": 1,
+      "message": "Daniel, Matthias, thanks for all the feedback! Really appreciated it. :)\n\nWe need a review from an owner of src/maglev for the small changes to Maglev code.\n\nI will be OOF most of next week (9/1-4), so if it is ok for you I think it is better wait for when I am back before merging, so that I will be available if there are issues.",
+      "revId": "b5b10373ea692e8d91c9c07cbbea55b62155127f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e73abcb6_2a6faa5e",
@@ -31,6 +48,30 @@
       "writtenOn": "2025-08-28T16:15:50Z",
       "side": 1,
       "message": "Nit: This might be a bit over-engineered (maybe inspired from the `deopt-too-much-feedback.js`).\nThis might be easier to maintain:\n```suggestion\n  // CHECK: marking dependent code .* SharedFunctionInfo test\n```",
+      "range": {
+        "startLine": 73,
+        "startChar": 12,
+        "endLine": 73,
+        "endChar": 136
+      },
+      "revId": "b5b10373ea692e8d91c9c07cbbea55b62155127f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd4aa703_ce708265",
+        "filename": "test/filecheck/js-wasm-wrapper-inlining-lazy-deopt.js",
+        "patchSetId": 35
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-08-28T17:35:04Z",
+      "side": 1,
+      "message": "Just `.*` doesn\u0027t work. Is there documentation for the filecheck file format in V8 tests?",
+      "parentUuid": "e73abcb6_2a6faa5e",
       "range": {
         "startLine": 73,
         "startChar": 12,
@@ -58,6 +99,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7fb7adf6_656fa2ec",
+        "filename": "test/filecheck/js-wasm-wrapper-inlining-lazy-deopt.js",
+        "patchSetId": 35
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-08-28T17:35:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fe5e4ba1_f1097369",
+      "revId": "b5b10373ea692e8d91c9c07cbbea55b62155127f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "85cb9ea7_eca52678",
@@ -71,6 +130,24 @@
       "writtenOn": "2025-08-28T16:15:50Z",
       "side": 1,
       "message": "Ah and I just looked at the trace for https://chromium-review.googlesource.com/c/v8/v8/+/6732847/2/test/mjsunit/regress/wasm/regress-431542997.js , that one even has a `Materialization [0x7fffd57fa3d8] \u003c- 0x00f70018b2b9 ;  0x00f70018b2b9 \u003cHeapNumber nan\u003e` where we\u0027d see the produced result in the deoptimizer but I assume we might not see that for a Smi as it doesn\u0027t need materialization.\nWe might see it if the value wouldn\u0027t fit into a Smi any more. 😊\nBut I have asked more than enough of you, so up to you if you\u0027d like to explore testing a little bit more here, it also wouldn\u0027t be that much needed given that we can also clearly see that the result isn\u0027t lost by the `assertEquals()` itself. 😊",
+      "revId": "b5b10373ea692e8d91c9c07cbbea55b62155127f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1564e5e8_acfd35cd",
+        "filename": "test/filecheck/js-wasm-wrapper-inlining-lazy-deopt.js",
+        "patchSetId": 35
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-08-28T17:35:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "85cb9ea7_eca52678",
       "revId": "b5b10373ea692e8d91c9c07cbbea55b62155127f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
