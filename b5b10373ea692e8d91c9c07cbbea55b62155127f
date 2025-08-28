@@ -82,6 +82,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d8d68e4_663b4106",
+        "filename": "test/filecheck/js-wasm-wrapper-inlining-lazy-deopt.js",
+        "patchSetId": 35
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-08-28T17:51:37Z",
+      "side": 1,
+      "message": "Ah, right, the syntax would probably be\n```suggestion\n  // CHECK: [marking dependent code {{.*}} SharedFunctionInfo test\n```\nThe format is defined by filecheck https://llvm.org/docs/CommandGuide/FileCheck.html, though we use a python clone of it.",
+      "parentUuid": "dd4aa703_ce708265",
+      "range": {
+        "startLine": 73,
+        "startChar": 12,
+        "endLine": 73,
+        "endChar": 136
+      },
+      "revId": "b5b10373ea692e8d91c9c07cbbea55b62155127f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fe5e4ba1_f1097369",
@@ -148,6 +172,24 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "85cb9ea7_eca52678",
+      "revId": "b5b10373ea692e8d91c9c07cbbea55b62155127f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8750450a_ef9ae943",
+        "filename": "test/filecheck/js-wasm-wrapper-inlining-lazy-deopt.js",
+        "patchSetId": 35
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-08-28T17:51:37Z",
+      "side": 1,
+      "message": "Awesome, nice!",
+      "parentUuid": "1564e5e8_acfd35cd",
       "revId": "b5b10373ea692e8d91c9c07cbbea55b62155127f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
