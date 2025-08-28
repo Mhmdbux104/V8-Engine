@@ -16,6 +16,63 @@
       "message": "PTAL; there will be some follow-ups to remove redundant index passing from some APIs.",
       "revId": "5640c3fcaacc61f0b69937a4c2da8cbcff34c871",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b28d0cd0_3aefe203",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-08-28T13:40:37Z",
+      "side": 1,
+      "message": "LGTM with questions for my understanding.",
+      "revId": "5640c3fcaacc61f0b69937a4c2da8cbcff34c871",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61a57cfa_9ba7acbc",
+        "filename": "src/wasm/canonical-types.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 540,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-08-28T13:40:37Z",
+      "side": 1,
+      "message": "optional nit / bike-shedding: Not sure I like this better, `uint32_t` feels less semantically meaningful compared with the strong type `ModuleTypeIndex` before. Was the intention here to communicate more clearly that the resulting canonicalized type index will be the same distance away from the recgroup start as in the module-specific type? I.e., that the offset is really independent of module-specific vs. canonicalized type? I guess if that was the intention, it\u0027s fine.",
+      "range": {
+        "startLine": 540,
+        "startChar": 36,
+        "endLine": 540,
+        "endChar": 63
+      },
+      "revId": "5640c3fcaacc61f0b69937a4c2da8cbcff34c871",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76eb7f57_2ffc26c7",
+        "filename": "src/wasm/value-type.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-08-28T13:40:37Z",
+      "side": 1,
+      "message": "To double check / clarify: We cannot add a (slow) `DCHECK(wasm::GetTypeCanonicalizer().LookupFunctionSignature(index) \u003d\u003d sig)` here to avoid user error (passing the wrong index), because at the point where we build this signature, it hasn\u0027t been inserted into the type canonicalizer yet, and that\u0027s why you added the checks like `DCHECK_EQ(canonical.function_sig-\u003eindex(), new_canonical_index);` above, right?",
+      "revId": "5640c3fcaacc61f0b69937a4c2da8cbcff34c871",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
