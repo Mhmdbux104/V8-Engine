@@ -50,6 +50,43 @@ inline size_t hash_value(const FeedbackSource& value) {
   return FeedbackSource::Hash()(value);
 }
 
+struct EmbeddedFeedbackSource {
+  EmbeddedFeedbackSource() { DCHECK(!IsValid()); }
+  V8_EXPORT_PRIVATE EmbeddedFeedbackSource(
+      IndirectHandle<BytecodeArray> vector_, int offset_);
+
+  bool IsValid() const { return !bytecode_array.is_null(); }
+
+  IndirectHandle<BytecodeArray> bytecode_array;
+  int offset;
+
+  struct Hash {
+    size_t operator()(EmbeddedFeedbackSource const& source) const {
+      return base::hash_combine(source.bytecode_array.address(), source.offset);
+    }
+  };
+
+  struct Equal {
+    bool operator()(EmbeddedFeedbackSource const& lhs,
+                    EmbeddedFeedbackSource const& rhs) const {
+      return lhs.bytecode_array.equals(rhs.bytecode_array) &&
+             lhs.offset == rhs.offset;
+    }
+  };
+};
+
+V8_INLINE bool operator==(EmbeddedFeedbackSource const& lhs,
+                          EmbeddedFeedbackSource const& rhs) {
+  return EmbeddedFeedbackSource::Equal()(lhs, rhs);
+}
+bool operator!=(EmbeddedFeedbackSource const&, EmbeddedFeedbackSource const&);
+
+V8_EXPORT_PRIVATE std::ostream& operator<<(std::ostream& os,
+                                           EmbeddedFeedbackSource const&);
+inline size_t hash_value(const EmbeddedFeedbackSource& value) {
+  return EmbeddedFeedbackSource::Hash()(value);
+}
+
 }  // namespace compiler
 }  // namespace internal
 }  // namespace v8
