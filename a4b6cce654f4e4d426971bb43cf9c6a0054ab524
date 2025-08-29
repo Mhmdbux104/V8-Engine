@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25bf2b6f_b98018cc",
+        "filename": "src/regexp/regexp-bytecode-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-08-29T06:40:53Z",
+      "side": 1,
+      "message": "```suggestion\n  DCHECK_LE(reg_to, kMaxRegister);\n  static_assert(kMaxRegister \u003c\u003d std::numeric_limits\u003cuint16_t\u003e::max());\n```",
+      "revId": "a4b6cce654f4e4d426971bb43cf9c6a0054ab524",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2004bae2_914e977d",
+        "filename": "src/regexp/regexp-bytecodes.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-08-29T06:40:53Z",
+      "side": 1,
+      "message": "Let\u0027s document that to_register is inclusive.",
+      "revId": "a4b6cce654f4e4d426971bb43cf9c6a0054ab524",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d3f028b_a238438f",
+        "filename": "src/regexp/regexp-interpreter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 511,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-08-29T06:40:53Z",
+      "side": 1,
+      "message": "Please add a constant for -1 (it\u0027s okay to add it just in this file for now, we can clean up uses in other spots later). It\u0027s also used at https://source.chromium.org/chromium/chromium/src/+/main:v8/src/regexp/regexp-interpreter.cc;l\u003d191;drc\u003db7338571b509ecbe3ce428ce1aac23e1143ade0c.",
+      "revId": "a4b6cce654f4e4d426971bb43cf9c6a0054ab524",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
