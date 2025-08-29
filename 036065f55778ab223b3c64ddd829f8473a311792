@@ -58,6 +58,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e611a0e_f524fdbf",
+        "filename": "src/regexp/regexp-code-generator.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-08-29T11:06:34Z",
+      "side": 1,
+      "message": "That would violate const correctness. Discussed offline already so marking as resolved.",
+      "parentUuid": "90267b96_b7fabb3b",
+      "revId": "036065f55778ab223b3c64ddd829f8473a311792",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c78901ff_979c6109",
@@ -71,6 +89,24 @@
       "writtenOn": "2025-08-29T07:49:22Z",
       "side": 1,
       "message": "I realize that this matches the masm RecordComment interface, but we should not pass these strings by value. I\u0027ll update masm RecordComment to take a const ref, please do so here as well.\n\nAlso, as below, please make this pure virtual.",
+      "revId": "036065f55778ab223b3c64ddd829f8473a311792",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e54fa4bc_c312c496",
+        "filename": "src/regexp/regexp-macro-assembler.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-08-29T11:06:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c78901ff_979c6109",
       "revId": "036065f55778ab223b3c64ddd829f8473a311792",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -92,6 +128,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a4b3bb0_9c59b9bf",
+        "filename": "src/regexp/regexp-macro-assembler.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-08-29T11:06:34Z",
+      "side": 1,
+      "message": "Pure virtual done. Const I disagree (see other comment about const).",
+      "parentUuid": "b294a81e_372a9e9b",
+      "revId": "036065f55778ab223b3c64ddd829f8473a311792",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fab497f4_f3375aa2",
@@ -105,6 +159,24 @@
       "writtenOn": "2025-08-29T07:49:22Z",
       "side": 1,
       "message": "Stale edit?",
+      "revId": "036065f55778ab223b3c64ddd829f8473a311792",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2d20bad_16517fec",
+        "filename": "src/regexp/regexp.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 868,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-08-29T11:06:34Z",
+      "side": 1,
+      "message": "No. That is the drive-by change mentioned in the commit message.",
+      "parentUuid": "fab497f4_f3375aa2",
       "revId": "036065f55778ab223b3c64ddd829f8473a311792",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
