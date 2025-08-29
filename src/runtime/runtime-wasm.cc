@@ -629,7 +629,7 @@ RUNTIME_FUNCTION(Runtime_TierUpWasmToJSWrapper) {
                                     isolate);
   wasm::Suspend suspend = import_data->suspend();
 
-  wasm::ResolvedWasmImport resolved({}, -1, callable, sig, sig_index,
+  wasm::ResolvedWasmImport resolved({}, -1, callable, sig,
                                     wasm::WellKnownImport::kUninstantiated);
   wasm::ImportCallKind kind = resolved.kind();
   callable = resolved.callable();  // Update to ultimate target.
