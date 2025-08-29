@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "a653f554a728771d36a4b17d439ade43277a62be",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cdd6db5d_8d723a94",
+        "filename": "src/regexp/regexp.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 851,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-08-29T08:13:07Z",
+      "side": 1,
+      "message": "Extract into a function please.",
+      "revId": "a653f554a728771d36a4b17d439ade43277a62be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
