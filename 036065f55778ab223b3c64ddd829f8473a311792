@@ -1,0 +1,112 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "deb20690_6cb22a90",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-08-29T07:49:22Z",
+      "side": 1,
+      "message": "```suggestion\n- Add masm() to native RegExp macro assembler to retrieve the underlying\n```",
+      "range": {
+        "startLine": 10,
+        "startChar": 49,
+        "endLine": 10,
+        "endChar": 57
+      },
+      "revId": "036065f55778ab223b3c64ddd829f8473a311792",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "760d19f2_cfce20bd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-08-29T07:49:22Z",
+      "side": 1,
+      "message": "Very cool. Got a short example output?",
+      "revId": "036065f55778ab223b3c64ddd829f8473a311792",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90267b96_b7fabb3b",
+        "filename": "src/regexp/regexp-code-generator.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-08-29T07:49:22Z",
+      "side": 1,
+      "message": "const",
+      "revId": "036065f55778ab223b3c64ddd829f8473a311792",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c78901ff_979c6109",
+        "filename": "src/regexp/regexp-macro-assembler.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-08-29T07:49:22Z",
+      "side": 1,
+      "message": "I realize that this matches the masm RecordComment interface, but we should not pass these strings by value. I\u0027ll update masm RecordComment to take a const ref, please do so here as well.\n\nAlso, as below, please make this pure virtual.",
+      "revId": "036065f55778ab223b3c64ddd829f8473a311792",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b294a81e_372a9e9b",
+        "filename": "src/regexp/regexp-macro-assembler.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-08-29T07:49:22Z",
+      "side": 1,
+      "message": "const? I\u0027d prefer pure virtual with the bytecode generator returning nullptr.",
+      "revId": "036065f55778ab223b3c64ddd829f8473a311792",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fab497f4_f3375aa2",
+        "filename": "src/regexp/regexp.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 868,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-08-29T07:49:22Z",
+      "side": 1,
+      "message": "Stale edit?",
+      "revId": "036065f55778ab223b3c64ddd829f8473a311792",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
