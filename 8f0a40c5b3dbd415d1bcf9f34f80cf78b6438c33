@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "96589c08_8ceadfe2",
+        "filename": "src/regexp/regexp-bytecodes.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-08-29T09:37:23Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "810cc858_a95e4abd",
+      "revId": "8f0a40c5b3dbd415d1bcf9f34f80cf78b6438c33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e88b55b9_40091253",
@@ -90,6 +108,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2170ebe5_0c718cf4",
+        "filename": "src/regexp/regexp-bytecodes.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-08-29T09:37:23Z",
+      "side": 1,
+      "message": "As discussed offline, let\u0027s track these cleanup tasks somewhere since they\u0027re starting to pile up :)",
+      "parentUuid": "288fc852_3a61a17d",
+      "revId": "8f0a40c5b3dbd415d1bcf9f34f80cf78b6438c33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "47d66e21_1cb05807",
         "filename": "src/regexp/regexp-bytecodes.h",
         "patchSetId": 1
@@ -119,6 +155,24 @@
       "side": 1,
       "message": "Yes. the original value is always 16 bits. So even if it\u0027s sign extended to 24 bits in 2s complement in the bytecode-generator, reading 16 bits at offset 2 (skipping the upper byte) returns the correct value.",
       "parentUuid": "47d66e21_1cb05807",
+      "revId": "8f0a40c5b3dbd415d1bcf9f34f80cf78b6438c33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f7f59a2_5723224f",
+        "filename": "src/regexp/regexp-bytecodes.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-08-29T09:37:23Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "ef0a3f12_682d6fdd",
       "revId": "8f0a40c5b3dbd415d1bcf9f34f80cf78b6438c33",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
