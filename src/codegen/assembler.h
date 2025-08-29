@@ -430,7 +430,7 @@ class V8_EXPORT_PRIVATE AssemblerBase : public Malloced {
     }
   }
 
-  V8_INLINE void RecordComment(std::string comment,
+  V8_INLINE void RecordComment(const std::string& comment,
                                SourceLocation loc = SourceLocation::Current()) {
     // Set explicit dependency on --code-comments for dead-code elimination in
     // release builds.
