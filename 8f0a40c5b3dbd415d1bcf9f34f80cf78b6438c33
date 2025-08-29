@@ -124,6 +124,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aec2e61a_cd386c2b",
+        "filename": "src/regexp/regexp-bytecodes.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-08-29T09:50:28Z",
+      "side": 1,
+      "message": "Tracking them in a doc for now and will add them in bulk to the bytecode rework tracking bug (https://crbug.com/433891213) after this CL chain",
+      "parentUuid": "2170ebe5_0c718cf4",
+      "revId": "8f0a40c5b3dbd415d1bcf9f34f80cf78b6438c33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "47d66e21_1cb05807",
