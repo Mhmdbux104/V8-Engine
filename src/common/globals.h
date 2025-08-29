@@ -115,8 +115,10 @@ namespace internal {
 
 #ifdef V8_COMPRESS_POINTERS_IN_SHARED_CAGE
 #define COMPRESS_POINTERS_IN_SHARED_CAGE_BOOL true
+#define CONTIGUOUS_COMPRESSED_READ_ONLY_SPACE_BOOL true
 #else
 #define COMPRESS_POINTERS_IN_SHARED_CAGE_BOOL false
+#define CONTIGUOUS_COMPRESSED_READ_ONLY_SPACE_BOOL false
 #endif
 
 #if COMPRESS_POINTERS_BOOL && !COMPRESS_POINTERS_IN_SHARED_CAGE_BOOL
@@ -452,6 +454,11 @@ constexpr uint32_t kDefaultMaxWasmCodeSpaceSizeMb = 1024;
 
 // Align IsolateData to a most common CPU cache line size.
 constexpr size_t kIsolateDataAlignment = 64;
+
+#if CONTIGUOUS_COMPRESSED_READ_ONLY_SPACE_BOOL
+constexpr size_t kContiguousReadOnlyReservationSize =
+    V8_CONTIGUOUS_COMPRESSED_RO_SPACE_SIZE_MB * 1024 * 1024;
+#endif
 
 #if V8_HOST_ARCH_64_BIT
 constexpr int kSystemPointerSizeLog2 = 3;
