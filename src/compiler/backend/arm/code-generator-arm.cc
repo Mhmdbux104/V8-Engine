@@ -230,6 +230,31 @@ class OutOfLineRecordWrite final : public OutOfLineCode {
   Zone* zone_;
 };
 
+class OutOfLineVerifySkippedWriteBarrier final : public OutOfLineCode {
+ public:
+  OutOfLineVerifySkippedWriteBarrier(CodeGenerator* gen, Register object,
+                                     Register value, StubCallMode stub_mode)
+      : OutOfLineCode(gen),
+        object_(object),
+        value_(value),
+        stub_mode_(stub_mode),
+        zone_(gen->zone()) {}
+
+  void Generate() final {
+    SaveFPRegsMode const save_fp_mode = frame()->DidAllocateDoubleRegisters()
+                                            ? SaveFPRegsMode::kSave
+                                            : SaveFPRegsMode::kIgnore;
+
+    __ CallVerifySkippedWriteBarrierStub(object_, value_, save_fp_mode);
+  }
+
+ private:
+  Register const object_;
+  Register const value_;
+  StubCallMode const stub_mode_ V8_ALLOW_UNUSED;
+  Zone* zone_;
+};
+
 template <typename T>
 class OutOfLineFloatMin final : public OutOfLineCode {
  public:
@@ -1039,7 +1064,52 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       __ bind(ool->exit());
       break;
     }
+    case kArchStoreNoWriteBarrier:  // Fall through.
+    case kArchAtomicStoreNoWriteBarrier: {
+      Register object = i.InputRegister(0);
+      Register value = i.InputRegister(2);
+
+      if (v8_flags.debug_code) {
+        // Checking that |value| is not a cleared weakref: our write barrier
+        // does not support that for now.
+        __ cmp(value, Operand(kClearedWeakHeapObjectLower32));
+        __ Check(ne, AbortReason::kOperandIsCleared);
+      }
+
+      AddressingMode addressing_mode =
+          AddressingModeField::decode(instr->opcode());
+      Operand offset(0);
+
+      if (arch_opcode == kArchAtomicStoreNoWriteBarrier) {
+        __ dmb(ISH);
+      }
+
+      if (v8_flags.verify_write_barriers) {
+        auto ool = zone()->New<OutOfLineVerifySkippedWriteBarrier>(
+            this, object, value, DetermineStubCallMode());
+        __ jmp(ool->entry());
+        __ bind(ool->exit());
+      }
+
+      if (addressing_mode == kMode_Offset_RI) {
+        int32_t immediate = i.InputInt32(1);
+        offset = Operand(immediate);
+        __ str(value, MemOperand(object, immediate));
+      } else {
+        DCHECK_EQ(kMode_Offset_RR, addressing_mode);
+        Register reg = i.InputRegister(1);
+        offset = Operand(reg);
+        __ str(value, MemOperand(object, reg));
+      }
+      if (arch_opcode == kArchAtomicStoreNoWriteBarrier &&
+          AtomicMemoryOrderField::decode(instr->opcode()) ==
+              AtomicMemoryOrder::kSeqCst) {
+        __ dmb(ISH);
+      }
+      break;
+    }
     case kArchStoreIndirectWithWriteBarrier:
+    case kArchStoreIndirectNoWriteBarrier:
       UNREACHABLE();
     case kArchStackSlot: {
       FrameOffset offset =
