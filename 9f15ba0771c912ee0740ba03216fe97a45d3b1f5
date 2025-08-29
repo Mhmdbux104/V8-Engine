@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "482025a1_193e1bdd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-08-29T10:08:42Z",
+      "side": 1,
+      "message": "Could you have alternatively also just reset those runtime flags in the fuzzer?",
+      "revId": "9f15ba0771c912ee0740ba03216fe97a45d3b1f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
