@@ -16,6 +16,23 @@
       "message": "Ok should be good now, there was another fix needed.",
       "revId": "095b0b7e2b804a6e3ecc98bc3477031f052ee78f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbae37f8_abe7e331",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-08-29T09:21:20Z",
+      "side": 1,
+      "message": "still lgtm",
+      "revId": "095b0b7e2b804a6e3ecc98bc3477031f052ee78f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
