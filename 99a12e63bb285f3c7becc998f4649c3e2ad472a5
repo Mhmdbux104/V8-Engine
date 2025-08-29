@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8caf2c0_ea911b74",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-08-29T10:05:31Z",
+      "side": 1,
+      "message": "PTAL. I added a few review hints below.",
+      "revId": "99a12e63bb285f3c7becc998f4649c3e2ad472a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa866263_8ccb233b",
+        "filename": "tools/clusterfuzz/js_fuzzer/corpus.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-08-29T10:05:31Z",
+      "side": 1,
+      "message": "Previously the corpus was imported within its constructor. But that doesn\u0027t work now with OO principles, since we want to use a bit (forDiffFuzz) below that is used in the filter method. We can\u0027t set the bit before calling the super constructor that then already does the filtering.\n\nIn the new version we delay construction to this new create method.",
+      "revId": "99a12e63bb285f3c7becc998f4649c3e2ad472a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58e5208f_eddc8c36",
+        "filename": "tools/clusterfuzz/js_fuzzer/test/test_differential_fuzz.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-08-29T10:05:31Z",
+      "side": 1,
+      "message": "The old version of the test silently did nothing if the enumeration was empty. Which it was before I also renamed the test folders above.",
+      "range": {
+        "startLine": 269,
+        "startChar": 4,
+        "endLine": 270,
+        "endChar": 38
+      },
+      "revId": "99a12e63bb285f3c7becc998f4649c3e2ad472a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "227bb051_4a42538f",
+        "filename": "tools/clusterfuzz/js_fuzzer/test_data/differential_fuzz_fuzzilli/expected_code_0.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-08-29T10:05:31Z",
+      "side": 1,
+      "message": "Note the following few tests are all pseudo random E2R flows. I.e. they are rather demos than tests. When some early random decisions change, the remaining flow might change pretty \"randomly\".",
+      "revId": "99a12e63bb285f3c7becc998f4649c3e2ad472a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82fe0f1c_19fa35c5",
+        "filename": "tools/clusterfuzz/js_fuzzer/test_data/differential_fuzz_fuzzilli/fuzzilli/fuzzdir-2/corpus/program_1.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-08-29T10:05:31Z",
+      "side": 0,
+      "message": "I actually used `git mv` to rename two folders to `diff-fuzz`. Gerrit confusingly shows some as deleted/recreated, and some as renamed...",
+      "revId": "b21c62dbb26e86b7f93e38c30a5dc3069ec9ae0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
