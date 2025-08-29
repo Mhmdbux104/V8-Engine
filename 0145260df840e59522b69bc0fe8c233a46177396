@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf1ea4e8_c39c5ed9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2025-08-29T08:32:39Z",
+      "side": 1,
+      "message": "Leszek, PTAL, this is a hole leak.\nI\u0027m adding you to issue 439986081.\nThis may be an ECMA spec bug, not sure how best to deal with it ATM.",
+      "revId": "0145260df840e59522b69bc0fe8c233a46177396",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
