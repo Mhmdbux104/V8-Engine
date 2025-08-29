@@ -123,8 +123,9 @@ class V8_NODISCARD SharedStringAccessGuardIfNeeded {
       return nullptr;
     }
     // TODO(431584880): Replace `GetIsolateFromHeapObject` by
-    // `Isolate::Current()`.
-    DCHECK_EQ(isolate, Isolate::TryGetCurrent());
+    // `Isolate::Current()->shared_space_isolate()`.
+    DCHECK(isolate->is_shared_space_isolate());
+    DCHECK_EQ(isolate, Isolate::Current()->shared_space_isolate());
     return isolate;
   }
 
