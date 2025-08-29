@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4f627b7_21a92266",
+        "filename": "src/regexp/regexp-bytecode-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-08-29T10:39:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "25bf2b6f_b98018cc",
+      "revId": "a4b6cce654f4e4d426971bb43cf9c6a0054ab524",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2004bae2_914e977d",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4b2d0c4_8c56a897",
+        "filename": "src/regexp/regexp-bytecodes.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-08-29T10:39:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2004bae2_914e977d",
+      "revId": "a4b6cce654f4e4d426971bb43cf9c6a0054ab524",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1d3f028b_a238438f",
@@ -48,6 +84,24 @@
       "writtenOn": "2025-08-29T06:40:53Z",
       "side": 1,
       "message": "Please add a constant for -1 (it\u0027s okay to add it just in this file for now, we can clean up uses in other spots later). It\u0027s also used at https://source.chromium.org/chromium/chromium/src/+/main:v8/src/regexp/regexp-interpreter.cc;l\u003d191;drc\u003db7338571b509ecbe3ce428ce1aac23e1143ade0c.",
+      "revId": "a4b6cce654f4e4d426971bb43cf9c6a0054ab524",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58006624_c299e325",
+        "filename": "src/regexp/regexp-interpreter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 511,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-08-29T10:39:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1d3f028b_a238438f",
       "revId": "a4b6cce654f4e4d426971bb43cf9c6a0054ab524",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
