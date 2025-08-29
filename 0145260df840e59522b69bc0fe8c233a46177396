@@ -87,6 +87,30 @@
       },
       "revId": "0145260df840e59522b69bc0fe8c233a46177396",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0f33715_5b234f05",
+        "filename": "src/objects/source-text-module.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 744,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-08-29T16:20:02Z",
+      "side": 1,
+      "message": "It looks like a spec bug. Thanks for catching it! It would be great if you file the spec bug.",
+      "parentUuid": "87c289e7_7e5f3b0f",
+      "range": {
+        "startLine": 744,
+        "startChar": 9,
+        "endLine": 744,
+        "endChar": 45
+      },
+      "revId": "0145260df840e59522b69bc0fe8c233a46177396",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
