@@ -1249,8 +1249,46 @@ void InstructionSelector::VisitStore(OpIndex node) {
 
   Arm64OperandGenerator g(this);
 
+  if (write_barrier_kind == kSkippedWriteBarrier &&
+      !v8_flags.disable_write_barriers) {
+    DCHECK(CanBeTaggedOrCompressedOrIndirectPointer(representation));
+    AddressingMode addressing_mode;
+    InstructionOperand inputs[4];
+    size_t input_count = 0;
+    inputs[input_count++] = g.UseUniqueRegister(store_view.base());
+    // OutOfLineRecordWrite uses the index in an add or sub instruction, but we
+    // can trust the assembler to generate extra instructions if the index does
+    // not fit into add or sub. So here only check the immediate for a store.
+    OpIndex index = store_view.index().value();
+    if (g.CanBeImmediate(index, COMPRESS_POINTERS_BOOL ? kLoadStoreImm32
+                                                       : kLoadStoreImm64)) {
+      inputs[input_count++] = g.UseImmediate(index);
+      addressing_mode = kMode_MRI;
+    } else {
+      inputs[input_count++] = g.UseUniqueRegister(index);
+      addressing_mode = kMode_MRR;
+    }
+    inputs[input_count++] = g.UseUniqueRegister(store_view.value());
+    InstructionCode code;
+    if (store_rep == MemoryRepresentation::IndirectPointer()) {
+      // In this case we need to add the IndirectPointerTag as additional input.
+      code = kArchStoreIndirectNoWriteBarrier;
+      IndirectPointerTag tag = store_view.indirect_pointer_tag();
+      inputs[input_count++] = g.UseImmediate64(static_cast<int64_t>(tag));
+    } else {
+      code = kArchStoreNoWriteBarrier;
+    }
+    code |= AddressingModeField::encode(addressing_mode);
+    if (store_view.is_store_trap_on_null()) {
+      code |= AccessModeField::encode(kMemoryAccessProtectedNullDereference);
+    }
+    Emit(code, 0, nullptr, input_count, inputs);
+    return;
+  }
+
   // TODO(arm64): I guess this could be done in a better way.
   if (write_barrier_kind != kNoWriteBarrier &&
+      write_barrier_kind != kSkippedWriteBarrier &&
       !v8_flags.disable_write_barriers) {
     DCHECK(CanBeTaggedOrCompressedOrIndirectPointer(representation));
     AddressingMode addressing_mode;
@@ -3804,8 +3842,14 @@ void VisitAtomicStore(InstructionSelector* selector, OpIndex node,
   InstructionOperand temps[] = {g.TempRegister()};
   InstructionCode code;
 
-  if (write_barrier_kind != kNoWriteBarrier &&
+  if (write_barrier_kind == kSkippedWriteBarrier &&
       !v8_flags.disable_write_barriers) {
+    DCHECK(CanBeTaggedOrCompressedPointer(rep));
+    DCHECK_EQ(AtomicWidthSize(width), kTaggedSize);
+    code = kArchAtomicStoreNoWriteBarrier;
+  } else if (write_barrier_kind != kNoWriteBarrier &&
+             write_barrier_kind != kSkippedWriteBarrier &&
+             !v8_flags.disable_write_barriers) {
     DCHECK(CanBeTaggedOrCompressedPointer(rep));
     DCHECK_EQ(AtomicWidthSize(width), kTaggedSize);
 
