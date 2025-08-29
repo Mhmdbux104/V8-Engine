@@ -24,6 +24,8 @@
 #include "src/compiler/turboshaft/operations.h"
 #include "src/compiler/turboshaft/opmasks.h"
 #include "src/compiler/turboshaft/representations.h"
+#include "src/compiler/write-barrier-kind.h"
+#include "src/flags/flags.h"
 #include "src/handles/handles-inl.h"
 #include "src/objects/slots-inl.h"
 #include "src/roots/roots-inl.h"
@@ -1444,10 +1446,64 @@ void VisitStoreCommon(InstructionSelector* selector,
                  : MemoryAccessMode::kMemoryAccessProtectedMemOutOfBounds)
           : MemoryAccessMode::kMemoryAccessDirect;
 
-  if (write_barrier_kind != kNoWriteBarrier &&
+  if (write_barrier_kind == kSkippedWriteBarrier &&
       !v8_flags.disable_write_barriers) {
-    DCHECK(
-        CanBeTaggedOrCompressedOrIndirectPointer(store_rep.representation()));
+#if DEBUG
+    const MachineRepresentation mach_rep = store_rep.representation();
+    DCHECK(CanBeTaggedOrCompressedOrIndirectPointer(mach_rep) ||
+           CanBeTaggedSigned(mach_rep));
+#endif  // DEBUG
+    // Uncompressed stores should not happen if we need a write barrier.
+    CHECK((store.ts_stored_rep() !=
+           MemoryRepresentation::AnyUncompressedTagged()) &&
+          (store.ts_stored_rep() !=
+           MemoryRepresentation::UncompressedTaggedPointer()) &&
+          (store.ts_stored_rep() !=
+           MemoryRepresentation::UncompressedTaggedPointer()));
+    AddressingMode addressing_mode;
+    InstructionOperand inputs[5];
+    size_t input_count = 0;
+    addressing_mode = g.GenerateMemoryOperandInputs(
+        index, element_size_log2, base, displacement,
+        DisplacementMode::kPositiveDisplacement, inputs, &input_count,
+        X64OperandGenerator::RegisterUseKind::kUseUniqueRegister);
+    DCHECK_LT(input_count, 4);
+    inputs[input_count++] = g.UseUniqueRegister(value);
+
+#ifdef V8_IS_TSAN
+    // On TSAN builds we require two scratch registers. Because of this we also
+    // have to modify the inputs to take into account possible aliasing and use
+    // UseUniqueRegister which is not required for non-TSAN builds.
+    InstructionOperand temps[] = {g.TempRegister(), g.TempRegister()};
+    size_t temp_count = arraysize(temps);
+#else
+    InstructionOperand* temps = nullptr;
+    size_t temp_count = 0;
+#endif  // V8_IS_TSAN
+
+    InstructionCode code;
+    if (store_rep.representation() == MachineRepresentation::kIndirectPointer) {
+      // In this case we need to add the IndirectPointerTag as additional input.
+      code = kArchStoreIndirectNoWriteBarrier;
+      IndirectPointerTag tag = store.indirect_pointer_tag();
+      inputs[input_count++] = g.UseImmediate64(static_cast<int64_t>(tag));
+    } else {
+      code =
+          is_seqcst ? kArchAtomicStoreNoWriteBarrier : kArchStoreNoWriteBarrier;
+    }
+    code |= AddressingModeField::encode(addressing_mode);
+    code |= AccessModeField::encode(access_mode);
+
+    selector->Emit(code, 0, nullptr, input_count, inputs, temp_count, temps);
+  } else if (write_barrier_kind != kNoWriteBarrier &&
+             write_barrier_kind != kSkippedWriteBarrier &&
+             !v8_flags.disable_write_barriers) {
+    DCHECK_NE(write_barrier_kind, kSkippedWriteBarrier);
+#if DEBUG
+    MachineRepresentation mach_rep = store_rep.representation();
+    DCHECK(CanBeTaggedOrCompressedOrIndirectPointer(mach_rep) ||
+           CanBeTaggedSigned(mach_rep));
+#endif  // DEBUG
     // Uncompressed stores should not happen if we need a write barrier.
     CHECK((store.ts_stored_rep() !=
            MemoryRepresentation::AnyUncompressedTagged()) &&
@@ -1467,6 +1523,7 @@ void VisitStoreCommon(InstructionSelector* selector,
     RecordWriteMode record_write_mode =
         WriteBarrierKindToRecordWriteMode(write_barrier_kind);
     InstructionOperand temps[] = {g.TempRegister(), g.TempRegister()};
+    size_t temp_count = arraysize(temps);
     InstructionCode code;
     if (store_rep.representation() == MachineRepresentation::kIndirectPointer) {
       DCHECK_EQ(write_barrier_kind, kIndirectPointerWriteBarrier);
@@ -1481,8 +1538,7 @@ void VisitStoreCommon(InstructionSelector* selector,
     code |= AddressingModeField::encode(addressing_mode);
     code |= RecordWriteModeField::encode(record_write_mode);
     code |= AccessModeField::encode(access_mode);
-    selector->Emit(code, 0, nullptr, input_count, inputs, arraysize(temps),
-                   temps);
+    selector->Emit(code, 0, nullptr, input_count, inputs, temp_count, temps);
   } else {
 #ifdef V8_IS_TSAN
     // On TSAN builds we require two scratch registers. Because of this we also

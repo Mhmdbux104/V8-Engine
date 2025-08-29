@@ -1029,8 +1029,27 @@ void VisitStoreCommon(InstructionSelector* selector,
     write_barrier_kind = kFullWriteBarrier;
   }
 
-  if (write_barrier_kind != kNoWriteBarrier &&
+  if (write_barrier_kind == kSkippedWriteBarrier &&
       !v8_flags.disable_write_barriers) {
+    DCHECK(CanBeTaggedPointer(rep));
+    AddressingMode addressing_mode;
+    InstructionOperand inputs[4];
+    size_t input_count = 0;
+    addressing_mode = g.GenerateMemoryOperandInputs(
+        index, element_size_log2, base, displacement,
+        DisplacementMode::kPositiveDisplacement, inputs, &input_count,
+        IA32OperandGenerator::RegisterMode::kUniqueRegister);
+    DCHECK_LT(input_count, 4);
+    inputs[input_count++] = g.UseUniqueRegister(value);
+    InstructionOperand temps[] = {g.TempRegister()};
+    size_t const temp_count = arraysize(temps);
+    InstructionCode code =
+        is_seqcst ? kArchAtomicStoreNoWriteBarrier : kArchStoreNoWriteBarrier;
+    code |= AddressingModeField::encode(addressing_mode);
+    selector->Emit(code, 0, nullptr, input_count, inputs, temp_count, temps);
+  } else if (write_barrier_kind != kNoWriteBarrier &&
+             write_barrier_kind != kSkippedWriteBarrier &&
+             !v8_flags.disable_write_barriers) {
     DCHECK(CanBeTaggedPointer(rep));
     AddressingMode addressing_mode;
     InstructionOperand inputs[4];
