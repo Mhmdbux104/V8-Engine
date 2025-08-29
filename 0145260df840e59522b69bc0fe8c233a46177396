@@ -16,6 +16,29 @@
       "message": "Leszek, PTAL, this is a hole leak.\nI\u0027m adding you to issue 439986081.\nThis may be an ECMA spec bug, not sure how best to deal with it ATM.",
       "revId": "0145260df840e59522b69bc0fe8c233a46177396",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37569158_15dbe99a",
+        "filename": "src/objects/source-text-module.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 744,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-08-29T08:37:19Z",
+      "side": 1,
+      "message": "Will you file a spec bug?",
+      "range": {
+        "startLine": 744,
+        "startChar": 9,
+        "endLine": 744,
+        "endChar": 45
+      },
+      "revId": "0145260df840e59522b69bc0fe8c233a46177396",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
