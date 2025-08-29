@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "810cc858_a95e4abd",
+        "filename": "src/regexp/regexp-bytecodes.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-08-29T08:51:46Z",
+      "side": 1,
+      "message": "Big endian is a good point. This will probably not work on big-endian.\nAgain this is temporary. After we got rid of the old layout we can change this bytecode to fit into 4 byte and then it will work on big-endian as well.\nCurrently there are other issues afaik in the bytecode for big-endian (the interpreter is disabled on big-endian archs for this reason).\nSo we should probably:\n1) ignore this issue now\n2) get rid of the old bytecode layout\n3) get rid of the hacks in the new layout that we just have for backwards-compatibility\n4) fix bytecode/interpreter for big-endian\n\nI will add big-endian issues to the design doc under \"Rollout Plan\".",
+      "parentUuid": "388c1f2f_10474900",
+      "revId": "8f0a40c5b3dbd415d1bcf9f34f80cf78b6438c33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e88b55b9_40091253",
         "filename": "src/regexp/regexp-bytecodes.h",
         "patchSetId": 1
@@ -48,6 +66,24 @@
       "writtenOn": "2025-08-28T07:13:09Z",
       "side": 1,
       "message": "A cleanup task for later: names could be clearer. For example, CheckPositionInBounds, CheckCharacterEqual, CheckCharacterNotEqual, ...",
+      "revId": "8f0a40c5b3dbd415d1bcf9f34f80cf78b6438c33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "288fc852_3a61a17d",
+        "filename": "src/regexp/regexp-bytecodes.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-08-29T08:51:46Z",
+      "side": 1,
+      "message": "Yes a lot of things can (and should be) cleaned up in the bytecode. This task is *WAY* easier once the old bytecode is gone.",
+      "parentUuid": "e88b55b9_40091253",
       "revId": "8f0a40c5b3dbd415d1bcf9f34f80cf78b6438c33",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -71,6 +107,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ef0a3f12_682d6fdd",
+        "filename": "src/regexp/regexp-bytecodes.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-08-29T08:51:46Z",
+      "side": 1,
+      "message": "Yes. the original value is always 16 bits. So even if it\u0027s sign extended to 24 bits in 2s complement in the bytecode-generator, reading 16 bits at offset 2 (skipping the upper byte) returns the correct value.",
+      "parentUuid": "47d66e21_1cb05807",
+      "revId": "8f0a40c5b3dbd415d1bcf9f34f80cf78b6438c33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6f1e7868_51a5a0bf",
         "filename": "src/regexp/regexp-code-generator.cc",
         "patchSetId": 1
@@ -82,6 +136,24 @@
       "writtenOn": "2025-08-28T07:13:09Z",
       "side": 1,
       "message": "Maybe worth an IsPadding predicate, unless this is the only use.",
+      "revId": "8f0a40c5b3dbd415d1bcf9f34f80cf78b6438c33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0becf291_32e2c7dc",
+        "filename": "src/regexp/regexp-code-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-08-29T08:51:46Z",
+      "side": 1,
+      "message": "It\u0027s only used here.\nFurthermore it is only temporary until we get rid of the old layout.",
+      "parentUuid": "6f1e7868_51a5a0bf",
       "revId": "8f0a40c5b3dbd415d1bcf9f34f80cf78b6438c33",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -99,6 +171,24 @@
       "writtenOn": "2025-08-28T07:13:09Z",
       "side": 1,
       "message": "sizeof(bool) is implementation-defined, shall we make this uint8_t instead?",
+      "revId": "8f0a40c5b3dbd415d1bcf9f34f80cf78b6438c33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "90f4685a_ff3dc496",
+        "filename": "src/regexp/regexp-macro-assembler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-08-29T08:51:46Z",
+      "side": 1,
+      "message": "TIL. Didn\u0027t know that sizeof(bool) is implementation-defined. Changed to uint8_t as suggested.",
+      "parentUuid": "9a2ad855_2ef8e84a",
       "revId": "8f0a40c5b3dbd415d1bcf9f34f80cf78b6438c33",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
