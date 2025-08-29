@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fcfae7e5_a4cc2584",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-08-29T15:55:23Z",
+      "side": 1,
+      "message": "TL;DR: I don\u0027t think the DCHECK is correct. It\u0027s probably fine to just remove it.\n\nI don\u0027t think this is correct.\nThis mixes two different things:\n1) SharedStringAccessGuard was introduced for concurrent compilation\n2) The shared isolate is for shared memory features (e.g. sharing data between different workers).\n\nFor shared strings (the second variant), GetIsolateFromHeapObject() shouldn\u0027t be used because the shared_space_isolate should not be used for anything but accessing e.g. the string table.\n\nI think dinfuehr replaced many of these calls in the past with Isolate::Current() already since they were incorrect, but probably missed this one.",
+      "revId": "3a1a3148d28959e79a7057db4defb85dd73da941",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
