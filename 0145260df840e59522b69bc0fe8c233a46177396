@@ -39,6 +39,30 @@
       },
       "revId": "0145260df840e59522b69bc0fe8c233a46177396",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "573d0c98_d97a64bc",
+        "filename": "src/objects/source-text-module.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 744,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2025-08-29T08:47:11Z",
+      "side": 1,
+      "message": "Rezvan, PTAL, as Olivier is OOO for some time.\nIf you also think it\u0027s a bug in the ECMA spec, I\u0027ll file a bug.",
+      "parentUuid": "37569158_15dbe99a",
+      "range": {
+        "startLine": 744,
+        "startChar": 9,
+        "endLine": 744,
+        "endChar": 45
+      },
+      "revId": "0145260df840e59522b69bc0fe8c233a46177396",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
