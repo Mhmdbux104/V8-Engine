@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "66278809_198c09c2",
+        "filename": "src/regexp/regexp-code-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-08-29T06:30:52Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "925e656d_f8d9954f",
+      "revId": "0bc81670515668538d660c6d70a1f41a89949e66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9606cc74_f34c6994",
@@ -84,6 +102,24 @@
       "side": 1,
       "message": "Yeah maybe. I see a lot of this synchronizing bytecode/macro-assembler work as a follow up after we got rid of the old bytecode layout.",
       "parentUuid": "9606cc74_f34c6994",
+      "revId": "0bc81670515668538d660c6d70a1f41a89949e66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18b331b3_662a6666",
+        "filename": "src/regexp/regexp-code-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-08-29T06:30:52Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "ca3f90d2_624fc00f",
       "revId": "0bc81670515668538d660c6d70a1f41a89949e66",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -125,6 +161,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "90c6c2e7_f49eb6c4",
+        "filename": "src/regexp/regexp-code-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-08-29T06:30:52Z",
+      "side": 1,
+      "message": "I think we\u0027re talking about different tables. `table_data` is indeed kTableSize bits long. `table` is kTableSize bytes long, and indeed this method translates between the two formats. So while the related constants (kTableSizeBits) imply a size in bits, it\u0027s then - sometimes - used as size in bytes, I guess because cmpb is more convenient to check in generated code.\n\nThis is intended behavior but a bit unexpected - could you please add a short comment explaining the one-byte-per-bit ByteArray layout, so it\u0027s documented somewhere? \n\nThanks for the fix.",
+      "parentUuid": "2b89937f_d309f8c3",
+      "revId": "0bc81670515668538d660c6d70a1f41a89949e66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4215ac1d_4d5f3f8b",
         "filename": "src/regexp/regexp-code-generator.cc",
         "patchSetId": 1
@@ -154,6 +208,24 @@
       "side": 1,
       "message": "Yeah macro for boilerplate was already on my todo list. Will do in a follow-up.",
       "parentUuid": "4215ac1d_4d5f3f8b",
+      "revId": "0bc81670515668538d660c6d70a1f41a89949e66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac5f33bb_4378551f",
+        "filename": "src/regexp/regexp-code-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-08-29T06:30:52Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "0479b908_b38e490c",
       "revId": "0bc81670515668538d660c6d70a1f41a89949e66",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -189,6 +261,24 @@
       "side": 1,
       "message": "Added `static_assert`s for length.\nFor `auto` I agree when the variable is used for something (e.g. for `table_data` here). If we don\u0027t do anything with the variable except passing it to the macro assembler, I think `auto` is better.",
       "parentUuid": "816360c8_5ca311c3",
+      "revId": "0bc81670515668538d660c6d70a1f41a89949e66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d3129e7_3aa7c3f5",
+        "filename": "src/regexp/regexp-code-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-08-29T06:30:52Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "276b5a5b_2529eb45",
       "revId": "0bc81670515668538d660c6d70a1f41a89949e66",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -294,6 +384,24 @@
       "side": 1,
       "message": "Yes. This is again something I would like to do after we got rid of the old bytecode layout. Refactorings on the new layout will be much easier then.",
       "parentUuid": "fed0b535_88565529",
+      "revId": "0bc81670515668538d660c6d70a1f41a89949e66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a972fe2d_964751c7",
+        "filename": "src/regexp/regexp-code-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-08-29T06:30:52Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "ca47cb1d_50043582",
       "revId": "0bc81670515668538d660c6d70a1f41a89949e66",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
