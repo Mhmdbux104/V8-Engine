@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d26168fe_c3fa04e4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-08-29T07:59:02Z",
+      "side": 1,
+      "message": "Double-checking: the bugs fixed in this series are all covered by existing tests?",
+      "revId": "bb950dbec64d1d802b6d7391f1d1d961a242b279",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81adbce1_8e522d09",
+        "filename": "src/regexp/regexp-bytecode-generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-08-29T07:59:02Z",
+      "side": 1,
+      "message": "Nice find. Could you add a comment in the bytecodes list about these semantics?",
+      "revId": "bb950dbec64d1d802b6d7391f1d1d961a242b279",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
