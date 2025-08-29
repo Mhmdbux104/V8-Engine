@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "30401238_87107100",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-08-29T11:14:27Z",
+      "side": 1,
+      "message": "Yes. They were discovered running our existing test suite.",
+      "parentUuid": "d26168fe_c3fa04e4",
+      "revId": "bb950dbec64d1d802b6d7391f1d1d961a242b279",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "81adbce1_8e522d09",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-08-29T07:59:02Z",
       "side": 1,
       "message": "Nice find. Could you add a comment in the bytecodes list about these semantics?",
+      "revId": "bb950dbec64d1d802b6d7391f1d1d961a242b279",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79a817ae_1c31c77d",
+        "filename": "src/regexp/regexp-bytecode-generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-08-29T11:14:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "81adbce1_8e522d09",
       "revId": "bb950dbec64d1d802b6d7391f1d1d961a242b279",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
