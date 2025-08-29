@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62a3466b_1c435ad7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2025-08-29T13:06:45Z",
+      "side": 1,
+      "message": "Please, stamp again.\nFor the builds with direct handles, we cannot disable CSS, so the test has to be skipped.",
+      "revId": "33cc583caa742b096403cd7a442391e8aafb6101",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
