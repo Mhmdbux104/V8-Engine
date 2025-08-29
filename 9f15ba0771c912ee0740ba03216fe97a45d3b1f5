@@ -16,6 +16,24 @@
       "message": "Could you have alternatively also just reset those runtime flags in the fuzzer?",
       "revId": "9f15ba0771c912ee0740ba03216fe97a45d3b1f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1be232b8_599108f8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-08-29T10:16:06Z",
+      "side": 1,
+      "message": "Yes, but would that have been better?\nThis is not *only* about flags, the unittests would also have failed if you execute them on really old hardware without SSE4.1.",
+      "parentUuid": "482025a1_193e1bdd",
+      "revId": "9f15ba0771c912ee0740ba03216fe97a45d3b1f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
