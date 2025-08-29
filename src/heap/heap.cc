@@ -65,6 +65,7 @@
 #include "src/heap/heap-visitor-inl.h"
 #include "src/heap/heap-visitor.h"
 #include "src/heap/heap-write-barrier-inl.h"
+#include "src/heap/heap-write-barrier.h"
 #include "src/heap/incremental-marking.h"
 #include "src/heap/large-spaces.h"
 #include "src/heap/local-heap-inl.h"
@@ -109,6 +110,7 @@
 #include "src/objects/free-space-inl.h"
 #include "src/objects/hash-table-inl.h"
 #include "src/objects/hash-table.h"
+#include "src/objects/heap-object.h"
 #include "src/objects/instance-type.h"
 #include "src/objects/maybe-object.h"
 #include "src/objects/objects.h"
@@ -6722,6 +6724,18 @@ void Heap::VerifySlotRangeHasNoRecordedSlots(Address start, Address end) {
 #endif
 }
 #endif
+
+// static
+void Heap::VerifySkippedWriteBarrier(Address object, Address value) {
+#if V8_VERIFY_WRITE_BARRIERS
+  DCHECK(v8_flags.verify_write_barriers);
+  Tagged<Object> tagged(object);
+  CHECK(!WriteBarrier::IsRequired(tagged.GetHeapObjectAssumeStrong(),
+                                  Tagged<Object>(value)));
+#else
+  UNREACHABLE();
+#endif  // V8_VERIFY_WRITE_BARRIERS
+}
 
 void Heap::ClearRecordedSlotRange(Address start, Address end) {
 #ifndef V8_DISABLE_WRITE_BARRIERS

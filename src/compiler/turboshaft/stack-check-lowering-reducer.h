@@ -26,6 +26,13 @@ class StackCheckLoweringReducer : public Next {
   V<None> REDUCE(JSStackCheck)(V<Context> context,
                                OptionalV<FrameState> frame_state,
                                JSStackCheckOp::Kind kind) {
+    if (v8_flags.verify_write_barriers) {
+      V<WordPtr> last_young_allocation_address = __ ExternalConstant(
+          ExternalReference::last_young_allocation_address(isolate_));
+      __ StoreOffHeap(last_young_allocation_address, __ IntPtrConstant(0),
+                      MemoryRepresentation::UintPtr());
+    }
+
     switch (kind) {
       case JSStackCheckOp::Kind::kFunctionEntry: {
         // Loads of the stack limit should not be load-eliminated as it can be

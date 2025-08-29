@@ -8,6 +8,7 @@
 
 #include "src/codegen/interface-descriptors-inl.h"
 #include "src/compiler/linkage.h"
+#include "src/compiler/turboshaft/representations.h"
 #include "src/roots/roots-inl.h"
 
 namespace v8::internal::compiler::turboshaft {
@@ -151,6 +152,8 @@ void MemoryAnalyzer::ProcessAllocation(const AllocateOp& alloc) {
 void MemoryAnalyzer::ProcessStore(const StoreOp& store) {
   V<None> store_op_index = input_graph.Index(store);
   if (SkipWriteBarrier(store)) {
+    DCHECK_NE(store.stored_rep, MemoryRepresentation::Float64());
+    DCHECK_NE(store.stored_rep, MemoryRepresentation::Float32());
     skipped_write_barriers.insert(store_op_index);
   } else {
     // We might be re-visiting the current block. In this case, we need to
