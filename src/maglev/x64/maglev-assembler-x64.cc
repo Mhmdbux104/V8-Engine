@@ -639,6 +639,15 @@ void MaglevAssembler::MaybeEmitDeoptBuiltinsCall(size_t eager_deopt_count,
                                                  size_t lazy_deopt_count,
                                                  Label* lazy_deopt_entry) {}
 
+void MaglevAssembler::ResetLastYoungAllocation() {
+  if (v8_flags.verify_write_barriers) {
+    ExternalReference last_young_allocation_address =
+        ExternalReference::last_young_allocation_address(isolate_);
+    movq(ExternalReferenceAsOperand(last_young_allocation_address),
+         Immediate(0));
+  }
+}
+
 }  // namespace maglev
 }  // namespace internal
 }  // namespace v8

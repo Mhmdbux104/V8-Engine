@@ -703,6 +703,17 @@ void MaglevAssembler::TryChangeFloat64ToIndex(Register result,
   Jump(success);
 }
 
+void MaglevAssembler::ResetLastYoungAllocation() {
+  if (v8_flags.verify_write_barriers) {
+    TemporaryRegisterScope temps(this);
+    Register scratch = temps.AcquireScratch();
+    ExternalReference last_young_allocation_address =
+        ExternalReference::last_young_allocation_address(isolate_);
+    str(xzr,
+        ExternalReferenceAsOperand(last_young_allocation_address, scratch));
+  }
+}
+
 }  // namespace maglev
 }  // namespace internal
 }  // namespace v8
