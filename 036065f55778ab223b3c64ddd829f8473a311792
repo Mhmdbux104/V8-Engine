@@ -76,6 +76,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "24ca9f75_44673a7d",
+        "filename": "src/regexp/regexp-code-generator.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-08-29T11:14:25Z",
+      "side": 1,
+      "message": ".. for a definition of const correctness that is stricter than compiler guarantees, as we do in many other spots in v8. We have different opinions here, that\u0027s okay.",
+      "parentUuid": "3e611a0e_f524fdbf",
+      "revId": "036065f55778ab223b3c64ddd829f8473a311792",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c78901ff_979c6109",
@@ -177,6 +195,24 @@
       "side": 1,
       "message": "No. That is the drive-by change mentioned in the commit message.",
       "parentUuid": "fab497f4_f3375aa2",
+      "revId": "036065f55778ab223b3c64ddd829f8473a311792",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d27254e_87eda78f",
+        "filename": "src/regexp/regexp.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 868,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-08-29T11:14:25Z",
+      "side": 1,
+      "message": "Ah, missed that.",
+      "parentUuid": "e2d20bad_16517fec",
       "revId": "036065f55778ab223b3c64ddd829f8473a311792",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
