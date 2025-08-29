@@ -16,6 +16,24 @@
       "message": "Could you use it here, too?",
       "revId": "80057142dcc4c216ca2e70644e1a9588b0641804",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "965eb20b_8555003d",
+        "filename": "src/regexp/regexp.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1225,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-08-29T16:01:02Z",
+      "side": 1,
+      "message": "Yes but requires additional modifications (passing IrRegExpData instead of backtrack_limit\u0026 to Compile).\nDecided to not do it in this CL but in a follow-up to not lose +1. But since it\u0027s the end of the chain already anyways, I will change it now.",
+      "parentUuid": "2473ceac_d94261fc",
+      "revId": "80057142dcc4c216ca2e70644e1a9588b0641804",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
