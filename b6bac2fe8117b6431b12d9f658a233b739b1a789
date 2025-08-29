@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9eb3dfe3_88ddea64",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-08-29T08:31:38Z",
+      "side": 1,
+      "message": "LGTM!",
+      "revId": "b6bac2fe8117b6431b12d9f658a233b739b1a789",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8cab389_9e882962",
+        "filename": "src/maglev/maglev-code-generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 722,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-08-29T08:31:38Z",
+      "side": 1,
+      "message": "Maybe we should do something similar to this for Turbolev?\n\nCurrently, we always collect source position, so we always enable the graph labeller. See https://source.chromium.org/chromium/chromium/src/+/main:v8/src/compiler/turboshaft/turbolev-graph-builder.cc;drc\u003da404708d059376e375f5abd0f6d6cd524f02f28b;l\u003d6515",
+      "range": {
+        "startLine": 722,
+        "startChar": 0,
+        "endLine": 722,
+        "endChar": 75
+      },
+      "revId": "b6bac2fe8117b6431b12d9f658a233b739b1a789",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2629fd74_42e4ffc2",
+        "filename": "src/maglev/maglev-code-generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 819,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-08-29T08:31:38Z",
+      "side": 1,
+      "message": "+1",
+      "range": {
+        "startLine": 818,
+        "startChar": 0,
+        "endLine": 819,
+        "endChar": 65
+      },
+      "revId": "b6bac2fe8117b6431b12d9f658a233b739b1a789",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47dc6733_0f81db7a",
+        "filename": "src/maglev/maglev-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-08-29T08:31:38Z",
+      "side": 1,
+      "message": "So, we had a flag in compilation info, but we didn\u0027t collect it?",
+      "range": {
+        "startLine": 78,
+        "startChar": 36,
+        "endLine": 78,
+        "endChar": 60
+      },
+      "revId": "b6bac2fe8117b6431b12d9f658a233b739b1a789",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
