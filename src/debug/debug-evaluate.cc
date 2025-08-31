@@ -1176,6 +1176,8 @@ static bool TransitivelyCalledBuiltinHasNoSideEffect(Builtin caller,
     case Builtin::kArrayTimSort:
     case Builtin::kArrayTimSortIntoCopy:
     case Builtin::kCall_ReceiverIsAny:
+    case Builtin::kCall_ReceiverIsAny_From_Apply:
+    case Builtin::kCall_ReceiverIsAny_From_Call:
     case Builtin::kCall_ReceiverIsNotNullOrUndefined:
     case Builtin::kCall_ReceiverIsNullOrUndefined:
     case Builtin::kCallWithArrayLike:

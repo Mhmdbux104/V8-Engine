@@ -2286,7 +2286,8 @@ void Builtins::Generate_FunctionPrototypeApply(MacroAssembler* masm) {
   __ bind(&no_arguments);
   {
     __ mov(r3, Operand(JSParameterCount(0)));
-    __ TailCallBuiltin(Builtins::Call());
+    __ TailCallBuiltin(
+        Builtins::Call(ConvertReceiverMode::kAny, CallerKind::kApply));
   }
 }
 
@@ -2310,7 +2311,8 @@ void Builtins::Generate_FunctionPrototypeCall(MacroAssembler* masm) {
   __ subi(r3, r3, Operand(1));
 
   // 4. Call the callable.
-  __ TailCallBuiltin(Builtins::Call());
+  __ TailCallBuiltin(
+      Builtins::Call(ConvertReceiverMode::kAny, CallerKind::kCall));
 }
 
 void Builtins::Generate_ReflectApply(MacroAssembler* masm) {
@@ -2799,7 +2801,8 @@ void Builtins::Generate_CallBoundFunctionImpl(MacroAssembler* masm) {
 }
 
 // static
-void Builtins::Generate_Call(MacroAssembler* masm, ConvertReceiverMode mode) {
+void Builtins::Generate_Call(MacroAssembler* masm, ConvertReceiverMode mode,
+                             CallerKind kind) {
   // ----------- S t a t e -------------
   //  -- r3 : the number of arguments
   //  -- r4 : the target to call (can be any Object).
@@ -2857,7 +2860,18 @@ void Builtins::Generate_Call(MacroAssembler* masm, ConvertReceiverMode mode) {
   {
     FrameAndConstantPoolScope scope(masm, StackFrame::INTERNAL);
     __ Push(target);
-    __ CallRuntime(Runtime::kThrowCalledNonCallable);
+    if (kind == CallerKind::kUnknown) {
+      __ CallRuntime(Runtime::kThrowCalledNonCallable);
+      __ Trap();  // Unreachable.
+    }
+
+    if (kind == CallerKind::kApply) {
+      __ LoadRoot(r7, RootIndex::kFunction_prototype_apply_string);
+    } else if (kind == CallerKind::kCall) {
+      __ LoadRoot(r7, RootIndex::kFunction_prototype_call_string);
+    }
+    __ Push(r7);
+    __ CallRuntime(Runtime::kThrowTargetNonFunction);
     __ Trap();  // Unreachable.
   }
 
