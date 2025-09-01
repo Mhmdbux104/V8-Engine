@@ -275,12 +275,15 @@ Tagged<HeapObject> Factory::CodeBuilder::AllocateUninitializedInstructionStream(
         heap->heap()->allocator()->AllocateRawWith<HeapAllocator::kRetryOrFail>(
             object_size, AllocationType::kCode, AllocationOrigin::kRuntime);
     CHECK(!result.is_null());
+    CHECK((result.ptr() & kContiguousReadOnlySpaceMask) != 0);
     return result;
-  } else {
-    // Return null if we cannot allocate the code object.
-    return heap->AllocateRawWith<HeapAllocator::kLightRetry>(
-        object_size, AllocationType::kCode);
   }
+  // Return null if we cannot allocate the code object.
+  result = heap->AllocateRawWith<HeapAllocator::kLightRetry>(
+      object_size, AllocationType::kCode);
+  CHECK_IMPLIES(!result.is_null(),
+                (result.ptr() & kContiguousReadOnlySpaceMask) != 0);
+  return result;
 }
 
 MaybeHandle<Code> Factory::CodeBuilder::TryBuild() {
