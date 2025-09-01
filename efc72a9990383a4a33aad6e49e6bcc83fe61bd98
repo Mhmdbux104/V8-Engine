@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c5062687_283090eb",
+        "filename": "src/common/globals.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 484,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-09-01T12:41:15Z",
+      "side": 1,
+      "message": "We anyway usually reserve a bigger space than this so it\u0027s ok I think. Maybe non-chromium embedders will complain, in which case we may want this conditional on V8_CONTIGUOUS_COMPRESSED_RO_SPACE",
+      "parentUuid": "4eadb277_a68d1de4",
+      "range": {
+        "startLine": 484,
+        "startChar": 17,
+        "endLine": 484,
+        "endChar": 38
+      },
+      "revId": "efc72a9990383a4a33aad6e49e6bcc83fe61bd98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "66727871_7b8f0b05",
         "filename": "src/common/globals.h",
         "patchSetId": 13
