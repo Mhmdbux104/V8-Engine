@@ -16,6 +16,52 @@
       "message": "PTAL!",
       "revId": "a7db1e798e5574ccf4e52042c6e43dde6724a2c7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d32ac868_f273e2b5",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 14022,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-09-01T11:16:22Z",
+      "side": 1,
+      "message": "I don\u0027t think you have to check this so often, it\u0027s ok to just bail out of the compilation at the end I think.",
+      "range": {
+        "startLine": 14022,
+        "startChar": 8,
+        "endLine": 14022,
+        "endChar": 33
+      },
+      "revId": "a7db1e798e5574ccf4e52042c6e43dde6724a2c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ddca0a79_19cd8454",
+        "filename": "src/maglev/maglev-inlining.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-09-01T11:16:22Z",
+      "side": 1,
+      "message": "you could set the current graph builder\u0027s `should_abort_compilation` here.",
+      "range": {
+        "startLine": 275,
+        "startChar": 13,
+        "endLine": 275,
+        "endChar": 36
+      },
+      "revId": "a7db1e798e5574ccf4e52042c6e43dde6724a2c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
