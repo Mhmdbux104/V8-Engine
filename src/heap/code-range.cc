@@ -238,6 +238,17 @@ bool CodeRange::InitReservation(v8::PageAllocator* page_allocator,
 #endif  // V8_OS_WIN64
   }
 
+#if CONTIGUOUS_COMPRESSED_READ_ONLY_SPACE_BOOL
+  // Contiguous RO space supports checking for RO space objects via offsets. In
+  // case we cross a 4G boundary we need to add a red zone.
+  Address cage_aligned_base = base() % kPtrComprCageBaseAlignment;
+  if (page_allocator_->contains(cage_aligned_base)) {
+    CHECK(page_allocator_->AllocatePagesAt(cage_aligned_base,
+                                           kContiguousReadOnlyReservationSize,
+                                           PageAllocator::kNoAccess));
+  }
+#endif  // CONTIGUOUS_COMPRESSED_READ_ONLY_SPACE_BOOL
+
 // Don't pre-commit the code cage on Windows since it uses memory and it's not
 // required for recommit.
 // iOS cannot adjust page permissions for MAP_JIT'd pages, they are set as RWX
