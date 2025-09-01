@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c784a5eb_8ac53056",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-09-01T16:35:59Z",
+      "side": 1,
+      "message": "machenbach: fyi, this has been identified by Leszek to consume quite some cycles on some slow test. Wouldn\u0027t surprise if this shows up overall a bit as well.",
+      "revId": "d812e08497c9867ac2ee3f83ad9529be21792e6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
