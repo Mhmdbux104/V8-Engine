@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "34f77567_8c298d3c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2025-09-01T14:00:34Z",
+      "side": 1,
+      "message": "Thanks for fast review! PTAL ;)",
+      "revId": "180fcd11358ece6fcddeefde974d106020f41b2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0622c958_0e36e7b2",
@@ -41,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe9986fe_1586632a",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 9295,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2025-09-01T14:00:34Z",
+      "side": 1,
+      "message": "Done! thanks!",
+      "parentUuid": "0622c958_0e36e7b2",
+      "range": {
+        "startLine": 9295,
+        "startChar": 29,
+        "endLine": 9295,
+        "endChar": 44
+      },
+      "revId": "180fcd11358ece6fcddeefde974d106020f41b2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "516d3e53_59ae44f5",
@@ -54,6 +95,30 @@
       "writtenOn": "2025-09-01T13:28:15Z",
       "side": 1,
       "message": "I don\u0027t understand \"we make no change.\"\nHere you are deopting the code if search_element is not a string.\n\nI guess what you really want is to fail the reduction:\n```\nif (!NodeTypeIs(search_element, NodeType::kString)) return {};\n```",
+      "range": {
+        "startLine": 9298,
+        "startChar": 51,
+        "endLine": 9298,
+        "endChar": 69
+      },
+      "revId": "180fcd11358ece6fcddeefde974d106020f41b2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4b16b20_2cf91ddc",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 9298,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2025-09-01T14:00:34Z",
+      "side": 1,
+      "message": "Ah, I see. I expected that `RETURN_IF_ABORT(BuildCheckString..` will do similar thing.... But it seems not. Yeah. I\u0027d like to do fail the reduction!\n\nChanged code and comment!",
+      "parentUuid": "516d3e53_59ae44f5",
       "range": {
         "startLine": 9298,
         "startChar": 51,
