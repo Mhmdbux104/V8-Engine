@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "46b26792_b18281dc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-09-01T14:13:47Z",
+      "side": 1,
+      "message": "PTAL. Based on performance numbers from the last 2 hours.",
+      "revId": "6ccb9844e818d2431ebb82ea2034e00e31875dd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66c07a1f_a0be1c55",
+        "filename": "infra/testing/builders.pyl",
+        "patchSetId": 3
+      },
+      "lineNbr": 422,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-09-01T14:13:47Z",
+      "side": 1,
+      "message": "Regardless of the upcoming optimizations, maybe we can deprecate running Test262 with all the extra variants in debug mode. Maybe only with 1-2 selected ones if we have reason to believe that it\u0027s useful.",
+      "range": {
+        "startLine": 422,
+        "startChar": 56,
+        "endLine": 422,
+        "endChar": 58
+      },
+      "revId": "6ccb9844e818d2431ebb82ea2034e00e31875dd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
