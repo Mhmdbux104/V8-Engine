@@ -23,6 +23,7 @@
 #include "src/wasm/baseline/liftoff-compiler.h"
 #include "src/wasm/compilation-environment-inl.h"
 #include "src/wasm/function-body-decoder-impl.h"
+#include "src/wasm/memory-tracing.h"
 #include "src/wasm/module-compiler.h"
 #include "src/wasm/module-decoder-impl.h"
 #include "src/wasm/module-instantiate.h"
@@ -44,6 +45,16 @@
 #if V8_ENABLE_DRUMBRAKE
 #include "src/wasm/interpreter/wasm-interpreter.h"
 #endif  // V8_ENABLE_DRUMBRAKE
+
+namespace v8::internal {
+extern std::vector<wasm::GlobalTrace> GetGlobalTrace();
+extern std::vector<wasm::MemoryTrace> GetMemoryTrace();
+extern void ClearTraces();
+extern std::string BuildMemoryTraceString(wasm::MemoryTrace& trace,
+                                          wasm::NativeModule* native_module);
+extern std::string BuildGlobalTraceString(wasm::GlobalTrace& trace,
+                                          wasm::NativeModule* native_module);
+}  // namespace v8::internal
 
 namespace v8::internal::wasm::fuzzing {
 
@@ -587,7 +598,8 @@ int FindExportedMainFunction(const WasmModule* module,
 
 bool GlobalsMatch(Isolate* isolate, const WasmModule* module,
                   Tagged<WasmTrustedInstanceData> instance_data,
-                  Tagged<WasmTrustedInstanceData> ref_instance_data) {
+                  Tagged<WasmTrustedInstanceData> ref_instance_data,
+                  bool print_difference) {
   size_t globals_count = module->globals.size();
 
   int global_mismatches = 0;
@@ -597,15 +609,16 @@ bool GlobalsMatch(Isolate* isolate, const WasmModule* module,
     WasmValue ref_value = ref_instance_data->GetGlobalValue(isolate, global);
 
     if (!ValuesEquivalent(value, ref_value, isolate)) {
-      std::ostringstream ss;
-      ss << "Error: Global variables at index " << i
-         << " have different values!\n";
-      ss << "  - Reference: ";
-      PrintValue(ss, ref_value);
-      ss << "\n  - Actual: ";
-      PrintValue(ss, value);
-      base::OS::PrintError("%s\n", ss.str().c_str());
-
+      if (print_difference) {
+        std::ostringstream ss;
+        ss << "Error: Global variables at index " << i
+           << " have different values!\n";
+        ss << "  - Reference: ";
+        PrintValue(ss, ref_value);
+        ss << "\n  - Actual:    ";
+        PrintValue(ss, value);
+        base::OS::PrintError("%s\n", ss.str().c_str());
+      }
       global_mismatches++;
     }
   }
@@ -615,7 +628,8 @@ bool GlobalsMatch(Isolate* isolate, const WasmModule* module,
 
 bool MemoriesMatch(Isolate* isolate, const WasmModule* module,
                    Tagged<WasmTrustedInstanceData> instance_data,
-                   Tagged<WasmTrustedInstanceData> ref_instance_data) {
+                   Tagged<WasmTrustedInstanceData> ref_instance_data,
+                   bool print_difference) {
   int memory_mismatches = 0;
   size_t memories_count = module->memories.size();
   for (size_t i = 0; i < memories_count; ++i) {
@@ -632,11 +646,13 @@ bool MemoriesMatch(Isolate* isolate, const WasmModule* module,
     size_t ref_memory_size = ref_buffer->byte_length();
 
     if (ref_memory_size != memory_size) {
-      std::ostringstream ss;
-      ss << "Error: Memories at index " << i << " have different sizes!\n";
-      ss << "  - Reference: " << ref_memory_size << " bytes\n;";
-      ss << "  - Actual:    " << memory_size << " bytes" << std::endl;
-      base::OS::PrintError("%s", ss.str().c_str());
+      if (print_difference) {
+        std::ostringstream ss;
+        ss << "Error: Memories at index " << i << " have different sizes!\n";
+        ss << "  - Reference: " << ref_memory_size << " bytes\n;";
+        ss << "  - Actual:    " << memory_size << " bytes" << std::endl;
+        base::OS::PrintError("%s", ss.str().c_str());
+      }
       continue;
     }
 
@@ -648,6 +664,10 @@ bool MemoriesMatch(Isolate* isolate, const WasmModule* module,
     }
 
     memory_mismatches++;
+
+    if (!print_difference) {
+      continue;
+    }
 
     constexpr int block_size = 16;
 
@@ -696,6 +716,101 @@ bool MemoriesMatch(Isolate* isolate, const WasmModule* module,
   }
 
   return memory_mismatches == 0;
+}
+
+void PrintMemoryTrace(std::vector<wasm::MemoryTrace>& memory_trace,
+                      const WasmModule* module, NativeModule* native_module) {
+  for (size_t i = 0; i < memory_trace.size(); ++i) {
+    MemoryTrace& trace = memory_trace[i];
+
+    std::string trace_string = BuildMemoryTraceString(trace, native_module);
+    base::OS::PrintError("%s", trace_string.c_str());
+  }
+}
+
+void PrintGlobalTrace(std::vector<wasm::GlobalTrace>& global_trace,
+                      NativeModule* native_module) {
+  for (size_t i = 0; i < global_trace.size(); ++i) {
+    GlobalTrace& trace = global_trace[i];
+
+    std::string trace_string = BuildGlobalTraceString(trace, native_module);
+    base::OS::PrintError("%s", trace_string.c_str());
+  }
+}
+
+uint32_t CompareMemoryTraces(std::vector<wasm::MemoryTrace>& memory_trace,
+                             std::vector<wasm::MemoryTrace>& ref_memory_trace,
+                             NativeModule* native_module) {
+  uint32_t total_mismatches = 0;
+
+  CHECK_EQ(memory_trace.size(), ref_memory_trace.size());
+
+  for (size_t i = 0; i < memory_trace.size(); ++i) {
+    wasm::MemoryTrace& trace = memory_trace[i];
+    wasm::MemoryTrace& ref_trace = ref_memory_trace[i];
+
+    bool has_mismatch = (trace.function_index != ref_trace.function_index) ||
+                        (trace.mem_index != ref_trace.mem_index) ||
+                        (trace.tier != ref_trace.tier) ||
+                        (trace.is_store != ref_trace.is_store) ||
+                        (trace.representation != ref_trace.representation) ||
+                        (trace.offset != ref_trace.offset) ||
+                        (memcmp(trace.value_bytes, ref_trace.value_bytes,
+                                sizeof(MemoryTrace::value_bytes)) != 0);
+
+    std::ostringstream ss;
+
+    if (has_mismatch) {
+      total_mismatches++;
+
+      ss << "Mismatch\n";
+      ss << "  Reference: " << BuildMemoryTraceString(ref_trace, native_module);
+      ss << "\n  Actual:    " << BuildMemoryTraceString(trace, native_module);
+    } else {
+      ss << BuildMemoryTraceString(trace, native_module);
+    }
+
+    base::OS::PrintError("%s\n", ss.str().c_str());
+  }
+
+  return total_mismatches;
+}
+
+uint32_t CompareGlobalTraces(std::vector<wasm::GlobalTrace>& global_trace,
+                             std::vector<wasm::GlobalTrace>& ref_global_trace,
+                             NativeModule* native_module) {
+  uint32_t total_mismatches = 0;
+
+  CHECK_EQ(global_trace.size(), global_trace.size());
+
+  for (size_t i = 0; i < global_trace.size(); ++i) {
+    wasm::GlobalTrace& trace = global_trace[i];
+    wasm::GlobalTrace& ref_trace = ref_global_trace[i];
+
+    bool has_mismatch = (trace.function_index != ref_trace.function_index) ||
+                        (trace.global_index != ref_trace.global_index) ||
+                        (trace.tier != ref_trace.tier) ||
+                        (trace.is_store != ref_trace.is_store) ||
+                        (trace.kind != ref_trace.kind) ||
+                        (memcmp(trace.value_bytes, ref_trace.value_bytes,
+                                sizeof(MemoryTrace::value_bytes)) != 0);
+
+    std::ostringstream ss;
+
+    if (has_mismatch) {
+      total_mismatches++;
+
+      ss << "Mismatch\n";
+      ss << "  Reference: " << BuildGlobalTraceString(ref_trace, native_module);
+      ss << "\n  Actual:    " << BuildGlobalTraceString(trace, native_module);
+    } else {
+      ss << BuildGlobalTraceString(trace, native_module);
+    }
+
+    base::OS::PrintError("%s\n", ss.str().c_str());
+  }
+
+  return total_mismatches;
 }
 
 int ExecuteAgainstReference(Isolate* isolate,
@@ -780,15 +895,15 @@ int ExecuteAgainstReference(Isolate* isolate,
       ref_result.instance->trusted_data(isolate);
 
   bool globals_match =
-      GlobalsMatch(isolate, module, instance_data, ref_instance_data);
+      GlobalsMatch(isolate, module, instance_data, ref_instance_data, true);
   bool memories_match =
-      MemoriesMatch(isolate, module, instance_data, ref_instance_data);
+      MemoriesMatch(isolate, module, instance_data, ref_instance_data, true);
   if (globals_match && memories_match) {
     return 0;
   }
 
   base::OS::PrintError(
-      "Mismatch detected in global variables or memory - rerunning with "
+      "\nMismatch detected in global variables or memory - rerunning with "
       "tracing enabled.\n");
 
   bool should_trace_globals = !globals_match;
@@ -806,10 +921,13 @@ int ExecuteAgainstReference(Isolate* isolate,
   if (isolate->has_exception()) isolate->clear_exception();
   if (WasmEngine::clear_nondeterminism()) return -1;
 
-  base::OS::PrintError("\nReference run trace\n");
   ExecutionResult ref_result_traced = ExecuteReferenceRun(
       isolate, wire_bytes, exported_main, max_executed_instructions);
   CHECK(ref_result_traced.should_execute_non_reference);
+
+  std::vector<wasm::MemoryTrace> memory_trace = GetMemoryTrace();
+  std::vector<wasm::GlobalTrace> global_trace = GetGlobalTrace();
+  ClearTraces();
 
   DirectHandle<WasmModuleObject> module_object_traced;
 
@@ -829,20 +947,36 @@ int ExecuteAgainstReference(Isolate* isolate,
   CHECK(result_traced_opt);
   const ExecutionResult& result_traced = *result_traced_opt;
 
-  base::OS::PrintError("\n");
-
   Tagged<WasmTrustedInstanceData> instance_data_traced =
       result_traced.instance->trusted_data(isolate);
   Tagged<WasmTrustedInstanceData> ref_instance_data_traced =
       ref_result_traced.instance->trusted_data(isolate);
 
   bool globals_match_traced = GlobalsMatch(
-      isolate, module, instance_data_traced, ref_instance_data_traced);
+      isolate, module, instance_data_traced, ref_instance_data_traced, false);
   bool memories_match_traced = MemoriesMatch(
-      isolate, module, instance_data_traced, ref_instance_data_traced);
+      isolate, module, instance_data_traced, ref_instance_data_traced, false);
 
   if (globals_match_traced && memories_match_traced) {
     FATAL("Mismatch disappeared when re-running with tracing enabled.");
+  }
+
+  std::vector<wasm::MemoryTrace> ref_memory_trace = GetMemoryTrace();
+  std::vector<wasm::GlobalTrace> ref_global_trace = GetGlobalTrace();
+
+  if (should_trace_memory) {
+    base::OS::PrintError("\nMemory trace.\n");
+    uint32_t mismatches =
+        CompareMemoryTraces(memory_trace, ref_memory_trace, native_module);
+    base::OS::PrintError("Found %u differences in memory trace!\n", mismatches);
+  }
+
+  if (should_trace_globals) {
+    base::OS::PrintError("\nGlobal trace\n");
+    uint32_t mismatches =
+        CompareGlobalTraces(global_trace, ref_global_trace, native_module);
+    base::OS::PrintError("Found %u differences in globals trace!\n",
+                         mismatches);
   }
 
   FATAL("Execution mismatch. Tracing has been printed.");
