@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a54a4be_9dd62084",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-09-01T08:10:56Z",
+      "side": 1,
+      "message": "LGTM.",
+      "revId": "a95f733192754da80c7e5e75936c2f56c3f299d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad5a1c06_5df81c87",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 7983,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-09-01T08:10:56Z",
+      "side": 1,
+      "message": "Nit: We have a `inline void Move(Register dst, ExternalReference src);`. Maybe we can just create an `inline void Move(ExternalReference dst, int32_t imm);` as well.\n\nAnd have a generic MaglevAssembler:\n\n```\nvoid MaglevAssembler::ResetLastYoungAllocation() {\n  Move(ExternalReference::last_young_allocation_address(isolate_), 0);\n}\n```",
+      "range": {
+        "startLine": 7983,
+        "startChar": 0,
+        "endLine": 7983,
+        "endChar": 34
+      },
+      "revId": "a95f733192754da80c7e5e75936c2f56c3f299d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
