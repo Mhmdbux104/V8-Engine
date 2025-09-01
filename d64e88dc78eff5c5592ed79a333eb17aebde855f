@@ -16,6 +16,29 @@
       "message": "PTAL. \n\nThe current CL unpacks thin strings at the ML level. I\u0027ve tried doing it directly in TryMakeRef (which would be a much nicer chokepoint), but that leads to other problems such as mismatches at dependency validation time. \n\nAlternatively, we could try unpacking only where it\u0027s actually relevant - with the risk of missing an important spot.\n\nThis seems like a decent middle ground. Wdyt?",
       "revId": "d64e88dc78eff5c5592ed79a333eb17aebde855f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ba6bca0_653d70d6",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2375,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-09-01T11:55:07Z",
+      "side": 1,
+      "message": "how about delegating to StringRef here and `return AsString().UnpackIfThin(broker)`",
+      "range": {
+        "startLine": 2371,
+        "startChar": 44,
+        "endLine": 2375,
+        "endChar": 5
+      },
+      "revId": "d64e88dc78eff5c5592ed79a333eb17aebde855f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
