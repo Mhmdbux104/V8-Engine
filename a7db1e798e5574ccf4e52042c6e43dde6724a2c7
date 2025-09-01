@@ -161,6 +161,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ebc80b0_1d6d22e4",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 14022,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-09-01T13:10:44Z",
+      "side": 1,
+      "message": "I see. I wanted to be sure the graph was sane. We can emit an eager deopt instead.",
+      "parentUuid": "0b831655_da688af3",
+      "range": {
+        "startLine": 14022,
+        "startChar": 8,
+        "endLine": 14022,
+        "endChar": 33
+      },
+      "revId": "a7db1e798e5574ccf4e52042c6e43dde6724a2c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ddca0a79_19cd8454",
