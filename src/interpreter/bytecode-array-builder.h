@@ -601,6 +601,10 @@ class V8_EXPORT_PRIVATE BytecodeArrayBuilder final {
 
   void EmitFunctionStartSourcePosition(int position);
 
+  size_t current_bytecode_size() const {
+    return bytecode_array_writer_.current_bytecode_size();
+  }
+
   // Accessors
   BytecodeRegisterAllocator* register_allocator() {
     return &register_allocator_;
