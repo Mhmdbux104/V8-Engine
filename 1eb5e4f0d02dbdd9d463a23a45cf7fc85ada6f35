@@ -56,6 +56,30 @@
       },
       "revId": "1eb5e4f0d02dbdd9d463a23a45cf7fc85ada6f35",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd23e0dd_e16cd134",
+        "filename": "tools/clusterfuzz/js_fuzzer/corpus.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-09-01T13:31:46Z",
+      "side": 1,
+      "message": "This makes the absPath relative to the inputDir. Within the skipping methods below, we typically use relative paths. Otherwise I\u0027d need to make this conversion within `isDirectorySkipped` or reason on an absolute path, which is slightly trickier (we don\u0027t know where in the traversal we are exactly and there might be stuff like the abs path containing an additional parent directly called `fuzzilli` and similar).\n\n\nThough, the main reason why I added this wrapper here is a JS peculiarity, to capture the `this` value. If I just pass `this.isDirectorySkipped` directly, inside it, `this` wouldn\u0027t be defined.",
+      "parentUuid": "48de5cdf_b3d6cb75",
+      "range": {
+        "startLine": 89,
+        "startChar": 42,
+        "endLine": 89,
+        "endChar": 50
+      },
+      "revId": "1eb5e4f0d02dbdd9d463a23a45cf7fc85ada6f35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
