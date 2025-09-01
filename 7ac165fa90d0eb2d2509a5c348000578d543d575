@@ -144,6 +144,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "52db7c93_3c9bfca4",
+        "filename": "src/compiler/backend/arm64/code-generator-arm64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3474,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2025-09-01T10:42:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e22a2ba9_ea2cc29e",
+      "range": {
+        "startLine": 3474,
+        "startChar": 6,
+        "endLine": 3474,
+        "endChar": 25
+      },
+      "revId": "7ac165fa90d0eb2d2509a5c348000578d543d575",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1fc7e6e5_91c3fd21",
@@ -322,6 +346,30 @@
       "writtenOn": "2025-08-06T17:11:38Z",
       "side": 1,
       "message": "Same as above and then the same for the things below, I don\u0027t know where to take this information from. 😊",
+      "range": {
+        "startLine": 648,
+        "startChar": 62,
+        "endLine": 648,
+        "endChar": 75
+      },
+      "revId": "7ac165fa90d0eb2d2509a5c348000578d543d575",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1c8c576_a356288e",
+        "filename": "test/mjsunit/wasm/redundant-shuffle-lanes.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 648,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2025-09-01T10:42:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "522342c9_52c68a3e",
       "range": {
         "startLine": 648,
         "startChar": 62,
