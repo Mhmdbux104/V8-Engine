@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14bc47c6_03901529",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-09-01T08:08:25Z",
+      "side": 1,
+      "message": "Nico, PTAL -- in the future, it\u0027d be nice to have some better magic for this, like torque\u0027s typeswitch or the C++ TryCast.\n\nMichael, FYI.",
+      "revId": "53dd7ff9047ce58e30a959ab06dfbef985ee26e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
