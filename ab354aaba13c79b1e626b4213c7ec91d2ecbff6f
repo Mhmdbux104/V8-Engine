@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "855e3fc3_4a58f318",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-09-01T16:49:25Z",
+      "side": 1,
+      "message": "Nit: You can use\n```suggestion\nFixed: 441816628\n```\nto automatically close the bug.",
+      "revId": "ab354aaba13c79b1e626b4213c7ec91d2ecbff6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f1d162f_14a2dc63",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-09-01T16:49:25Z",
+      "side": 1,
+      "message": "Should we add sth. like:\n```\n#if DEBUG\nbool isSharedEverythingOp \u003d [op](){\n  switch (op)\n#define CASE(name, ...) \\\n      case kExpr##name:\n  FOR_EACH_ATOMIC_GC(CASE)\n#undef CASE\n        return true;\n      default:\n        return false;  \n}();\nCHECK_EQ(op \u003e\u003d 0xFE4F, isSharedEverythingOp);\n#endif\n```\nSo if we ever miss-classify something here, we\u0027d get a notification once we use any such new instruction here?",
+      "range": {
+        "startLine": 246,
+        "startChar": 4,
+        "endLine": 248,
+        "endChar": 5
+      },
+      "revId": "ab354aaba13c79b1e626b4213c7ec91d2ecbff6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b659441_a12566ea",
+        "filename": "test/mjsunit/regress/regress-441816628.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-09-01T16:49:25Z",
+      "side": 1,
+      "message": "Let\u0027s add a second test case for the maximum length to this file, so using:\n```\n        kAtomicPrefix, 0x99, 0x80, 0x80, 0x80, 0x00, 0, 0,\n```",
+      "range": {
+        "startLine": 13,
+        "startChar": 8,
+        "endLine": 13,
+        "endChar": 40
+      },
+      "revId": "ab354aaba13c79b1e626b4213c7ec91d2ecbff6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
