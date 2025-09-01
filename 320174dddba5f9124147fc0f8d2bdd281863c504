@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72109fbd_946b5564",
+        "filename": "tools/clusterfuzz/js_fuzzer/corpus.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-09-01T13:10:54Z",
+      "side": 0,
+      "message": "Old name was over-qualified. This is already in a Corpus class.",
+      "range": {
+        "startLine": 199,
+        "startChar": 15,
+        "endLine": 199,
+        "endChar": 23
+      },
+      "revId": "320174dddba5f9124147fc0f8d2bdd281863c504",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebfe1f08_3815cd05",
+        "filename": "tools/clusterfuzz/js_fuzzer/corpus.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-09-01T13:10:54Z",
+      "side": 0,
+      "message": "This is actually not used outside.",
+      "range": {
+        "startLine": 324,
+        "startChar": 0,
+        "endLine": 324,
+        "endChar": 31
+      },
+      "revId": "320174dddba5f9124147fc0f8d2bdd281863c504",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
