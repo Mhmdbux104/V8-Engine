@@ -16,6 +16,29 @@
       "message": "PTAL again!",
       "revId": "a0d88fb688894dd23523966e69dd9e27df7853ec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19da0a92_761624d3",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 7928,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-09-01T13:24:05Z",
+      "side": 1,
+      "message": "we could also emit an assert rather than deopt (not that it hugely matters)",
+      "range": {
+        "startLine": 7928,
+        "startChar": 11,
+        "endLine": 7928,
+        "endChar": 33
+      },
+      "revId": "a0d88fb688894dd23523966e69dd9e27df7853ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
