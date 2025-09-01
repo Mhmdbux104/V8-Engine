@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea89f375_e2795f55",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-09-01T12:36:05Z",
+      "side": 1,
+      "message": "Thanks, LGTM",
+      "revId": "19dae92f2c863c1c715a096b20917b5d0a590a70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0783e0f0_3a2b0688",
+        "filename": "src/common/globals.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 752,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-09-01T12:36:05Z",
+      "side": 1,
+      "message": "Nit: MB instead of 1024 * 1024?",
+      "revId": "19dae92f2c863c1c715a096b20917b5d0a590a70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e92d358e_7af5aa54",
+        "filename": "src/common/globals.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 756,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-09-01T12:36:05Z",
+      "side": 1,
+      "message": "Nit: I would add here an explanation that we need to carve out this region in all our 3 cages: trusted, code and main cage. Maybe also mention `HeapLayout::InReadOnlySpace()` why this is the case.",
+      "revId": "19dae92f2c863c1c715a096b20917b5d0a590a70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6309e259_8be0c4f1",
+        "filename": "src/common/globals.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 757,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-09-01T12:36:05Z",
+      "side": 1,
+      "message": "Nit: What I would also find helpful here is if you would give the bit/hex pattern for this variable with the e.g. 8MB defined in BUILD.gn.",
+      "revId": "19dae92f2c863c1c715a096b20917b5d0a590a70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
