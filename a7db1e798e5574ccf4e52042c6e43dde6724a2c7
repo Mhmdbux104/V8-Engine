@@ -139,6 +139,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0b831655_da688af3",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 14022,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-09-01T12:31:31Z",
+      "side": 1,
+      "message": "I meant \"so often\" in terms of lines of code. As-is it\u0027s a bit invasive and scattered around (e.g. it\u0027s a bit weird that it\u0027s called in `TryBuildPolymorphicPropertyAccess` but not in all other things that use a subgraph builder); we should either have a more fixed rule of where it should be called (e.g. by making it another mode of ReduceResult), or let it continue where it won\u0027t actively break anything and bail out at the end. At the moment it\u0027s a bit in-between, and it\u0027s an extra \"abort\" state on top of the existing \"Abort\" which means a completely different kind of abort.",
+      "parentUuid": "a8989ca4_5309cdaa",
+      "range": {
+        "startLine": 14022,
+        "startChar": 8,
+        "endLine": 14022,
+        "endChar": 33
+      },
+      "revId": "a7db1e798e5574ccf4e52042c6e43dde6724a2c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ddca0a79_19cd8454",
         "filename": "src/maglev/maglev-inlining.cc",
         "patchSetId": 1
