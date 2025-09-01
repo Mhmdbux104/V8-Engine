@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21925083_c1527e12",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-09-01T11:39:45Z",
+      "side": 1,
+      "message": "PTAL. \n\nThe current CL unpacks thin strings at the ML level. I\u0027ve tried doing it directly in TryMakeRef (which would be a much nicer chokepoint), but that leads to other problems such as mismatches at dependency validation time. \n\nAlternatively, we could try unpacking only where it\u0027s actually relevant - with the risk of missing an important spot.\n\nThis seems like a decent middle ground. Wdyt?",
+      "revId": "d64e88dc78eff5c5592ed79a333eb17aebde855f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
