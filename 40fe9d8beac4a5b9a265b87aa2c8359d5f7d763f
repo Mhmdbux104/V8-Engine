@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00abdf39_2b05efa5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1572588
+      },
+      "writtenOn": "2025-09-01T14:45:12Z",
+      "side": 1,
+      "message": "I agree with timeline and approval rule.\nAlso, big thanks to Brice and Peng for their huge contributions at the initial stage of RISC-V port!",
+      "revId": "40fe9d8beac4a5b9a265b87aa2c8359d5f7d763f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
