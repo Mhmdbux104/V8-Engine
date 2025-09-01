@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22731703_2a4c0c55",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-09-01T11:52:59Z",
+      "side": 1,
+      "message": "Added the missing MaglevAssembler::Move implementation for RISC-V. PTAL.",
+      "revId": "635ca84430e58801b12dab026c9cd1de062d6f3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
