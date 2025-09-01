@@ -18,6 +18,13 @@ namespace v8::internal {
 
 // static
 bool HeapLayout::InReadOnlySpace(Tagged<HeapObject> object) {
+#if CONTIGUOUS_COMPRESSED_READ_ONLY_SPACE_BOOL
+  static_assert(base::bits::IsPowerOfTwo(kContiguousReadOnlyReservationSize));
+  const bool ro_via_aligned =
+      object.ptr() & (kContiguousReadOnlyReservationSize - 1);
+  CHECK_EQ(ro_via_aligned,
+           MemoryChunk::FromHeapObject(object)->InReadOnlySpace());
+#endif
   return MemoryChunk::FromHeapObject(object)->InReadOnlySpace();
 }
 
