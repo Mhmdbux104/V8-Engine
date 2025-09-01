@@ -80,6 +80,30 @@
       },
       "revId": "1eb5e4f0d02dbdd9d463a23a45cf7fc85ada6f35",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "046daddd_44ad0a86",
+        "filename": "tools/clusterfuzz/js_fuzzer/corpus.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-09-01T13:39:21Z",
+      "side": 1,
+      "message": "\u003e Though, the main reason why I added this wrapper here is a JS peculiarity, to capture the this value.\n\nYou could just pass `this.isDirectorySkipped.bind(this)` if that is all you need? 😊",
+      "parentUuid": "fd23e0dd_e16cd134",
+      "range": {
+        "startLine": 89,
+        "startChar": 42,
+        "endLine": 89,
+        "endChar": 50
+      },
+      "revId": "1eb5e4f0d02dbdd9d463a23a45cf7fc85ada6f35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
