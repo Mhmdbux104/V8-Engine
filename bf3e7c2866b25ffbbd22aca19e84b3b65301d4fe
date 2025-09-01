@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d5139fb_48598c18",
+        "filename": "src/wasm/wasm-objects.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1112,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-09-01T07:42:58Z",
+      "side": 0,
+      "message": "FYI: This accessor is not needed any more because torque provides the correctly typed accessor already since https://crrev.com/c/5739739.",
+      "revId": "bf3e7c2866b25ffbbd22aca19e84b3b65301d4fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
