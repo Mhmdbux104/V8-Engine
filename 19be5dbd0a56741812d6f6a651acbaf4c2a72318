@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c4b740f_1330fe9e",
+        "filename": "src/compiler/turboshaft/memory-optimization-reducer.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-01T08:49:32Z",
+      "side": 1,
+      "message": "What about\n```\nv8_flags.verify_write_barriers ? SkippedWB : NoWB\n```\n?",
+      "range": {
+        "startLine": 227,
+        "startChar": 15,
+        "endLine": 227,
+        "endChar": 53
+      },
+      "revId": "19be5dbd0a56741812d6f6a651acbaf4c2a72318",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
