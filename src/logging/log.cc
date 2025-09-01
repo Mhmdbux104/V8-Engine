@@ -141,8 +141,14 @@ const char* ComputeMarker(Tagged<SharedFunctionInfo> shared,
       kind == CodeKind::INTERPRETED_FUNCTION) {
     return "";
   }
-  return CodeKindToMarker(
-      kind, IsCode(code) && code->GetCode()->is_context_specialized());
+  bool is_context_specialized = false;
+  BytecodeOffset osr_offset = BytecodeOffset::None();
+  if (IsCode(code)) {
+    auto c = code->GetCode();
+    is_context_specialized = c->is_context_specialized();
+    osr_offset = c->osr_offset();
+  }
+  return CodeKindToMarker(kind, is_context_specialized, osr_offset);
 }
 
 #if V8_ENABLE_WEBASSEMBLY
