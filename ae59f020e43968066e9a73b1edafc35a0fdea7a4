@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "88def371_af01ccfd",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 9297,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2025-09-01T14:06:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "25b5c4ce_5307c086",
+      "range": {
+        "startLine": 9294,
+        "startChar": 0,
+        "endLine": 9297,
+        "endChar": 37
+      },
+      "revId": "ae59f020e43968066e9a73b1edafc35a0fdea7a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3588ef04_0f0c751a",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd05f3d0_67fede7e",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 9300,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2025-09-01T14:06:02Z",
+      "side": 1,
+      "message": "Yay!",
+      "parentUuid": "3588ef04_0f0c751a",
+      "range": {
+        "startLine": 9300,
+        "startChar": 0,
+        "endLine": 9300,
+        "endChar": 78
+      },
+      "revId": "ae59f020e43968066e9a73b1edafc35a0fdea7a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "472dfeef_4f7e06ea",
@@ -77,6 +125,30 @@
       "writtenOn": "2025-09-01T14:03:32Z",
       "side": 1,
       "message": "Use OptimizeFunctionOnNextCall instead.",
+      "range": {
+        "startLine": 18,
+        "startChar": 1,
+        "endLine": 18,
+        "endChar": 25
+      },
+      "revId": "ae59f020e43968066e9a73b1edafc35a0fdea7a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "550078e7_f6da3284",
+        "filename": "test/mjsunit/maglev/regress-442086665.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2025-09-01T14:06:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "472dfeef_4f7e06ea",
       "range": {
         "startLine": 18,
         "startChar": 1,
