@@ -2515,7 +2515,16 @@ void JavaScriptFrame::PrintFunctionAndOffset(Isolate* isolate,
                                              int code_offset, FILE* file,
                                              bool print_line_number) {
   PtrComprCageBase cage_base = GetPtrComprCageBase(function);
-  PrintF(file, "%s", CodeKindToMarker(code->kind(cage_base), false));
+  bool is_context_specialized = false;
+  BytecodeOffset osr_offset = BytecodeOffset::None();
+  if (IsCode(code)) {
+    auto c = code->GetCode();
+    is_context_specialized = c->is_context_specialized();
+    osr_offset = c->osr_offset();
+  }
+  PrintF(file, "%s",
+         CodeKindToMarker(code->kind(cage_base), is_context_specialized,
+                          osr_offset));
   function->PrintName(file);
   PrintF(file, "+%d", code_offset);
   if (print_line_number) {
