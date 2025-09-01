@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffaf0781_081fc17c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 35
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-09-01T14:20:13Z",
+      "side": 1,
+      "message": "Thank you for all the patience and iterations! :) I\u0027m fine to wait until after Sep 4 with merging, we are not blocked by this right now.",
+      "parentUuid": "fd946ad0_49ae46fe",
+      "revId": "b5b10373ea692e8d91c9c07cbbea55b62155127f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e73abcb6_2a6faa5e",
