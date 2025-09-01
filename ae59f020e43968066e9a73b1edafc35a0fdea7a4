@@ -157,6 +157,30 @@
       },
       "revId": "ae59f020e43968066e9a73b1edafc35a0fdea7a4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d602925_3db3a3b6",
+        "filename": "test/mjsunit/maglev/regress-442086665.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2025-09-01T14:08:13Z",
+      "side": 1,
+      "message": "Oh, on the side-note, does `OptimizeFunctionOnNextCall` is recommended? when do I need to use `OptimizeMaglevOnNextCall`? I suspected that we have a flag --maglev so we don\u0027t need to use it?",
+      "parentUuid": "550078e7_f6da3284",
+      "range": {
+        "startLine": 18,
+        "startChar": 1,
+        "endLine": 18,
+        "endChar": 25
+      },
+      "revId": "ae59f020e43968066e9a73b1edafc35a0fdea7a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
