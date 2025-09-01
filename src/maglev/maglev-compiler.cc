@@ -101,7 +101,7 @@ bool MaglevCompiler::Compile(LocalIsolate* local_isolate,
                    "V8.Maglev.GraphBuilding");
       MaglevGraphBuilder graph_builder(
           local_isolate, compilation_info->toplevel_compilation_unit(), graph);
-      graph_builder.Build();
+      if (!graph_builder.Build()) return false;
       PrintGraph(graph, v8_flags.print_maglev_graphs, "After graph building");
       VerifyGraph(graph);
     }
@@ -110,6 +110,7 @@ bool MaglevCompiler::Compile(LocalIsolate* local_isolate,
       TRACE_EVENT0(TRACE_DISABLED_BY_DEFAULT("v8.compile"),
                    "V8.Maglev.Inlining");
       MaglevInliner inliner(graph);
+<<<<<<< HEAD   (0c7233d5e8e4cc750aa80a3b5da696ff085df77c Version 14.0.365.5)
       inliner.Run();
       // TODO(victorgomes): We need to remove all identity nodes before
       // PhiRepresentationSelector. Since Identity has different semantics
@@ -117,6 +118,11 @@ bool MaglevCompiler::Compile(LocalIsolate* local_isolate,
       // PhiRepresentationSelector instead.
       GraphProcessor<SweepIdentityNodes, /* visit_identity_nodes */ true> sweep;
       sweep.ProcessGraph(graph);
+||||||| BASE   (1ef99c929c51311e2dcff0cf4e17d7e8910ab1e8 [ycm] Disable modules)
+      inliner.Run();
+=======
+      if (!inliner.Run()) return false;
+>>>>>>> CHANGE (24ae3662bf8cbe12e6331f369595eafe763a89c9 [maglev] Allow maglev graph building to abort)
       VerifyGraph(graph);
     }
 
