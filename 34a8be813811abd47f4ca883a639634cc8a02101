@@ -16,6 +16,58 @@
       "message": "Ping?",
       "revId": "34a8be813811abd47f4ca883a639634cc8a02101",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eed05323_284dbdf4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-09-01T09:07:53Z",
+      "side": 1,
+      "message": "LGTM with a nit",
+      "revId": "34a8be813811abd47f4ca883a639634cc8a02101",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cab8b32a_8490f1f1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-09-01T09:07:53Z",
+      "side": 1,
+      "message": "Quick reminder: If you want a new patch set to be reviewed, you need to reply in some way to it, otherwise it is not going to send any notification to the reviewer(s). Replying to and resolving the unresolved comments would\u0027ve triggered such a notification. 😊",
+      "parentUuid": "edff3a08_2db6f843",
+      "revId": "34a8be813811abd47f4ca883a639634cc8a02101",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ec170d6_3c52affd",
+        "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 5616,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-09-01T09:07:53Z",
+      "side": 1,
+      "message": "I think the only differences are the combinations of `Left` and `Right` for the Unzip operations here. Can we create a little helper function and use them in each of these conditional blocks for better readability?",
+      "revId": "34a8be813811abd47f4ca883a639634cc8a02101",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
