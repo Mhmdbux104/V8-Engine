@@ -115,6 +115,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a8989ca4_5309cdaa",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 14022,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-09-01T12:21:46Z",
+      "side": 1,
+      "message": "I only check in bytecode visit if we return Abort! I wouldn\u0027t expect that to be very often.",
+      "parentUuid": "691647fd_97568fc3",
+      "range": {
+        "startLine": 14022,
+        "startChar": 8,
+        "endLine": 14022,
+        "endChar": 33
+      },
+      "revId": "a7db1e798e5574ccf4e52042c6e43dde6724a2c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ddca0a79_19cd8454",
         "filename": "src/maglev/maglev-inlining.cc",
         "patchSetId": 1
