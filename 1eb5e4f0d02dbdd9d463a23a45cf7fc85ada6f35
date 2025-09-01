@@ -104,6 +104,30 @@
       },
       "revId": "1eb5e4f0d02dbdd9d463a23a45cf7fc85ada6f35",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ca95752_4dc05fb7",
+        "filename": "tools/clusterfuzz/js_fuzzer/corpus.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-09-01T13:40:18Z",
+      "side": 1,
+      "message": "That might work. But I also like that all the skip methods already get relPaths passed. So I\u0027d keep this...",
+      "parentUuid": "046daddd_44ad0a86",
+      "range": {
+        "startLine": 89,
+        "startChar": 42,
+        "endLine": 89,
+        "endChar": 50
+      },
+      "revId": "1eb5e4f0d02dbdd9d463a23a45cf7fc85ada6f35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
