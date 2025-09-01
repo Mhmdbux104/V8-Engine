@@ -181,6 +181,30 @@
       },
       "revId": "ae59f020e43968066e9a73b1edafc35a0fdea7a4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18d3f03b_fe841a16",
+        "filename": "test/mjsunit/maglev/regress-442086665.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-09-01T14:39:58Z",
+      "side": 1,
+      "message": "Sorry I missed that, you should remove --maglev.\n\nIn general we should use OptimizeFunctionOnNextCall. So that we tests all compilers. The test bots will optimize this to 3 variants Maglev, Turbolev and TurboFan.\n\nIf you use OptimizeMaglevOnNextCall, we will only optimize to Maglev.",
+      "parentUuid": "0d602925_3db3a3b6",
+      "range": {
+        "startLine": 18,
+        "startChar": 1,
+        "endLine": 18,
+        "endChar": 25
+      },
+      "revId": "ae59f020e43968066e9a73b1edafc35a0fdea7a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
