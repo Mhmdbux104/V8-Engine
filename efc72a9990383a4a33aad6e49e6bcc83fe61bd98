@@ -72,6 +72,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9cd98dfc_83998dd9",
+        "filename": "src/common/globals.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 484,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-09-01T14:27:34Z",
+      "side": 1,
+      "message": "Keeping this one static for now so that non-Chromium embedders will see the error and have a choice.",
+      "parentUuid": "c5062687_283090eb",
+      "range": {
+        "startLine": 484,
+        "startChar": 17,
+        "endLine": 484,
+        "endChar": 38
+      },
+      "revId": "efc72a9990383a4a33aad6e49e6bcc83fe61bd98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "66727871_7b8f0b05",
@@ -85,6 +109,30 @@
       "writtenOn": "2025-09-01T11:26:26Z",
       "side": 1,
       "message": "This is merely used in a DCHECK.",
+      "range": {
+        "startLine": 493,
+        "startChar": 17,
+        "endLine": 493,
+        "endChar": 41
+      },
+      "revId": "efc72a9990383a4a33aad6e49e6bcc83fe61bd98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca209ab0_62730a31",
+        "filename": "src/common/globals.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 493,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-09-01T14:27:34Z",
+      "side": 1,
+      "message": "Resolving",
+      "parentUuid": "66727871_7b8f0b05",
       "range": {
         "startLine": 493,
         "startChar": 17,

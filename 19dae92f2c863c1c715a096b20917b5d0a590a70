@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ef77b91_2e508bc1",
+        "filename": "src/common/globals.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 752,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-09-01T14:27:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0783e0f0_3a2b0688",
+      "revId": "19dae92f2c863c1c715a096b20917b5d0a590a70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e92d358e_7af5aa54",
@@ -48,6 +66,24 @@
       "writtenOn": "2025-09-01T12:36:05Z",
       "side": 1,
       "message": "Nit: I would add here an explanation that we need to carve out this region in all our 3 cages: trusted, code and main cage. Maybe also mention `HeapLayout::InReadOnlySpace()` why this is the case.",
+      "revId": "19dae92f2c863c1c715a096b20917b5d0a590a70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e606ea5_085db559",
+        "filename": "src/common/globals.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 756,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-09-01T14:27:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e92d358e_7af5aa54",
       "revId": "19dae92f2c863c1c715a096b20917b5d0a590a70",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -69,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0e76d8d_ea83ef94",
+        "filename": "src/common/globals.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 757,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-09-01T14:27:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6309e259_8be0c4f1",
+      "revId": "19dae92f2c863c1c715a096b20917b5d0a590a70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "64a11388_7062ed1d",
@@ -82,6 +136,30 @@
       "writtenOn": "2025-09-01T12:36:26Z",
       "side": 1,
       "message": "I think you need to check both start and end of the reserved region, in case the allocator doesn\u0027t include the base but does include the end of the reservation:\n\n```\nbase\n  |--reserved--|  \n           |----code space----|\n```",
+      "range": {
+        "startLine": 245,
+        "startChar": 2,
+        "endLine": 245,
+        "endChar": 53
+      },
+      "revId": "19dae92f2c863c1c715a096b20917b5d0a590a70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "620348da_400f08e6",
+        "filename": "src/heap/code-range.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-09-01T14:27:34Z",
+      "side": 1,
+      "message": "Done, that was completetly off.",
+      "parentUuid": "64a11388_7062ed1d",
       "range": {
         "startLine": 245,
         "startChar": 2,
