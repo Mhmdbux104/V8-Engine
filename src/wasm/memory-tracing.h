@@ -17,7 +17,7 @@
 
 namespace v8::internal::wasm {
 
-// This struct is create in generated code, hence use low-level types.
+// This struct is created in generated code, hence use low-level types.
 struct MemoryTracingInfo {
   uintptr_t offset;
   uint32_t mem_index;
@@ -38,6 +38,38 @@ struct MemoryTracingInfo {
 struct GlobalTracingInfo {
   uint32_t global_index;
   uint8_t is_store;  // 0 or 1
+};
+
+struct GlobalTrace {
+  int function_index;
+  uint32_t global_index;
+  int frame_position;
+  wasm::ExecutionTier tier;
+  wasm::ValueKind kind;
+  bool is_store;
+
+  uint8_t value_bytes[16];
+};
+
+struct MemoryTrace {
+  uintptr_t offset;
+  int function_index;
+  uint32_t mem_index;
+  int frame_position;
+  wasm::ExecutionTier tier;
+  MachineRepresentation representation;
+  bool is_store;
+
+  union {
+    uint8_t i8_val;
+    uint16_t i16_val;
+    uint32_t i32_val;
+    uint64_t i64_val;
+    float f32_val;
+    double f64_val;
+    uint8_t simd_val[16];
+    uint8_t value_bytes[16];
+  };
 };
 
 }  // namespace v8::internal::wasm
