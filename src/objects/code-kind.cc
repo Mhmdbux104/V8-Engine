@@ -18,16 +18,19 @@ const char* CodeKindToString(CodeKind kind) {
   UNREACHABLE();
 }
 
-const char* CodeKindToMarker(CodeKind kind, bool context_specialized) {
+const char* CodeKindToMarker(CodeKind kind, bool context_specialized,
+                             BytecodeOffset osr_offset) {
   switch (kind) {
     case CodeKind::INTERPRETED_FUNCTION:
       return "~";
     case CodeKind::BASELINE:
       return "^";
     case CodeKind::MAGLEV:
-      return context_specialized ? "+'" : "+";
+      return context_specialized ? (osr_offset.IsNone() ? "+'" : "o+'")
+                                 : (osr_offset.IsNone() ? "+" : "o+");
     case CodeKind::TURBOFAN_JS:
-      return context_specialized ? "*'" : "*";
+      return context_specialized ? (osr_offset.IsNone() ? "*'" : "o*'")
+                                 : (osr_offset.IsNone() ? "*" : "o*");
     default:
       return "";
   }
