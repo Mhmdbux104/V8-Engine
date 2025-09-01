@@ -65,6 +65,7 @@
 #include "src/heap/heap-visitor-inl.h"
 #include "src/heap/heap-visitor.h"
 #include "src/heap/heap-write-barrier-inl.h"
+#include "src/heap/heap-write-barrier.h"
 #include "src/heap/incremental-marking.h"
 #include "src/heap/large-spaces.h"
 #include "src/heap/local-heap-inl.h"
@@ -109,6 +110,7 @@
 #include "src/objects/free-space-inl.h"
 #include "src/objects/hash-table-inl.h"
 #include "src/objects/hash-table.h"
+#include "src/objects/heap-object.h"
 #include "src/objects/instance-type.h"
 #include "src/objects/maybe-object.h"
 #include "src/objects/objects.h"
@@ -4771,14 +4773,8 @@ void ClearStaleLeftTrimmedPointerVisitor::ClearLeftTrimmedOrForward(
 }
 
 bool ClearStaleLeftTrimmedPointerVisitor::IsLeftTrimmed(FullObjectSlot p) {
-  Tagged<HeapObject> current;
-  if (!TryCast<HeapObject>(*p, &current)) return false;
-#if V8_STATIC_ROOTS_BOOL
-  // Check for holes before trying to read the map word, but only for static
-  // root builds where this is a value check (since an instance type check may
-  // see a forwarding address instead of a map).
-  if (SafeIsAnyHole(current)) return false;
-#endif
+  if (!IsHeapObject(*p)) return false;
+  Tagged<HeapObject> current = Cast<HeapObject>(*p);
   if (!current->map_word(cage_base(), kRelaxedLoad).IsForwardingAddress() &&
       IsFreeSpaceOrFiller(current, cage_base())) {
 #ifdef DEBUG
@@ -6729,6 +6725,18 @@ void Heap::VerifySlotRangeHasNoRecordedSlots(Address start, Address end) {
 }
 #endif
 
+// static
+void Heap::VerifySkippedWriteBarrier(Address object, Address value) {
+#if V8_VERIFY_WRITE_BARRIERS
+  DCHECK(v8_flags.verify_write_barriers);
+  Tagged<Object> tagged(object);
+  CHECK(!WriteBarrier::IsRequired(tagged.GetHeapObjectAssumeStrong(),
+                                  Tagged<Object>(value)));
+#else
+  UNREACHABLE();
+#endif  // V8_VERIFY_WRITE_BARRIERS
+}
+
 void Heap::ClearRecordedSlotRange(Address start, Address end) {
 #ifndef V8_DISABLE_WRITE_BARRIERS
   MemoryChunk* chunk = MemoryChunk::FromAddress(start);
@@ -6857,7 +6865,6 @@ class UnreachableObjectsFilter : public HeapObjectsFilter {
       while (!marking_stack_.empty()) {
         Tagged<HeapObject> obj = marking_stack_.back();
         marking_stack_.pop_back();
-        if (SafeIsAnyHole(obj)) continue;
         VisitObject(filter_->heap_->isolate(), obj, this);
       }
     }

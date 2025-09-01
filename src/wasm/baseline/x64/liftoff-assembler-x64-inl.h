@@ -13,6 +13,7 @@
 #include "src/codegen/machine-type.h"
 #include "src/codegen/x64/assembler-x64.h"
 #include "src/codegen/x64/register-x64.h"
+#include "src/common/globals.h"
 #include "src/compiler/linkage.h"
 #include "src/flags/flags.h"
 #include "src/heap/mutable-page-metadata.h"
@@ -573,7 +574,15 @@ void LiftoffAssembler::StoreTaggedPointer(Register dst_addr,
   if (protected_store_pc) *protected_store_pc = pc_offset();
   StoreTaggedField(dst_op, src);
 
-  if (skip_write_barrier || v8_flags.disable_write_barriers) return;
+  if (v8_flags.disable_write_barriers) return;
+
+  if (skip_write_barrier) {
+    if (v8_flags.verify_write_barriers) {
+      CallVerifySkippedWriteBarrierStub(dst_addr, src, SaveFPRegsMode::kSave);
+    }
+    return;
+  }
+
   EmitWriteBarrier(dst_addr, dst_op, src, pinned);
 }
 
