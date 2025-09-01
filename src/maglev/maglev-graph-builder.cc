@@ -9293,6 +9293,10 @@ MaybeReduceResult MaglevGraphBuilder::TryReduceStringPrototypeStartsWith(
     compiler::JSFunctionRef target, CallArguments& args) {
   if (!CanSpeculateCall()) return {};
   ValueNode* receiver = GetValueOrUndefined(args.receiver());
+
+  // If search_element is definitely not a string, we make no change.
+  RETURN_IF_ABORT(BuildCheckString(args[0]));
+
   ValueNode* search_element =
       BuildToString(GetValueOrUndefined(args[0]), ToString::kThrowOnSymbol);
   ValueNode* start_arg = GetValueOrUndefined(args[1]);
