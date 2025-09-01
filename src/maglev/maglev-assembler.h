@@ -819,6 +819,8 @@ class V8_EXPORT_PRIVATE MaglevAssembler : public MacroAssembler {
   void TryMigrateInstanceAndMarkMapAsMigrationTarget(
       Register object, RegisterSnapshot& register_snapshot);
 
+  void ResetLastYoungAllocation();
+
   compiler::NativeContextRef native_context() const {
     return code_gen_state()->broker()->target_native_context();
   }
