@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82844cfc_68aa84be",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-09-01T11:26:26Z",
+      "side": 1,
+      "message": "ptal\n\nLeszek: Igor is out; I hope you can review this as well.",
+      "revId": "c3ed484e2c9f530cdf6091e5c0bd4980c43d33a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

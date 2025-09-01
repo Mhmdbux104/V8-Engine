@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51cdc00d_f03d9e1b",
+        "filename": "src/common/globals.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 484,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-09-01T11:26:26Z",
+      "side": 1,
+      "message": "I don\u0027t think there\u0027s any restrictions here to force us into using a 3-4MB code range?",
+      "range": {
+        "startLine": 484,
+        "startChar": 17,
+        "endLine": 484,
+        "endChar": 38
+      },
+      "revId": "efc72a9990383a4a33aad6e49e6bcc83fe61bd98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66727871_7b8f0b05",
+        "filename": "src/common/globals.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 493,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-09-01T11:26:26Z",
+      "side": 1,
+      "message": "This is merely used in a DCHECK.",
+      "range": {
+        "startLine": 493,
+        "startChar": 17,
+        "endLine": 493,
+        "endChar": 41
+      },
+      "revId": "efc72a9990383a4a33aad6e49e6bcc83fe61bd98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
