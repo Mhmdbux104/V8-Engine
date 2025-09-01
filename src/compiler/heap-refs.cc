@@ -2366,6 +2366,17 @@ SharedFunctionInfoRef FeedbackVectorRef::shared_function_info(
   return MakeRefAssumeMemoryFence(broker, object()->shared_function_info());
 }
 
+NameRef NameRef::UnpackIfThin(JSHeapBroker* broker) {
+  if (IsString()) {
+    IndirectHandle<String> obj = AsString().object();
+    if (InstanceTypeChecker::IsThinString(obj->map(kAcquireLoad))) {
+      // String::MakeThin sets the map with ReleaseStore after storing actual().
+      return MakeRefAssumeMemoryFence(broker, Cast<ThinString>(obj)->actual());
+    }
+  }
+  return *this;
+}
+
 bool NameRef::IsUniqueName() const {
   // Must match Name::IsUniqueName.
   return IsInternalizedString() || IsSymbol();
