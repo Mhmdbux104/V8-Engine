@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08b45d77_106692a1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-09-01T14:05:39Z",
+      "side": 1,
+      "message": "PTAL -- I think this is an example of something that could be removed with your RO reservation, but I don\u0027t want to block on that.",
+      "revId": "2715bca5ca6a42adca30a3413e3c43add56ff400",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
