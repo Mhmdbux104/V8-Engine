@@ -16,6 +16,40 @@
       "message": "PTAL",
       "revId": "0678ce9fe3036192e29dfd3a2fb2307168664305",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dab775f3_879931ad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-09-01T13:42:25Z",
+      "side": 1,
+      "message": "LGTM with consistency question/potential followup-up nit.",
+      "revId": "0678ce9fe3036192e29dfd3a2fb2307168664305",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da459b18_7c6e4cb2",
+        "filename": "src/diagnostics/objects-printer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3130,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-09-01T13:42:25Z",
+      "side": 1,
+      "message": "See https://chromium-review.googlesource.com/c/v8/v8/+/6895260/comment/5b7f121b_4ce7c17a/, do you want to add the signature param and return count printing here as well for consistency?",
+      "revId": "0678ce9fe3036192e29dfd3a2fb2307168664305",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
