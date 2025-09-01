@@ -33,6 +33,24 @@
       "message": "I need to check this again, but AFAIR there is only one scratch register on ARM but I need 2 registers here. I can DCHECK that the scratch and r0 do not alias as well here? Wdyt about this?",
       "revId": "b96bd2d2e75177838169df26cb1e08df65a328d5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a837ab06_634a5877",
+        "filename": "src/maglev/arm/maglev-assembler-arm.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 631,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-09-01T06:16:45Z",
+      "side": 1,
+      "message": "in maglev, we add an extra register to the arm temporaries (see `kMaglevExtraScratchRegister`) so there should be two.",
+      "parentUuid": "49a66cfe_30c7dfc9",
+      "revId": "b96bd2d2e75177838169df26cb1e08df65a328d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
