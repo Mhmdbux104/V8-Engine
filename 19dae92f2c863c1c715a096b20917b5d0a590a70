@@ -67,6 +67,29 @@
       "message": "Nit: What I would also find helpful here is if you would give the bit/hex pattern for this variable with the e.g. 8MB defined in BUILD.gn.",
       "revId": "19dae92f2c863c1c715a096b20917b5d0a590a70",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64a11388_7062ed1d",
+        "filename": "src/heap/code-range.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-09-01T12:36:26Z",
+      "side": 1,
+      "message": "I think you need to check both start and end of the reserved region, in case the allocator doesn\u0027t include the base but does include the end of the reservation:\n\n```\nbase\n  |--reserved--|  \n           |----code space----|\n```",
+      "range": {
+        "startLine": 245,
+        "startChar": 2,
+        "endLine": 245,
+        "endChar": 53
+      },
+      "revId": "19dae92f2c863c1c715a096b20917b5d0a590a70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
