@@ -18,7 +18,14 @@ namespace v8::internal {
 
 // static
 bool HeapLayout::InReadOnlySpace(Tagged<HeapObject> object) {
-  return MemoryChunk::FromHeapObject(object)->InReadOnlySpace();
+  const auto ro_from_cunk =
+      MemoryChunk::FromHeapObject(object)->InReadOnlySpace();
+#if CONTIGUOUS_COMPRESSED_READ_ONLY_SPACE_BOOL
+  const bool ro_via_aligned =
+      (object.ptr() & kContiguousReadOnlySpaceMask) == 0;
+  CHECK_EQ(ro_via_aligned, ro_from_cunk);
+#endif
+  return ro_from_cunk;
 }
 
 // static

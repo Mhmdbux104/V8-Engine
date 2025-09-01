@@ -119,6 +119,12 @@ namespace internal {
 #define COMPRESS_POINTERS_IN_SHARED_CAGE_BOOL false
 #endif
 
+#ifdef V8_CONTIGUOUS_COMPRESSED_RO_SPACE
+#define CONTIGUOUS_COMPRESSED_READ_ONLY_SPACE_BOOL true
+#else
+#define CONTIGUOUS_COMPRESSED_READ_ONLY_SPACE_BOOL false
+#endif
+
 #if COMPRESS_POINTERS_BOOL && !COMPRESS_POINTERS_IN_SHARED_CAGE_BOOL
 #define COMPRESS_POINTERS_IN_MULTIPLE_CAGES_BOOL true
 #else
@@ -475,17 +481,16 @@ constexpr size_t kMinExpectedOSPageSize = 4 * KB;  // OS page.
 constexpr size_t kMaximalCodeRangeSize = 128 * MB;
 constexpr size_t kMinExpectedOSPageSize = 4 * KB;  // OS page.
 #endif
+constexpr size_t kMinimumCodeRangeSize = 64 * MB;
 #if V8_OS_WIN
-constexpr size_t kMinimumCodeRangeSize = 4 * MB;
 constexpr size_t kReservedCodeRangePages = 1;
 #else
-constexpr size_t kMinimumCodeRangeSize = 3 * MB;
 constexpr size_t kReservedCodeRangePages = 0;
 #endif
 
 // These constants define the total trusted space memory per process.
 constexpr size_t kMaximalTrustedRangeSize = 1 * GB;
-constexpr size_t kMinimumTrustedRangeSize = 32 * MB;
+constexpr size_t kMinimumTrustedRangeSize = 512 * MB;
 
 #else  // V8_HOST_ARCH_64_BIT
 
@@ -741,6 +746,21 @@ constexpr bool StaticStringsEqual(const char* s1, const char* s2) {
     if (*s1 == '\0') return true;
   }
 }
+
+#if CONTIGUOUS_COMPRESSED_READ_ONLY_SPACE_BOOL
+constexpr size_t kContiguousReadOnlyReservationSize =
+    V8_CONTIGUOUS_COMPRESSED_RO_SPACE_SIZE_MB * 1024 * 1024;
+// In this configuration we only allocate RO objects in the first
+// `kContiguousReadOnlyReservationSize` of `kPtrComprCageBaseAlignment`
+// addresses.
+static_assert(base::bits::IsPowerOfTwo(kContiguousReadOnlyReservationSize));
+constexpr Address kContiguousReadOnlySpaceMask =
+    (kPtrComprCageBaseAlignment - 1) ^ (kContiguousReadOnlyReservationSize - 1);
+// Bound the worst case consumption of contiguous RO space across the various
+// cages/regions.
+static_assert(kMinimumTrustedRangeSize >= 512 * MB);
+static_assert(!kPlatformRequiresCodeRange || kMinimumCodeRangeSize >= 64 * MB);
+#endif
 
 // -----------------------------------------------------------------------------
 // Declarations for use in both the preparser and the rest of V8.
