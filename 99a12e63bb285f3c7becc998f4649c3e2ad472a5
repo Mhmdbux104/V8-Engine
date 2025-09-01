@@ -20,6 +20,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "5fb0d2da_124f1744",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-09-01T09:44:02Z",
+      "side": 1,
+      "message": "LGTM (without fully understanding what all the parts of the code do. 😊)",
+      "revId": "99a12e63bb285f3c7becc998f4649c3e2ad472a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "fa866263_8ccb233b",
         "filename": "tools/clusterfuzz/js_fuzzer/corpus.js",
         "patchSetId": 7
@@ -31,6 +48,29 @@
       "writtenOn": "2025-08-29T10:05:31Z",
       "side": 1,
       "message": "Previously the corpus was imported within its constructor. But that doesn\u0027t work now with OO principles, since we want to use a bit (forDiffFuzz) below that is used in the filter method. We can\u0027t set the bit before calling the super constructor that then already does the filtering.\n\nIn the new version we delay construction to this new create method.",
+      "revId": "99a12e63bb285f3c7becc998f4649c3e2ad472a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5640fd04_1c571f08",
+        "filename": "tools/clusterfuzz/js_fuzzer/runner.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-09-01T09:44:02Z",
+      "side": 1,
+      "message": "Nit: Is their a reason for using strings for the properties?\n(Looks like Python where there\u0027s a difference between dictionary fields and attributes.)\n```suggestion\n    this.corpora.fuzzilli \u003d corpus.create(\n        settings.input_dir, \u0027fuzzilli\u0027, false, this.corpora.v8,\n```",
+      "range": {
+        "startLine": 114,
+        "startChar": 0,
+        "endLine": 115,
+        "endChar": 66
+      },
       "revId": "99a12e63bb285f3c7becc998f4649c3e2ad472a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -48,6 +88,30 @@
       "writtenOn": "2025-08-29T10:05:31Z",
       "side": 1,
       "message": "The old version of the test silently did nothing if the enumeration was empty. Which it was before I also renamed the test folders above.",
+      "range": {
+        "startLine": 269,
+        "startChar": 4,
+        "endLine": 270,
+        "endChar": 38
+      },
+      "revId": "99a12e63bb285f3c7becc998f4649c3e2ad472a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "41de3584_11e3675f",
+        "filename": "tools/clusterfuzz/js_fuzzer/test/test_differential_fuzz.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-09-01T09:44:02Z",
+      "side": 1,
+      "message": "😊",
+      "parentUuid": "58e5208f_eddc8c36",
       "range": {
         "startLine": 269,
         "startChar": 4,
