@@ -115,6 +115,24 @@
       "parentUuid": "f3ebb8c8_0a2bec5d",
       "revId": "38610e9cc806235166eea3bcf9a1c206d996f63e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b42bc8a4_451a04f3",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-09-02T11:47:14Z",
+      "side": 1,
+      "message": "First, the title of the report will be different (\"DCHECK failure\" instead of \"CHECK failure\"), and also the security classification takes that into account somehow. It\u0027s difficult to see exactly how, but there is code to determine the security flag based on the crash type here:\nhttps://github.com/google/clusterfuzz/blob/6a08703a0134a955abc7cbe2934b62353913d71a/src/clusterfuzz/_internal/crash_analysis/crash_analyzer.py#L322",
+      "parentUuid": "c424a98e_4b6f1c36",
+      "revId": "38610e9cc806235166eea3bcf9a1c206d996f63e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
