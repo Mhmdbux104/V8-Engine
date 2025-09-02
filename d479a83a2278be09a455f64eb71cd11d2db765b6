@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c186a0c4_268d5a3e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-09-02T09:45:21Z",
+      "side": 1,
+      "message": "PTAL. Looks like reverting previous adjustments isn\u0027t worth it, since most of the changed configs were already on the edge.\n\nGiven latest numbers, this is one more tweak to get everything somewhat back into SLOs.",
+      "revId": "d479a83a2278be09a455f64eb71cd11d2db765b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19d878e7_f80a0561",
+        "filename": "infra/testing/builders.pyl",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-09-02T09:45:21Z",
+      "side": 1,
+      "message": "FYI, perf numbers are from task lists like:\nhttps://chromium-swarm.appspot.com/tasklist?c\u003dname\u0026c\u003dcreatedTs\u0026c\u003dpendingTime\u0026c\u003dduration\u0026c\u003dbot\u0026c\u003dpool-tag\u0026c\u003dstate\u0026d\u003ddesc\u0026et\u003d1756802700000\u0026f\u003dproject-tag%3Av8\u0026n\u003dfalse\u0026s\u003dduration\u0026st\u003d1756770300000",
+      "revId": "d479a83a2278be09a455f64eb71cd11d2db765b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ee3fbd5_31c444a5",
+        "filename": "test/mjsunit/mjsunit.status",
+        "patchSetId": 4
+      },
+      "lineNbr": 2073,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-09-02T09:45:21Z",
+      "side": 1,
+      "message": "Based on:\nhttps://logs.chromium.org/logs/v8/buildbucket/cr-buildbucket/8704858722433028849/+/u/Check_-_extra/slowest_tests",
+      "revId": "d479a83a2278be09a455f64eb71cd11d2db765b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
