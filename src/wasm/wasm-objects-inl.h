@@ -260,6 +260,8 @@ ACCESSORS(WasmTrustedInstanceData, well_known_imports, Tagged<FixedArray>,
           kWellKnownImportsOffset)
 PRIMITIVE_ACCESSORS(WasmTrustedInstanceData, stress_deopt_counter_address,
                     Address, kStressDeoptCounterOffset)
+PRIMITIVE_ACCESSORS(WasmTrustedInstanceData, last_young_allocation_address,
+                    Address*, kLastYoungAllocationAddressOffset)
 
 void WasmTrustedInstanceData::clear_padding() {
   constexpr int kPaddingBytes = FIELD_SIZE(kOptionalPaddingOffset);
