@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b34c6753_f7cb0ecb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 4208972
+      },
+      "writtenOn": "2025-09-02T08:31:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "855e3fc3_4a58f318",
+      "revId": "ab354aaba13c79b1e626b4213c7ec91d2ecbff6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0f1d162f_14a2dc63",
@@ -41,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "54abfb37_dfea2eea",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 4208972
+      },
+      "writtenOn": "2025-09-02T08:31:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0f1d162f_14a2dc63",
+      "range": {
+        "startLine": 246,
+        "startChar": 4,
+        "endLine": 248,
+        "endChar": 5
+      },
+      "revId": "ab354aaba13c79b1e626b4213c7ec91d2ecbff6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1b659441_a12566ea",
@@ -54,6 +96,30 @@
       "writtenOn": "2025-09-01T16:49:25Z",
       "side": 1,
       "message": "Let\u0027s add a second test case for the maximum length to this file, so using:\n```\n        kAtomicPrefix, 0x99, 0x80, 0x80, 0x80, 0x00, 0, 0,\n```",
+      "range": {
+        "startLine": 13,
+        "startChar": 8,
+        "endLine": 13,
+        "endChar": 40
+      },
+      "revId": "ab354aaba13c79b1e626b4213c7ec91d2ecbff6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f44d595_f4ee40ff",
+        "filename": "test/mjsunit/regress/regress-441816628.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 4208972
+      },
+      "writtenOn": "2025-09-02T08:31:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1b659441_a12566ea",
       "range": {
         "startLine": 13,
         "startChar": 8,
