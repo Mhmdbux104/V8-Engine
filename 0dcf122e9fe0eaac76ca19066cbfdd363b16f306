@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4aec0c72_69b13e3e",
+        "filename": "src/compiler/backend/riscv/instruction-selector-riscv64.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-09-02T05:18:03Z",
+      "side": 1,
+      "message": "Are we guaranteed that if the index isn\u0027t an immediate, then the base is ignored (essentially zero)? Can we verify that with a `DCHECK`?",
+      "revId": "0dcf122e9fe0eaac76ca19066cbfdd363b16f306",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de6baa2f_05745aa1",
+        "filename": "src/compiler/backend/riscv/instruction-selector-riscv64.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-09-02T05:18:03Z",
+      "side": 1,
+      "message": "Would it be feasible to show which local variables represent which part of the instruction sequence we\u0027re matching against?\n\nSomething like:\n\n```\n//   slli t7, t7, 3    \u003c- bin_right \u003d ShiftLeft(bin_right.input(0), shift_offset)\n//                               t7 \u003d ShiftLeft(t7, 3)\n//   add  t1, t1, t7   \u003c- base \u003d Add(bin_left, bin_right)\n//                          t1 \u003d Add(t1, t7)\n//   ld   t3, 8(t1)    \u003c- output \u003d Load(base, index)\n//                            t3 \u003d Load(t1, 8)\n```\n\nwhich maps to:\n\n```\n//   sh3add t1, t7, t1 \u003c- base \u003d ShiftLeftAdd(bin_right.input(0), shift_offset, bin_left)\n//                          t1 \u003d ShiftLeftAdd(t7, 3, t1)\n//   ld     t3, 8(t1)  \u003c- output \u003d Load(base, index)\n//                            t3 \u003d Load(t1, 8)\n```\n\nIt might be too much, but the biggest challenge with looking at this code is understanding which parts of the patterns we\u0027re looking at are bound to which locals.",
+      "revId": "0dcf122e9fe0eaac76ca19066cbfdd363b16f306",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6e651a9_f49df38f",
+        "filename": "src/compiler/backend/riscv/instruction-selector-riscv64.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-09-02T05:18:03Z",
+      "side": 1,
+      "message": "Here we are explicitly not folding to shxadd instructions because of the lack of support. However, the name of the method we\u0027re in seems to indicate that we are.\n\nMaybe it would be cleaner if we had something like:\n\n```\nbool TryFoldLoad(InstructionSelector* selector, OpIndex node,\n                 InstructionCode opcode, OpIndex base, OpIndex index,\n                 OpIndex output) {\n  RiscvOperandGenerator g(selector);\n  if (CpuFeatures::IsSupported(ZBA)) {\n    bool folded \u003d TryUseShxaddToFoldImpl(\n        selector, node, opcode, base, index,\n        g.DefineAsRegister(output.valid() ? output : node), OpIndex(), true));\n    if (folded) return true;\n  }\n  // ... try fold case 2 ...\n}\n```\n\nIt makes it easier to see that we prefer the shxadd version and we avoid the repeated ZBA checks.\n\nI probably wouldn\u0027t change this now, but it\u0027s worth thinking about how to refactor this in the future 😊",
+      "revId": "0dcf122e9fe0eaac76ca19066cbfdd363b16f306",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd903aec_1afb81e7",
+        "filename": "src/compiler/backend/riscv/instruction-selector-riscv64.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-09-02T05:18:03Z",
+      "side": 1,
+      "message": "Are you missing a `CpuFeatures::IsSupported(ZBA)` check to cover this case here? It\u0027s a bit hard to tell, but I think you are.",
+      "revId": "0dcf122e9fe0eaac76ca19066cbfdd363b16f306",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
