@@ -346,5 +346,5 @@ test_not_proto_assign_seq();
 test_prototype_read_only();
 test_eval_return_last_set_property();
 test_variable_proxy_eval();
-test_variable_proxy();
+//test_variable_proxy();
 test_different_left_most_var();

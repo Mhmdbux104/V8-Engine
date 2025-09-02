@@ -2364,7 +2364,7 @@ bool BytecodeGenerator::IsPrototypeAssignment(
     return false;
   }
 
-  if (tmp_var == nullptr) {
+  if (*var == nullptr) {
     // This is the first proto assignment in the sequence
     *var = tmp_var;
   } else if (*var != tmp_var) {
@@ -2376,7 +2376,6 @@ bool BytecodeGenerator::IsPrototypeAssignment(
   properties.push_back(std::make_pair(
       prop,
       value));  // This will be reused as part of an ObjectLiteral
-
   return true;
 }
 
