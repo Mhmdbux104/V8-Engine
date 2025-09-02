@@ -227,9 +227,6 @@ LargePageMetadata* MemoryPool::LargePagePoolImpl::Remove(Isolate* isolate,
   }
 
   LargePageMetadata* result = selected->second.release();
-#ifdef V8_ENABLE_SANDBOX
-  MemoryChunk::ResetMetadataPointer(isolate, result);
-#endif  // V8_ENABLE_SANDBOX
   total_size_ -= result->size();
   pages_.erase(selected);
   DCHECK_EQ(total_size_, ComputeTotalSize());
@@ -404,17 +401,16 @@ void MemoryPool::Add(Isolate* isolate, MutablePageMetadata* page) {
                       }));
 }
 
-MutablePageMetadata* MemoryPool::Remove(Isolate* isolate) {
+std::optional<MemoryPool::Result> MemoryPool::Remove(Isolate* isolate) {
   DCHECK_NOT_NULL(isolate);
   auto result = page_pool_.Get(isolate);
   if (result) {
-    MutablePageMetadata* chunk = result.value().release();
-#ifdef V8_ENABLE_SANDBOX
-    MemoryChunk::ResetMetadataPointer(isolate, chunk);
-#endif  // V8_ENABLE_SANDBOX
-    return chunk;
+    MutablePageMetadata* metadata = result.value().release();
+    // The metadata should be treated as uninitialized but it is okay to read
+    // Chunk()from it even though the Isolate may be gone at this point.
+    return {{metadata, metadata->Chunk()}};
   }
-  return nullptr;
+  return std::nullopt;
 }
 
 class MemoryPool::ReleasePooledLargeChunksTask final : public CancelableTask {
@@ -461,9 +457,16 @@ void MemoryPool::AddLarge(Isolate* isolate,
   }
 }
 
-LargePageMetadata* MemoryPool::RemoveLarge(Isolate* isolate,
-                                           size_t chunk_size) {
-  return large_pool_.Remove(isolate, chunk_size);
+std::optional<MemoryPool::LargeResult> MemoryPool::RemoveLarge(
+    Isolate* isolate, size_t chunk_size) {
+  LargePageMetadata* metadata = large_pool_.Remove(isolate, chunk_size);
+  if (!metadata) {
+    return std::nullopt;
+  }
+  // The metadata should be treated as uninitialized but it is okay to read
+  // Chunk() and size() from it even though the Isolate may be gone at this
+  // point.
+  return {{metadata, metadata->Chunk(), metadata->size()}};
 }
 
 void MemoryPool::AddZoneReservation(Isolate* isolate,
