@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "246f9020_bf9c4f4f",
+        "filename": "test/cctest/cctest.status",
+        "patchSetId": 4
+      },
+      "lineNbr": 796,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-09-02T12:10:16Z",
+      "side": 0,
+      "message": "The stress variant has a similar section.",
+      "range": {
+        "startLine": 796,
+        "startChar": 4,
+        "endLine": 796,
+        "endChar": 53
+      },
+      "revId": "188561d29267000d5a676dab409bc2ab4e015223",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2030295_241839ed",
+        "filename": "test/cctest/cctest.status",
+        "patchSetId": 4
+      },
+      "lineNbr": 805,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-09-02T12:10:16Z",
+      "side": 0,
+      "message": "I guess this can run now everywhere?",
+      "revId": "188561d29267000d5a676dab409bc2ab4e015223",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
