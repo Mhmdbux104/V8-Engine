@@ -1808,6 +1808,8 @@ DirectHandle<WasmTrustedInstanceData> WasmTrustedInstanceData::New(
     trusted_data->set_memory_bases_and_sizes(*memory_bases_and_sizes);
     trusted_data->set_stress_deopt_counter_address(
         ExternalReference::stress_deopt_count(isolate).address());
+    trusted_data->set_last_young_allocation_address(reinterpret_cast<Address*>(
+        isolate->isolate_data()->last_young_allocation_address()));
 
     for (int i = 0; i < num_memories; ++i) {
       memory_bases_and_sizes->set(
