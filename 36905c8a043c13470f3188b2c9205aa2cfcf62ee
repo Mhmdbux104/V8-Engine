@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0decbbd_97586fdb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-09-02T14:13:18Z",
+      "side": 1,
+      "message": "@clemensb@chromium.org: Could you please take this review to reduce my review workload?",
+      "revId": "36905c8a043c13470f3188b2c9205aa2cfcf62ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
