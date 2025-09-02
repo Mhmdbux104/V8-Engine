@@ -16,6 +16,69 @@
       "message": "ptala",
       "revId": "65618ec647fd969d5bd5c24d65d2c305e9fd433e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d19020b9_ef2c5866",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-02T06:11:26Z",
+      "side": 1,
+      "message": "Might as well do this simple fixes on the TF side now, so that we don\u0027t forget to do them later :)",
+      "revId": "65618ec647fd969d5bd5c24d65d2c305e9fd433e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87e3eecd_be490d44",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3371,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-02T06:11:26Z",
+      "side": 1,
+      "message": "And here also\n```suggestion\n                descriptor_array.GetPropertyKey(broker(), key_index).UnpackIfThin(broker());;\n```",
+      "range": {
+        "startLine": 3371,
+        "startChar": 16,
+        "endLine": 3371,
+        "endChar": 69
+      },
+      "revId": "65618ec647fd969d5bd5c24d65d2c305e9fd433e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e138a1e5_607b82b1",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2524,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-02T06:11:26Z",
+      "side": 1,
+      "message": "I guess here as well:\n\n```suggestion\n      NameRef name_key \u003d m_key.Ref(broker()).AsName().UnpackIfThin(broker());\n```",
+      "range": {
+        "startLine": 2524,
+        "startChar": 45,
+        "endLine": 2524,
+        "endChar": 54
+      },
+      "revId": "65618ec647fd969d5bd5c24d65d2c305e9fd433e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
