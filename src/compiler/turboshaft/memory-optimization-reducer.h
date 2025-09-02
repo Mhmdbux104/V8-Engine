@@ -353,6 +353,17 @@ class MemoryOptimizationReducer : public Next {
         __ GotoIfNot(LIKELY(__ UintPtrLessThan(
                          size, __ IntPtrConstant(kMaxRegularHeapObjectSize))),
                      call_runtime);
+        if (v8_flags.verify_write_barriers) {
+          V<WordPtr> last_young_allocation_address = __ ExternalConstant(
+              ExternalReference::last_young_allocation_address(isolate_));
+          if (type == AllocationType::kYoung) {
+            __ StoreOffHeap(last_young_allocation_address, top_value,
+                            MemoryRepresentation::UintPtr());
+          } else {
+            __ StoreOffHeap(last_young_allocation_address, __ IntPtrConstant(0),
+                            MemoryRepresentation::UintPtr());
+          }
+        }
         __ SetVariable(top(type), new_top);
         __ StoreOffHeap(top_address, new_top, MemoryRepresentation::UintPtr());
         __ Goto(done);
@@ -402,6 +413,19 @@ class MemoryOptimizationReducer : public Next {
     __ BindReachable(done);
     // Compute the new top and write it back.
     V<WordPtr> obj_addr = __ GetVariable(top(type));
+
+    if (v8_flags.verify_write_barriers) {
+      V<WordPtr> last_young_allocation_address = __ ExternalConstant(
+          ExternalReference::last_young_allocation_address(isolate_));
+      if (type == AllocationType::kYoung) {
+        __ StoreOffHeap(last_young_allocation_address, obj_addr,
+                        MemoryRepresentation::UintPtr());
+      } else {
+        __ StoreOffHeap(last_young_allocation_address, __ IntPtrConstant(0),
+                        MemoryRepresentation::UintPtr());
+      }
+    }
+
     __ SetVariable(top(type), __ WordPtrAdd(__ GetVariable(top(type)), size));
     __ StoreOffHeap(top_address, __ GetVariable(top(type)),
                     MemoryRepresentation::UintPtr());
