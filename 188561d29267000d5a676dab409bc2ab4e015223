@@ -39,6 +39,24 @@
       "message": "I guess this can run now everywhere?",
       "revId": "188561d29267000d5a676dab409bc2ab4e015223",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42ad2a8a_8cc98491",
+        "filename": "test/cctest/cctest.status",
+        "patchSetId": 4
+      },
+      "lineNbr": 805,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-09-02T12:30:07Z",
+      "side": 0,
+      "message": "If it passes, then great!",
+      "parentUuid": "f2030295_241839ed",
+      "revId": "188561d29267000d5a676dab409bc2ab4e015223",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
