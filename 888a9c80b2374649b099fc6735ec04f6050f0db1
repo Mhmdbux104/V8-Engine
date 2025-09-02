@@ -16,6 +16,24 @@
       "message": "PTAL -- mostly a mechanical refactoring that strictly reduces the amount of Isolate::Current() callsites, but there\u0027s a couple of places where I still call Isolate::Current() that look a bit questionable (in particular, ones where we only get the chunk to get the current Isolate/Heap).",
       "revId": "888a9c80b2374649b099fc6735ec04f6050f0db1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "67c220ac_222834c4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-09-02T10:56:47Z",
+      "side": 1,
+      "message": "I have been doing work like this incrementally, thanks.\n\nThere\u0027s a few tricky use cases with shared heap, not sure you meant those.",
+      "parentUuid": "caec533f_3abf4b74",
+      "revId": "888a9c80b2374649b099fc6735ec04f6050f0db1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
