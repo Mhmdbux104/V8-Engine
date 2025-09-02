@@ -579,8 +579,8 @@ class V8_NODISCARD JSHeapBrokerScopeForTesting {
 };
 
 template <class T>
-OptionalRef<typename ref_traits<T>::ref_type> TryMakeRef(JSHeapBroker* broker,
-                                                         ObjectData* data)
+inline OptionalRef<typename ref_traits<T>::ref_type> TryMakeRef(
+    JSHeapBroker* broker, ObjectData* data)
   requires(is_subtype_v<T, Object>)
 {
   if (data == nullptr) return {};
