@@ -17,6 +17,73 @@
 
 namespace v8::internal {
 
+PooledPage::PooledPage(VirtualMemory reservation)
+    : reservation_(std::move(reservation)) {}
+
+// static
+PooledPage* PooledPage::Create(PageMetadata* metadata) {
+  MemoryChunk* chunk = metadata->Chunk();
+  // This method is called only on the main thread and only during the
+  // atomic pause so a lock is not needed.
+  DCHECK_NOT_NULL(metadata);
+  DCHECK_EQ(metadata->size(), PageMetadata::kPageSize);
+  DCHECK(!metadata->is_large());
+  DCHECK(!metadata->is_trusted());
+  DCHECK(!chunk->InReadOnlySpace());
+  DCHECK(!metadata->is_executable());
+  // Ensure that ReleaseAllAllocatedMemory() was called on the page.
+  DCHECK(!metadata->ContainsAnySlots());
+
+  VirtualMemory chunk_reservation(std::move(*metadata->reserved_memory()));
+  DCHECK_EQ(chunk_reservation.size(), metadata->size());
+  DCHECK_EQ(chunk_reservation.address(), metadata->ChunkAddress());
+
+  // Destroy the chunk and the metadata object but do not release the underlying
+  // memory as that is going to be pooled.
+  chunk->~MemoryChunk();
+  metadata->~PageMetadata();
+
+  // Resuse metadata memory for the PooledPage.
+  return new (static_cast<void*>(metadata))
+      PooledPage(std::move(chunk_reservation));
+}
+
+// static
+PooledPage* PooledPage::Create(LargePageMetadata* metadata) {
+  MemoryChunk* chunk = metadata->Chunk();
+
+  DCHECK(metadata->is_large());
+  // Ensure that ReleaseAllAllocatedMemory() was called on the page.
+  DCHECK(!metadata->ContainsAnySlots());
+
+  VirtualMemory chunk_reservation(std::move(*metadata->reserved_memory()));
+  DCHECK_EQ(chunk_reservation.size(), metadata->size());
+  DCHECK_EQ(chunk_reservation.address(), metadata->ChunkAddress());
+
+  // Destroy the chunk and the metadata object but do not release the underlying
+  // memory as that is going to be pooled.
+  chunk->~MemoryChunk();
+  metadata->~LargePageMetadata();
+
+  // Resuse metadata memory for the PooledPage.
+  return new (static_cast<void*>(metadata))
+      PooledPage(std::move(chunk_reservation));
+}
+
+PooledPage::~PooledPage() {
+  DiscardSealedMemoryScope discard_scope("Deleting MemoryChunk reservation");
+  CHECK(reservation_.IsReserved());
+  reservation_.Free();
+}
+
+PooledPage::Result PooledPage::Release() {
+  base::AddressRegion uninitialized_chunk = reservation_.region();
+  // Reset the reservation without returning the memory which is now owned by
+  // the caller of `Release()`.
+  reservation_.Reset();
+  return {this, uninitialized_chunk};
+}
+
 template <typename PoolEntry>
 void MemoryPool::PoolImpl<PoolEntry>::TearDown() {
   DCHECK(local_pools_.empty());
@@ -227,9 +294,6 @@ LargePageMetadata* MemoryPool::LargePagePoolImpl::Remove(Isolate* isolate,
   }
 
   LargePageMetadata* result = selected->second.release();
-#ifdef V8_ENABLE_SANDBOX
-  MemoryChunk::ResetMetadataPointer(isolate, result);
-#endif  // V8_ENABLE_SANDBOX
   total_size_ -= result->size();
   pages_.erase(selected);
   DCHECK_EQ(total_size_, ComputeTotalSize());
@@ -385,36 +449,19 @@ size_t MemoryPool::GetTotalCount() const { return page_pool_.Size(); }
 
 void MemoryPool::Add(Isolate* isolate, MutablePageMetadata* page) {
   DCHECK_NOT_NULL(isolate);
-  // This method is called only on the main thread and only during the
-  // atomic pause so a lock is not needed.
-  DCHECK_NOT_NULL(page);
-  DCHECK_EQ(page->size(), PageMetadata::kPageSize);
-  DCHECK(!page->is_large());
-  DCHECK(!page->is_trusted());
-  DCHECK(!page->Chunk()->InReadOnlySpace());
-  DCHECK(!page->is_executable());
-  // Ensure that ReleaseAllAllocatedMemory() was called on the page.
-  DCHECK(!page->ContainsAnySlots());
-#ifdef V8_ENABLE_SANDBOX
-  MemoryChunk::ClearMetadataPointer(page);
-#endif  // V8_ENABLE_SANDBOX
-  page_pool_.PutLocal(isolate,
-                      PageMemory(page, [](MutablePageMetadata* metadata) {
-                        MemoryAllocator::DeleteMemoryChunk(metadata);
-                      }));
+
+  PooledPage* pooled_page =
+      PooledPage::Create(static_cast<PageMetadata*>(page));
+  page_pool_.PutLocal(isolate, PageMemory(pooled_page));
 }
 
-MutablePageMetadata* MemoryPool::Remove(Isolate* isolate) {
+std::optional<PooledPage::Result> MemoryPool::Remove(Isolate* isolate) {
   DCHECK_NOT_NULL(isolate);
   auto result = page_pool_.Get(isolate);
   if (result) {
-    MutablePageMetadata* chunk = result.value().release();
-#ifdef V8_ENABLE_SANDBOX
-    MemoryChunk::ResetMetadataPointer(isolate, chunk);
-#endif  // V8_ENABLE_SANDBOX
-    return chunk;
+    return result.value().release()->Release();
   }
-  return nullptr;
+  return std::nullopt;
 }
 
 class MemoryPool::ReleasePooledLargeChunksTask final : public CancelableTask {
@@ -461,9 +508,16 @@ void MemoryPool::AddLarge(Isolate* isolate,
   }
 }
 
-LargePageMetadata* MemoryPool::RemoveLarge(Isolate* isolate,
-                                           size_t chunk_size) {
-  return large_pool_.Remove(isolate, chunk_size);
+std::optional<MemoryPool::LargeResult> MemoryPool::RemoveLarge(
+    Isolate* isolate, size_t chunk_size) {
+  LargePageMetadata* metadata = large_pool_.Remove(isolate, chunk_size);
+  if (!metadata) {
+    return std::nullopt;
+  }
+  // The metadata should be treated as uninitialized but it is okay to read
+  // Chunk() and size() from it even though the Isolate may be gone at this
+  // point.
+  return {{metadata, metadata->Chunk(), metadata->size()}};
 }
 
 void MemoryPool::AddZoneReservation(Isolate* isolate,
