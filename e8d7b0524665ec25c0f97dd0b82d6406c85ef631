@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9b91181_37c3aa1c",
+        "filename": "src/compiler/turboshaft/memory-optimization-reducer.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 557,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-09-02T14:33:31Z",
+      "side": 1,
+      "message": "Is this additional field on the `WasmTrustedInstanceData` needed? We have the roots register, from which we can get to the isolate address (constant offset, `kIsolateRootBias`?), right? So in the end we would emit a single store relative to the root register.\n\n(and we can probably do the same for the `stress_deopt_counter_address`, but that\u0027s orthogonal)",
+      "revId": "e8d7b0524665ec25c0f97dd0b82d6406c85ef631",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
