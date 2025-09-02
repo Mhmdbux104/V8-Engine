@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6fcae6e6_fd0bec8c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-09-02T06:32:13Z",
+      "side": 1,
+      "message": "Lets try again.",
+      "revId": "2b3251a67fa647cf803bd1a7d36336c792892ae8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a2f2fc91_190ff91a",
@@ -48,6 +65,30 @@
       "writtenOn": "2025-09-01T17:42:33Z",
       "side": 1,
       "message": "`size()` is not actually reservation size but allocatable size which may be a few KB less.",
+      "range": {
+        "startLine": 256,
+        "startChar": 11,
+        "endLine": 256,
+        "endChar": 15
+      },
+      "revId": "2b3251a67fa647cf803bd1a7d36336c792892ae8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17b68b92_9213d088",
+        "filename": "src/heap/code-range.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-09-02T06:32:13Z",
+      "side": 1,
+      "message": "Resolving.",
+      "parentUuid": "a2f2fc91_190ff91a",
       "range": {
         "startLine": 256,
         "startChar": 11,
