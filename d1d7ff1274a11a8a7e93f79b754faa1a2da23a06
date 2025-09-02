@@ -16,6 +16,52 @@
       "message": "ptal",
       "revId": "d1d7ff1274a11a8a7e93f79b754faa1a2da23a06",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "083a3f29_33b97614",
+        "filename": "src/heap/memory-pool.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-09-02T17:49:15Z",
+      "side": 1,
+      "message": "We check all the V8-specific metadata bits on creating the `PooledPage` from the metadata object.",
+      "range": {
+        "startLine": 25,
+        "startChar": 11,
+        "endLine": 25,
+        "endChar": 21
+      },
+      "revId": "d1d7ff1274a11a8a7e93f79b754faa1a2da23a06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ae878bc_ac04e0a4",
+        "filename": "src/init/isolate-group.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-09-02T17:49:15Z",
+      "side": 1,
+      "message": "This uncovered the broken state while the metadata was in the pool.",
+      "range": {
+        "startLine": 82,
+        "startChar": 17,
+        "endLine": 82,
+        "endChar": 39
+      },
+      "revId": "d1d7ff1274a11a8a7e93f79b754faa1a2da23a06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

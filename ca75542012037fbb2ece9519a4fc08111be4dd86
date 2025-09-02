@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "292df8f3_8d9e1c03",
+        "filename": "src/heap/memory-chunk-metadata.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-09-02T17:49:15Z",
+      "side": 0,
+      "message": "This was wrong in a corner case but so far not uncovered.",
+      "range": {
+        "startLine": 83,
+        "startChar": 46,
+        "endLine": 83,
+        "endChar": 51
+      },
+      "revId": "ca75542012037fbb2ece9519a4fc08111be4dd86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
