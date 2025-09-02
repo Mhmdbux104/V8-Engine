@@ -34,14 +34,30 @@ class MemoryPool final {
   // Adds page to the pool.
   void Add(Isolate* isolate, MutablePageMetadata* chunk);
 
+  // The result of querying the pool for a page. The memory should be treated as
+  // uninitialized.
+  struct Result {
+    void* uninitialized_metadata;
+    void* uninitialized_chunk;
+  };
+
   // Tries to get page from the pool. Order of priority for pools:
   // 1. Local pool for the isolate.
   // 2. Shared pool.
   // 3. Steal from another isolate.
-  MutablePageMetadata* Remove(Isolate* isolate);
+  std::optional<Result> Remove(Isolate* isolate);
 
   void AddLarge(Isolate* isolate, std::vector<LargePageMetadata*>& pages);
-  LargePageMetadata* RemoveLarge(Isolate* isolate, size_t chunk_size);
+
+  // The result of querying the pool for a large page. The memory should be
+  // treated as uninitialized.
+  struct LargeResult {
+    void* uninitialized_metadata;
+    void* uninitialized_chunk;
+    size_t uninitialized_chunk_size;
+  };
+
+  std::optional<LargeResult> RemoveLarge(Isolate* isolate, size_t chunk_size);
 
   // Adds a zone reservation to the pool.
   void AddZoneReservation(Isolate* isolate, VirtualMemory zone_reservation);
