@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "80254de9_f56e9950",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-09-02T18:24:04Z",
+      "side": 1,
+      "message": "Cool! LGTM",
+      "revId": "d1d7ff1274a11a8a7e93f79b754faa1a2da23a06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "083a3f29_33b97614",
@@ -41,6 +58,47 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f01eebb9_0a544aaa",
+        "filename": "src/heap/memory-pool.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-09-02T18:24:04Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "083a3f29_33b97614",
+      "range": {
+        "startLine": 25,
+        "startChar": 11,
+        "endLine": 25,
+        "endChar": 21
+      },
+      "revId": "d1d7ff1274a11a8a7e93f79b754faa1a2da23a06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c288746d_d7bd6ac1",
+        "filename": "src/heap/memory-pool.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-09-02T18:24:04Z",
+      "side": 1,
+      "message": "This `Release()` name was a bit confusing for me at the call site. It might look a bit like we would free the chunk here. Should we rename this to `ToResult()` or so? Or maye something like `PooledPage::Result::From(pooled_page)`.",
+      "revId": "d1d7ff1274a11a8a7e93f79b754faa1a2da23a06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3ae878bc_ac04e0a4",
@@ -54,6 +112,30 @@
       "writtenOn": "2025-09-02T17:49:15Z",
       "side": 1,
       "message": "This uncovered the broken state while the metadata was in the pool.",
+      "range": {
+        "startLine": 82,
+        "startChar": 17,
+        "endLine": 82,
+        "endChar": 39
+      },
+      "revId": "d1d7ff1274a11a8a7e93f79b754faa1a2da23a06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea71d463_4c07aeda",
+        "filename": "src/init/isolate-group.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-09-02T18:24:04Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "3ae878bc_ac04e0a4",
       "range": {
         "startLine": 82,
         "startChar": 17,
