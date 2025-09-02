@@ -2364,7 +2364,7 @@ bool BytecodeGenerator::IsPrototypeAssignment(
     return false;
   }
 
-  if (tmp_var == nullptr) {
+  if (*var == nullptr) {
     // This is the first proto assignment in the sequence
     *var = tmp_var;
   } else if (*var != tmp_var) {
