@@ -39,6 +39,30 @@
       },
       "revId": "e2be4b5dd54fbabedd63e7ee5df27f860c80102b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e7b25aa_c6ed13b0",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2366,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-02T10:43:04Z",
+      "side": 1,
+      "message": "I don\u0027t think that it makes much sense to deopt. But it would make sense to insert an Unreachable, but Maglev doesn\u0027t seem to have such a node. Maybe I could emit an Abort here, wdyt?",
+      "parentUuid": "2a48fc4f_61fd267c",
+      "range": {
+        "startLine": 2366,
+        "startChar": 0,
+        "endLine": 2366,
+        "endChar": 37
+      },
+      "revId": "e2be4b5dd54fbabedd63e7ee5df27f860c80102b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
