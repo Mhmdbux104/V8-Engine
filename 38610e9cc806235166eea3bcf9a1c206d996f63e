@@ -73,6 +73,24 @@
       "message": "This should still be a `DCHECK_EQ`, even though it\u0027s behind `#if DEBUG`, so it gets classified correctly by Clusterfuzz etc.",
       "revId": "38610e9cc806235166eea3bcf9a1c206d996f63e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c424a98e_4b6f1c36",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-09-02T10:01:46Z",
+      "side": 1,
+      "message": "What\u0027s the classification difference? I\u0027ve proposed this, so this is on me and I didn\u0027t know there was a difference between CHECK and DCHECK in that regards.\nIs a CHECK seen as a less critical failure because it indicates \"this also crashes reliably in release builds\"?",
+      "parentUuid": "f3ebb8c8_0a2bec5d",
+      "revId": "38610e9cc806235166eea3bcf9a1c206d996f63e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
