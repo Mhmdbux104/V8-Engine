@@ -111,6 +111,30 @@
       },
       "revId": "0145260df840e59522b69bc0fe8c233a46177396",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "404f0d49_121c8913",
+        "filename": "src/objects/source-text-module.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 744,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2025-09-02T14:26:11Z",
+      "side": 1,
+      "message": "It seems that this is a known issue in the ECMA spec.  \nThe following issues have been filed and are still open:\n- https://github.com/tc39/ecma262/issues/3582\n- https://github.com/tc39/ecma262/issues/2823\n\nA PR was submitted a few months ago, but is still under review:\n- https://github.com/tc39/ecma262/pull/3583\n\nFor the POCs in the issues above, Chrome behaves as intended.  \nA much more involved POC, such as the one found by the fuzzer, was required to break it.\n\nAfter all this, I think no further action is necessary.",
+      "parentUuid": "c0f33715_5b234f05",
+      "range": {
+        "startLine": 744,
+        "startChar": 9,
+        "endLine": 744,
+        "endChar": 45
+      },
+      "revId": "0145260df840e59522b69bc0fe8c233a46177396",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
