@@ -38,6 +38,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "dc81779e_472729b0",
+        "filename": "src/compiler/backend/riscv/instruction-selector-riscv64.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-09-02T10:39:13Z",
+      "side": 1,
+      "message": "Got it. Thanks!",
+      "parentUuid": "72498cea_29b5149f",
+      "revId": "0dcf122e9fe0eaac76ca19066cbfdd363b16f306",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "de6baa2f_05745aa1",
         "filename": "src/compiler/backend/riscv/instruction-selector-riscv64.cc",
         "patchSetId": 9
@@ -137,6 +155,24 @@
       "side": 1,
       "message": "If `CpuFeatures::IsSupported(ZBA)` is false, it will bail out on line 257 (case 2) and wil not reach line 283 (case 3).",
       "parentUuid": "bd903aec_1afb81e7",
+      "revId": "0dcf122e9fe0eaac76ca19066cbfdd363b16f306",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2af3a3d8_27048527",
+        "filename": "src/compiler/backend/riscv/instruction-selector-riscv64.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-09-02T10:39:13Z",
+      "side": 1,
+      "message": "I see that now. Somehow I read the `||` in line 273 as `\u0026\u0026`.",
+      "parentUuid": "4a0f8c8b_cbd853e1",
       "revId": "0dcf122e9fe0eaac76ca19066cbfdd363b16f306",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
