@@ -2521,7 +2521,7 @@ Reduction JSNativeContextSpecialization::ReducePropertyAccess(
       feedback->AsElementAccess().transition_groups().empty()) {
     HeapObjectMatcher m_key(key);
     if (m_key.HasResolvedValue() && m_key.Ref(broker()).IsName()) {
-      NameRef name_key = m_key.Ref(broker()).AsName();
+      NameRef name_key = m_key.Ref(broker()).AsName().UnpackIfThin(broker());
       if (name_key.IsUniqueName() && !name_key.object()->IsArrayIndex()) {
         feedback = &feedback->AsElementAccess().Refine(
             broker(), m_key.Ref(broker()).AsName());
