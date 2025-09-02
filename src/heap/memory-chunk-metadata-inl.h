@@ -60,14 +60,14 @@ void MemoryChunkMetadata::UpdateHighWaterMark(Address mark) {
 }
 
 AllocationSpace MemoryChunkMetadata::owner_identity() const {
-  {
-    AllowSandboxAccess temporary_sandbox_access;
-    DCHECK_EQ(owner() == nullptr, Chunk()->InReadOnlySpace());
-  }
   if (!owner()) {
     return RO_SPACE;
   }
   return owner()->identity();
+}
+
+bool MemoryChunkMetadata::IsReadOnlyMetadata() const {
+  return owner_identity() == RO_SPACE;
 }
 
 }  // namespace internal

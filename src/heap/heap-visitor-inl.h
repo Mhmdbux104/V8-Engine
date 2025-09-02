@@ -410,7 +410,8 @@ HeapVisitor<ConcreteVisitor>::GetObjectFilterReadOnlyAndSmiFast(
   auto raw = slot.Relaxed_Load_Raw();
   // raw is either Tagged_t or Address depending on the slot type. Both can be
   // cast to Tagged_t for the fast check.
-  if (FastInReadOnlySpaceOrSmallSmi(static_cast<Tagged_t>(raw))) {
+  if (FastInReadOnlySpaceOrSmallSmi<V8HeapCompressionScheme>(
+          static_cast<Tagged_t>(raw))) {
     return std::nullopt;
   }
   return TSlot::RawToTagged(ObjectVisitorWithCageBases::cage_base(), raw);

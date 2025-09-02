@@ -80,7 +80,14 @@ class MemoryChunkMetadata {
     return !is_sealed_ro;
   }
 
-  bool IsMutablePageMetadata() const { return owner() != nullptr; }
+  bool IsMutablePageMetadata() const {
+    // TODO(mlippautz): This is not correct for non-detached RO spaces where an
+    // owner() is present but owner()->identity() == RO_SPACE and the metadata
+    // object is ReadOnlyPageMetadata.
+    return owner() != nullptr;
+  }
+
+  V8_INLINE bool IsReadOnlyMetadata() const;
 
   bool Contains(Address addr) const {
     return addr >= area_start() && addr < area_end();
