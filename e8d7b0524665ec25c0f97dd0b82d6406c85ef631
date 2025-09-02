@@ -34,6 +34,24 @@
       "parentUuid": "b9b91181_37c3aa1c",
       "revId": "e8d7b0524665ec25c0f97dd0b82d6406c85ef631",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b037dc31_c3000fa5",
+        "filename": "src/compiler/turboshaft/memory-optimization-reducer.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 557,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-09-02T17:46:29Z",
+      "side": 1,
+      "message": "This indeed seems to work, thanks! PTALA",
+      "parentUuid": "63898c43_e021318e",
+      "revId": "e8d7b0524665ec25c0f97dd0b82d6406c85ef631",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
