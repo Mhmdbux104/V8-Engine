@@ -579,12 +579,28 @@ class V8_NODISCARD JSHeapBrokerScopeForTesting {
 };
 
 template <class T>
-OptionalRef<typename ref_traits<T>::ref_type> TryMakeRef(JSHeapBroker* broker,
-                                                         ObjectData* data)
+inline OptionalRef<typename ref_traits<T>::ref_type> TryMakeRef(
+    JSHeapBroker* broker, ObjectData* data)
   requires(is_subtype_v<T, Object>)
 {
   if (data == nullptr) return {};
   return {typename ref_traits<T>::ref_type(data)};
+}
+
+// For String and Name refs, unpack thin strings immediately to avoid having to
+// do it at use sites. Some optimizations rely on unpacking, due to
+// IsUniqueName.
+template <>
+inline OptionalRef<StringRef> TryMakeRef<String>(JSHeapBroker* broker,
+                                                 ObjectData* data) {
+  if (data == nullptr) return {};
+  return {StringRef(data).UnpackIfThin(broker)};
+}
+template <>
+inline OptionalRef<NameRef> TryMakeRef<Name>(JSHeapBroker* broker,
+                                             ObjectData* data) {
+  if (data == nullptr) return {};
+  return {NameRef(data).UnpackIfThin(broker)};
 }
 
 // Usage:
