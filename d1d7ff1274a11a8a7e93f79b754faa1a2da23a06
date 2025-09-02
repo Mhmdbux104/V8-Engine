@@ -99,6 +99,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ebc0052_d2d8d1da",
+        "filename": "src/heap/memory-pool.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-09-02T19:20:26Z",
+      "side": 1,
+      "message": "Renamed to `ToResult()`.",
+      "parentUuid": "c288746d_d7bd6ac1",
+      "revId": "d1d7ff1274a11a8a7e93f79b754faa1a2da23a06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3ae878bc_ac04e0a4",
