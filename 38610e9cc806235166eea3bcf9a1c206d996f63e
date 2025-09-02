@@ -16,6 +16,63 @@
       "message": "PTAL.",
       "revId": "38610e9cc806235166eea3bcf9a1c206d996f63e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8356492_f5e2c432",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-09-02T08:44:41Z",
+      "side": 1,
+      "message": "LGTM with one comment, one FYI, and one suggestion.",
+      "revId": "38610e9cc806235166eea3bcf9a1c206d996f63e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2535a3fe_bfac32d5",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-09-02T08:44:41Z",
+      "side": 1,
+      "message": "The lambda seems overly complex for what you want to achieve.\nThis could be written as\n```\n#define CASE(name, ...) || op \u003d\u003d wasm::kExpr##name\nDCHECK_EQ(op \u003e\u003d 0xFE4F, false FOREACH_ATOMIC_GC_OPCODE(CASE));\n#undef CASE\n```\n\nThis also doesn\u0027t need the `#if DEBUG` block then.",
+      "range": {
+        "startLine": 250,
+        "startChar": 0,
+        "endLine": 259,
+        "endChar": 8
+      },
+      "revId": "38610e9cc806235166eea3bcf9a1c206d996f63e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3ebb8c8_0a2bec5d",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-09-02T08:44:41Z",
+      "side": 1,
+      "message": "This should still be a `DCHECK_EQ`, even though it\u0027s behind `#if DEBUG`, so it gets classified correctly by Clusterfuzz etc.",
+      "revId": "38610e9cc806235166eea3bcf9a1c206d996f63e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

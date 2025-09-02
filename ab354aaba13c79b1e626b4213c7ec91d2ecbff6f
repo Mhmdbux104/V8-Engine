@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ce9ec21_8e2a3a4f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-09-02T08:44:41Z",
+      "side": 1,
+      "message": "Just FYI, this has the downside that the `Fixed:` line is not carried over to a revert or reland. At least that was the case last time I used it. So I went back to just using `Bug:` and either closing the issue manually afterwards or just waiting for Clusterfuzz to close it as `Fixed (verified)`.",
+      "parentUuid": "b34c6753_f7cb0ecb",
+      "revId": "ab354aaba13c79b1e626b4213c7ec91d2ecbff6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0f1d162f_14a2dc63",
