@@ -16,6 +16,24 @@
       "message": "PTAL, thanks!",
       "revId": "d067e1f377884f823aea14ebec2314b8dcc5c67a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "927ac489_aa4b6082",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2025-09-02T13:00:14Z",
+      "side": 1,
+      "message": "LGTM, but please note that this new opcode was temporary and I am already preparing to remove it in this pending change:\nhttps://chromium-review.googlesource.com/c/v8/v8/+/6904557\nSo I won\u0027t trigger the autosubmit in case you prefer to wait for that other CL to land.",
+      "parentUuid": "998be2c6_cf39800c",
+      "revId": "d067e1f377884f823aea14ebec2314b8dcc5c67a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
