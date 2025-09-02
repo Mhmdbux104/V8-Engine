@@ -49,12 +49,6 @@ MemoryChunkMetadata::MemoryChunkMetadata(Heap* heap, BaseSpace* space,
       flags_, IsAnyWritableSharedSpace(owner()->identity()));
 }
 
-MemoryChunkMetadata::~MemoryChunkMetadata() {
-#ifdef V8_ENABLE_SANDBOX
-  MemoryChunk::ClearMetadataPointer(this);
-#endif
-}
-
 #ifdef THREAD_SANITIZER
 void MemoryChunkMetadata::SynchronizedHeapLoad() const {
   CHECK(reinterpret_cast<Heap*>(

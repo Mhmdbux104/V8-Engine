@@ -356,6 +356,9 @@ void MemoryAllocator::PerformFreeMemory(MutablePageMetadata* chunk_metadata) {
   DCHECK(chunk_metadata->is_pre_freed());
   DCHECK(!chunk_metadata->Chunk()->InReadOnlySpace());
 
+#ifdef V8_ENABLE_SANDBOX
+  MemoryChunk::ClearMetadataPointer(chunk_metadata);
+#endif  // V8_ENABLE_SANDBOX
   DeleteMemoryChunk(chunk_metadata);
 }
 
@@ -594,22 +597,25 @@ bool MemoryAllocator::ResizeLargePage(LargePageMetadata* page,
 
 std::optional<MemoryAllocator::MemoryChunkAllocationResult>
 MemoryAllocator::AllocateUninitializedPageFromDelayedOrPool(Space* space) {
-  MemoryChunkMetadata* chunk_metadata = nullptr;
+  std::optional<MemoryPool::Result> maybe_result;
   {
     base::MutexGuard guard(chunks_mutex_);
     if (!delayed_then_pooled_pages_.empty()) {
-      chunk_metadata = delayed_then_pooled_pages_.back();
+      MemoryChunkMetadata* metadata = delayed_then_pooled_pages_.back();
       delayed_then_pooled_pages_.pop_back();
+      maybe_result.emplace(MemoryPool::Result{
+          static_cast<void*>(metadata), static_cast<void*>(metadata->Chunk())});
     }
   }
-  if (chunk_metadata == nullptr && memory_pool()) {
-    chunk_metadata = memory_pool()->Remove(isolate_);
+  if (!maybe_result.has_value() && memory_pool()) {
+    maybe_result = memory_pool()->Remove(isolate_);
   }
-  if (chunk_metadata == nullptr) {
+  if (!maybe_result.has_value()) {
     return {};
   }
   const int size = MutablePageMetadata::kPageSize;
-  const Address start = chunk_metadata->ChunkAddress();
+  const Address start =
+      reinterpret_cast<Address>(maybe_result->uninitialized_chunk);
   // Pooled pages are always regular data pages.
   DCHECK_NE(CODE_SPACE, space->identity());
   DCHECK_NE(TRUSTED_SPACE, space->identity());
@@ -625,7 +631,11 @@ MemoryAllocator::AllocateUninitializedPageFromDelayedOrPool(Space* space) {
       MemoryChunkLayout::ObjectStartOffsetInMemoryChunk(space->identity());
   const Address area_end = start + size;
   return MemoryChunkAllocationResult{
-      chunk_metadata->Chunk(), chunk_metadata, size, area_start, area_end,
+      maybe_result->uninitialized_chunk,
+      maybe_result->uninitialized_metadata,
+      size,
+      area_start,
+      area_end,
       std::move(reservation),
   };
 }
@@ -640,13 +650,14 @@ MemoryAllocator::TryAllocateUninitializedLargePageFromPool(Space* space,
       MemoryChunkLayout::ObjectStartOffsetInMemoryChunk(space->identity());
   // Select a pooled large page which can store |object_size| bytes. In case the
   // page is larger than necessary, the next full GC will trim down its size.
-  MemoryChunkMetadata* chunk_metadata =
+  std::optional<MemoryPool::LargeResult> maybe_result =
       memory_pool()->RemoveLarge(isolate_, object_start_offset + object_size);
-  if (chunk_metadata == nullptr) {
+  if (!maybe_result.has_value()) {
     return {};
   }
-  const Address start = chunk_metadata->ChunkAddress();
-  const size_t size = chunk_metadata->size();
+  const Address start =
+      reinterpret_cast<Address>(maybe_result->uninitialized_chunk);
+  const size_t size = maybe_result->uninitialized_chunk_size;
   const Address area_start = start + object_start_offset;
   const Address area_end = start + size;
   VirtualMemory reservation(data_page_allocator(), start, size);
@@ -657,7 +668,11 @@ MemoryAllocator::TryAllocateUninitializedLargePageFromPool(Space* space,
   UpdateAllocatedSpaceLimits(start, start + size,
                              Executability::NOT_EXECUTABLE);
   return MemoryChunkAllocationResult{
-      chunk_metadata->Chunk(), chunk_metadata, size, area_start, area_end,
+      maybe_result->uninitialized_chunk,
+      maybe_result->uninitialized_metadata,
+      size,
+      area_start,
+      area_end,
       std::move(reservation),
   };
 }
