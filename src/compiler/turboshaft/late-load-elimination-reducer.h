@@ -439,11 +439,6 @@ class MemoryContentTable
     }
   }
 
-  void InvalidateAtMapOffset() {
-    TRACE(">>> InvalidateAtMapOffset");
-    InvalidateAtOffset(HeapObject::kMapOffset, OptionalOpIndex::Nullopt());
-  }
-
   OpIndex Find(const LoadOp& load) {
     OpIndex base = ResolveBase(load.base());
     OptionalOpIndex index = load.index();
@@ -574,9 +569,8 @@ class MemoryContentTable
     SetNoNotify(key, value);
   }
 
-  void InvalidateAtOffset(int32_t offset, OptionalOpIndex base) {
-    MapMaskAndOr base_maps{};
-    if (base.has_value()) base_maps = object_maps_.Get(base.value());
+  void InvalidateAtOffset(int32_t offset, OpIndex base) {
+    MapMaskAndOr base_maps = object_maps_.Get(base);
     auto offset_keys = offset_keys_.find(offset);
     if (offset_keys == offset_keys_.end()) return;
     for (auto it = offset_keys->second.begin();
@@ -746,7 +740,6 @@ class V8_EXPORT_PRIVATE LateLoadEliminationAnalyzer {
 
   void InvalidateAllNonAliasingInputs(const Operation& op);
   void InvalidateIfAlias(OpIndex op_idx);
-  void InvalidateAllMaps();
 
   PipelineData* data_;
   Graph& graph_;
@@ -889,6 +882,49 @@ class V8_EXPORT_PRIVATE LateLoadEliminationReducer : public Next {
                                replacement_rep))) {
                 // At least one of {actual_idx} and {reaplcement_idx} is not
                 // NaN.
+                abort();
+              }
+            } else if (actual_rep == RegisterRepresentation::Tagged()) {
+              DCHECK_EQ(compare_rep, RegisterRepresentation::Tagged());
+              auto is_string = [&](V<HeapObject> map) {
+                return __ Uint32LessThanOrEqual(
+                    __ TruncateWordPtrToWord32(
+                        __ BitcastHeapObjectToWordPtr(map)),
+                    __ Word32Constant(
+                        InstanceTypeChecker::kStringMapUpperBound));
+              };
+              // String maps could change but that's fine.
+              IF (is_string(actual_idx)) {
+                IF (is_string(replacement_idx)) {
+                  // Checking that the 1-byteness remained the same.
+                  V<Word32> actual_instance_type =
+                      __ LoadInstanceTypeField(actual_idx);
+                  V<Word32> replacement_instance_type =
+                      __ LoadInstanceTypeField(replacement_idx);
+                  V<Word32> actual_encoding = __ Word32BitwiseAnd(
+                      actual_instance_type, kStringEncodingMask);
+                  V<Word32> replacement_encoding = __ Word32BitwiseAnd(
+                      replacement_instance_type, kStringEncodingMask);
+                  IF_NOT (__ Word32Equal(actual_encoding,
+                                         replacement_encoding)) {
+                    // Note that this is a bit conservative: for NewConsString,
+                    // it would be a mistake to load-eliminate a map load such
+                    // that encoding changes, but for CheckString it wouldn't
+                    // be. Still, for now, let's be too conservative rather than
+                    // not enough.
+                    abort();
+                  }
+                  // NOT aborting: a Load of a string map was replaced by a
+                  // previously-loaded string map with a different shape, but we
+                  // never care about the actual shape of a string, we just care
+                  // that "it's a string" and sometimes also about encoding, so
+                  // all good.
+                } ELSE {
+                  // We replaced a string by a non-string; that's wrong.
+                  abort();
+                }
+              } ELSE {
+                // {actual_idx} is not a string, so we have "real" missmatch.
                 abort();
               }
             } else {
