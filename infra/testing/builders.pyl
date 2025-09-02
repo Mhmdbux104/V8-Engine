@@ -496,6 +496,7 @@
       # Variants for maglev.
       {'name': 'v8testing', 'variant': 'maglev_no_turbofan'},
       {'name': 'v8testing', 'variant': 'stress_maglev_no_turbofan'},
+      {'name': 'mjsunit', 'variant': 'stress_maglev_tracing'},
     ],
   },
   'v8_linux64_gc_stress_custom_snapshot_dbg': {
@@ -1659,6 +1660,7 @@
       # Variants for maglev.
       {'name': 'v8testing', 'variant': 'maglev_no_turbofan'},
       {'name': 'v8testing', 'variant': 'stress_maglev_no_turbofan'},
+      {'name': 'mjsunit', 'variant': 'stress_maglev_tracing'},
     ],
   },
   'V8 Linux64 - cppgc-non-default - debug': {
@@ -1714,6 +1716,7 @@
       # Variants for maglev.
       {'name': 'v8testing', 'variant': 'maglev_no_turbofan'},
       {'name': 'v8testing', 'variant': 'stress_maglev_no_turbofan'},
+      {'name': 'mjsunit', 'variant': 'stress_maglev_tracing'},
     ],
   },
   'V8 Linux64 - PKU': {
