@@ -64,25 +64,43 @@ auto RegExpCodeGenerator::GetArgumentValue(const uint8_t* pc) const {
 // parameter pack.
 template <typename Operands, typename Func>
 void DispatchByOperand(Func&& func) {
-  // Filter padding operands.
-  auto filtered_ops = []<std::size_t... Is>(std::index_sequence<Is...>) {
-    return std::tuple_cat([]<std::size_t I>() {
-      using Operand = typename Operands::Operand;
-      constexpr auto id = static_cast<Operand>(I);
-      if constexpr (Operands::Type(id) == ReBcOpType::kPadding1 ||
-                    Operands::Type(id) == ReBcOpType::kPadding2) {
-        return std::tuple<>();
-      } else {
-        return std::tuple(std::integral_constant<Operand, id>{});
-      }
-    }.template operator()<Is>()...);
-  }(std::make_index_sequence<Operands::kCount>{});
-
+  constexpr auto filtered_ops = Operands::GetOperandsTuple();
   std::apply([&](auto... ops) { func.template operator()<ops.value...>(); },
              filtered_ops);
 }
 
+template <typename Operands>
+auto RegExpCodeGenerator::GetArgumentValuesAsTuple(const uint8_t* pc) const {
+  constexpr auto filtered_ops = Operands::GetOperandsTuple();
+  return std::apply(
+      [&](auto... ops) {
+        return std::make_tuple(GetArgumentValue<Operands, ops.value>(pc)...);
+      },
+      filtered_ops);
+}
+
+#define FIRST_ARG(arg1, ...) arg1
+#define IS_VA_EMPTY(...) FIRST_ARG(__VA_OPT__(0, ) 1)
+
+#define VISIT(Name, ...)                                                       \
+  template <>                                                                  \
+  void RegExpCodeGenerator::Visit<RegExpBytecode::k##Name>() {                 \
+    VISIT_COMMENT(#Name);                                                      \
+    using Operands [[maybe_unused]] =                                          \
+        RegExpBytecodeOperands<RegExpBytecode::k##Name>;                       \
+    const uint8_t* pc [[maybe_unused]] = iter_.current_address();              \
+    __VA_OPT__(auto argument_tuple = GetArgumentValuesAsTuple<Operands>(pc);   \
+               static_assert(std::tuple_size_v<decltype(argument_tuple)> ==    \
+                                 Operands::kCount,                             \
+                             "Number of arguments to VISIT doesn't match the " \
+                             "bytecodes operands count");                      \
+               auto [__VA_ARGS__] = argument_tuple;)                           \
+    static_assert((IS_VA_EMPTY(__VA_ARGS__) == 1) == (Operands::kCount == 0),  \
+                  "Number of arguments to VISIT doesn't match the bytecodes "  \
+                  "operands count");
+
 #ifdef V8_CODE_COMMENTS
+
 #define VISIT_COMMENT(bc)                                                  \
   std::stringstream comment_stream;                                        \
   comment_stream << std::hex << iter_.current_offset() << std::dec << ": " \
@@ -108,13 +126,11 @@ BASIC_BYTECODE_LIST(GENERATE_VISIT_METHOD)
 
 #undef GENERATE_VISIT_METHOD
 
-template <>
-void RegExpCodeGenerator::Visit<RegExpBytecode::kBacktrack>() {
-  VISIT_COMMENT("Backtrack");
-  using Operands = RegExpBytecodeOperands<RegExpBytecode::kBacktrack>;
-  // Operand |return_code| is ignored intentionally. It is only used in the
-  // interpreter.
-  static_assert(Operands::kCount == 1);
+// clang-format can't cope with the VISIT format.
+// clang-format off
+
+VISIT(Backtrack, return_code)
+  USE(return_code);  // Intentionally ignored. Only used in the interpreter.
   __ Backtrack();
 }
 
@@ -139,216 +155,87 @@ Handle<ByteArray> CreateBitTableByteArray(Isolate* isolate,
 
 }  // namespace
 
-template <>
-void RegExpCodeGenerator::Visit<RegExpBytecode::kCheckBitInTable>() {
-  VISIT_COMMENT("CheckBitInTable");
-  using Operands = RegExpBytecodeOperands<RegExpBytecode::kCheckBitInTable>;
-  const uint8_t* pc = iter_.current_address();
-  auto on_bit_set = GetArgumentValue<Operands, Operands::on_bit_set>(pc);
-  const uint8_t* table_data = GetArgumentValue<Operands, Operands::table>(pc);
-  static_assert(Operands::kCount == 2);
+VISIT(CheckBitInTable, on_bit_set, table_data)
   Handle<ByteArray> table = CreateBitTableByteArray(isolate_, table_data);
   __ CheckBitInTable(table, on_bit_set);
 }
 
-template <>
-void RegExpCodeGenerator::Visit<
-    RegExpBytecode::kLoadCurrentCharacterUnchecked>() {
-  VISIT_COMMENT("LoadCurrentCharacterUnchecked");
-  using Operands =
-      RegExpBytecodeOperands<RegExpBytecode::kLoadCurrentCharacterUnchecked>;
-  const uint8_t* pc = iter_.current_address();
-  auto cp_offset = GetArgumentValue<Operands, Operands::cp_offset>(pc);
-  static_assert(Operands::kCount == 1);
+VISIT(LoadCurrentCharacterUnchecked, cp_offset)
   static constexpr int kChars = 1;
   __ LoadCurrentCharacterImpl(cp_offset, nullptr, false, kChars, kChars);
 }
 
-template <>
-void RegExpCodeGenerator::Visit<RegExpBytecode::kLoad2CurrentChars>() {
-  VISIT_COMMENT("Load2CurrentChars");
-  using Operands = RegExpBytecodeOperands<RegExpBytecode::kLoad2CurrentChars>;
-  const uint8_t* pc = iter_.current_address();
-  auto cp_offset = GetArgumentValue<Operands, Operands::cp_offset>(pc);
-  auto on_failure = GetArgumentValue<Operands, Operands::on_failure>(pc);
-  static_assert(Operands::kCount == 2);
+VISIT(Load2CurrentChars, cp_offset, on_failure)
   static constexpr int kChars = 2;
   __ LoadCurrentCharacterImpl(cp_offset, on_failure, true, kChars, kChars);
 }
 
-template <>
-void RegExpCodeGenerator::Visit<RegExpBytecode::kLoad2CurrentCharsUnchecked>() {
-  VISIT_COMMENT("Load2CurrentCharsUnchecked");
-  using Operands =
-      RegExpBytecodeOperands<RegExpBytecode::kLoad2CurrentCharsUnchecked>;
-  const uint8_t* pc = iter_.current_address();
-  auto cp_offset = GetArgumentValue<Operands, Operands::cp_offset>(pc);
-  static_assert(Operands::kCount == 1);
+VISIT(Load2CurrentCharsUnchecked, cp_offset)
   static constexpr int kChars = 2;
   __ LoadCurrentCharacterImpl(cp_offset, nullptr, false, kChars, kChars);
 }
 
-template <>
-void RegExpCodeGenerator::Visit<RegExpBytecode::kLoad4CurrentChars>() {
-  VISIT_COMMENT("Load4CurrentChars");
-  using Operands = RegExpBytecodeOperands<RegExpBytecode::kLoad4CurrentChars>;
-  const uint8_t* pc = iter_.current_address();
-  auto cp_offset = GetArgumentValue<Operands, Operands::cp_offset>(pc);
-  auto on_failure = GetArgumentValue<Operands, Operands::on_failure>(pc);
-  static_assert(Operands::kCount == 2);
+VISIT(Load4CurrentChars, cp_offset, on_failure)
   static constexpr int kChars = 4;
   __ LoadCurrentCharacterImpl(cp_offset, on_failure, true, kChars, kChars);
 }
 
-template <>
-void RegExpCodeGenerator::Visit<RegExpBytecode::kLoad4CurrentCharsUnchecked>() {
-  VISIT_COMMENT("Load4CurrentCharsUnchecked");
-  using Operands =
-      RegExpBytecodeOperands<RegExpBytecode::kLoad4CurrentCharsUnchecked>;
-  const uint8_t* pc = iter_.current_address();
-  auto cp_offset = GetArgumentValue<Operands, Operands::cp_offset>(pc);
-  static_assert(Operands::kCount == 1);
+VISIT(Load4CurrentCharsUnchecked, cp_offset)
   static constexpr int kChars = 4;
   __ LoadCurrentCharacterImpl(cp_offset, nullptr, false, kChars, kChars);
 }
 
-template <>
-void RegExpCodeGenerator::Visit<RegExpBytecode::kCheck4Chars>() {
-  VISIT_COMMENT("Check4Chars");
-  using Operands = RegExpBytecodeOperands<RegExpBytecode::kCheck4Chars>;
-  const uint8_t* pc = iter_.current_address();
-  auto characters = GetArgumentValue<Operands, Operands::characters>(pc);
-  auto on_equal = GetArgumentValue<Operands, Operands::on_equal>(pc);
-  static_assert(Operands::kCount == 2);
+VISIT(Check4Chars, characters, on_equal)
   __ CheckCharacter(characters, on_equal);
 }
 
-template <>
-void RegExpCodeGenerator::Visit<RegExpBytecode::kCheckNot4Chars>() {
-  VISIT_COMMENT("CheckNot4Chars");
-  using Operands = RegExpBytecodeOperands<RegExpBytecode::kCheckNot4Chars>;
-  const uint8_t* pc = iter_.current_address();
-  auto characters = GetArgumentValue<Operands, Operands::characters>(pc);
-  auto on_not_equal = GetArgumentValue<Operands, Operands::on_not_equal>(pc);
-  static_assert(Operands::kCount == 2);
+VISIT(CheckNot4Chars, characters, on_not_equal)
   __ CheckNotCharacter(characters, on_not_equal);
 }
 
-template <>
-void RegExpCodeGenerator::Visit<RegExpBytecode::kAndCheck4Chars>() {
-  VISIT_COMMENT("AndCheck4Chars");
-  using Operands = RegExpBytecodeOperands<RegExpBytecode::kAndCheck4Chars>;
-  const uint8_t* pc = iter_.current_address();
-  auto characters = GetArgumentValue<Operands, Operands::characters>(pc);
-  auto mask = GetArgumentValue<Operands, Operands::mask>(pc);
-  auto on_equal = GetArgumentValue<Operands, Operands::on_equal>(pc);
-  static_assert(Operands::kCount == 3);
+VISIT(AndCheck4Chars, characters, mask, on_equal)
   __ CheckCharacterAfterAnd(characters, mask, on_equal);
 }
 
-template <>
-void RegExpCodeGenerator::Visit<RegExpBytecode::kAndCheckNot4Chars>() {
-  VISIT_COMMENT("AndCheckNot4Chars");
-  using Operands = RegExpBytecodeOperands<RegExpBytecode::kAndCheckNot4Chars>;
-  const uint8_t* pc = iter_.current_address();
-  auto characters = GetArgumentValue<Operands, Operands::characters>(pc);
-  auto mask = GetArgumentValue<Operands, Operands::mask>(pc);
-  auto on_not_equal = GetArgumentValue<Operands, Operands::on_not_equal>(pc);
-  static_assert(Operands::kCount == 3);
-  __ CheckNotCharacterAfterAnd(characters, mask, on_not_equal);
-}
-
-template <>
-void RegExpCodeGenerator::Visit<RegExpBytecode::kAdvanceCpAndGoto>() {
-  VISIT_COMMENT("AdvanceCpAndGoto");
-  using Operands = RegExpBytecodeOperands<RegExpBytecode::kAdvanceCpAndGoto>;
-  const uint8_t* pc = iter_.current_address();
-  auto by = GetArgumentValue<Operands, Operands::by>(pc);
-  auto on_goto = GetArgumentValue<Operands, Operands::on_goto>(pc);
-  static_assert(Operands::kCount == 2);
+VISIT(AdvanceCpAndGoto, by, on_goto)
   __ AdvanceCurrentPosition(by);
   __ GoTo(on_goto);
 }
 
-template <>
-void RegExpCodeGenerator::Visit<RegExpBytecode::kCheckNotBackRef>() {
-  VISIT_COMMENT("CheckNotBackRef");
-  using Operands = RegExpBytecodeOperands<RegExpBytecode::kCheckNotBackRef>;
-  const uint8_t* pc = iter_.current_address();
-  auto start_reg = GetArgumentValue<Operands, Operands::start_reg>(pc);
-  auto on_not_equal = GetArgumentValue<Operands, Operands::on_not_equal>(pc);
-  static_assert(Operands::kCount == 2);
+VISIT(CheckNotBackRef, start_reg, on_not_equal)
   __ CheckNotBackReference(start_reg, false, on_not_equal);
 }
 
-template <>
-void RegExpCodeGenerator::Visit<RegExpBytecode::kCheckNotBackRefNoCase>() {
-  VISIT_COMMENT("CheckNotBackRefNoCase");
-  using Operands =
-      RegExpBytecodeOperands<RegExpBytecode::kCheckNotBackRefNoCase>;
-  const uint8_t* pc = iter_.current_address();
-  auto start_reg = GetArgumentValue<Operands, Operands::start_reg>(pc);
-  auto on_not_equal = GetArgumentValue<Operands, Operands::on_not_equal>(pc);
-  static_assert(Operands::kCount == 2);
+VISIT(CheckNotBackRefNoCase, start_reg, on_not_equal)
   __ CheckNotBackReferenceIgnoreCase(start_reg, false, false, on_not_equal);
 }
 
-template <>
-void RegExpCodeGenerator::Visit<
-    RegExpBytecode::kCheckNotBackRefNoCaseUnicode>() {
-  VISIT_COMMENT("CheckNotBackRefNoCaseUnicode");
-  using Operands =
-      RegExpBytecodeOperands<RegExpBytecode::kCheckNotBackRefNoCaseUnicode>;
-  const uint8_t* pc = iter_.current_address();
-  auto start_reg = GetArgumentValue<Operands, Operands::start_reg>(pc);
-  auto on_not_equal = GetArgumentValue<Operands, Operands::on_not_equal>(pc);
-  static_assert(Operands::kCount == 2);
+VISIT(CheckNotBackRefNoCaseUnicode, start_reg, on_not_equal)
   __ CheckNotBackReferenceIgnoreCase(start_reg, false, true, on_not_equal);
 }
 
-template <>
-void RegExpCodeGenerator::Visit<RegExpBytecode::kCheckNotBackRefBackward>() {
-  VISIT_COMMENT("CheckNotBackRefBackward");
-  using Operands =
-      RegExpBytecodeOperands<RegExpBytecode::kCheckNotBackRefBackward>;
-  const uint8_t* pc = iter_.current_address();
-  auto start_reg = GetArgumentValue<Operands, Operands::start_reg>(pc);
-  auto on_not_equal = GetArgumentValue<Operands, Operands::on_not_equal>(pc);
-  static_assert(Operands::kCount == 2);
+VISIT(CheckNotBackRefBackward, start_reg, on_not_equal)
   __ CheckNotBackReference(start_reg, true, on_not_equal);
 }
 
-template <>
-void RegExpCodeGenerator::Visit<
-    RegExpBytecode::kCheckNotBackRefNoCaseBackward>() {
-  VISIT_COMMENT("CheckNotBackRefNoCaseBackward");
-  using Operands =
-      RegExpBytecodeOperands<RegExpBytecode::kCheckNotBackRefNoCaseBackward>;
-  const uint8_t* pc = iter_.current_address();
-  auto start_reg = GetArgumentValue<Operands, Operands::start_reg>(pc);
-  auto on_not_equal = GetArgumentValue<Operands, Operands::on_not_equal>(pc);
-  static_assert(Operands::kCount == 2);
+VISIT(CheckNotBackRefNoCaseBackward, start_reg, on_not_equal)
   __ CheckNotBackReferenceIgnoreCase(start_reg, true, false, on_not_equal);
 }
 
-template <>
-void RegExpCodeGenerator::Visit<
-    RegExpBytecode::kCheckNotBackRefNoCaseUnicodeBackward>() {
-  VISIT_COMMENT("CheckNotBackRefNoCaseUnicodeBackward");
-  using Operands = RegExpBytecodeOperands<
-      RegExpBytecode::kCheckNotBackRefNoCaseUnicodeBackward>;
-  const uint8_t* pc = iter_.current_address();
-  auto start_reg = GetArgumentValue<Operands, Operands::start_reg>(pc);
-  auto on_not_equal = GetArgumentValue<Operands, Operands::on_not_equal>(pc);
-  static_assert(Operands::kCount == 2);
+VISIT(CheckNotBackRefNoCaseUnicodeBackward, start_reg, on_not_equal)
   __ CheckNotBackReferenceIgnoreCase(start_reg, true, true, on_not_equal);
 }
 
-template <>
-void RegExpCodeGenerator::Visit<RegExpBytecode::kCheckNotRegsEqual>() {
+VISIT(CheckNotRegsEqual, reg1, reg2, on_not_equal)
   // Unused bytecode.
   UNREACHABLE();
+  // Make the compiler happy.
+  USE(reg1);
+  USE(reg2);
+  USE(on_not_equal);
 }
+
+// clang-format on
 
 template <RegExpBytecode bc>
 void RegExpCodeGenerator::Visit() {
