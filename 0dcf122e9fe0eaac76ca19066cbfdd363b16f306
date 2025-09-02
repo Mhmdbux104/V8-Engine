@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "72498cea_29b5149f",
+        "filename": "src/compiler/backend/riscv/instruction-selector-riscv64.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 4043735
+      },
+      "writtenOn": "2025-09-02T09:44:02Z",
+      "side": 1,
+      "message": "Sorry, maybe I don\u0027t get your meaning. \n\nIf the index isn\u0027t an immediate, the base will no be ignored. It will still be used as a operand to calculate the address passed by EmitInstrToFold.",
+      "parentUuid": "4aec0c72_69b13e3e",
+      "revId": "0dcf122e9fe0eaac76ca19066cbfdd363b16f306",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "de6baa2f_05745aa1",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-09-02T05:18:03Z",
       "side": 1,
       "message": "Would it be feasible to show which local variables represent which part of the instruction sequence we\u0027re matching against?\n\nSomething like:\n\n```\n//   slli t7, t7, 3    \u003c- bin_right \u003d ShiftLeft(bin_right.input(0), shift_offset)\n//                               t7 \u003d ShiftLeft(t7, 3)\n//   add  t1, t1, t7   \u003c- base \u003d Add(bin_left, bin_right)\n//                          t1 \u003d Add(t1, t7)\n//   ld   t3, 8(t1)    \u003c- output \u003d Load(base, index)\n//                            t3 \u003d Load(t1, 8)\n```\n\nwhich maps to:\n\n```\n//   sh3add t1, t7, t1 \u003c- base \u003d ShiftLeftAdd(bin_right.input(0), shift_offset, bin_left)\n//                          t1 \u003d ShiftLeftAdd(t7, 3, t1)\n//   ld     t3, 8(t1)  \u003c- output \u003d Load(base, index)\n//                            t3 \u003d Load(t1, 8)\n```\n\nIt might be too much, but the biggest challenge with looking at this code is understanding which parts of the patterns we\u0027re looking at are bound to which locals.",
+      "revId": "0dcf122e9fe0eaac76ca19066cbfdd363b16f306",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1996f135_32cffb60",
+        "filename": "src/compiler/backend/riscv/instruction-selector-riscv64.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 4043735
+      },
+      "writtenOn": "2025-09-02T09:44:02Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "de6baa2f_05745aa1",
       "revId": "0dcf122e9fe0eaac76ca19066cbfdd363b16f306",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9393cea8_1f3fe46e",
+        "filename": "src/compiler/backend/riscv/instruction-selector-riscv64.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 4043735
+      },
+      "writtenOn": "2025-09-02T09:44:02Z",
+      "side": 1,
+      "message": "I added a TODO label，and changed TryUseShxaddToFoldLoad to TryFoldLoad. We can make fewer changes in the future if we need refactor the code.",
+      "parentUuid": "c6e651a9_f49df38f",
+      "revId": "0dcf122e9fe0eaac76ca19066cbfdd363b16f306",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bd903aec_1afb81e7",
@@ -65,6 +119,24 @@
       "writtenOn": "2025-09-02T05:18:03Z",
       "side": 1,
       "message": "Are you missing a `CpuFeatures::IsSupported(ZBA)` check to cover this case here? It\u0027s a bit hard to tell, but I think you are.",
+      "revId": "0dcf122e9fe0eaac76ca19066cbfdd363b16f306",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a0f8c8b_cbd853e1",
+        "filename": "src/compiler/backend/riscv/instruction-selector-riscv64.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 4043735
+      },
+      "writtenOn": "2025-09-02T09:44:02Z",
+      "side": 1,
+      "message": "If `CpuFeatures::IsSupported(ZBA)` is false, it will bail out on line 257 (case 2) and wil not reach line 283 (case 3).",
+      "parentUuid": "bd903aec_1afb81e7",
       "revId": "0dcf122e9fe0eaac76ca19066cbfdd363b16f306",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
