@@ -33,6 +33,29 @@
       "message": "execution/ stamp",
       "revId": "aa3e328847e63c5db936e8b5064fc359bdba8a16",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0bf3888_aa2a76c5",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4000,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-09-02T13:15:25Z",
+      "side": 1,
+      "message": "nit: this could be written a bit nicer IMO as\n```\nCHECK(v8_flags.experimental_wasm_wasmfx);\nUNIMPLEMENTED();\n```",
+      "range": {
+        "startLine": 3996,
+        "startChar": 0,
+        "endLine": 4000,
+        "endChar": 7
+      },
+      "revId": "aa3e328847e63c5db936e8b5064fc359bdba8a16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
