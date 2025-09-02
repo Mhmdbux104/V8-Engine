@@ -16,6 +16,23 @@
       "message": "lgtm as far as I\u0027m concerned, I\u0027ll let Darius have the final word.",
       "revId": "a935ccbe0b307df10a7449d03075774267631b28",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e40427b8_e66b7bb2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-02T11:45:14Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "a935ccbe0b307df10a7449d03075774267631b28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
