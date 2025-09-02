@@ -88,6 +88,7 @@ class CollectionBarrier;
 class ConcurrentMarking;
 class CppHeap;
 class EphemeronRememberedSet;
+class JSWeakRefsRememberedSet;
 class GCTracer;
 class IncrementalMarking;
 class IsolateSafepoint;
@@ -412,6 +413,10 @@ class Heap final {
 
   EphemeronRememberedSet* ephemeron_remembered_set() {
     return ephemeron_remembered_set_.get();
+  }
+
+  JSWeakRefsRememberedSet* js_weak_refs_remembered_set() {
+    return js_weak_refs_remembered_set_.get();
   }
 
   HeapProfiler* heap_profiler() const { return heap_profiler_.get(); }
@@ -2365,6 +2370,7 @@ class Heap final {
   std::unique_ptr<AllocationTrackerForDebugging>
       allocation_tracker_for_debugging_;
   std::unique_ptr<EphemeronRememberedSet> ephemeron_remembered_set_;
+  std::unique_ptr<JSWeakRefsRememberedSet> js_weak_refs_remembered_set_;
   std::unique_ptr<HeapProfiler> heap_profiler_;
 
   std::shared_ptr<v8::TaskRunner> task_runner_;

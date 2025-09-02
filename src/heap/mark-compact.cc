@@ -40,6 +40,7 @@
 #include "src/heap/heap.h"
 #include "src/heap/incremental-marking.h"
 #include "src/heap/index-generator.h"
+#include "src/heap/js-weak-refs-remembered-set.h"
 #include "src/heap/large-spaces.h"
 #include "src/heap/live-object-range-inl.h"
 #include "src/heap/mark-compact-inl.h"
@@ -3997,6 +3998,7 @@ void MarkCompactCollector::ClearJSWeakRefs() {
     }
   }
   heap_->PostFinalizationRegistryCleanupTaskIfNeeded();
+  heap_->js_weak_refs_remembered_set()->Clear();
 }
 
 // static

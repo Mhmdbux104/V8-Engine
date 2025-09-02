@@ -25,6 +25,7 @@
 #include "src/heap/heap-layout.h"
 #include "src/heap/heap-visitor-inl.h"
 #include "src/heap/heap.h"
+#include "src/heap/js-weak-refs-remembered-set.h"
 #include "src/heap/large-page-metadata-inl.h"
 #include "src/heap/mark-compact-inl.h"
 #include "src/heap/mark-compact.h"
@@ -42,6 +43,7 @@
 #include "src/heap/zapping.h"
 #include "src/objects/data-handler-inl.h"
 #include "src/objects/embedder-data-array-inl.h"
+#include "src/objects/heap-object.h"
 #include "src/objects/js-array-buffer-inl.h"
 #include "src/objects/objects-body-descriptors-inl.h"
 #include "src/objects/objects.h"
@@ -1305,6 +1307,7 @@ void ScavengerCollector::ProcessWeakReferences(
     EphemeronRememberedSet::TableList* ephemeron_table_list) {
   ClearYoungEphemerons(ephemeron_table_list);
   ClearOldEphemerons();
+  ClearJSWeakRefs();
 }
 
 // Clear ephemeron entries from EphemeronHashTables in new-space whenever the
@@ -1360,6 +1363,107 @@ void ScavengerCollector::ClearOldEphemerons() {
       ++it;
     }
   }
+}
+
+void ScavengerCollector::ClearJSWeakRefs() {
+  JSWeakRefsRememberedSet::JSWeakRefSet surviving_refs;
+  heap_->js_weak_refs_remembered_set()->IterateJSWeakRefs(
+      [this, &surviving_refs](Tagged<JSWeakRef>& weak_ref) {
+        Tagged<HeapObject> target = Cast<HeapObject>(weak_ref->target());
+        if (IsUnscavengedHeapObject(heap_, target)) {
+          // The target is dead, so we can clear the slot.
+          weak_ref->set_target(
+              ReadOnlyRoots(heap_->isolate()).undefined_value());
+        } else {
+          // The target is alive, so we need to update the slot to point to the
+          // forwarded object.
+          Tagged<Union<JSReceiver, Symbol, Undefined>> forwarded =
+              Cast<Union<JSReceiver, Symbol, Undefined>>(
+                  ForwardingAddress(target));
+          weak_ref->set_target(forwarded, SKIP_WRITE_BARRIER);
+          if (HeapLayout::InYoungGeneration(forwarded)) {
+            surviving_refs.insert(weak_ref);
+          }
+        }
+      });
+  heap_->js_weak_refs_remembered_set()->SetJSWeakRefs(surviving_refs);
+
+  JSWeakRefsRememberedSet::WeakCellSet surviving_cells;
+  heap_->js_weak_refs_remembered_set()->IterateWeakCells(
+      [this, &surviving_cells](Tagged<WeakCell>& weak_cell) {
+        auto gc_notify_updated_slot = [](Tagged<HeapObject> object,
+                                         ObjectSlot slot,
+                                         Tagged<Object> target) {
+          DCHECK(!HeapLayout::InYoungGeneration(object));
+          DCHECK(!object->map_word(kRelaxedLoad).IsForwardingAddress());
+          DCHECK(IsJSFinalizationRegistry(object));
+          if (!IsHeapObject(target)) {
+            DCHECK(IsUndefined(target));
+          } else {
+            DCHECK(!HeapLayout::InYoungGeneration(target));
+            DCHECK(Cast<HeapObject>(target)
+                       ->map_word(kRelaxedLoad)
+                       .IsForwardingAddress());
+            DCHECK(IsJSFinalizationRegistry(target));
+          }
+        };
+        Tagged<HeapObject> target = Cast<HeapObject>(weak_cell->target());
+        if (IsUnscavengedHeapObject(heap_, target)) {
+          DCHECK(Object::CanBeHeldWeakly(target));
+          // The value of the WeakCell is dead.
+          Tagged<JSFinalizationRegistry> finalization_registry =
+              Cast<JSFinalizationRegistry>(weak_cell->finalization_registry());
+          if (!finalization_registry->scheduled_for_cleanup()) {
+            heap_->EnqueueDirtyJSFinalizationRegistry(finalization_registry,
+                                                      gc_notify_updated_slot);
+          }
+          // We're modifying the pointers in WeakCell and JSFinalizationRegistry
+          // during GC; thus we need to record the slots it writes. The normal
+          // write barrier is not enough, since it's disabled before GC.
+          weak_cell->Nullify(heap_->isolate(), gc_notify_updated_slot);
+          DCHECK(finalization_registry->NeedsCleanup());
+          DCHECK(finalization_registry->scheduled_for_cleanup());
+        } else {
+          // The target is alive, so we need to update the slot to point to the
+          // forwarded object.
+          Tagged<Union<JSReceiver, Symbol, Undefined>> forwarded =
+              Cast<Union<JSReceiver, Symbol, Undefined>>(
+                  ForwardingAddress(target));
+          weak_cell->set_target(forwarded, SKIP_WRITE_BARRIER);
+          if (HeapLayout::InYoungGeneration(forwarded)) {
+            surviving_cells.insert(weak_cell);
+          }
+        }
+
+        Tagged<HeapObject> unregister_token = weak_cell->unregister_token();
+        if (IsUnscavengedHeapObject(heap_, unregister_token)) {
+          DCHECK(Object::CanBeHeldWeakly(unregister_token));
+          // The unregister token is dead. Remove any corresponding entries in
+          // the key map. Multiple WeakCell with the same token will have all
+          // their unregister_token field set to undefined when processing the
+          // first WeakCell. Like above, we're modifying pointers during GC, so
+          // record the slots.
+          Tagged<JSFinalizationRegistry> finalization_registry =
+              Cast<JSFinalizationRegistry>(weak_cell->finalization_registry());
+          finalization_registry->RemoveUnregisterToken(
+              unregister_token, heap_->isolate(),
+              JSFinalizationRegistry::kKeepMatchedCellsInRegistry,
+              gc_notify_updated_slot);
+        } else {
+          // The target is alive, so we need to update the slot to point to the
+          // forwarded object.
+          Tagged<Union<JSReceiver, Symbol, Undefined>> forwarded =
+              Cast<Union<JSReceiver, Symbol, Undefined>>(
+                  ForwardingAddress(unregister_token));
+          weak_cell->set_unregister_token(forwarded, SKIP_WRITE_BARRIER);
+          if (HeapLayout::InYoungGeneration(forwarded)) {
+            surviving_cells.insert(weak_cell);
+          }
+        }
+      });
+  heap_->js_weak_refs_remembered_set()->SetWeakCells(surviving_cells);
+
+  heap_->PostFinalizationRegistryCleanupTaskIfNeeded();
 }
 
 void Scavenger::Finalize() {

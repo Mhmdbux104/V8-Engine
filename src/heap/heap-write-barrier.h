@@ -22,10 +22,12 @@ class EphemeronHashTable;
 class FixedArray;
 class Heap;
 class JSArrayBuffer;
+class JSWeakRef;
 class Map;
 class MarkCompactCollector;
 class MarkingBarrier;
 class RelocInfo;
+class WeakCell;
 
 // Write barrier interface. It's preferred to use the macros defined in
 // `object-macros.h`.
@@ -58,6 +60,10 @@ class V8_EXPORT_PRIVATE WriteBarrier final {
                                            ObjectSlot slot,
                                            Tagged<Object> value,
                                            WriteBarrierMode mode);
+  static inline void ForJSWeakRef(Tagged<JSWeakRef> host, ObjectSlot slot,
+                                  Tagged<Object> value, WriteBarrierMode mode);
+  static inline void ForWeakCell(WeakCell* host, TaggedMemberBase* slot,
+                                 Tagged<Object> value, WriteBarrierMode mode);
   static inline void ForRelocInfo(Tagged<InstructionStream> host,
                                   RelocInfo* rinfo, Tagged<HeapObject> value,
                                   WriteBarrierMode mode = UPDATE_WRITE_BARRIER);
@@ -178,6 +184,10 @@ class V8_EXPORT_PRIVATE WriteBarrier final {
       Tagged<HeapObject> object, Address slot, Tagged<HeapObject> value);
   static void CombinedGenerationalAndSharedEphemeronBarrierSlow(
       Tagged<EphemeronHashTable> table, Address slot, Tagged<HeapObject> value);
+  static void CombinedGenerationalAndSharedJSWeakRefBarrierSlow(
+      Tagged<JSWeakRef> host, Address slot, Tagged<HeapObject> value);
+  static void CombinedGenerationalAndSharedWeakCellBarrierSlow(
+      Tagged<WeakCell> host, Address slot, Tagged<HeapObject> value);
   static void GenerationalBarrierForCodeSlow(Tagged<InstructionStream> host,
                                              RelocInfo* rinfo,
                                              Tagged<HeapObject> value);

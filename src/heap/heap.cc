@@ -66,6 +66,7 @@
 #include "src/heap/heap-visitor.h"
 #include "src/heap/heap-write-barrier-inl.h"
 #include "src/heap/incremental-marking.h"
+#include "src/heap/js-weak-refs-remembered-set.h"
 #include "src/heap/large-spaces.h"
 #include "src/heap/local-heap-inl.h"
 #include "src/heap/mark-compact-inl.h"
@@ -5902,6 +5903,7 @@ void Heap::SetUp(LocalHeap* main_thread_local_heap) {
   scavenger_collector_.reset(new ScavengerCollector(this));
   minor_mark_sweep_collector_.reset(new MinorMarkSweepCollector(this));
   ephemeron_remembered_set_.reset(new EphemeronRememberedSet());
+  js_weak_refs_remembered_set_.reset(new JSWeakRefsRememberedSet());
 
   incremental_marking_.reset(
       new IncrementalMarking(this, mark_compact_collector_->weak_objects()));
@@ -6473,6 +6475,7 @@ void Heap::TearDown() {
   memory_measurement_.reset();
   allocation_tracker_for_debugging_.reset();
   ephemeron_remembered_set_.reset();
+  js_weak_refs_remembered_set_.reset();
 
   if (memory_reducer_ != nullptr) {
     memory_reducer_->TearDown();

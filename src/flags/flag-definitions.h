@@ -3290,6 +3290,12 @@ DEFINE_SIZE_T(minor_ms_min_lab_size_kb, 0,
               "override for the minimum lab size in KB to be used for new "
               "space allocations with minor ms. ")
 
+DEFINE_EXPERIMENTAL_FEATURE(
+    minor_gc_handle_js_weak_refs_weakly,
+    "Minor GCs handle JSWeakRefs weakly. This means that the GC won't "
+    "retain the JSWeakRef's target.")
+DEFINE_NEG_IMPLICATION(minor_ms, minor_gc_handle_js_weak_refs_weakly)
+
 //
 // Dev shell flags
 //

@@ -14,9 +14,11 @@
 #include "src/heap/heap-layout-inl.h"
 #include "src/heap/marking-barrier.h"
 #include "src/heap/memory-chunk.h"
+#include "src/objects/casting.h"
 #include "src/objects/compressed-slots-inl.h"
 #include "src/objects/cpp-heap-object-wrapper.h"
 #include "src/objects/descriptor-array.h"
+#include "src/objects/js-weak-refs.h"
 #include "src/objects/maybe-object-inl.h"
 
 namespace v8::internal {
@@ -164,6 +166,85 @@ void WriteBarrier::ForEphemeronHashTable(Tagged<EphemeronHashTable> host,
   // Marking barrier: mark value & record slots when marking is on.
   if (is_marking) {
     MarkingSlow(host, HeapObjectSlot(slot), heap_object_value);
+  }
+}
+
+// static
+void WriteBarrier::ForJSWeakRef(Tagged<JSWeakRef> host, ObjectSlot slot,
+                                Tagged<Object> value, WriteBarrierMode mode) {
+  if (mode == SKIP_WRITE_BARRIER) {
+    SLOW_DCHECK(!WriteBarrier::IsRequired(host, value));
+    return;
+  }
+
+  DCHECK_EQ(mode, UPDATE_WRITE_BARRIER);
+  if (!value.IsHeapObject()) return;
+
+  if (!v8_flags.minor_gc_handle_js_weak_refs_weakly) {
+    // Use regular write barrier, same as `ForValue` above.
+    CombinedWriteBarrierInternal(Tagged(host), HeapObjectSlot(slot),
+                                 UncheckedCast<HeapObject>(value), mode);
+    return;
+  }
+
+  MemoryChunk* host_chunk = MemoryChunk::FromHeapObject(host);
+
+  Tagged<HeapObject> heap_object_value = Cast<HeapObject>(value);
+  MemoryChunk* value_chunk = MemoryChunk::FromHeapObject(heap_object_value);
+
+  const bool pointers_from_here_are_interesting =
+      !host_chunk->IsYoungOrSharedChunk();
+  const bool is_marking = host_chunk->IsMarking();
+
+  if (pointers_from_here_are_interesting &&
+      value_chunk->IsYoungOrSharedChunk()) {
+    CombinedGenerationalAndSharedJSWeakRefBarrierSlow(host, slot.address(),
+                                                      heap_object_value);
+  }
+
+  // Marking barrier: mark value & record slots when marking is on.
+  if (is_marking) {
+    MarkingSlow(host, HeapObjectSlot(slot), heap_object_value);
+  }
+}
+
+// static
+void WriteBarrier::ForWeakCell(WeakCell* host, TaggedMemberBase* slot,
+                               Tagged<Object> value, WriteBarrierMode mode) {
+  if (mode == SKIP_WRITE_BARRIER) {
+    SLOW_DCHECK(!WriteBarrier::IsRequired(host, value));
+    return;
+  }
+
+  DCHECK_EQ(mode, UPDATE_WRITE_BARRIER);
+  if (!value.IsHeapObject()) return;
+
+  if (!v8_flags.minor_gc_handle_js_weak_refs_weakly) {
+    // Use regular write barrier, same as `ForValue` above.
+    CombinedWriteBarrierInternal(Tagged(host), HeapObjectSlot(ObjectSlot(slot)),
+                                 UncheckedCast<HeapObject>(value), mode);
+    return;
+  }
+
+  MemoryChunk* host_chunk = MemoryChunk::FromHeapObject(Tagged(host));
+
+  Tagged<HeapObject> heap_object_value = Cast<HeapObject>(value);
+  MemoryChunk* value_chunk = MemoryChunk::FromHeapObject(heap_object_value);
+
+  const bool pointers_from_here_are_interesting =
+      !host_chunk->IsYoungOrSharedChunk();
+  const bool is_marking = host_chunk->IsMarking();
+
+  if (pointers_from_here_are_interesting &&
+      value_chunk->IsYoungOrSharedChunk()) {
+    CombinedGenerationalAndSharedWeakCellBarrierSlow(
+        Tagged(host), HeapObjectSlot(ObjectSlot(slot)).address(),
+        heap_object_value);
+  }
+
+  // Marking barrier: mark value & record slots when marking is on.
+  if (is_marking) {
+    MarkingSlow(host, HeapObjectSlot(ObjectSlot(slot)), heap_object_value);
   }
 }
 

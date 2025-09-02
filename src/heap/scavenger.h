@@ -374,6 +374,7 @@ class ScavengerCollector {
   void ClearYoungEphemerons(
       EphemeronRememberedSet::TableList* ephemeron_table_list);
   void ClearOldEphemerons();
+  void ClearJSWeakRefs();
   void HandleSurvivingNewLargeObjects();
 
   void SweepArrayBufferExtensions();

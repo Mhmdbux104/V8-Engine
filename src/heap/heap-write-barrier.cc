@@ -7,6 +7,7 @@
 #include "src/heap/heap-layout-inl.h"
 #include "src/heap/heap-write-barrier-inl.h"
 #include "src/heap/heap.h"
+#include "src/heap/js-weak-refs-remembered-set.h"
 #include "src/heap/marking-barrier-inl.h"
 #include "src/heap/memory-chunk-layout.h"
 #include "src/heap/memory-chunk.h"
@@ -345,6 +346,38 @@ void WriteBarrier::CombinedGenerationalAndSharedEphemeronBarrierSlow(
     DCHECK(MemoryChunk::FromHeapObject(value)->InWritableSharedSpace());
     DCHECK(!HeapLayout::InWritableSharedSpace(table));
     SharedHeapBarrierSlow(table, slot);
+  }
+}
+
+// static
+void WriteBarrier::CombinedGenerationalAndSharedJSWeakRefBarrierSlow(
+    Tagged<JSWeakRef> host, Address slot, Tagged<HeapObject> value) {
+  SLOW_DCHECK_IMPLIES(kUninterestingPagesCanBeSkipped,
+                      MemoryChunk::FromHeapObject(host)->GetFlags() &
+                          MemoryChunk::kPointersFromHereAreInterestingMask);
+  if (HeapLayout::InYoungGeneration(value)) {
+    MutablePageMetadata* host_chunk = MutablePageMetadata::FromHeapObject(host);
+    host_chunk->heap()->js_weak_refs_remembered_set()->RecordJSWeakRef(host);
+  } else {
+    DCHECK(MemoryChunk::FromHeapObject(value)->InWritableSharedSpace());
+    DCHECK(!HeapLayout::InWritableSharedSpace(host));
+    SharedHeapBarrierSlow(host, slot);
+  }
+}
+
+// static
+void WriteBarrier::CombinedGenerationalAndSharedWeakCellBarrierSlow(
+    Tagged<WeakCell> host, Address slot, Tagged<HeapObject> value) {
+  SLOW_DCHECK_IMPLIES(kUninterestingPagesCanBeSkipped,
+                      MemoryChunk::FromHeapObject(host)->GetFlags() &
+                          MemoryChunk::kPointersFromHereAreInterestingMask);
+  if (HeapLayout::InYoungGeneration(value)) {
+    MutablePageMetadata* host_chunk = MutablePageMetadata::FromHeapObject(host);
+    host_chunk->heap()->js_weak_refs_remembered_set()->RecordWeakCell(host);
+  } else {
+    DCHECK(MemoryChunk::FromHeapObject(value)->InWritableSharedSpace());
+    DCHECK(!HeapLayout::InWritableSharedSpace(host));
+    SharedHeapBarrierSlow(host, slot);
   }
 }
 
