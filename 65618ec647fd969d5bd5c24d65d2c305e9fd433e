@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "08803414_7dc3457f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-09-02T11:26:09Z",
+      "side": 1,
+      "message": "After some more time with this, I\u0027d like to land it as is.\n\nUnpacking during ref creation unfortunately doesn\u0027t fit the current design well. \n* Unpacking at the TryMakeRef level is too expensive.\n* Unpacking at the GetOrCreateData (ObjectData) level is messy, since the design is based on using object identity for caching.\n* .. and the unpack-at-dependency-validation part is hacky too.\n\nSo again, the current cl feels like a pragmatic spot to unpack.",
+      "parentUuid": "11bac244_340e7ba2",
+      "revId": "65618ec647fd969d5bd5c24d65d2c305e9fd433e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "87e3eecd_be490d44",
@@ -75,6 +93,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "59b185d3_8479b821",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3371,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-09-02T11:26:09Z",
+      "side": 1,
+      "message": "I\u0027ll do this one in a followup too.",
+      "parentUuid": "87e3eecd_be490d44",
+      "range": {
+        "startLine": 3371,
+        "startChar": 16,
+        "endLine": 3371,
+        "endChar": 69
+      },
+      "revId": "65618ec647fd969d5bd5c24d65d2c305e9fd433e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e138a1e5_607b82b1",
@@ -88,6 +130,30 @@
       "writtenOn": "2025-09-02T06:11:26Z",
       "side": 1,
       "message": "I guess here as well:\n\n```suggestion\n      NameRef name_key \u003d m_key.Ref(broker()).AsName().UnpackIfThin(broker());\n```",
+      "range": {
+        "startLine": 2524,
+        "startChar": 45,
+        "endLine": 2524,
+        "endChar": 54
+      },
+      "revId": "65618ec647fd969d5bd5c24d65d2c305e9fd433e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ce55321_07b5d8db",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2524,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-09-02T11:26:09Z",
+      "side": 1,
+      "message": "I think this one is already covered by the earlier JSGraph::ConstantNoHole change. Note there\u0027s also HeapConstantNoHole, which does NOT have this redirection 😊 It\u0027s a bit of a mess.. I can add it there, but in a followup.",
+      "parentUuid": "e138a1e5_607b82b1",
       "range": {
         "startLine": 2524,
         "startChar": 45,
