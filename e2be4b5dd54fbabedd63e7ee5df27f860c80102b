@@ -63,6 +63,30 @@
       },
       "revId": "e2be4b5dd54fbabedd63e7ee5df27f860c80102b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a1447b3_5df4e87b",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2366,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-09-02T10:52:55Z",
+      "side": 1,
+      "message": "Yeah, either Deopt or Abort I guess. We should stop emitting the rest of the branch.\n\nI guess Abort(kUnreachable) will be the unreachable node you\u0027re looking for.",
+      "parentUuid": "7e7b25aa_c6ed13b0",
+      "range": {
+        "startLine": 2366,
+        "startChar": 0,
+        "endLine": 2366,
+        "endChar": 37
+      },
+      "revId": "e2be4b5dd54fbabedd63e7ee5df27f860c80102b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
