@@ -34,6 +34,24 @@
       "parentUuid": "caec533f_3abf4b74",
       "revId": "888a9c80b2374649b099fc6735ec04f6050f0db1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34d70d6d_13e1579b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-09-02T10:59:44Z",
+      "side": 1,
+      "message": "Good question, I don\u0027t know if I did mean it or not -- I just used whatever isolate was available to me in fields or local variables, and `Isolate::Current()` otherwise, so any issues with shared heap are either that there are multiple isolates available (and I used the wrong one), or `Isolate::Current()` is incorrect to use (and I\u0027m preserving the incorrectness).",
+      "parentUuid": "67c220ac_222834c4",
+      "revId": "888a9c80b2374649b099fc6735ec04f6050f0db1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
