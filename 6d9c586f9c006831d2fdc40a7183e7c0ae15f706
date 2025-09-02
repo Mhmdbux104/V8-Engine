@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "8c01bc0b_6fc629d0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2025-09-02T14:29:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6c6a0113_41e2d90e",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 14
+      },
+      "revId": "6d9c586f9c006831d2fdc40a7183e7c0ae15f706",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "e6542daa_cd51d76a",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
@@ -71,6 +95,30 @@
       "writtenOn": "2025-09-02T14:19:00Z",
       "side": 1,
       "message": "nit: We should at least `CHECK(isolate-\u003ehas_exception())`",
+      "range": {
+        "startLine": 1108,
+        "startChar": 4,
+        "endLine": 1108,
+        "endChar": 9
+      },
+      "revId": "6d9c586f9c006831d2fdc40a7183e7c0ae15f706",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9226b50_5a2f87f0",
+        "filename": "src/objects/source-text-module.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1108,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2025-09-02T14:29:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f069599b_64a43fa5",
       "range": {
         "startLine": 1108,
         "startChar": 4,
