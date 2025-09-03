@@ -142,6 +142,7 @@ struct MemoryAnalyzer {
     const Operation& value = input_graph.Get(store.value());
 
     WriteBarrierKind write_barrier_kind = store.write_barrier;
+    if (write_barrier_kind == WriteBarrierKind::kNoWriteBarrier) return false;
     if (write_barrier_kind != WriteBarrierKind::kAssertNoWriteBarrier) {
       // If we have {kAssertNoWriteBarrier}, we cannot skip elimination
       // checks.
@@ -216,10 +217,14 @@ class MemoryOptimizationReducer : public Next {
       }
     }
     if (analyzer_->skipped_write_barriers.count(ig_index)) {
+      const WriteBarrierKind write_barrier_kind =
+          v8_flags.verify_write_barriers
+              ? WriteBarrierKind::kSkippedWriteBarrier
+              : WriteBarrierKind::kNoWriteBarrier;
+
       __ Store(__ MapToNewGraph(store.base()), __ MapToNewGraph(store.index()),
                __ MapToNewGraph(store.value()), store.kind, store.stored_rep,
-               WriteBarrierKind::kNoWriteBarrier, store.offset,
-               store.element_size_log2,
+               write_barrier_kind, store.offset, store.element_size_log2,
                store.maybe_initializing_or_transitioning,
                store.indirect_pointer_tag());
       return V<None>::Invalid();
