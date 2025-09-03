@@ -34,6 +34,24 @@
       "parentUuid": "998be2c6_cf39800c",
       "revId": "d067e1f377884f823aea14ebec2314b8dcc5c67a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb6b0adf_0ea07390",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378037
+      },
+      "writtenOn": "2025-09-03T06:44:43Z",
+      "side": 1,
+      "message": "Thanks for your information!\n\nThis CL needs to be ported to 14.1 branch to fix build issue of loong64 and mips64 ports, so it should be landed separately.",
+      "parentUuid": "927ac489_aa4b6082",
+      "revId": "d067e1f377884f823aea14ebec2314b8dcc5c67a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
