@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ef7dfbe_95acc531",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-09-03T14:48:44Z",
+      "side": 1,
+      "message": "PTAL. Forgot that one in the recent shard-bumping.",
+      "revId": "c5f4ecaed7b46a4c2872329397674e55941c0fbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
