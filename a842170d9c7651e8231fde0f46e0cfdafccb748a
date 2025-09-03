@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4904658e_9540df78",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-09-03T17:53:31Z",
+      "side": 1,
+      "message": "Thanks, LGTM",
+      "revId": "a842170d9c7651e8231fde0f46e0cfdafccb748a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "57c41cc9_fc2cf0eb",
@@ -110,6 +127,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3789d94_ee57c3a2",
+        "filename": "src/heap/memory-chunk-metadata.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-09-03T17:53:31Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "fc75e5bd_a08ebed7",
+      "range": {
+        "startLine": 337,
+        "startChar": 8,
+        "endLine": 337,
+        "endChar": 27
+      },
+      "revId": "a842170d9c7651e8231fde0f46e0cfdafccb748a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "94319b1a_4cbfb89d",
@@ -123,6 +164,30 @@
       "writtenOn": "2025-09-03T17:02:45Z",
       "side": 1,
       "message": "this is actually compression scheme independent, right? At least for CONTIGUOUS_COMPRESSED_READ_ONLY_SPACE_BOOL",
+      "range": {
+        "startLine": 477,
+        "startChar": 45,
+        "endLine": 477,
+        "endChar": 68
+      },
+      "revId": "a842170d9c7651e8231fde0f46e0cfdafccb748a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "393db38d_18eb07aa",
+        "filename": "src/objects/objects-inl.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 477,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-09-03T17:53:31Z",
+      "side": 1,
+      "message": "In the function below we seem to DCHECK this as well. But I suppose now after your previous CL we should be able to do this for all 3 cages, right?",
+      "parentUuid": "94319b1a_4cbfb89d",
       "range": {
         "startLine": 477,
         "startChar": 45,
