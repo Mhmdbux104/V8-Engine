@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "647f8ac8_071ba573",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-09-03T11:10:44Z",
+      "side": 1,
+      "message": "Hey, in PS12 I\u0027ve updated the CL to only use the root relative code path as it should work both if isolate() is null or non-null. It should also basically create the same generated code. PTALA to see whether that\u0027s okay for you.",
+      "revId": "75949007029dd213ec2578dd9dd59d1b395bdf7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
