@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3dd432d7_206a73ea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-03T11:20:43Z",
+      "side": 1,
+      "message": "Just a few comments as I was passing by; cheers!",
+      "revId": "6301505cc16caf915101032209df58ecb353872e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b3ef33b_a3fa709b",
+        "filename": "src/compiler/backend/riscv/instruction-selector-riscv64.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-03T11:20:43Z",
+      "side": 1,
+      "message": "nit: we usually use the `_idx` suffix instead of `_node` (same thing below)",
+      "range": {
+        "startLine": 214,
+        "startChar": 12,
+        "endLine": 214,
+        "endChar": 25
+      },
+      "revId": "6301505cc16caf915101032209df58ecb353872e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9edcc6b_fd231347",
+        "filename": "src/compiler/backend/riscv/instruction-selector-riscv64.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-03T11:20:43Z",
+      "side": 1,
+      "message": "nit: `left()`",
+      "range": {
+        "startLine": 214,
+        "startChar": 35,
+        "endLine": 214,
+        "endChar": 43
+      },
+      "revId": "6301505cc16caf915101032209df58ecb353872e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e1de3b8_d8952cdf",
+        "filename": "src/compiler/backend/riscv/instruction-selector-riscv64.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-03T11:20:43Z",
+      "side": 1,
+      "message": "nit: `right()`",
+      "range": {
+        "startLine": 215,
+        "startChar": 36,
+        "endLine": 215,
+        "endChar": 44
+      },
+      "revId": "6301505cc16caf915101032209df58ecb353872e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ae456d9_bf99f4bf",
+        "filename": "src/compiler/backend/riscv/instruction-selector-riscv64.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-03T11:20:43Z",
+      "side": 1,
+      "message": "I don\u0027t think that this is possible because the rhs of ShiftOp has type Word32. I have a small doubt because of implicit truncations though, but we shouldn\u0027t allow implicit Word64-\u003eWord32 truncations.",
+      "range": {
+        "startLine": 226,
+        "startChar": 10,
+        "endLine": 226,
+        "endChar": 50
+      },
+      "revId": "6301505cc16caf915101032209df58ecb353872e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12e2a60d_b7cc3a01",
+        "filename": "src/compiler/backend/riscv/instruction-selector-riscv64.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-03T11:20:43Z",
+      "side": 1,
+      "message": "Wouldn\u0027t it also make sense to have an additional `CanCover(node, base)` ? Currently, I don\u0027t see anything preventing `base` from having additional uses, and I guess that this optimization won\u0027t be as beneficial if we still need to compute base.",
+      "range": {
+        "startLine": 230,
+        "startChar": 11,
+        "endLine": 230,
+        "endChar": 51
+      },
+      "revId": "6301505cc16caf915101032209df58ecb353872e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
