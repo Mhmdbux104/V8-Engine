@@ -33,6 +33,24 @@
       "message": "```suggestion\n  // callee-saved registers in Wasm, so no need to store anything else.\n```",
       "revId": "df2d04b28813df6745bd6c13e9004d4cd88e831b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "852ae9fb_ad9d20f9",
+        "filename": "src/builtins/riscv/builtins-riscv.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3009,
+      "author": {
+        "id": 4161775
+      },
+      "writtenOn": "2025-09-03T17:32:12Z",
+      "side": 1,
+      "message": "done.",
+      "parentUuid": "423f858a_4ea65ce3",
+      "revId": "df2d04b28813df6745bd6c13e9004d4cd88e831b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
