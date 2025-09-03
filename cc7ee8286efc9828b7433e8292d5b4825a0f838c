@@ -231,6 +231,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb633607_bf0914ce",
+        "filename": "src/compiler/backend/riscv/instruction-selector-riscv64.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 4161775
+      },
+      "writtenOn": "2025-09-03T11:08:41Z",
+      "side": 1,
+      "message": "I see. As I wrote: still new to the sea of nodes.\nThanks.",
+      "parentUuid": "8eafad0d_97e30679",
+      "revId": "cc7ee8286efc9828b7433e8292d5b4825a0f838c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7e7415d6_87996d63",
