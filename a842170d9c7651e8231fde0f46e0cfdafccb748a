@@ -196,6 +196,30 @@
       },
       "revId": "a842170d9c7651e8231fde0f46e0cfdafccb748a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eda78fe2_a655604c",
+        "filename": "src/objects/objects-inl.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 477,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-09-03T20:01:39Z",
+      "side": 1,
+      "message": "The idea here is the following:\n- The function below (L493++) takes a `Tagged\u003cMaybeObject\u003e` and DCHECKs that `obj` is in the main cage. \n- This function here takes only `Tagged_t` which could in theory come also from an `ExternalCodeCompressionScheme`. With the template parameter the caller guarantees that this is indeed a cage which is nicely 4G aligned and thus `\u003c` works.\n\n`Tagged_t` coming from `ExternalCodeCompressionScheme` would not work with the `\u003c` check as the base is not 4G aligned.",
+      "parentUuid": "393db38d_18eb07aa",
+      "range": {
+        "startLine": 477,
+        "startChar": 45,
+        "endLine": 477,
+        "endChar": 68
+      },
+      "revId": "a842170d9c7651e8231fde0f46e0cfdafccb748a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
