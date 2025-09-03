@@ -139,6 +139,13 @@ TNode<BytecodeArray> InterpreterAssembler::BytecodeArrayTaggedPointer() {
   return bytecode_array_.value();
 }
 
+void InterpreterAssembler::UpdateEmbeddedFeedback(TNode<Smi> feedback,
+                                                  int feedback_operand_index) {
+  TNode<IntPtrT> target_offset = BytecodeOperandOffset(feedback_operand_index);
+  CodeStubAssembler::UpdateEmbeddedFeedback(
+      feedback, BytecodeArrayTaggedPointer(), target_offset);
+}
+
 TNode<ExternalReference> InterpreterAssembler::DispatchTablePointer() {
   if (Bytecodes::MakesCallAlongCriticalPath(bytecode_) && made_call_ &&
       (dispatch_table_.value() ==
@@ -674,6 +681,10 @@ TNode<Uint32T> InterpreterAssembler::BytecodeOperandIntrinsicId(
       Bytecodes::GetOperandSize(bytecode_, operand_index, operand_scale());
   DCHECK_EQ(operand_size, OperandSize::kByte);
   return BytecodeUnsignedOperand(operand_index, operand_size);
+}
+
+TNode<IntPtrT> InterpreterAssembler::BytecodeOperandOffset(int operand_index) {
+  return IntPtrAdd(BytecodeOffset(), OperandOffset(operand_index));
 }
 
 TNode<Object> InterpreterAssembler::LoadConstantPoolEntry(TNode<WordT> index) {
