@@ -4,7 +4,6 @@
 
 #include "src/codegen/code-stub-assembler.h"
 
-#include <stdio.h>
 
 #include <functional>
 #include <optional>
