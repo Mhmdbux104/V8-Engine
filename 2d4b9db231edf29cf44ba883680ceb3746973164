@@ -111,6 +111,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "42bf5689_d28e4725",
+        "filename": "src/compiler/backend/riscv/instruction-selector-riscv64.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 4043735
+      },
+      "writtenOn": "2025-09-03T16:02:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9c845487_33cdd8d0",
+      "range": {
+        "startLine": 361,
+        "startChar": 38,
+        "endLine": 361,
+        "endChar": 46
+      },
+      "revId": "2d4b9db231edf29cf44ba883680ceb3746973164",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "291362cc_c3d58a68",
+        "filename": "src/compiler/backend/riscv/instruction-selector-riscv64.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 4043735
+      },
+      "writtenOn": "2025-09-03T16:02:16Z",
+      "side": 1,
+      "message": "I added \u0027const ShiftOp\u0026 shift_op \u003d index_op.Cast\u003cShiftOp\u003e();\u0027, then I can use \u0027shift_op.left()\u0027. Is that right?",
+      "parentUuid": "2457044a_ee710ba0",
+      "range": {
+        "startLine": 361,
+        "startChar": 4,
+        "endLine": 361,
+        "endChar": 11
+      },
+      "revId": "2d4b9db231edf29cf44ba883680ceb3746973164",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fd2b34f3_dca91493",
@@ -147,6 +195,54 @@
       "writtenOn": "2025-09-03T13:06:47Z",
       "side": 1,
       "message": "nit: `V\u003cWord32\u003e`",
+      "range": {
+        "startLine": 362,
+        "startChar": 4,
+        "endLine": 362,
+        "endChar": 11
+      },
+      "revId": "2d4b9db231edf29cf44ba883680ceb3746973164",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8d872bd_3989057e",
+        "filename": "src/compiler/backend/riscv/instruction-selector-riscv64.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 4043735
+      },
+      "writtenOn": "2025-09-03T16:02:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fd2b34f3_dca91493",
+      "range": {
+        "startLine": 362,
+        "startChar": 39,
+        "endLine": 362,
+        "endChar": 47
+      },
+      "revId": "2d4b9db231edf29cf44ba883680ceb3746973164",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3429703e_4a17d3b2",
+        "filename": "src/compiler/backend/riscv/instruction-selector-riscv64.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 4043735
+      },
+      "writtenOn": "2025-09-03T16:02:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7ff7c5ef_b8b834d7",
       "range": {
         "startLine": 362,
         "startChar": 4,
