@@ -310,15 +310,15 @@ TF_BUILTIN(Equal_WithFeedback, CodeStubAssembler) {
   Unreachable();
 }
 
-TF_BUILTIN(StrictEqual_WithFeedback, CodeStubAssembler) {
+TF_BUILTIN(StrictEqual_WithEmbeddedFeedback, CodeStubAssembler) {
   auto lhs = Parameter<Object>(Descriptor::kLeft);
   auto rhs = Parameter<Object>(Descriptor::kRight);
-  auto feedback_vector = Parameter<FeedbackVector>(Descriptor::kFeedbackVector);
-  auto slot = UncheckedParameter<UintPtrT>(Descriptor::kSlot);
+  auto bytecode_array = Parameter<BytecodeArray>(Descriptor::kBytecodeArray);
+  auto offset = UncheckedParameter<IntPtrT>(Descriptor::kFeedbackOffset);
 
   TVARIABLE(Smi, var_type_feedback);
   TNode<Boolean> result = StrictEqual(lhs, rhs, &var_type_feedback);
-  UpdateFeedback(var_type_feedback.value(), feedback_vector, slot);
+  UpdateEmbeddedFeedback(var_type_feedback.value(), bytecode_array, offset);
 
   Return(result);
 }
@@ -355,12 +355,12 @@ TF_BUILTIN(Equal_Baseline, CodeStubAssembler) {
 TF_BUILTIN(StrictEqual_Baseline, CodeStubAssembler) {
   auto lhs = Parameter<Object>(Descriptor::kLeft);
   auto rhs = Parameter<Object>(Descriptor::kRight);
-  auto slot = UncheckedParameter<UintPtrT>(Descriptor::kSlot);
+  auto hint_offset = UncheckedParameter<IntPtrT>(Descriptor::kFeedbackOffset);
 
   TVARIABLE(Smi, var_type_feedback);
   TNode<Boolean> result = StrictEqual(lhs, rhs, &var_type_feedback);
-  auto feedback_vector = LoadFeedbackVectorFromBaseline();
-  UpdateFeedback(var_type_feedback.value(), feedback_vector, slot);
+  UpdateEmbeddedFeedback(var_type_feedback.value(),
+                         LoadBytecodeArrayFromBaseline(), hint_offset);
 
   Return(result);
 }
