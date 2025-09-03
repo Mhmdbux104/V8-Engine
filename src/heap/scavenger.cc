@@ -1321,11 +1321,18 @@ void ScavengerCollector::ClearYoungEphemerons(
       HeapObjectSlot key_slot(
           table->RawFieldOfElementAt(EphemeronHashTable::EntryToIndex(i)));
       Tagged<HeapObject> key = key_slot.ToHeapObject();
-      if (IsUnscavengedHeapObject(heap_, key)) {
+      // If the key is not in the from page, it's not being scavenged.
+      if (!Heap::InFromPage(key)) continue;
+      DCHECK(!IsAnyHole(key));
+      MapWord map_word = key->map_word(kRelaxedLoad);
+      if (!map_word.IsForwardingAddress()) {
+        // If the key is not forwarded, then it's dead.
+        DCHECK(IsUnscavengedHeapObject(heap_, key));
         table->RemoveEntry(i);
       } else {
-        Tagged<HeapObject> forwarded = ForwardingAddress(key);
-        key_slot.StoreHeapObject(forwarded);
+        // Otherwise, we need to update the key slot to the forwarded address.
+        DCHECK(!IsUnscavengedHeapObject(heap_, key));
+        key_slot.StoreHeapObject(map_word.ToForwardingAddress(key));
       }
     }
   });
@@ -1344,17 +1351,32 @@ void ScavengerCollector::ClearOldEphemerons() {
       HeapObjectSlot key_slot(table->RawFieldOfElementAt(
           EphemeronHashTable::EntryToIndex(InternalIndex(*iti))));
       Tagged<HeapObject> key = key_slot.ToHeapObject();
-      if (IsUnscavengedHeapObject(heap_, key)) {
+      // If the key is not in the from page, it's not being scavenged. It still
+      // might be a young generation object though, in the to page.
+      if (!Heap::InFromPage(key)) {
+        DCHECK(IsAnyHole(key) || !key->map_word(kRelaxedLoad).IsForwardingAddress());
+        if (!HeapLayout::InYoungGeneration(key)) {
+          // If the key is not young, we don't need to keep it in the remembered
+          // set.
+          iti = indices.erase(iti);
+          continue;
+        }
+      }
+      DCHECK(!IsAnyHole(key));
+      DCHECK(HeapLayout::InYoungGeneration(key));
+      MapWord map_word = key->map_word(kRelaxedLoad);
+      if (!map_word.IsForwardingAddress()) {
+        // If the key is not forwarded, then it's dead.
+        DCHECK(IsUnscavengedHeapObject(heap_, key));
         table->RemoveEntry(InternalIndex(*iti));
         iti = indices.erase(iti);
       } else {
-        Tagged<HeapObject> forwarded = ForwardingAddress(key);
+        // Otherwise, we need to update the key slot to the forwarded address.
+        DCHECK(!IsUnscavengedHeapObject(heap_, key));
+        Tagged<HeapObject> forwarded = map_word.ToForwardingAddress(key);
+        DCHECK(HeapLayout::InYoungGeneration(forwarded));
         key_slot.StoreHeapObject(forwarded);
-        if (!HeapLayout::InYoungGeneration(forwarded)) {
-          iti = indices.erase(iti);
-        } else {
-          ++iti;
-        }
+        ++iti;
       }
     }
 
