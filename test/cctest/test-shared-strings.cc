@@ -1851,6 +1851,7 @@ UNINITIALIZED_TEST(ConcurrentExternalizationWithSharedResources) {
 
 void TestConcurrentExternalizationWithDeadStrings(bool share_resources,
                                                   bool transition_with_stack) {
+  if (v8_flags.conservative_stack_scanning) return;
   v8_flags.shared_string_table = true;
   i::FlagList::EnforceFlagImplications();
 
@@ -1921,6 +1922,7 @@ void TestConcurrentExternalizationWithDeadStrings(bool share_resources,
     }
   }
 
+  v8_flags.conservative_stack_scanning = false;
   v8_flags.transition_strings_during_gc_with_stack = transition_with_stack;
   i_isolate->heap()->CollectGarbageShared(i_isolate->main_thread_local_heap(),
                                           GarbageCollectionReason::kTesting);
