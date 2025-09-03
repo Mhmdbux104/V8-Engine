@@ -16,6 +16,40 @@
       "message": "PTAL",
       "revId": "842d9d6d0af62a51b805e175fffc3ee1d6b365c6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4644e6d2_59dda675",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2025-09-03T07:54:52Z",
+      "side": 1,
+      "message": "LGTM, thanks!",
+      "revId": "842d9d6d0af62a51b805e175fffc3ee1d6b365c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00f4d8e7_a63ac262",
+        "filename": "test/unittests/heap/conservative-stack-visitor-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2025-09-03T07:54:52Z",
+      "side": 1,
+      "message": "This makes sense. If it is indeed the reason, we should add this to the other tests in this file as well.",
+      "revId": "842d9d6d0af62a51b805e175fffc3ee1d6b365c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
