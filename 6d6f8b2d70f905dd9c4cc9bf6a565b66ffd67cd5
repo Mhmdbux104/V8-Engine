@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "939c8c47_e9a50716",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-09-03T17:57:37Z",
+      "side": 1,
+      "message": "PTAL -- in a followup I\u0027ll try to make these tests register dynamically based on the golden files present.",
+      "revId": "6d6f8b2d70f905dd9c4cc9bf6a565b66ffd67cd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
