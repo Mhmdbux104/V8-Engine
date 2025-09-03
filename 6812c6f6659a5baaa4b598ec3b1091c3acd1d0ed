@@ -16,6 +16,46 @@
       "message": "PTAL, thanks",
       "revId": "6812c6f6659a5baaa4b598ec3b1091c3acd1d0ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ea1f15e_bf0c7cfd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-03T12:44:18Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "6812c6f6659a5baaa4b598ec3b1091c3acd1d0ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ac4b979_d928ac63",
+        "filename": "src/codegen/turboshaft-builtins-assembler-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-03T12:44:18Z",
+      "side": 1,
+      "message": "Do you need this?",
+      "range": {
+        "startLine": 375,
+        "startChar": 0,
+        "endLine": 376,
+        "endChar": 74
+      },
+      "revId": "6812c6f6659a5baaa4b598ec3b1091c3acd1d0ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
