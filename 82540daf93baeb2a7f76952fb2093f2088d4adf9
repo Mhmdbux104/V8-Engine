@@ -16,6 +16,23 @@
       "message": "PTAL!",
       "revId": "82540daf93baeb2a7f76952fb2093f2088d4adf9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f44b5532_b230b405",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-03T13:58:50Z",
+      "side": 1,
+      "message": "Surprisingly easy, nice :)\n\nStill, don\u0027t you need to make sure that UpdateNodeInputs isn\u0027t called on ReturnedValue nodes?",
+      "revId": "82540daf93baeb2a7f76952fb2093f2088d4adf9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
