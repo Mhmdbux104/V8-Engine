@@ -16,6 +16,24 @@
       "message": "Is this debug output?",
       "revId": "b75e68689d2a07a07a67bd0fcca4f986d31efe7a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2dcbe8e_5be700d8",
+        "filename": "tools/dev/gm.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 710,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-09-03T11:28:38Z",
+      "side": 1,
+      "message": "oops yes, thanks.",
+      "parentUuid": "effa4833_4d19eb09",
+      "revId": "b75e68689d2a07a07a67bd0fcca4f986d31efe7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
