@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "911bf63e_262d1614",
+        "filename": "include/v8-profiler.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1054,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-09-03T13:52:37Z",
+      "side": 1,
+      "message": "How about adding the proper `GetName()` overload to the `ObjectNameResolver`? \n\nWould that simplify the deprecation?",
+      "revId": "033a5e9869897a0c9f88feb69ac9eaa903634a1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d26436da_6bc5e8c5",
         "filename": "test/cctest/test-heap-profiler.cc",
         "patchSetId": 4
