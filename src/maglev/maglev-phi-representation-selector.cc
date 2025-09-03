@@ -125,7 +125,8 @@ MaglevPhiRepresentationSelector::ProcessPhi(Phi* node) {
         input_reprs.RemoveAll();
         break;
       }
-    } else if (input->properties().is_conversion()) {
+    } else if (input->properties().is_conversion() ||
+               input->Is<ReturnedValue>()) {
       DCHECK_EQ(input->input_count(), 1);
       // The graph builder tags all Phi inputs, so this conversion should
       // produce a tagged value.
@@ -506,7 +507,8 @@ void MaglevPhiRepresentationSelector::ConvertTaggedPhiTo(
       phi->change_input(input_index,
                         graph_->GetFloat64Constant(
                             constant->object().AsHeapNumber().value()));
-    } else if (input->properties().is_conversion()) {
+    } else if (input->properties().is_conversion() ||
+               input->Is<ReturnedValue>()) {
       // Unwrapping the conversion.
       DCHECK_EQ(input->value_representation(), ValueRepresentation::kTagged);
       // Needs to insert a new conversion.
