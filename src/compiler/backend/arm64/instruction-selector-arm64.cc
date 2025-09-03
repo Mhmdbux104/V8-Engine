@@ -1249,6 +1249,9 @@ void InstructionSelector::VisitStore(OpIndex node) {
 
   Arm64OperandGenerator g(this);
 
+  DCHECK_IMPLIES(write_barrier_kind == kSkippedWriteBarrier,
+                 v8_flags.verify_write_barriers);
+
   // TODO(arm64): I guess this could be done in a better way.
   if (write_barrier_kind != kNoWriteBarrier &&
       !v8_flags.disable_write_barriers) {
@@ -1270,17 +1273,22 @@ void InstructionSelector::VisitStore(OpIndex node) {
       addressing_mode = kMode_MRR;
     }
     inputs[input_count++] = g.UseUniqueRegister(store_view.value());
-    RecordWriteMode record_write_mode =
-        WriteBarrierKindToRecordWriteMode(write_barrier_kind);
+    RecordWriteMode record_write_mode;
     InstructionCode code;
     if (store_rep == MemoryRepresentation::IndirectPointer()) {
-      DCHECK_EQ(write_barrier_kind, kIndirectPointerWriteBarrier);
+      DCHECK(write_barrier_kind == kIndirectPointerWriteBarrier ||
+             write_barrier_kind == kSkippedWriteBarrier);
       // In this case we need to add the IndirectPointerTag as additional input.
       code = kArchStoreIndirectWithWriteBarrier;
+      record_write_mode = RecordWriteMode::kValueIsIndirectPointer;
       IndirectPointerTag tag = store_view.indirect_pointer_tag();
       inputs[input_count++] = g.UseImmediate64(static_cast<int64_t>(tag));
+    } else if (write_barrier_kind == kSkippedWriteBarrier) {
+      code = kArchStoreNoWriteBarrier;
+      record_write_mode = RecordWriteMode::kValueIsAny;
     } else {
       code = kArchStoreWithWriteBarrier;
+      record_write_mode = WriteBarrierKindToRecordWriteMode(write_barrier_kind);
     }
     code |= AddressingModeField::encode(addressing_mode);
     code |= RecordWriteModeField::encode(record_write_mode);
@@ -3809,10 +3817,15 @@ void VisitAtomicStore(InstructionSelector* selector, OpIndex node,
     DCHECK(CanBeTaggedOrCompressedPointer(rep));
     DCHECK_EQ(AtomicWidthSize(width), kTaggedSize);
 
-    RecordWriteMode record_write_mode =
-        WriteBarrierKindToRecordWriteMode(write_barrier_kind);
-    code = kArchAtomicStoreWithWriteBarrier;
-    code |= RecordWriteModeField::encode(record_write_mode);
+    if (write_barrier_kind == kSkippedWriteBarrier) {
+      code = kArchAtomicStoreNoWriteBarrier;
+      code |= RecordWriteModeField::encode(RecordWriteMode::kValueIsAny);
+    } else {
+      RecordWriteMode record_write_mode =
+          WriteBarrierKindToRecordWriteMode(write_barrier_kind);
+      code = kArchAtomicStoreWithWriteBarrier;
+      code |= RecordWriteModeField::encode(record_write_mode);
+    }
   } else {
     switch (rep) {
       case MachineRepresentation::kWord8:
