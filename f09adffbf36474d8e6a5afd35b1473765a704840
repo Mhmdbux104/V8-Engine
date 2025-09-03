@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09394406_9eb7129c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-09-03T14:59:37Z",
+      "side": 1,
+      "message": "PTAL. Regularly flakes with tsan and gc_stress. See stats:\nhttps://logs.chromium.org/logs/v8/buildbucket/cr-buildbucket/8704749424402809665/+/u/Check_-_d8/slowest_tests",
+      "revId": "f09adffbf36474d8e6a5afd35b1473765a704840",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
