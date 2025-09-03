@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c013bcc_326bd77d",
+        "filename": "include/v8-profiler.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1054,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-09-03T16:13:40Z",
+      "side": 1,
+      "message": "I think this way it\u0027d be cleaner unless we have plans to give other objects friendly names.\nPlus, I think we\u0027d like to rename the `HeapSnapshotOptions::global_object_name_resolver` field to keep things clean.\nThis Api is mostly used inside V8, so I think the deprecation is going to be smooth.",
+      "parentUuid": "911bf63e_262d1614",
+      "revId": "033a5e9869897a0c9f88feb69ac9eaa903634a1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d26436da_6bc5e8c5",
