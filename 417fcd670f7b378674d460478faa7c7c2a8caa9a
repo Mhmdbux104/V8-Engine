@@ -16,6 +16,24 @@
       "message": "PTAL",
       "revId": "417fcd670f7b378674d460478faa7c7c2a8caa9a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32aa515d_aa7799f4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3938268
+      },
+      "writtenOn": "2025-09-03T23:33:16Z",
+      "side": 1,
+      "message": "From 255112027f2b7c7432213ce131a3ebc987261ba4 Mon Sep 17 00:00:00 2001\nFrom: Dominik Inführ \u003cdinfuehr@chromium.org\u003e\nDate: Wed, 03 Sep 2025 15:32:52 +0200\nSubject: [PATCH] [test] Disable flaky test with conservative stack scanning\n\nDisable this test with CSS because GC with stack can keep alive\nthose objects.\n\nFixed: 442784274\nChange-Id: I5d9b3ce7f100f88ee6d2d42dcdd31e9fc2c084dd\nReviewed-on: https://chromium-review.googlesource.com/c/v8/v8/+/6909699\nReviewed-by: Patrick Thier \u003cpthier@chromium.org\u003e\nCommit-Queue: Dominik Inführ \u003cdinfuehr@chromium.org\u003e\nCr-Commit-Position: refs/heads/main@{#102225}\n---\n\ndiff --git a/test/cctest/test-shared-strings.cc b/test/cctest/test-shared-strings.cc\nindex da6ef13..168e813 100644\n--- a/test/cctest/test-shared-strings.cc\n+++ b/test/cctest/test-shared-strings.cc\n@@ -1851,6 +1851,7 @@\n \n void TestConcurrentExternalizationWithDeadStrings(bool share_resources,\n                                                   bool transition_with_stack) {\n+  if (v8_flags.conservative_stack_scanning) return;\n   v8_flags.shared_string_table \u003d true;\n   i::FlagList::EnforceFlagImplications();",
+      "parentUuid": "e21155aa_791943ac",
+      "revId": "417fcd670f7b378674d460478faa7c7c2a8caa9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
