@@ -215,6 +215,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8eafad0d_97e30679",
+        "filename": "src/compiler/backend/riscv/instruction-selector-riscv64.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 4043735
+      },
+      "writtenOn": "2025-09-03T10:49:54Z",
+      "side": 1,
+      "message": "Sorry, maybe I don\u0027t get your meanings.\nCanCover can guarantee that the bin_right_node just will be only used by the base node.",
+      "parentUuid": "cf4090b6_f2b111ac",
+      "revId": "cc7ee8286efc9828b7433e8292d5b4825a0f838c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7e7415d6_87996d63",
         "filename": "src/compiler/backend/riscv/instruction-selector-riscv64.cc",
         "patchSetId": 10
