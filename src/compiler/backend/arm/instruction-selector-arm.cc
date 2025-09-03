@@ -772,8 +772,34 @@ void VisitStoreCommon(InstructionSelector* selector, OpIndex node,
     write_barrier_kind = kFullWriteBarrier;
   }
 
-  if (write_barrier_kind != kNoWriteBarrier &&
+  if (write_barrier_kind == kSkippedWriteBarrier &&
       !v8_flags.disable_write_barriers) {
+    DCHECK(CanBeTaggedPointer(rep));
+    AddressingMode addressing_mode;
+    InstructionOperand inputs[3];
+    size_t input_count = 0;
+    inputs[input_count++] = g.UseUniqueRegister(base);
+    // OutOfLineRecordWrite uses the index in an 'add' instruction as well as
+    // for the store itself, so we must check compatibility with both.
+    if (g.CanBeImmediate(index, kArmAdd) && g.CanBeImmediate(index, kArmStr)) {
+      inputs[input_count++] = g.UseImmediate(index);
+      addressing_mode = kMode_Offset_RI;
+    } else {
+      inputs[input_count++] = g.UseUniqueRegister(index);
+      addressing_mode = kMode_Offset_RR;
+    }
+    inputs[input_count++] = g.UseUniqueRegister(value);
+    InstructionCode code;
+    if (!atomic_order) {
+      code = kArchStoreNoWriteBarrier;
+    } else {
+      code = kArchAtomicStoreNoWriteBarrier;
+      code |= AtomicMemoryOrderField::encode(*atomic_order);
+    }
+    code |= AddressingModeField::encode(addressing_mode);
+    selector->Emit(code, 0, nullptr, input_count, inputs);
+  } else if (write_barrier_kind != kNoWriteBarrier &&
+             !v8_flags.disable_write_barriers) {
     DCHECK(CanBeTaggedPointer(rep));
     AddressingMode addressing_mode;
     InstructionOperand inputs[3];

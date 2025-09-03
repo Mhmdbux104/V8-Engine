@@ -10,11 +10,14 @@
 #include "src/base/template-utils.h"
 #include "src/builtins/builtins.h"
 #include "src/codegen/external-reference.h"
+#include "src/codegen/machine-type.h"
+#include "src/common/globals.h"
 #include "src/compiler/turboshaft/assembler.h"
 #include "src/compiler/turboshaft/copying-phase.h"
 #include "src/compiler/turboshaft/operations.h"
 #include "src/compiler/turboshaft/opmasks.h"
 #include "src/compiler/turboshaft/phase.h"
+#include "src/compiler/turboshaft/representations.h"
 #include "src/compiler/turboshaft/utils.h"
 #include "src/compiler/write-barrier-kind.h"
 #include "src/zone/zone-containers.h"
@@ -142,6 +145,7 @@ struct MemoryAnalyzer {
     const Operation& value = input_graph.Get(store.value());
 
     WriteBarrierKind write_barrier_kind = store.write_barrier;
+    if (write_barrier_kind == WriteBarrierKind::kNoWriteBarrier) return false;
     if (write_barrier_kind != WriteBarrierKind::kAssertNoWriteBarrier) {
       // If we have {kAssertNoWriteBarrier}, we cannot skip elimination
       // checks.
@@ -216,9 +220,11 @@ class MemoryOptimizationReducer : public Next {
       }
     }
     if (analyzer_->skipped_write_barriers.count(ig_index)) {
+      DCHECK_NE(store.stored_rep, MemoryRepresentation::Float64());
+      DCHECK_NE(store.stored_rep, MemoryRepresentation::Float32());
       __ Store(__ MapToNewGraph(store.base()), __ MapToNewGraph(store.index()),
                __ MapToNewGraph(store.value()), store.kind, store.stored_rep,
-               WriteBarrierKind::kNoWriteBarrier, store.offset,
+               WriteBarrierKind::kSkippedWriteBarrier, store.offset,
                store.element_size_log2,
                store.maybe_initializing_or_transitioning,
                store.indirect_pointer_tag());
@@ -510,6 +516,7 @@ class MemoryOptimizationReducer : public Next {
   const TSCallDescriptor* allocate_wasm_shared_builtin_descriptor_ = nullptr;
 #endif
   std::optional<Variable> top_[2];
+  std::optional<Variable> last_young_allocation_;
 
   static_assert(static_cast<int>(AllocationType::kYoung) == 0);
   static_assert(static_cast<int>(AllocationType::kOld) == 1);
@@ -520,6 +527,14 @@ class MemoryOptimizationReducer : public Next {
           __ NewLoopInvariantVariable(RegisterRepresentation::WordPtr()));
     }
     return top_[static_cast<int>(type)].value();
+  }
+
+  Variable last_young_allocation() {
+    if (V8_UNLIKELY(!last_young_allocation_.has_value())) {
+      last_young_allocation_.emplace(
+          __ NewLoopInvariantVariable(RegisterRepresentation::WordPtr()));
+    }
+    return last_young_allocation_.value();
   }
 
   const TSCallDescriptor* AllocateBuiltinDescriptor() {
