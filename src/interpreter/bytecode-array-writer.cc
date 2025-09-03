@@ -81,7 +81,7 @@ template EXPORT_TEMPLATE_DEFINE(V8_EXPORT_PRIVATE)
         LocalIsolate* isolate);
 
 #ifdef DEBUG
-int BytecodeArrayWriter::CheckBytecodeMatches(Tagged<BytecodeArray> bytecode) {
+int BytecodeArrayWriter::CheckBytecodeMatches(Handle<BytecodeArray> bytecode) {
   int mismatches = false;
   int bytecode_size = static_cast<int>(bytecodes()->size());
   const uint8_t* bytecode_ptr = &bytecodes()->front();
@@ -90,12 +90,26 @@ int BytecodeArrayWriter::CheckBytecodeMatches(Tagged<BytecodeArray> bytecode) {
   // If there's a mismatch only in the length of the bytecode (very unlikely)
   // then the first mismatch will be the first extra bytecode.
   int first_mismatch = std::min(bytecode_size, bytecode->length());
-  for (int i = 0; i < first_mismatch; ++i) {
-    if (bytecode_ptr[i] != bytecode->get(i)) {
-      mismatches = true;
-      first_mismatch = i;
-      break;
+  BytecodeArrayIterator it(bytecode);
+  while (it.current_offset() < first_mismatch && !it.done()) {
+    int bytes_need_to_check = it.current_bytecode_size();
+    if (Bytecodes::IsEmbeddedFeedbackBytecode(it.current_bytecode())) {
+      bytes_need_to_check -= static_cast<int>(Bytecodes::GetOperandSize(
+          it.current_bytecode(), 1, it.current_operand_scale()));
     }
+
+    int start_idx = it.current_offset();
+    DCHECK_GE(start_idx, 0);
+    for (int i = start_idx; i < start_idx + bytes_need_to_check; ++i) {
+      if (bytecode_ptr[i] != bytecode->get(i)) {
+        mismatches = true;
+        first_mismatch = i;
+        break;
+      }
+    }
+
+    if (mismatches) break;
+    it.Advance();
   }
 
   if (mismatches) {
