@@ -16,6 +16,23 @@
       "message": "It looks like this CL requires TRACE() macro added by https://chromium-review.googlesource.com/c/v8/v8/+/6049419. So I cherry-pick the CL to here [2]. Could you rebase this CL based on it?\n\n[2] https://chromium-review.googlesource.com/c/v8/v8/+/6880307",
       "revId": "d98187f0a3c61ddb8d013ba98f09b1314ddd7f26",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a41f3843_df3997c0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-03T12:22:33Z",
+      "side": 1,
+      "message": "It turns out that this isn\u0027t a bug and thus doesn\u0027t need to be backmerged.",
+      "revId": "d98187f0a3c61ddb8d013ba98f09b1314ddd7f26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
