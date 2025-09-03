@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fdb657da_78394b5b",
+        "filename": "src/compiler/turboshaft/late-load-elimination-reducer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 901,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-03T11:57:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e4f26e95_362d9957",
+      "range": {
+        "startLine": 897,
+        "startChar": 0,
+        "endLine": 901,
+        "endChar": 68
+      },
+      "revId": "9ef66901597f497d866fc2eb80d972491e612606",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "62b7671c_bfb0c141",
@@ -81,6 +105,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2afe32b0_eded35bf",
+        "filename": "src/compiler/turboshaft/late-load-elimination-reducer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 903,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-03T11:57:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "62b7671c_bfb0c141",
+      "range": {
+        "startLine": 903,
+        "startChar": 53,
+        "endLine": 903,
+        "endChar": 57
+      },
+      "revId": "9ef66901597f497d866fc2eb80d972491e612606",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "df8094f5_93fbbe23",
@@ -94,6 +142,30 @@
       "writtenOn": "2025-09-03T08:22:03Z",
       "side": 1,
       "message": "Consider reducing nesting level by flipping the conditions",
+      "range": {
+        "startLine": 929,
+        "startChar": 13,
+        "endLine": 936,
+        "endChar": 15
+      },
+      "revId": "9ef66901597f497d866fc2eb80d972491e612606",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b1156ac_a887ac22",
+        "filename": "src/compiler/turboshaft/late-load-elimination-reducer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 936,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-03T11:57:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "df8094f5_93fbbe23",
       "range": {
         "startLine": 929,
         "startChar": 13,
