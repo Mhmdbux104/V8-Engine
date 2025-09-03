@@ -26,6 +26,7 @@ namespace v8::internal::maglev {
 
 bool MaglevCallSiteInfoCompare::operator()(const MaglevCallSiteInfo* info1,
                                            const MaglevCallSiteInfo* info2) {
+  if (info1->score == info2->score) return info1->index > info2->index;
   return info1->score < info2->score;
 }
 

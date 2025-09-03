@@ -8183,13 +8183,14 @@ MaybeReduceResult MaglevGraphBuilder::TryBuildInlineCall(
       generic_call->exception_handler_info());
   catch_details.deopt_frame_distance++;
   float score = call_frequency / bytecode.length();
+  static int index = 0;
   MaglevCallSiteInfo* call_site = zone()->New<MaglevCallSiteInfo>(
       MaglevCallerDetails{
           arguments, &generic_call->lazy_deopt_info()->top_frame(),
           known_node_aspects().Clone(zone()), loop_effects_,
           unobserved_context_slot_stores_, catch_details, IsInsideLoop(),
           /* is_eager_inline */ false, call_frequency},
-      generic_call, feedback_cell, score, bytecode.length());
+      generic_call, feedback_cell, score, bytecode.length(), index++);
   graph()->inlineable_calls().push(call_site);
   return generic_call;
 }

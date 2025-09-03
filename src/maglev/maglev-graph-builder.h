@@ -71,6 +71,7 @@ struct MaglevCallSiteInfo {
   compiler::FeedbackCellRef feedback_cell;
   float score;
   int bytecode_length;
+  int index;
 };
 
 class MaglevGraphBuilder {
