@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f365332e_1dce0a12",
+        "filename": "src/heap/scavenger.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1355,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-09-03T11:54:30Z",
+      "side": 1,
+      "message": "How? That would imply that some other slots updating already forwards the pointer for this slot, no?",
+      "range": {
+        "startLine": 1355,
+        "startChar": 52,
+        "endLine": 1355,
+        "endChar": 67
+      },
+      "revId": "6250f6af025916dc97fd3aac2fe5b3811555f24d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
