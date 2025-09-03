@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91e5769f_68863920",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3337,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-09-03T21:18:40Z",
+      "side": 1,
+      "message": "using `--trace_ignition`, I realized that `done` set to `false` in the second iteration of the loop at this point. The code in line 3323 should set it to `true` at the start of each iteration but it does not. Loading `true` here fixes the bug but I still am not sure why this happens.",
+      "range": {
+        "startLine": 3336,
+        "startChar": 18,
+        "endLine": 3337,
+        "endChar": 49
+      },
+      "revId": "05a5227fee23ee49488ea2b59effa6ad73bed82a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
