@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e85934d_b13101c8",
+        "filename": "src/compiler/backend/riscv/instruction-selector-riscv64.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 4161775
+      },
+      "writtenOn": "2025-09-03T10:43:38Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "9ce7f6dc_9546f880",
+      "revId": "cc7ee8286efc9828b7433e8292d5b4825a0f838c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7b13d902_c2878fd4",
@@ -71,6 +89,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d2dc309_fa30783e",
+        "filename": "src/compiler/backend/riscv/instruction-selector-riscv64.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 4161775
+      },
+      "writtenOn": "2025-09-03T10:43:38Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "def92f29_52b863d6",
+      "revId": "cc7ee8286efc9828b7433e8292d5b4825a0f838c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "722bf23a_47b37ad0",
@@ -102,6 +138,24 @@
       "side": 1,
       "message": "Done.",
       "parentUuid": "722bf23a_47b37ad0",
+      "revId": "cc7ee8286efc9828b7433e8292d5b4825a0f838c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4bcaaac_9d4b8d84",
+        "filename": "src/compiler/backend/riscv/instruction-selector-riscv64.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 4161775
+      },
+      "writtenOn": "2025-09-03T10:43:38Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "e7ee7014_ce62cc4d",
       "revId": "cc7ee8286efc9828b7433e8292d5b4825a0f838c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -143,6 +197,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cf4090b6_f2b111ac",
+        "filename": "src/compiler/backend/riscv/instruction-selector-riscv64.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 4161775
+      },
+      "writtenOn": "2025-09-03T10:43:38Z",
+      "side": 1,
+      "message": "If `CanCover(base, bin_right_node)` is used, do we need to make sure the `bin_right_node` is assigned to its output (assuming it has one) somewhere.",
+      "parentUuid": "dec46619_94d7d410",
+      "revId": "cc7ee8286efc9828b7433e8292d5b4825a0f838c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7e7415d6_87996d63",
         "filename": "src/compiler/backend/riscv/instruction-selector-riscv64.cc",
         "patchSetId": 10
@@ -172,6 +244,24 @@
       "side": 1,
       "message": "Done.",
       "parentUuid": "7e7415d6_87996d63",
+      "revId": "cc7ee8286efc9828b7433e8292d5b4825a0f838c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a180328c_c2d2f14d",
+        "filename": "src/compiler/backend/riscv/instruction-selector-riscv64.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 4161775
+      },
+      "writtenOn": "2025-09-03T10:43:38Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "29898772_24a23769",
       "revId": "cc7ee8286efc9828b7433e8292d5b4825a0f838c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -211,6 +301,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dffe720f_7cb0def6",
+        "filename": "src/compiler/backend/riscv/instruction-selector-riscv64.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 4161775
+      },
+      "writtenOn": "2025-09-03T10:43:38Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "05f4d280_03617b8e",
+      "revId": "cc7ee8286efc9828b7433e8292d5b4825a0f838c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7cbac169_48a61b0b",
@@ -246,6 +354,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f20c549_0d55e429",
+        "filename": "src/compiler/backend/riscv/instruction-selector-riscv64.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 4161775
+      },
+      "writtenOn": "2025-09-03T10:43:38Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "41494cb4_34d15c94",
+      "revId": "cc7ee8286efc9828b7433e8292d5b4825a0f838c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b9c24cdd_600c5afc",
@@ -259,6 +385,24 @@
       "writtenOn": "2025-09-02T17:26:33Z",
       "side": 1,
       "message": "Same comment as above.",
+      "revId": "cc7ee8286efc9828b7433e8292d5b4825a0f838c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77037d34_30a07343",
+        "filename": "src/compiler/backend/riscv/instruction-selector-riscv64.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 4161775
+      },
+      "writtenOn": "2025-09-03T10:43:38Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "b9c24cdd_600c5afc",
       "revId": "cc7ee8286efc9828b7433e8292d5b4825a0f838c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
