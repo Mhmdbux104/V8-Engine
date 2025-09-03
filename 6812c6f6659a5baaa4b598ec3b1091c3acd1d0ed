@@ -56,6 +56,30 @@
       },
       "revId": "6812c6f6659a5baaa4b598ec3b1091c3acd1d0ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7bf5a5c_4b383b80",
+        "filename": "src/codegen/turboshaft-builtins-assembler-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2025-09-03T12:52:30Z",
+      "side": 1,
+      "message": "Unfortunately, yes. We are not in the `turboshaft` namespace here and those are used from within the `REDUCE` macro. Eventually we should make a decision on how to handle the namespaces as they get more and more mixed into everything else.",
+      "parentUuid": "2ac4b979_d928ac63",
+      "range": {
+        "startLine": 375,
+        "startChar": 0,
+        "endLine": 376,
+        "endChar": 74
+      },
+      "revId": "6812c6f6659a5baaa4b598ec3b1091c3acd1d0ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
