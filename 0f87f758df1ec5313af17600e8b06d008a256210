@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b7e9c86_0f9a7afd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-09-03T13:41:51Z",
+      "side": 1,
+      "message": "It\u0027s `global (global) / ...` for now, no?",
+      "revId": "0f87f758df1ec5313af17600e8b06d008a256210",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "7128cc9a_56858934",
