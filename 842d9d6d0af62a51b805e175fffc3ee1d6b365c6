@@ -50,6 +50,24 @@
       "message": "This makes sense. If it is indeed the reason, we should add this to the other tests in this file as well.",
       "revId": "842d9d6d0af62a51b805e175fffc3ee1d6b365c6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4cd5a69_08f6aced",
+        "filename": "test/unittests/heap/conservative-stack-visitor-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-09-03T08:03:28Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "00f4d8e7_a63ac262",
+      "revId": "842d9d6d0af62a51b805e175fffc3ee1d6b365c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
