@@ -16,6 +16,29 @@
       "message": "Dominik: Overall\nLeszek: Compiler parts",
       "revId": "a842170d9c7651e8231fde0f46e0cfdafccb748a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc75e5bd_a08ebed7",
+        "filename": "src/heap/memory-chunk-metadata.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-09-03T16:16:17Z",
+      "side": 1,
+      "message": "Dominik: I finally spent this an explicit bit as there\u0027s various corner cases with the `owner()` tracking.\n\nLateset example: There\u0027s a state when metadata doesn\u0027t have an `owner_` anymore (after PreFree) and it looks like a RO page. We also call an accessor there that makes us fail a check in this case if we don\u0027t have an explicit bit.",
+      "range": {
+        "startLine": 337,
+        "startChar": 8,
+        "endLine": 337,
+        "endChar": 27
+      },
+      "revId": "a842170d9c7651e8231fde0f46e0cfdafccb748a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
