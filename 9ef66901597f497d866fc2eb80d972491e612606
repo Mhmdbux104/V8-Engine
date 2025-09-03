@@ -16,6 +16,92 @@
       "message": "PTAL :)",
       "revId": "9ef66901597f497d866fc2eb80d972491e612606",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59786555_fd4ebf19",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2025-09-03T08:22:03Z",
+      "side": 1,
+      "message": "LGTM % comments",
+      "revId": "9ef66901597f497d866fc2eb80d972491e612606",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4f26e95_362d9957",
+        "filename": "src/compiler/turboshaft/late-load-elimination-reducer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 901,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2025-09-03T08:22:03Z",
+      "side": 1,
+      "message": "It feels like this thing should be a helper. Maybe we could even put this into the assembler?",
+      "range": {
+        "startLine": 897,
+        "startChar": 0,
+        "endLine": 901,
+        "endChar": 68
+      },
+      "revId": "9ef66901597f497d866fc2eb80d972491e612606",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62b7671c_bfb0c141",
+        "filename": "src/compiler/turboshaft/late-load-elimination-reducer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 903,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2025-09-03T08:22:03Z",
+      "side": 1,
+      "message": "It wouldn\u0027t hurt to give 2-3 sentences of explanation here why that is fine, in particular to know which changes would potentially break this assumption.",
+      "range": {
+        "startLine": 903,
+        "startChar": 53,
+        "endLine": 903,
+        "endChar": 57
+      },
+      "revId": "9ef66901597f497d866fc2eb80d972491e612606",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df8094f5_93fbbe23",
+        "filename": "src/compiler/turboshaft/late-load-elimination-reducer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 936,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2025-09-03T08:22:03Z",
+      "side": 1,
+      "message": "Consider reducing nesting level by flipping the conditions",
+      "range": {
+        "startLine": 929,
+        "startChar": 13,
+        "endLine": 936,
+        "endChar": 15
+      },
+      "revId": "9ef66901597f497d866fc2eb80d972491e612606",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
