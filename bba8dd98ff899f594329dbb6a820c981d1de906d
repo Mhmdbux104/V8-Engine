@@ -16,6 +16,23 @@
       "message": "I\u0027ll need a new +1 because I touched a new file, thanks :)",
       "revId": "bba8dd98ff899f594329dbb6a820c981d1de906d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18722c2a_4e6ae084",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-09-03T07:16:34Z",
+      "side": 1,
+      "message": "Last patchset LGTM!",
+      "revId": "bba8dd98ff899f594329dbb6a820c981d1de906d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
