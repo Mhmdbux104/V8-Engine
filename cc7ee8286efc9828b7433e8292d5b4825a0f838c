@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9ce7f6dc_9546f880",
+        "filename": "src/compiler/backend/riscv/instruction-selector-riscv64.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 4043735
+      },
+      "writtenOn": "2025-09-03T10:15:41Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "745fdd88_a9cbc30b",
+      "revId": "cc7ee8286efc9828b7433e8292d5b4825a0f838c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7b13d902_c2878fd4",
         "filename": "src/compiler/backend/riscv/instruction-selector-riscv64.cc",
         "patchSetId": 10
@@ -31,6 +49,24 @@
       "writtenOn": "2025-09-02T17:26:33Z",
       "side": 1,
       "message": "```suggestion\n// match its name. The bailout path in case 2 does not use the shxadd\n```",
+      "revId": "cc7ee8286efc9828b7433e8292d5b4825a0f838c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "def92f29_52b863d6",
+        "filename": "src/compiler/backend/riscv/instruction-selector-riscv64.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 4043735
+      },
+      "writtenOn": "2025-09-03T10:15:41Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "7b13d902_c2878fd4",
       "revId": "cc7ee8286efc9828b7433e8292d5b4825a0f838c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -54,6 +90,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e7ee7014_ce62cc4d",
+        "filename": "src/compiler/backend/riscv/instruction-selector-riscv64.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 4043735
+      },
+      "writtenOn": "2025-09-03T10:15:41Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "722bf23a_47b37ad0",
+      "revId": "cc7ee8286efc9828b7433e8292d5b4825a0f838c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7a3e7214_08d028de",
         "filename": "src/compiler/backend/riscv/instruction-selector-riscv64.cc",
         "patchSetId": 10
@@ -65,6 +119,24 @@
       "writtenOn": "2025-09-02T17:26:33Z",
       "side": 1,
       "message": "I\u0027m still new to the sea of nodes, so this might be completely wrong.\n\nDoes this need to be the whole node?\nWouldn\u0027t `CanCover(bin_left_node, bin_right_node)` be enough? After all, we don\u0027t change the `node` in this optimization.\n\nI could imagine that we have\n```\n      //   slli t7, t7, 3\n      //       bin_right \u003d ShiftLeft(bin_rhs_op.input(0), shift_offset)\n      //              t7 \u003d ShiftLeft(t7, 3)\n      //   add  t1, t1, t7\n      //        bin_left \u003d t1\n      //            base \u003d Add(bin_left, bin_right)\n      //              t1 \u003d Add(t1, t7)\n      //   ld   t3, 8(t1)\n      //           index \u003d 8\n      //          output \u003d Load(base, index)\n      //              t3 \u003d Load(t1, 8)\n      //   ld   t4, 16(t1)\n      //           index \u003d 16\n      //          output \u003d Load(base, index)\n      //              t4 \u003d Load(t1, 16)\n```\nwhere the result of `t1` is reused, which would make the `CanCover` return false.\nHowever, the optimization here would be completely valid.\nI guess that would require a few more changes to use the correct InstructionOperand.",
+      "revId": "cc7ee8286efc9828b7433e8292d5b4825a0f838c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dec46619_94d7d410",
+        "filename": "src/compiler/backend/riscv/instruction-selector-riscv64.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 4043735
+      },
+      "writtenOn": "2025-09-03T10:15:41Z",
+      "side": 1,
+      "message": "I think `CanCover(base, bin_right_node)` is better. bin_left_node isn\u0027t user of bin_right_node, so it\u0027s a invalid check.\nI have changed `CanCover(node, bin_right_node)` to `CanCover(base, bin_right_node)` on line 230, and changed `CanCover(node, bin_left_node)` to `CanCover(index, bin_left_node)` on line 318.",
+      "parentUuid": "7a3e7214_08d028de",
       "revId": "cc7ee8286efc9828b7433e8292d5b4825a0f838c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -88,6 +160,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "29898772_24a23769",
+        "filename": "src/compiler/backend/riscv/instruction-selector-riscv64.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 4043735
+      },
+      "writtenOn": "2025-09-03T10:15:41Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "7e7415d6_87996d63",
+      "revId": "cc7ee8286efc9828b7433e8292d5b4825a0f838c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c06d2992_302ace72",
         "filename": "src/compiler/backend/riscv/instruction-selector-riscv64.cc",
         "patchSetId": 10
@@ -105,6 +195,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "05f4d280_03617b8e",
+        "filename": "src/compiler/backend/riscv/instruction-selector-riscv64.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 4043735
+      },
+      "writtenOn": "2025-09-03T10:15:41Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "c06d2992_302ace72",
+      "revId": "cc7ee8286efc9828b7433e8292d5b4825a0f838c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7cbac169_48a61b0b",
         "filename": "src/compiler/backend/riscv/instruction-selector-riscv64.cc",
         "patchSetId": 10
@@ -116,6 +224,24 @@
       "writtenOn": "2025-09-02T17:26:33Z",
       "side": 1,
       "message": "What does this check?\nWhy is it necessary here, but not above?",
+      "revId": "cc7ee8286efc9828b7433e8292d5b4825a0f838c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41494cb4_34d15c94",
+        "filename": "src/compiler/backend/riscv/instruction-selector-riscv64.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 4043735
+      },
+      "writtenOn": "2025-09-03T10:15:41Z",
+      "side": 1,
+      "message": "The check isn\u0027t necessary, and I have removed it.",
+      "parentUuid": "7cbac169_48a61b0b",
       "revId": "cc7ee8286efc9828b7433e8292d5b4825a0f838c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
