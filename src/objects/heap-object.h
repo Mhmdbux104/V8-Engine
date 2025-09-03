@@ -697,6 +697,7 @@ V8_INLINE bool OutsideSandboxOrInReadonlySpace(Tagged<HeapObject> obj);
 // (small) Smi. If the method returns false, we need more checks for RO space
 // objects or Smis. This can be used for a fast RO space/Smi check which are
 // objects for e.g. GC than can be exlucded for processing.
+template <typename CompressionScheme>
 V8_INLINE constexpr bool FastInReadOnlySpaceOrSmallSmi(Tagged_t obj);
 V8_INLINE constexpr bool FastInReadOnlySpaceOrSmallSmi(Tagged<MaybeObject> obj);
 
