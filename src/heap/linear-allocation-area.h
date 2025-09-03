@@ -93,6 +93,9 @@ class LinearAllocationArea final {
 #endif  // DEBUG
   }
 
+  static constexpr int kStartOffset = 0;
+  static constexpr int kTopOffset = kSystemPointerSize;
+  static constexpr int kLimitOffset = 2 * kSystemPointerSize;
   static constexpr int kSize = 3 * kSystemPointerSize;
 
  private:
@@ -104,11 +107,22 @@ class LinearAllocationArea final {
   Address top_ = kNullAddress;
   // Limit of the LAB the denotes the end of the valid range for allocation.
   Address limit_ = kNullAddress;
+
+  // Defined as a (static) class method, but outside the class, so we an verify
+  // the constants defined above against the actual offset of the fields.
+  static inline void CheckOffsets();
 };
 
 static_assert(sizeof(LinearAllocationArea) == LinearAllocationArea::kSize,
               "LinearAllocationArea's size must be small because it "
               "is included in IsolateData.");
+
+// static
+void LinearAllocationArea::CheckOffsets() {
+  static_assert(offsetof(LinearAllocationArea, start_) == kStartOffset);
+  static_assert(offsetof(LinearAllocationArea, top_) == kTopOffset);
+  static_assert(offsetof(LinearAllocationArea, limit_) == kLimitOffset);
+}
 
 }  // namespace internal
 }  // namespace v8
