@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "77a4294d_48253951",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4043735
+      },
+      "writtenOn": "2025-09-03T12:48:39Z",
+      "side": 1,
+      "message": "Thanks for your review!",
+      "parentUuid": "3dd432d7_206a73ea",
+      "revId": "6301505cc16caf915101032209df58ecb353872e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8b3ef33b_a3fa709b",
@@ -66,6 +84,54 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d371e0f3_9c9c6b23",
+        "filename": "src/compiler/backend/riscv/instruction-selector-riscv64.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 4043735
+      },
+      "writtenOn": "2025-09-03T12:48:39Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "8b3ef33b_a3fa709b",
+      "range": {
+        "startLine": 214,
+        "startChar": 12,
+        "endLine": 214,
+        "endChar": 25
+      },
+      "revId": "6301505cc16caf915101032209df58ecb353872e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8fac24cf_d0274530",
+        "filename": "src/compiler/backend/riscv/instruction-selector-riscv64.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 4043735
+      },
+      "writtenOn": "2025-09-03T12:48:39Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "c9edcc6b_fd231347",
+      "range": {
+        "startLine": 214,
+        "startChar": 35,
+        "endLine": 214,
+        "endChar": 43
+      },
+      "revId": "6301505cc16caf915101032209df58ecb353872e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5e1de3b8_d8952cdf",
         "filename": "src/compiler/backend/riscv/instruction-selector-riscv64.cc",
         "patchSetId": 12
@@ -77,6 +143,30 @@
       "writtenOn": "2025-09-03T11:20:43Z",
       "side": 1,
       "message": "nit: `right()`",
+      "range": {
+        "startLine": 215,
+        "startChar": 36,
+        "endLine": 215,
+        "endChar": 44
+      },
+      "revId": "6301505cc16caf915101032209df58ecb353872e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4126568_674407ef",
+        "filename": "src/compiler/backend/riscv/instruction-selector-riscv64.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 4043735
+      },
+      "writtenOn": "2025-09-03T12:48:39Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "5e1de3b8_d8952cdf",
       "range": {
         "startLine": 215,
         "startChar": 36,
@@ -112,6 +202,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "60e83b96_543b7fbb",
+        "filename": "src/compiler/backend/riscv/instruction-selector-riscv64.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 4043735
+      },
+      "writtenOn": "2025-09-03T12:48:39Z",
+      "side": 1,
+      "message": "Done. I indeed didn\u0027t observe that ShiftOp has type Word64. I removed Word64Constant check.",
+      "parentUuid": "5ae456d9_bf99f4bf",
+      "range": {
+        "startLine": 226,
+        "startChar": 10,
+        "endLine": 226,
+        "endChar": 50
+      },
+      "revId": "6301505cc16caf915101032209df58ecb353872e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "12e2a60d_b7cc3a01",
         "filename": "src/compiler/backend/riscv/instruction-selector-riscv64.cc",
         "patchSetId": 12
@@ -123,6 +237,30 @@
       "writtenOn": "2025-09-03T11:20:43Z",
       "side": 1,
       "message": "Wouldn\u0027t it also make sense to have an additional `CanCover(node, base)` ? Currently, I don\u0027t see anything preventing `base` from having additional uses, and I guess that this optimization won\u0027t be as beneficial if we still need to compute base.",
+      "range": {
+        "startLine": 230,
+        "startChar": 11,
+        "endLine": 230,
+        "endChar": 51
+      },
+      "revId": "6301505cc16caf915101032209df58ecb353872e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a044f3e_e32ddab2",
+        "filename": "src/compiler/backend/riscv/instruction-selector-riscv64.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 4043735
+      },
+      "writtenOn": "2025-09-03T12:48:39Z",
+      "side": 1,
+      "message": "Done. Added \u0027CanCover(node, base)\u0027 check.",
+      "parentUuid": "12e2a60d_b7cc3a01",
       "range": {
         "startLine": 230,
         "startChar": 11,
