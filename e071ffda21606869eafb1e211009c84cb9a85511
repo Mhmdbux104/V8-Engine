@@ -16,6 +16,23 @@
       "message": "Thanks for the comments; I\u0027ll need a new +1 please :)",
       "revId": "e071ffda21606869eafb1e211009c84cb9a85511",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b19b003_797f3800",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2025-09-03T12:12:07Z",
+      "side": 1,
+      "message": "LGTM, thanks",
+      "revId": "e071ffda21606869eafb1e211009c84cb9a85511",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
