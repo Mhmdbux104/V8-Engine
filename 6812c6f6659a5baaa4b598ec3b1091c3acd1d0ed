@@ -80,6 +80,30 @@
       },
       "revId": "6812c6f6659a5baaa4b598ec3b1091c3acd1d0ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b8d61c9_e7f02054",
+        "filename": "src/codegen/turboshaft-builtins-assembler-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-03T13:00:45Z",
+      "side": 1,
+      "message": "Ah yea, fun....",
+      "parentUuid": "a7bf5a5c_4b383b80",
+      "range": {
+        "startLine": 375,
+        "startChar": 0,
+        "endLine": 376,
+        "endChar": 74
+      },
+      "revId": "6812c6f6659a5baaa4b598ec3b1091c3acd1d0ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
