@@ -543,7 +543,6 @@ Tagged<String> JSReceiver::class_name() {
   }
   if (IsJSWeakMap(*this)) return roots.WeakMap_string();
   if (IsJSWeakSet(*this)) return roots.WeakSet_string();
-  if (IsJSGlobalProxy(*this)) return roots.global_string();
   if (IsShared(*this)) {
     if (IsJSSharedStruct(*this)) return roots.SharedStruct_string();
     if (IsJSSharedArray(*this)) return roots.SharedArray_string();
