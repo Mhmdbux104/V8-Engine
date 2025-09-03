@@ -117,13 +117,17 @@ class V8_EXPORT_PRIVATE MemoryChunk final {
       EVACUATION_CANDIDATE;
   static constexpr MainThreadFlags kIsInYoungGenerationMask =
       MainThreadFlags(FROM_PAGE) | MainThreadFlags(TO_PAGE);
-  static constexpr MainThreadFlags kIsInReadOnlyHeapMask = READ_ONLY_HEAP;
   static constexpr MainThreadFlags kIsLargePageMask = LARGE_PAGE;
   static constexpr MainThreadFlags kInSharedHeap = IN_WRITABLE_SHARED_SPACE;
   static constexpr MainThreadFlags kIncrementalMarking = INCREMENTAL_MARKING;
   static constexpr MainThreadFlags kSkipEvacuationSlotsRecordingMask =
       MainThreadFlags(kEvacuationCandidateMask) |
       MainThreadFlags(kIsInYoungGenerationMask);
+
+  static constexpr MainThreadFlags kIsInReadOnlyHeapMask = READ_ONLY_HEAP;
+  static constexpr MainThreadFlags kIsReadOnlyOrSharedHeapMask =
+      MainThreadFlags(READ_ONLY_HEAP) |
+      MainThreadFlags(IN_WRITABLE_SHARED_SPACE);
 
 #if V8_ENABLE_STICKY_MARK_BITS_BOOL
   static constexpr MainThreadFlags kIsOnlyOldOrMajorGCInProgressMask =

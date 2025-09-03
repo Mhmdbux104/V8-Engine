@@ -334,12 +334,27 @@ class WasmWrapperTSGraphBuilder : public WasmGraphBuilderBase<Assembler> {
                 type.heap_representation() == HeapType::kExternShared) {
               Label<Object> done(&Asm());
               IF_NOT (__ IsSmi(input)) {
+#if CONTIGUOUS_COMPRESSED_READ_ONLY_SPACE_BOOL
+                // Bail out for read-only objects.
+                V<WordPtr> word_ptr =
+                    __ BitcastTaggedToWordPtr(V<HeapObject>::Cast(input));
+                V<Word32> lower_bits = __ TruncateWordPtrToWord32(word_ptr);
+                IF (__ Uint32LessThan(
+                        lower_bits, __ Word32Constant(static_cast<uint32_t>(
+                                        kContiguousReadOnlyReservationSize)))) {
+                  GOTO(done);
+                }
+                // Bail out for already-shared objects.
                 V<WordPtr> flags = __ LoadPageFlags(V<HeapObject>::Cast(input));
-                V<WordPtr> shared_or_read_only = __ WordPtrBitwiseAnd(
+                V<WordPtr> page_flags = __ WordPtrBitwiseAnd(
+                    flags, static_cast<uintptr_t>(MemoryChunk::kInSharedHeap));
+#else   // !CONTIGUOUS_COMPRESSED_READ_ONLY_SPACE_BOOL
+                V<WordPtr> flags = __ LoadPageFlags(V<HeapObject>::Cast(input));
+                V<WordPtr> page_flags = __ WordPtrBitwiseAnd(
                     flags, static_cast<uintptr_t>(
-                               MemoryChunk::IN_WRITABLE_SHARED_SPACE |
-                               MemoryChunk::READ_ONLY_HEAP));
-                IF (UNLIKELY(__ WordPtrEqual(shared_or_read_only, 0))) {
+                               MemoryChunk::kIsReadOnlyOrSharedHeapMask));
+#endif  // !CONTIGUOUS_COMPRESSED_READ_ONLY_SPACE_BOOL
+                IF (UNLIKELY(__ WordPtrEqual(page_flags, 0))) {
                   // If it isn't shared, yet, use the runtime function.
                   std::initializer_list<const OpIndex> inputs = {
                       input, __ IntPtrConstant(IntToSmi(
