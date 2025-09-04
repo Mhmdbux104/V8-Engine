@@ -70,6 +70,30 @@
       },
       "revId": "05a5227fee23ee49488ea2b59effa6ad73bed82a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f9352e2_285e91b1",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3337,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-09-04T21:34:50Z",
+      "side": 1,
+      "message": "That\u0027s interesting. I did not know about the register optimizer. \nI applied your suggestion but it didn\u0027t work. I have uploaded my code so you can see what I have done. I tried loading `True` in bytecode-array-builder.cc and bytecode-graph-builder.cc and none of them worked. I kept both in this CL so you can check them. \n(I also tried loading `True` in var_done (TVARIABLE) in `ForOfNextHelper` in code-stub-assembler.cc but that did not look correct to me. We don\u0027t have access to the registers there so I did not upload that part in this CL.)\n\nLet me know if I am missing something here, thanks.",
+      "parentUuid": "b22179db_dfaee11b",
+      "range": {
+        "startLine": 3336,
+        "startChar": 18,
+        "endLine": 3337,
+        "endChar": 49
+      },
+      "revId": "05a5227fee23ee49488ea2b59effa6ad73bed82a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
