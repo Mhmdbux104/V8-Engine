@@ -82,6 +82,11 @@ class LinearAllocationArea final {
   Address* limit_address() { return &limit_; }
 
   void Verify() const {
+    // Also statically verify some offset constants here.
+    static_assert(kStartOffset == offsetof(LinearAllocationArea, start_));
+    static_assert(kTopOffset == offsetof(LinearAllocationArea, top_));
+    static_assert(kLimitOffset == offsetof(LinearAllocationArea, limit_));
+
 #ifdef DEBUG
     SLOW_DCHECK(start_ <= top_);
     SLOW_DCHECK(top_ <= limit_);
@@ -93,6 +98,9 @@ class LinearAllocationArea final {
 #endif  // DEBUG
   }
 
+  static constexpr int kStartOffset = 0;
+  static constexpr int kTopOffset = kSystemPointerSize;
+  static constexpr int kLimitOffset = 2 * kSystemPointerSize;
   static constexpr int kSize = 3 * kSystemPointerSize;
 
  private:
