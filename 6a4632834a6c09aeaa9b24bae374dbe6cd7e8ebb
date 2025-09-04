@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab3bcd31_10e0bf7f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-09-04T06:59:05Z",
+      "side": 1,
+      "message": "There\u0027s a mixup between the unpacked and packed strings that results in deopts. I\u0027ll reland together with fix.",
+      "revId": "6a4632834a6c09aeaa9b24bae374dbe6cd7e8ebb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
