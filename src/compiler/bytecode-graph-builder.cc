@@ -3872,6 +3872,7 @@ void BytecodeGraphBuilder::VisitForOfNext() {
   Node* next_method =
       environment()->LookupRegister(bytecode_iterator().GetRegisterOperand(1));
   auto value_done = bytecode_iterator().GetRegisterPairOperand(2);
+  environment()->BindRegister(value_done.second, jsgraph()->TrueConstant());
 
   Node* result_pair = NewNode(javascript()->ForOfNext(), iterator, next_method);
 
