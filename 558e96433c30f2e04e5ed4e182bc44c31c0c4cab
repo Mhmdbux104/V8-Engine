@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "16e903a4_5373c562",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3149,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-09-04T13:58:32Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "13c564c8_0e668afa",
+      "range": {
+        "startLine": 3149,
+        "startChar": 17,
+        "endLine": 3149,
+        "endChar": 45
+      },
+      "revId": "558e96433c30f2e04e5ed4e182bc44c31c0c4cab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8a3d6e58_c599d600",
@@ -149,6 +173,30 @@
       "side": 1,
       "message": "I also wantto check that we never pass `kNoEmbedderFieldsAndNoApiWrapper` when there could be an embeddeder field which is different from `GetEmbedderFieldCount() \u003d\u003d 0`. \n\nUnfortunately (historic reasons...) we can have `MayHaveEmbedderFields(map) \u003d\u003d true \u0026\u0026 GetEmbedderFieldCount(map) \u003d\u003d 0` due to stuff being dependend on GN args.",
       "parentUuid": "4e914806_ed7e50b1",
+      "range": {
+        "startLine": 599,
+        "startChar": 2,
+        "endLine": 601,
+        "endChar": 37
+      },
+      "revId": "558e96433c30f2e04e5ed4e182bc44c31c0c4cab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b472bd5_1405dea9",
+        "filename": "src/objects/js-objects-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 601,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-09-04T13:58:32Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "fc73502d_55739891",
       "range": {
         "startLine": 599,
         "startChar": 2,
