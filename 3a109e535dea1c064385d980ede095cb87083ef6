@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c92b9fd_9ddc78db",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-09-04T10:36:52Z",
+      "side": 1,
+      "message": "LGTM, thanks!",
+      "revId": "3a109e535dea1c064385d980ede095cb87083ef6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e15d6f1_85d56bf6",
+        "filename": "test/unittests/interpreter/bytecode-expectations-parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-09-04T10:36:52Z",
+      "side": 1,
+      "message": "```suggestion\n\n}  // namespace v8::internal::interpreter\n```",
+      "range": {
+        "startLine": 125,
+        "startChar": 0,
+        "endLine": 127,
+        "endChar": 28
+      },
+      "revId": "3a109e535dea1c064385d980ede095cb87083ef6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
