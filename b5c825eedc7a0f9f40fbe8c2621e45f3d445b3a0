@@ -39,6 +39,30 @@
       },
       "revId": "b5c825eedc7a0f9f40fbe8c2621e45f3d445b3a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "352c7cae_2de6d833",
+        "filename": "src/regexp/regexp-bytecodes.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-09-04T12:17:00Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "beaad13c_68368020",
+      "range": {
+        "startLine": 24,
+        "startChar": 3,
+        "endLine": 24,
+        "endChar": 31
+      },
+      "revId": "b5c825eedc7a0f9f40fbe8c2621e45f3d445b3a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
