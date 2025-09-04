@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cbfd1a5d_0ada68ec",
+        "filename": "src/heap/linear-allocation-area.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-09-04T13:00:38Z",
+      "side": 1,
+      "message": "Drive-by: For the HeapObjectLayout stuff, I think we have established a convention where we\n- Add static constexpr accessors that use offsetoff().\n- Make those accessors private\n- friend class the specific compiler parts that need the internals to make this explicit.",
+      "range": {
+        "startLine": 102,
+        "startChar": 9,
+        "endLine": 102,
+        "endChar": 18
+      },
+      "revId": "5a7f5d1a734112da0001c5180b865d76c600df63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
