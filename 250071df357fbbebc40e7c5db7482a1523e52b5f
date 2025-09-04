@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b55a7334_525bb0f2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 4269674
+      },
+      "writtenOn": "2025-09-04T05:23:22Z",
+      "side": 1,
+      "message": "I fixed that. Please review.",
+      "parentUuid": "b155a42b_e0fcac76",
+      "range": {
+        "startLine": 9,
+        "startChar": 27,
+        "endLine": 9,
+        "endChar": 36
+      },
+      "revId": "250071df357fbbebc40e7c5db7482a1523e52b5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4eb951e5_d04e92ec",
         "filename": "/COMMIT_MSG",
         "patchSetId": 3
@@ -37,6 +61,24 @@
       "writtenOn": "2025-08-13T04:29:36Z",
       "side": 1,
       "message": "nit: Add `Bug: 437026560`",
+      "revId": "250071df357fbbebc40e7c5db7482a1523e52b5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "587a5478_4b12193d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 4269674
+      },
+      "writtenOn": "2025-09-04T05:23:22Z",
+      "side": 1,
+      "message": "I fixed that. Please review.",
+      "parentUuid": "4eb951e5_d04e92ec",
       "revId": "250071df357fbbebc40e7c5db7482a1523e52b5f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -114,6 +156,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a9b1b5b3_0b711564",
+        "filename": "include/v8-inspector.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 4269674
+      },
+      "writtenOn": "2025-09-04T05:23:22Z",
+      "side": 1,
+      "message": "Can we resolve this since we will mark old version as final once chromium will change.",
+      "parentUuid": "b3a71569_06ccb19e",
+      "range": {
+        "startLine": 292,
+        "startChar": 15,
+        "endLine": 292,
+        "endChar": 32
+      },
+      "revId": "250071df357fbbebc40e7c5db7482a1523e52b5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "00140dac_f775f92e",
         "filename": "include/v8-inspector.h",
         "patchSetId": 3
@@ -125,6 +191,30 @@
       "writtenOn": "2025-08-13T09:41:16Z",
       "side": 1,
       "message": "can this, by default, call the old version? And then we skip calling the old version in `src/inspector/v8-console-message.cc`?",
+      "range": {
+        "startLine": 301,
+        "startChar": 70,
+        "endLine": 301,
+        "endChar": 73
+      },
+      "revId": "250071df357fbbebc40e7c5db7482a1523e52b5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6dbf2382_ff3c8cba",
+        "filename": "include/v8-inspector.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 4269674
+      },
+      "writtenOn": "2025-09-04T05:23:22Z",
+      "side": 1,
+      "message": "Yes, changed that. Can we resolve this ?",
+      "parentUuid": "00140dac_f775f92e",
       "range": {
         "startLine": 301,
         "startChar": 70,
