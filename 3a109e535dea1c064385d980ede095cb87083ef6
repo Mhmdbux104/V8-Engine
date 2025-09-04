@@ -39,6 +39,30 @@
       },
       "revId": "3a109e535dea1c064385d980ede095cb87083ef6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c633f41_63466ec9",
+        "filename": "test/unittests/interpreter/bytecode-expectations-parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-09-04T10:41:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5e15d6f1_85d56bf6",
+      "range": {
+        "startLine": 125,
+        "startChar": 0,
+        "endLine": 127,
+        "endChar": 28
+      },
+      "revId": "3a109e535dea1c064385d980ede095cb87083ef6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
