@@ -2,9 +2,9 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-// Flags: --experimental-wasm-stack-switching
 // Flags: --allow-natives-syntax --experimental-wasm-type-reflection
 // Flags: --expose-gc --wasm-stack-switching-stack-size=100
+// Flags: --stack-size=100
 
 d8.file.execute("test/mjsunit/wasm/wasm-module-builder.js");
 
@@ -650,4 +650,56 @@ function TestNestedSuspenders(suspend) {
     }
   }).exports.main;
   WebAssembly.promising(main)();
+})();
+
+// Regression test for a bug where a nested promising call would leave a gap
+// in the central stack by not restoring the top-of-the-central-stack address to
+// its previous value.
+(function CheckCentralStackSPRestored() {
+  print(arguments.callee.name);
+  let builder = new WasmModuleBuilder();
+  let tag = builder.addTag(kSig_v_v);
+  let stack_overflow_js_index =
+      builder.addImport("m", "stack_overflow_js", kSig_i_i);
+  let promising_import_index =
+      builder.addImport("m", "promising_import", kSig_v_v);
+  builder.addFunction("nop", kSig_v_v).addBody([]).exportFunc();
+  builder.addFunction("main", kSig_ii_v)
+      .addLocals(kWasmI32, 1)
+      .addBody([
+          kExprI32Const, 0,
+          // Compute the same max recursion depth twice, with a nested promising
+          // call in the middle.
+          kExprCallFunction, stack_overflow_js_index,
+          // kExprCallFunction, promising_import_index,
+          kExprI32Const, 0,
+          kExprCallFunction, stack_overflow_js_index,
+      ]).exportFunc();
+  let instance;
+  let max_recursion_depths = [];
+  function stack_overflow_js(n) {
+    try {
+      let max = stack_overflow_js(n + 1);
+      return max;
+    } catch (e) {
+      return n;
+    }
+  }
+  %PrepareFunctionForOptimization(stack_overflow_js);
+  %OptimizeFunctionOnNextCall(stack_overflow_js);
+  function promising_import() {
+    return WebAssembly.promising(instance.exports.nop)();
+  }
+  instance = builder.instantiate({m: {
+    stack_overflow_js,
+    promising_import,
+  }});
+  assertPromiseResult(
+      WebAssembly.promising(instance.exports.main)(),
+      max_recursion_depths => {
+        // The max recursion depth is unspecified, but it should be the same
+        // both times.
+        assertEquals(max_recursion_depths[0], max_recursion_depths[1]);
+      }
+  );
 })();
