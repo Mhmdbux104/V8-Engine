@@ -22,6 +22,30 @@
       },
       "revId": "05a5227fee23ee49488ea2b59effa6ad73bed82a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5ca3830_9ca646bd",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3337,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-09-04T07:56:11Z",
+      "side": 1,
+      "message": "Ok, let\u0027s take this fix for now and look into why 3323 isn\u0027t working separately.",
+      "parentUuid": "91e5769f_68863920",
+      "range": {
+        "startLine": 3336,
+        "startChar": 18,
+        "endLine": 3337,
+        "endChar": 49
+      },
+      "revId": "05a5227fee23ee49488ea2b59effa6ad73bed82a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
