@@ -46,6 +46,30 @@
       },
       "revId": "bc103f35c846906fe57914a9846c12b955ff9e46",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa24fb77_22c61f32",
+        "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 1286,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-04T12:36:36Z",
+      "side": 0,
+      "message": "Ah right I see. Your current version looks good then :)",
+      "parentUuid": "d040b787_e990fbb4",
+      "range": {
+        "startLine": 1286,
+        "startChar": 4,
+        "endLine": 1286,
+        "endChar": 60
+      },
+      "revId": "bc103f35c846906fe57914a9846c12b955ff9e46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
