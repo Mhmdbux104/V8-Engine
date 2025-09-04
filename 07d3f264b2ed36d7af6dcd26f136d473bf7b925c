@@ -16,6 +16,23 @@
       "message": "Matthias and Dominik, PTAL.\nMatthias for wasm and compiler, Dominik for heap.\n\nI think we can also do some follow-up cleanup to completely remove the external references for new/old top and limit. I\u0027m working on that.",
       "revId": "07d3f264b2ed36d7af6dcd26f136d473bf7b925c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c5063ca_30b3e240",
+        "filename": "src/heap/linear-allocation-area.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-09-04T09:04:56Z",
+      "side": 1,
+      "message": "Wouldn\u0027t it be much nicer to make them `static const` and define them out of line using `offsetof` removing the need for the `CheckOffsets` and the manual offset calculation?\nWe shouldn\u0027t need the `constexpr`-ness of these values.\nhttps://godbolt.org/z/ofsf55T49",
+      "revId": "07d3f264b2ed36d7af6dcd26f136d473bf7b925c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
