@@ -16,6 +16,46 @@
       "message": "PTAL, should be the last one before I leave these tests alone.",
       "revId": "8dd414ebeec49161d9afe8102a2d0863599b783c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aea090f0_42058b2f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-09-04T10:48:42Z",
+      "side": 1,
+      "message": "Nice! LGTM",
+      "revId": "8dd414ebeec49161d9afe8102a2d0863599b783c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54a13bcc_e84e9bcb",
+        "filename": "test/unittests/interpreter/bytecode-expectations-parser.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-09-04T10:48:42Z",
+      "side": 1,
+      "message": "nit: `const std::vector\u003cstd::string\u003e\u0026`",
+      "range": {
+        "startLine": 40,
+        "startChar": 25,
+        "endLine": 40,
+        "endChar": 49
+      },
+      "revId": "8dd414ebeec49161d9afe8102a2d0863599b783c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
