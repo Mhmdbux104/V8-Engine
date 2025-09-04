@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "766c4626_9c1aa4bf",
+        "filename": "src/heap/code-range.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-09-04T09:29:16Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be \u003c\u003d 1? We don\u0027t necessarily have a red zone, right?",
+      "revId": "b32218ee22227e129653e3c3eef6871feb65c018",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
