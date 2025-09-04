@@ -46,6 +46,30 @@
       },
       "revId": "6250f6af025916dc97fd3aac2fe5b3811555f24d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc01d4d8_9009f4f6",
+        "filename": "src/heap/scavenger.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1355,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-09-04T14:56:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "285a7008_4dec1ddd",
+      "range": {
+        "startLine": 1355,
+        "startChar": 52,
+        "endLine": 1355,
+        "endChar": 67
+      },
+      "revId": "6250f6af025916dc97fd3aac2fe5b3811555f24d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
