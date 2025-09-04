@@ -128,7 +128,7 @@ class V8_EXPORT_PRIVATE MacroAssemblerBase : public Assembler {
   // An address is addressable through kRootRegister if it is located within
   // isolate->root_register_addressable_region().
   static bool IsAddressableThroughRootRegister(
-      Isolate* isolate, const ExternalReference& reference);
+      Isolate* isolate, const ExternalReference& reference, int offset = 0);
 
 #if defined(V8_TARGET_OS_WIN) || defined(V8_TARGET_OS_MACOS)
   // Minimum page size. We must touch memory once per page when expanding the

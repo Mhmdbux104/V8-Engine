@@ -20,24 +20,6 @@ namespace maglev {
 class Graph;
 class MaglevAssembler;
 
-inline ExternalReference SpaceAllocationTopAddress(Isolate* isolate,
-                                                   AllocationType alloc_type) {
-  if (alloc_type == AllocationType::kYoung) {
-    return ExternalReference::new_space_allocation_top_address(isolate);
-  }
-  DCHECK_EQ(alloc_type, AllocationType::kOld);
-  return ExternalReference::old_space_allocation_top_address(isolate);
-}
-
-inline ExternalReference SpaceAllocationLimitAddress(
-    Isolate* isolate, AllocationType alloc_type) {
-  if (alloc_type == AllocationType::kYoung) {
-    return ExternalReference::new_space_allocation_limit_address(isolate);
-  }
-  DCHECK_EQ(alloc_type, AllocationType::kOld);
-  return ExternalReference::old_space_allocation_limit_address(isolate);
-}
-
 inline Builtin AllocateBuiltin(AllocationType alloc_type) {
   if (alloc_type == AllocationType::kYoung) {
     return Builtin::kAllocateInYoungGeneration;

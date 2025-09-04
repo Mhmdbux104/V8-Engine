@@ -45,20 +45,25 @@ void AllocateRaw(MaglevAssembler* masm, Isolate* isolate,
   if (v8_flags.single_generation) {
     alloc_type = AllocationType::kOld;
   }
-  ExternalReference top = SpaceAllocationTopAddress(isolate, alloc_type);
-  ExternalReference limit = SpaceAllocationLimitAddress(isolate, alloc_type);
+  IsolateFieldId allocation_space = alloc_type == AllocationType::kYoung
+                                        ? IsolateFieldId::kNewAllocationInfo
+                                        : IsolateFieldId::kOldAllocationInfo;
   ZoneLabelRef done(masm);
   Register new_top = kScratchRegister;
   // Check if there is enough space.
-  __ Move(object, __ ExternalReferenceAsOperand(top));
+  __ Move(object, __ ExternalReferenceAsOperand(
+                      allocation_space, LinearAllocationArea::kTopOffset));
   LoadNewAllocationTop(masm, new_top, object, size_in_bytes);
-  __ cmpq(new_top, __ ExternalReferenceAsOperand(limit));
+  __ cmpq(new_top, __ ExternalReferenceAsOperand(
+                       allocation_space, LinearAllocationArea::kLimitOffset));
   // Otherwise call runtime.
   __ JumpToDeferredIf(kUnsignedGreaterThanEqual, AllocateSlow<T>,
                       register_snapshot, object, AllocateBuiltin(alloc_type),
                       size_in_bytes, done);
   // Store new top and tag object.
-  __ movq(__ ExternalReferenceAsOperand(top), new_top);
+  __ movq(__ ExternalReferenceAsOperand(allocation_space,
+                                        LinearAllocationArea::kTopOffset),
+          new_top);
 #if V8_VERIFY_WRITE_BARRIERS
   if (v8_flags.verify_write_barriers) {
     ExternalReference last_young_allocation =

@@ -1648,36 +1648,15 @@ TNode<HeapObject> CodeStubAssembler::Allocate(TNode<IntPtrT> size_in_bytes,
     }
     return heap_object;
   }
-  TNode<ExternalReference> top_address = ExternalConstant(
-      new_space
-          ? ExternalReference::new_space_allocation_top_address(isolate())
-          : ExternalReference::old_space_allocation_top_address(isolate()));
-
-#ifdef DEBUG
-  // New space is optional and if disabled both top and limit return
-  // kNullAddress.
-  if (ExternalReference::new_space_allocation_top_address(isolate())
-          .address() != kNullAddress) {
-    Address raw_top_address =
-        ExternalReference::new_space_allocation_top_address(isolate())
-            .address();
-    Address raw_limit_address =
-        ExternalReference::new_space_allocation_limit_address(isolate())
-            .address();
-
-    CHECK_EQ(kSystemPointerSize, raw_limit_address - raw_top_address);
-  }
-
-  DCHECK_EQ(kSystemPointerSize,
-            ExternalReference::old_space_allocation_limit_address(isolate())
-                    .address() -
-                ExternalReference::old_space_allocation_top_address(isolate())
-                    .address());
-#endif
-
+  TNode<ExternalReference> allocation_space =
+      IsolateField(new_space ? IsolateFieldId::kNewAllocationInfo
+                             : IsolateFieldId::kOldAllocationInfo);
+  TNode<IntPtrT> top_address =
+      IntPtrAdd(ReinterpretCast<IntPtrT>(allocation_space),
+                IntPtrConstant(LinearAllocationArea::kTopOffset));
   TNode<IntPtrT> limit_address =
-      IntPtrAdd(ReinterpretCast<IntPtrT>(top_address),
-                IntPtrConstant(kSystemPointerSize));
+      IntPtrAdd(ReinterpretCast<IntPtrT>(allocation_space),
+                IntPtrConstant(LinearAllocationArea::kLimitOffset));
 
   if (flags & AllocationFlag::kDoubleAlignment) {
     return AllocateRawDoubleAligned(size_in_bytes, flags,
@@ -14410,8 +14389,11 @@ void CodeStubAssembler::TrapAllocationMemento(TNode<JSObject> object,
   Label no_memento_found(this);
   Label top_check(this), map_check(this);
 
-  TNode<ExternalReference> new_space_top_address = ExternalConstant(
-      ExternalReference::new_space_allocation_top_address(isolate()));
+  TNode<ExternalReference> new_space =
+      IsolateField(IsolateFieldId::kNewAllocationInfo);
+  TNode<IntPtrT> new_space_top_address =
+      IntPtrAdd(ReinterpretCast<IntPtrT>(new_space),
+                IntPtrConstant(LinearAllocationArea::kTopOffset));
   const int kMementoMapOffset =
       ALIGN_TO_ALLOCATION_ALIGNMENT(JSArray::kHeaderSize);
   const int kMementoLastWordOffset =

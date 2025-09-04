@@ -132,10 +132,10 @@ int32_t MacroAssemblerBase::RootRegisterOffsetForExternalReferenceTableEntry(
 
 // static
 bool MacroAssemblerBase::IsAddressableThroughRootRegister(
-    Isolate* isolate, const ExternalReference& reference) {
+    Isolate* isolate, const ExternalReference& reference, int offset) {
   if (reference.IsIsolateFieldId()) return true;
 
-  Address address = reference.address();
+  Address address = reference.address() + offset;
   return isolate->root_register_addressable_region().contains(address);
 }
 

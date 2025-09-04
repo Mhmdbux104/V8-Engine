@@ -1081,9 +1081,10 @@ class V8_EXPORT_PRIVATE MacroAssembler : public MacroAssemblerBase {
   // If the operand is used more than once, use a scratch register
   // that is guaranteed not to be clobbered.
   MemOperand ExternalReferenceAsOperand(ExternalReference reference,
-                                        Register scratch);
-  MemOperand ExternalReferenceAsOperand(IsolateFieldId id) {
-    return ExternalReferenceAsOperand(ExternalReference::Create(id), no_reg);
+                                        Register scratch, int offset = 0);
+  MemOperand ExternalReferenceAsOperand(IsolateFieldId id, int offset = 0) {
+    return ExternalReferenceAsOperand(ExternalReference::Create(id), no_reg,
+                                      offset);
   }
 
   void Jump(Register target, Condition cond = al);

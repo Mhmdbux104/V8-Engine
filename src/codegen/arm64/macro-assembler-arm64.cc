@@ -2276,38 +2276,38 @@ void MacroAssembler::LoadRootRegisterOffset(Register destination,
 }
 
 MemOperand MacroAssembler::ExternalReferenceAsOperand(
-    ExternalReference reference, Register scratch) {
+    ExternalReference reference, Register scratch, int offset) {
   if (root_array_available()) {
     if (reference.IsIsolateFieldId()) {
-      return MemOperand(kRootRegister, reference.offset_from_root_register());
+      return MemOperand(kRootRegister,
+                        reference.offset_from_root_register() + offset);
     }
     if (options().enable_root_relative_access) {
-      intptr_t offset =
-          RootRegisterOffsetForExternalReference(isolate(), reference);
-      if (is_int32(offset)) {
-        return MemOperand(kRootRegister, static_cast<int32_t>(offset));
+      intptr_t root_offset =
+          RootRegisterOffsetForExternalReference(isolate(), reference) + offset;
+      if (is_int32(root_offset)) {
+        return MemOperand(kRootRegister, static_cast<int32_t>(root_offset));
       }
     }
     if (options().isolate_independent_code) {
-      if (IsAddressableThroughRootRegister(isolate(), reference)) {
+      if (IsAddressableThroughRootRegister(isolate(), reference, offset)) {
         // Some external references can be efficiently loaded as an offset from
         // kRootRegister.
-        intptr_t offset =
-            RootRegisterOffsetForExternalReference(isolate(), reference);
-        CHECK(is_int32(offset));
-        return MemOperand(kRootRegister, static_cast<int32_t>(offset));
-      } else {
-        // Otherwise, do a memory load from the external reference table.
-        Ldr(scratch,
-            MemOperand(kRootRegister,
-                       RootRegisterOffsetForExternalReferenceTableEntry(
-                           isolate(), reference)));
-        return MemOperand(scratch, 0);
+        intptr_t root_offset =
+            RootRegisterOffsetForExternalReference(isolate(), reference) +
+            offset;
+        CHECK(is_int32(root_offset));
+        return MemOperand(kRootRegister, static_cast<int32_t>(root_offset));
       }
+      // Otherwise, do a memory load from the external reference table.
+      Ldr(scratch, MemOperand(kRootRegister,
+                              RootRegisterOffsetForExternalReferenceTableEntry(
+                                  isolate(), reference)));
+      return MemOperand(scratch, offset);
     }
   }
   Mov(scratch, reference);
-  return MemOperand(scratch, 0);
+  return MemOperand(scratch, offset);
 }
 
 void MacroAssembler::Jump(Register target, Condition cond) {

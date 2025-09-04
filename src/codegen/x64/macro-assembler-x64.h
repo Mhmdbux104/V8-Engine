@@ -513,10 +513,12 @@ class V8_EXPORT_PRIVATE MacroAssembler
   // If the operand is used more than once, use a scratch register
   // that is guaranteed not to be clobbered.
   Operand ExternalReferenceAsOperand(ExternalReference reference,
-                                     Register scratch = kScratchRegister);
+                                     Register scratch = kScratchRegister,
+                                     int offset = 0);
 
-  Operand ExternalReferenceAsOperand(IsolateFieldId id) {
-    return ExternalReferenceAsOperand(ExternalReference::Create(id), no_reg);
+  Operand ExternalReferenceAsOperand(IsolateFieldId id, int offset = 0) {
+    return ExternalReferenceAsOperand(ExternalReference::Create(id), no_reg,
+                                      offset);
   }
 
   void Call(Register reg) { call(reg); }

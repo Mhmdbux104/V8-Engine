@@ -37,8 +37,9 @@ void AllocateRaw(MaglevAssembler* masm, Isolate* isolate,
   if (v8_flags.single_generation) {
     alloc_type = AllocationType::kOld;
   }
-  ExternalReference top = SpaceAllocationTopAddress(isolate, alloc_type);
-  ExternalReference limit = SpaceAllocationLimitAddress(isolate, alloc_type);
+  IsolateFieldId allocation_space = alloc_type == AllocationType::kYoung
+                                        ? IsolateFieldId::kNewAllocationInfo
+                                        : IsolateFieldId::kOldAllocationInfo;
   ZoneLabelRef done(masm);
   MaglevAssembler::TemporaryRegisterScope temps(masm);
   Register scratch = temps.AcquireScratch();
@@ -49,16 +50,20 @@ void AllocateRaw(MaglevAssembler* masm, Isolate* isolate,
   // {size_in_bytes}.
   Register new_top = object;
   // Check if there is enough space.
-  __ ldr(object, __ ExternalReferenceAsOperand(top, scratch));
+  __ ldr(object, __ ExternalReferenceAsOperand(
+                     allocation_space, LinearAllocationArea::kTopOffset));
   __ add(new_top, object, Operand(size_in_bytes), LeaveCC);
-  __ ldr(scratch, __ ExternalReferenceAsOperand(limit, scratch));
+  __ ldr(scratch, __ ExternalReferenceAsOperand(
+                      allocation_space, LinearAllocationArea::kLimitOffset));
   __ cmp(new_top, scratch);
   // Otherwise call runtime.
   __ JumpToDeferredIf(kUnsignedGreaterThanEqual, AllocateSlow<T>,
                       register_snapshot, object, AllocateBuiltin(alloc_type),
                       size_in_bytes, done);
   // Store new top and tag object.
-  __ Move(__ ExternalReferenceAsOperand(top, scratch), new_top);
+  __ Move(__ ExternalReferenceAsOperand(allocation_space,
+                                        LinearAllocationArea::kTopOffset),
+          new_top);
 #if V8_VERIFY_WRITE_BARRIERS
   if (v8_flags.verify_write_barriers) {
     ExternalReference last_young_allocation =
