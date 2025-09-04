@@ -16,6 +16,115 @@
       "message": "PTAL -- in a followup I\u0027ll try to make these tests register dynamically based on the golden files present.",
       "revId": "6d6f8b2d70f905dd9c4cc9bf6a565b66ffd67cd5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e8e790c_5e5131a5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-09-04T08:13:42Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "6d6f8b2d70f905dd9c4cc9bf6a565b66ffd67cd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "293800e7_e475e906",
+        "filename": "test/unittests/interpreter/bytecode-expectations-parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-09-04T08:13:42Z",
+      "side": 1,
+      "message": "```suggestion\n      // If it was not an escape sequence, emit the previous backslash.\n```",
+      "range": {
+        "startLine": 37,
+        "startChar": 61,
+        "endLine": 37,
+        "endChar": 70
+      },
+      "revId": "6d6f8b2d70f905dd9c4cc9bf6a565b66ffd67cd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92e0bc86_63cf0c04",
+        "filename": "test/unittests/interpreter/bytecode-expectations-parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-09-04T08:13:42Z",
+      "side": 1,
+      "message": "What if the last character was a backslash? Please either handle that case or add a DCHECK ensuring that doesn\u0027t happen.",
+      "range": {
+        "startLine": 49,
+        "startChar": 2,
+        "endLine": 49,
+        "endChar": 3
+      },
+      "revId": "6d6f8b2d70f905dd9c4cc9bf6a565b66ffd67cd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3cf83133_105160bc",
+        "filename": "test/unittests/interpreter/bytecode-expectations-parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-09-04T08:13:42Z",
+      "side": 1,
+      "message": "```suggestion\n  // Skip to the beginning of the options header.\n```",
+      "range": {
+        "startLine": 59,
+        "startChar": 42,
+        "endLine": 59,
+        "endChar": 48
+      },
+      "revId": "6d6f8b2d70f905dd9c4cc9bf6a565b66ffd67cd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2521e351_bc3d6bd9",
+        "filename": "test/unittests/interpreter/bytecode-expectations-parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-09-04T08:13:42Z",
+      "side": 1,
+      "message": "```suggestion\n    CHECK_GE(line.size(), 2u);  // We should have the indent.\n```",
+      "range": {
+        "startLine": 104,
+        "startChar": 54,
+        "endLine": 104,
+        "endChar": 60
+      },
+      "revId": "6d6f8b2d70f905dd9c4cc9bf6a565b66ffd67cd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
