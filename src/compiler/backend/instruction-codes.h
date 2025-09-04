@@ -109,6 +109,9 @@ inline RecordWriteMode WriteBarrierKindToRecordWriteMode(
   V(ArchStoreWithWriteBarrier)                             \
   V(ArchAtomicStoreWithWriteBarrier)                       \
   V(ArchStoreIndirectWithWriteBarrier)                     \
+  V(ArchStoreNoWriteBarrier)                               \
+  V(ArchAtomicStoreNoWriteBarrier)                         \
+  V(ArchStoreIndirectNoWriteBarrier)                       \
   V(AtomicLoadInt8)                                        \
   V(AtomicLoadUint8)                                       \
   V(AtomicLoadInt16)                                       \
