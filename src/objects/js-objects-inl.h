@@ -588,31 +588,38 @@ Tagged<Object> JSObject::InObjectPropertyAtPut(int index, Tagged<Object> value,
 void JSObject::InitializeBody(Tagged<Map> map, int start_offset,
                               bool is_slack_tracking_in_progress,
                               MapWord filler_map,
-                              Tagged<Object> undefined_filler) {
+                              Tagged<Object> undefined_filler,
+                              NewJSObjectType new_js_object_type) {
   int size = map->instance_size();
   int offset = start_offset;
 
-  // embedder data slots need to be initialized separately
-  if (MayHaveEmbedderFields(map)) {
-    int embedder_field_start = GetEmbedderFieldsStartOffset(map);
-    int embedder_field_count = GetEmbedderFieldCount(map);
+  DCHECK_IMPLIES(
+      new_js_object_type == NewJSObjectType::kNoEmbedderFieldsAndNoApiWrapper,
+      !MayHaveEmbedderFields(map));
+  if (new_js_object_type != NewJSObjectType::kNoEmbedderFieldsAndNoApiWrapper) {
+    // embedder data slots need to be initialized separately
+    if (MayHaveEmbedderFields(map)) {
+      int embedder_field_start = GetEmbedderFieldsStartOffset(map);
+      int embedder_field_count = GetEmbedderFieldCount(map);
 
-    // fill start with references to the undefined value object
-    DCHECK_LE(offset, embedder_field_start);
-    while (offset < embedder_field_start) {
-      WRITE_FIELD(*this, offset, undefined_filler);
-      offset += kTaggedSize;
-    }
+      // fill start with references to the undefined value object
+      DCHECK_LE(offset, embedder_field_start);
+      while (offset < embedder_field_start) {
+        WRITE_FIELD(*this, offset, undefined_filler);
+        offset += kTaggedSize;
+      }
 
-    // initialize embedder data slots
-    DCHECK_EQ(offset, embedder_field_start);
-    for (int i = 0; i < embedder_field_count; i++) {
-      // TODO(v8): consider initializing embedded data slots with Smi::zero().
-      EmbedderDataSlot(Tagged<JSObject>(*this), i).Initialize(undefined_filler);
-      offset += kEmbedderDataSlotSize;
+      // initialize embedder data slots
+      DCHECK_EQ(offset, embedder_field_start);
+      for (int i = 0; i < embedder_field_count; i++) {
+        // TODO(v8): consider initializing embedded data slots with Smi::zero().
+        EmbedderDataSlot(Tagged<JSObject>(*this), i)
+            .Initialize(undefined_filler);
+        offset += kEmbedderDataSlotSize;
+      }
+    } else {
+      DCHECK_EQ(0, GetEmbedderFieldCount(map));
     }
-  } else {
-    DCHECK_EQ(0, GetEmbedderFieldCount(map));
   }
 
   DCHECK_LE(offset, size);
