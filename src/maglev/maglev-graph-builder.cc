@@ -8115,7 +8115,8 @@ MaybeReduceResult MaglevGraphBuilder::TryBuildInlineCall(
 #endif
     compiler::SharedFunctionInfoRef shared,
     compiler::FeedbackCellRef feedback_cell, CallArguments& args,
-    const compiler::FeedbackSource& feedback_source) {
+    const compiler::FeedbackSource& feedback_source,
+    compiler::OptionalJSFunctionRef function_ref) {
   DCHECK_EQ(args.mode(), CallArguments::kDefault);
   if (!feedback_cell.feedback_vector(broker())) {
     // TODO(verwaest): Soft deopt instead?
@@ -8182,7 +8183,13 @@ MaybeReduceResult MaglevGraphBuilder::TryBuildInlineCall(
   CatchBlockDetails catch_details = GetTryCatchBlockForNonEagerInlining(
       generic_call->exception_handler_info());
   catch_details.deopt_frame_distance++;
-  float score = call_frequency / bytecode.length();
+  int total_size = bytecode.length();
+  if (function_ref.has_value()) {
+    if (compiler::OptionalCodeRef code = function_ref->code(broker())) {
+      total_size += code->GetInlinedBytecodeSize();
+    }
+  }
+  float score = call_frequency / total_size;
   MaglevCallSiteInfo* call_site = zone()->New<MaglevCallSiteInfo>(
       MaglevCallerDetails{
           arguments, &generic_call->lazy_deopt_info()->top_frame(),
@@ -10849,12 +10856,13 @@ MaybeReduceResult MaglevGraphBuilder::TryBuildCallKnownJSFunction(
     DCHECK(!shared.HasBuiltinId());
     res = BuildCallSelf(context_node, closure, new_target, shared, args);
   } else {
-    res = TryBuildCallKnownJSFunction(
-        context_node, closure, new_target,
+    res = TryBuildCallKnownJSFunction(context_node, closure, new_target,
 #ifdef V8_ENABLE_LEAPTIERING
-        function.dispatch_handle(),
+                                      function.dispatch_handle(),
 #endif
-        shared, function.raw_feedback_cell(broker()), args, feedback_source);
+                                      shared,
+                                      function.raw_feedback_cell(broker()),
+                                      args, feedback_source, function);
   }
   return res;
 }
@@ -10917,14 +10925,15 @@ MaybeReduceResult MaglevGraphBuilder::TryBuildCallKnownJSFunction(
 #endif
     compiler::SharedFunctionInfoRef shared,
     compiler::FeedbackCellRef feedback_cell, CallArguments& args,
-    const compiler::FeedbackSource& feedback_source) {
+    const compiler::FeedbackSource& feedback_source,
+    compiler::OptionalJSFunctionRef function_ref) {
   if (v8_flags.maglev_inlining) {
     RETURN_IF_DONE(TryBuildInlineCall(context, function, new_target,
 #ifdef V8_ENABLE_LEAPTIERING
                                       dispatch_handle,
 #endif
                                       shared, feedback_cell, args,
-                                      feedback_source));
+                                      feedback_source, function_ref));
   }
   return BuildCallKnownJSFunction(context, function, new_target,
 #ifdef V8_ENABLE_LEAPTIERING

@@ -1053,7 +1053,8 @@ class MaglevGraphBuilder {
 #endif
       compiler::SharedFunctionInfoRef shared,
       compiler::FeedbackCellRef feedback_cell, CallArguments& args,
-      const compiler::FeedbackSource& feedback_source);
+      const compiler::FeedbackSource& feedback_source,
+      compiler::OptionalJSFunctionRef function_ref = {});
   bool CanInlineCall(compiler::SharedFunctionInfoRef shared,
                      float call_frequency);
   bool IsFunctionSmall(compiler::SharedFunctionInfoRef shared,
@@ -1072,7 +1073,8 @@ class MaglevGraphBuilder {
 #endif
       compiler::SharedFunctionInfoRef shared,
       compiler::FeedbackCellRef feedback_cell, CallArguments& args,
-      const compiler::FeedbackSource& feedback_source);
+      const compiler::FeedbackSource& feedback_source,
+      compiler::OptionalJSFunctionRef function_ref = {});
   ValueNode* BuildGenericCall(ValueNode* target, Call::TargetType target_type,
                               const CallArguments& args);
   MaybeReduceResult TryReduceCallForConstant(
