@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0451e98_9583918d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-09-04T08:23:23Z",
+      "side": 1,
+      "message": "Matthias and Dominik, PTAL.\nMatthias for wasm and compiler, Dominik for heap.\n\nI think we can also do some follow-up cleanup to completely remove the external references for new/old top and limit. I\u0027m working on that.",
+      "revId": "07d3f264b2ed36d7af6dcd26f136d473bf7b925c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
