@@ -159,6 +159,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f5e2d34_bdc6f9f3",
+        "filename": "src/compiler/backend/riscv/instruction-selector-riscv64.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 4043735
+      },
+      "writtenOn": "2025-09-04T04:38:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "291362cc_c3d58a68",
+      "range": {
+        "startLine": 361,
+        "startChar": 4,
+        "endLine": 361,
+        "endChar": 11
+      },
+      "revId": "2d4b9db231edf29cf44ba883680ceb3746973164",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fd2b34f3_dca91493",

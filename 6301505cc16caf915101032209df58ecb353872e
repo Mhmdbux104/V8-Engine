@@ -130,6 +130,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c78ec64_c272f156",
+        "filename": "src/compiler/backend/riscv/instruction-selector-riscv64.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 4043735
+      },
+      "writtenOn": "2025-09-04T04:38:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8fac24cf_d0274530",
+      "range": {
+        "startLine": 214,
+        "startChar": 35,
+        "endLine": 214,
+        "endChar": 43
+      },
+      "revId": "6301505cc16caf915101032209df58ecb353872e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e3fd3a6_4dd64361",
+        "filename": "src/compiler/backend/riscv/instruction-selector-riscv64.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 4043735
+      },
+      "writtenOn": "2025-09-04T04:38:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d371e0f3_9c9c6b23",
+      "range": {
+        "startLine": 214,
+        "startChar": 12,
+        "endLine": 214,
+        "endChar": 25
+      },
+      "revId": "6301505cc16caf915101032209df58ecb353872e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5e1de3b8_d8952cdf",
@@ -167,6 +215,30 @@
       "side": 1,
       "message": "Done.",
       "parentUuid": "5e1de3b8_d8952cdf",
+      "range": {
+        "startLine": 215,
+        "startChar": 36,
+        "endLine": 215,
+        "endChar": 44
+      },
+      "revId": "6301505cc16caf915101032209df58ecb353872e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb5feb7c_85d015eb",
+        "filename": "src/compiler/backend/riscv/instruction-selector-riscv64.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 4043735
+      },
+      "writtenOn": "2025-09-04T04:38:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b4126568_674407ef",
       "range": {
         "startLine": 215,
         "startChar": 36,
@@ -224,6 +296,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ddacd72_8bf2b572",
+        "filename": "src/compiler/backend/riscv/instruction-selector-riscv64.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 4043735
+      },
+      "writtenOn": "2025-09-04T04:38:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "60e83b96_543b7fbb",
+      "range": {
+        "startLine": 226,
+        "startChar": 10,
+        "endLine": 226,
+        "endChar": 50
+      },
+      "revId": "6301505cc16caf915101032209df58ecb353872e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "12e2a60d_b7cc3a01",
@@ -261,6 +357,30 @@
       "side": 1,
       "message": "Done. Added \u0027CanCover(node, base)\u0027 check.",
       "parentUuid": "12e2a60d_b7cc3a01",
+      "range": {
+        "startLine": 230,
+        "startChar": 11,
+        "endLine": 230,
+        "endChar": 51
+      },
+      "revId": "6301505cc16caf915101032209df58ecb353872e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e17a8b2_c0fb3cf5",
+        "filename": "src/compiler/backend/riscv/instruction-selector-riscv64.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 4043735
+      },
+      "writtenOn": "2025-09-04T04:38:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a044f3e_e32ddab2",
       "range": {
         "startLine": 230,
         "startChar": 11,
