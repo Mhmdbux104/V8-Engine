@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf675248_c2046ff8",
+        "filename": "src/heap/code-range.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-09-04T09:14:09Z",
+      "side": 1,
+      "message": "Nit: I think the \"red zone\" should go to both (or either of) data_cage_ro_start/data_cage_ro_end. And those variables don\u0027t exist anymore, so probably should be renamed as well.",
+      "revId": "eeb723e0f93e9c36b5bb0c8b29ef9bae16fce7af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c440ff7_06585965",
+        "filename": "src/heap/code-range.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-09-04T09:14:09Z",
+      "side": 1,
+      "message": "Isn\u0027t this 16GB? kPtrComprCageBaseAlignment is already 1\u003c\u003c32, so 4GB?",
+      "revId": "eeb723e0f93e9c36b5bb0c8b29ef9bae16fce7af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4154337_ce9f91f7",
+        "filename": "src/heap/code-range.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-09-04T09:14:09Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be CHECK_LE here? Let\u0027s say our code cage starts add 4GB+2MB - then our red zone size should only be 6MB instead of the full 8MB.",
+      "revId": "eeb723e0f93e9c36b5bb0c8b29ef9bae16fce7af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
