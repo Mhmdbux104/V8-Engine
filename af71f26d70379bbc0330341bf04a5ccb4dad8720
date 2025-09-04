@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6c86737_c4f8efc0",
+        "filename": "src/compiler/turboshaft/memory-optimization-reducer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-04T08:33:06Z",
+      "side": 0,
+      "message": "I would keep this for JS since it requires one less addition than the Wasm version.",
+      "range": {
+        "startLine": 256,
+        "startChar": 0,
+        "endLine": 259,
+        "endChar": 79
+      },
+      "revId": "af71f26d70379bbc0330341bf04a5ccb4dad8720",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e635a11_7d12c341",
+        "filename": "src/compiler/turboshaft/memory-optimization-reducer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 542,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-04T08:33:06Z",
+      "side": 0,
+      "message": "same",
+      "range": {
+        "startLine": 538,
+        "startChar": 0,
+        "endLine": 542,
+        "endChar": 31
+      },
+      "revId": "af71f26d70379bbc0330341bf04a5ccb4dad8720",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
