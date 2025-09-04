@@ -88,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e624903_bf235240",
+        "filename": "src/heap/linear-allocation-area.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-09-04T12:47:07Z",
+      "side": 1,
+      "message": "I guess it\u0027s fine to disagree on this for now.\n\nIMO the code in this CL is in line with existing V8 code. In particular, we already have the `kSize` constant and rely on statically knowing the layout of this class. The `IsolateData` class has two fields of type `LinearAllocationArea`, and then uses custom calculations (using `LinearAllocationArea::kSize`) to compute the offsets used in generated code for accessing fields inside these classes. So all of this only works if we fully control the memory layout. We explicitly do *not* want to automatically adapt to any changes which might be allowed by the C++ spec. Explicitly specifying offsets is easier to maintain and to debug in this case than deriving values automatically.\nHappy to have more in-person discussion on this.\n\nI added the static_assert out standard layout, which totally makes sense.",
+      "parentUuid": "74561416_ad42f7b2",
+      "revId": "07d3f264b2ed36d7af6dcd26f136d473bf7b925c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "338d4a8f_472aee3e",
