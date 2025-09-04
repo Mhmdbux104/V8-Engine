@@ -16,6 +16,23 @@
       "message": "Need a new +1, please! :)",
       "revId": "3395d27df14f5f71fdab61fbc3c2be480d4ad60e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54c67b19_50c1a424",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-09-04T09:41:31Z",
+      "side": 1,
+      "message": "LGTM!",
+      "revId": "3395d27df14f5f71fdab61fbc3c2be480d4ad60e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
