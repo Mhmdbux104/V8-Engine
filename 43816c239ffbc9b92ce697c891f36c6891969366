@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0541a2fa_4e42d4bd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-09-04T11:52:00Z",
+      "side": 1,
+      "message": "Hey, I added functionality to the golden files to allow specifying arbitrary flags, so that you can define expectations tests with your flag. Here\u0027s an example, you can add more snippets if you want.",
+      "revId": "43816c239ffbc9b92ce697c891f36c6891969366",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
