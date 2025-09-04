@@ -3368,7 +3368,8 @@ Reduction JSCallReducer::ReduceObjectPrototypeHasOwnProperty(Node* node) {
               receiver_map.instance_descriptors(broker());
           for (InternalIndex key_index : InternalIndex::Range(nof)) {
             NameRef receiver_key =
-                descriptor_array.GetPropertyKey(broker(), key_index);
+                descriptor_array.GetPropertyKey(broker(), key_index)
+                    .UnpackIfThin(broker());
             Node* lhs = jsgraph()->HeapConstantNoHole(receiver_key.object());
             __ GotoIf(__ ReferenceEqual(TNode<Object>::UncheckedCast(lhs),
                                         TNode<Object>::UncheckedCast(name)),
