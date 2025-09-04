@@ -183,6 +183,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b2f1c9c_3bf6011f",
+        "filename": "src/compiler/backend/riscv/instruction-selector-riscv64.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-04T06:16:36Z",
+      "side": 1,
+      "message": "Ah yea, apologies, I thought that `index_op` was of type ShiftOp; I missed that you had just do a .Is and not a .Cast/.TryCast. Looks good with the new .Cast though.\n\n(in general, with Turboshaft, we avoid using `.input(\u003cnumber\u003e)`, and prefer instead using named getters like `.left()`/`.right()` and co, in order to avoid potential bugs that would arise when adding/removing inputs from an operation, or to avoid getting the wrong input because the operation doesn\u0027t have the expected type etc etc)",
+      "parentUuid": "9f5e2d34_bdc6f9f3",
+      "range": {
+        "startLine": 361,
+        "startChar": 4,
+        "endLine": 361,
+        "endChar": 11
+      },
+      "revId": "2d4b9db231edf29cf44ba883680ceb3746973164",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fd2b34f3_dca91493",
