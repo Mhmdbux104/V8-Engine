@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3830b78_30b99bd1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-09-04T09:06:00Z",
+      "side": 1,
+      "message": "ptal.\n\nIIUC, some of this fields are designed to be const but aren\u0027t because of limitations of our types. I added some DCHECKs for the invariants that should hold.",
+      "revId": "3ee827441a6e487b6d20a4f5c4d7b9607c52f51d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
