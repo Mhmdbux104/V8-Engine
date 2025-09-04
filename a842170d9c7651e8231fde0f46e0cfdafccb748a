@@ -220,6 +220,30 @@
       },
       "revId": "a842170d9c7651e8231fde0f46e0cfdafccb748a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd5b9a86_d8246839",
+        "filename": "src/objects/objects-inl.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 477,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-09-04T05:58:29Z",
+      "side": 1,
+      "message": "Right, but I thought that\u0027s the reason we also carved out the 8M red zone potentially in the middle of the code cage to prevent compressed values being less than 8M (and also main + trusted cages). Such that this comparison would be allowed on objects of all cages.",
+      "parentUuid": "eda78fe2_a655604c",
+      "range": {
+        "startLine": 477,
+        "startChar": 45,
+        "endLine": 477,
+        "endChar": 68
+      },
+      "revId": "a842170d9c7651e8231fde0f46e0cfdafccb748a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
