@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "905f1e5f_41621c54",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-09-04T13:36:11Z",
+      "side": 1,
+      "message": "Awesome, thanks a lot, @nikolaskaipel@google.com also had this issue as he\u0027s working a lot on our libfuzzers which require chromium integration... 👍",
+      "revId": "cbe6b75f2ee127ce33d3790babc2f475eb7504cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
