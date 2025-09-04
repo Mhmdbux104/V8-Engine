@@ -67,6 +67,23 @@
       "message": "Shouldn\u0027t this be CHECK_LE here? Let\u0027s say our code cage starts add 4GB+2MB - then our red zone size should only be 6MB instead of the full 8MB.",
       "revId": "eeb723e0f93e9c36b5bb0c8b29ef9bae16fce7af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff87a4e0_51ec03cb",
+        "filename": "src/heap/code-range.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-09-04T09:17:53Z",
+      "side": 1,
+      "message": "Nit: Maybe as a sanity check, we could check here after the loop that `CHECK_LE(number_of_red_zones, 1)`.",
+      "revId": "eeb723e0f93e9c36b5bb0c8b29ef9bae16fce7af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
