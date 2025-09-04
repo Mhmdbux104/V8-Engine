@@ -16,6 +16,24 @@
       "message": "Awesome, thanks a lot, @nikolaskaipel@google.com also had this issue as he\u0027s working a lot on our libfuzzers which require chromium integration... 👍",
       "revId": "cbe6b75f2ee127ce33d3790babc2f475eb7504cb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0c0af0f_731bb52e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-09-04T13:52:02Z",
+      "side": 1,
+      "message": "I can\u0027t promise this is the only presubmit script fix needed but it at least it made this CL work in Cider",
+      "parentUuid": "905f1e5f_41621c54",
+      "revId": "cbe6b75f2ee127ce33d3790babc2f475eb7504cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
