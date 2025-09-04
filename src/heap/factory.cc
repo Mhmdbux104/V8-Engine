@@ -3123,7 +3123,7 @@ Handle<JSGlobalObject> Factory::NewJSGlobalObject(
   Handle<JSGlobalObject> global(
       Cast<JSGlobalObject>(New(map, AllocationType::kOld)), isolate());
   InitializeJSObjectFromMap(*global, *dictionary, *map,
-                            NewJSObjectType::kAPIWrapper);
+                            NewJSObjectType::kMaybeEmbedderFieldsAndApiWrapper);
 
   // Create a new map for the global object.
   DirectHandle<Map> new_map = Map::CopyDropDescriptors(isolate(), map);
@@ -3146,7 +3146,11 @@ void Factory::InitializeJSObjectFromMap(Tagged<JSObject> obj,
                                         Tagged<Map> map,
                                         NewJSObjectType new_js_object_type) {
   DisallowGarbageCollection no_gc;
-  obj->set_raw_properties_or_hash(properties, kRelaxedStore);
+  if (V8_LIKELY(properties == *empty_fixed_array())) {
+    obj->set_raw_properties_or_hash(properties, SKIP_WRITE_BARRIER);
+  } else {
+    obj->set_raw_properties_or_hash(properties, kRelaxedStore);
+  }
   obj->initialize_elements();
   // TODO(1240798): Initialize the object's body using valid initial values
   // according to the object's initial map.  For example, if the map's
@@ -3155,19 +3159,23 @@ void Factory::InitializeJSObjectFromMap(Tagged<JSObject> obj,
   // fixed array (e.g. Heap::empty_fixed_array()).  Currently, the object
   // verification code has to cope with (temporarily) invalid objects.  See
   // for example, JSArray::JSArrayVerify).
-  DCHECK_EQ(IsJSApiWrapperObjectMap(map),
-            new_js_object_type == NewJSObjectType::kAPIWrapper);
-  InitializeJSObjectBody(obj, map,
-                         new_js_object_type == NewJSObjectType::kNoAPIWrapper
-                             ? JSObject::kHeaderSize
-                             : JSAPIObjectWithEmbedderSlots::kHeaderSize);
-  if (new_js_object_type == NewJSObjectType::kAPIWrapper) {
+  DCHECK_EQ(
+      IsJSApiWrapperObjectMap(map),
+      new_js_object_type == NewJSObjectType::kMaybeEmbedderFieldsAndApiWrapper);
+  InitializeJSObjectBody(
+      obj, map,
+      new_js_object_type == NewJSObjectType::kMaybeEmbedderFieldsAndNoApiWrapper
+          ? JSObject::kHeaderSize
+          : JSAPIObjectWithEmbedderSlots::kHeaderSize);
+  if (new_js_object_type ==
+      NewJSObjectType::kMaybeEmbedderFieldsAndApiWrapper) {
     CppHeapObjectWrapper(obj).InitializeCppHeapWrapper();
   }
 }
 
 void Factory::InitializeJSObjectBody(Tagged<JSObject> obj, Tagged<Map> map,
-                                     int start_offset) {
+                                     int start_offset,
+                                     NewJSObjectType new_js_object_type) {
   DisallowGarbageCollection no_gc;
   if (start_offset == map->instance_size()) return;
   DCHECK_LT(start_offset, map->instance_size());
@@ -3184,7 +3192,7 @@ void Factory::InitializeJSObjectBody(Tagged<JSObject> obj, Tagged<Map> map,
   bool in_progress = map->IsInobjectSlackTrackingInProgress();
   obj->InitializeBody(map, start_offset, in_progress,
                       ReadOnlyRoots(isolate()).one_pointer_filler_map_word(),
-                      *undefined_value());
+                      *undefined_value(), new_js_object_type);
   if (in_progress) {
     map->FindRootMap(isolate())->InobjectSlackTrackingStep(isolate());
   }
@@ -3412,7 +3420,7 @@ DirectHandle<JSModuleNamespace> Factory::NewJSModuleNamespace() {
   DirectHandle<JSModuleNamespace> module_namespace(
       Cast<JSModuleNamespace>(NewJSObjectFromMap(
           map, AllocationType::kYoung, DirectHandle<AllocationSite>::null(),
-          NewJSObjectType::kAPIWrapper)));
+          NewJSObjectType::kMaybeEmbedderFieldsAndApiWrapper)));
   FieldIndex index = FieldIndex::ForDescriptor(
       *map, InternalIndex(JSModuleNamespace::kToStringTagFieldIndex));
   module_namespace->FastPropertyAtPut(index, read_only_roots().Module_string(),
@@ -3557,7 +3565,7 @@ Handle<JSArrayBuffer> Factory::NewJSArrayBuffer(
   }
   auto result = Cast<JSArrayBuffer>(
       NewJSObjectFromMap(map, allocation, DirectHandle<AllocationSite>::null(),
-                         NewJSObjectType::kAPIWrapper));
+                         NewJSObjectType::kMaybeEmbedderFieldsAndApiWrapper));
   result->Setup(SharedFlag::kNotShared, resizable_by_js,
                 std::move(backing_store), isolate());
   return result;
@@ -3602,7 +3610,7 @@ MaybeHandle<JSArrayBuffer> Factory::NewJSArrayBufferAndBackingStore(
       isolate());
   auto array_buffer = Cast<JSArrayBuffer>(
       NewJSObjectFromMap(map, allocation, DirectHandle<AllocationSite>::null(),
-                         NewJSObjectType::kAPIWrapper));
+                         NewJSObjectType::kMaybeEmbedderFieldsAndApiWrapper));
   array_buffer->Setup(SharedFlag::kNotShared, resizable,
                       std::move(backing_store), isolate());
   return array_buffer;
@@ -3615,7 +3623,7 @@ Handle<JSArrayBuffer> Factory::NewJSSharedArrayBuffer(
       isolate());
   auto result = Cast<JSArrayBuffer>(NewJSObjectFromMap(
       map, AllocationType::kYoung, DirectHandle<AllocationSite>::null(),
-      NewJSObjectType::kAPIWrapper));
+      NewJSObjectType::kMaybeEmbedderFieldsAndApiWrapper));
   ResizableFlag resizable = backing_store->is_resizable_by_js()
                                 ? ResizableFlag::kResizable
                                 : ResizableFlag::kNotResizable;
@@ -3696,7 +3704,7 @@ Handle<JSArrayBufferView> Factory::NewJSArrayBufferView(
   Handle<JSArrayBufferView> array_buffer_view =
       Cast<JSArrayBufferView>(NewJSObjectFromMap(
           map, AllocationType::kYoung, DirectHandle<AllocationSite>::null(),
-          NewJSObjectType::kAPIWrapper));
+          NewJSObjectType::kMaybeEmbedderFieldsAndApiWrapper));
   DisallowGarbageCollection no_gc;
   Tagged<JSArrayBufferView> raw = *array_buffer_view;
   raw->set_elements(*elements, SKIP_WRITE_BARRIER);
@@ -3877,7 +3885,7 @@ Handle<JSGlobalProxy> Factory::NewUninitializedJSGlobalProxy(int size) {
   }
   Handle<JSGlobalProxy> proxy = Cast<JSGlobalProxy>(NewJSObjectFromMap(
       map, AllocationType::kOld, DirectHandle<AllocationSite>::null(),
-      NewJSObjectType::kAPIWrapper));
+      NewJSObjectType::kMaybeEmbedderFieldsAndApiWrapper));
   // Create identity hash early in case there is any JS collection containing
   // a global proxy key and needs to be rehashed after deserialization.
   proxy->GetOrCreateIdentityHash(isolate());
@@ -3916,7 +3924,7 @@ void Factory::ReinitializeJSGlobalProxy(DirectHandle<JSGlobalProxy> object,
 
   // Reinitialize the object from the constructor map.
   InitializeJSObjectFromMap(raw, *raw_properties_or_hash, *map,
-                            NewJSObjectType::kAPIWrapper);
+                            NewJSObjectType::kMaybeEmbedderFieldsAndApiWrapper);
   // Ensure that the object and constructor belongs to the same native context.
   DCHECK_EQ(object->map()->map(), constructor->map()->map());
 }
