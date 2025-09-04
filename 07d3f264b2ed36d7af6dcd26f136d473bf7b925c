@@ -72,6 +72,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "74561416_ad42f7b2",
+        "filename": "src/heap/linear-allocation-area.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-09-04T11:59:31Z",
+      "side": 1,
+      "message": "Acceptable yes but I don\u0027t like it at all.\n\nWe shouldn\u0027t manually calculate offsets and make assumptions on C++ object layout which (afaik) is mostly defined by the ABI and not even defined on a C++ language level.\nIt also makes it annoying if we ever add members, reorder members etc. which would \"just work\" using `offsetof`.\n\nThe differences between `static const` and `static constexpr` are negligible in most cases (you can still use it as template arguments, size of a c-array, ...), so there isn\u0027t much benefit of `constexpr` here.)\n\nIn either case we should also add a `static_assert(std::is_standard_layout_v\u003cLinearAllocationArea\u003e);` to ensure that `offsetof` is well-defined.",
+      "parentUuid": "093587d7_2bc87e3d",
+      "revId": "07d3f264b2ed36d7af6dcd26f136d473bf7b925c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "338d4a8f_472aee3e",
         "filename": "src/heap/linear-allocation-area.h",
         "patchSetId": 1

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a92012d0_36417add",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-09-04T11:59:31Z",
+      "side": 1,
+      "message": "+1, I don\u0027t want to block this on a disagreement on an implementation detail vs. the clear and major benefit that the refactoring provides. 😊",
+      "revId": "2bf7b878c58c3b34267725d99eeeb04367d98d52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
