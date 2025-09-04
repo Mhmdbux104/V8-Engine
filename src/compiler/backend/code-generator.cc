@@ -577,6 +577,7 @@ bool CodeGenerator::IsNextInAssemblyOrder(RpoNumber block) const {
 void CodeGenerator::RecordSafepoint(ReferenceMap* references, int pc_offset) {
   auto safepoint = safepoints()->DefineSafepoint(masm(), pc_offset);
 
+  // 017-JULIACHECK(FAIL) (loop variable 'tagged' binds to a temporary value produced by a range of type 'const GrowableBitVector' [-Werror,-Wrange-loop-bind-reference])
   for (int tagged : frame()->tagged_slots()) {
     safepoint.DefineTaggedStackSlot(tagged);
   }

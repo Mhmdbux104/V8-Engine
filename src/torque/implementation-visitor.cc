@@ -1639,7 +1639,8 @@ LayoutForInitialization ImplementationVisitor::GenerateLayoutForInitialization(
     const InitializerResults& initializer_results) {
   LayoutForInitialization layout;
   VisitResult offset;
-  for (Field f : class_type->ComputeAllFields()) {
+  // 029-JULIACHECK(PASS)
+  for (const Field& f : class_type->ComputeAllFields()) {
     if (f.offset.has_value()) {
       offset =
           VisitResult(TypeOracle::GetConstInt31Type(), ToString(*f.offset));

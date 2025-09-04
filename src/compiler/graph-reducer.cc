@@ -258,6 +258,7 @@ void GraphReducer::ReplaceWithValue(Node* node, Node* value, Node* effect,
   }
 
   // Requires distinguishing between value, effect and control edges.
+  // 004-JULIACHECK(FAIL)
   for (Edge edge : node->use_edges()) {
     Node* const user = edge.from();
     DCHECK(!user->IsDead());

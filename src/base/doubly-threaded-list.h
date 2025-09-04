@@ -134,7 +134,8 @@ class DoublyThreadedList {
   }
 
   bool ContainsSlow(T needle) const {
-    for (T element : *this) {
+    // 138-JULIACHECK(PASS)
+    for (const T& element : *this) {
       if (element == needle) {
         return true;
       }

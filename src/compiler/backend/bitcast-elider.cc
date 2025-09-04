@@ -45,6 +45,7 @@ bool OwnedByWord32Op(Node* node) {
 }
 
 void Replace(Node* node, Node* replacement) {
+  // 002-JULIACHECK(FAIL)
   for (Edge edge : node->use_edges()) {
     edge.UpdateTo(replacement);
   }

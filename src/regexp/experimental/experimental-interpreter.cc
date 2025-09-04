@@ -592,7 +592,8 @@ class NfaInterpreter {
 
     for (int i = lookarounds_.length() - 1; i >= 0; --i) {
       // Clean up left-over data from last iteration.
-      for (InterpreterThread t : blocked_threads_) {
+      // 021-JULIACHECK(PASS)
+      for (const InterpreterThread& t : blocked_threads_) {
         DestroyThread(t);
       }
       blocked_threads_.Rewind(0);
@@ -647,7 +648,9 @@ class NfaInterpreter {
                 LastInputIndex());
 
       // Clean up left-over data from last iteration.
-      for (InterpreterThread t : blocked_threads_) {
+      // 135-JULIACHECK(PASS)
+      // Also I wonder if this is an Actual Bug?  I don't Go Here but v fun if we aren't destroying threads
+      for (const InterpreterThread& t : blocked_threads_) {
         DestroyThread(t);
       }
       blocked_threads_.Rewind(0);
@@ -970,7 +973,8 @@ class NfaInterpreter {
           }
           best_match_thread_ = t;
 
-          for (InterpreterThread s : active_threads_) {
+          // 109-JULIACHECK(PASS)
+          for (const InterpreterThread& s : active_threads_) {
             DestroyThread(s);
           }
           active_threads_.Rewind(0);

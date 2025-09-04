@@ -350,7 +350,8 @@ void Interpreter::ForEachBytecode(
 #undef VALUE
   };
 
-  for (OperandScale operand_scale : kOperandScales) {
+  // 140-JULIACHECK(PASS)
+  for (const OperandScale& operand_scale : kOperandScales) {
     for (int i = 0; i < Bytecodes::kBytecodeCount; i++) {
       f(Bytecodes::FromByte(i), operand_scale);
     }

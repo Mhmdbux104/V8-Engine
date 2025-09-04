@@ -569,6 +569,7 @@ LoadElimination::AbstractState const* LoadElimination::AbstractState::AddField(
   AbstractState* that = zone->New<AbstractState>(*this);
   bool is_const = info.const_field_info.IsConst();
   AbstractFields& fields = is_const ? that->const_fields_ : that->fields_;
+  // 102-JULIACHECK(FAIL)
   for (int index : index_range) {
     int count_before = fields[index] ? fields[index]->count() : 0;
     if (fields[index]) {

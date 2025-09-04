@@ -39,7 +39,8 @@ class RegListBase {
 
   constexpr RegListBase() = default;
   constexpr RegListBase(std::initializer_list<RegisterT> regs) {
-    for (RegisterT reg : regs) {
+    // 007-JULIACHECK(PASS)
+    for (const RegisterT& reg : regs) {
       set(reg);
     }
   }

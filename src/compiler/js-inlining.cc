@@ -618,6 +618,7 @@ void JSInliner::InlineWasmFunction(Node* call, Node* inlinee_start,
                                        frame_state_inside, effect, control);
   effect = check_point;
 
+  // 020-JULIACHECK(FAIL)
   for (Edge edge : inlinee_start->use_edges()) {
     Node* use = edge.from();
     if (use == nullptr) continue;

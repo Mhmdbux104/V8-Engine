@@ -570,7 +570,8 @@ class GraphVisitor : public OutputGraphAssembler<GraphVisitor<AfterNext>,
     // Visiting Phis and collecting their new OpIndices.
     base::SmallVector<OpIndex, 64> new_phi_values;
     if constexpr (can_have_phis == CanHavePhis::kYes) {
-      for (OpIndex index : Asm().input_graph().OperationIndices(*input_block)) {
+      // 139-JULIACHECK(PASS)
+      for (const OpIndex& index : Asm().input_graph().OperationIndices(*input_block)) {
         if (ShouldSkipOperation(Asm().input_graph().Get(index))) continue;
         DCHECK_NOT_NULL(Asm().current_block());
         if (Asm().input_graph().Get(index).template Is<PhiOp>()) {
@@ -604,7 +605,8 @@ class GraphVisitor : public OutputGraphAssembler<GraphVisitor<AfterNext>,
     // operations.
     int phi_num = 0;
     bool stopped_early = false;
-    for (OpIndex index : base::IterateWithoutLast(
+    // 108-JULIACHECK(PASS)
+    for (const OpIndex& index : base::IterateWithoutLast(
              Asm().input_graph().OperationIndices(*input_block))) {
       if (ShouldSkipOperation(Asm().input_graph().Get(index))) continue;
       const Operation& op = Asm().input_graph().Get(index);

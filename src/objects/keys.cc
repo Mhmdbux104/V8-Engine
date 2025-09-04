@@ -847,6 +847,7 @@ void CommonCopyEnumKeysTo(Isolate* isolate, DirectHandle<Dictionary> dictionary,
   ReadOnlyRoots roots(isolate);
 
   AllowGarbageCollection allow_gc;
+  // 144-JULIACHECK(FAIL)
   for (InternalIndex i : dictionary->IterateEntries()) {
     Tagged<Object> key;
     if (!dictionary->ToKey(roots, i, &key)) continue;

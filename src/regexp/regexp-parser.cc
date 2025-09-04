@@ -1737,7 +1737,8 @@ void RegExpParserImpl<CharT>::PatchNamedBackReferences() {
 
     DCHECK_IMPLIES(!v8_flags.js_regexp_duplicate_named_groups,
                    capture_it->second->length() == 1);
-    for (int index : *capture_it->second) {
+    // 026-JULIACHECK(PASS)
+    for (const int& index : *capture_it->second) {
       ref->add_capture(GetCapture(index), zone());
     }
   }
@@ -1770,6 +1771,7 @@ ZoneVector<RegExpCapture*>* RegExpParserImpl<CharT>::GetNamedCaptures() {
 
   ZoneVector<RegExpCapture*>* flattened_named_captures =
       zone()->template New<ZoneVector<RegExpCapture*>>(zone());
+  // 105-JULIACHECK(FAIL)
   for (auto capture : *named_captures_) {
     DCHECK_IMPLIES(!v8_flags.js_regexp_duplicate_named_groups,
                    capture.second->length() == 1);

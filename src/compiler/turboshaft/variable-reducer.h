@@ -133,7 +133,8 @@ class VariableReducer : public RequiredOptimizationReducer<AfterNext> {
       auto active_loop_variables_end = table_.active_loop_variables.end();
       if (active_loop_variables_begin != active_loop_variables_end) {
         ZoneVector<std::pair<Variable, OpIndex>> pending_phis(__ phase_zone());
-        for (Variable var : table_.active_loop_variables) {
+        // 022-JULIACHECK(PASS)
+        for (const Variable& var : table_.active_loop_variables) {
           MaybeRegisterRepresentation rep = var.data().rep;
           DCHECK_NE(rep, MaybeRegisterRepresentation::None());
           V<Any> pending_loop_phi =

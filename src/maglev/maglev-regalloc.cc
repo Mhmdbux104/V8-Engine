@@ -1027,6 +1027,7 @@ bool StraightForwardRegisterAllocator::AllUsedRegistersLiveAt(
     }
     return true;
   };
+  // 107-JULIACHECK(???)
   return ForAllRegisters(general_registers_) &&
          ForAllRegisters(double_registers_);
 }
@@ -1990,7 +1991,7 @@ void StraightForwardRegisterAllocator::AssignFixedTemporaries(
     } else {
       printing_visitor_->os()
           << "Fixed Double Temporaries: " << fixed_temporaries << "\n";
-    }
+    }  // 013-JULIACHECK(???) (I'm puzzled what's being warned for?)
   }
 
   // After allocating the specific/fixed temporary registers, we empty the node
@@ -2065,6 +2066,7 @@ void StraightForwardRegisterAllocator::AssignArbitraryTemporaries(
   }
 
   DCHECK_GE(temporaries.Count(), num_temporaries_needed);
+  // 014-JULIACHECK(???) Oh. I think it might be grumpy about macros.
 
   node->regalloc_info()->temporaries<RegisterT>() = temporaries;
   if (v8_flags.trace_maglev_regalloc) {

@@ -2436,6 +2436,7 @@ Reduction JSTypedLowering::ReduceJSForInPrepare(Node* node) {
             simplified()->LoadField(AccessBuilder::ForFixedArrayLength()),
             cache_array_false, efalse, if_fixed_array);
       }
+      // 016-JULIACHECK(???) not sure what it's warning on
 
       // Rewrite the uses of the {node}.
       control = graph()->NewNode(common()->Merge(2), if_map, if_fixed_array);

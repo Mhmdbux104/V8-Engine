@@ -21,6 +21,7 @@ Reduction SimplifyTFLoops::Reduce(Node* node) {
 
   base::SmallVector<Edge, 4> control_uses;
 
+  // 024-JULIACHECK(FAIL) (loop variable 'edge' binds to a temporary value produced by a range of type 'UseEdges' [-Werror,-Wrange-loop-bind-reference])
   for (Edge edge : node->use_edges()) {
     Node* use = edge.from();
     if (!NodeProperties::IsPhi(use)) {

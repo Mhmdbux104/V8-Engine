@@ -413,9 +413,11 @@ class ParallelMoveResolver {
   bool RecursivelyEmitMoveChainTargets(ChainStartT chain_start,
                                        GapMoveTargets& targets) {
     bool has_cycle = false;
-    for (auto target : targets.registers) {
+    // 028-JULIACHECK(PASS)
+    for (const auto& target : targets.registers) {
       has_cycle |= ContinueEmitMoveChain(chain_start, target);
     }
+    // JULIACHECK (???? did this come up)
     for (int32_t target_slot : targets.stack_slots) {
       has_cycle |= ContinueEmitMoveChain(chain_start, target_slot);
     }

@@ -189,7 +189,8 @@ Handle<Dictionary> ShallowCopyDictionaryTemplate(
   Handle<Dictionary> dictionary =
       Dictionary::ShallowCopy(isolate, dictionary_template);
   // Clone all AccessorPairs in the dictionary.
-  for (InternalIndex i : dictionary->IterateEntries()) {
+  // 015-JULIACHECK(PASS)
+  for (const InternalIndex &i : dictionary->IterateEntries()) {
     Tagged<Object> value = dictionary->ValueAt(i);
     if (IsAccessorPair(value)) {
       DirectHandle<AccessorPair> pair(Cast<AccessorPair>(value), isolate);
@@ -205,7 +206,8 @@ bool SubstituteValues(Isolate* isolate, DirectHandle<Dictionary> dictionary,
                       RuntimeArguments& args) {
   // Replace all indices with proper methods.
   ReadOnlyRoots roots(isolate);
-  for (InternalIndex i : dictionary->IterateEntries()) {
+  // 010-JULIACHECK(PASS)
+  for (const InternalIndex& i : dictionary->IterateEntries()) {
     Tagged<Object> maybe_key = dictionary->KeyAt(i);
     if (!Dictionary::IsKey(roots, maybe_key)) continue;
     Handle<Object> key(maybe_key, isolate);
