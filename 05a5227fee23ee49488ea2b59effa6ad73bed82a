@@ -46,6 +46,30 @@
       },
       "revId": "05a5227fee23ee49488ea2b59effa6ad73bed82a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b22179db_dfaee11b",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3337,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-09-04T11:41:43Z",
+      "side": 1,
+      "message": "I figured it out -- it\u0027s because of the way the register optimizer works, it expects that `ForOfNext` will _unconditionally_ write into the `done` register, and therefore that the previous store of `True` into the `done` register is not observable.\n\nYou can take advantage of this by actually unconditionally writing `True` into `done` at the start of `ForOfNext`, before doing all the callbacks, and then you can move the `LoadTrue().Store(done)` into the `else` branch here.",
+      "parentUuid": "d5ca3830_9ca646bd",
+      "range": {
+        "startLine": 3336,
+        "startChar": 18,
+        "endLine": 3337,
+        "endChar": 49
+      },
+      "revId": "05a5227fee23ee49488ea2b59effa6ad73bed82a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
