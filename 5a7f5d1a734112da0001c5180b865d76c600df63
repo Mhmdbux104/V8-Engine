@@ -46,6 +46,30 @@
       },
       "revId": "5a7f5d1a734112da0001c5180b865d76c600df63",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4eb7704c_6aec5238",
+        "filename": "src/heap/linear-allocation-area.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-09-04T16:05:28Z",
+      "side": 1,
+      "message": "Actually, we can avoid most of the friendships (and more that would need to be added in https://crrev.com/c/6915236) by introducing new `IsolateFieldId`s for the top/limit of old and new space.\nI did that in a separate CL, I think that makes things even nicer: https://crrev.com/c/6916875",
+      "parentUuid": "68720947_cf87fb7a",
+      "range": {
+        "startLine": 102,
+        "startChar": 9,
+        "endLine": 102,
+        "endChar": 18
+      },
+      "revId": "5a7f5d1a734112da0001c5180b865d76c600df63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
