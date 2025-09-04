@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dcc3ce1c_dc6f7c82",
+        "filename": "src/compiler/backend/arm64/code-generator-arm64.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 1420,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-09-04T12:31:37Z",
+      "side": 1,
+      "message": "As discussed offline, I will add verification for those stores as a follow-up CL.",
+      "parentUuid": "8f987dab_3ea8d94d",
+      "range": {
+        "startLine": 1399,
+        "startChar": 0,
+        "endLine": 1420,
+        "endChar": 5
+      },
+      "revId": "cfc727d5966804a2ce4b29740caff2fa63289214",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "42da7c35_4e71b64d",
@@ -71,6 +95,30 @@
       "writtenOn": "2025-09-04T06:59:43Z",
       "side": 1,
       "message": "I would name these `SkippedWB` rather than `NoWB`, to make it clearer that they aren\u0027t supposed to be called as soon as there is a store without WB, but rather as soon as there is an elided WB and the verify_write_barriers flag.",
+      "range": {
+        "startLine": 112,
+        "startChar": 0,
+        "endLine": 114,
+        "endChar": 60
+      },
+      "revId": "cfc727d5966804a2ce4b29740caff2fa63289214",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0621f3ba_96e6348f",
+        "filename": "src/compiler/backend/instruction-codes.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-09-04T12:31:37Z",
+      "side": 1,
+      "message": "I like it, thanks!",
+      "parentUuid": "42da7c35_4e71b64d",
       "range": {
         "startLine": 112,
         "startChar": 0,
@@ -104,6 +152,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f9baf49_ad90d3c9",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 1980,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-09-04T12:31:37Z",
+      "side": 1,
+      "message": "As above.",
+      "parentUuid": "02add13b_fc0c524c",
+      "range": {
+        "startLine": 1966,
+        "startChar": 0,
+        "endLine": 1980,
+        "endChar": 5
+      },
+      "revId": "cfc727d5966804a2ce4b29740caff2fa63289214",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ed8b0191_479a5bae",
@@ -117,6 +189,24 @@
       "writtenOn": "2025-09-04T06:59:43Z",
       "side": 1,
       "message": "Maybe add a comment at the end of the line explaining what this is.",
+      "revId": "cfc727d5966804a2ce4b29740caff2fa63289214",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02811901_b3116296",
+        "filename": "src/compiler/write-barrier-kind.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-09-04T12:31:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed8b0191_479a5bae",
       "revId": "cfc727d5966804a2ce4b29740caff2fa63289214",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
