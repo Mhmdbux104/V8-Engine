@@ -16,6 +16,74 @@
       "message": "PTAL",
       "revId": "5605f41acffb3072a77c915ad27d5af7c7e2763d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c36b7b7_b44db492",
+        "filename": "src/regexp/regexp-code-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-09-04T05:09:05Z",
+      "side": 1,
+      "message": "Let\u0027s DCHECK the nibble_table size is as expected.",
+      "revId": "5605f41acffb3072a77c915ad27d5af7c7e2763d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca478b7e_31d8cacf",
+        "filename": "src/regexp/regexp-code-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-09-04T05:09:05Z",
+      "side": 1,
+      "message": "nit: consider `bit_index` to clarify.",
+      "revId": "5605f41acffb3072a77c915ad27d5af7c7e2763d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7f53155_b7f7b30e",
+        "filename": "src/regexp/regexp-code-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-09-04T05:09:05Z",
+      "side": 1,
+      "message": "A short comment please that mentions the relation between the bit index and ascii char code.",
+      "revId": "5605f41acffb3072a77c915ad27d5af7c7e2763d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8f0adf4_c8d89a2b",
+        "filename": "src/regexp/regexp-macro-assembler-tracer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 459,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-09-04T05:09:05Z",
+      "side": 1,
+      "message": "OrChar",
+      "revId": "5605f41acffb3072a77c915ad27d5af7c7e2763d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
