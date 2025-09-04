@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "66fef3b0_2328c55c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-09-04T09:11:49Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by Spellchecker: \"seperately\" is a possible misspelling of \"separately\".\n\nTo bypass Spellchecker,...\n\n\"seperately\" is a possible misspelling of \"separately\".\n\nTo bypass Spellchecker, add a footer with DISABLE_SPELLCHECKER",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 10
+      },
+      "revId": "3ee827441a6e487b6d20a4f5c4d7b9607c52f51d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "a3830b78_30b99bd1",
