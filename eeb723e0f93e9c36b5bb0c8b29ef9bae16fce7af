@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b55c712_24efdfce",
+        "filename": "src/heap/code-range.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-09-04T09:26:48Z",
+      "side": 1,
+      "message": "Good point. I simplified this picture and removed the variable names. This allowed for adding more cases.",
+      "parentUuid": "cf675248_c2046ff8",
+      "revId": "eeb723e0f93e9c36b5bb0c8b29ef9bae16fce7af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4c440ff7_06585965",
@@ -48,6 +66,24 @@
       "writtenOn": "2025-09-04T09:14:09Z",
       "side": 1,
       "message": "Isn\u0027t this 16GB? kPtrComprCageBaseAlignment is already 1\u003c\u003c32, so 4GB?",
+      "revId": "eeb723e0f93e9c36b5bb0c8b29ef9bae16fce7af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da9a8bca_7f06fc10",
+        "filename": "src/heap/code-range.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-09-04T09:26:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4c440ff7_06585965",
       "revId": "eeb723e0f93e9c36b5bb0c8b29ef9bae16fce7af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -69,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "83038711_22403fcd",
+        "filename": "src/heap/code-range.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-09-04T09:26:48Z",
+      "side": 1,
+      "message": "`red_zone_size` is 6MB in this case. It\u0027s computed from the adjusted start/end.\n\nThat said, I changed the check now to actually use AddressRegion::GetOverlap() which could actually be used instead if we see the crash going away.",
+      "parentUuid": "e4154337_ce9f91f7",
+      "revId": "eeb723e0f93e9c36b5bb0c8b29ef9bae16fce7af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ff87a4e0_51ec03cb",
@@ -82,6 +136,24 @@
       "writtenOn": "2025-09-04T09:17:53Z",
       "side": 1,
       "message": "Nit: Maybe as a sanity check, we could check here after the loop that `CHECK_LE(number_of_red_zones, 1)`.",
+      "revId": "eeb723e0f93e9c36b5bb0c8b29ef9bae16fce7af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6b8ba0a_b8fcf94a",
+        "filename": "src/heap/code-range.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-09-04T09:26:48Z",
+      "side": 1,
+      "message": "Yes, done",
+      "parentUuid": "ff87a4e0_51ec03cb",
       "revId": "eeb723e0f93e9c36b5bb0c8b29ef9bae16fce7af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
