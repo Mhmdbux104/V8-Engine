@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f5f6f34_83d02c2b",
+        "filename": "src/compiler/turboshaft/memory-optimization-reducer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-04T09:11:30Z",
+      "side": 0,
+      "message": "Mmmh, indeed, the instruction selector will fold this if everything goes well. I\u0027m wondering if we have instruction selector unit tests for this folding; if we don\u0027t, then we should (but no need to do it in this CL).\n\nIgnore my initial comment then :)",
+      "parentUuid": "80f8dbb3_3a0e6fe2",
+      "range": {
+        "startLine": 256,
+        "startChar": 0,
+        "endLine": 259,
+        "endChar": 79
+      },
+      "revId": "af71f26d70379bbc0330341bf04a5ccb4dad8720",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5e635a11_7d12c341",
@@ -61,6 +85,30 @@
       "writtenOn": "2025-09-04T08:33:06Z",
       "side": 0,
       "message": "same",
+      "range": {
+        "startLine": 538,
+        "startChar": 0,
+        "endLine": 542,
+        "endChar": 31
+      },
+      "revId": "af71f26d70379bbc0330341bf04a5ccb4dad8720",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1cb59ed_611d3b44",
+        "filename": "src/compiler/turboshaft/memory-optimization-reducer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 542,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-04T09:11:30Z",
+      "side": 0,
+      "message": "As discussed above: all good.",
+      "parentUuid": "5e635a11_7d12c341",
       "range": {
         "startLine": 538,
         "startChar": 0,
