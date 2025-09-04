@@ -22,6 +22,30 @@
       },
       "revId": "5a7f5d1a734112da0001c5180b865d76c600df63",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68720947_cf87fb7a",
+        "filename": "src/heap/linear-allocation-area.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-09-04T13:55:51Z",
+      "side": 1,
+      "message": "Ah, right!\nI like the solution with constexpr accessors. I don\u0027t really see the benefit of making the offsets private, by did that as well.",
+      "parentUuid": "cbfd1a5d_0ada68ec",
+      "range": {
+        "startLine": 102,
+        "startChar": 9,
+        "endLine": 102,
+        "endChar": 18
+      },
+      "revId": "5a7f5d1a734112da0001c5180b865d76c600df63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

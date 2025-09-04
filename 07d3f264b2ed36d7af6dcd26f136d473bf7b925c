@@ -124,6 +124,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c82f8ab_6ed2286d",
+        "filename": "src/heap/linear-allocation-area.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-09-04T13:55:51Z",
+      "side": 1,
+      "message": "Right. Still doesn\u0027t hurt to have it a second time where we use `offsetof` and again rely on this.",
+      "parentUuid": "51a2a34f_92fd1598",
+      "revId": "07d3f264b2ed36d7af6dcd26f136d473bf7b925c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "338d4a8f_472aee3e",
