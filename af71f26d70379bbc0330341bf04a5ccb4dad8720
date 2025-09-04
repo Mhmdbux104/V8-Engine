@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "80f8dbb3_3a0e6fe2",
+        "filename": "src/compiler/turboshaft/memory-optimization-reducer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-09-04T08:57:40Z",
+      "side": 0,
+      "message": "I was assuming that that would be folded away by a following step. In the end, it\u0027s \"(kRootRegister + offset1) + offset2\".\nIf not, we can also split the existing isolate fields in three, for the three pointers they contain. Then we can address each one directly.",
+      "parentUuid": "e6c86737_c4f8efc0",
+      "range": {
+        "startLine": 256,
+        "startChar": 0,
+        "endLine": 259,
+        "endChar": 79
+      },
+      "revId": "af71f26d70379bbc0330341bf04a5ccb4dad8720",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5e635a11_7d12c341",
         "filename": "src/compiler/turboshaft/memory-optimization-reducer.h",
         "patchSetId": 1
