@@ -16,6 +16,23 @@
       "message": "PTAL again. I\u0027ve updated the CL to match maglev behavior, i.e. only unpack when needed. The `descriptor_array.GetPropertyKey` unpacking was removed because GetPropertyKey already guarantees return_value.IsUniqueName.",
       "revId": "eff7fc95cb9571506b6bacff7aa97d17abf6f6c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6cf5225_2ffb26be",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-05T06:34:33Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "eff7fc95cb9571506b6bacff7aa97d17abf6f6c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
