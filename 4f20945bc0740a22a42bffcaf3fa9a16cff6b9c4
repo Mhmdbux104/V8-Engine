@@ -16,6 +16,29 @@
       "message": "Lost +1",
       "revId": "4f20945bc0740a22a42bffcaf3fa9a16cff6b9c4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe34f2fe_64c391d5",
+        "filename": "src/objects/slots-inl.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 494,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-09-05T12:52:33Z",
+      "side": 1,
+      "message": "nit: this could call the Tagged_t overload now.",
+      "range": {
+        "startLine": 494,
+        "startChar": 5,
+        "endLine": 494,
+        "endChar": 17
+      },
+      "revId": "4f20945bc0740a22a42bffcaf3fa9a16cff6b9c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
