@@ -16,6 +16,41 @@
       "message": "Michael, PTAL. This allows to remove most friendships from LinearAllocationArea by computing direct offsets to the top and limit fields in IsolateData.",
       "revId": "9355fbd5d3d5ac6d39851e424abad53ff9c24c0d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d2d7e12_6acbbd59",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-09-05T10:49:05Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "9355fbd5d3d5ac6d39851e424abad53ff9c24c0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3d8fa37_993b6d7f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-09-05T10:49:05Z",
+      "side": 1,
+      "message": "Nice!",
+      "parentUuid": "e2468d2f_147c080d",
+      "revId": "9355fbd5d3d5ac6d39851e424abad53ff9c24c0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
