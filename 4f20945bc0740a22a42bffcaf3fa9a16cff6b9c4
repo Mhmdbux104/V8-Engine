@@ -39,6 +39,30 @@
       },
       "revId": "4f20945bc0740a22a42bffcaf3fa9a16cff6b9c4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae62b919_455984ae",
+        "filename": "src/objects/slots-inl.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 494,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-09-05T13:13:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fe34f2fe_64c391d5",
+      "range": {
+        "startLine": 494,
+        "startChar": 5,
+        "endLine": 494,
+        "endChar": 17
+      },
+      "revId": "4f20945bc0740a22a42bffcaf3fa9a16cff6b9c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
