@@ -16,6 +16,115 @@
       "message": "PTAL!",
       "revId": "ea14830a1652204b74887cad11760e41f47538db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c56b422c_be6133ce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-05T08:32:52Z",
+      "side": 1,
+      "message": "Just some initial comments.\n\nI am somewhat unconvinced that this is correct, since recorded hints during graph building don\u0027t only depend on the ValueRepresentation of the emitted node. For instance, GetHoleyFloat64ForToNumber records a HoleyFloat64 hint, but then can insert a CheckedNumberOrOddballToFloat64, which has Float64 representation rather than HoleyFloat64. This example is probably harmless.. but I think that we should spend a bit of time thinking about all possibilities.\n\nI see that tests are green, which is a good sign... It will be interesting to see what pinpoint shows: regressions could be a sign that something is wrong here. Another way to spot something wrong would be to use this new recomputation of phi hints with the default Maglev pipeline (with eager inlining), and check that 1) tests are green and 2) pinpoint doesn\u0027t regress.",
+      "revId": "ea14830a1652204b74887cad11760e41f47538db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45d5a1bd_71f846db",
+        "filename": "src/maglev/maglev-post-hoc-optimizations-processors.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-05T08:32:52Z",
+      "side": 1,
+      "message": "`is_loop_header`",
+      "range": {
+        "startLine": 38,
+        "startChar": 9,
+        "endLine": 38,
+        "endChar": 20
+      },
+      "revId": "ea14830a1652204b74887cad11760e41f47538db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51820aab_3330fce3",
+        "filename": "src/maglev/maglev-post-hoc-optimizations-processors.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-05T08:32:52Z",
+      "side": 1,
+      "message": "Put this before the loop and make it early return",
+      "range": {
+        "startLine": 71,
+        "startChar": 7,
+        "endLine": 73,
+        "endChar": 9
+      },
+      "revId": "ea14830a1652204b74887cad11760e41f47538db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a74dfba1_7ad29c06",
+        "filename": "src/maglev/maglev-post-hoc-optimizations-processors.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-05T08:32:52Z",
+      "side": 1,
+      "message": "I think that you should just skip ReturnedValue here (at least, the value_representation is going to be Tagged, which is probably not what you want).\n\nProbably you want something like\n```\nif (input.node()-\u003eIs\u003cReturnedValue\u003e()) {\n  process the input of the ReturnedValue instead of input.node()\n} \n```\nno?",
+      "range": {
+        "startLine": 74,
+        "startChar": 19,
+        "endLine": 74,
+        "endChar": 44
+      },
+      "revId": "ea14830a1652204b74887cad11760e41f47538db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce379000_3f233091",
+        "filename": "src/maglev/maglev-post-hoc-optimizations-processors.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-05T08:32:52Z",
+      "side": 1,
+      "message": "These should probably produced TruncatedInt32 UseRepr rather than Int32",
+      "range": {
+        "startLine": 75,
+        "startChar": 19,
+        "endLine": 76,
+        "endChar": 67
+      },
+      "revId": "ea14830a1652204b74887cad11760e41f47538db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
