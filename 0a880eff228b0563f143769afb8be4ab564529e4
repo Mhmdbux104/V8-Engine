@@ -16,6 +16,24 @@
       "message": "We should remove StoreDoubleField as well.",
       "revId": "0a880eff228b0563f143769afb8be4ab564529e4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9d1beca_735326a4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-09-05T09:04:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "878985c1_fc55b578",
+      "revId": "0a880eff228b0563f143769afb8be4ab564529e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
