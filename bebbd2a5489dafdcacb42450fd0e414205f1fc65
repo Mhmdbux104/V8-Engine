@@ -16,6 +16,24 @@
       "message": "Is it possible to have typed arrays that view data outside the v8 sandbox (eg. `AudioBuffer`/`GPUBuffer`?) and if so would this check and the one below cause regressions for v8 embedders?",
       "revId": "bebbd2a5489dafdcacb42450fd0e414205f1fc65",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df04e66a_ffb7908f",
+        "filename": "src/objects/elements.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 3453,
+      "author": {
+        "id": 3247695
+      },
+      "writtenOn": "2025-09-05T15:54:43Z",
+      "side": 1,
+      "message": "Please ignore the above comment. It\u0027s [not possible to have backing stores outside the sandbox](https://source.chromium.org/chromium/chromium/src/+/main:v8/src/api/api.cc;l\u003d9170-9175;drc\u003d07d9e6615fd051f1447bb464057b5aa14cfebf11) when it\u0027s enabled to begin with.",
+      "parentUuid": "226a8c69_625d2055",
+      "revId": "bebbd2a5489dafdcacb42450fd0e414205f1fc65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
