@@ -951,6 +951,10 @@ BytecodeArrayBuilder& BytecodeArrayBuilder::ForOfNext(Register object,
                                                       Register next,
                                                       RegisterList value_done) {
   DCHECK_EQ(2, value_done.register_count());
+  // Set `done` to True so if the next() call in the slow path throws,
+  // the return() on the iterator will not be called.
+  // LoadTrue();
+  // StoreAccumulatorInRegister(value_done[1]);
   OutputForOfNext(object, next, value_done);
   return *this;
 }

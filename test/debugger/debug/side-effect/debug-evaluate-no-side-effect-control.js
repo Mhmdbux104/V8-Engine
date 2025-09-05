@@ -63,7 +63,8 @@ var successes = [
         return e.message;
       }
     })()`
-  ],
+  ]
+  ,
   [6,
    `(function() {  // Iterator.prototype.next performs stores.
       var sum = 0;
@@ -85,6 +86,7 @@ function listener(event, exec_state, event_data, data) {
   if (event != Debug.DebugEvent.Break) return;
   try {
     successes.forEach(function ([expectation, source]) {
+      print(exec_state.frame(0).evaluate(source, true).value());
       assertEquals(expectation,
                    exec_state.frame(0).evaluate(source, true).value());
     });
