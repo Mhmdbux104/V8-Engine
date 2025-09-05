@@ -52,6 +52,24 @@
       "parentUuid": "c877e27a_f45fca47",
       "revId": "ea0b76e8ca6e3db56cd90efa56522d7cfe373d04",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e896d6b2_e13de93c",
+        "filename": "src/builtins/riscv/builtins-riscv.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3050,
+      "author": {
+        "id": 1464828
+      },
+      "writtenOn": "2025-09-05T05:54:52Z",
+      "side": 1,
+      "message": "And i think there can add \n```suggestion\n#ifdefine  CAN_USE_RVV\n  SaveVectorRegisters(masm, kSavedVectorRegs);\n#endif\n```\nThe cpu.cc can\u0027t check RVV extension for now.",
+      "parentUuid": "a61e8ca7_211a91a3",
+      "revId": "ea0b76e8ca6e3db56cd90efa56522d7cfe373d04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
