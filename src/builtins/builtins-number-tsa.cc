@@ -369,6 +369,7 @@ class NumberBuiltinsAssemblerTS
       CombineFeedbackOnException(BinaryOperationFeedback::kAny);
       V<BigInt> result = CallBuiltin_BigIntAdd(
           isolate(), context, V<BigInt>::Cast(lhs), V<BigInt>::Cast(rhs));
+      CombineFeedback(BinaryOperationFeedback::kBigInt);
       GOTO(done, result);
     }
 
@@ -405,6 +406,34 @@ TS_BUILTIN(Add_WithFeedback, NumberBuiltinsAssemblerTS) {
 
   SetFeedbackSlot(slot);
   SetFeedbackVector(feedback_vector);
+
+  DebugPrint("== Float64 ==");
+  DebugPrint(__ Float64Constant(1.1));
+  DebugPrint("f64 = ", __ Float64Constant(-3.124));
+  DebugPrint("maxf= ", __ Float64Constant(std::numeric_limits<double>::max()));
+  DebugPrint("nan = ",
+             __ Float64Constant(std::numeric_limits<double>::quiet_NaN()));
+
+  DebugPrint("\n== Float32 ==");
+  DebugPrint(__ Float32Constant(2.2));
+  DebugPrint("f32 = ", __ Float32Constant(-3.124));
+  DebugPrint("maxf= ", __ Float32Constant(std::numeric_limits<float>::max()));
+  DebugPrint("nan = ",
+             __ Float32Constant(std::numeric_limits<float>::quiet_NaN()));
+
+  DebugPrint("\n== Word64 ==");
+  DebugPrint(__ Word64Constant(static_cast<uint64_t>(3)));
+  DebugPrint("w64 = ", __ Word64Constant(static_cast<uint64_t>(13333337)));
+  DebugPrint("maxw=", __ Word64Constant(std::numeric_limits<uint64_t>::max()));
+
+  DebugPrint("\n== Word32 ==");
+  DebugPrint(__ Word32Constant(static_cast<uint32_t>(3)));
+  DebugPrint("w32 = ", __ Word32Constant(static_cast<uint32_t>(13333337)));
+  DebugPrint("maxw=", __ Word32Constant(std::numeric_limits<uint32_t>::max()));
+
+  DebugPrint("\n== Other ==");
+  DebugPrint("lhs = ", lhs);
+  DebugPrint("rhs = ", rhs);
 
   V<Object> result = AddWithFeedback(
       context, lhs, rhs, UpdateFeedbackMode::kGuaranteedFeedback, false);

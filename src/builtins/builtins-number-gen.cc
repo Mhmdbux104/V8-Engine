@@ -68,6 +68,7 @@ DEF_BINOP(Add_RhsIsStringConstant_Internalize_WithFeedback,
                                                                      \
     Return(result);                                                  \
   }
+
 DEF_BINOP(Add_Baseline, Generate_AddWithFeedback)
 DEF_BINOP(Subtract_Baseline, Generate_SubtractWithFeedback)
 DEF_BINOP(Multiply_Baseline, Generate_MultiplyWithFeedback)
