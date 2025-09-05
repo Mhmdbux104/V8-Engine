@@ -1882,6 +1882,8 @@ bool MarkCompactCollector::IsUnmarkedSharedHeapObject(Heap* client_heap,
 void MarkCompactCollector::MarkRoots(RootVisitor* root_visitor) {
   Isolate* const isolate = heap_->isolate();
 
+  DCHECK(evacuation_candidates_with_running_code_.empty());
+
   // Mark the heap roots including global variables, stack variables,
   // etc., and all objects reachable from them.
   heap_->IterateRoots(
@@ -4478,9 +4480,9 @@ static Tagged<String> UpdateReferenceInExternalStringTableEntry(
 void MarkCompactCollector::EvacuatePrologue() {
   // New space.
   if (NewSpace* new_space = heap_->new_space()) {
-    DCHECK(new_space_evacuation_pages_.empty());
+    DCHECK(new_space_evacuation_candidates_.empty());
     std::copy_if(new_space->begin(), new_space->end(),
-                 std::back_inserter(new_space_evacuation_pages_),
+                 std::back_inserter(new_space_evacuation_candidates_),
                  [](PageMetadata* p) { return p->live_bytes() > 0; });
     if (!v8_flags.minor_ms) {
       SemiSpaceNewSpace::From(new_space)->SwapSemiSpaces();
@@ -4492,19 +4494,9 @@ void MarkCompactCollector::EvacuatePrologue() {
     new_lo_space->Flip();
     new_lo_space->ResetPendingObject();
   }
-
-  // Old space.
-  DCHECK(old_space_evacuation_pages_.empty());
-  old_space_evacuation_pages_ = std::move(evacuation_candidates_);
-  evacuation_candidates_.clear();
-  DCHECK(evacuation_candidates_.empty());
 }
 
 void MarkCompactCollector::EvacuateEpilogue() {
-  aborted_evacuation_candidates_due_to_oom_.clear();
-  aborted_evacuation_candidates_due_to_flags_.clear();
-  aborted_evacuation_candidates_due_to_running_code_.clear();
-
   // New space.
   if (heap_->new_space()) {
     DCHECK_EQ(0, heap_->new_space()->Size());
@@ -4512,7 +4504,7 @@ void MarkCompactCollector::EvacuateEpilogue() {
 
   // Release evacuation candidates that were successfully processed and re-add
   // aborted pages to the sweeper.
-  for (PageMetadata* page : old_space_evacuation_pages_) {
+  for (PageMetadata* page : evacuation_candidates_) {
     DCHECK(page->is_evacuation_candidate());
     if (page->evacuation_was_aborted()) {
       // Fix up page flags and re-add aborted pages back to the sweeper.
@@ -4525,7 +4517,7 @@ void MarkCompactCollector::EvacuateEpilogue() {
       ReleasePage(static_cast<PagedSpace*>(page->owner()), page);
     }
   }
-  old_space_evacuation_pages_.clear();
+  evacuation_candidates_.clear();
   compacting_ = false;
 
 #ifdef DEBUG
@@ -4974,8 +4966,7 @@ class PrecisePagePinningVisitor final : public RootVisitor {
     if (!page->is_evacuation_candidate()) {
       return;
     }
-    collector_->ReportAbortedEvacuationCandidateDueToFlags(
-        PageMetadata::cast(page));
+    collector_->ReportAbortedEvacuationCandidate(PageMetadata::cast(page));
   }
 
   MarkCompactCollector* const collector_;
@@ -5011,13 +5002,17 @@ void MarkCompactCollector::EvacuatePagesInParallel() {
       evacuation_items;
   intptr_t live_bytes = 0;
 
+  // So far no evacuation candidates were aborted. This method now collects
+  // those before starting evacuation.
+  DCHECK(aborted_evacuation_candidates_.empty());
+
   PinPreciseRootsIfNeeded();
 
   // Evacuation of new space pages cannot be aborted, so it needs to run
   // before old space evacuation.
   bool force_page_promotion =
       heap_->IsGCWithStack() && !v8_flags.compact_with_stack;
-  for (PageMetadata* page : new_space_evacuation_pages_) {
+  for (PageMetadata* page : new_space_evacuation_candidates_) {
     intptr_t live_bytes_on_page = page->live_bytes();
     DCHECK_LT(0, live_bytes_on_page);
     live_bytes += live_bytes_on_page;
@@ -5035,15 +5030,19 @@ void MarkCompactCollector::EvacuatePagesInParallel() {
     evacuation_items.emplace_back(ParallelWorkItem{}, page);
   }
 
-  for (PageMetadata* page :
-       aborted_evacuation_candidates_due_to_running_code_) {
-    ReportAbortedEvacuationCandidateDueToFlags(page);
+  for (PageMetadata* page : evacuation_candidates_with_running_code_) {
+    // Now that no concurrent thread is running at the moment, we can set the
+    // proper flags to abort evacuation for code pages with InstructionStreams
+    // running on the stack.
+    ReportAbortedEvacuationCandidate(page);
   }
+
+  evacuation_candidates_with_running_code_.clear();
 
   if (heap_->IsGCWithStack()) {
     if (!v8_flags.compact_with_stack) {
-      for (PageMetadata* page : old_space_evacuation_pages_) {
-        ReportAbortedEvacuationCandidateDueToFlags(page);
+      for (PageMetadata* page : evacuation_candidates_) {
+        ReportAbortedEvacuationCandidate(page);
       }
     }
   } else {
@@ -5056,14 +5055,14 @@ void MarkCompactCollector::EvacuatePagesInParallel() {
     // when stress testing.
     const double kFraction = 0.05;
 
-    for (PageMetadata* page : old_space_evacuation_pages_) {
+    for (PageMetadata* page : evacuation_candidates_) {
       if (heap_->isolate()->fuzzer_rng()->NextDouble() < kFraction) {
-        ReportAbortedEvacuationCandidateDueToFlags(page);
+        ReportAbortedEvacuationCandidate(page);
       }
     }
   }
 
-  for (PageMetadata* page : old_space_evacuation_pages_) {
+  for (PageMetadata* page : evacuation_candidates_) {
     if (page->evacuation_was_aborted()) {
       continue;
     }
@@ -5083,12 +5082,14 @@ void MarkCompactCollector::EvacuatePagesInParallel() {
       if (marking_state_->IsMarked(object)) {
         heap_->lo_space()->PromoteNewLargeObject(current);
         current->set_will_be_promoted(true);
-        promoted_large_pages_.push_back(current);
+        new_space_promoted_large_pages_.push_back(current);
         evacuation_items.emplace_back(ParallelWorkItem{}, current);
       }
     }
     new_lo_space->set_objects_size(0);
   }
+
+  DCHECK(partially_evacuated_pages_.empty());
 
   const size_t pages_count = evacuation_items.size();
   size_t wanted_num_tasks = 0;
@@ -5141,7 +5142,7 @@ void MarkCompactCollector::Evacuate() {
   {
     TRACE_GC(heap_->tracer(), GCTracer::Scope::MC_EVACUATE_CLEAN_UP);
 
-    for (PageMetadata* p : new_space_evacuation_pages_) {
+    for (PageMetadata* p : new_space_evacuation_candidates_) {
       AllocationSpace owner_identity = p->owner_identity();
       USE(owner_identity);
       if (p->will_be_promoted()) {
@@ -5161,9 +5162,9 @@ void MarkCompactCollector::Evacuate() {
         }
       }
     }
-    new_space_evacuation_pages_.clear();
+    new_space_evacuation_candidates_.clear();
 
-    for (LargePageMetadata* p : promoted_large_pages_) {
+    for (LargePageMetadata* p : new_space_promoted_large_pages_) {
       DCHECK(p->will_be_promoted());
       p->set_will_be_promoted(false);
       Tagged<HeapObject> object = p->GetObject();
@@ -5173,7 +5174,7 @@ void MarkCompactCollector::Evacuate() {
       }
       p->marking_progress_tracker().ResetIfEnabled();
     }
-    promoted_large_pages_.clear();
+    new_space_promoted_large_pages_.clear();
   }
 
   {
@@ -5931,11 +5932,10 @@ void MarkCompactCollector::UpdatePointersInPointerTables() {
 void MarkCompactCollector::ReportAbortedEvacuationCandidateDueToOOM(
     Address failed_start, PageMetadata* page) {
   base::MutexGuard guard(&mutex_);
-  aborted_evacuation_candidates_due_to_oom_.push_back(
-      std::make_pair(failed_start, page));
+  partially_evacuated_pages_.push_back(std::make_pair(failed_start, page));
 }
 
-void MarkCompactCollector::ReportAbortedEvacuationCandidateDueToFlags(
+void MarkCompactCollector::ReportAbortedEvacuationCandidate(
     PageMetadata* page) {
   if (page->evacuation_was_aborted()) {
     // There could be multiple references leading to pages that should be
@@ -5943,12 +5943,7 @@ void MarkCompactCollector::ReportAbortedEvacuationCandidateDueToFlags(
     return;
   }
   page->AbortEvacuation();
-  aborted_evacuation_candidates_due_to_flags_.push_back(page);
-}
-
-void MarkCompactCollector::ReportAbortedEvacuationCandidateDueToRunningCode(
-    PageMetadata* page) {
-  aborted_evacuation_candidates_due_to_running_code_.insert(page);
+  aborted_evacuation_candidates_.push_back(page);
 }
 
 namespace {
@@ -5991,7 +5986,7 @@ void ReRecordPage(Heap* heap, Address failed_start, PageMetadata* page) {
 size_t MarkCompactCollector::PostProcessAbortedEvacuationCandidates() {
   // Actually abort evacuation on pages that ran into OOM during parallel
   // compaction.
-  for (auto start_and_page : aborted_evacuation_candidates_due_to_oom_) {
+  for (auto start_and_page : partially_evacuated_pages_) {
     PageMetadata* page = start_and_page.second;
     DCHECK(!page->evacuation_was_aborted());
     page->AbortEvacuation();
@@ -6001,17 +5996,16 @@ size_t MarkCompactCollector::PostProcessAbortedEvacuationCandidates() {
   // place. In order to be able to re-record slots these pages must be marked as
   // evacuation candidate as there could be multiple such pages that have inter
   // aborted-page references.
-  for (auto start_and_page : aborted_evacuation_candidates_due_to_oom_) {
+  for (auto start_and_page : partially_evacuated_pages_) {
     ReRecordPage(heap_, start_and_page.first, start_and_page.second);
   }
-  for (auto page : aborted_evacuation_candidates_due_to_flags_) {
+  for (auto page : aborted_evacuation_candidates_) {
     ReRecordPage(heap_, page->area_start(), page);
   }
   const size_t aborted_pages =
-      aborted_evacuation_candidates_due_to_oom_.size() +
-      aborted_evacuation_candidates_due_to_flags_.size();
+      partially_evacuated_pages_.size() + aborted_evacuation_candidates_.size();
   size_t aborted_pages_verified = 0;
-  for (PageMetadata* page : old_space_evacuation_pages_) {
+  for (PageMetadata* page : evacuation_candidates_) {
     DCHECK(page->is_evacuation_candidate());
     if (page->evacuation_was_aborted()) {
       // Pages are handled later when the non-aborted ones are released.
@@ -6023,6 +6017,8 @@ size_t MarkCompactCollector::PostProcessAbortedEvacuationCandidates() {
     }
   }
   CHECK_EQ(aborted_pages_verified, aborted_pages);
+  partially_evacuated_pages_.clear();
+  aborted_evacuation_candidates_.clear();
   return aborted_pages;
 }
 
@@ -6302,8 +6298,11 @@ void RootMarkingVisitor::VisitRunningCode(
         TrustedCast<InstructionStream>(istream_or_smi_zero);
     MemoryChunk* chunk = MemoryChunk::FromHeapObject(istream);
     if (chunk->IsEvacuationCandidate()) {
+      // Cannot set page flags here because concurrent marking is running
+      // concurrently. However, roots iteration is single-threaded so we can
+      // collect aborted pages in a hash set.
       PageMetadata* page = PageMetadata::cast(chunk->Metadata());
-      collector_->ReportAbortedEvacuationCandidateDueToRunningCode(page);
+      collector_->evacuation_candidates_with_running_code_.insert(page);
     }
 
     VisitRootPointer(Root::kStackRoots, nullptr, istream_or_smi_zero_slot);

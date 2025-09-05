@@ -376,8 +376,7 @@ class MarkCompactCollector final {
   size_t PostProcessAbortedEvacuationCandidates();
   void ReportAbortedEvacuationCandidateDueToOOM(Address failed_start,
                                                 PageMetadata* page);
-  void ReportAbortedEvacuationCandidateDueToFlags(PageMetadata* page);
-  void ReportAbortedEvacuationCandidateDueToRunningCode(PageMetadata* page);
+  void ReportAbortedEvacuationCandidate(PageMetadata* page);
 
   static const int kEphemeronChunkSize = 8 * KB;
 
@@ -434,15 +433,23 @@ class MarkCompactCollector final {
 
   // Candidates for pages that should be evacuated.
   std::vector<PageMetadata*> evacuation_candidates_;
-  // Pages that are actually processed during evacuation.
-  std::vector<PageMetadata*> old_space_evacuation_pages_;
-  std::vector<PageMetadata*> new_space_evacuation_pages_;
-  std::vector<std::pair<Address, PageMetadata*>>
-      aborted_evacuation_candidates_due_to_oom_;
-  std::vector<PageMetadata*> aborted_evacuation_candidates_due_to_flags_;
-  std::vector<LargePageMetadata*> promoted_large_pages_;
-  absl::flat_hash_set<PageMetadata*>
-      aborted_evacuation_candidates_due_to_running_code_;
+  std::vector<PageMetadata*> new_space_evacuation_candidates_;
+
+  // Evacuation candidates which got aborted before a single object in it got
+  // relocated.
+  std::vector<PageMetadata*> aborted_evacuation_candidates_;
+
+  // Evacuation candidates that got aborted during evacuation. Potentially in
+  // the middle of the page. Likely caused by OOM.
+  std::vector<std::pair<Address, PageMetadata*>> partially_evacuated_pages_;
+
+  // Temporary set of evacuation candidates in code space that got aborted
+  // because of an active InstructionStream on the stack. Needed because page
+  // flags can't be set while marking the root set due to races with concurrent
+  // marking threads.
+  absl::flat_hash_set<PageMetadata*> evacuation_candidates_with_running_code_;
+
+  std::vector<LargePageMetadata*> new_space_promoted_large_pages_;
 
   // Map which stores ephemeron pairs for the linear-time algorithm.
   KeyToValues key_to_values_;
