@@ -16,6 +16,29 @@
       "message": "Removing +1, here\u0027s the delta: https://chromium-review.googlesource.com/c/v8/v8/+/6915239/6..11",
       "revId": "ebc27911e2c621bdf99f99bf304dc27c87e7c353",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fab7afa4_80c7b625",
+        "filename": "src/objects/js-objects-inl.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 633,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-09-05T11:18:08Z",
+      "side": 1,
+      "message": "if you want to optimize this further, you could probably use static roots here instead of reading off the roots.",
+      "range": {
+        "startLine": 633,
+        "startChar": 32,
+        "endLine": 633,
+        "endChar": 42
+      },
+      "revId": "ebc27911e2c621bdf99f99bf304dc27c87e7c353",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
