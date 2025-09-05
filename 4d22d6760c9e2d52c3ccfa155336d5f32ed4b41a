@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15391c5e_fa827511",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-05T07:39:23Z",
+      "side": 1,
+      "message": "Looks like my +1 was lost in a rebase. I assume that nothing changed, so I\u0027m just re-applying it without re-reviewing (since the patchset 1-3 and 2-3 diffs are broken because of the rebase)",
+      "revId": "4d22d6760c9e2d52c3ccfa155336d5f32ed4b41a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
