@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe549d39_71fedf84",
+        "filename": "src/codegen/riscv/macro-assembler-riscv.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4672,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-09-05T10:32:00Z",
+      "side": 0,
+      "message": "We were already in a block scope here, set up at the beginning of this method (`BranchShortHelper`).",
+      "revId": "050335cbadf4b8cb6ecd31be2295e73248fffd86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

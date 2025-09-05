@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b19be0e_0215c701",
+        "filename": "src/codegen/riscv/macro-assembler-riscv.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4687,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-09-05T10:32:00Z",
+      "side": 1,
+      "message": "This comment is the only change for the switch except for the indentation change.",
+      "revId": "cd9923f7e4df5d19a18a9dc4ac88c496cc407b47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf222676_27fd69df",
+        "filename": "src/codegen/riscv/macro-assembler-riscv.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 5442,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-09-05T10:32:00Z",
+      "side": 1,
+      "message": "I\u0027ll do another pass where we clean up the constant pool handling. It is really hard to make sure we do it in all the right places. For now, I just want to unblock fixing the debug builds.",
+      "revId": "cd9923f7e4df5d19a18a9dc4ac88c496cc407b47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
