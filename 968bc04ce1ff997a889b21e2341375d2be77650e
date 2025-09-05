@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd8a8a8d_26afc01a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-05T13:48:58Z",
+      "side": 1,
+      "message": "PTAL!\n\nThis reducer isn\u0027t immensely useful now (well, it still optimizes a few patterns in Turbofan \u0026 Turbolev), but it\u0027s also nice to have it checked in so that other small optimizations are easier to add in without having to think \"it\u0027s annoying to add a whole reducer for this small optimization\" 😊",
+      "revId": "968bc04ce1ff997a889b21e2341375d2be77650e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
