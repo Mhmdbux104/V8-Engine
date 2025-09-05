@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4ace108f_cb5aff51",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4043735
+      },
+      "writtenOn": "2025-09-05T10:06:23Z",
+      "side": 1,
+      "message": "The jalr use indirect branch predictor (IBP), jal use branch target buffer (BTB). Does BTB has a higher accuracy rate? If not, the CL will not offer any benefits.",
+      "parentUuid": "c37104c3_1e469ccb",
+      "revId": "b79d9470bc0ab5f703010bbb7c262143ee95c2b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2dc9a2ae_ce7cfb76",
         "filename": "src/codegen/riscv/assembler-riscv-inl.h",
         "patchSetId": 1
