@@ -38,6 +38,8 @@ class MarkBit final {
   template <AccessMode mode = AccessMode::NON_ATOMIC>
   inline bool Get() const;
 
+  V8_ALLOW_UNUSED bool GetForTesting() const;
+
   // The function returns true if it succeeded to
   // transition the bit from 1 to 0. Only works in non-atomic contexts.
   inline bool Clear();

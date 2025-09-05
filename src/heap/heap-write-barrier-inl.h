@@ -187,15 +187,13 @@ void WriteBarrier::ForEphemeronHashTable(Tagged<EphemeronHashTable> host,
       !host_chunk->IsYoungOrSharedChunk();
   const bool is_marking = host_chunk->IsMarking();
 
-  if (pointers_from_here_are_interesting &&
-      value_chunk->IsYoungOrSharedChunk()) {
-    CombinedGenerationalAndSharedEphemeronBarrierSlow(host, slot.address(),
-                                                      heap_object_value);
-  }
-
   // Marking barrier: mark value & record slots when marking is on.
   if (is_marking) {
-    MarkingSlow(host, HeapObjectSlot(slot), heap_object_value);
+    MarkingSlowYoung(host, HeapObjectSlot(slot), heap_object_value);
+  } else if (pointers_from_here_are_interesting &&
+             value_chunk->IsYoungOrSharedChunk()) {
+    CombinedGenerationalAndSharedEphemeronBarrierSlow(host, slot.address(),
+                                                      heap_object_value);
   }
 }
 

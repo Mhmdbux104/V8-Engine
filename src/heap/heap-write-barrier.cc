@@ -49,6 +49,16 @@ void WriteBarrier::MarkingSlow(Tagged<HeapObject> host, HeapObjectSlot slot,
   marking_barrier->Write(host, slot, value);
 }
 
+void WriteBarrier::MarkingSlowYoung(Tagged<HeapObject> host,
+                                    HeapObjectSlot slot,
+                                    Tagged<HeapObject> value) {
+  SLOW_DCHECK_IMPLIES(kUninterestingPagesCanBeSkipped,
+                      MemoryChunk::FromHeapObject(host)->GetFlags() &
+                          MemoryChunk::kPointersFromHereAreInterestingMask);
+  MarkingBarrier* marking_barrier = CurrentMarkingBarrier(host);
+  marking_barrier->Write<HeapObjectSlot, true>(host, slot, value);
+}
+
 // static
 void WriteBarrier::MarkingSlowFromTracedHandle(Tagged<HeapObject> value) {
   MarkingBarrier* marking_barrier = CurrentMarkingBarrier(value);
