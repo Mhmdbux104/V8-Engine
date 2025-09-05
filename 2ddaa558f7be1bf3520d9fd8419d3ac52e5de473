@@ -16,6 +16,23 @@
       "message": "Darius, PTAL\nRoman, FYI",
       "revId": "2ddaa558f7be1bf3520d9fd8419d3ac52e5de473",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2f4906b_93a05ae3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-05T06:30:55Z",
+      "side": 1,
+      "message": "LGTM, thanks for the fix! :)",
+      "revId": "2ddaa558f7be1bf3520d9fd8419d3ac52e5de473",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
