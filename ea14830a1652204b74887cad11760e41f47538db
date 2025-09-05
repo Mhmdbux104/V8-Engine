@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ccca079e_a290ca6d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-09-05T11:46:51Z",
+      "side": 1,
+      "message": "Yeah, HoleyFloat64 is a bit of a mess.\n\nLet\u0027s check all call to MaybeRecordUseReprHint:\n\n- GetSmiValue and GetTaggedValue: all nodes emitted are tagged, use is tagged.\n- GetInt32ElementIndex and GetInt32: all nodes emitted are int32, use is int32.\n- GetTruncatedInt32ForToNumber: all nodes emitted are Int32, use is truncatedint32.\n- GetFloat64: all nodes emitted are float64, use is float64.\n- GetHoleyFloat64ForToNumber: nodes are holeyfloat64 or float64, use is holeyfloat64.\n\nI\u0027d argue that it Int32 is more precise than TruncatedInt32, and analogous, Float64 is more precise than HoleyFloat64.\n\nI\u0027ll run pinpoint to see if we get regressions.",
+      "parentUuid": "c56b422c_be6133ce",
+      "revId": "ea14830a1652204b74887cad11760e41f47538db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "45d5a1bd_71f846db",
         "filename": "src/maglev/maglev-post-hoc-optimizations-processors.h",
         "patchSetId": 2
@@ -48,6 +66,30 @@
       "writtenOn": "2025-09-05T08:32:52Z",
       "side": 1,
       "message": "`is_loop_header`",
+      "range": {
+        "startLine": 38,
+        "startChar": 9,
+        "endLine": 38,
+        "endChar": 20
+      },
+      "revId": "ea14830a1652204b74887cad11760e41f47538db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22a3b725_29d9a929",
+        "filename": "src/maglev/maglev-post-hoc-optimizations-processors.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-09-05T11:46:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "45d5a1bd_71f846db",
       "range": {
         "startLine": 38,
         "startChar": 9,
@@ -81,6 +123,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ea7646c_685f774b",
+        "filename": "src/maglev/maglev-post-hoc-optimizations-processors.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-09-05T11:46:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "51820aab_3330fce3",
+      "range": {
+        "startLine": 71,
+        "startChar": 7,
+        "endLine": 73,
+        "endChar": 9
+      },
+      "revId": "ea14830a1652204b74887cad11760e41f47538db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a74dfba1_7ad29c06",
@@ -104,6 +170,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e611a25_f3446402",
+        "filename": "src/maglev/maglev-post-hoc-optimizations-processors.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-09-05T11:46:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a74dfba1_7ad29c06",
+      "range": {
+        "startLine": 74,
+        "startChar": 19,
+        "endLine": 74,
+        "endChar": 44
+      },
+      "revId": "ea14830a1652204b74887cad11760e41f47538db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ce379000_3f233091",
@@ -117,6 +207,30 @@
       "writtenOn": "2025-09-05T08:32:52Z",
       "side": 1,
       "message": "These should probably produced TruncatedInt32 UseRepr rather than Int32",
+      "range": {
+        "startLine": 75,
+        "startChar": 19,
+        "endLine": 76,
+        "endChar": 67
+      },
+      "revId": "ea14830a1652204b74887cad11760e41f47538db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "758692f8_7ab6f32d",
+        "filename": "src/maglev/maglev-post-hoc-optimizations-processors.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-09-05T11:46:51Z",
+      "side": 1,
+      "message": "Done. Also added other truncated nodes that can be emitted by GetTruncatedInt32ForToNumber.",
+      "parentUuid": "ce379000_3f233091",
       "range": {
         "startLine": 75,
         "startChar": 19,
