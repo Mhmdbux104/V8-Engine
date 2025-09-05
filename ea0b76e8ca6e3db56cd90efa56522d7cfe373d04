@@ -88,6 +88,24 @@
       "parentUuid": "e896d6b2_e13de93c",
       "revId": "ea0b76e8ca6e3db56cd90efa56522d7cfe373d04",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f236f16_417762aa",
+        "filename": "src/builtins/riscv/builtins-riscv.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3050,
+      "author": {
+        "id": 4161775
+      },
+      "writtenOn": "2025-09-05T12:08:02Z",
+      "side": 1,
+      "message": "I\u0027m now using a reference to the `supports_wasm_simd_128` bool.",
+      "parentUuid": "025520a5_8be93719",
+      "revId": "ea0b76e8ca6e3db56cd90efa56522d7cfe373d04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
