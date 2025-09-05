@@ -176,6 +176,8 @@ class V8_EXPORT_PRIVATE WriteBarrier final {
 
   static void MarkingSlow(Tagged<HeapObject> host, HeapObjectSlot,
                           Tagged<HeapObject> value);
+  static void MarkingSlowYoung(Tagged<HeapObject> host, HeapObjectSlot,
+                               Tagged<HeapObject> value);
   static void MarkingSlow(Tagged<InstructionStream> host, RelocInfo*,
                           Tagged<HeapObject> value);
   static void MarkingSlow(Tagged<JSArrayBuffer> host, ArrayBufferExtension*);

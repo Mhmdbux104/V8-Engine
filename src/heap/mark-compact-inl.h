@@ -56,7 +56,7 @@ void MarkCompactCollector::MarkRootObject(
 }
 
 // static
-template <typename THeapObjectSlot>
+template <typename THeapObjectSlot, bool kRecordYoung>
 void MarkCompactCollector::RecordSlot(Tagged<HeapObject> host,
                                       THeapObjectSlot slot,
                                       Tagged<HeapObject> value) {
@@ -64,16 +64,17 @@ void MarkCompactCollector::RecordSlot(Tagged<HeapObject> host,
   if (host_chunk->ShouldSkipEvacuationSlotRecording()) {
     return;
   }
-  RecordSlot(host_chunk, slot, value);
+  RecordSlot<THeapObjectSlot, kRecordYoung>(host_chunk, slot, value);
 }
 
 // static
-template <typename THeapObjectSlot>
+template <typename THeapObjectSlot, bool kRecordYoung>
 void MarkCompactCollector::RecordSlot(MemoryChunk* host_chunk,
                                       THeapObjectSlot slot,
                                       Tagged<HeapObject> value) {
   const MemoryChunk* value_chunk = MemoryChunk::FromHeapObject(value);
-  if (!value_chunk->IsEvacuationCandidate()) {
+  if (!value_chunk->IsEvacuationCandidate() &&
+      (!kRecordYoung || !value_chunk->InYoungGeneration())) {
     return;
   }
 
@@ -83,7 +84,10 @@ void MarkCompactCollector::RecordSlot(MemoryChunk* host_chunk,
   const MutablePageMetadata* value_page =
       MutablePageMetadata::cast(value_chunk->Metadata(isolate));
 
-  if (value_page->is_executable()) {
+  if (kRecordYoung && value_chunk->InYoungGeneration()) {
+    RememberedSet<OLD_TO_NEW>::Insert<AccessMode::ATOMIC>(
+        host_page, host_chunk->Offset(slot.address()));
+  } else if (value_page->is_executable()) {
     DCHECK(!InsideSandbox(value_chunk->address()));
     RememberedSet<TRUSTED_TO_CODE>::Insert<AccessMode::ATOMIC>(
         host_page, host_chunk->Offset(slot.address()));
