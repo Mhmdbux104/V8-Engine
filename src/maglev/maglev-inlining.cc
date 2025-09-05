@@ -77,36 +77,26 @@ bool MaglevInliner::Run() {
           << " : " << call_site->generic_call_node->shared_function_info()
           << " score:" << call_site->score);
 
-    bool is_small_with_heapnum_input_outputs =
-        IsSmallWithHeapNumberInputsOutputs(call_site);
-
-    if (graph_->total_inlined_bytecode_size() >
-        max_inlined_bytecode_size_cumulative()) {
-      TRACE("> Main budget exhausted ("
-            << graph_->total_inlined_bytecode_size() << " > "
-            << max_inlined_bytecode_size_cumulative() << ")");
-      // We ran out of budget. Checking if this is a small-ish function that we
-      // can still inline.
-      if (graph_->total_inlined_bytecode_size_small() >
-          max_inlined_bytecode_size_small_total()) {
+    InliningResult result;
+    if (IsSmallWithHeapNumberInputsOutputs(call_site) &&
+        graph_->total_inlined_bytecode_size_small() <
+            max_inlined_bytecode_size_small_total()) {
+      result = BuildInlineFunction(call_site, /*is_small*/ true);
+    } else {
+      double size_of_candidate = call_site->total_inlined_size *
+                                 v8_flags.reserve_inline_budget_scale_factor;
+      int graph_size_after_inlining = graph_->total_inlined_bytecode_size() +
+                                      static_cast<int>(size_of_candidate);
+      if (graph_size_after_inlining > max_inlined_bytecode_size_cumulative()) {
         graph_->compilation_info()->set_could_not_inline_all_candidates();
-        TRACE(">> Small budget exhausted ("
-              << graph_->total_inlined_bytecode_size_small() << " > "
-              << max_inlined_bytecode_size_small_total() << "), stopping.");
-        break;
-      }
-
-      if (!is_small_with_heapnum_input_outputs) {
-        graph_->compilation_info()->set_could_not_inline_all_candidates();
-        // Not that we don't break just rather just continue: next candidates
-        // might be inlineable.
-        TRACE(">> !is_small_with_heapnum_input_outputs, skipping");
+        TRACE("> Not enough budget; skipping.");
+        // Try if any smaller functions are available to inline.
         continue;
       }
+
+      result = BuildInlineFunction(call_site, /*is_small*/ false);
     }
 
-    InliningResult result =
-        BuildInlineFunction(call_site, is_small_with_heapnum_input_outputs);
     if (result == InliningResult::kAbort) return false;
     if (result == InliningResult::kFail) continue;
     DCHECK_EQ(result, InliningResult::kDone);
