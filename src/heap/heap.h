@@ -2579,6 +2579,15 @@ class Heap final {
 RIGHT_TRIMMABLE_ARRAY_LIST(DECL_RIGHT_TRIM)
 #undef DECL_RIGHT_TRIM
 
+class CodeCageStats {
+ public:
+  size_t start = 0;                   // 0
+  size_t size = 0;                    // 1
+  size_t free_size = 0;               // 2
+  size_t largest_free_region = 0;     // 3
+  size_t last_allocation_status = 0;  // 4
+};
+
 class HeapStats {
  public:
   static const int kStartMarker = 0xDECADE00;
@@ -2608,9 +2617,12 @@ class HeapStats {
   size_t malloced_peak_memory = 0;                               // 21
   size_t objects_per_type = 0;                                   // 22
   size_t size_per_type = 0;                                      // 23
-  int os_error = 0;                                              // 24
-  char last_few_messages[Heap::kTraceRingBufferSize + 1] = {0};  // 25
-  intptr_t end_marker = 0;                                       // 27
+  CodeCageStats main_cage;                                       // 24
+  CodeCageStats trusted_cage;                                    // 29
+  CodeCageStats code_cage;                                       // 34
+  int os_error = 0;                                              // 39
+  char last_few_messages[Heap::kTraceRingBufferSize + 1] = {0};  // 40
+  intptr_t end_marker = 0;                                       // 41
 };
 
 // Disables GC for all allocations. It should not be used
