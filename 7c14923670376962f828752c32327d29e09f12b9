@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f4f3390_821a7ea4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-09-05T11:37:35Z",
+      "side": 1,
+      "message": "I missed that valueOf on non-numeric elements could mutate the array. Hooray for tests.",
+      "revId": "7c14923670376962f828752c32327d29e09f12b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
