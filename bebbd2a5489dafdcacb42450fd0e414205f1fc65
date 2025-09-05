@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "226a8c69_625d2055",
+        "filename": "src/objects/elements.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 3453,
+      "author": {
+        "id": 3247695
+      },
+      "writtenOn": "2025-09-05T14:25:47Z",
+      "side": 1,
+      "message": "Is it possible to have typed arrays that view data outside the v8 sandbox (eg. `AudioBuffer`/`GPUBuffer`?) and if so would this check and the one below cause regressions for v8 embedders?",
+      "revId": "bebbd2a5489dafdcacb42450fd0e414205f1fc65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
