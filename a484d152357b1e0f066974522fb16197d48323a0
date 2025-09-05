@@ -16,6 +16,24 @@
       "message": "This breaks building fuzztest: https://ci.chromium.org/ui/p/v8/builders/ci/V8%20Centipede%20Linux64%20ASAN%20%20-%20release%20builder/10326/overview\n\nThere we run the unit test exe to list all existing fuzz tests, which now runs into some missing directory.",
       "revId": "a484d152357b1e0f066974522fb16197d48323a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1510f867_8cb34b20",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-09-05T07:36:11Z",
+      "side": 1,
+      "message": "Interesting, I\u0027ll take a look. Does this run in a full V8 checkout?",
+      "parentUuid": "a3542e20_62c13b88",
+      "revId": "a484d152357b1e0f066974522fb16197d48323a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
