@@ -3884,6 +3884,22 @@ void MarkCompactCollector::ClearWeakCollections() {
             heap_, non_atomic_marking_state_, it->first)) {
       it = table_map->erase(it);
     } else {
+#ifdef VERIFY_HEAP
+      if (v8_flags.verify_heap) {
+        // Because of the preceeding loop that clears out dead slots, this entry
+        // should only have live slots in it at this point.
+        auto& indices = it->second;
+        for (auto iti = indices.begin(); iti != indices.end(); ++iti) {
+          ObjectSlot key_slot(table->RawFieldOfElementAt(
+              EphemeronHashTable::EntryToIndex(InternalIndex(*iti))));
+          Tagged<Object> key_object = key_slot.Relaxed_Load();
+          Tagged<HeapObject> key;
+          CHECK(key_object.GetHeapObject(&key));
+          CHECK(MarkingHelper::IsMarkedOrAlwaysLive(
+              heap_, non_atomic_marking_state_, key));
+        }
+      }
+#endif  // VERIFY_HEAP
       ++it;
     }
   }
@@ -4017,8 +4033,8 @@ void MarkCompactCollector::ClearJSWeakRefs() {
                                                   gc_notify_updated_slot);
       }
       // We're modifying the pointers in WeakCell and JSFinalizationRegistry
-      // during GC; thus we need to record the slots it writes. The normal write
-      // barrier is not enough, since it's disabled before GC.
+      // during GC; thus we need to record the slots it writes. The normal
+      // write barrier is not enough, since it's disabled before GC.
       weak_cell->Nullify(isolate, gc_notify_updated_slot);
       DCHECK(finalization_registry->NeedsCleanup());
       DCHECK(finalization_registry->scheduled_for_cleanup());
@@ -4035,8 +4051,8 @@ void MarkCompactCollector::ClearJSWeakRefs() {
       // The unregister token is dead. Remove any corresponding entries in the
       // key map. Multiple WeakCell with the same token will have all their
       // unregister_token field set to undefined when processing the first
-      // WeakCell. Like above, we're modifying pointers during GC, so record the
-      // slots.
+      // WeakCell. Like above, we're modifying pointers during GC, so record
+      // the slots.
       Tagged<JSFinalizationRegistry> finalization_registry =
           Cast<JSFinalizationRegistry>(weak_cell->finalization_registry());
       finalization_registry->RemoveUnregisterToken(
@@ -4128,7 +4144,8 @@ void MarkCompactCollector::RecordRelocSlot(Tagged<InstructionStream> host,
 namespace {
 
 // Missing specialization MakeSlotValue<FullObjectSlot, WEAK>() will turn
-// attempt to store a weak reference to strong-only slot to a compilation error.
+// attempt to store a weak reference to strong-only slot to a compilation
+// error.
 template <typename TSlot, HeapObjectReferenceType reference_type>
 typename TSlot::TObject MakeSlotValue(Tagged<HeapObject> heap_object);
 
@@ -5661,7 +5678,8 @@ class EphemeronTableUpdatingItem : public UpdatingItem {
         }
       }
     }
-    table_map->clear();
+    // Go through the global accessor to make this easier to find.
+    heap_->ephemeron_remembered_set()->tables()->clear();
   }
 
  private:
