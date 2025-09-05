@@ -4492,12 +4492,6 @@ void MarkCompactCollector::EvacuatePrologue() {
     new_lo_space->Flip();
     new_lo_space->ResetPendingObject();
   }
-
-  // Old space.
-  DCHECK(old_space_evacuation_pages_.empty());
-  old_space_evacuation_pages_ = std::move(evacuation_candidates_);
-  evacuation_candidates_.clear();
-  DCHECK(evacuation_candidates_.empty());
 }
 
 void MarkCompactCollector::EvacuateEpilogue() {
@@ -4512,7 +4506,7 @@ void MarkCompactCollector::EvacuateEpilogue() {
 
   // Release evacuation candidates that were successfully processed and re-add
   // aborted pages to the sweeper.
-  for (PageMetadata* page : old_space_evacuation_pages_) {
+  for (PageMetadata* page : evacuation_candidates_) {
     DCHECK(page->is_evacuation_candidate());
     if (page->evacuation_was_aborted()) {
       // Fix up page flags and re-add aborted pages back to the sweeper.
@@ -4525,7 +4519,7 @@ void MarkCompactCollector::EvacuateEpilogue() {
       ReleasePage(static_cast<PagedSpace*>(page->owner()), page);
     }
   }
-  old_space_evacuation_pages_.clear();
+  evacuation_candidates_.clear();
   compacting_ = false;
 
 #ifdef DEBUG
@@ -5042,7 +5036,7 @@ void MarkCompactCollector::EvacuatePagesInParallel() {
 
   if (heap_->IsGCWithStack()) {
     if (!v8_flags.compact_with_stack) {
-      for (PageMetadata* page : old_space_evacuation_pages_) {
+      for (PageMetadata* page : evacuation_candidates_) {
         ReportAbortedEvacuationCandidateDueToFlags(page);
       }
     }
@@ -5056,14 +5050,14 @@ void MarkCompactCollector::EvacuatePagesInParallel() {
     // when stress testing.
     const double kFraction = 0.05;
 
-    for (PageMetadata* page : old_space_evacuation_pages_) {
+    for (PageMetadata* page : evacuation_candidates_) {
       if (heap_->isolate()->fuzzer_rng()->NextDouble() < kFraction) {
         ReportAbortedEvacuationCandidateDueToFlags(page);
       }
     }
   }
 
-  for (PageMetadata* page : old_space_evacuation_pages_) {
+  for (PageMetadata* page : evacuation_candidates_) {
     if (page->evacuation_was_aborted()) {
       continue;
     }
@@ -6011,7 +6005,7 @@ size_t MarkCompactCollector::PostProcessAbortedEvacuationCandidates() {
       aborted_evacuation_candidates_due_to_oom_.size() +
       aborted_evacuation_candidates_due_to_flags_.size();
   size_t aborted_pages_verified = 0;
-  for (PageMetadata* page : old_space_evacuation_pages_) {
+  for (PageMetadata* page : evacuation_candidates_) {
     DCHECK(page->is_evacuation_candidate());
     if (page->evacuation_was_aborted()) {
       // Pages are handled later when the non-aborted ones are released.

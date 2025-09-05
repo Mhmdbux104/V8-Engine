@@ -434,8 +434,6 @@ class MarkCompactCollector final {
 
   // Candidates for pages that should be evacuated.
   std::vector<PageMetadata*> evacuation_candidates_;
-  // Pages that are actually processed during evacuation.
-  std::vector<PageMetadata*> old_space_evacuation_pages_;
   std::vector<PageMetadata*> new_space_evacuation_pages_;
   std::vector<std::pair<Address, PageMetadata*>>
       aborted_evacuation_candidates_due_to_oom_;
