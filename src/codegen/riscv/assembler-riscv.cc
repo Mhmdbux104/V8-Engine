@@ -207,6 +207,10 @@ uint32_t RelocInfo::wasm_call_tag() const {
     DCHECK(reinterpret_cast<Instruction*>(pc_)->RdValue() ==
            reinterpret_cast<Instruction*>(pc_ + 4)->Rs1Value());
     return Assembler::BranchLongOffset(instr, instr1);
+  } else if (Assembler::IsJal(instr1) && Assembler::IsAddi(instr)) {
+    DCHECK_EQ(0, reinterpret_cast<Instruction*>(pc_)->RdValue());
+    DCHECK_EQ(0, reinterpret_cast<Instruction*>(pc_)->Imm20UValue());
+    return Assembler::JumpOffset(instr1) + 1 * kInstrSize;
   } else {
     return static_cast<uint32_t>(
         Assembler::target_address_at(pc_, constant_pool_));
@@ -429,6 +433,13 @@ int Assembler::target_at(int pos, bool is_internal) {
       if (offset == kEndOfJumpChain) return kEndOfChain;
       return offset + pos;
     }
+    case RO_ADDI: {
+      Instr instr_I = instr_at(pos + 4);
+      DCHECK(IsJal(instr_I) && IsAddi(instr));
+      int32_t offset = JumpOffset(instr_I) + 1 * kInstrSize;
+      if (offset == kEndOfJumpChain) return kEndOfChain;
+      return offset + pos;
+    }
     case RO_C_J: {
       int32_t offset = instruction->RvcImm11CJValue();
       if (offset == kEndOfJumpChain) return kEndOfChain;
@@ -484,6 +495,22 @@ int Assembler::target_at(int pos, bool is_internal) {
                                                Instr instr) {
   DCHECK(Assembler::IsJal(instr));
   int32_t imm = target_pos - pos;
+  DCHECK_EQ(imm & 1, 0);
+  DCHECK(is_intn(imm, Assembler::kJumpOffsetBits));
+
+  instr &= ~kImm20Mask;
+  int32_t imm20 = (imm & 0xff000) |          // bits 19-12
+                  ((imm & 0x800) << 9) |     // bit  11
+                  ((imm & 0x7fe) << 20) |    // bits 10-1
+                  ((imm & 0x100000) << 11);  // bit  20
+
+  return instr | (imm20 & kImm20Mask);
+}
+
+[[nodiscard]] static inline Instr SetJalOffset(Address pos, Address target_pos,
+                                               Instr instr) {
+  DCHECK(Assembler::IsJal(instr));
+  int32_t imm = static_cast<int32_t>(target_pos - pos);
   DCHECK_EQ(imm & 1, 0);
   DCHECK(is_intn(imm, Assembler::kJumpOffsetBits));
 
@@ -603,6 +630,35 @@ void Assembler::target_at_put(int pos, int target_pos, bool is_internal) {
       const int kImm11_0Mask = ((1 << 12) - 1);
       instr_I = (instr_I & ~kImm31_20Mask) | ((Lo12 & kImm11_0Mask) << 20);
       instr_at_put(pos + 4, instr_I);
+    } break;
+    case RO_ADDI: {
+      Instr instr_I = instr_at(pos + 4);
+      Instruction* instruction_I = Instruction::At(buffer_start_ + pos + 4);
+      DCHECK(IsJal(instr_I) && IsAddi(instr));
+
+      // The 'offset' is relative to the addi instruction.
+      intptr_t offset = target_pos - pos;
+
+      // The distance between the jal and addi instructions is 4 bytes.
+      // Since the offset is originally relative to addi, need to adjust it to
+      // be relative to jal by subtracting 4:
+      //   offset' = offset - 4;
+      // If the offset does satisfy the range requirement of the jal
+      // instruction, keep the 'addi + jal' pattern; otherwise, roll back to
+      // 'auipc + jalr'.
+      if (is_int21(offset - kInstrSize) && ((offset & 1) == 0)) {
+        instr_I =
+            SetJalOffset(pos, pos + (int32_t)offset - 1 * kInstrSize, instr_I);
+        instr_at_put(pos, instr);
+        instr_at_put(pos + 4, instr_I);
+      } else {
+        // If the offset exceeds the allowable range, roll back to the
+        // 'auipc + jalr' pattern.
+        Instr instr = AUIPC | (instruction->Rs1Value() << kRdShift);
+        Instr instr1 = RO_JALR | (instruction->Rs1Value() << kRs1Shift) |
+                       (instruction_I->RdValue() << kRdShift);
+        PatchBranchLongOffset(pos, instr, instr1, (int32_t)offset);
+      }
     } break;
     case RO_C_J: {
       ShortInstr short_instr = SetCJalOffset(pos, target_pos, instr);
@@ -1355,6 +1411,34 @@ void Assembler::RelocateRelativeReference(
     imm -= pc_delta;
     PatchBranchLongOffset(pc, instr, instr1, imm, jit_allocation);
     return;
+  } else if (IsJal(instr1) && IsAddi(instr)) {
+    // The 'imm' should be relative to the addi instruction.
+    int32_t imm = JumpOffset(instr1) + 1 * kInstrSize;
+    imm -= pc_delta;
+
+    // The distance between the jal and addi instructions is 4 bytes.
+    // Since the 'imm' is originally relative to addi, need to adjust it to
+    // be relative to jal by subtracting 4:
+    //   imm' = imm - 4;
+    // If the 'imm' does satisfy the range requirement of the jal instruction,
+    // keep the 'addi + jal' pattern; otherwise, roll back to 'auipc + jalr'.
+    if (is_int21(imm - 1 * kInstrSize) && ((imm & 1) == 0)) {
+      instr1 = SetJalOffset(pc, pc + imm - 1 * kInstrSize, instr1);
+      instr_at_put(pc, instr, jit_allocation);
+      instr_at_put(pc + 1 * kInstrSize, instr1, jit_allocation);
+    } else {
+      Instruction* instruction =
+          Instruction::At(reinterpret_cast<uint8_t*>(pc));
+      Instruction* instruction_I =
+          Instruction::At(reinterpret_cast<uint8_t*>(pc + 1 * kInstrSize));
+
+      Instr instr = AUIPC | (instruction->Rs1Value() << kRdShift);
+
+      Instr instr1 = RO_JALR | (instruction->Rs1Value() << kRs1Shift) |
+                     (instruction_I->RdValue() << kRdShift);
+      PatchBranchLongOffset(pc, instr, instr1, imm, jit_allocation);
+    }
+    return;
   } else {
     UNREACHABLE();
   }
@@ -1549,14 +1633,82 @@ void Assembler::set_target_address_at(Address pc, Address constant_pool,
     } else {
       DCHECK(IsJalr(*reinterpret_cast<Instr*>(pc + 4)));
       intptr_t imm = static_cast<intptr_t>(target) - static_cast<intptr_t>(pc);
-      Instr instr = instr_at(pc);
-      Instr instr1 = instr_at(pc + 1 * kInstrSize);
+      Instr auipc = instr_at(pc);
+      Instr jalr = instr_at(pc + 1 * kInstrSize);
       DCHECK(is_int32(imm + 0x800));
-      int num = PatchBranchLongOffset(
-          pc, instr, instr1, static_cast<int32_t>(imm), jit_allocation);
-      if (icache_flush_mode != SKIP_ICACHE_FLUSH) {
-        FlushInstructionCache(pc, num * kInstrSize);
+      int instr_num = 2;
+
+      Instruction* instruction =
+          Instruction::At(reinterpret_cast<uint8_t*>(pc));
+      Instruction* instruction_I =
+          Instruction::At(reinterpret_cast<uint8_t*>(pc + 4));
+
+      // The distance between the jal and addi instructions is 4 bytes.
+      // Since the 'imm' is originally relative to addi, need to adjust it to
+      // be relative to jal by subtracting 4:
+      //   imm' = imm - 4;
+      // If the 'imm' does satisfy the range requirement of the jal instruction,
+      // use the 'addi + jal' pattern; otherwise keep the 'auipc + jalr'.
+      if (is_int21(imm - kInstrSize) && IsJalr(jalr) && IsAuipc(auipc) &&
+          ((imm & 1) == 0) &&
+          (instruction->RdValue() == instruction_I->Rs1Value())) {
+        imm -= kInstrSize;
+        DEBUG_PRINTF("\ttarget_at_put: Replace by JAL pos:(%lx) \n", pc);
+        DCHECK(is_int21(imm) && ((imm & 1) == 0));
+
+        // addi zero_reg, t6, 0
+        // jal  xxxxx
+        Instr addi = RO_ADDI | (0 << kRdShift) |
+                     (instruction->RdValue() << kRs1Shift) | (0 << kImm12Shift);
+        Instr jal = JAL | (instruction_I->RdValue() << kRdShift);
+
+        jal = SetJalOffset(pc, pc + imm, jal);
+        DCHECK(IsJal(jal));
+        DCHECK(IsAddi(addi));
+        DCHECK(JumpOffset(jal) == imm);
+        instr_at_put(pc, addi, jit_allocation);
+        instr_at_put(pc + 1 * kInstrSize, jal, jit_allocation);
+      } else {
+        // auipc t6, 0x13c
+        // jalr  t6
+        instr_num = PatchBranchLongOffset(pc, auipc, jalr, (int32_t)imm,
+                                          jit_allocation);
       }
+      if (icache_flush_mode != SKIP_ICACHE_FLUSH) {
+        FlushInstructionCache(pc, instr_num * kInstrSize);
+      }
+    }
+  } else if (IsAddi(*instr) && IsJal(*reinterpret_cast<Instr*>(pc + 4))) {
+    intptr_t imm = (intptr_t)target - (intptr_t)pc;
+    Instr instr = instr_at(pc);
+    Instr instr1 = instr_at(pc + 1 * kInstrSize);
+    int instr_num = 2;
+
+    // If offset doesn't change, keep as it is.
+    if (imm == JumpOffset(instr1) + 1 * kInstrSize) {
+      instr_at_put(pc, instr, jit_allocation);
+      instr_at_put(pc + 1 * kInstrSize, instr1, jit_allocation);
+    } else if (is_int21(imm - kInstrSize) && ((imm & 1) == 0)) {
+      // Just update jal offset.
+      instr1 = SetJalOffset(pc, pc + imm - kInstrSize, instr1);
+      instr_at_put(pc, instr, jit_allocation);
+      instr_at_put(pc + 1 * kInstrSize, instr1, jit_allocation);
+    } else {
+      // Roll back to 'auipc + jalr'.
+      Instruction* instruction =
+          Instruction::At(reinterpret_cast<uint8_t*>(pc));
+      Instruction* instruction_I =
+          Instruction::At(reinterpret_cast<uint8_t*>(pc + 1 * kInstrSize));
+
+      Instr instr = AUIPC | (instruction->Rs1Value() << kRdShift);
+
+      Instr instr1 = RO_JALR | (instruction->Rs1Value() << kRs1Shift) |
+                     (instruction_I->RdValue() << kRdShift);
+      instr_num = PatchBranchLongOffset(pc, instr, instr1, (int32_t)imm,
+                                        jit_allocation);
+    }
+    if (icache_flush_mode != SKIP_ICACHE_FLUSH) {
+      FlushInstructionCache(pc, instr_num * kInstrSize);
     }
   } else {
     set_target_value_at(pc, target, jit_allocation, icache_flush_mode);
@@ -1580,7 +1732,9 @@ Address Assembler::target_address_at(Address pc, Address constant_pool) {
       int32_t Lo12 = JalrOffset(*reinterpret_cast<Instr*>(pc + 4));
       return pc + Hi20 + Lo12;
     }
-
+  } else if (IsAddi(*instr) && IsJal(*reinterpret_cast<Instr*>(pc + 4))) {
+    int32_t offset = JumpOffset(*reinterpret_cast<Instr*>(pc + 4)) + kInstrSize;
+    return pc + offset;
   } else {
     return target_constant_address_at(pc);
   }

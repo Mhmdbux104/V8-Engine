@@ -163,6 +163,16 @@ void SetWasmCalleeTag(WritableRelocInfo* rinfo, uint32_t tag) {
     DCHECK(is_int32(tag + 0x800));
     Assembler::PatchBranchLongOffset(rinfo->pc(), auipc, jalr, (int32_t)tag,
                                      nullptr);
+  } else if (AssemblerRISCVI::IsAddi(instr->InstructionBits())) {
+    Instr jal = reinterpret_cast<Instruction*>(rinfo->pc() + 1 * kInstrSize)
+                    ->InstructionBits();
+    DCHECK(AssemblerRISCVI::IsJal(jal));
+    // The third argument of set_target_address_at is the target address for
+    // the jal instruction.
+    //   target = tag + rinfo->pc();
+    Assembler::set_target_address_at(rinfo->pc(), rinfo->constant_pool(),
+                                     static_cast<Address>(tag + rinfo->pc()),
+                                     nullptr, SKIP_ICACHE_FLUSH);
   } else {
     Assembler::set_target_address_at(rinfo->pc(), rinfo->constant_pool(),
                                      static_cast<Address>(tag), nullptr,
@@ -199,6 +209,11 @@ uint32_t GetWasmCalleeTag(RelocInfo* rinfo) {
     Instr jalr = reinterpret_cast<Instruction*>(rinfo->pc() + 1 * kInstrSize)
                      ->InstructionBits();
     return Assembler::BranchLongOffset(auipc, jalr);
+  } else if (AssemblerRISCVI::IsAddi(instr->InstructionBits())) {
+    Instr jal = reinterpret_cast<Instruction*>(rinfo->pc() + 1 * kInstrSize)
+                    ->InstructionBits();
+    DCHECK(AssemblerRISCVI::IsJal(jal));
+    return AssemblerRISCVI::JumpOffset(jal) + 1 * kInstrSize;
   } else {
     return static_cast<uint32_t>(rinfo->target_address());
   }

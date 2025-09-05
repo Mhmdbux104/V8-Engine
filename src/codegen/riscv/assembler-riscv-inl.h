@@ -327,18 +327,32 @@ Handle<Code> Assembler::relative_code_target_object_handle_at(
     Address pc) const {
   Instr instr1 = Assembler::instr_at(pc);
   Instr instr2 = Assembler::instr_at(pc + kInstrSize);
-  DCHECK(IsAuipc(instr1));
-  DCHECK(IsJalr(instr2));
-  int32_t code_target_index = BranchLongOffset(instr1, instr2);
+  int32_t code_target_index = 0;
+  if (IsAuipc(instr1) && IsJalr(instr2)) {
+    code_target_index = BranchLongOffset(instr1, instr2);
+  } else if (IsAddi(instr1) && IsJal(instr2)) {
+    // BranchLongOffset computes the offset relative to the auipc instruction.
+    // JumpOffset computes the offset relative to the jal instruction,
+    // not the addi instruction located at the same position as auipc.
+    // BranchLogOffset(auipc, jalr) == JumpOffset(jal) + 4.
+    code_target_index = JumpOffset(instr2) + kInstrSize;
+  } else {
+    UNREACHABLE();
+  }
   return TrustedCast<Code>(GetEmbeddedObject(code_target_index));
 }
 
 Builtin Assembler::target_builtin_at(Address pc) {
   Instr instr1 = Assembler::instr_at(pc);
   Instr instr2 = Assembler::instr_at(pc + kInstrSize);
-  DCHECK(IsAuipc(instr1));
-  DCHECK(IsJalr(instr2));
-  int32_t builtin_id = BranchLongOffset(instr1, instr2);
+  int32_t builtin_id = 0;
+  if (IsAuipc(instr1) && IsJalr(instr2)) {
+    builtin_id = BranchLongOffset(instr1, instr2);
+  } else if (IsAddi(instr1) && IsJal(instr2)) {
+    builtin_id = JumpOffset(instr2) + kInstrSize;
+  } else {
+    UNREACHABLE();
+  }
   DCHECK(Builtins::IsBuiltinId(builtin_id));
   return static_cast<Builtin>(builtin_id);
 }
