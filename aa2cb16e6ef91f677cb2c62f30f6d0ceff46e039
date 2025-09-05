@@ -110,6 +110,30 @@
       },
       "revId": "aa2cb16e6ef91f677cb2c62f30f6d0ceff46e039",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d45ab35a_db2b5222",
+        "filename": "src/maglev/maglev-post-hoc-optimizations-processors.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-05T12:11:20Z",
+      "side": 1,
+      "message": "Right. And about the TruncateUint32ToInt32/TruncateHoleyFloat64ToInt32/other nodes handled below? These could be inputs to a ReturnedValue, no?",
+      "parentUuid": "eba2819e_34770a2e",
+      "range": {
+        "startLine": 81,
+        "startChar": 41,
+        "endLine": 81,
+        "endChar": 50
+      },
+      "revId": "aa2cb16e6ef91f677cb2c62f30f6d0ceff46e039",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

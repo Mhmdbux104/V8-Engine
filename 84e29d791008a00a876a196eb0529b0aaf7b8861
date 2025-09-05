@@ -16,6 +16,23 @@
       "message": "Thanks! PTALA!",
       "revId": "84e29d791008a00a876a196eb0529b0aaf7b8861",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fcc08b21_d93dc007",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-05T12:11:20Z",
+      "side": 1,
+      "message": "LGTM % comment",
+      "revId": "84e29d791008a00a876a196eb0529b0aaf7b8861",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
