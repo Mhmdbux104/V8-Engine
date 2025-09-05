@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d371688e_ca12c0b3",
+        "filename": "src/codegen/riscv/assembler-riscv-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 4043735
+      },
+      "writtenOn": "2025-09-05T09:46:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2dc9a2ae_ce7cfb76",
+      "revId": "b79d9470bc0ab5f703010bbb7c262143ee95c2b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0eada26a_48e2136e",
@@ -69,6 +87,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "35589ec7_e4c8d314",
+        "filename": "src/codegen/riscv/assembler-riscv-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 4043735
+      },
+      "writtenOn": "2025-09-05T09:46:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0eada26a_48e2136e",
+      "revId": "b79d9470bc0ab5f703010bbb7c262143ee95c2b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0757fc50_f7e2084e",
@@ -82,6 +118,24 @@
       "writtenOn": "2025-08-28T07:38:12Z",
       "side": 1,
       "message": "Could you add a comment to introduce why builtin_id is JumpOffset(instr2) + 4",
+      "revId": "b79d9470bc0ab5f703010bbb7c262143ee95c2b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95b182d0_845a3207",
+        "filename": "src/codegen/riscv/assembler-riscv-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 4043735
+      },
+      "writtenOn": "2025-09-05T09:46:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0757fc50_f7e2084e",
       "revId": "b79d9470bc0ab5f703010bbb7c262143ee95c2b1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
