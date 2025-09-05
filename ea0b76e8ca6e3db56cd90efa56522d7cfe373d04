@@ -70,6 +70,24 @@
       "parentUuid": "a61e8ca7_211a91a3",
       "revId": "ea0b76e8ca6e3db56cd90efa56522d7cfe373d04",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "025520a5_8be93719",
+        "filename": "src/builtins/riscv/builtins-riscv.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3050,
+      "author": {
+        "id": 4161775
+      },
+      "writtenOn": "2025-09-05T08:00:05Z",
+      "side": 1,
+      "message": "The SIGILL (when vectors aren\u0027t present), was the reason I hadn\u0027t added any reviewers yet. I probably should have marked it as work-in-progress. (Done now).\n\nCAN_USE_RVV_INSTRUCTIONS isn\u0027t really used anymore, except in the simulator.\nAll other places (except one that I will fix) use feature-detection.",
+      "parentUuid": "e896d6b2_e13de93c",
+      "revId": "ea0b76e8ca6e3db56cd90efa56522d7cfe373d04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
