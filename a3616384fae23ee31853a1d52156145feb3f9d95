@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3db40bff_449ffd8a",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2012,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2025-09-05T16:20:28Z",
+      "side": 1,
+      "message": "Done. I hope this can only happen with sandbox violations.",
+      "parentUuid": "7e082c51_ab870ddd",
+      "range": {
+        "startLine": 2012,
+        "startChar": 2,
+        "endLine": 2012,
+        "endChar": 10
+      },
+      "revId": "a3616384fae23ee31853a1d52156145feb3f9d95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4d950fda_db2affdc",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d56347f1_8bf64a26",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2016,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2025-09-05T16:20:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4d950fda_db2affdc",
+      "range": {
+        "startLine": 2016,
+        "startChar": 2,
+        "endLine": 2016,
+        "endChar": 10
+      },
+      "revId": "a3616384fae23ee31853a1d52156145feb3f9d95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7f7a532f_efe2ac67",
@@ -60,6 +108,30 @@
       "writtenOn": "2025-09-05T15:46:50Z",
       "side": 1,
       "message": "And here",
+      "range": {
+        "startLine": 2022,
+        "startChar": 2,
+        "endLine": 2022,
+        "endChar": 10
+      },
+      "revId": "a3616384fae23ee31853a1d52156145feb3f9d95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29f5edb0_b0fb1187",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2022,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2025-09-05T16:20:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7f7a532f_efe2ac67",
       "range": {
         "startLine": 2022,
         "startChar": 2,
