@@ -132,6 +132,9 @@ class V8_BASE_EXPORT BoundedPageAllocator : public v8::PageAllocator {
     return allocation_status_;
   }
 
+  void RecordStats(size_t* free_size, size_t* largest_free_region,
+                   AllocationStatus* allocation_status);
+
  private:
   v8::base::Mutex mutex_;
   const size_t allocate_page_size_;
