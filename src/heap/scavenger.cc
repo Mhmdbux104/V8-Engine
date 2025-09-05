@@ -1335,7 +1335,7 @@ void ScavengerCollector::ClearYoungEphemerons(
 // Clear ephemeron entries from EphemeronHashTables in old-space whenever the
 // entry has a dead new-space key.
 void ScavengerCollector::ClearOldEphemerons() {
-  auto* table_map = heap_->ephemeron_remembered_set_->tables();
+  auto* table_map = heap_->ephemeron_remembered_set()->tables();
   for (auto it = table_map->begin(); it != table_map->end();) {
     Tagged<EphemeronHashTable> table = it->first;
     auto& indices = it->second;
