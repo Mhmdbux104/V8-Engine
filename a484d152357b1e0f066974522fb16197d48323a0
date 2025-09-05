@@ -34,6 +34,24 @@
       "parentUuid": "a3542e20_62c13b88",
       "revId": "a484d152357b1e0f066974522fb16197d48323a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be8dc9af_7d0afdb9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-09-05T08:43:18Z",
+      "side": 1,
+      "message": "Yes. Though not sure what alternatives you had in mind. The builder runs compilation as all our other builders. But it calls that exe as part of one build step.",
+      "parentUuid": "1510f867_8cb34b20",
+      "revId": "a484d152357b1e0f066974522fb16197d48323a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
