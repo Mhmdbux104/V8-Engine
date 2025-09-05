@@ -452,6 +452,8 @@ SlotCallbackResult Scavenger::CheckAndScavengeObject(Heap* heap, TSlot slot) {
 }
 
 class ScavengeVisitor final : public NewSpaceVisitor<ScavengeVisitor> {
+  using Base = NewSpaceVisitor<ScavengeVisitor>;
+
  public:
   explicit ScavengeVisitor(Scavenger* scavenger);
 
@@ -460,6 +462,9 @@ class ScavengeVisitor final : public NewSpaceVisitor<ScavengeVisitor> {
 
   V8_INLINE void VisitPointers(Tagged<HeapObject> host, MaybeObjectSlot start,
                                MaybeObjectSlot end) final;
+  V8_INLINE void VisitCustomWeakPointers(Tagged<HeapObject> host,
+                                         ObjectSlot start,
+                                         ObjectSlot end) final;
   V8_INLINE size_t VisitEphemeronHashTable(Tagged<Map> map,
                                            Tagged<EphemeronHashTable> object,
                                            MaybeObjectSize);
@@ -471,7 +476,11 @@ class ScavengeVisitor final : public NewSpaceVisitor<ScavengeVisitor> {
   V8_INLINE size_t VisitCppHeapExternalObject(
       Tagged<Map> map, Tagged<CppHeapExternalObject> object, MaybeObjectSize);
   V8_INLINE void VisitExternalPointer(Tagged<HeapObject> host,
-                                      ExternalPointerSlot slot);
+                                      ExternalPointerSlot slot) final;
+  V8_INLINE size_t VisitJSWeakRef(Tagged<Map> map, Tagged<JSWeakRef> object,
+                                  MaybeObjectSize maybe_size);
+  V8_INLINE size_t VisitWeakCell(Tagged<Map> map, Tagged<WeakCell> object,
+                                 MaybeObjectSize maybe_size);
 
   V8_INLINE static constexpr bool CanEncounterFillerOrFreeSpace() {
     return false;
@@ -492,7 +501,33 @@ class ScavengeVisitor final : public NewSpaceVisitor<ScavengeVisitor> {
                                    TSlot end);
 
   Scavenger* const scavenger_;
+  bool allow_weakness_ = false;
 };
+
+void ScavengeVisitor::VisitCustomWeakPointers(Tagged<HeapObject> host,
+                                              ObjectSlot start,
+                                              ObjectSlot end) {
+  if (!allow_weakness_) {
+    Base::VisitCustomWeakPointers(host, start, end);
+    return;
+  }
+  for (ObjectSlot slot = start; slot < end; ++slot) {
+    const std::optional<Tagged<Object>> optional_object =
+        this->GetObjectFilterReadOnlyAndSmiFast(slot);
+    if (!optional_object) {
+      continue;
+    }
+    Tagged<Object> object = *optional_object;
+    Tagged<HeapObject> heap_object;
+    // Treat weak references as strong.
+    if (object.GetHeapObject(&heap_object)) {
+      MapWord map_word = heap_object->map_word(kRelaxedLoad);
+      if (map_word.IsForwardingAddress()) {
+        slot.store(map_word.ToForwardingAddress(heap_object));
+      }
+    }
+  }
+}
 
 void ScavengeVisitor::VisitPointers(Tagged<HeapObject> host, ObjectSlot start,
                                     ObjectSlot end) {
@@ -588,6 +623,25 @@ size_t ScavengeVisitor::VisitEphemeronHashTable(
   }
 
   return table->SafeSizeFromMap(map).value();
+}
+
+size_t ScavengeVisitor::VisitJSWeakRef(Tagged<Map> map,
+                                       Tagged<JSWeakRef> object,
+                                       MaybeObjectSize maybe_size) {
+  allow_weakness_ = true;
+  const size_t size = Base::VisitJSWeakRef(map, object, maybe_size);
+  allow_weakness_ = false;
+  scavenger_->RecordJSWeakRefIfNeeded(object);
+  return size;
+}
+
+size_t ScavengeVisitor::VisitWeakCell(Tagged<Map> map, Tagged<WeakCell> object,
+                                      MaybeObjectSize maybe_size) {
+  allow_weakness_ = true;
+  const size_t size = Base::VisitWeakCell(map, object, maybe_size);
+  allow_weakness_ = false;
+  scavenger_->RecordWeakCellIfNeeded(object);
+  return size;
 }
 
 }  // namespace internal

@@ -36,10 +36,10 @@ transitioning javascript builtin WeakRefConstructor(
   // "%WeakRefPrototype%", « [[WeakRefTarget]] »).
   const map = GetDerivedMap(target, UnsafeCast<JSReceiver>(newTarget));
   const weakRef = UnsafeCast<JSWeakRef>(AllocateFastOrSlowJSObjectFromMap(map));
-  // 4. Perfom ! AddToKeptObjects(target).
-  runtime::JSWeakRefAddToKeptObjects(weakTarget);
-  // 5. Set weakRef.[[WeakRefTarget]] to target.
+  // 4. Set weakRef.[[WeakRefTarget]] to target.
   weakRef.target = weakTarget;
+  // 5. Perfom ! AddToKeptObjects(target).
+  runtime::JSWeakRefAddToKeptObjects(weakTarget);
   // 6. Return weakRef.
   return weakRef;
 }

@@ -3927,6 +3927,7 @@ v8_header_set("v8_internal_headers") {
     "src/heap/trusted-range.h",
     "src/heap/visit-object.h",
     "src/heap/weak-object-worklists.h",
+    "src/heap/weak-objects-remembered-set.h",
     "src/heap/young-generation-marking-visitor-inl.h",
     "src/heap/young-generation-marking-visitor.h",
     "src/heap/zapping.h",

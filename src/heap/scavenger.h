@@ -44,6 +44,7 @@ class Scavenger {
   static constexpr int kCopiedListSegmentSize = 256;
   static constexpr int kPinnedListSegmentSize = 64;
   static constexpr int kPromotedListSegmentSize = 256;
+  static constexpr int kCopiedWeakObjectListSegmentSize = 64;
 
   using CopiedList =
       ::heap::base::Worklist<Tagged<HeapObject>, kCopiedListSegmentSize>;
@@ -60,12 +61,21 @@ class Scavenger {
   using PromotedList =
       ::heap::base::Worklist<PromotedListEntry, kPromotedListSegmentSize>;
 
+  using CopiedJSWeakRefsList =
+      ::heap::base::Worklist<Tagged<JSWeakRef>,
+                             kCopiedWeakObjectListSegmentSize>;
+  using CopiedWeakCellsList =
+      ::heap::base::Worklist<Tagged<WeakCell>,
+                             kCopiedWeakObjectListSegmentSize>;
+
   using EmptyChunksList = ::heap::base::Worklist<MutablePageMetadata*, 64>;
 
   Scavenger(ScavengerCollector* collector, Heap* heap, bool is_logging,
             EmptyChunksList* empty_chunks, CopiedList* copied_list,
             PinnedList* pinned_list, PromotedList* promoted_list,
-            EphemeronRememberedSet::TableList* ephemeron_table_list);
+            EphemeronRememberedSet::TableList* ephemeron_table_list,
+            CopiedJSWeakRefsList* js_weak_refs_list,
+            CopiedWeakCellsList* weak_cells_list);
 
   // Entry point for scavenging an old generation page. For scavenging single
   // objects see RootScavengingVisitor and ScavengeVisitor below.
@@ -83,7 +93,6 @@ class Scavenger {
 
   // Returns true if the object is a large young object, and false otherwise.
   bool PromoteIfLargeObject(Tagged<HeapObject> object);
-
   void PinAndPushObject(MutablePageMetadata* metadata,
                         Tagged<HeapObject> object, MapWord map_word);
   void VisitPinnedObjects();
@@ -199,6 +208,11 @@ class Scavenger {
   void PushPinnedPromotedObject(Tagged<HeapObject> object, Tagged<Map> map,
                                 SafeHeapObjectSize object_size);
 
+  void RecordJSWeakRefIfNeeded(Tagged<JSWeakRef> js_weak_ref);
+  void RecordWeakCellIfNeeded(Tagged<WeakCell> weak_cell);
+  void RememberPromotedJSWeakRef(Tagged<JSWeakRef> js_weak_ref);
+  void RememberPromotedWeakCell(Tagged<WeakCell> weak_cell);
+
   ScavengerCollector* const collector_;
   Heap* const heap_;
   EmptyChunksList::Local local_empty_chunks_;
@@ -206,6 +220,10 @@ class Scavenger {
   PinnedList::Local local_pinned_list_;
   PromotedList::Local local_promoted_list_;
   EphemeronRememberedSet::TableList::Local local_ephemeron_table_list_;
+  CopiedJSWeakRefsList::Local local_copied_js_weak_refs_list_;
+  CopiedWeakCellsList::Local local_copied_weak_cells_list_;
+  WeakObjectsRememberedSet::JSWeakRefs local_promoted_js_weak_refs_list_;
+  WeakObjectsRememberedSet::WeakCells local_promoted_weak_cells_list_;
   PretenuringHandler::PretenuringFeedbackMap local_pretenuring_feedback_;
   EphemeronRememberedSet::TableMap local_ephemeron_remembered_set_;
   SurvivingNewLargeObjectsMap local_surviving_new_large_objects_;
@@ -374,6 +392,14 @@ class ScavengerCollector {
   void ClearYoungEphemerons(
       EphemeronRememberedSet::TableList* ephemeron_table_list);
   void ClearOldEphemerons();
+
+  void ProcessWeakObjects(Scavenger::CopiedJSWeakRefsList&,
+                          Scavenger::CopiedWeakCellsList&);
+  void ClearYoungJSWeakRefs(Scavenger::CopiedJSWeakRefsList&);
+  void ClearOldJSWeakRefs();
+  void ClearYoungWeakCells(Scavenger::CopiedWeakCellsList&);
+  void ClearOldWeakCells();
+
   void HandleSurvivingNewLargeObjects();
 
   void SweepArrayBufferExtensions();

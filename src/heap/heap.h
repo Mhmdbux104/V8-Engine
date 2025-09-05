@@ -37,6 +37,7 @@
 #include "src/heap/minor-gc-job.h"
 #include "src/heap/pretenuring-handler.h"
 #include "src/heap/sweeper.h"
+#include "src/heap/weak-objects-remembered-set.h"
 #include "src/init/heap-symbols.h"
 #include "src/objects/allocation-site.h"
 #include "src/objects/fixed-array.h"
@@ -412,6 +413,10 @@ class Heap final {
 
   EphemeronRememberedSet* ephemeron_remembered_set() {
     return ephemeron_remembered_set_.get();
+  }
+
+  WeakObjectsRememberedSet* weak_objects_remembered_set() {
+    return weak_objects_remembered_set_.get();
   }
 
   HeapProfiler* heap_profiler() const { return heap_profiler_.get(); }
@@ -2364,6 +2369,7 @@ class Heap final {
   std::unique_ptr<AllocationTrackerForDebugging>
       allocation_tracker_for_debugging_;
   std::unique_ptr<EphemeronRememberedSet> ephemeron_remembered_set_;
+  std::unique_ptr<WeakObjectsRememberedSet> weak_objects_remembered_set_;
   std::unique_ptr<HeapProfiler> heap_profiler_;
 
   std::shared_ptr<v8::TaskRunner> task_runner_;

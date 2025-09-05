@@ -5844,6 +5844,7 @@ void Heap::SetUp(LocalHeap* main_thread_local_heap) {
   scavenger_collector_.reset(new ScavengerCollector(this));
   minor_mark_sweep_collector_.reset(new MinorMarkSweepCollector(this));
   ephemeron_remembered_set_.reset(new EphemeronRememberedSet());
+  weak_objects_remembered_set_.reset(new WeakObjectsRememberedSet());
 
   incremental_marking_.reset(
       new IncrementalMarking(this, mark_compact_collector_->weak_objects()));
@@ -6413,6 +6414,7 @@ void Heap::TearDown() {
   memory_measurement_.reset();
   allocation_tracker_for_debugging_.reset();
   ephemeron_remembered_set_.reset();
+  weak_objects_remembered_set_.reset();
 
   if (memory_reducer_ != nullptr) {
     memory_reducer_->TearDown();

@@ -3984,6 +3984,7 @@ void MarkCompactCollector::ClearNonTrivialWeakReferences() {
 
 void MarkCompactCollector::ClearJSWeakRefs() {
   TRACE_GC(heap_->tracer(), GCTracer::Scope::MC_CLEAR_JS_WEAK_REFERENCES);
+  heap_->weak_objects_remembered_set()->Clear();
   Tagged<JSWeakRef> weak_ref;
   Isolate* const isolate = heap_->isolate();
   while (local_weak_objects()->js_weak_refs_local.Pop(&weak_ref)) {
