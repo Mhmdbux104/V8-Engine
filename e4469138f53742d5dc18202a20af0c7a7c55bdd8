@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e306a3da_f11bdfea",
+        "filename": "src/heap/scavenger.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1349,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-09-05T15:33:07Z",
+      "side": 1,
+      "message": "I\u0027d find this structure a littler clearer:\n```\nif (!HeapLayout::InYoungGeneration(key)) {\n  iti \u003d indices.erase(iti);\n}\nDCHECK(!IsAnyHole(key));\nDCHECK_IMPLIES(Heap::InToPage(key), !key-\u003emap_word(kRelaxedLoad).IsForwardingAddress());\nif (!Heap::InFromPage(key)) {\n  continue;\n}\n// Rest here.\n\n```\n\nIt\u0027s similar to the young version with the `!InFromPage(key)` bailout.\n\nI don\u0027t think the repeated page lookup should be problem and would hope the compiler optimizes this away.\n\nwdyt?",
+      "range": {
+        "startLine": 1349,
+        "startChar": 6,
+        "endLine": 1349,
+        "endChar": 8
+      },
+      "revId": "e4469138f53742d5dc18202a20af0c7a7c55bdd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
