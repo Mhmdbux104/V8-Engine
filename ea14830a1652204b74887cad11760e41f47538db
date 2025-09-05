@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5b7d8da2_c7412a0d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-05T11:55:36Z",
+      "side": 1,
+      "message": "\"I\u0027d argue that it Int32 is more precise than TruncatedInt32\" --\u003e a TruncatedInt32 use allows for a phi with Float64 inputs to be untagged, while Int32 uses don\u0027t allow this.\n\nSimilar for HF64 vs F64: HF64 uses allow HF64 inputs, while F64 uses only allow F64 inputs.\n\nWe should be able to construct examples where this leads to missing untagging. Although it\u0027s not necessarily an argument against this CL: this is already a very good first step, as evidenced by pinpoint showing a 1% total score improvement.",
+      "parentUuid": "ccca079e_a290ca6d",
+      "revId": "ea14830a1652204b74887cad11760e41f47538db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "45d5a1bd_71f846db",
         "filename": "src/maglev/maglev-post-hoc-optimizations-processors.h",
         "patchSetId": 2
