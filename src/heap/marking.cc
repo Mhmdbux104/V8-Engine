@@ -149,5 +149,7 @@ MarkBit MarkBit::FromForTesting(Tagged<HeapObject> heap_object) {
                                            heap_object.ptr());
 }
 
+bool MarkBit::GetForTesting() const { return Get<AccessMode::NON_ATOMIC>(); }
+
 }  // namespace internal
 }  // namespace v8
