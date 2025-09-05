@@ -427,6 +427,9 @@ transitioning builtin CreateTypedArray(
       case (typedArray: JSTypedArray): {
         ConstructByTypedArray(typedArray) otherwise IfConstructByArrayLike;
       }
+      case (array: FastJSArray): {
+        goto IfConstructByArrayLike(array, array.length_uintptr);
+      }
       case (obj: JSReceiver): {
         ConstructByJSReceiver(obj) otherwise IfConstructByArrayLike,
             IfIteratorNotCallable;
