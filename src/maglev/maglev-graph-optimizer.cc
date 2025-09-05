@@ -755,11 +755,6 @@ ProcessResult MaglevGraphOptimizer::VisitLoadTaggedFieldForContextSlot() {
   return ProcessResult::kContinue;
 }
 
-ProcessResult MaglevGraphOptimizer::VisitLoadDoubleField() {
-  // TODO(b/424157317): Optimize.
-  return ProcessResult::kContinue;
-}
-
 ProcessResult MaglevGraphOptimizer::VisitLoadFloat64() {
   // TODO(b/424157317): Optimize.
   return ProcessResult::kContinue;

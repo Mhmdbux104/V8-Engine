@@ -223,7 +223,6 @@ class ExceptionHandlerInfo;
   V(LoadTaggedFieldForProperty)                                       \
   V(LoadTaggedFieldForContextSlotNoCells)                             \
   V(LoadTaggedFieldForContextSlot)                                    \
-  V(LoadDoubleField)                                                  \
   V(LoadFloat64)                                                      \
   V(LoadInt32)                                                        \
   V(LoadTaggedFieldByFieldIndex)                                      \
@@ -8497,33 +8496,6 @@ class LoadTaggedFieldForContextSlot
   auto options() const { return std::tuple{offset()}; }
 
   using Base::decompresses_tagged_result;
-
- private:
-  const int offset_;
-};
-
-class LoadDoubleField : public FixedInputValueNodeT<1, LoadDoubleField> {
-  using Base = FixedInputValueNodeT<1, LoadDoubleField>;
-
- public:
-  explicit LoadDoubleField(uint64_t bitfield, int offset)
-      : Base(bitfield), offset_(offset) {}
-
-  static constexpr OpProperties kProperties =
-      OpProperties::CanRead() | OpProperties::Float64();
-  static constexpr
-      typename Base::InputTypes kInputTypes{ValueRepresentation::kTagged};
-
-  int offset() const { return offset_; }
-
-  static constexpr int kObjectIndex = 0;
-  Input object_input() { return input(kObjectIndex); }
-
-  void SetValueLocationConstraints();
-  void GenerateCode(MaglevAssembler*, const ProcessingState&);
-  void PrintParams(std::ostream&) const;
-
-  auto options() const { return std::tuple{offset()}; }
 
  private:
   const int offset_;
