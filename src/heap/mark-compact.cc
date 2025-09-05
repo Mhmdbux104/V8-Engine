@@ -3884,9 +3884,27 @@ void MarkCompactCollector::ClearWeakCollections() {
             heap_, non_atomic_marking_state_, it->first)) {
       it = table_map->erase(it);
     } else {
+#ifdef VERIFY_HEAP
+      if (v8_flags.verify_heap) {
+        // Because of the preceeding loop that clears out dead slots, this entry
+        // should only have live slots in it at this point.
+        auto& indices = it->second;
+        for (auto iti = indices.begin(); iti != indices.end(); ++iti) {
+          ObjectSlot key_slot(table->RawFieldOfElementAt(
+              EphemeronHashTable::EntryToIndex(InternalIndex(*iti))));
+          Tagged<Object> key_object = key_slot.Relaxed_Load();
+          Tagged<HeapObject> key;
+          CHECK(key_object.GetHeapObject(&key));
+          CHECK(MarkingHelper::IsMarkedOrAlwaysLive(
+              heap_, non_atomic_marking_state_, key));
+        }
+      }
+#endif  // VERIFY_HEAP
       ++it;
     }
   }
+  // At this point the EphemeronRememberedSet only contains live tables
+  // referring to live slots.
 }
 
 template <typename TObjectAndSlot, typename TMaybeSlot>
@@ -5661,7 +5679,8 @@ class EphemeronTableUpdatingItem : public UpdatingItem {
         }
       }
     }
-    table_map->clear();
+    // Go through the global accessor to make this easier to find.
+    heap_->ephemeron_remembered_set()->tables()->clear();
   }
 
  private:
