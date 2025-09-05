@@ -34,6 +34,24 @@
       "parentUuid": "5b019c91_77e377e5",
       "revId": "ea0b76e8ca6e3db56cd90efa56522d7cfe373d04",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a61e8ca7_211a91a3",
+        "filename": "src/builtins/riscv/builtins-riscv.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3050,
+      "author": {
+        "id": 1464828
+      },
+      "writtenOn": "2025-09-05T03:29:01Z",
+      "side": 1,
+      "message": "If don\u0027t check, v8 will segment fault on hardware without Vector. Can we read CSR register to check?",
+      "parentUuid": "c877e27a_f45fca47",
+      "revId": "ea0b76e8ca6e3db56cd90efa56522d7cfe373d04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
