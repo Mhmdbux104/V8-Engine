@@ -330,5 +330,14 @@ const char* BoundedPageAllocator::AllocationStatusToString(
   }
 }
 
+BoundedPageAllocator::Stats BoundedPageAllocator::RecordStats() {
+  MutexGuard guard(&mutex_);
+  Stats stats{};
+  stats.free_size = region_allocator_.free_size();
+  stats.largest_free_region = region_allocator_.GetLargestFreeRegionSize();
+  stats.allocation_status = allocation_status_;
+  return stats;
+}
+
 }  // namespace base
 }  // namespace v8
