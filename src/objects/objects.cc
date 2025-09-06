@@ -4628,13 +4628,13 @@ MaybeHandle<Object> JSPromise::Resolve(DirectHandle<JSPromise> promise,
   MaybeDirectHandle<Object> then;
 
   // Make sure a lookup of "then" on any JSPromise whose [[Prototype]] is the
-  // initial %PromisePrototype% yields the initial method. In addition this
-  // protector also guards the negative lookup of "then" on the intrinsic
-  // %ObjectPrototype%, meaning that such lookups are guaranteed to yield
-  // undefined without triggering any side-effects.
+  // initial %PromisePrototype% (in the current native context) yields the
+  // initial method. In addition this protector also guards the negative lookup
+  // of "then" on the intrinsic %ObjectPrototype%, meaning that such lookups are
+  // guaranteed to yield undefined without triggering any side-effects.
   if (IsJSPromise(*resolution_recv) &&
-      resolution_recv->map()->prototype()->map()->instance_type() ==
-          JS_PROMISE_PROTOTYPE_TYPE &&
+      resolution_recv->map()->prototype()->SafeEquals(
+          *isolate->promise_prototype()) &&
       Protectors::IsPromiseThenLookupChainIntact(isolate)) {
     // We can skip the "then" lookup on {resolution} if its [[Prototype]]
     // is the (initial) Promise.prototype and the Promise#then protector
