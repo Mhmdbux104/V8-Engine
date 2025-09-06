@@ -16,6 +16,24 @@
       "message": "you\u0027d need to also backmerge https://chromium-review.googlesource.com/c/v8/v8/+/6226080 for this to compile",
       "revId": "673260341ba5069a80c94166c9fc2c4b9f0e830b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e76a07d_ff5eee15",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3562289
+      },
+      "writtenOn": "2025-09-06T02:38:00Z",
+      "side": 1,
+      "message": "M138 branch already has the CL. Instead I included `src/base/fpu.h` simply. WDYT?",
+      "parentUuid": "4aa331ea_521f8094",
+      "revId": "673260341ba5069a80c94166c9fc2c4b9f0e830b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
