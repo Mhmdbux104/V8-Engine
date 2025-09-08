@@ -10128,6 +10128,11 @@ class Phi : public ValueNodeT<Phi> {
 
   BasicBlock* predecessor_at(int i);
 
+  // Records a use hint for this Phi. If {force_same_loop} is true, the hint
+  // is recorded as a same-loop use, which is important for loop-related
+  // optimizations like Phi untagging. This is necessary when recomputing
+  // hints after the initial graph build, as {is_unmerged_loop_phi()} is no
+  // longer a reliable indicator of whether a use is inside the same loop.
   void RecordUseReprHint(UseRepresentationSet repr_mask,
                          bool force_same_loop = false);
 
