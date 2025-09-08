@@ -33,6 +33,24 @@
       "message": "LGTM",
       "revId": "480964e205da31421b62c99a6fccddf1feb5ba4d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8014756b_cb69407d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 38
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-09-08T08:36:49Z",
+      "side": 1,
+      "message": "It doesn\u0027t seem like it lost any +1. To land it, you\u0027ll need to resolve all \"unresolved\" comments.",
+      "parentUuid": "67113037_0ec0bd84",
+      "revId": "480964e205da31421b62c99a6fccddf1feb5ba4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
