@@ -16,6 +16,92 @@
       "message": "PTAL",
       "revId": "dfd0174e37a8e481d47bb613c97bd62d675a9128",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e13b908_4142f290",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-09-08T11:47:25Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "dfd0174e37a8e481d47bb613c97bd62d675a9128",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f275cb66_98ae4038",
+        "filename": "src/maglev/maglev-graph-optimizer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 474,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-09-08T11:47:25Z",
+      "side": 1,
+      "message": "Nit: we can replace the node with a throw!",
+      "range": {
+        "startLine": 471,
+        "startChar": 0,
+        "endLine": 474,
+        "endChar": 25
+      },
+      "revId": "dfd0174e37a8e481d47bb613c97bd62d675a9128",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8cbafbbd_f87b8fcc",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5993,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-09-08T11:47:25Z",
+      "side": 1,
+      "message": "I don\u0027t understand. What happens to other constants? Why not `if(IsRootConstant` instead?\n\nActually, we should ideally not have even emitted this!\n`VisitThrowReferenceErrorIfHole` should check for all constants and update the node.\n\nAdd a TODO to remove this conditional we support replacing it to a Throw.",
+      "range": {
+        "startLine": 5991,
+        "startChar": 0,
+        "endLine": 5993,
+        "endChar": 25
+      },
+      "revId": "dfd0174e37a8e481d47bb613c97bd62d675a9128",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7ce7ea0_e1ff8bcf",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2954,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-09-08T11:47:25Z",
+      "side": 1,
+      "message": "Nit: Why not have it inlined here?\nI know we have lto, but still...",
+      "range": {
+        "startLine": 2951,
+        "startChar": 0,
+        "endLine": 2954,
+        "endChar": 28
+      },
+      "revId": "dfd0174e37a8e481d47bb613c97bd62d675a9128",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
