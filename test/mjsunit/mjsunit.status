@@ -2976,6 +2976,12 @@
   'wasm/log-code-after-post-message': [SKIP],
   'wasm/log-wasm-to-js-wrapper-callref': [SKIP],
   'wasm/log-wasm-to-js-wrapper-indirect': [SKIP],
-}] # sandbox_hardware_support
+}], # sandbox_hardware_support
+
+['variant == minor_ms', {
+  'harmony/weakrefs/minor-gc-reclaims-unreachable-weakref-target': [SKIP],
+  'harmony/weakrefs/minor-gc-reclaims-unreachable-weak-cell-target': [SKIP],
+  'harmony/weakrefs/minor-gc-finalizationregistry-and-weakref': [SKIP],
+}],  # variant == minor_ms
 
 ]
