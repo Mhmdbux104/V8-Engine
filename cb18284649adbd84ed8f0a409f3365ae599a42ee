@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "58fadb6e_8f287b07",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 10133,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-09-08T08:35:38Z",
+      "side": 1,
+      "message": "You can say something like: \"loop uses are targeted for aggressive optimization\".",
+      "range": {
+        "startLine": 10132,
+        "startChar": 36,
+        "endLine": 10133,
+        "endChar": 38
+      },
+      "revId": "cb18284649adbd84ed8f0a409f3365ae599a42ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1d772f64_9bc675fb",
         "filename": "src/maglev/maglev-ir.h",
         "patchSetId": 2
