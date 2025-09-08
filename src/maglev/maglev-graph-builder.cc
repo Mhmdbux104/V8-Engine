@@ -3126,7 +3126,7 @@ ValueNode* MaglevGraphBuilder::LoadAndCacheContextSlot(
     TRACE("  * Reusing cached context slot "
           << PrintNodeLabel(context) << "[" << offset
           << "]: " << PrintNode(cached_value));
-    return cached_value;
+    return cached_value->Unwrap();
   }
   if (slot_mutability == kMutable &&
       !known_node_aspects().IsContextCacheEmpty(slot_mutability)) {
