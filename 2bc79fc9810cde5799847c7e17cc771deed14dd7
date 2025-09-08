@@ -33,6 +33,23 @@
       "message": "Yes, I think excluding this globally from fuzzing is required. Thanks for also printing the warning, as this will definitely show up in external vulnerability reports. Maybe by not calling `deserialize` directly, but via property lookup and randomly picking a method to call.\nHopefully external contributors also use the `--fuzzing` flag. Otherwise we might have to tell them a few times.",
       "revId": "2bc79fc9810cde5799847c7e17cc771deed14dd7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e253b154_ffe7ebdc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-09-08T13:26:14Z",
+      "side": 1,
+      "message": "Thanks for the review! Landing.",
+      "revId": "2bc79fc9810cde5799847c7e17cc771deed14dd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
