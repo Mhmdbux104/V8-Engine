@@ -16,6 +16,23 @@
       "message": "I rebased after a merge conflict.\nThis should be ready to land now, but it needs another +1.\nThanks again for all the reviews and comments.",
       "revId": "480964e205da31421b62c99a6fccddf1feb5ba4d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca08d7d9_81e05f18",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 38
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-09-08T08:35:51Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "480964e205da31421b62c99a6fccddf1feb5ba4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
