@@ -16,6 +16,40 @@
       "message": "ptal",
       "revId": "7a9a04a7188d1e6c7a1273768799c6ba3fdbce2a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fdad5e9_3df4ed20",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-09-08T15:31:21Z",
+      "side": 1,
+      "message": "Thanks, LGTM",
+      "revId": "7a9a04a7188d1e6c7a1273768799c6ba3fdbce2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "643ae624_6925c570",
+        "filename": "src/heap/heap-write-barrier-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-09-08T15:31:21Z",
+      "side": 1,
+      "message": "Nit: I guess here (or after the next page flag check) we could cut off the code and continue execution in the cc file. That would mirror generated code and should help the compiler generate better code.",
+      "revId": "7a9a04a7188d1e6c7a1273768799c6ba3fdbce2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
