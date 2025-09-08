@@ -2,7 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-// Flags: --js-staging
+// Flags: --js-staging --for-of-optimization
 
 Debug = debug.Debug;
 
@@ -135,10 +135,10 @@ success(6, `(() => {
 })()`);
 // existing iterator
 var arrayIterator = array.entries();
-fail(`(() => {
+success(6, `(() => {
   let s = 0;
-  for (const a of arrayIterator)
-    s += a;
+  for (const [i, v] of arrayIterator)
+    s += v;
   return s;
 })()`);
 
