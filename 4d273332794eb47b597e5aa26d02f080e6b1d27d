@@ -16,6 +16,23 @@
       "message": "PTAL, Leszek is out today.",
       "revId": "4d273332794eb47b597e5aa26d02f080e6b1d27d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e00c9663_d3af7c6e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-09-08T14:14:54Z",
+      "side": 1,
+      "message": "FYI, In the output of https://logs.chromium.org/logs/v8/buildbucket/cr-buildbucket/8704291248635940177/+/u/Check_-_default/stdout we can see that the unittests/AllGolden/BytecodeGeneratorTest tests are all executed.",
+      "revId": "4d273332794eb47b597e5aa26d02f080e6b1d27d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
