@@ -106,7 +106,9 @@ DirectHandle<SmiStringCache> SmiStringCache::New(IsolateT* isolate,
 
 // Clears all entried in the table.
 void SmiStringCache::Clear() {
-  MemsetTagged(RawFieldOfFirstElement(), kEmptySentinel, Super::capacity());
+  for (int i = 0; i < Super::capacity(); i++) {
+    set(i, kEmptySentinel);
+  }
 }
 
 // static
@@ -209,9 +211,10 @@ DirectHandle<DoubleStringCache> DoubleStringCache::New(IsolateT* isolate,
 
 void DoubleStringCache::Clear() {
   static_assert(sizeof(Entry) % kTaggedSize == 0);
-  auto* data = reinterpret_cast<Tagged_t*>(begin());
-  MemsetTagged(data, kEmptySentinel,
-               capacity() * (sizeof(Entry) / kTaggedSize));
+  for (auto* it = begin(); it != end(); it++) {
+    it->key_.set_value_as_bits(0);
+    it->value_.store_no_write_barrier(kEmptySentinel);
+  }
 }
 
 }  // namespace v8::internal
