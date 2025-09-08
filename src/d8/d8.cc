@@ -2972,6 +2972,13 @@ void Shell::WasmSerializeModule(
 void Shell::WasmDeserializeModule(
     const v8::FunctionCallbackInfo<v8::Value>& info) {
   Isolate* isolate = info.GetIsolate();
+  i::PrintF("NOTE: d8.wasm.deserializeModule() is not VRP eligible.\n");
+  if (i::v8_flags.fuzzing) {
+    // Deserializing random bytes could violate arbitrary invariants. This
+    // function is not fuzzer-safe, so just do nothing.
+    info.GetReturnValue().Set(Undefined(isolate));
+    return;
+  }
   i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
   HandleScope handle_scope(isolate);
   if (!info[0]->IsArrayBuffer()) {
