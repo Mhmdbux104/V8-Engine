@@ -13,6 +13,7 @@
 #include "src/compiler/turboshaft/csa-memory-optimization-phase.h"
 #include "src/compiler/turboshaft/debug-feature-lowering-phase.h"
 #include "src/compiler/turboshaft/instruction-selection-normalization-reducer.h"
+#include "src/compiler/turboshaft/int64-lowering-phase.h"
 #include "src/compiler/turboshaft/load-store-simplification-reducer.h"
 
 namespace v8::internal::compiler::turboshaft {
@@ -168,6 +169,9 @@ void BuiltinPipeline::OptimizeBuiltin() {
 
   if (v8_flags.turboshaft_enable_debug_features) {
     CHECK(Run<DebugFeatureLoweringPhase>());
+#if V8_TARGET_ARCH_32_BIT
+    CHECK(Run<Int64LoweringPhase>());
+#endif
   }
 
   CHECK(Run<CodeEliminationAndSimplificationPhase>());
