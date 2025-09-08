@@ -39,6 +39,30 @@
       },
       "revId": "ebe46a045a5c7763bb92f3819f44380a62ff535c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6aeb5859_267fd082",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 2556,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-09-08T07:50:45Z",
+      "side": 1,
+      "message": "I can do that as well if you prefer, I wanted to do that as follow-up once this is fully launched. But I will admit that there is a non-0 chance that I forget ;)",
+      "parentUuid": "3c67af5f_7e68c8db",
+      "range": {
+        "startLine": 2556,
+        "startChar": 12,
+        "endLine": 2556,
+        "endChar": 33
+      },
+      "revId": "ebe46a045a5c7763bb92f3819f44380a62ff535c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
