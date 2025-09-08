@@ -3610,10 +3610,10 @@ MaybeReduceResult MaglevGraphBuilder::TryReduceTypeOf(
       break;
   }
 
-  if (IsNullValue(value)) {
+  if (value->IsNullValue()) {
     return GetResult(TypeOfLiteralFlag::kObject, RootIndex::kobject_string);
   }
-  if (IsUndefinedValue(value)) {
+  if (value->IsUndefinedValue()) {
     return GetResult(TypeOfLiteralFlag::kUndefined,
                      RootIndex::kundefined_string);
   }
@@ -9024,11 +9024,11 @@ MaybeReduceResult MaglevGraphBuilder::TryReduceArrayPrototypeSlice(
 
   if (auto start_value = TryGetInt32Constant(start)) {
     if (*start_value != 0) return {};
-  } else if (!IsUndefinedValue(start)) {
+  } else if (!start->IsUndefinedValue()) {
     return {};
   }
 
-  if (!IsUndefinedValue(end)) {
+  if (!end->IsUndefinedValue()) {
     return {};
   }
 
@@ -9325,7 +9325,7 @@ MaybeReduceResult MaglevGraphBuilder::TryReduceStringPrototypeStartsWith(
 
   ValueNode* start_arg = GetValueOrUndefined(args[1]);
   ValueNode* start =
-      IsUndefinedValue(start_arg) ? GetInt32Constant(0) : start_arg;
+      start_arg->IsUndefinedValue() ? GetInt32Constant(0) : start_arg;
 
   RETURN_IF_ABORT(BuildCheckString(receiver));
   RETURN_IF_ABORT(BuildCheckSmi(start));
@@ -11229,7 +11229,8 @@ MaglevGraphBuilder::TryReduceFunctionPrototypeApplyCallWithReceiver(
     CallArguments new_args(ConvertReceiverMode::kAny, {args[0]});
     return ReduceCall(function, new_args, feedback_source);
   };
-  if (args.count() == 1 || IsNullValue(args[1]) || IsUndefinedValue(args[1])) {
+  if (args.count() == 1 || args[1]->IsNullValue() ||
+      args[1]->IsUndefinedValue()) {
     return build_call_only_with_new_receiver();
   }
   auto build_call_with_array_like = [&] {
@@ -11599,7 +11600,7 @@ ReduceResult MaglevGraphBuilder::VisitCallRuntime() {
       function_id, context);
   SetAccumulator(call_runtime);
 
-  if (RuntimeFunctionCanThrow(function_id)) {
+  if (RuntimeFunctionWillThrow(function_id)) {
     return BuildAbort(AbortReason::kUnexpectedReturnFromThrow);
   }
   return ReduceResult::Done();
@@ -15097,7 +15098,7 @@ ReduceResult MaglevGraphBuilder::VisitThrowReferenceErrorIfHole() {
 
   // Avoid the check if we know it is not the hole.
   if (IsConstantNode(value->opcode())) {
-    if (IsTheHoleValue(value)) {
+    if (value->IsTheHoleValue()) {
       ValueNode* constant = GetConstant(name);
       return BuildCallRuntime(Runtime::kThrowAccessedUninitializedVariable,
                               {constant});
@@ -15144,7 +15145,7 @@ ReduceResult MaglevGraphBuilder::VisitThrowSuperNotCalledIfHole() {
   if (CheckType(value, NodeType::kJSReceiver)) return ReduceResult::Done();
   // Avoid the check if we know it is not the hole.
   if (IsConstantNode(value->opcode())) {
-    if (IsTheHoleValue(value)) {
+    if (value->IsTheHoleValue()) {
       return BuildCallRuntime(Runtime::kThrowSuperNotCalled, {});
     }
     return ReduceResult::Done();
@@ -15157,7 +15158,7 @@ ReduceResult MaglevGraphBuilder::VisitThrowSuperAlreadyCalledIfNotHole() {
   ValueNode* value = GetAccumulator();
   // Avoid the check if we know it is the hole.
   if (IsConstantNode(value->opcode())) {
-    if (!IsTheHoleValue(value)) {
+    if (!value->IsTheHoleValue()) {
       return BuildCallRuntime(Runtime::kThrowSuperAlreadyCalledError, {});
     }
     return ReduceResult::Done();
@@ -16125,7 +16126,7 @@ ReduceResult MaglevGraphBuilder::BuildCallRuntime(
       },
       function_id, GetContext());
 
-  if (RuntimeFunctionCanThrow(function_id)) {
+  if (RuntimeFunctionWillThrow(function_id)) {
     return BuildAbort(AbortReason::kUnexpectedReturnFromThrow);
   }
   return result;

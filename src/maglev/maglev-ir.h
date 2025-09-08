@@ -2949,6 +2949,10 @@ class alignas(8) ValueNode : public Node {
     return static_cast<RegallocValueNodeInfo*>(regalloc_info_);
   }
 
+#define DEFINE_IS_ROOT_OBJECT(type, name, CamelName) bool Is##CamelName() const;
+  ROOT_LIST(DEFINE_IS_ROOT_OBJECT)
+#undef DEFINE_IS_ROOT_OBJECT
+
  protected:
   explicit ValueNode(uint64_t bitfield) : Node(bitfield), use_count_(0) {}
   int use_count_;

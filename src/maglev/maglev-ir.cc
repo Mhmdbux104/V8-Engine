@@ -186,6 +186,16 @@ void Phi::SetUseRequires31BitValue() {
 InitialValue::InitialValue(uint64_t bitfield, interpreter::Register source)
     : Base(bitfield), source_(source) {}
 
+#define DEFINE_IS_ROOT_OBJECT(type, name, CamelName)                    \
+  bool ValueNode::Is##CamelName() const {                               \
+    if (const RootConstant* constant = this->TryCast<RootConstant>()) { \
+      return constant->index() == RootIndex::k##CamelName;              \
+    }                                                                   \
+    return false;                                                       \
+  }
+ROOT_LIST(DEFINE_IS_ROOT_OBJECT)
+#undef DEFINE_IS_ROOT_OBJECT
+
 namespace {
 
 // ---
@@ -4595,7 +4605,12 @@ void Abort::GenerateCode(MaglevAssembler* masm, const ProcessingState& state) {
 }
 
 void LogicalNot::SetValueLocationConstraints() {
-  UseAny(value());
+  if (IsConstantNode(value().node()->opcode())) {
+    // IsRootConstant does not support constant InstructionOperands.
+    UseRegister(value());
+  } else {
+    UseAny(value());
+  }
   DefineAsRegister(this);
 }
 void LogicalNot::GenerateCode(MaglevAssembler* masm,
@@ -5973,7 +5988,12 @@ void NumberToString::GenerateCode(MaglevAssembler* masm,
 
 int ThrowReferenceErrorIfHole::MaxCallStackArgs() const { return 1; }
 void ThrowReferenceErrorIfHole::SetValueLocationConstraints() {
-  UseAny(value());
+  if (IsConstantNode(value().node()->opcode())) {
+    // IsRootConstant does not support constant InstructionOperands.
+    UseRegister(value());
+  } else {
+    UseAny(value());
+  }
 }
 void ThrowReferenceErrorIfHole::GenerateCode(MaglevAssembler* masm,
                                              const ProcessingState& state) {
@@ -5991,7 +6011,12 @@ void ThrowReferenceErrorIfHole::GenerateCode(MaglevAssembler* masm,
 
 int ThrowSuperNotCalledIfHole::MaxCallStackArgs() const { return 0; }
 void ThrowSuperNotCalledIfHole::SetValueLocationConstraints() {
-  UseAny(value());
+  if (IsConstantNode(value().node()->opcode())) {
+    // IsRootConstant does not support constant InstructionOperands.
+    UseRegister(value());
+  } else {
+    UseAny(value());
+  }
 }
 void ThrowSuperNotCalledIfHole::GenerateCode(MaglevAssembler* masm,
                                              const ProcessingState& state) {
@@ -6008,7 +6033,12 @@ void ThrowSuperNotCalledIfHole::GenerateCode(MaglevAssembler* masm,
 
 int ThrowSuperAlreadyCalledIfNotHole::MaxCallStackArgs() const { return 0; }
 void ThrowSuperAlreadyCalledIfNotHole::SetValueLocationConstraints() {
-  UseAny(value());
+  if (IsConstantNode(value().node()->opcode())) {
+    // IsRootConstant does not support constant InstructionOperands.
+    UseRegister(value());
+  } else {
+    UseAny(value());
+  }
 }
 void ThrowSuperAlreadyCalledIfNotHole::GenerateCode(
     MaglevAssembler* masm, const ProcessingState& state) {

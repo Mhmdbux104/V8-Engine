@@ -461,7 +461,25 @@ ProcessResult MaglevGraphOptimizer::VisitReduceInterruptBudgetForReturn() {
 }
 
 ProcessResult MaglevGraphOptimizer::VisitThrowReferenceErrorIfHole() {
-  // TODO(b/424157317): Optimize.
+  ThrowReferenceErrorIfHole* node =
+      current_node()->Cast<ThrowReferenceErrorIfHole>();
+
+  // Avoid the check if we know it is not the hole.
+  ValueNode* value = node->value().node();
+  if (IsConstantNode(value->opcode())) {
+    if (value->IsTheHoleValue()) {
+      // TODO(dmercadier): build a CallRuntime to throw, followed by an Abort,
+      // and then trim the end of the current block. For now, we just return
+      // kContinue and let this node throw as it would have without constant
+      // folding anyways.
+      return ProcessResult::kContinue;
+    }
+    // Not the hole; removing.
+    return ProcessResult::kRemove;
+  }
+
+  // TODO(b/424157317): Optimize further.
+
   return ProcessResult::kContinue;
 }
 
