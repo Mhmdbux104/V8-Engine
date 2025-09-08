@@ -16,6 +16,270 @@
       "message": "PTAL.",
       "revId": "6c376666d16cd1bc1c26b560b2ab9a6d6fbd1539",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40f98ec4_891cfc36",
+        "filename": "src/runtime/runtime-test-wasm.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 574,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-09-08T09:22:40Z",
+      "side": 1,
+      "message": "Can\u0027t we use designated initializers for this?\n\n```suggestion\n  wasm::GlobalTraceEntry trace_entry \u003d {\n    .function_index \u003d frame-\u003efunction_index(),\n    .global_index \u003d info-\u003eglobal_index,\n    // ...\n  };\n```",
+      "range": {
+        "startLine": 568,
+        "startChar": 0,
+        "endLine": 574,
+        "endChar": 40
+      },
+      "revId": "6c376666d16cd1bc1c26b560b2ab9a6d6fbd1539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb928b58_249cc1d9",
+        "filename": "src/runtime/runtime-test-wasm.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 575,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-09-08T09:22:40Z",
+      "side": 1,
+      "message": "```suggestion\n  CHECK_GE(sizeof trace_entry.value_bytes, value.value_kind_size());\n  value.CopyTo(trace_entry.value_bytes);\n```",
+      "range": {
+        "startLine": 575,
+        "startChar": 2,
+        "endLine": 575,
+        "endChar": 40
+      },
+      "revId": "6c376666d16cd1bc1c26b560b2ab9a6d6fbd1539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea525866_bd7880d1",
+        "filename": "src/runtime/runtime-test-wasm.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 577,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-09-08T09:22:40Z",
+      "side": 1,
+      "message": "This seems to always return a valid value, so I\u0027d argue, it would be nicer to return a reference?\n```suggestion\n  wasm::WasmTracesForTesting\u0026 traces \u003d wasm::GetWasmTracesForTesting();\n```",
+      "revId": "6c376666d16cd1bc1c26b560b2ab9a6d6fbd1539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2201f48f_b0c37acd",
+        "filename": "src/wasm/wasm-tracing.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-09-08T09:22:40Z",
+      "side": 1,
+      "message": "So, just so that I understand it correctly.\n1) We define a union in \u0027WasmTraceEntry`.\n2) When writing the value, we don\u0027t use the union, we unconditionally write into `uint8_t value_bytes[16];`.\n3) When reading the value, we might use the union, for `f32_val` we however immediately bitcast the value to an integer.\n\nI think:\na) We shouldn\u0027t write into one union member and read from another one. This is undefined behavior in C++ and relies on compiler extensions (see https://en.cppreference.com/w/cpp/language/union.html)\nb) If we use the union, we should probably use `Float32` / `Float64` as defined in boxed-float.h` and be careful to never convert to `float` or `double` to prevent the bit representation to change.\nc) Your union won\u0027t work well, if you look at `PrintRep` (the call that you replaced), there is a decent amount of helpers like `base::ReadLittleEndianValue`. Especially with the union \"abuse\" you\u0027ll probably make it really hard for anyone to adapt this for big endian ports.",
+      "range": {
+        "startLine": 66,
+        "startChar": 28,
+        "endLine": 66,
+        "endChar": 74
+      },
+      "revId": "6c376666d16cd1bc1c26b560b2ab9a6d6fbd1539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f02318c_1ae1dd70",
+        "filename": "src/wasm/wasm-tracing.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-09-08T09:22:40Z",
+      "side": 1,
+      "message": "Didn\u0027t this use spaces in the old implementation and decimal numbers?\nI\u0027m fine going to hexadecimal but here\u0027s the thing with removing the spaces: You\u0027re completely changing the meaning by it.\nPlease carefully check the difference between the 64 bit value and printing 2 32 bit chunks of it: https://godbolt.org/z/b7jTjjTEn",
+      "range": {
+        "startLine": 77,
+        "startChar": 35,
+        "endLine": 77,
+        "endChar": 63
+      },
+      "revId": "6c376666d16cd1bc1c26b560b2ab9a6d6fbd1539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aee0ee09_7681092c",
+        "filename": "src/wasm/wasm-tracing.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-09-08T09:22:40Z",
+      "side": 1,
+      "message": "```suggestion\n  base::Vector\u003cconst uint8_t\u003e wire_bytes \u003d native_module-\u003ewire_bytes();\n```",
+      "range": {
+        "startLine": 91,
+        "startChar": 2,
+        "endLine": 91,
+        "endChar": 36
+      },
+      "revId": "6c376666d16cd1bc1c26b560b2ab9a6d6fbd1539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1ef740e_862c4ede",
+        "filename": "src/wasm/wasm-tracing.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-09-08T09:22:40Z",
+      "side": 1,
+      "message": "Imo as discussed this should be thread-local.",
+      "range": {
+        "startLine": 86,
+        "startChar": 2,
+        "endLine": 86,
+        "endChar": 34
+      },
+      "revId": "6c376666d16cd1bc1c26b560b2ab9a6d6fbd1539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "debc06d0_0354bad6",
+        "filename": "test/fuzzer/wasm/fuzzer-common.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 682,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-09-08T09:22:40Z",
+      "side": 1,
+      "message": "Should the value be prefixed by `0x`, so it is obvious that this is a hex value while the value in parentheses is the corresponding decimal range?",
+      "range": {
+        "startLine": 682,
+        "startChar": 62,
+        "endLine": 682,
+        "endChar": 70
+      },
+      "revId": "6c376666d16cd1bc1c26b560b2ab9a6d6fbd1539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0cd4bfde_702c0ecf",
+        "filename": "test/fuzzer/wasm/fuzzer-common.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 820,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-09-08T09:22:40Z",
+      "side": 1,
+      "message": "stdout or stderr?",
+      "range": {
+        "startLine": 820,
+        "startChar": 22,
+        "endLine": 820,
+        "endChar": 28
+      },
+      "revId": "6c376666d16cd1bc1c26b560b2ab9a6d6fbd1539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2f96be2_db22a4d3",
+        "filename": "test/fuzzer/wasm/fuzzer-common.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 872,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-09-08T09:22:40Z",
+      "side": 1,
+      "message": "As discussed offline: What about test cases for this?",
+      "revId": "6c376666d16cd1bc1c26b560b2ab9a6d6fbd1539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6a4bb0c_fad57e71",
+        "filename": "test/fuzzer/wasm/fuzzer-common.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 880,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-09-08T09:22:40Z",
+      "side": 1,
+      "message": "So this function creates a `stringstream`, writes into it, converts it to string, then we take that string parse it as an argument into a stringstream, then get that string and pass it to `PrintError`? That sounds like a decent amount of copying, maybe `BuildMemoryTraceString` and the corresponding global tracing should instead take a `std::ostream` as an argument?",
+      "range": {
+        "startLine": 880,
+        "startChar": 12,
+        "endLine": 880,
+        "endChar": 70
+      },
+      "revId": "6c376666d16cd1bc1c26b560b2ab9a6d6fbd1539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24be20e9_680741ea",
+        "filename": "test/message/wasm-trace-memory.out",
+        "patchSetId": 10
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-09-08T09:22:40Z",
+      "side": 1,
+      "message": "Was there any reason to change the format? I\u0027m fine with it, I assume it\u0027s just the difference in the format strings vs. the default ostream formatting of doubles?",
+      "range": {
+        "startLine": 9,
+        "startChar": 78,
+        "endLine": 9,
+        "endChar": 89
+      },
+      "revId": "6c376666d16cd1bc1c26b560b2ab9a6d6fbd1539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
