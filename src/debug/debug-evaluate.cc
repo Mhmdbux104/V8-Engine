@@ -442,6 +442,7 @@ bool BytecodeHasNoSideEffect(interpreter::Bytecode bytecode) {
     case Bytecode::kLdaGlobalInsideTypeof:
     case Bytecode::kLdaLookupSlotInsideTypeof:
     case Bytecode::kGetIterator:
+    case Bytecode::kForOfNext:
     // Arithmetics.
     case Bytecode::kAdd:
     case Bytecode::kAddSmi:

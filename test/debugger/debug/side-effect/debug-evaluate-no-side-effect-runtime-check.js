@@ -135,10 +135,10 @@ success(6, `(() => {
 })()`);
 // existing iterator
 var arrayIterator = array.entries();
-fail(`(() => {
+success(6, `(() => {
   let s = 0;
-  for (const a of arrayIterator)
-    s += a;
+  for (const [i, v] of arrayIterator)
+    s += v;
   return s;
 })()`);
 
