@@ -1593,8 +1593,10 @@ bool RegExpResultsCache_MatchGlobalAtom::TryGet(Isolate* isolate,
 }
 
 void RegExpResultsCache_MatchGlobalAtom::Clear(Heap* heap) {
-  MemsetTagged(heap->regexp_match_global_atom_cache()->RawFieldOfFirstElement(),
-               Smi::zero(), kSize);
+  Tagged<FixedArray> cache = heap->regexp_match_global_atom_cache();
+  for (int i = 0; i < kSize; i++) {
+    cache->set(i, Smi::zero());
+  }
 }
 
 std::ostream& operator<<(std::ostream& os, RegExpFlags flags) {
