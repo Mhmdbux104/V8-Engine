@@ -265,57 +265,15 @@ inline void CopyBytes(T* dst, const T* src, size_t num_bytes) {
 }
 
 inline void MemsetUint32(uint32_t* dest, uint32_t value, size_t counter) {
-#if V8_HOST_ARCH_IA32 || V8_HOST_ARCH_X64
-#define STOS "stosl"
-#endif
-
-#if defined(MEMORY_SANITIZER)
-  // MemorySanitizer does not understand inline assembly.
-#undef STOS
-#endif
-
-#if defined(__GNUC__) && defined(STOS)
-  asm volatile(
-      "cld;"
-      "rep ; " STOS
-      : "+&c"(counter), "+&D"(dest)
-      : "a"(value)
-      : "memory", "cc");
-#else
   for (size_t i = 0; i < counter; i++) {
     dest[i] = value;
   }
-#endif
-
-#undef STOS
 }
 
 inline void MemsetPointer(Address* dest, Address value, size_t counter) {
-#if V8_HOST_ARCH_IA32
-#define STOS "stosl"
-#elif V8_HOST_ARCH_X64
-#define STOS "stosq"
-#endif
-
-#if defined(MEMORY_SANITIZER)
-  // MemorySanitizer does not understand inline assembly.
-#undef STOS
-#endif
-
-#if defined(__GNUC__) && defined(STOS)
-  asm volatile(
-      "cld;"
-      "rep ; " STOS
-      : "+&c"(counter), "+&D"(dest)
-      : "a"(value)
-      : "memory", "cc");
-#else
   for (size_t i = 0; i < counter; i++) {
     dest[i] = value;
   }
-#endif
-
-#undef STOS
 }
 
 template <typename T, typename U>
