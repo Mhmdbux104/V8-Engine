@@ -56,6 +56,30 @@
       },
       "revId": "109e17bfe1546e6df78b8b05e537dc751c98ff90",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2534e2ec_53f382dc",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 7576,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-09-08T14:13:56Z",
+      "side": 1,
+      "message": "Hm, good question, I just copied this from the maglev assembler so we have *any* comment here.\nLeszek, should we remove that space in both places?",
+      "parentUuid": "39c9004b_bd8962ac",
+      "range": {
+        "startLine": 7576,
+        "startChar": 24,
+        "endLine": 7576,
+        "endChar": 25
+      },
+      "revId": "109e17bfe1546e6df78b8b05e537dc751c98ff90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
