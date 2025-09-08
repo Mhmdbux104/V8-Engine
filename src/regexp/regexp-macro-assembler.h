@@ -136,6 +136,11 @@ class RegExpMacroAssembler {
                                           unsigned character,
                                           Handle<ByteArray> table,
                                           Label* on_match, Label* on_no_match);
+  virtual void SkipUntilMatchInAlternativeWithFewChars(
+      int cp_offset, int advance_by, unsigned both_chars, unsigned both_mask,
+      int eats_at_least, unsigned chars1, unsigned mask1, unsigned chars2,
+      unsigned mask2, Label* on_match1, Label* on_match2, Label* on_failure);
+
   // Checks whether the given offset from the current position is before
   // the end of the string.  May overwrite the current character.
   virtual void CheckPosition(int cp_offset, Label* on_outside_input);
