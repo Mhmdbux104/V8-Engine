@@ -243,6 +243,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9a99fdc3_98b1eb85",
+        "filename": "src/wasm/wasm-tracing.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-09-08T16:43:46Z",
+      "side": 1,
+      "message": "\u003e I could also use the opcode, which I get anyway for the tracing\n\nA simd value doesn\u0027t have a representation, only the operations have. E.g. `v128.const` just takes a bunch of bytes without any information how these bytes are going to be used.\nI don\u0027t have an issue by just bundling them into 4 chunks of 4 Bytes and then do whatever the old printing did with it. There isn\u0027t a way to make the printing always do something nice due to the endianness issues.\n\nThat\u0027s why I think the spaces are essential because they document inside the trace on what we\u0027re doing there more or less while with you omitting these spaces the byte re-ordering is not visible.",
+      "parentUuid": "38bfa123_58c52139",
+      "range": {
+        "startLine": 77,
+        "startChar": 35,
+        "endLine": 77,
+        "endChar": 63
+      },
+      "revId": "6c376666d16cd1bc1c26b560b2ab9a6d6fbd1539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "aee0ee09_7681092c",
         "filename": "src/wasm/wasm-tracing.cc",
         "patchSetId": 10
@@ -325,6 +349,30 @@
       "side": 1,
       "message": "The entire struct is thread-local, defined in `wasm-tracing.cc`.",
       "parentUuid": "e1ef740e_862c4ede",
+      "range": {
+        "startLine": 86,
+        "startChar": 2,
+        "endLine": 86,
+        "endChar": 34
+      },
+      "revId": "6c376666d16cd1bc1c26b560b2ab9a6d6fbd1539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92522f6a_00c22c1b",
+        "filename": "src/wasm/wasm-tracing.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-09-08T16:43:46Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "cff6ccfe_ab98aaca",
       "range": {
         "startLine": 86,
         "startChar": 2,
@@ -419,6 +467,30 @@
       "side": 1,
       "message": "The runtime functions print them to stdout. The differential fuzzing prints them to stderr because in that case they are part of the error message.",
       "parentUuid": "0cd4bfde_702c0ecf",
+      "range": {
+        "startLine": 820,
+        "startChar": 22,
+        "endLine": 820,
+        "endChar": 28
+      },
+      "revId": "6c376666d16cd1bc1c26b560b2ab9a6d6fbd1539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0cef06d_1de58052",
+        "filename": "test/fuzzer/wasm/fuzzer-common.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 820,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-09-08T16:43:46Z",
+      "side": 1,
+      "message": "I never understood why most of our tracing writes to `stdout` but that\u0027s independent of this change.",
+      "parentUuid": "9b18697f_8f113989",
       "range": {
         "startLine": 820,
         "startChar": 22,

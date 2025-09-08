@@ -16,6 +16,29 @@
       "message": "Thanks for the review!",
       "revId": "ef0b6df3e225d69d7ac2e0bfea8ca8011cccd8ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9505b3d4_dce0b4c2",
+        "filename": "src/wasm/wasm-tracing.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-09-08T16:43:46Z",
+      "side": 1,
+      "message": "But doesn\u0027t this once again convert the value to `float`? As said in some other comment, we should never convert the value to float or double in C++ when we want to print its raw byte sequence as that might change the bytes we print.",
+      "range": {
+        "startLine": 82,
+        "startChar": 28,
+        "endLine": 82,
+        "endChar": 43
+      },
+      "revId": "ef0b6df3e225d69d7ac2e0bfea8ca8011cccd8ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
