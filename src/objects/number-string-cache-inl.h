@@ -106,7 +106,9 @@ DirectHandle<SmiStringCache> SmiStringCache::New(IsolateT* isolate,
 
 // Clears all entried in the table.
 void SmiStringCache::Clear() {
-  MemsetTagged(RawFieldOfFirstElement(), kEmptySentinel, Super::capacity());
+  for (int i = 0; i < Super::capacity(); i++) {
+    set(i, kEmptySentinel);
+  }
 }
 
 // static
