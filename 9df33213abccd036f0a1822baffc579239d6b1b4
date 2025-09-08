@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "701a16d1_4fc2c377",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-09-08T12:18:44Z",
+      "side": 1,
+      "message": "PTAL.\n\nWith this change, the deleted test is not useful any more, and we can\u0027t just skip the `--fuzzing` flag for it because some CHECK fails during serialization then. Matthias agreed offline to drop it.",
+      "revId": "9df33213abccd036f0a1822baffc579239d6b1b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
