@@ -63,6 +63,30 @@
       },
       "revId": "ebe46a045a5c7763bb92f3819f44380a62ff535c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4fee8c98_a3332af2",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 2556,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-09-08T07:51:30Z",
+      "side": 1,
+      "message": "Find to flip the flag now and remove later.",
+      "parentUuid": "6aeb5859_267fd082",
+      "range": {
+        "startLine": 2556,
+        "startChar": 12,
+        "endLine": 2556,
+        "endChar": 33
+      },
+      "revId": "ebe46a045a5c7763bb92f3819f44380a62ff535c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
