@@ -16,6 +16,92 @@
       "message": "PTAL",
       "revId": "9f7a5364ab432b9cace6efcdf792f5c15416f600",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64ce4f66_a435a660",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-08T08:16:26Z",
+      "side": 1,
+      "message": "LGTM % comments",
+      "revId": "9f7a5364ab432b9cace6efcdf792f5c15416f600",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ff508bc_e610d543",
+        "filename": "src/compiler/backend/arm64/code-generator-arm64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1441,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-08T08:16:26Z",
+      "side": 1,
+      "message": "same: DHECK? (and same thing above)",
+      "range": {
+        "startLine": 1441,
+        "startChar": 6,
+        "endLine": 1441,
+        "endChar": 43
+      },
+      "revId": "9f7a5364ab432b9cace6efcdf792f5c15416f600",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d014e1df_e09a23cc",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 516,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-08T08:16:26Z",
+      "side": 1,
+      "message": "Wrong call? Should be CallVerifySkippedIndirectWriteBarrierStubSaveRegisters I guess (you\u0027re missing the Indirect part)",
+      "range": {
+        "startLine": 516,
+        "startChar": 7,
+        "endLine": 516,
+        "endChar": 53
+      },
+      "revId": "9f7a5364ab432b9cace6efcdf792f5c15416f600",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd9f7b31_40e45160",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2001,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-08T08:16:26Z",
+      "side": 1,
+      "message": "Actually, this should rather be a DCHECK no? If I recall correctly, those Skipped operations are only used when the flag is enabled. (same thing for kArchStoreSkippedWriteBarrier/kArchAtomicStoreSkippedWriteBarrier above)",
+      "range": {
+        "startLine": 2001,
+        "startChar": 5,
+        "endLine": 2001,
+        "endChar": 43
+      },
+      "revId": "9f7a5364ab432b9cace6efcdf792f5c15416f600",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
