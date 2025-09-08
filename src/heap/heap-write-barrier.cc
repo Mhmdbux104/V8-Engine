@@ -40,13 +40,21 @@ MarkingBarrier* WriteBarrier::SetForThread(MarkingBarrier* marking_barrier) {
   return existing;
 }
 
+template void WriteBarrier::MarkingSlow<true>(Tagged<HeapObject> host,
+                                              HeapObjectSlot slot,
+                                              Tagged<HeapObject> value);
+template void WriteBarrier::MarkingSlow<false>(Tagged<HeapObject> host,
+                                               HeapObjectSlot slot,
+                                               Tagged<HeapObject> value);
+
+template <bool kRecordYoung>
 void WriteBarrier::MarkingSlow(Tagged<HeapObject> host, HeapObjectSlot slot,
                                Tagged<HeapObject> value) {
   SLOW_DCHECK_IMPLIES(kUninterestingPagesCanBeSkipped,
                       MemoryChunk::FromHeapObject(host)->GetFlags() &
                           MemoryChunk::kPointersFromHereAreInterestingMask);
   MarkingBarrier* marking_barrier = CurrentMarkingBarrier(host);
-  marking_barrier->Write(host, slot, value);
+  marking_barrier->Write<HeapObjectSlot, kRecordYoung>(host, slot, value);
 }
 
 // static
