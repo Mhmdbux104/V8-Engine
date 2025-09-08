@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b771dd71_0b99d58c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-09-08T21:47:38Z",
+      "side": 1,
+      "message": "Simon, we recently added an optimization to ForOf loops on ArrayIterators (design doc: go/forof-improvement). The new bytecode is internal and not observable, so I think it is safe to add it to the side effect allow-list. Can you PTAL? Thanks.",
+      "revId": "d9335de4075a65053d958aeee4a6234b28bdfe75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
