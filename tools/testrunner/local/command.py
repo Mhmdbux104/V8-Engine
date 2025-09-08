@@ -351,7 +351,7 @@ class AndroidCommand(BaseCommand):
 
   def __init__(self, shell, args=None, cmd_prefix=None, timeout=60, env=None,
                verbose=False, test_case=None, handle_sigterm=False,
-               log_process_stats=False):
+               log_process_stats=False, resources=None):
     """Initialize the command and all files that need to be pushed to the
     Android device.
     """
