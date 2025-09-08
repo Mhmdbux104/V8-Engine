@@ -3318,6 +3318,11 @@ DEFINE_SIZE_T(minor_ms_min_lab_size_kb, 0,
               "override for the minimum lab size in KB to be used for new "
               "space allocations with minor ms. ")
 
+DEFINE_BOOL(
+    hadnle_weak_ref_weakly_in_minor_gc, true,
+    "Enables weak handling of WeakRef and FinalizationRegistry in minor GCs.")
+DEFINE_NEG_IMPLICATION(minor_ms, hadnle_weak_ref_weakly_in_minor_gc)
+
 //
 // Dev shell flags
 //
