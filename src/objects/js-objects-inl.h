@@ -587,32 +587,46 @@ Tagged<Object> JSObject::InObjectPropertyAtPut(int index, Tagged<Object> value,
 
 void JSObject::InitializeBody(Tagged<Map> map, int start_offset,
                               bool is_slack_tracking_in_progress,
-                              MapWord filler_map,
-                              Tagged<Object> undefined_filler) {
+                              NewJSObjectType new_js_object_type) {
   int size = map->instance_size();
   int offset = start_offset;
 
-  // embedder data slots need to be initialized separately
-  if (MayHaveEmbedderFields(map)) {
+#if V8_STATIC_ROOTS_BOOL
+  Tagged_t undefined_filler = StaticReadOnlyRoot::kUndefinedValue;
+  Tagged_t filler_map = StaticReadOnlyRoot::kOnePointerFillerMap;
+#define WRITE_TAGGED(p, offset, value) \
+  RELAXED_WRITE_UINT32_FIELD(p, offset, value)
+#else  // !STATIC_ROOTS_BOOL
+  Tagged<Object> undefined_filler = GetReadOnlyRoots().undefined_value();
+  Tagged<Map> filler_map = GetReadOnlyRoots().one_pointer_filler_map();
+#define WRITE_TAGGED(p, offset, value) WRITE_FIELD(p, offset, value)
+#endif  // !STATIC_ROOTS_BOOL
+
+  DCHECK_IMPLIES(
+      new_js_object_type == NewJSObjectType::kNoEmbedderFieldsAndNoApiWrapper,
+      !MayHaveEmbedderFields(map));
+  DCHECK_IMPLIES(!MayHaveEmbedderFields(map), GetEmbedderFieldCount(map) == 0);
+  if (new_js_object_type != NewJSObjectType::kNoEmbedderFieldsAndNoApiWrapper &&
+      MayHaveEmbedderFields(map)) {
+    // Embedder data slots need to be initialized separately.
     int embedder_field_start = GetEmbedderFieldsStartOffset(map);
     int embedder_field_count = GetEmbedderFieldCount(map);
 
-    // fill start with references to the undefined value object
+    // Fill start with references to the undefined value object.
     DCHECK_LE(offset, embedder_field_start);
     while (offset < embedder_field_start) {
-      WRITE_FIELD(*this, offset, undefined_filler);
+      WRITE_TAGGED(*this, offset, undefined_filler);
       offset += kTaggedSize;
     }
 
-    // initialize embedder data slots
+    // Initialize embedder data slots.
     DCHECK_EQ(offset, embedder_field_start);
     for (int i = 0; i < embedder_field_count; i++) {
       // TODO(v8): consider initializing embedded data slots with Smi::zero().
-      EmbedderDataSlot(Tagged<JSObject>(*this), i).Initialize(undefined_filler);
+      EmbedderDataSlot(Tagged<JSObject>(*this), i)
+          .Initialize(GetReadOnlyRoots().undefined_value());
       offset += kEmbedderDataSlotSize;
     }
-  } else {
-    DCHECK_EQ(0, GetEmbedderFieldCount(map));
   }
 
   DCHECK_LE(offset, size);
@@ -623,22 +637,23 @@ void JSObject::InitializeBody(Tagged<Map> map, int start_offset,
     DCHECK_LE(offset, end_of_pre_allocated_offset);
     // fill pre allocated slots with references to the undefined value object
     while (offset < end_of_pre_allocated_offset) {
-      WRITE_FIELD(*this, offset, undefined_filler);
+      WRITE_TAGGED(*this, offset, undefined_filler);
       offset += kTaggedSize;
     }
     // fill the remainder with one word filler objects (ie just a map word)
     while (offset < size) {
-      Tagged<Object> fm = Tagged<Object>(filler_map.ptr());
-      WRITE_FIELD(*this, offset, fm);
+      WRITE_TAGGED(*this, offset, filler_map);
       offset += kTaggedSize;
     }
   } else {
     while (offset < size) {
       // fill everything with references to the undefined value object
-      WRITE_FIELD(*this, offset, undefined_filler);
+      WRITE_TAGGED(*this, offset, undefined_filler);
       offset += kTaggedSize;
     }
   }
+
+#undef WRITE_TAGGED
 }
 
 template <typename T, template <typename> typename HandleType>
