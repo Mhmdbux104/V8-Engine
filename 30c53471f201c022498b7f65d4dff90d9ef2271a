@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a071197_dea930d7",
+        "filename": "src/wasm/module-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1915,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2025-09-08T08:01:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d41ef8e7_d1f55cff",
+      "revId": "30c53471f201c022498b7f65d4dff90d9ef2271a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ec6f6442_44b6cc5b",
@@ -65,6 +83,24 @@
       "writtenOn": "2025-09-01T13:53:07Z",
       "side": 1,
       "message": "This should be valid while ignoring additional bytes, only a hint length of 0 should be invalid.",
+      "revId": "30c53471f201c022498b7f65d4dff90d9ef2271a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "843d4c02_948e7d43",
+        "filename": "test/unittests/wasm/module-decoder-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2617,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2025-09-08T08:01:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ec6f6442_44b6cc5b",
       "revId": "30c53471f201c022498b7f65d4dff90d9ef2271a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
