@@ -16,6 +16,24 @@
       "message": "PTAL. I\u0027ll add someone for src/execution owners approval, but I think you have more context to review it.\nAs discussed this morning, writing a test for this turned out to be difficult. You can see my latest attempt in PS 4, but it still fails for the wrong reasons on some bots (because of the nondeterminism of the max recursion depth) so I decided to remove it.",
       "revId": "067ac78dd66876f0f1ade770309ed18d6f7b66bd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "35ff0635_a80bcee3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2025-09-08T15:40:11Z",
+      "side": 1,
+      "message": "Oops, I did not add a reviewer. Clemens, PTAL.",
+      "parentUuid": "37165360_34b7ffc7",
+      "revId": "067ac78dd66876f0f1ade770309ed18d6f7b66bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
