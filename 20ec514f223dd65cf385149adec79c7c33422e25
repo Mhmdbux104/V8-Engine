@@ -16,6 +16,23 @@
       "message": "ptal, adding some documentation to help future readers.",
       "revId": "20ec514f223dd65cf385149adec79c7c33422e25",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f0041a5_be1107f5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-09-08T08:25:53Z",
+      "side": 1,
+      "message": "LGTM! Thanks!",
+      "revId": "20ec514f223dd65cf385149adec79c7c33422e25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
