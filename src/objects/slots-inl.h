@@ -507,10 +507,29 @@ inline void MemsetTagged(Tagged_t* start, Tagged<MaybeObject> value,
 }
 
 // Sets |counter| number of kTaggedSize-sized values starting at |start| slot.
+inline void Relaxed_MemsetTagged(Tagged_t* start, Tagged<MaybeObject> value,
+                                 size_t counter) {
+#ifdef V8_COMPRESS_POINTERS
+  // CompressAny since many callers pass values which are not valid objects.
+  Tagged_t raw_value = V8HeapCompressionScheme::CompressAny(value.ptr());
+  Relaxed_MemsetUint32(start, raw_value, counter);
+#else
+  Address raw_value = value.ptr();
+  Relaxed_MemsetPointer(start, raw_value, counter);
+#endif
+}
+
+// Sets |counter| number of kTaggedSize-sized values starting at |start| slot.
 template <typename T>
 inline void MemsetTagged(SlotBase<T, Tagged_t> start, Tagged<MaybeObject> value,
                          size_t counter) {
   MemsetTagged(start.location(), value, counter);
+}
+
+template <typename T>
+inline void Relaxed_MemsetTagged(SlotBase<T, Tagged_t> start,
+                                 Tagged<MaybeObject> value, size_t counter) {
+  Relaxed_MemsetTagged(start.location(), value, counter);
 }
 
 // Sets |counter| number of kSystemPointerSize-sized values starting at |start|

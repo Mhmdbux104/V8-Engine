@@ -594,6 +594,14 @@ template <typename T>
 inline void MemsetTagged(SlotBase<T, Tagged_t> start, Tagged<MaybeObject> value,
                          size_t counter);
 
+// Sets |counter| number of kTaggedSize-sized values starting at |start| slot.
+inline void Relaxed_MemsetTagged(Tagged_t* start, Tagged<MaybeObject> value,
+                                 size_t counter);
+
+template <typename T>
+inline void Relaxed_MemsetTagged(SlotBase<T, Tagged_t> start,
+                                 Tagged<MaybeObject> value, size_t counter);
+
 }  // namespace v8::internal
 
 #endif  // V8_OBJECTS_SLOTS_H_
