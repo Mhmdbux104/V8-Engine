@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3741f1b5_95eef6b5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1572588
+      },
+      "writtenOn": "2025-09-08T07:35:43Z",
+      "side": 1,
+      "message": "LGTM.\nIt seems LoadStoreLaneParams has not been used since the first day it was ported.",
+      "revId": "a5c79247d551573c1d68f157ddc49c1b9a36c90e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
