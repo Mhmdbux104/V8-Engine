@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c74d372_6f8ba397",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-09-08T04:33:05Z",
+      "side": 1,
+      "message": "Drive by comments.",
+      "revId": "107699316a866f6f05552be521426fdb9b8a7deb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4798c31f_8b3258f0",
+        "filename": "src/builtins/riscv/builtins-riscv.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-09-08T04:33:05Z",
+      "side": 1,
+      "message": "This should be `RegisterIsAvailable`.",
+      "revId": "107699316a866f6f05552be521426fdb9b8a7deb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8efd2adb_f1852aaf",
+        "filename": "src/builtins/riscv/builtins-riscv.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-09-08T04:33:05Z",
+      "side": 1,
+      "message": "We should drop this debug printing.",
+      "revId": "107699316a866f6f05552be521426fdb9b8a7deb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
