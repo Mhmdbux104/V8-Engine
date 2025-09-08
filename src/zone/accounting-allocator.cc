@@ -27,7 +27,7 @@ class ManagedZones final {
     DCHECK_EQ(0, bytes % kMinZonePageSize);
     // Only consult the pool if we have an isolate and the size is exactly the
     // zone page size. Larger sizes may be required and just bypass the pool.
-    if (isolate && bytes == kMinZonePageSize) {
+    if (bytes == kMinZonePageSize) {
       auto maybe_reservation =
           IsolateGroup::current()->memory_pool()->RemoveZoneReservation(
               isolate);
@@ -95,7 +95,7 @@ AccountingAllocator::~AccountingAllocator() = default;
 
 Segment* AccountingAllocator::AllocateSegment(size_t requested_bytes) {
   base::AllocationResult<void*> memory;
-  if (v8_flags.managed_zone_memory && isolate_) {
+  if (v8_flags.managed_zone_memory) {
     memory = ManagedZones::AllocateSegment(isolate_, requested_bytes);
   } else {
     memory = AllocAtLeastWithRetry(requested_bytes);
@@ -121,7 +121,7 @@ void AccountingAllocator::ReturnSegment(Segment* segment) {
   size_t segment_size = segment->total_size();
   current_memory_usage_.fetch_sub(segment_size, std::memory_order_relaxed);
   segment->ZapHeader();
-  if (isolate_ && v8_flags.managed_zone_memory) {
+  if (v8_flags.managed_zone_memory) {
     ManagedZones::ReturnSegment(isolate_, segment, segment_size);
   } else {
     free(segment);

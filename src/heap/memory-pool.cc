@@ -108,7 +108,6 @@ void MemoryPool::PoolImpl<PoolEntry>::PutLocal(Isolate* isolate,
 template <typename PoolEntry>
 std::optional<PoolEntry> MemoryPool::PoolImpl<PoolEntry>::Get(
     Isolate* isolate) {
-  DCHECK_NOT_NULL(isolate);
   base::MutexGuard guard(&mutex_);
 
   // Try to get a page from the page pool for the given isolate first.
@@ -517,13 +516,11 @@ std::optional<PooledPage::Result> MemoryPool::RemoveLarge(Isolate* isolate,
 
 void MemoryPool::AddZoneReservation(Isolate* isolate,
                                     VirtualMemory zone_reservation) {
-  DCHECK_NOT_NULL(isolate);
   zone_pool_.PutLocal(isolate, std::move(zone_reservation));
 }
 
 std::optional<VirtualMemory> MemoryPool::RemoveZoneReservation(
     Isolate* isolate) {
-  DCHECK_NOT_NULL(isolate);
   return zone_pool_.Get(isolate);
 }
 
