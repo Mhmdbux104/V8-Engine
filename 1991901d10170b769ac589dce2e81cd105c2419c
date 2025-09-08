@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e4bdea5_e96fb361",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-09-08T08:43:53Z",
+      "side": 1,
+      "message": "LGTM, but a suggestion.",
+      "revId": "1991901d10170b769ac589dce2e81cd105c2419c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "efeb9549_cd33fab3",
+        "filename": "src/maglev/maglev-post-hoc-optimizations-processors.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-09-08T08:43:53Z",
+      "side": 1,
+      "message": "Suggestion: I still think this should be in the definition (of RecordUseReprHint), not in the call site or declaration. What is is_unmerged_loop_phi here? Why does it matter?\n\nBut up to you...",
+      "range": {
+        "startLine": 116,
+        "startChar": 0,
+        "endLine": 118,
+        "endChar": 16
+      },
+      "revId": "1991901d10170b769ac589dce2e81cd105c2419c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
