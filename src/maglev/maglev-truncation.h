@@ -29,9 +29,11 @@ concept IsValueNodeT = std::is_base_of_v<ValueNode, T>;
 class PropagateTruncationProcessor {
  public:
   void PreProcessGraph(Graph* graph) {}
-  void PostProcessBasicBlock(BasicBlock* block) {}
-  BlockProcessResult PreProcessBasicBlock(BasicBlock* block) {
-    return BlockProcessResult::kContinue;
+  BlockPreProcessResult PostProcessBasicBlock(BasicBlock* block) {
+    return BlockPreProcessResult::kContinue;
+  }
+  BlockPreProcessResult PreProcessBasicBlock(BasicBlock* block) {
+    return BlockPreProcessResult::kContinue;
   }
 
   template <IsValueNodeT NodeT>
@@ -150,8 +152,8 @@ class TruncationProcessor {
   explicit TruncationProcessor(Graph* graph) : reducer_(this, graph) {}
 
   void PreProcessGraph(Graph* graph) {}
-  void PostProcessBasicBlock(BasicBlock* block);
-  BlockProcessResult PreProcessBasicBlock(BasicBlock* block);
+  BlockPostProcessResult PostProcessBasicBlock(BasicBlock* block);
+  BlockPreProcessResult PreProcessBasicBlock(BasicBlock* block);
   void PostPhiProcessing() {}
   void PostProcessGraph(Graph* graph) {}
 

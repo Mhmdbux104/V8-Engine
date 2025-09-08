@@ -162,7 +162,7 @@ bool MaglevCompiler::Compile(LocalIsolate* local_isolate,
     GraphMultiProcessor<ReturnedValueRepresentationSelector,
                         AnyUseMarkingProcessor,
                         RegallocNodeInfoAllocationProcessor>
-        processor;
+        processor(AnyUseMarkingProcessor{true});
     processor.ProcessGraph(graph);
     PrintGraph(graph, v8_flags.print_maglev_graphs, "After use marking",
                /* has_regalloc_data */ true);
@@ -185,7 +185,8 @@ bool MaglevCompiler::Compile(LocalIsolate* local_isolate,
                           ValueLocationConstraintProcessor,
                           MaxCallDepthProcessor, LiveRangeAndNextUseProcessor,
                           DecompressedUseMarkingProcessor>
-          processor(LiveRangeAndNextUseProcessor{compilation_info, graph,
+          processor(DeadNodeSweepingProcessor{true},
+                    LiveRangeAndNextUseProcessor{compilation_info, graph,
                                                  &regalloc_info});
       processor.ProcessGraph(graph);
       PrintGraph(graph, v8_flags.print_maglev_graphs,

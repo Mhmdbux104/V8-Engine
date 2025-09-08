@@ -66,6 +66,16 @@ class Graph final : public ZoneObject {
   int num_blocks() const { return static_cast<int>(blocks_.size()); }
   ZoneVector<BasicBlock*>& blocks() { return blocks_; }
 
+  // TODO: store an id per block to avoid this linear search.
+  int block_id(const BasicBlock* target) {
+    for (int i = 0; i < num_blocks(); i++) {
+      if (blocks()[i] == target) {
+        return i;
+      }
+    }
+    UNREACHABLE();
+  }
+
   BlockConstIterator begin() const { return blocks_.begin(); }
   BlockConstIterator end() const { return blocks_.end(); }
   BlockConstReverseIterator rbegin() const { return blocks_.rbegin(); }
