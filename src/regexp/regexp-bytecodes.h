@@ -269,7 +269,20 @@ using ReBcOpType = RegExpBytecodeOperandType;
   V(SkipUntilGtOrNotBitInTable, SKIP_UNTIL_GT_OR_NOT_BIT_IN_TABLE,             \
     (cp_offset, advance_by, character, table, on_match, on_no_match),          \
     (ReBcOpType::kOffset, ReBcOpType::kOffset, ReBcOpType::kChar,              \
-     ReBcOpType::kBitTable, ReBcOpType::kLabel, ReBcOpType::kLabel))
+     ReBcOpType::kBitTable, ReBcOpType::kLabel, ReBcOpType::kLabel))           \
+  /* Combination of:                                                        */ \
+  /* CheckPosition, Load4CurrentCharsUnchecked, AndCheck4Chars,             */ \
+  /* AdvanceCpAndGoto, AndCheck4Chars, AndCheckNot4Chars                    */ \
+  /* This pattern is common for finding a match from an alternative with    */ \
+  /* few different characters. E.g. /[ab]bbbc|[de]eeef/.                    */ \
+  V(SkipUntilMatchInAlternativeWithFewChars,                                   \
+    SKIP_UNTIL_MATCH_IN_ALTERNATIVE_WITH_FEW_CHARS,                            \
+    (cp_offset, advance_by, both_chars, both_mask, eats_at_least, chars1,      \
+     mask1, chars2, mask2, on_match1, on_match2, on_failure),                  \
+    (ReBcOpType::kOffset, ReBcOpType::kOffset, ReBcOpType::kUint32,            \
+     ReBcOpType::kUint32, ReBcOpType::kOffset, ReBcOpType::kUint32,            \
+     ReBcOpType::kUint32, ReBcOpType::kUint32, ReBcOpType::kUint32,            \
+     ReBcOpType::kLabel, ReBcOpType::kLabel, ReBcOpType::kLabel))
 
 #define REGEXP_BYTECODE_LIST(V) \
   INVALID_BYTECODE_LIST(V)      \
@@ -462,7 +475,14 @@ using ReBcOpType = RegExpBytecodeOperandType;
   /* 0x40 - 0xBF    Bit Table                                               */ \
   /* 0xC0 - 0xDF    Address of bytecode when character is matched           */ \
   /* 0xE0 - 0xFF    Address of bytecode when no match                       */ \
-  V(SKIP_UNTIL_GT_OR_NOT_BIT_IN_TABLE, 59, 32)
+  V(SKIP_UNTIL_GT_OR_NOT_BIT_IN_TABLE, 59, 32)                                 \
+  /* Combination of:                                                        */ \
+  /* CHECK_CURRENT_POSITION, LOAD_4_CURRENT_CHARS_UNCHECKED,                */ \
+  /* AND_CHECK_4_CHARS, ADVANCE_CP_AND_GOTO, AND_CHECK_4_CHARS,             */ \
+  /* AND_CHECK_NOT_4_CHARS                                                  */ \
+  /* This pattern is common for finding a match from an alternative with    */ \
+  /* few different characters. E.g. /[ab]bbbc|[de]eeef/.                    */ \
+  V(SKIP_UNTIL_MATCH_IN_ALTERNATIVE_WITH_FEW_CHARS, 60, 48)
 
 #define COUNT(...) +1
 static constexpr int kRegExpBytecodeCount = BYTECODE_ITERATOR(COUNT);
@@ -511,7 +531,7 @@ class RegExpBytecodes final : public AllStatic {
 // contiguous, strictly increasing, and start at 0.
 // TODO(jgruber): Do not explicitly assign values, instead generate them
 // implicitly from the list order.
-static_assert(kRegExpBytecodeCount == 60);
+static_assert(kRegExpBytecodeCount == 61);
 
 #define DECLARE_BYTECODES(name, code, length) \
   static constexpr int BC_##name = code;
