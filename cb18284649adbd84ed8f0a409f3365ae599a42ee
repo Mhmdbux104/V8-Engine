@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f85e7d0_b301cdca",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 10133,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-09-08T08:38:33Z",
+      "side": 1,
+      "message": "Updated now. If you still have rephrase suggestions, please gerrit-suggest them.",
+      "parentUuid": "58fadb6e_8f287b07",
+      "range": {
+        "startLine": 10132,
+        "startChar": 36,
+        "endLine": 10133,
+        "endChar": 38
+      },
+      "revId": "cb18284649adbd84ed8f0a409f3365ae599a42ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1d772f64_9bc675fb",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-09-08T08:32:19Z",
       "side": 1,
       "message": "I guess this bit is a bit too specific, maybe add it to the definition instead of the declaration?",
+      "range": {
+        "startLine": 10133,
+        "startChar": 39,
+        "endLine": 10135,
+        "endChar": 74
+      },
+      "revId": "cb18284649adbd84ed8f0a409f3365ae599a42ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ffac61e_445460d8",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 10135,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-09-08T08:38:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1d772f64_9bc675fb",
       "range": {
         "startLine": 10133,
         "startChar": 39,
