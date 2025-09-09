@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "975fd48a_c2bc66d0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-09T12:35:44Z",
+      "side": 1,
+      "message": "Pinpoint doesn\u0027t improve much. Did you manually check the benchmarks that should have improved to see if the inlining does indeed happen, or just to check what\u0027s happening in general?\n\n(it\u0027s possible that despite showing somewhat high in the profile, once inlined it\u0027s still somewhat costly just because of the allocation \u0026 initialization...)",
+      "revId": "2b84ea6e560e24158f6cd91f5c7e55dde64e561e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3f308817_e0fd0f0b",
