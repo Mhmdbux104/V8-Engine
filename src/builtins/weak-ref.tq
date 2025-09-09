@@ -36,10 +36,14 @@ transitioning javascript builtin WeakRefConstructor(
   // "%WeakRefPrototype%", « [[WeakRefTarget]] »).
   const map = GetDerivedMap(target, UnsafeCast<JSReceiver>(newTarget));
   const weakRef = UnsafeCast<JSWeakRef>(AllocateFastOrSlowJSObjectFromMap(map));
-  // 4. Perfom ! AddToKeptObjects(target).
-  runtime::JSWeakRefAddToKeptObjects(weakTarget);
-  // 5. Set weakRef.[[WeakRefTarget]] to target.
+  // 4. Set weakRef.[[WeakRefTarget]] to target.
+  // Set the target before calling `runtime::JSWeakRefAddToKeptObjects` in
+  // case the runtime method triggers GC. That way we can avoid promoting the
+  // `weakRef` from the young generation to the old generation, and don't need
+  // generational barriers for the refernece from `weakRef` to `weakTarget`.
   weakRef.target = weakTarget;
+  // 5. Perfom ! AddToKeptObjects(target).
+  runtime::JSWeakRefAddToKeptObjects(weakTarget);
   // 6. Return weakRef.
   return weakRef;
 }
