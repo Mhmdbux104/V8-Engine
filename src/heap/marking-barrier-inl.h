@@ -17,7 +17,7 @@
 namespace v8 {
 namespace internal {
 
-template <typename TSlot>
+template <typename TSlot, RecordYoungSlot kRecordYoung>
 void MarkingBarrier::Write(Tagged<HeapObject> host, TSlot slot,
                            Tagged<HeapObject> value) {
   DCHECK(IsCurrentMarkingBarrier(host));
@@ -26,8 +26,9 @@ void MarkingBarrier::Write(Tagged<HeapObject> host, TSlot slot,
 
   MarkValue(host, value);
 
-  if (slot.address() && IsCompacting(host)) {
-    MarkCompactCollector::RecordSlot(host, slot, value);
+  if (slot.address() &&
+      (static_cast<bool>(kRecordYoung) || IsCompacting(host))) {
+    MarkCompactCollector::RecordSlot<TSlot, kRecordYoung>(host, slot, value);
   }
 }
 
