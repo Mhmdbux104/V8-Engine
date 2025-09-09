@@ -260,6 +260,7 @@ void NativeRegExpMacroAssembler::LoadCurrentCharacterImpl(
   // It's possible to preload a small number of characters when each success
   // path requires a large number of characters, but not the reverse.
   DCHECK_GE(eats_at_least, characters);
+  DCHECK_IMPLIES(cp_offset < 0, eats_at_least == characters);
 
   DCHECK(base::IsInRange(cp_offset, kMinCPOffset, kMaxCPOffset));
   if (check_bounds) {
