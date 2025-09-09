@@ -9523,7 +9523,7 @@ MaybeReduceResult MaglevGraphBuilder::TryReduceStringPrototypeStartsWith(
   ValueNode* search_length;
   GET_VALUE_OR_ABORT(search_length, BuildLoadStringLength(search_element));
 
-  // TODO: Introduce a ForInt32 helper.
+  // TODO(all): Introduce a ForInt32 helper.
   MaglevSubGraphBuilder sub_graph(this, 2);
   MaglevSubGraphBuilder::Variable ret_val(0);
   MaglevSubGraphBuilder::Variable var_i(1);
@@ -12141,6 +12141,22 @@ ValueNode* MaglevGraphBuilder::BuildElementsArray(int length) {
   return elements;
 }
 
+ValueNode* MaglevGraphBuilder::BuildElementsArray(
+    ElementsKind elements_kind, base::Vector<ValueNode*> values) {
+  const int length = static_cast<int>(values.size());
+  DCHECK_GT(length, 1);
+  if (IsDoubleElementsKind(elements_kind)) {
+    UNIMPLEMENTED();
+  }
+
+  VirtualObject* elements =
+      CreateFixedArray(broker()->fixed_array_map(), length);
+  for (int i = 0; i < length; i++) {
+    elements->set(FixedArray::OffsetOfElementAt(i), values[i]);
+  }
+  return elements;
+}
+
 MaybeReduceResult MaglevGraphBuilder::TryReduceConstructArrayConstructor(
     compiler::JSFunctionRef array_function, CallArguments& args,
     compiler::OptionalAllocationSiteRef maybe_allocation_site) {
@@ -12152,12 +12168,13 @@ MaybeReduceResult MaglevGraphBuilder::TryReduceConstructArrayConstructor(
   if (IsDoubleElementsKind(elements_kind)) return {};
   DCHECK(IsFastElementsKind(elements_kind));
 
+  const int arity = static_cast<int>(args.count());
   std::optional<int> maybe_length;
-  if (args.count() == 1) {
+  if (arity == 1) {
     maybe_length = TryGetInt32Constant(args[0]);
   }
   compiler::OptionalMapRef maybe_initial_map = GetArrayConstructorInitialMap(
-      broker(), array_function, elements_kind, args.count(), maybe_length);
+      broker(), array_function, elements_kind, arity, maybe_length);
   if (!maybe_initial_map.has_value()) return {};
   compiler::MapRef initial_map = maybe_initial_map.value();
   compiler::SlackTrackingPrediction slack_tracking_prediction =
@@ -12178,47 +12195,125 @@ MaybeReduceResult MaglevGraphBuilder::TryReduceConstructArrayConstructor(
     can_inline_call = CanSpeculateCall();
   }
 
-  if (args.count() == 0) {
+  // Arity 0, `new Array()`.
+  if (arity == 0) {
     return BuildAndAllocateJSArray(
         initial_map, GetSmiConstant(0),
         BuildElementsArray(JSArray::kPreallocatedArrayElements),
         slack_tracking_prediction, allocation_type);
   }
 
-  if (maybe_length.has_value() && *maybe_length >= 0 &&
-      *maybe_length < JSArray::kInitialMaxFastElementArray) {
-    return BuildAndAllocateJSArray(initial_map, GetSmiConstant(*maybe_length),
-                                   BuildElementsArray(*maybe_length),
-                                   slack_tracking_prediction, allocation_type);
+  // Arity 1, `new Array(maybe_length)`.
+  if (arity == 1) {
+    if (maybe_length.has_value() && *maybe_length >= 0 &&
+        *maybe_length < JSArray::kInitialMaxFastElementArray) {
+      return BuildAndAllocateJSArray(initial_map, GetSmiConstant(*maybe_length),
+                                     BuildElementsArray(*maybe_length),
+                                     slack_tracking_prediction,
+                                     allocation_type);
+    }
+
+    // TODO(victorgomes): If we know the argument cannot be a number, we should
+    // allocate an array with one element.
+    // We don't know anything about the length, so we rely on the allocation
+    // site to avoid deopt loops.
+    if (can_inline_call) {
+      return SelectReduction(
+          [&](BranchBuilder& builder) {
+            return BuildBranchIfInt32Compare(builder,
+                                             Operation::kGreaterThanOrEqual,
+                                             args[0], GetInt32Constant(0));
+          },
+          [&] {
+            ValueNode* elements =
+                AddNewNode<AllocateElementsArray>({args[0]}, allocation_type);
+            return BuildAndAllocateJSArray(initial_map, args[0], elements,
+                                           slack_tracking_prediction,
+                                           allocation_type);
+          },
+          [&] {
+            ValueNode* error = GetSmiConstant(
+                static_cast<int>(MessageTemplate::kInvalidArrayLength));
+            return BuildCallRuntime(Runtime::kThrowRangeError, {error});
+          });
+    }
+
+    return {};
   }
 
-  // TODO(victorgomes): If we know the argument cannot be a number, we should
-  // allocate an array with one element.
-  // We don't know anything about the length, so we rely on the allocation
-  // site to avoid deopt loops.
-  if (args.count() == 1 && can_inline_call) {
-    return SelectReduction(
-        [&](BranchBuilder& builder) {
-          return BuildBranchIfInt32Compare(builder,
-                                           Operation::kGreaterThanOrEqual,
-                                           args[0], GetInt32Constant(0));
-        },
-        [&] {
-          ValueNode* elements =
-              AddNewNode<AllocateElementsArray>({args[0]}, allocation_type);
-          return BuildAndAllocateJSArray(initial_map, args[0], elements,
-                                         slack_tracking_prediction,
-                                         allocation_type);
-        },
-        [&] {
-          ValueNode* error = GetSmiConstant(
-              static_cast<int>(MessageTemplate::kInvalidArrayLength));
-          return BuildCallRuntime(Runtime::kThrowRangeError, {error});
-        });
+  // Arity > 1, `new Array(x0, x1, ...)`.
+  DCHECK_GT(arity, 1);
+  if (arity <= JSArray::kInitialMaxFastElementArray) {
+    // Gather the values to store into the newly created array.
+    base::SmallVector<ValueNode*, 16> values;
+    values.reserve(arity);
+
+    // Statically detect value types.
+    bool values_all_smis = true, values_all_numbers = true,
+         values_any_nonnumber = false, values_any_unknown = false;
+    for (int i = 0; i < arity; ++i) {
+      ValueNode* value = args[i];
+      NodeType value_type = GetType(value);
+      if (!NodeTypeIs(value_type, NodeType::kSmi)) {
+        values_all_smis = false;
+        if (!NodeTypeIs(value_type, NodeType::kNumber)) {
+          values_all_numbers = false;
+          if (!NodeTypeCanBe(value_type, NodeType::kNumber)) {
+            values_any_nonnumber = true;
+          }
+          if (NodeTypeIs(value_type, NodeType::kUnknown)) {
+            values_any_unknown = true;
+          }
+        }
+      }
+      values.push_back(value);
+    }
+
+    // Try to figure out the ideal elements kind statically.
+    if (values_all_smis) {
+      // Smis can be stored with any elements kind.
+    } else if (values_all_numbers) {
+      elements_kind = GetMoreGeneralElementsKind(
+          elements_kind, IsHoleyElementsKind(elements_kind)
+                             ? HOLEY_DOUBLE_ELEMENTS
+                             : PACKED_DOUBLE_ELEMENTS);
+    } else if (values_any_nonnumber || values_any_unknown) {
+      // TODO(jgruber): In the values_any_unknown case, we don't have static
+      // information about at least one value. Turbofan optimistically uses a
+      // more specific elements kind, and adds deopting checks for such values.
+      // We *may* want to do the same.
+      elements_kind = GetMoreGeneralElementsKind(
+          elements_kind, IsHoleyElementsKind(elements_kind) ? HOLEY_ELEMENTS
+                                                            : PACKED_ELEMENTS);
+    } else if (!can_inline_call) {
+      // We have some crazy combination of types for the {values} where
+      // there's no clear decision on the elements kind statically. And
+      // we don't have a protection against deoptimization loops for the
+      // checks that are introduced in the call to ReduceNewArray, so
+      // we cannot inline this invocation of the Array constructor here.
+      return {};
+    }
+
+    if (IsDoubleElementsKind(elements_kind)) {
+      // TODO(jgruber): Implement.
+      return {};
+    }
+
+    // Update the initial map based on our potentially changed elements_kind.
+    {
+      compiler::OptionalMapRef maybe_updated_map =
+          initial_map.AsElementsKind(broker(), elements_kind);
+      if (!maybe_updated_map.has_value()) return {};
+      initial_map = maybe_updated_map.value();
+    }
+
+    return BuildAndAllocateJSArray(
+        initial_map, GetSmiConstant(arity),
+        BuildElementsArray(elements_kind,
+                           base::VectorOf(values.begin(), arity)),
+        slack_tracking_prediction, allocation_type);
   }
 
-  // TODO(victorgomes): Support the constructor with argument count larger
-  // than 1.
   return {};
 }
 
@@ -13288,7 +13383,7 @@ MaglevGraphBuilder::TryReadBoilerplateForFastLiteral(
       if (size > kMaxRegularHeapObjectSize) return {};
       fast_literal->set(
           JSObject::kElementsOffset,
-          CreateDoubleFixedArray(elements_length,
+          CreateFixedDoubleArray(elements_length,
                                  boilerplate_elements.AsFixedDoubleArray()));
     } else {
       int const size = FixedArray::SizeFor(elements_length);
@@ -13353,7 +13448,7 @@ VirtualObject* MaglevGraphBuilder::CreateHeapNumber(Float64 value) {
   return vobject;
 }
 
-VirtualObject* MaglevGraphBuilder::CreateDoubleFixedArray(
+VirtualObject* MaglevGraphBuilder::CreateFixedDoubleArray(
     uint32_t elements_length, compiler::FixedDoubleArrayRef elements) {
   // VirtualObjects are not added to the Maglev graph.
   VirtualObject* vobject = NodeBase::New<VirtualObject>(
