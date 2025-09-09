@@ -16,6 +16,91 @@
       "message": "Emanuel, PTAL.",
       "revId": "7796cc3e786cbd26dd24f8ca75f31b246a5fa3ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "275111a3_bd6704e9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2025-09-09T13:37:38Z",
+      "side": 1,
+      "message": "LGTM with comments. The logic looks fine, but there are some copy \u0026 paste errors. Also an additional check for the allowed value range could help.",
+      "revId": "7796cc3e786cbd26dd24f8ca75f31b246a5fa3ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1ad308c_fab7da4b",
+        "filename": "src/wasm/module-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1960,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2025-09-09T13:37:38Z",
+      "side": 1,
+      "message": "Wrong trace title for this section",
+      "revId": "7796cc3e786cbd26dd24f8ca75f31b246a5fa3ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe5a3ad7_94ec97e6",
+        "filename": "src/wasm/module-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1963,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2025-09-09T13:37:38Z",
+      "side": 1,
+      "message": "Wrong enum (also line below)",
+      "revId": "7796cc3e786cbd26dd24f8ca75f31b246a5fa3ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a09b129_efc6617d",
+        "filename": "src/wasm/module-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2013,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2025-09-09T13:37:38Z",
+      "side": 1,
+      "message": "Add check for percentage being \u003c\u003d 100 to report the error early and not just when the sum below exceeds 100",
+      "revId": "7796cc3e786cbd26dd24f8ca75f31b246a5fa3ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05121542_6b31393a",
+        "filename": "src/wasm/module-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2056,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2025-09-09T13:37:38Z",
+      "side": 1,
+      "message": "Wrong comment for this section",
+      "revId": "7796cc3e786cbd26dd24f8ca75f31b246a5fa3ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
