@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9136429f_d147feb3",
+        "filename": "src/heap/mark-compact-inl.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-09-09T18:46:56Z",
+      "side": 1,
+      "message": "I think it is okay that we bail out for evacuation candidates here. We do not record slots on evacuation candidates. But we record the slot once we relocate that object during the GC. So we will eventually record it.",
+      "parentUuid": "5712fc27_97b9edfb",
+      "range": {
+        "startLine": 63,
+        "startChar": 18,
+        "endLine": 63,
+        "endChar": 51
+      },
+      "revId": "84a3461eeab98befd8e4d9f1afe3f0e35c9d38d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1d92491b_f6e0aa11",
         "filename": "src/heap/mark-compact-inl.h",
         "patchSetId": 20
@@ -54,6 +78,30 @@
       "writtenOn": "2025-09-09T17:45:12Z",
       "side": 1,
       "message": "We lost the information here but we should only need it if host \u003d\u003d ephemeron backing, right? Can we check this?",
+      "range": {
+        "startLine": 89,
+        "startChar": 4,
+        "endLine": 89,
+        "endChar": 17
+      },
+      "revId": "84a3461eeab98befd8e4d9f1afe3f0e35c9d38d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e23490f_60398ee3",
+        "filename": "src/heap/mark-compact-inl.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-09-09T18:46:56Z",
+      "side": 1,
+      "message": "As discussed offline, we should only use this code path for ephemeron keys. Not for every recorded slot.",
+      "parentUuid": "1d92491b_f6e0aa11",
       "range": {
         "startLine": 89,
         "startChar": 4,
