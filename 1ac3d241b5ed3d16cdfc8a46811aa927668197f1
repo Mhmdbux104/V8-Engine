@@ -16,6 +16,46 @@
       "message": "PTAL.\nThe failing test with no pointer compression is unrelated.",
       "revId": "1ac3d241b5ed3d16cdfc8a46811aa927668197f1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ad35f83_68c5ee16",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-09-09T12:22:03Z",
+      "side": 1,
+      "message": "lgtm % question",
+      "revId": "1ac3d241b5ed3d16cdfc8a46811aa927668197f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82221e0a_e15cc8e4",
+        "filename": "src/objects/js-atomics-synchronization.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-09-09T12:22:03Z",
+      "side": 1,
+      "message": "Can we already use `erase_if()` and just check that we only erased one element?\n\ne.g. `SBXCHECK_EQ(1u, vector.erase_if(...))`?",
+      "range": {
+        "startLine": 351,
+        "startChar": 42,
+        "endLine": 351,
+        "endChar": 51
+      },
+      "revId": "1ac3d241b5ed3d16cdfc8a46811aa927668197f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
