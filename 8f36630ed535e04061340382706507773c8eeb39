@@ -16,6 +16,40 @@
       "message": "Patrick would be a good reviewer for this.",
       "revId": "8f36630ed535e04061340382706507773c8eeb39",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32ba18e2_c29e8e65",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4161775
+      },
+      "writtenOn": "2025-09-09T08:13:09Z",
+      "side": 1,
+      "message": "LGTM.",
+      "revId": "8f36630ed535e04061340382706507773c8eeb39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da39f2d0_17e5ce21",
+        "filename": "src/regexp/riscv/regexp-macro-assembler-riscv.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 520,
+      "author": {
+        "id": 4161775
+      },
+      "writtenOn": "2025-09-09T08:13:09Z",
+      "side": 1,
+      "message": "```suggestion\n  // Scalar version.\n```",
+      "revId": "8f36630ed535e04061340382706507773c8eeb39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
