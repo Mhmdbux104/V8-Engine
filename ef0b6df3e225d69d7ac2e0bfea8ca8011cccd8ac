@@ -63,6 +63,30 @@
       },
       "revId": "ef0b6df3e225d69d7ac2e0bfea8ca8011cccd8ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77aa3e4c_f493efef",
+        "filename": "src/wasm/wasm-tracing.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-09-09T13:16:20Z",
+      "side": 1,
+      "message": "How so?\n`const T value \u003d base::ReadLittleEndianValue\u003cT\u003e(reinterpret_cast\u003cT*\u003e(ptr));`\nIIUC `ReadLittleEndianValue` will return a `float` in this case? So we do handle the value as a C++ `float` which as mentioned we shouldn\u0027t do because C++ might change the bit representation of e.g. a signalling float when returning such a float from a function call (which is exactly what `ReadLittleEndianValue` does I assume?\n\nSo it\u0027s the same pattern as with the `f32_val`, it\u0027s just obfuscated inside the template instantiation?",
+      "parentUuid": "d14cdc23_2bfa924f",
+      "range": {
+        "startLine": 82,
+        "startChar": 28,
+        "endLine": 82,
+        "endChar": 43
+      },
+      "revId": "ef0b6df3e225d69d7ac2e0bfea8ca8011cccd8ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

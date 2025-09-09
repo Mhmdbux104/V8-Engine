@@ -289,6 +289,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7764221f_7686e7f3",
+        "filename": "src/wasm/wasm-tracing.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-09-09T13:16:20Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "e1aeb9ab_c2726f47",
+      "range": {
+        "startLine": 77,
+        "startChar": 35,
+        "endLine": 77,
+        "endChar": 63
+      },
+      "revId": "6c376666d16cd1bc1c26b560b2ab9a6d6fbd1539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aee0ee09_7681092c",
