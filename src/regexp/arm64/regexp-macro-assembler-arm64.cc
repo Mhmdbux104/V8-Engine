@@ -763,6 +763,163 @@ bool RegExpMacroAssemblerARM64::SkipUntilBitInTableUseSimd(int advance_by) {
   return v8_flags.regexp_simd && advance_by * char_size() == 1;
 }
 
+void RegExpMacroAssemblerARM64::SkipUntilOneOfMasked(
+    int cp_offset, int advance_by, unsigned both_chars, unsigned both_mask,
+    int max_offset, unsigned chars1, unsigned mask1, unsigned chars2,
+    unsigned mask2, Label* on_match1, Label* on_match2, Label* on_failure) {
+  Label scalar_repeat;
+  const bool use_simd = SkipUntilOneOfMaskedUseSimd(advance_by);
+  const int character_count =
+      4 - base::bits::CountLeadingZeros32(both_chars) / CHAR_BIT;
+  DCHECK_EQ(character_count,
+            4 - base::bits::CountLeadingZeros32(both_mask) / CHAR_BIT);
+  DCHECK_EQ(character_count, 4);  // TODO(pthier): Support other variants.
+  if (use_simd) {
+    Label simd_repeat, found, scalar;
+    static constexpr int kVectorSize = 16;
+    const int kCharsPerVector = kVectorSize / char_size();
+
+    // Fallback to scalar version if there are less than kCharsPerVector chars
+    // left in the subject.
+    // We subtract 1 because CheckPosition assumes we are reading 1 character
+    // plus cp_offset. So the -1 is the the character that is assumed to be
+    // read by default.
+    // TODO(pthier): These are the bounds checks for Ext and not for Ld1
+    CheckPosition(cp_offset + kCharsPerVector - 1 + character_count - 1,
+                  &scalar);
+    // Load mask constants.
+    VRegister mask_vec = v0;
+    __ Movi(mask_vec.V4S(), both_mask);
+    VRegister character_vec = v1;
+    __ Movi(character_vec.V4S(), both_chars);
+    VRegister mask1_vec = v24;
+    VRegister chars1_vec = v25;
+    VRegister mask2_vec = v26;
+    VRegister chars2_vec = v27;
+    __ Movi(mask1_vec.V4S(), mask1);
+    __ Movi(chars1_vec.V4S(), chars1);
+    __ Movi(mask2_vec.V4S(), mask2);
+    __ Movi(chars2_vec.V4S(), chars2);
+
+    Bind(&simd_repeat);
+
+    // Load next characters into vectors.
+    VRegister input_vec = v2;
+    VRegister input_vec2 = v4;
+    VRegister input_vec3 = v5;
+    VRegister input_vec4 = v6;
+    VRegister result_vec1 = v20;
+    VRegister result_vec2 = v21;
+    VRegister result_vec3 = v22;
+    VRegister result_vec4 = v23;
+
+    // TODO(pthier): This needs lots of comments
+    __ Add(x8, input_end(), Operand(current_input_offset(), SXTW));
+    __ Add(x8, x8, cp_offset * char_size());
+    __ Ld1(input_vec.V16B(), MemOperand(x8));
+    __ Add(x8, x8, 1);
+    __ Ld1(input_vec2.V16B(), MemOperand(x8));
+    __ Add(x8, x8, 1);
+    __ Ld1(input_vec3.V16B(), MemOperand(x8));
+    __ Add(x8, x8, 1);
+    __ Ld1(input_vec4.V16B(), MemOperand(x8));
+
+    __ And(result_vec1.V16B(), mask_vec.V16B(), input_vec.V16B());
+    __ And(result_vec2.V16B(), mask_vec.V16B(), input_vec2.V16B());
+    __ And(result_vec3.V16B(), mask_vec.V16B(), input_vec3.V16B());
+    __ And(result_vec4.V16B(), mask_vec.V16B(), input_vec4.V16B());
+
+    __ Cmeq(result_vec1.V4S(), character_vec.V4S(), result_vec1.V4S());
+    __ Cmeq(result_vec2.V4S(), character_vec.V4S(), result_vec2.V4S());
+    __ Cmeq(result_vec3.V4S(), character_vec.V4S(), result_vec3.V4S());
+    __ Cmeq(result_vec4.V4S(), character_vec.V4S(), result_vec4.V4S());
+
+    __ Orr(v3.V16B(), result_vec1.V16B(), result_vec2.V16B());
+    __ Orr(v3.V16B(), v3.V16B(), result_vec3.V16B());
+    __ Orr(v3.V16B(), v3.V16B(), result_vec4.V16B());
+
+    __ Xtn(v3.V4H(), v3.V4S());
+    __ Umov(x8, v3.V1D(), 0);
+
+    __ Cbnz(x8, &found);
+    AdvanceCurrentPosition(kCharsPerVector);
+    CheckPosition(cp_offset + kCharsPerVector - 1 + character_count - 1,
+                  &scalar);
+    __ B(&simd_repeat);
+
+    Bind(&found);
+    __ And(result_vec1.V16B(), mask1_vec.V16B(), input_vec.V16B());
+    __ And(result_vec2.V16B(), mask1_vec.V16B(), input_vec2.V16B());
+    __ And(result_vec3.V16B(), mask1_vec.V16B(), input_vec3.V16B());
+    __ And(result_vec4.V16B(), mask1_vec.V16B(), input_vec4.V16B());
+
+    __ Cmeq(result_vec1.V4S(), chars1_vec.V4S(), result_vec1.V4S());
+    __ Cmeq(result_vec2.V4S(), chars1_vec.V4S(), result_vec2.V4S());
+    __ Cmeq(result_vec3.V4S(), chars1_vec.V4S(), result_vec3.V4S());
+    __ Cmeq(result_vec4.V4S(), chars1_vec.V4S(), result_vec4.V4S());
+
+    __ Orr(v28.V16B(), result_vec1.V16B(), result_vec2.V16B());
+    __ Orr(v28.V16B(), v28.V16B(), result_vec3.V16B());
+    __ Orr(v28.V16B(), v28.V16B(), result_vec4.V16B());
+
+    __ Xtn(v28.V4H(), v28.V4S());
+    __ Umov(x9, v28.V1D(), 0);
+    __ Cbnz(x9, &scalar);
+
+    __ And(result_vec1.V16B(), mask2_vec.V16B(), input_vec.V16B());
+    __ And(result_vec2.V16B(), mask2_vec.V16B(), input_vec2.V16B());
+    __ And(result_vec3.V16B(), mask2_vec.V16B(), input_vec3.V16B());
+    __ And(result_vec4.V16B(), mask2_vec.V16B(), input_vec4.V16B());
+
+    __ Cmeq(result_vec1.V4S(), chars2_vec.V4S(), result_vec1.V4S());
+    __ Cmeq(result_vec2.V4S(), chars2_vec.V4S(), result_vec2.V4S());
+    __ Cmeq(result_vec3.V4S(), chars2_vec.V4S(), result_vec3.V4S());
+    __ Cmeq(result_vec4.V4S(), chars2_vec.V4S(), result_vec4.V4S());
+
+    __ Orr(v28.V16B(), result_vec1.V16B(), result_vec2.V16B());
+    __ Orr(v28.V16B(), v28.V16B(), result_vec3.V16B());
+    __ Orr(v28.V16B(), v28.V16B(), result_vec4.V16B());
+
+    __ Xtn(v28.V4H(), v28.V4S());
+    __ Umov(x9, v28.V1D(), 0);
+    __ Cbnz(x9, &scalar);
+
+    AdvanceCurrentPosition(kCharsPerVector);
+    CheckPosition(cp_offset + kCharsPerVector - 1 + character_count - 1,
+                  &scalar);
+    __ B(&simd_repeat);
+
+    Bind(&scalar);
+  }
+  {
+    Label found;
+    Bind(&scalar_repeat);
+    CheckPosition(max_offset - 1, on_failure);
+    LoadCurrentCharacterUnchecked(cp_offset, character_count);
+    __ And(w10, current_character(), both_mask);
+    __ Cmp(w10, both_chars);
+    __ B(eq, &found);
+    AdvanceCurrentPosition(advance_by);
+    __ B(&scalar_repeat);
+
+    Bind(&found);
+    __ And(w10, current_character(), mask1);
+    __ Cmp(w10, chars1);
+    __ B(eq, on_match1);
+    __ And(w10, current_character(), mask2);
+    __ Cmp(w10, chars2);
+    __ B(eq, on_match2);
+    AdvanceCurrentPosition(advance_by);
+    __ B(&scalar_repeat);
+  }
+}
+
+bool RegExpMacroAssemblerARM64::SkipUntilOneOfMaskedUseSimd(int advance_by) {
+  // We only use SIMD instead of the scalar version if we advance by 1 byte
+  // in each iteration. For higher values the scalar version performs better.
+  return v8_flags.regexp_simd && advance_by * char_size() == 1;
+}
+
 bool RegExpMacroAssemblerARM64::CheckSpecialClassRanges(
     StandardCharacterSet type, Label* on_no_match) {
   // Range checks (c in min..max) are generally implemented by an unsigned
