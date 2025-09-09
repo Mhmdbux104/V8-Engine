@@ -20,6 +20,132 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "59736283_6390aaac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-09-09T12:19:12Z",
+      "side": 1,
+      "message": "LGTM % suggestions",
+      "revId": "2b84ea6e560e24158f6cd91f5c7e55dde64e561e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f308817_e0fd0f0b",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 12246,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-09-09T12:19:12Z",
+      "side": 1,
+      "message": "Nit: fail fast. `if (arity \u003e JSArray::kInitialMaxFastElementArray) return {}`\n\nit creates less indentation and it is (imo) easier to read.",
+      "range": {
+        "startLine": 12246,
+        "startChar": 0,
+        "endLine": 12246,
+        "endChar": 54
+      },
+      "revId": "2b84ea6e560e24158f6cd91f5c7e55dde64e561e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0401c38_e3a56405",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 12253,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-09-09T12:19:12Z",
+      "side": 1,
+      "message": "Suggestion: use an enum to calculate state\n```\nenum {\n kAllSmis,\n kAllNumbers,\n kAnyNonNumber,\n kAnyUnknown,\n} state;\n\nauto updateState(new_state) {\n  state \u003d max(state, new_state);\n}\n```",
+      "range": {
+        "startLine": 12251,
+        "startChar": 0,
+        "endLine": 12253,
+        "endChar": 66
+      },
+      "revId": "2b84ea6e560e24158f6cd91f5c7e55dde64e561e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c1c18f0_5d0b5566",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 12258,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-09-09T12:19:12Z",
+      "side": 1,
+      "message": "`updateState(kAllNumbers)`",
+      "revId": "2b84ea6e560e24158f6cd91f5c7e55dde64e561e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a16541e4_d1b3293d",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 12259,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-09-09T12:19:12Z",
+      "side": 1,
+      "message": "do we really need to check this? wouoldn\u0027t the next conditional (NodeTypeCanBe) be enough?",
+      "range": {
+        "startLine": 12259,
+        "startChar": 7,
+        "endLine": 12259,
+        "endChar": 57
+      },
+      "revId": "2b84ea6e560e24158f6cd91f5c7e55dde64e561e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2529c413_fabf2674",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 12262,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-09-09T12:19:12Z",
+      "side": 1,
+      "message": "`state \u003d kAnyUnknown`",
+      "range": {
+        "startLine": 12262,
+        "startChar": 8,
+        "endLine": 12262,
+        "endChar": 40
+      },
+      "revId": "2b84ea6e560e24158f6cd91f5c7e55dde64e561e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "2d87eb70_fe8c81ea",
         "filename": "src/maglev/maglev-graph-builder.cc",
         "patchSetId": 5
@@ -31,6 +157,29 @@
       "writtenOn": "2025-09-09T12:06:28Z",
       "side": 1,
       "message": "Note this differs from TF.",
+      "revId": "2b84ea6e560e24158f6cd91f5c7e55dde64e561e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f627df82_e9e866b0",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 12265,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-09-09T12:19:12Z",
+      "side": 1,
+      "message": "state \u003d kAnyUnknown",
+      "range": {
+        "startLine": 12265,
+        "startChar": 2,
+        "endLine": 12265,
+        "endChar": 38
+      },
       "revId": "2b84ea6e560e24158f6cd91f5c7e55dde64e561e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
