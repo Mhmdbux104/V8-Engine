@@ -173,6 +173,24 @@
       "parentUuid": "05121542_6b31393a",
       "revId": "7796cc3e786cbd26dd24f8ca75f31b246a5fa3ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88bcab60_f6c852d6",
+        "filename": "src/wasm/module-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2056,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2025-09-09T14:48:54Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be \"Skip the whole call targets section in the outer decoder.\"?",
+      "parentUuid": "8c89e567_6f6ee024",
+      "revId": "7796cc3e786cbd26dd24f8ca75f31b246a5fa3ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
