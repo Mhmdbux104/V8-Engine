@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "78f5130b_d88abc37",
+        "filename": "src/regexp/regexp-bytecode-peephole.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 682,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-09-09T14:45:41Z",
+      "side": 1,
+      "message": "Resolve",
+      "parentUuid": "88c63785_37723086",
+      "revId": "0074aae8fce87171e794ecefb8af1e2c94aeb427",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "39f91605_91e91720",

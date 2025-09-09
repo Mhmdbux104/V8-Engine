@@ -177,6 +177,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc0f9ad5_378aae25",
+        "filename": "src/regexp/regexp-bytecodes.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-09-09T14:45:41Z",
+      "side": 1,
+      "message": "Resolve",
+      "parentUuid": "303f28ba_4136feac",
+      "revId": "c167776d7a2b82d1b6db32f606a3e94d34e391ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6638a954_d615cbc8",
