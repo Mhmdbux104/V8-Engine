@@ -75,6 +75,7 @@ EXTRA_FLAGS = [
     (0.25, '--experimental-wasm-revectorize'),
     (0.5, '--additive-safe-int-feedback'),
     (0.1, '--no-memory-pool'),
+    (0.1, '--handle-weak-ref-weakly-in-minor-gc'),
 ]
 
 MIN_DEOPT = 1
