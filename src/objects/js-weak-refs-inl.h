@@ -177,9 +177,11 @@ Tagged<UnionOf<Symbol, JSReceiver, Undefined>> WeakCell::target() const {
 void WeakCell::set_target(Tagged<UnionOf<Symbol, JSReceiver, Undefined>> value,
                           WriteBarrierMode mode) {
   // `target_` is set once during initialization to a non-undefined object.
-  // After that, `target_` can only transition to undefined.
-  DCHECK_IMPLIES(!IsUndefined(value), target_.ptr() == kNullAddress);
-  DCHECK_IMPLIES(target_.ptr() != kNullAddress, IsUndefined(value));
+  // After that, it can only be set to Undefined or for updating pointers to a
+  // forwarding address.
+  DCHECK_IMPLIES(
+      !IsUndefined(value),
+      target()->map_word(kRelaxedLoad).ToForwardingAddress(target()) == value);
   target_.store(this, value, mode);
 }
 
@@ -191,9 +193,12 @@ void WeakCell::set_unregister_token(
     Tagged<UnionOf<Symbol, JSReceiver, Undefined>> value,
     WriteBarrierMode mode) {
   // `unregister_token_` is set once during initialization to a non-undefined
-  // object. After that, `unregister_token_` can only transition to undefined.
-  DCHECK_IMPLIES(!IsUndefined(value), unregister_token_.ptr() == kNullAddress);
-  DCHECK_IMPLIES(unregister_token_.ptr() != kNullAddress, IsUndefined(value));
+  // object. After that, it can only be set to Undefined or for updating
+  // pointers to a forwarding address.
+  DCHECK_IMPLIES(!IsUndefined(value),
+                 unregister_token()
+                         ->map_word(kRelaxedLoad)
+                         .ToForwardingAddress(unregister_token()) == value);
   unregister_token_.store(this, value, mode);
 }
 
