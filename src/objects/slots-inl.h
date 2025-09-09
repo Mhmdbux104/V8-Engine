@@ -518,6 +518,12 @@ inline void MemsetTagged(SlotBase<T, Tagged_t> start, Tagged<MaybeObject> value,
 }
 
 template <typename T>
+inline void MemsetTagged(SlotBase<T, Tagged_t> start, Tagged_t raw_value,
+                         size_t count) {
+  Memset(start.location(), raw_value, count);
+}
+
+template <typename T>
 inline void Relaxed_MemsetTagged(SlotBase<T, Tagged_t> start,
                                  Tagged<MaybeObject> value, size_t count) {
   Relaxed_MemsetTagged(start.location(), value, count);
