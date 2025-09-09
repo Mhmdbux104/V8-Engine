@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d69e61f_fd22cc7d",
+        "filename": "src/regexp/regexp-bytecode-peephole.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 667,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-09-09T10:22:16Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "29bbd740_2507fc30",
+      "revId": "c167776d7a2b82d1b6db32f606a3e94d34e391ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6ff6b39c_535ec151",
@@ -125,6 +143,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2155c6e1_7c597d7f",
+        "filename": "src/regexp/regexp-bytecodes.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-09-09T10:22:16Z",
+      "side": 1,
+      "message": "It wouldn\u0027t match exactly, since I meant pseudo-code that concisely shows control flow and the underlying logic. The impl in regexp-interpreter.cc does this nicely, actually. Maybe you could add a pointer to that too.\n\nI guess the higher level decision is whether a reader should be able to understand roughly what a peephole bytecode does just from this local definition. If yes, more extensive comments are needed. I do think pseudocode like this would be helpful for more complex peephole bytecodes:\n\n```\nwhile (Load4Chars) {\n  if (both_chars \u003d\u003d (current_char \u0026 both_mask)) {\n    if (chars1 \u003d\u003d (current_char \u0026 mask1)) goto on_match1;\n    if (chars2 \u003d\u003d (current_char \u0026 mask2)) goto on_match2;\n  }\n  current_position +\u003d advance_by;\n}\ngoto on_failure;\n```",
+      "parentUuid": "c3a8464c_0788fd8f",
+      "revId": "c167776d7a2b82d1b6db32f606a3e94d34e391ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6638a954_d615cbc8",
         "filename": "src/regexp/regexp-code-generator.cc",
         "patchSetId": 2
@@ -189,6 +225,24 @@
       "side": 1,
       "message": "eats_at_least is guaranteed to be \u003e\u003d cp_offset, so this is fine.\nAdded a DCHECK for clarification and also for cp_offset \u003e\u003d 0.\n\nFor LoadCurrentCharacter impls: I *think* we only have negative cp_offsets if we read backwards, but in that case eats_at_least should always be 0.\nWe should DCHECK this, but I don\u0027t want to include this as part of this CL.\nCreated a separate one: https://crrev.com/c/6929207",
       "parentUuid": "e77fd126_e117f1c1",
+      "revId": "c167776d7a2b82d1b6db32f606a3e94d34e391ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7531f6e0_2d43fcbb",
+        "filename": "src/regexp/regexp-interpreter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1066,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-09-09T10:22:16Z",
+      "side": 1,
+      "message": "I see now that this `eats_at_least` is different than the `eats_at_least` in the bytecode generator (see a previous comment). The bounds check makes more sense now, but let\u0027s please rename `eats_at_least`.",
+      "parentUuid": "b6a8b17d_3f13cb12",
       "revId": "c167776d7a2b82d1b6db32f606a3e94d34e391ab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

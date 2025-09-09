@@ -16,6 +16,40 @@
       "message": "PTAL again.\nAdditional changes: Rename Bytecode (as discussed offline)\nAdd overrides for tracer and bytecode generator.",
       "revId": "0074aae8fce87171e794ecefb8af1e2c94aeb427",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0df95811_f54aecae",
+        "filename": "src/regexp/regexp-bytecode-peephole.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 682,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-09-09T10:22:16Z",
+      "side": 1,
+      "message": "This is emitted by `Emit(BC_CHECK_CURRENT_POSITION, cp_offset + eats_at_least - 1);`, correct? If yes, please use some other parameter name since the value is not `eats_at_least` but the position used for bounds checks.\n\nAlso: reading https://source.chromium.org/chromium/chromium/src/+/main:v8/src/regexp/regexp-bytecode-generator.cc;l\u003d197;drc\u003da3038efe415d40a2221a3bb722aa3859072c7b91, this optimization depends on `eats_at_least \u003e characters`. Do you think we should also support the slightly modified bytecode sequence when this condition is false?",
+      "revId": "0074aae8fce87171e794ecefb8af1e2c94aeb427",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39f91605_91e91720",
+        "filename": "src/regexp/regexp-macro-assembler-tracer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 498,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-09-09T10:22:16Z",
+      "side": 1,
+      "message": "nit: missing eats_at_least",
+      "revId": "0074aae8fce87171e794ecefb8af1e2c94aeb427",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
