@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ecd37295_f854a2fe",
+        "filename": "src/wasm/baseline/riscv/liftoff-assembler-riscv-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 2412,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-09-09T05:03:49Z",
+      "side": 1,
+      "message": "Maybe add a comment here to explain why this is necessary? I assume it is the \"signedness\" that is the most important, so it might make more sense to cast to `int32_t` before negating it and let the constructor call turn it into `intptr_t`.",
+      "revId": "2cde3293282019b91ce758d6a3427d40c91ae3a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4ea4a72_2722945f",
+        "filename": "src/wasm/baseline/riscv/liftoff-assembler-riscv-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 2417,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-09-09T05:03:49Z",
+      "side": 1,
+      "message": "Is this necessary? It should be cast to `intptr_t` as part of the constructor call, no?",
+      "revId": "2cde3293282019b91ce758d6a3427d40c91ae3a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
