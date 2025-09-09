@@ -90,7 +90,7 @@ class IterateAndScavengePromotedObjectsVisitor final
   V8_INLINE void VisitCustomWeakPointers(Tagged<HeapObject> host,
                                          ObjectSlot start,
                                          ObjectSlot end) final {
-    if (!allow_weakness_ || !v8_flags.handle_weak_ref_weakly_in_minor_gc) {
+    if (!v8_flags.handle_weak_ref_weakly_in_minor_gc) {
       Base::VisitCustomWeakPointers(host, start, end);
       return;
     }
@@ -141,20 +141,14 @@ class IterateAndScavengePromotedObjectsVisitor final
 
   size_t VisitJSWeakRef(Tagged<Map> map, Tagged<JSWeakRef> object,
                         MaybeObjectSize maybe_size) {
-    allow_weakness_ = true;
-    const size_t size = Base::VisitJSWeakRef(map, object, maybe_size);
-    allow_weakness_ = false;
     scavenger_->RecordJSWeakRefIfNeeded(object, Scavenger::WeakObjectAge::kOld);
-    return size;
+    return Base::VisitJSWeakRef(map, object, maybe_size);
   }
 
   size_t VisitWeakCell(Tagged<Map> map, Tagged<WeakCell> object,
                        MaybeObjectSize maybe_size) {
-    allow_weakness_ = true;
-    const size_t size = Base::VisitWeakCell(map, object, maybe_size);
-    allow_weakness_ = false;
     scavenger_->RecordWeakCellIfNeeded(object, Scavenger::WeakObjectAge::kOld);
-    return size;
+    return Base::VisitWeakCell(map, object, maybe_size);
   }
 
   // Special cases: Unreachable visitors for objects that are never found in the
@@ -220,7 +214,6 @@ class IterateAndScavengePromotedObjectsVisitor final
   }
 
   Scavenger* const scavenger_;
-  bool allow_weakness_ = false;
 
   friend class Scavenger;
 };
@@ -1487,9 +1480,35 @@ void ScavengerCollector::ClearOldEphemerons() {
   }
 }
 
+namespace {
+class ScavengerWeakObjectRetainer : public WeakObjectRetainer {
+ public:
+  ScavengerWeakObjectRetainer(Heap* heap) : heap_(heap) {}
+
+  Tagged<Object> RetainAs(Tagged<Object> object) override {
+    Tagged<HeapObject> heap_object = Cast<HeapObject>(object);
+    if (IsUnscavengedHeapObject(heap_, heap_object)) {
+      return Smi::zero();
+    }
+    DCHECK(!Heap::InToPage(heap_object));
+    if (!HeapLayout::InYoungGeneration(heap_object)) {
+      return object;
+    }
+    MapWord map_word = heap_object->map_word(kRelaxedLoad);
+    DCHECK(map_word.IsForwardingAddress());
+    return map_word.ToForwardingAddress(heap_object);
+  }
+
+ private:
+  Heap* const heap_;
+};
+}  // namespace
+
 void ScavengerCollector::ProcessWeakObjects(
     Scavenger::JSWeakRefsList& js_weak_refs,
     Scavenger::WeakCellsList& weak_cells) {
+  ScavengerWeakObjectRetainer weak_object_retainer(heap_);
+  heap_->ProcessDirtyJSFinalizationRegistries(&weak_object_retainer);
   ClearJSWeakRefs(js_weak_refs);
   ClearWeakCells(weak_cells);
 }
