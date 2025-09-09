@@ -16,6 +16,23 @@
       "message": "PTAL.\n\nAFAICT this is the only instruction that needs special-casing.",
       "revId": "4c62eeed592fd802fc2c075085a559bba215d2f8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14b8bec4_b7054052",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1155467
+      },
+      "writtenOn": "2025-09-09T20:22:45Z",
+      "side": 1,
+      "message": "I can\u0027t vote, but LGTM!",
+      "revId": "4c62eeed592fd802fc2c075085a559bba215d2f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
