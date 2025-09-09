@@ -16,6 +16,46 @@
       "message": "Simon, we recently added an optimization to ForOf loops on ArrayIterators (design doc: go/forof-improvement). The new bytecode is internal and not observable, so I think it is safe to add it to the side effect allow-list. Can you PTAL? Thanks.",
       "revId": "d9335de4075a65053d958aeee4a6234b28bdfe75",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10f6bedc_42f61ff0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2025-09-09T04:28:59Z",
+      "side": 1,
+      "message": "lgtm with a question",
+      "revId": "d9335de4075a65053d958aeee4a6234b28bdfe75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ddca177e_ea635df4",
+        "filename": "test/debugger/debug/side-effect/debug-evaluate-no-side-effect-runtime-check.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2025-09-09T04:28:59Z",
+      "side": 1,
+      "message": "Do I understand the design doc correctly that in this particular example `arrayIterator` is not modified at all? That is, we don\u0027t call \"next\" on it, and if I were to call `arrayIterator.next()` after the closure below I\u0027d get the first entry?\n\nIn that case turning this into a `success` is fine, since no state is modified. But if `arrayIterator` is `done` after the closure below, then this should stay a fail.",
+      "range": {
+        "startLine": 138,
+        "startChar": 0,
+        "endLine": 138,
+        "endChar": 7
+      },
+      "revId": "d9335de4075a65053d958aeee4a6234b28bdfe75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
