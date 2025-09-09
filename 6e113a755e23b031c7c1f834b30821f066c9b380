@@ -16,6 +16,29 @@
       "message": "ptal",
       "revId": "6e113a755e23b031c7c1f834b30821f066c9b380",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d30b046_63141fee",
+        "filename": "src/codegen/compilation-cache.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-09-09T13:00:55Z",
+      "side": 1,
+      "message": "can we remove this cast now? Could use `FullObjectSlot` since `tables_` is a `Tagged\u003cObject\u003e[]`",
+      "range": {
+        "startLine": 125,
+        "startChar": 9,
+        "endLine": 125,
+        "endChar": 25
+      },
+      "revId": "6e113a755e23b031c7c1f834b30821f066c9b380",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
