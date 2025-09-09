@@ -2309,7 +2309,8 @@ Tagged<Object> Isolate::UnwindAndFindHandler() {
     wasm::StackMemory* active_stack = isolate_data_.active_stack();
     if (active_stack != nullptr) {
       wasm::StackMemory* parent = nullptr;
-      Tagged<Object> maybe_suspender = isolate_data()->active_suspender();
+      Tagged<WasmSuspenderObject> suspender =
+          isolate_data()->active_suspender();
       while (active_stack != iter.wasm_stack()) {
         parent = active_stack->jmpbuf()->parent;
         SBXCHECK_EQ(parent->jmpbuf()->state, wasm::JumpBuffer::Inactive);
@@ -2319,15 +2320,8 @@ Tagged<Object> Isolate::UnwindAndFindHandler() {
         }
         SwitchStacks<wasm::JumpBuffer::Retired, wasm::JumpBuffer::Inactive>(
             active_stack, parent, kNullAddress, kNullAddress, kNullAddress);
-        if (!IsSmi(maybe_suspender)) {
-          auto suspender = TrustedCast<WasmSuspenderObject>(maybe_suspender);
-          if (suspender->has_parent()) {
-            if (parent == suspender->parent()->stack()) {
-              maybe_suspender = suspender->parent();
-            }
-          } else {
-            maybe_suspender = Smi::zero();
-          }
+        if (suspender->has_parent() && parent == suspender->parent()->stack()) {
+          suspender = suspender->parent();
         }
         RetireWasmStack(active_stack);
         active_stack = parent;
@@ -2335,7 +2329,7 @@ Tagged<Object> Isolate::UnwindAndFindHandler() {
       if (parent) {
         // We switched at least once, update the active continuation.
         isolate_data_.set_active_stack(active_stack);
-        isolate_data()->set_active_suspender(maybe_suspender);
+        isolate_data()->set_active_suspender(suspender);
       }
     }
     // The unwinder is running on the central stack. If the target frame is in a
@@ -3989,16 +3983,26 @@ void Isolate::SwitchStacks(wasm::StackMemory* from, wasm::StackMemory* to,
   to->jmpbuf()->state = wasm::JumpBuffer::Active;
   DisallowGarbageCollection no_gc;
   if constexpr (is_resume) {
-    to->jmpbuf()->parent = from;
+    // To resume multiple stacks at once, we have to update the parent of the
+    // tail of the list:
+    wasm::StackMemory* tail = to;
+    while (tail->jmpbuf()->parent != nullptr) {
+      tail = tail->jmpbuf()->parent;
+    }
+    tail->jmpbuf()->parent = from;
   } else {
     // Return or suspend.
     static_assert(expected_target_state == wasm::JumpBuffer::Inactive);
-    if (from->jmpbuf()->parent != to) {
-      // Suspending multiple stacks at once is not implemented yet for WasmFX,
-      // and not possible with JSPI alone.
-      CHECK(v8_flags.experimental_wasm_wasmfx);
-      UNIMPLEMENTED();
+    wasm::StackMemory* prev = from;
+    wasm::StackMemory* skipped = from->jmpbuf()->parent;
+    while (skipped != to) {
+      // Should have been checked already.
+      DCHECK(!skipped->jmpbuf()->is_on_central_stack);
+      prev = skipped;
+      skipped = skipped->jmpbuf()->parent;
     }
+    // Clear the parent to mark the end of the suspended stack chain.
+    prev->jmpbuf()->parent = nullptr;
   }
   uintptr_t limit = reinterpret_cast<uintptr_t>(to->jmpbuf()->stack_limit);
   // Synchronize the stack limit with the active continuation for
@@ -6670,6 +6674,9 @@ void Isolate::WasmInitJSPIFeature() {
              stack->jslimit(), reinterpret_cast<void*>(stack->base()));
     }
     HandleScope scope(this);
+    auto suspender = factory()->NewWasmSuspenderObject();
+    suspender->set_stack(this, stack);
+    isolate_data_.set_active_suspender(*suspender);
     isolate_data_.set_active_stack(stack);
   }
 }
