@@ -90,6 +90,24 @@
       "message": "optional nit: inline `prototype`.",
       "revId": "9e8de56fef71f6e5c59cdad442393f2b40e64a8b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f92b6e4_1e2374e3",
+        "filename": "test/mjsunit/wasm/custom-descriptors-proxies.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-09-09T13:13:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d61679a5_a55acc66",
+      "revId": "9e8de56fef71f6e5c59cdad442393f2b40e64a8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
