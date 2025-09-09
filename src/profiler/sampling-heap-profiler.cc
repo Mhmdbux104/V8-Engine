@@ -30,6 +30,10 @@ intptr_t SamplingHeapProfiler::Observer::GetNextSampleInterval(uint64_t rate) {
   if (v8_flags.sampling_heap_profiler_suppress_randomness)
     return static_cast<intptr_t>(rate);
   double u = random_->NextDouble();
+  // Avoid log(0), which would yield an infinite/overflowing interval and
+  // effectively disable sampling. NextDouble() returns [0, 1), so clamp
+  // zero to the smallest positive double.
+  if (u == 0.0) u = std::numeric_limits<double>::min();
   double next = (-base::ieee754::log(u)) * rate;
   return next < kTaggedSize
              ? kTaggedSize
@@ -45,6 +49,7 @@ intptr_t SamplingHeapProfiler::Observer::GetNextSampleInterval(uint64_t rate) {
 // *count* samples were observed.
 v8::AllocationProfile::Allocation SamplingHeapProfiler::ScaleSample(
     size_t size, unsigned int count) const {
+  if (v8_flags.sampling_heap_profiler_suppress_randomness) return {size, count};
   double scale = 1.0 / (1.0 - std::exp(-static_cast<double>(size) / rate_));
   // Round count instead of truncating.
   return {size, static_cast<unsigned int>(count * scale + 0.5)};
