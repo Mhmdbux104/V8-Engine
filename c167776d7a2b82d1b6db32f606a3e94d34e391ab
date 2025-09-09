@@ -161,6 +161,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "303f28ba_4136feac",
+        "filename": "src/regexp/regexp-bytecodes.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-09-09T12:45:48Z",
+      "side": 1,
+      "message": "Ack. Agree that might be helpful, and should be done for *all* bytecodes not just this one. So deferring to a follow-up.",
+      "parentUuid": "2155c6e1_7c597d7f",
+      "revId": "c167776d7a2b82d1b6db32f606a3e94d34e391ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6638a954_d615cbc8",
         "filename": "src/regexp/regexp-code-generator.cc",
         "patchSetId": 2
@@ -243,6 +261,24 @@
       "side": 1,
       "message": "I see now that this `eats_at_least` is different than the `eats_at_least` in the bytecode generator (see a previous comment). The bounds check makes more sense now, but let\u0027s please rename `eats_at_least`.",
       "parentUuid": "b6a8b17d_3f13cb12",
+      "revId": "c167776d7a2b82d1b6db32f606a3e94d34e391ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c9a360b_71ad294a",
+        "filename": "src/regexp/regexp-interpreter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1066,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-09-09T12:45:48Z",
+      "side": 1,
+      "message": "Renamed to `max_offset`",
+      "parentUuid": "7531f6e0_2d43fcbb",
       "revId": "c167776d7a2b82d1b6db32f606a3e94d34e391ab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
