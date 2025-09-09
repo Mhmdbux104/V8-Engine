@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6382d35_161fa0bc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-09-09T16:54:39Z",
+      "side": 1,
+      "message": "The previous CL https://chromium-review.googlesource.com/c/v8/v8/+/6818818 was reverted because a few tests failed in `v8_enable_lite_mode` builds.\n\nBut the problem was not in the wrapper inlining, all these tests don\u0027t even use Wasm. The issue was that after the changes to `kIncompatibleFlagsForNoTurbofan` in variants.py a few `--turbolev` tests now were running and expected to fail, but were passing, executed in jitless mode.\nThis can be fixed by adding a negative implication jitless -\u003e !turbolev.\nThis caused two tests that have `--jitless` to fail in the turbolev variant, and I disabled them in mjsunit.status.\n\nIn this CL, the first patchset corresponds to the reverted CL, with no additional changes.\nThe other patchsets try to fix the testing issue.",
+      "revId": "fd4eb87d1f4060f8a961c40cdd9fe32b1203b7b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
