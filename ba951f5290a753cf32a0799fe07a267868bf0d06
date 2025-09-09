@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b74bb8dd_98a6558a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-09-09T07:19:28Z",
+      "side": 1,
+      "message": "```suggestion\nArgumentMapping in the RegExp peephole optimizer is changed such that\n```",
+      "range": {
+        "startLine": 14,
+        "startChar": 30,
+        "endLine": 14,
+        "endChar": 37
+      },
+      "revId": "ba951f5290a753cf32a0799fe07a267868bf0d06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -16,6 +16,108 @@
       "message": "PTAL",
       "revId": "c167776d7a2b82d1b6db32f606a3e94d34e391ab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0176ade7_6135cf78",
+        "filename": "src/regexp/regexp-bytecode-peephole.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 667,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-09-09T07:19:28Z",
+      "side": 1,
+      "message": "Is there a TODO somewhere to use named constants instead? Until then, an ascii diagram would help explain the raw offsets.",
+      "revId": "c167776d7a2b82d1b6db32f606a3e94d34e391ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ff6b39c_535ec151",
+        "filename": "src/regexp/regexp-bytecode-peephole.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 769,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-09-09T07:19:28Z",
+      "side": 1,
+      "message": "Add a comment please.",
+      "revId": "c167776d7a2b82d1b6db32f606a3e94d34e391ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb9e5793_61d05750",
+        "filename": "src/regexp/regexp-bytecodes.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-09-09T07:19:28Z",
+      "side": 1,
+      "message": "It would be helpful to have pseudocode here for the internal logic.",
+      "revId": "c167776d7a2b82d1b6db32f606a3e94d34e391ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6638a954_d615cbc8",
+        "filename": "src/regexp/regexp-code-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 486,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-09-09T07:19:28Z",
+      "side": 1,
+      "message": "nit: newline",
+      "revId": "c167776d7a2b82d1b6db32f606a3e94d34e391ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e77fd126_e117f1c1",
+        "filename": "src/regexp/regexp-interpreter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1066,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-09-09T07:19:28Z",
+      "side": 1,
+      "message": "IIUC, this bounds check is missing cp_offset. \n\nAlso, if we don\u0027t expect the negative cp_offset case here, let\u0027s DCHECK that. \n\nActually, I\u0027m not sure that our current LoadCurrentCharacter impls are complete for this case. For negative cp_offsets, I\u0027d expect us to check both start and end of the relevant range. I.e. `cp + cp_offset \u003e\u003d 0` and `cp + cp_offset + eats_at_least \u003c length`. But we check only the former.",
+      "revId": "c167776d7a2b82d1b6db32f606a3e94d34e391ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e0891f9_c1dd1552",
+        "filename": "src/regexp/regexp-interpreter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1070,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-09-09T07:19:28Z",
+      "side": 1,
+      "message": "This only works for one-byte, right? Let\u0027s add a dcheck, also in the masm impl.",
+      "revId": "c167776d7a2b82d1b6db32f606a3e94d34e391ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
