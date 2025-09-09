@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f1565c3_9ef869cd",
+        "filename": "src/maglev/maglev-graph-optimizer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 474,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-09T14:30:34Z",
+      "side": 1,
+      "message": "Yea but this won\u0027t cut the current basic block, so it\u0027s a bit sad. I was thinking to properly replace the node by a throw in a follow up CL, which will be larger since it requires cutting the current basic block.\n\nBut why not, I can replace the node by a throw in this CL; this will allow to avoid special handling for Constants in SetValueLocationConstraints.",
+      "parentUuid": "f275cb66_98ae4038",
+      "range": {
+        "startLine": 471,
+        "startChar": 0,
+        "endLine": 474,
+        "endChar": 25
+      },
+      "revId": "dfd0174e37a8e481d47bb613c97bd62d675a9128",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8cbafbbd_f87b8fcc",
@@ -81,6 +105,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "71f41890_ab916751",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5993,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-09T14:30:34Z",
+      "side": 1,
+      "message": "What do you mean \"what happens to other constants\"? IsRootConstant generates runtime code, whereas IsConstantNode just checks that the maglev node is a constant (at compile time).\n\n\u003e Actually, we should ideally not have even emitted this!\n\nAgreed, but it was annoying to avoid in this CL :p\nBut as I said in the other comment, I can replace the operations by simple Throws (not followed by Abort) to avoid this hack.\n\nStill, in general, I\u0027m not a fan of making optimizations mandatory, and I\u0027m not sure that running the MaglevOptimizer is really enough long-term, since subsequent optimizations could theoretically reveal constants. I\u0027ll add DCHECKs here so that if this ever happens, we get a nicer error.",
+      "parentUuid": "8cbafbbd_f87b8fcc",
+      "range": {
+        "startLine": 5991,
+        "startChar": 0,
+        "endLine": 5993,
+        "endChar": 25
+      },
+      "revId": "dfd0174e37a8e481d47bb613c97bd62d675a9128",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b7ce7ea0_e1ff8bcf",
@@ -94,6 +142,30 @@
       "writtenOn": "2025-09-08T11:47:25Z",
       "side": 1,
       "message": "Nit: Why not have it inlined here?\nI know we have lto, but still...",
+      "range": {
+        "startLine": 2951,
+        "startChar": 0,
+        "endLine": 2954,
+        "endChar": 28
+      },
+      "revId": "dfd0174e37a8e481d47bb613c97bd62d675a9128",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2498b583_f54a3299",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2954,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-09T14:30:34Z",
+      "side": 1,
+      "message": "No strong opinion; I\u0027ll move it here. (well, to the end of the file because it needs nodes classes to appear before)",
+      "parentUuid": "b7ce7ea0_e1ff8bcf",
       "range": {
         "startLine": 2951,
         "startChar": 0,
