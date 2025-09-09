@@ -127,8 +127,12 @@ bool MaglevInliner::Run() {
 
     // Optimize current graph.
     {
-      GraphProcessor<MaglevGraphOptimizer> optimizer(graph_);
-      optimizer.ProcessGraph(graph_);
+      RecomputeKnownNodeAspectsProcessor kna_processor(graph_);
+      MaglevGraphOptimizer optimizer(graph_, kna_processor);
+      GraphMultiProcessor<MaglevGraphOptimizer&,
+                          RecomputeKnownNodeAspectsProcessor&>
+          optimizer_pass{optimizer, kna_processor};
+      optimizer_pass.ProcessGraph(graph_);
 
       if (V8_UNLIKELY(ShouldPrintMaglevGraph())) {
         std::cout << "\nAfter optimization "
