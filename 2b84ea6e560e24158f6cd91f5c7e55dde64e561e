@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d6f7202_69430cf0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-09-09T12:44:55Z",
+      "side": 1,
+      "message": "It doesn\u0027t improve because no jetstream-relevant case is covered here yet (those have double elements kinds).",
+      "parentUuid": "975fd48a_c2bc66d0",
+      "revId": "2b84ea6e560e24158f6cd91f5c7e55dde64e561e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3f308817_e0fd0f0b",
@@ -100,6 +118,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ba270ed5_111b15bc",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 12253,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-09-09T12:44:55Z",
+      "side": 1,
+      "message": "This code is copied from TF. Happy to diverge though if that is what you prefer.",
+      "parentUuid": "d0401c38_e3a56405",
+      "range": {
+        "startLine": 12251,
+        "startChar": 0,
+        "endLine": 12253,
+        "endChar": 66
+      },
+      "revId": "2b84ea6e560e24158f6cd91f5c7e55dde64e561e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4c1c18f0_5d0b5566",
         "filename": "src/maglev/maglev-graph-builder.cc",
         "patchSetId": 5
@@ -128,6 +170,30 @@
       "writtenOn": "2025-09-09T12:19:12Z",
       "side": 1,
       "message": "do we really need to check this? wouoldn\u0027t the next conditional (NodeTypeCanBe) be enough?",
+      "range": {
+        "startLine": 12259,
+        "startChar": 7,
+        "endLine": 12259,
+        "endChar": 57
+      },
+      "revId": "2b84ea6e560e24158f6cd91f5c7e55dde64e561e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "970cbdaa_d0cfc186",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 12259,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-09-09T12:44:55Z",
+      "side": 1,
+      "message": "In TF this controls whether we use the generic PACKED_ELEMENTS type or not (and in the latter case, potentially insert deopting checks).",
+      "parentUuid": "a16541e4_d1b3293d",
       "range": {
         "startLine": 12259,
         "startChar": 7,
