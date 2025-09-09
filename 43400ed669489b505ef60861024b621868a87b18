@@ -16,6 +16,29 @@
       "message": "A little follow-up to https://crrev.com/c/6884670; PTAL.",
       "revId": "43400ed669489b505ef60861024b621868a87b18",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a3697c6_18d461a7",
+        "filename": "src/objects/dictionary-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-09-09T15:04:38Z",
+      "side": 1,
+      "message": "`Heap::FromWritableHeapObject` internally does `Isolate::Current` already, so if this is safe then that is safe too.",
+      "range": {
+        "startLine": 56,
+        "startChar": 15,
+        "endLine": 56,
+        "endChar": 43
+      },
+      "revId": "43400ed669489b505ef60861024b621868a87b18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
