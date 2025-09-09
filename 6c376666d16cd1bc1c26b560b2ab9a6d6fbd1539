@@ -267,6 +267,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e1aeb9ab_c2726f47",
+        "filename": "src/wasm/wasm-tracing.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 4208972
+      },
+      "writtenOn": "2025-09-09T13:07:23Z",
+      "side": 1,
+      "message": "Okay, maybe my comment was poorly formulated. My original intention was to print the SIMD values as just the 16 bytes in the order they appear in memory because there is no type associated with them, but my code obviously did something completely different. The idea I mentioned was to print the representation that matches the operation, meaning just the bytes for something like `v128.const`, or 4 integers for a 4x32 add, ... But I don\u0027t think that\u0027s worth it.\n\nI changed it back now to the original code, that just prints it as the 4 32 bit integer values with spaces, in decimal and hex.",
+      "parentUuid": "9a99fdc3_98b1eb85",
+      "range": {
+        "startLine": 77,
+        "startChar": 35,
+        "endLine": 77,
+        "endChar": 63
+      },
+      "revId": "6c376666d16cd1bc1c26b560b2ab9a6d6fbd1539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "aee0ee09_7681092c",
         "filename": "src/wasm/wasm-tracing.cc",
         "patchSetId": 10
