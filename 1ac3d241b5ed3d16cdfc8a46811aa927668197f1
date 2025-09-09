@@ -80,6 +80,30 @@
       },
       "revId": "1ac3d241b5ed3d16cdfc8a46811aa927668197f1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e48dd1a_f0186cfb",
+        "filename": "src/objects/js-atomics-synchronization.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-09-09T14:20:26Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "e234c9a7_94ef724e",
+      "range": {
+        "startLine": 351,
+        "startChar": 42,
+        "endLine": 351,
+        "endChar": 51
+      },
+      "revId": "1ac3d241b5ed3d16cdfc8a46811aa927668197f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
