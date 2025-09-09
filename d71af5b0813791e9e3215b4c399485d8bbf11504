@@ -16,6 +16,80 @@
       "message": "@Matthias: Stamp for src/wasm\n@Jakob: Stamp for src/debug\n\nThanks",
       "revId": "d71af5b0813791e9e3215b4c399485d8bbf11504",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34c16a6f_8d948630",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-09-09T10:46:55Z",
+      "side": 1,
+      "message": "LGTM, thanks a lot for improving this! 🎉",
+      "revId": "d71af5b0813791e9e3215b4c399485d8bbf11504",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5a65d2b_a93f0a0c",
+        "filename": "src/compiler/turboshaft/assembler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 4748,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-09-09T10:46:55Z",
+      "side": 1,
+      "message": "Nit: Can we add a\n```suggestion\n    CHECK(v8_flags.turboshaft_enable_debug_features);\n    CHECK(!__ data()-\u003eis_wasm());\n```\nfor all the string variants as we don\u0027t support heap constants in wasm.\nI guess, we\u0027d need to emit code that allocates a string, that would then however have some side effects on allocation folding etc., so I think it\u0027s fine to simply not support it.",
+      "revId": "d71af5b0813791e9e3215b4c399485d8bbf11504",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7f91eaf_9e3bdd8b",
+        "filename": "src/compiler/turboshaft/debug-feature-lowering-reducer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-09-09T10:46:55Z",
+      "side": 1,
+      "message": "```suggestion\n      DCHECK(__ data()-\u003eis_wasm());\n      DCHECK(!label.has_value()); // String constants are not supported in wasm.\n```",
+      "revId": "d71af5b0813791e9e3215b4c399485d8bbf11504",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37f8c02c_5ae56f08",
+        "filename": "src/runtime/runtime-test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1423,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-09-09T10:46:55Z",
+      "side": 1,
+      "message": "Nit: This seems to be the only case where we don\u0027t do `fflush(output_stream);`, maybe it\u0027s easier to simply pull that instruction outside the switch-case and do it for all cases afterwards?",
+      "range": {
+        "startLine": 1423,
+        "startChar": 8,
+        "endLine": 1423,
+        "endChar": 46
+      },
+      "revId": "d71af5b0813791e9e3215b4c399485d8bbf11504",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
