@@ -777,6 +777,7 @@ void Verifier::Visitor::Check(Node* node, const AllNodes& all) {
       CheckTypeIs(node, Type::Array());
       break;
     case IrOpcode::kJSCreateLiteralObject:
+    case IrOpcode::kJSSetPrototypeProperties:
     case IrOpcode::kJSCreateEmptyLiteralObject:
     case IrOpcode::kJSCloneObject:
     case IrOpcode::kJSCreateLiteralRegExp:

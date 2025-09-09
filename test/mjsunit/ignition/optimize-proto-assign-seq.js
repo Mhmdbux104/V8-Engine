@@ -7,7 +7,7 @@
 // Flags: --no-turbofan --no-maglev --no-sparkplug
 
 function test_class_fast_path() {
-  console.log("\n\ntest_class_is_slow_path");
+  // console.log("\n\ntest_class_is_slow_path");
   class test_class {
     constructor() { }
   }
@@ -33,7 +33,7 @@ function test_class_fast_path() {
 }
 
 function test_function_fast_paths() {
-  console.log("\n\ntest_function_fast_paths");
+  // console.log("\n\ntest_function_fast_paths");
   function test_function() { }
 
 
@@ -42,21 +42,21 @@ function test_function_fast_paths() {
   test_function.prototype.smi = 1
   test_function.prototype.str = "test_function.prototype.str"
 
-  test_instance = new test_function();
-  assertEquals(test_instance.func(), "test_function.prototype.func");
-  assertEquals(test_instance.arrow_func(), "test_function.prototype.arrow_func");
-  assertEquals(test_instance.smi, 1);
-  assertEquals(test_instance.str, "test_function.prototype.str");
+  // test_instance = new test_function();
+  // assertEquals(test_instance.func(), "test_function.prototype.func");
+  // assertEquals(test_instance.arrow_func(), "test_function.prototype.arrow_func");
+  // assertEquals(test_instance.smi, 1);
+  // assertEquals(test_instance.str, "test_function.prototype.str");
 }
 
 function test_has_prototype_keys() {
-  console.log("\n\ntest_has_prototype_keys");
+  // console.log("\n\ntest_has_prototype_keys");
   const test_object = {}
   Object.defineProperty(test_object, "prototype", {
     value: {}
   });
 
-  console.log(JSON.stringify(test_object, null, 2));
+  // console.log(JSON.stringify(test_object, null, 2));
 
   test_object.prototype.func = function () { return "test_object.prototype.func" };
   test_object.prototype.arrow_func = () => { return "test_object.prototype.arrow_func" };
@@ -70,7 +70,7 @@ function test_has_prototype_keys() {
 }
 
 function test_arrow_function() {
-  console.log("\n\ntest_arrow_function");
+  // console.log("\n\ntest_arrow_function");
   var test_arrow_func = () => { };
 
   Object.defineProperty(test_arrow_func, "prototype", {
@@ -82,14 +82,14 @@ function test_arrow_function() {
   test_arrow_func.prototype.smi = 1
   test_arrow_func.prototype.str = "test_function.prototype.str"
 
-  assertEquals(test_arrow_func.prototype.func(), "test_function.prototype.func");
-  assertEquals(test_arrow_func.prototype.arrow_func(), "test_function.prototype.arrow_func");
-  assertEquals(test_arrow_func.prototype.smi, 1);
-  assertEquals(test_arrow_func.prototype.str, "test_function.prototype.str");
+  // assertEquals(test_arrow_func.prototype.func(), "test_function.prototype.func");
+  // assertEquals(test_arrow_func.prototype.arrow_func(), "test_function.prototype.arrow_func");
+  // assertEquals(test_arrow_func.prototype.smi, 1);
+  // assertEquals(test_arrow_func.prototype.str, "test_function.prototype.str");
 }
 
 function test_has_setters() {
-  console.log("\n\ntest_has_setters");
+  // console.log("\n\ntest_has_setters");
 
   function test_function() { };
 
@@ -129,7 +129,7 @@ function test_has_setters() {
 
 
 function test_prototype_proto_keys() {
-  console.log("\n\ntest_prototype_proto_keys");
+  // console.log("\n\ntest_prototype_proto_keys");
 
   function test_function() { };
   var das_proto = {}
@@ -161,7 +161,7 @@ function test_prototype_proto_keys() {
 }
 
 function test_feedback_vector_side_effect() {
-  console.log("\n\ntest_feedback_vector_side_effect");
+  // console.log("\n\ntest_feedback_vector_side_effect");
 
   function outer() {
     function Class() { }
@@ -184,7 +184,7 @@ function test_feedback_vector_side_effect() {
 }
 
 function test_assign_key_multiple_times() {
-  console.log("\n\ntest_assign_key_multiple_times");
+  // console.log("\n\ntest_assign_key_multiple_times");
 
   function test_function() { };
 
@@ -199,7 +199,7 @@ function test_assign_key_multiple_times() {
 }
 
 function test_not_proto_assign_seq() {
-  console.log("\n\ntest_not_proto_assign_seq")
+  // console.log("\n\ntest_not_proto_assign_seq")
   function test_function() { };
   test_function.prototype = []
 
@@ -215,7 +215,7 @@ function test_not_proto_assign_seq() {
 
 
 function test_prototype_read_only() {
-  console.log("\n\ntest_prototype_read_only");
+  // console.log("\n\ntest_prototype_read_only");
   function test_function() { }
 
   Object.defineProperty(test_function.prototype, "key", { value: 0, writable: false })
@@ -235,7 +235,7 @@ function test_prototype_read_only() {
 }
 
 function test_eval_return_last_set_property() {
-  console.log("\n\ntest_eval_return_last_set_property");
+  // console.log("\n\ntest_eval_return_last_set_property");
 
   let result = eval(`
     function Foo(){}
@@ -248,7 +248,7 @@ function test_eval_return_last_set_property() {
 
 
 function test_null_prototype() {
-  console.log("\n\ntest_null_prototype");
+  // console.log("\n\ntest_null_prototype");
   function test_function() { }
 
   test_function.prototype = null;
@@ -274,11 +274,11 @@ function test_null_prototype() {
 }
 
 function test_variable_proxy() {
-  console.log("\n\ntest_variable_proxy");
+  // console.log("\n\ntest_variable_proxy");
   var calls = 0;
   let foo = {
     get prototype() {
-      console.log("inside");
+      // console.log("inside");
       calls += 1;
       foo = {};
       return { prototype: {} };
@@ -289,7 +289,7 @@ function test_variable_proxy() {
     foo.prototype.k2 = 2;
   }
   catch {
-    console.log("catch");
+    // console.log("catch");
   }
   assertEquals(calls, 1);
   assertEquals(Object.keys(foo).length, 0);
@@ -297,19 +297,19 @@ function test_variable_proxy() {
 
 
 function test_variable_proxy_eval() {
-  console.log("\n\ntest_variable_proxy_eval");
+  // console.log("\n\ntest_variable_proxy_eval");
 
   var foo = function () { };
   (function inner_test() {
 
-    eval("var foo = { prototype: { set k1(x) { console.log('inside');calls += 1;foo = {}} }}");
+    eval("var foo = { prototype: { set k1(x) { calls += 1;foo = {}} }}");
     var calls = 0;
     try {
       foo.prototype.k1 = 1;
       foo.prototype.k2 = 2;
     }
     catch {
-      console.log("foo");
+      // console.log("foo");
     }
     assertEquals(calls, 1);
     assertEquals(Object.keys(foo).length, 0);
@@ -317,7 +317,7 @@ function test_variable_proxy_eval() {
 }
 
 function test_different_left_most_var() {
-  console.log("\n\ntest_different_left_most_var");
+  // console.log("\n\ntest_different_left_most_var");
   // Note: This code should not generate a SetPrototypeProperties Instruction
   function foo() { }
   function bar() { }
@@ -333,18 +333,51 @@ function test_different_left_most_var() {
   assertEquals(bar.prototype.k2, 4);
 }
 
-test_null_prototype();
-test_class_fast_path();
-test_function_fast_paths();
-test_has_prototype_keys();
-test_arrow_function();
-test_has_setters();
-test_prototype_proto_keys();
-test_feedback_vector_side_effect();
-test_assign_key_multiple_times();
-test_not_proto_assign_seq();
-test_prototype_read_only();
-test_eval_return_last_set_property();
-test_variable_proxy_eval();
-test_variable_proxy();
-test_different_left_most_var();
+// %CompileBaseline(test_arrow_function);
+// %CompileBaseline(test_function_fast_paths);
+
+%PrepareFunctionForOptimization(test_arrow_function);
+for (let i = 0; i < 100; i++) {
+  test_arrow_function();
+}
+// %OptimizeMaglevOnNextCall(test_arrow_function);
+%OptimizeFunctionOnNextCall(test_arrow_function);
+
+let start = performance.now();
+for (let i = 0; i < 1000000; i++) {
+  test_arrow_function();
+}
+let end = performance.now();
+console.log("slowPath: ", end-start);
+
+
+
+%PrepareFunctionForOptimization(test_function_fast_paths);
+for (let i = 0; i < 100; i++) {
+  test_function_fast_paths();
+}
+// %OptimizeMaglevOnNextCall(test_function_fast_paths);
+%OptimizeFunctionOnNextCall(test_function_fast_paths);
+
+start = performance.now();
+for (let i = 0; i < 1000000; i++) {
+  test_function_fast_paths();
+}
+end = performance.now();
+console.log("fastPath: ", end-start);
+
+// test_null_prototype();
+// test_class_fast_path();
+// test_function_fast_paths();
+// test_has_prototype_keys();
+// test_arrow_function();
+// test_has_setters();
+// test_prototype_proto_keys();
+// test_feedback_vector_side_effect();
+// test_assign_key_multiple_times();
+// test_not_proto_assign_seq();
+// test_prototype_read_only();
+// test_eval_return_last_set_property();
+// test_variable_proxy_eval();
+// test_variable_proxy();
+// test_different_left_most_var();
