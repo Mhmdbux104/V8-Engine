@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "889a4c16_1bf5b8a4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 41
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2025-09-09T14:14:36Z",
+      "side": 1,
+      "message": "I see! I agree with that seems bit overkill. \n\nInstead, adding a static GenerateCall code generation helper function which will takes a information of caller information. PTAL!",
+      "parentUuid": "2561fee1_5b3244d7",
+      "revId": "03dd2fcd4c3a0c5033607b2162cabd9386914d27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5e6ff314_b73b259c",
@@ -31,6 +49,30 @@
       "writtenOn": "2025-08-22T10:24:59Z",
       "side": 1,
       "message": "nit: `_FromApply` and `_FromCall`, for consistency (but maybe you can remove these entirely)",
+      "range": {
+        "startLine": 182,
+        "startChar": 25,
+        "endLine": 182,
+        "endChar": 35
+      },
+      "revId": "03dd2fcd4c3a0c5033607b2162cabd9386914d27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "870216fa_3fe31d0c",
+        "filename": "src/builtins/builtins-definitions.h",
+        "patchSetId": 41
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2025-09-09T14:14:36Z",
+      "side": 1,
+      "message": "Yeah. It has been removed",
+      "parentUuid": "5e6ff314_b73b259c",
       "range": {
         "startLine": 182,
         "startChar": 25,
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d17036c_51582708",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 41
+      },
+      "lineNbr": 2859,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2025-09-09T14:14:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "577e973b_0281a991",
+      "range": {
+        "startLine": 2857,
+        "startChar": 0,
+        "endLine": 2859,
+        "endChar": 31
+      },
+      "revId": "03dd2fcd4c3a0c5033607b2162cabd9386914d27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c566726b_dde96592",
@@ -77,6 +143,30 @@
       "writtenOn": "2025-08-22T10:24:59Z",
       "side": 1,
       "message": "while you\u0027re here, maybe fix this error to say \"which is undefined\" rather than \"which is _a_ undefined\" (i.e. check for `undefined` explicitly, same as for `null`)",
+      "range": {
+        "startLine": 311,
+        "startChar": 17,
+        "endLine": 311,
+        "endChar": 21
+      },
+      "revId": "03dd2fcd4c3a0c5033607b2162cabd9386914d27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3dd920eb_37341bcf",
+        "filename": "src/runtime/runtime-internal.cc",
+        "patchSetId": 41
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2025-09-09T14:14:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c566726b_dde96592",
       "range": {
         "startLine": 311,
         "startChar": 17,
