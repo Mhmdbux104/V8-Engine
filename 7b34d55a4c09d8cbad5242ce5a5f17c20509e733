@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6998499_37552de2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-09-09T07:59:34Z",
+      "side": 1,
+      "message": "Florian, can you take a look at the scalar optimization and the scaffolding for the vectorized optimizations?\n\nMichael, can you take a look at the trivial changes to the flags?",
+      "revId": "7b34d55a4c09d8cbad5242ce5a5f17c20509e733",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
