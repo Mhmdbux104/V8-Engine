@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6c4fc7a_43595917",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-09-09T12:18:49Z",
+      "side": 1,
+      "message": "Daniel: PTAL.\n\nMichael: please stamp `heap-visitor.h` (trivial change).",
+      "revId": "9e8de56fef71f6e5c59cdad442393f2b40e64a8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
