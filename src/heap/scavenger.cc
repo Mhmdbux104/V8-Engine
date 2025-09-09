@@ -52,8 +52,21 @@
 namespace v8 {
 namespace internal {
 
+namespace {
+void AddToOldToNewRememberedSet(const Heap* heap, const Tagged<HeapObject> host,
+                                Address slot) {
+  MemoryChunk* chunk = MemoryChunk::FromHeapObject(host);
+  MutablePageMetadata* page =
+      MutablePageMetadata::cast(chunk->Metadata(heap->isolate()));
+  RememberedSet<OLD_TO_NEW>::Insert<AccessMode::ATOMIC>(page,
+                                                        chunk->Offset(slot));
+}
+}  // namespace
+
 class IterateAndScavengePromotedObjectsVisitor final
     : public HeapVisitor<IterateAndScavengePromotedObjectsVisitor> {
+  using Base = HeapVisitor<IterateAndScavengePromotedObjectsVisitor>;
+
  public:
   explicit IterateAndScavengePromotedObjectsVisitor(Scavenger* scavenger)
       : HeapVisitor(scavenger->heap()->isolate()), scavenger_(scavenger) {}
@@ -74,8 +87,19 @@ class IterateAndScavengePromotedObjectsVisitor final
     VisitPointersImpl(host, start, end);
   }
 
-  inline void VisitEphemeron(Tagged<HeapObject> obj, int entry, ObjectSlot key,
-                             ObjectSlot value) override {
+  V8_INLINE void VisitCustomWeakPointers(Tagged<HeapObject> host,
+                                         ObjectSlot start,
+                                         ObjectSlot end) final {
+    if (!v8_flags.handle_weak_ref_weakly_in_minor_gc) {
+      Base::VisitCustomWeakPointers(host, start, end);
+      return;
+    }
+    scavenger_->IterateAndUpdateCustomWeakPointersIfPossible(this, host, start,
+                                                             end);
+  }
+
+  V8_INLINE void VisitEphemeron(Tagged<HeapObject> obj, int entry,
+                                ObjectSlot key, ObjectSlot value) final {
     DCHECK(HeapLayout::IsSelfForwarded(obj) || IsEphemeronHashTable(obj));
     VisitPointer(obj, value);
 
@@ -113,6 +137,18 @@ class IterateAndScavengePromotedObjectsVisitor final
                    heap->old_external_pointer_space(), handle, slot.address(),
                    ExternalPointerTable::EvacuateMarkMode::kTransferMark);
 #endif  // V8_COMPRESS_POINTERS
+  }
+
+  size_t VisitJSWeakRef(Tagged<Map> map, Tagged<JSWeakRef> object,
+                        MaybeObjectSize maybe_size) {
+    scavenger_->RecordJSWeakRefIfNeeded(object, Scavenger::WeakObjectAge::kOld);
+    return Base::VisitJSWeakRef(map, object, maybe_size);
+  }
+
+  size_t VisitWeakCell(Tagged<Map> map, Tagged<WeakCell> object,
+                       MaybeObjectSize maybe_size) {
+    scavenger_->RecordWeakCellIfNeeded(object, Scavenger::WeakObjectAge::kOld);
+    return Base::VisitWeakCell(map, object, maybe_size);
   }
 
   // Special cases: Unreachable visitors for objects that are never found in the
@@ -161,14 +197,9 @@ class IterateAndScavengePromotedObjectsVisitor final
 
       if (result == KEEP_SLOT) {
         SLOW_DCHECK(IsHeapObject(target));
-        MemoryChunk* chunk = MemoryChunk::FromHeapObject(host);
-        MutablePageMetadata* page =
-            MutablePageMetadata::cast(chunk->Metadata(heap_->isolate()));
-
         // Sweeper is stopped during scavenge, so we can directly
         // insert into its remembered set here.
-        RememberedSet<OLD_TO_NEW>::Insert<AccessMode::ATOMIC>(
-            page, chunk->Offset(slot.address()));
+        AddToOldToNewRememberedSet(heap_, host, slot.address());
       }
       DCHECK(!MarkCompactCollector::IsOnEvacuationCandidate(target));
     }
@@ -183,6 +214,8 @@ class IterateAndScavengePromotedObjectsVisitor final
   }
 
   Scavenger* const scavenger_;
+
+  friend class Scavenger;
 };
 
 namespace {
@@ -844,6 +877,8 @@ void ScavengerCollector::CollectGarbage() {
   Scavenger::PinnedList pinned_list;
   Scavenger::PromotedList promoted_list;
   EphemeronRememberedSet::TableList ephemeron_table_list;
+  Scavenger::JSWeakRefsList js_weak_refs_list;
+  Scavenger::WeakCellsList weak_cells_list;
 
   PinnedObjects pinned_objects;
 
@@ -854,7 +889,8 @@ void ScavengerCollector::CollectGarbage() {
   for (int i = 0; i < num_scavenge_tasks; ++i) {
     scavengers.emplace_back(
         new Scavenger(this, heap_, is_logging, &empty_chunks, &copied_list,
-                      &pinned_list, &promoted_list, &ephemeron_table_list));
+                      &pinned_list, &promoted_list, &ephemeron_table_list,
+                      &js_weak_refs_list, &weak_cells_list));
   }
   Scavenger& main_thread_scavenger = *scavengers[kMainThreadId].get();
 
@@ -1003,6 +1039,7 @@ void ScavengerCollector::CollectGarbage() {
   }
 
   ProcessWeakReferences(&ephemeron_table_list);
+  ProcessWeakObjects(js_weak_refs_list, weak_cells_list);
 
   {
     TRACE_GC(heap_->tracer(),
@@ -1137,7 +1174,9 @@ int ScavengerCollector::NumberOfScavengeTasks() {
 Scavenger::Scavenger(ScavengerCollector* collector, Heap* heap, bool is_logging,
                      EmptyChunksList* empty_chunks, CopiedList* copied_list,
                      PinnedList* pinned_list, PromotedList* promoted_list,
-                     EphemeronRememberedSet::TableList* ephemeron_table_list)
+                     EphemeronRememberedSet::TableList* ephemeron_table_list,
+                     JSWeakRefsList* js_weak_refs_list,
+                     WeakCellsList* weak_cells_list)
     : collector_(collector),
       heap_(heap),
       local_empty_chunks_(*empty_chunks),
@@ -1145,6 +1184,8 @@ Scavenger::Scavenger(ScavengerCollector* collector, Heap* heap, bool is_logging,
       local_pinned_list_(*pinned_list),
       local_promoted_list_(*promoted_list),
       local_ephemeron_table_list_(*ephemeron_table_list),
+      local_js_weak_refs_list_(*js_weak_refs_list),
+      local_weak_cells_list_(*weak_cells_list),
       local_pretenuring_feedback_(PretenuringHandler::kInitialFeedbackCapacity),
       allocator_(heap, CompactionSpaceKind::kCompactionSpaceForScavenge),
       is_logging_(is_logging),
@@ -1154,6 +1195,79 @@ Scavenger::Scavenger(ScavengerCollector* collector, Heap* heap, bool is_logging,
       shortcut_strings_(
           heap->CanShortcutStringsDuringGC(GarbageCollector::SCAVENGER)) {
   DCHECK(!heap->incremental_marking()->IsMarking());
+}
+
+void Scavenger::RecordJSWeakRefIfNeeded(const Tagged<JSWeakRef> js_weak_ref,
+                                        WeakObjectAge age) {
+  DCHECK_EQ(
+      age == WeakObjectAge::kOld,
+      !HeapLayout::InYoungGeneration(js_weak_ref) ||
+          (HeapLayout::IsSelfForwarded(js_weak_ref) &&
+           MemoryChunkMetadata::FromHeapObject(heap_->isolate(), js_weak_ref)
+               ->will_be_promoted()));
+  Tagged<HeapObject> target =
+      Cast<HeapObject>(js_weak_ref->RawField(JSWeakRef::kTargetOffset).load());
+  DCHECK_NE(kNullAddress, target.ptr());
+  if (IsUnscavengedHeapObject(heap_, target)) {
+    // Not scavenged yet, add to worklist for processing after scavenging.
+    local_js_weak_refs_list_.Push(js_weak_ref);
+    return;
+  }
+  if (age == WeakObjectAge::kYoung) {
+    return;
+  }
+  if (V8_UNLIKELY(HeapLayout::InYoungGeneration(target))) {
+    // `js_weak_ref` is younger than its target, but in rare cases `weak_cell`
+    // could be promoted to old gen while the target remains in young gen. For
+    // such cases it is needed to update the old-to-new remembered set.
+    AddToOldToNewRememberedSet(
+        heap_, js_weak_ref,
+        js_weak_ref->RawField(JSWeakRef::kTargetOffset).address());
+  }
+}
+
+void Scavenger::RecordWeakCellIfNeeded(const Tagged<WeakCell> weak_cell,
+                                       WeakObjectAge age) {
+  DCHECK_EQ(
+      age == WeakObjectAge::kOld,
+      !HeapLayout::InYoungGeneration(weak_cell) ||
+          (HeapLayout::IsSelfForwarded(weak_cell) &&
+           MemoryChunkMetadata::FromHeapObject(heap_->isolate(), weak_cell)
+               ->will_be_promoted()));
+
+  bool should_record = false;
+
+  Tagged<HeapObject> target = weak_cell->target();
+  DCHECK_NE(kNullAddress, target.ptr());
+  if (IsUnscavengedHeapObject(heap_, target)) {
+    // Not scavenged yet, add to worklist for processing after scavenging.
+    should_record = true;
+  } else if ((age == Scavenger::WeakObjectAge::kOld) &&
+             V8_UNLIKELY(HeapLayout::InYoungGeneration(target))) {
+    // `weak_cell` is younger than its target, but in rare cases `weak_cell`
+    // could be promoted to old gen while the target remains in young gen. For
+    // such cases it is needed to update the old-to-new remembered set.
+    AddToOldToNewRememberedSet(heap_, weak_cell,
+                               ObjectSlot(&weak_cell->target_).address());
+  }
+
+  Tagged<HeapObject> unregister_token = weak_cell->unregister_token();
+  DCHECK_NE(kNullAddress, unregister_token.ptr());
+  if (IsUnscavengedHeapObject(heap_, unregister_token)) {
+    // Not scavenged yet, add to worklist for processing after scavenging.
+    should_record = true;
+  } else if ((age == Scavenger::WeakObjectAge::kOld) &&
+             V8_UNLIKELY(HeapLayout::InYoungGeneration(unregister_token))) {
+    // `weak_cell` is younger than its unregister token, but in rare cases
+    // `weak_cell` could be promoted to old gen while the token remains in young
+    // gen. For such cases it is needed to update the old-to-new remembered set.
+    AddToOldToNewRememberedSet(
+        heap_, weak_cell, ObjectSlot(&weak_cell->unregister_token_).address());
+  }
+
+  if (should_record) {
+    local_weak_cells_list_.Push(weak_cell);
+  }
 }
 
 void Scavenger::IterateAndScavengePromotedObject(
@@ -1366,6 +1480,166 @@ void ScavengerCollector::ClearOldEphemerons() {
   }
 }
 
+namespace {
+class ScavengerWeakObjectRetainer : public WeakObjectRetainer {
+ public:
+  ScavengerWeakObjectRetainer(Heap* heap) : heap_(heap) {}
+
+  Tagged<Object> RetainAs(Tagged<Object> object) override {
+    Tagged<HeapObject> heap_object = Cast<HeapObject>(object);
+    if (IsUnscavengedHeapObject(heap_, heap_object)) {
+      return Smi::zero();
+    }
+    DCHECK(!Heap::InToPage(heap_object));
+    if (!HeapLayout::InYoungGeneration(heap_object)) {
+      return object;
+    }
+    MapWord map_word = heap_object->map_word(kRelaxedLoad);
+    DCHECK(map_word.IsForwardingAddress());
+    return map_word.ToForwardingAddress(heap_object);
+  }
+
+ private:
+  Heap* const heap_;
+};
+}  // namespace
+
+void ScavengerCollector::ProcessWeakObjects(
+    Scavenger::JSWeakRefsList& js_weak_refs,
+    Scavenger::WeakCellsList& weak_cells) {
+  ScavengerWeakObjectRetainer weak_object_retainer(heap_);
+  heap_->ProcessDirtyJSFinalizationRegistries(&weak_object_retainer);
+  ClearJSWeakRefs(js_weak_refs);
+  ClearWeakCells(weak_cells);
+}
+
+void ScavengerCollector::ClearJSWeakRefs(
+    Scavenger::JSWeakRefsList& js_weak_refs) {
+  Scavenger::JSWeakRefsList::Local local_js_weak_refs(js_weak_refs);
+  Tagged<JSWeakRef> js_weak_ref;
+  Isolate* const isolate = heap_->isolate();
+  while (local_js_weak_refs.Pop(&js_weak_ref)) {
+    Tagged<HeapObject> target = Cast<HeapObject>(
+        js_weak_ref->RawField(JSWeakRef::kTargetOffset).load());
+    DCHECK(!Heap::InFromPage(js_weak_ref) ||
+           HeapLayout::IsSelfForwarded(js_weak_ref));
+    DCHECK(!IsUndefined(target));
+    DCHECK(Heap::InFromPage(target));
+    if (IsUnscavengedHeapObject(heap_, target)) {
+      js_weak_ref->set_target(ReadOnlyRoots(isolate).undefined_value(),
+                              SKIP_WRITE_BARRIER);
+    } else {
+      // The value of the JSWeakRef is alive.
+      MapWord map_word = target->map_word(kRelaxedLoad);
+      DCHECK(map_word.IsForwardingAddress());
+      Tagged<HeapObject> new_target = map_word.ToForwardingAddress(target);
+      DCHECK(!Heap::InFromPage(new_target) ||
+             HeapLayout::IsSelfForwarded(new_target));
+      js_weak_ref->RawField(JSWeakRef::kTargetOffset).store(new_target);
+      // `js_weal_ref` is younger than its target, but in rare cases `weak_cell`
+      // could be promoted to old gen while the target remains in young gen. For
+      // such cases a write barrier is needed to update the old-to-new
+      // remembered set.
+      if (V8_UNLIKELY(!HeapLayout::InYoungGeneration(js_weak_ref) &&
+                      HeapLayout::InYoungGeneration(new_target))) {
+        AddToOldToNewRememberedSet(
+            heap_, js_weak_ref,
+            js_weak_ref->RawField(JSWeakRef::kTargetOffset).address());
+      }
+    }
+  }
+}
+
+void ScavengerCollector::ClearWeakCells(Scavenger::WeakCellsList& weak_cells) {
+  Scavenger::WeakCellsList::Local local_weak_cells(weak_cells);
+  Tagged<WeakCell> weak_cell;
+  Isolate* const isolate = heap_->isolate();
+  while (local_weak_cells.Pop(&weak_cell)) {
+    auto gc_notify_updated_slot = [this](Tagged<HeapObject> object,
+                                         ObjectSlot slot,
+                                         Tagged<Object> target) {
+      DCHECK(!IsUnscavengedHeapObject(heap_, target));
+      DCHECK(!Cast<HeapObject>(target)
+                  ->map_word(kRelaxedLoad)
+                  .IsForwardingAddress());
+      USE(this);
+    };
+    DCHECK(!Heap::InFromPage(weak_cell) ||
+           HeapLayout::IsSelfForwarded(weak_cell));
+    Tagged<HeapObject> target = Cast<HeapObject>(weak_cell->target());
+    if (Heap::InFromPage(target)) {
+      DCHECK(!IsUndefined(target));
+      if (IsUnscavengedHeapObject(heap_, target)) {
+        DCHECK(Object::CanBeHeldWeakly(target));
+        // The value of the WeakCell is dead.
+        Tagged<JSFinalizationRegistry> finalization_registry =
+            GCSafeCast<JSFinalizationRegistry>(
+                weak_cell->finalization_registry(), heap_);
+        if (!finalization_registry->scheduled_for_cleanup()) {
+          heap_->EnqueueDirtyJSFinalizationRegistry(finalization_registry,
+                                                    gc_notify_updated_slot);
+        }
+        // We're modifying the pointers in WeakCell and JSFinalizationRegistry
+        // during GC; thus we need to record the slots it writes. The normal
+        // write barrier is not enough, since it's disabled before GC.
+        weak_cell->Nullify(isolate, gc_notify_updated_slot);
+        DCHECK(finalization_registry->NeedsCleanup());
+        DCHECK(finalization_registry->scheduled_for_cleanup());
+      } else {
+        // The value of the WeakCell is alive.
+        MapWord map_word = target->map_word(kRelaxedLoad);
+        DCHECK(map_word.IsForwardingAddress());
+        Tagged<HeapObject> new_target = map_word.ToForwardingAddress(target);
+        DCHECK(!Heap::InFromPage(new_target) ||
+               HeapLayout::IsSelfForwarded(new_target));
+        // `weak_cell` is younger than its target, but in rare cases `weak_cell`
+        // could be promoted to old gen while the target remains in young gen.
+        // For such cases a write barrier is needed to update the old-to-new
+        // remembered set.
+        weak_cell->set_target(
+            GCSafeCast<Union<JSReceiver, Symbol>>(new_target, heap_),
+            UPDATE_WRITE_BARRIER);
+      }
+    }
+
+    Tagged<HeapObject> unregister_token = weak_cell->unregister_token();
+    if (Heap::InFromPage(unregister_token)) {
+      DCHECK(!IsUndefined(unregister_token));
+      if (IsUnscavengedHeapObject(heap_, unregister_token)) {
+        DCHECK(Object::CanBeHeldWeakly(unregister_token));
+        // The unregister token is dead. Remove any corresponding entries in the
+        // key map. Multiple WeakCell with the same token will have all their
+        // unregister_token field set to undefined when processing the first
+        // WeakCell. Like above, we're modifying pointers during GC, so record
+        // the slots.
+        Tagged<JSFinalizationRegistry> finalization_registry =
+            GCSafeCast<JSFinalizationRegistry>(
+                weak_cell->finalization_registry(), heap_);
+        finalization_registry->RemoveUnregisterToken(
+            unregister_token, isolate,
+            JSFinalizationRegistry::kKeepMatchedCellsInRegistry,
+            gc_notify_updated_slot);
+      } else {
+        // The unregister_token is alive.
+        MapWord map_word = unregister_token->map_word(kRelaxedLoad);
+        DCHECK(map_word.IsForwardingAddress());
+        Tagged<HeapObject> new_unregister_token =
+            map_word.ToForwardingAddress(unregister_token);
+        DCHECK(!Heap::InFromPage(new_unregister_token) ||
+               HeapLayout::IsSelfForwarded(new_unregister_token));
+        // `weak_cell` is younger than its unregister token, but in rare cases
+        // `weak_cell` could be promoted to old gen while the token remains in
+        // young gen. For such cases a write barrier is needed to update the
+        // old-to-new remembered set.
+        weak_cell->set_unregister_token(
+            GCSafeCast<Union<JSReceiver, Symbol>>(new_unregister_token, heap_),
+            UPDATE_WRITE_BARRIER);
+      }
+    }
+  }
+  heap_->PostFinalizationRegistryCleanupTaskIfNeeded();
+}
+
 void Scavenger::Finalize() {
   heap()->pretenuring_handler()->MergeAllocationSitePretenuringFeedback(
       local_pretenuring_feedback_);
@@ -1391,6 +1665,8 @@ void Scavenger::Finalize() {
   allocator_.Finalize();
   local_empty_chunks_.Publish();
   local_ephemeron_table_list_.Publish();
+  local_js_weak_refs_list_.Publish();
+  local_weak_cells_list_.Publish();
 }
 
 void Scavenger::Publish() {
