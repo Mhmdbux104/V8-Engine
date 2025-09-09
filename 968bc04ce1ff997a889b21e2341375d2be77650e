@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b5c6b8c_715a1d4d",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 1823,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-09T14:30:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "278a635d_fb745c01",
+      "range": {
+        "startLine": 1821,
+        "startChar": 2,
+        "endLine": 1823,
+        "endChar": 32
+      },
+      "revId": "968bc04ce1ff997a889b21e2341375d2be77650e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7bb351c8_93957090",
@@ -54,6 +78,30 @@
       "writtenOn": "2025-09-09T08:26:03Z",
       "side": 1,
       "message": "It\u0027s slightly advantageous if that\u0027s a power of two because of the encoding. If the value is close to one anyway I would use that, so consider 4 here.\n\nI\u0027m not 100% sure but I think you could just use\n```\nDEFINE_MULTI_SWITCH_INTEGRAL(TruncateJSPrimitiveToUntaggedOp::UntaggedKind, 4);\n```\nhere. Did you try that?",
+      "range": {
+        "startLine": 5216,
+        "startChar": 28,
+        "endLine": 5216,
+        "endChar": 41
+      },
+      "revId": "968bc04ce1ff997a889b21e2341375d2be77650e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc7479c6_9ac3c6fe",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 5216,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-09T14:30:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7bb351c8_93957090",
       "range": {
         "startLine": 5216,
         "startChar": 28,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a753a24_63f19811",
+        "filename": "src/compiler/turboshaft/simplified-optimization-reducer.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-09T14:30:55Z",
+      "side": 1,
+      "message": "But we do have a notion of simplified operations, cf TURBOSHAFT_SIMPLIFIED_OPERATION_LIST...",
+      "parentUuid": "e9f819db_38c1787c",
+      "range": {
+        "startLine": 21,
+        "startChar": 6,
+        "endLine": 21,
+        "endChar": 35
+      },
+      "revId": "968bc04ce1ff997a889b21e2341375d2be77650e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "92c30f22_5cd32fd4",
@@ -100,6 +172,30 @@
       "writtenOn": "2025-09-09T08:26:03Z",
       "side": 1,
       "message": "Is this correct in the cases where the `input_interpretation` allows hole or undefined? I think this boils down to the question whether `NaN -\u003e Int32` produces the same value as `NaN -\u003e Undefined -\u003e Int32`, which might be the case, but can you please double check (maybe also try running with `v8_enable_experimental_undefined_double \u003d true`).",
+      "range": {
+        "startLine": 52,
+        "startChar": 23,
+        "endLine": 53,
+        "endChar": 56
+      },
+      "revId": "968bc04ce1ff997a889b21e2341375d2be77650e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d0e8eda_1de7a6d5",
+        "filename": "src/compiler/turboshaft/simplified-optimization-reducer.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-09T14:30:55Z",
+      "side": 1,
+      "message": "`REDUCE(TruncateJSPrimitiveToUntagged)` in `machine-lowering-reducer-inl.h` for `UntaggedKind::kInt32` inserts a `JSTruncateFloat64ToWord32(LoadField(AccessBuilder::ForHeapNumberOrOddballValue()))` for all HeapObject inputs, including undefined. The exception is the hole, which truncates to zero. However, the input can\u0027t be the hole here because convert-\u003ekind is HeapNumber/HeapNumberOrUndefined/Number.\n\nI\u0027ve checked locally with `v8_enable_experimental_undefined_double \u003d true` and all tests pass.",
+      "parentUuid": "92c30f22_5cd32fd4",
       "range": {
         "startLine": 52,
         "startChar": 23,
@@ -133,6 +229,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "abdbfe94_5e8681d6",
+        "filename": "src/compiler/turboshaft/simplified-optimization-reducer.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-09T14:30:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a3d2515_49d4926c",
+      "range": {
+        "startLine": 83,
+        "startChar": 3,
+        "endLine": 84,
+        "endChar": 72
+      },
+      "revId": "968bc04ce1ff997a889b21e2341375d2be77650e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b2079f35_a21fc69d",
@@ -146,6 +266,30 @@
       "writtenOn": "2025-09-09T08:26:03Z",
       "side": 1,
       "message": "I guess there is nothing here because the top switch is exhaustive, but maybe put an `UNREACHABLE` at the very end of the function.",
+      "range": {
+        "startLine": 161,
+        "startChar": 4,
+        "endLine": 161,
+        "endChar": 5
+      },
+      "revId": "968bc04ce1ff997a889b21e2341375d2be77650e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae0aa846_91dc7ab9",
+        "filename": "src/compiler/turboshaft/simplified-optimization-reducer.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-09T14:30:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b2079f35_a21fc69d",
       "range": {
         "startLine": 161,
         "startChar": 4,
@@ -179,6 +323,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3b9a0d1_c522d376",
+        "filename": "src/compiler/turboshaft/simplified-optimization-reducer.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-09T14:30:55Z",
+      "side": 1,
+      "message": "This is an integer multiplication, so we can\u0027t have -0 at the start.",
+      "parentUuid": "61fb96df_bb21847a",
+      "range": {
+        "startLine": 188,
+        "startChar": 8,
+        "endLine": 189,
+        "endChar": 22
+      },
+      "revId": "968bc04ce1ff997a889b21e2341375d2be77650e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e96f8bb7_d8072e0e",
@@ -192,6 +360,30 @@
       "writtenOn": "2025-09-09T08:26:03Z",
       "side": 1,
       "message": "nit: I think we have overloads for `OpIndex` so you don\u0027t need to explicitly `Get` before. So that should be\n```\n\u003d TryCast\u003cOpmask::kWordSignedAddDeoptOnOverflow\u003e(left))\n```\nwhich is a bit nicer. And if that doesn\u0027t exist, we should add it.",
+      "range": {
+        "startLine": 205,
+        "startChar": 14,
+        "endLine": 206,
+        "endChar": 79
+      },
+      "revId": "968bc04ce1ff997a889b21e2341375d2be77650e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9fb96d2a_1a016557",
+        "filename": "src/compiler/turboshaft/simplified-optimization-reducer.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-09T14:30:55Z",
+      "side": 1,
+      "message": "The matcher has a TryCast; I used that.",
+      "parentUuid": "e96f8bb7_d8072e0e",
       "range": {
         "startLine": 205,
         "startChar": 14,
@@ -225,6 +417,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad4a6611_75111bce",
+        "filename": "src/compiler/turboshaft/simplified-optimization-reducer.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-09T14:30:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d0ef9f16_63e6e616",
+      "range": {
+        "startLine": 223,
+        "startChar": 4,
+        "endLine": 224,
+        "endChar": 69
+      },
+      "revId": "968bc04ce1ff997a889b21e2341375d2be77650e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2f3d5fae_84696248",
@@ -238,6 +454,30 @@
       "writtenOn": "2025-09-09T08:26:03Z",
       "side": 1,
       "message": "nit: Can you please put parenthesis around that.",
+      "range": {
+        "startLine": 233,
+        "startChar": 15,
+        "endLine": 234,
+        "endChar": 75
+      },
+      "revId": "968bc04ce1ff997a889b21e2341375d2be77650e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19ae10ac_e925fc54",
+        "filename": "src/compiler/turboshaft/simplified-optimization-reducer.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-09T14:30:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2f3d5fae_84696248",
       "range": {
         "startLine": 233,
         "startChar": 15,
