@@ -142,6 +142,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9d169293_c1021380",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 12253,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-09-09T12:47:44Z",
+      "side": 1,
+      "message": "I am allergic to booleans controlling control flow. I am happy to diverge if the code is more readable. Up to you, that\u0027s why I said it was a suggestion.",
+      "parentUuid": "ba270ed5_111b15bc",
+      "range": {
+        "startLine": 12251,
+        "startChar": 0,
+        "endLine": 12253,
+        "endChar": 66
+      },
+      "revId": "2b84ea6e560e24158f6cd91f5c7e55dde64e561e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4c1c18f0_5d0b5566",
         "filename": "src/maglev/maglev-graph-builder.cc",
         "patchSetId": 5
@@ -194,6 +218,30 @@
       "side": 1,
       "message": "In TF this controls whether we use the generic PACKED_ELEMENTS type or not (and in the latter case, potentially insert deopting checks).",
       "parentUuid": "a16541e4_d1b3293d",
+      "range": {
+        "startLine": 12259,
+        "startChar": 7,
+        "endLine": 12259,
+        "endChar": 57
+      },
+      "revId": "2b84ea6e560e24158f6cd91f5c7e55dde64e561e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c31d721_27c26ce1",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 12259,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-09-09T12:47:44Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "970cbdaa_d0cfc186",
       "range": {
         "startLine": 12259,
         "startChar": 7,
