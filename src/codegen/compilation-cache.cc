@@ -122,8 +122,8 @@ void CompilationCacheEvalOrScript::Clear() {
 }
 
 void CompilationCacheRegExp::Clear() {
-  MemsetPointer(reinterpret_cast<Address*>(tables_),
-                ReadOnlyRoots(isolate()).undefined_value().ptr(), kGenerations);
+  Memset(reinterpret_cast<Address*>(tables_),
+         ReadOnlyRoots(isolate()).undefined_value().ptr(), kGenerations);
 }
 
 void CompilationCacheEvalOrScript::Remove(
