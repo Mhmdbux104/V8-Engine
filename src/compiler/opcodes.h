@@ -172,6 +172,7 @@
   V(JSCreateKeyValueArray)       \
   V(JSCreateLiteralArray)        \
   V(JSCreateLiteralObject)       \
+  V(JSSetPrototypeProperties)    \
   V(JSCreateLiteralRegExp)       \
   V(JSCreateObject)              \
   V(JSCreateStringWrapper)       \
@@ -1475,6 +1476,7 @@ class V8_EXPORT_PRIVATE IrOpcode {
       case kJSCreateEmptyLiteralArray:
       case kJSCreateLiteralArray:
       case kJSCreateLiteralObject:
+      case kJSSetPrototypeProperties:
       case kJSCreateLiteralRegExp:
       case kJSDefineKeyedOwnProperty:
       case kJSForInNext:

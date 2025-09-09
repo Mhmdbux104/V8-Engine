@@ -7415,7 +7415,18 @@ ReduceResult MaglevGraphBuilder::VisitSetNamedProperty() {
 
 ReduceResult MaglevGraphBuilder::VisitSetPrototypeProperties() {
   // VisitSetPrototypeProperties <name_index>
-  UNREACHABLE();
+  // Generic fallback.
+
+  ValueNode* acc = GetAccumulator();
+  ValueNode* index =
+      GetConstant(GetRefOperand<ObjectBoilerplateDescription>(0));
+
+  // SetAccumulator(
+  BuildCallRuntime(Runtime::kSetPrototypeProperties,
+                   {GetTaggedValue(acc), index})
+      .value();
+
+  return ReduceResult::Done();
 }
 
 ReduceResult MaglevGraphBuilder::VisitDefineNamedOwnProperty() {
