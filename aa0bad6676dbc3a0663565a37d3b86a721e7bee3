@@ -16,6 +16,46 @@
       "message": "PTAL!",
       "revId": "aa0bad6676dbc3a0663565a37d3b86a721e7bee3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c6dbfb0_670cffbf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-09T12:44:46Z",
+      "side": 1,
+      "message": "LGTM % comment",
+      "revId": "aa0bad6676dbc3a0663565a37d3b86a721e7bee3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70cc0187_85c5bca6",
+        "filename": "src/maglev/maglev-inlining.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-09T12:44:46Z",
+      "side": 1,
+      "message": "You also need to check total_inlined_bytecode_size_small vs max_inlined_bytecode_size_small_total.",
+      "range": {
+        "startLine": 71,
+        "startChar": 10,
+        "endLine": 72,
+        "endChar": 48
+      },
+      "revId": "aa0bad6676dbc3a0663565a37d3b86a721e7bee3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
