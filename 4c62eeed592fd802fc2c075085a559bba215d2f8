@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01cdf746_477b2c53",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-09-09T18:43:10Z",
+      "side": 1,
+      "message": "PTAL.\n\nAFAICT this is the only instruction that needs special-casing.",
+      "revId": "4c62eeed592fd802fc2c075085a559bba215d2f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
