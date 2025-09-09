@@ -147,9 +147,9 @@ size_t MemoryController<Trait>::BoundAllocationLimit(
     size_t max_size, size_t new_space_capacity,
     Heap::HeapGrowingMode growing_mode) {
   CHECK_LT(0, current_size);
-  limit = std::max(limit, static_cast<uint64_t>(current_size) +
-                              MinimumAllocationLimitGrowingStep(growing_mode)) +
-          new_space_capacity;
+  min_size = std::max(
+      min_size, current_size + MinimumAllocationLimitGrowingStep(growing_mode));
+  limit = limit + new_space_capacity;
   const uint64_t halfway_to_the_max =
       (static_cast<uint64_t>(current_size) + max_size) / 2;
   const uint64_t limit_or_halfway =
