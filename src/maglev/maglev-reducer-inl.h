@@ -672,7 +672,25 @@ ValueNode* MaglevReducer<BaseT>::GetTruncatedInt32ForToNumber(
 
   ValueRepresentation representation =
       value->properties().value_representation();
-  if (representation == ValueRepresentation::kInt32) return value;
+  if (representation == ValueRepresentation::kInt32) {
+    // Replace nodes with overflow checks with nodes without overflow checks.
+    switch (value->opcode()) {
+#define CASE(old_op, new_op)                 \
+  case Opcode::k##old_op:                    \
+    value->OverwriteWith(Opcode::k##new_op); \
+    break;
+
+      CASE(Int32AddWithOverflow, Int32Add)
+      CASE(Int32SubtractWithOverflow, Int32Subtract)
+      CASE(Int32MultiplyWithOverflow, Int32Multiply)
+      CASE(Int32DivideWithOverflow, Int32Divide)
+
+#undef CASE
+      default:
+        break;
+    }
+    return value;
+  }
   if (representation == ValueRepresentation::kUint32) {
     // This node is cheap (no code gen, just a bitcast), so don't cache it.
     return AddNewNodeNoInputConversion<TruncateUint32ToInt32>({value});
