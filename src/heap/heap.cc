@@ -2530,16 +2530,19 @@ Heap::LimitsComputationResult Heap::ComputeNewAllocationLimits(Heap* heap) {
   DCHECK_GT(external_growing_factor, 0);
   size_t new_global_allocation_limit =
       MemoryController<GlobalMemoryTrait>::BoundAllocationLimit(
-          heap, heap->GlobalConsumedBytesAtLastGC(),
+          heap,
+          (heap->OldGenerationConsumedBytesAtLastGC() +
+           heap->embedder_size_at_last_gc_),
           (heap->OldGenerationConsumedBytesAtLastGC() +
            heap->embedder_size_at_last_gc_) *
-                  global_growing_factor +
-              (v8_flags.external_memory_accounted_in_global_limit
-                   ? heap->external_memory_.low_since_mark_compact() *
-                         external_growing_factor
-                   : 0),
+              global_growing_factor,
           heap->min_global_memory_size_, heap->max_global_memory_size_,
           new_space_capacity, mode);
+  if (v8_flags.external_memory_accounted_in_global_limit) {
+    new_global_allocation_limit +=
+        heap->external_memory_.low_since_mark_compact() *
+        external_growing_factor;
+  }
 
   return {new_old_generation_allocation_limit, new_global_allocation_limit};
 }
