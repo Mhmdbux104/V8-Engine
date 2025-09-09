@@ -50,6 +50,24 @@
       "message": "```suggestion\n  // Scalar version.\n```",
       "revId": "8f36630ed535e04061340382706507773c8eeb39",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3037746_20f933cd",
+        "filename": "src/regexp/riscv/regexp-macro-assembler-riscv.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 520,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-09-09T08:31:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da39f2d0_17e5ce21",
+      "revId": "8f36630ed535e04061340382706507773c8eeb39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
