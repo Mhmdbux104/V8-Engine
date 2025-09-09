@@ -20,6 +20,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a204ef3d_85fa382f",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3791,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-09-09T20:00:01Z",
+      "side": 1,
+      "message": "This could be subject to a re-evaluation.",
+      "range": {
+        "startLine": 3791,
+        "startChar": 45,
+        "endLine": 3791,
+        "endChar": 48
+      },
+      "revId": "03f90b9ce9ce67dce37ed8ad9b0a95d81f6f9458",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "be8ee181_0885c582",
         "filename": "src/heap/heap.cc",
         "patchSetId": 4
