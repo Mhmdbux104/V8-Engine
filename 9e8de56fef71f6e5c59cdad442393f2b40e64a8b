@@ -37,6 +37,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "215ea8b9_8ac95d50",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-09-09T12:47:38Z",
+      "side": 1,
+      "message": "LGTM with tiny optional nit.",
+      "revId": "9e8de56fef71f6e5c59cdad442393f2b40e64a8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "614758fe_b1000ad5",
         "filename": "src/wasm/canonical-types.cc",
         "patchSetId": 1
@@ -54,6 +71,23 @@
         "endLine": 40,
         "endChar": 22
       },
+      "revId": "9e8de56fef71f6e5c59cdad442393f2b40e64a8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d61679a5_a55acc66",
+        "filename": "test/mjsunit/wasm/custom-descriptors-proxies.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-09-09T12:47:38Z",
+      "side": 1,
+      "message": "optional nit: inline `prototype`.",
       "revId": "9e8de56fef71f6e5c59cdad442393f2b40e64a8b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
