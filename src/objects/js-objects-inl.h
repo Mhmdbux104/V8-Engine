@@ -592,34 +592,25 @@ void JSObject::InitializeBody(Tagged<Map> map, int start_offset,
   uint32_t current_offset = start_offset;
 
 #if V8_STATIC_ROOTS_BOOL
-  using FillerType = Tagged_t;
   constexpr Tagged_t undefined_filler = StaticReadOnlyRoot::kUndefinedValue;
   constexpr Tagged_t filler_map = StaticReadOnlyRoot::kOnePointerFillerMap;
 #else   // !STATIC_ROOTS_BOOL
-  using FillerType = Tagged<HeapObject>;
-  Tagged<Undefined> undefined_filler = GetReadOnlyRoots().undefined_value();
-  Tagged<Map> filler_map = GetReadOnlyRoots().one_pointer_filler_map();
+  Tagged_t undefined_filler = GetReadOnlyRoots().undefined_value().ptr();
+  Tagged_t filler_map = GetReadOnlyRoots().one_pointer_filler_map().ptr();
 #endif  // !STATIC_ROOTS_BOOL
 
   // Fills memory at current offset and moves forward the offset.
-  const auto FillMemoryTaggedUntil =
-      [this, &current_offset, size](uint32_t end_offset, FillerType filler) {
-        DCHECK_LE(kHeaderSize, current_offset);
-        DCHECK_LE(current_offset, end_offset);
-        DCHECK_LE(end_offset, size);
-        USE(size);
-        // TODO(442989225): This loop should ideally be just a MemsetTagged().
-        // Unfortunately, this currently results in performance regressions.
-        while (current_offset < end_offset) {
-#if V8_STATIC_ROOTS_BOOL
-          RELAXED_WRITE_UINT32_FIELD(*this, current_offset, filler);
-#else   // !STATIC_ROOTS_BOOL
-          WRITE_FIELD(*this, current_offset, filler);
-#endif  // !STATIC_ROOTS_BOOL
-          current_offset += kTaggedSize;
-        }
-        DCHECK_LE(current_offset, size);
-      };
+  const auto FillMemoryTaggedUntil = [this, &current_offset, size](
+                                         uint32_t end_offset, Tagged_t filler) {
+    DCHECK_LE(kHeaderSize, current_offset);
+    DCHECK_LE(current_offset, end_offset);
+    DCHECK_LE(end_offset, size);
+    USE(size);
+    const uint32_t delta_bytes = end_offset - current_offset;
+    MemsetTagged(RawField(current_offset), filler, delta_bytes / kTaggedSize);
+    current_offset += delta_bytes;
+    DCHECK_LE(current_offset, size);
+  };
 
   DCHECK_IMPLIES(
       new_js_object_type == NewJSObjectType::kNoEmbedderFieldsAndNoApiWrapper,
