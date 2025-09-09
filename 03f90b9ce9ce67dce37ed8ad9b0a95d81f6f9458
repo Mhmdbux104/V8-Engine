@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "18ecc171_6c8191b3",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3791,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2025-09-09T20:14:47Z",
+      "side": 1,
+      "message": "Are you saying I could make them both 95% here? Or try a different value as a follow up?",
+      "parentUuid": "a204ef3d_85fa382f",
+      "range": {
+        "startLine": 3791,
+        "startChar": 45,
+        "endLine": 3791,
+        "endChar": 48
+      },
+      "revId": "03f90b9ce9ce67dce37ed8ad9b0a95d81f6f9458",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "be8ee181_0885c582",
         "filename": "src/heap/heap.cc",
         "patchSetId": 4
@@ -54,6 +78,30 @@
       "writtenOn": "2025-09-09T19:59:29Z",
       "side": 1,
       "message": "Please use the same constant. There\u0027s no reason one heap is considered leaking at 80% and the other one at 95%.",
+      "range": {
+        "startLine": 3796,
+        "startChar": 40,
+        "endLine": 3796,
+        "endChar": 44
+      },
+      "revId": "03f90b9ce9ce67dce37ed8ad9b0a95d81f6f9458",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d550f11_8129ec0b",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3796,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2025-09-09T20:14:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be8ee181_0885c582",
       "range": {
         "startLine": 3796,
         "startChar": 40,
