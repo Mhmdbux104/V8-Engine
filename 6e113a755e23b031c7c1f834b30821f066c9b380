@@ -39,6 +39,30 @@
       },
       "revId": "6e113a755e23b031c7c1f834b30821f066c9b380",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5d37ea0_ac3503ab",
+        "filename": "src/codegen/compilation-cache.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-09-09T14:19:58Z",
+      "side": 1,
+      "message": "Yes, we can remove it and use `FullObjectSlot`. That requires going through `MemsetPointer` in `slots.h` though which I did now.",
+      "parentUuid": "7d30b046_63141fee",
+      "range": {
+        "startLine": 125,
+        "startChar": 9,
+        "endLine": 125,
+        "endChar": 25
+      },
+      "revId": "6e113a755e23b031c7c1f834b30821f066c9b380",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
