@@ -2,7 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-// Flags: --js-staging
+// Flags: --js-staging --for-of-optimization
 
 Debug = debug.Debug;
 
