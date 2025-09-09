@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5583ae8f_4b5095a4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-09-09T12:06:28Z",
+      "side": 1,
+      "message": "Ptal, just a simple first part. Opinions welcome on whether we want speculation on elements kind too, or if the addtl deopts could potentially hurt more than help.",
+      "revId": "2b84ea6e560e24158f6cd91f5c7e55dde64e561e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d87eb70_fe8c81ea",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 12264,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-09-09T12:06:28Z",
+      "side": 1,
+      "message": "Note this differs from TF.",
+      "revId": "2b84ea6e560e24158f6cd91f5c7e55dde64e561e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
