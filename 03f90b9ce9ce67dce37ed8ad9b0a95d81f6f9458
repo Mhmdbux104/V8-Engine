@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "03f90b9ce9ce67dce37ed8ad9b0a95d81f6f9458",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be8ee181_0885c582",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3796,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-09-09T19:59:29Z",
+      "side": 1,
+      "message": "Please use the same constant. There\u0027s no reason one heap is considered leaking at 80% and the other one at 95%.",
+      "range": {
+        "startLine": 3796,
+        "startChar": 40,
+        "endLine": 3796,
+        "endChar": 44
+      },
+      "revId": "03f90b9ce9ce67dce37ed8ad9b0a95d81f6f9458",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
