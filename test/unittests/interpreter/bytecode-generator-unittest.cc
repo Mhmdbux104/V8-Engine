@@ -4,6 +4,7 @@
 
 #include "src/interpreter/bytecode-generator.h"
 
+#include <filesystem>
 #include <fstream>
 #include <string>
 
@@ -21,8 +22,9 @@ namespace v8 {
 namespace internal {
 namespace interpreter {
 
-class BytecodeGeneratorTest : public TestWithContext,
-                              public testing::WithParamInterface<std::string> {
+class BytecodeGeneratorTest
+    : public TestWithContext,
+      public testing::WithParamInterface<std::filesystem::path> {
  public:
   BytecodeGeneratorTest() : printer_(isolate()) {}
   static void SetUpTestSuite() {
@@ -52,9 +54,9 @@ struct GoldenFile {
   std::vector<GoldenCase> cases;
 };
 
-GoldenFile LoadGoldenFile(const std::string& golden_filename) {
+GoldenFile LoadGoldenFile(const std::filesystem::path& golden_path) {
   GoldenFile ret;
-  std::ifstream file((kGoldenFileDirectory + golden_filename).c_str());
+  std::ifstream file(golden_path);
   CHECK(file.is_open());
 
   BytecodeExpectationsParser parser(&file);
@@ -132,8 +134,7 @@ void CompareTexts(const std::string& generated, const std::string& expected,
     trim(&generated_line);
     trim(&expected_line);
     EXPECT_EQ(expected_line, generated_line)
-        << "Inputs differ at " << kGoldenFileDirectory << golden_file << ":"
-        << line_number << "\n";
+        << "Inputs differ at " << golden_file << ":" << line_number << "\n";
 
     line_number++;
   } while (true);
@@ -165,10 +166,10 @@ INSTANTIATE_TEST_SUITE_P(
     testing::ValuesIn(CollectGoldenFiles(kGoldenFileDirectory)),
     // Print the golden file's filename, without the
     // extension, as the test value.
-    [](const testing::TestParamInfo<std::string>& info) {
-      std::string file = info.param;
-      CHECK(file.ends_with(".golden"));
-      return file.substr(0, file.length() - strlen(".golden"));
+    [](const testing::TestParamInfo<std::filesystem::path>& info) {
+      std::filesystem::path file = info.param;
+      CHECK_EQ(file.extension(), ".golden");
+      return file.stem().string();
     });
 
 }  // namespace interpreter
