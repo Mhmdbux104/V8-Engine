@@ -16,6 +16,23 @@
       "message": "I\u0027ve updated the CL, PTALA",
       "revId": "ba45728d28ef53199b54b11cac4c534903d8cbb7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8646da02_59abab18",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 21
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-09-09T19:07:40Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "ba45728d28ef53199b54b11cac4c534903d8cbb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
