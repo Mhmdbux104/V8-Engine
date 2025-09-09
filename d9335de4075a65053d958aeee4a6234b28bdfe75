@@ -56,6 +56,30 @@
       },
       "revId": "d9335de4075a65053d958aeee4a6234b28bdfe75",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf644a65_76d88d94",
+        "filename": "test/debugger/debug/side-effect/debug-evaluate-no-side-effect-runtime-check.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-09-09T17:29:10Z",
+      "side": 1,
+      "message": "That is a great question Simone. arrayIterator will be closed after the forof loop. The optimization changes how we get the next value of the arrayIterator but it does not change other parts of the code. So calling `arrayIterator.next()` after the loop returns `undefined`. Thanks for pointing this out!\nI added the bytecode to the list of bytecodes that require runtime check and revert the change on the test case. PTAL again.",
+      "parentUuid": "ddca177e_ea635df4",
+      "range": {
+        "startLine": 138,
+        "startChar": 0,
+        "endLine": 138,
+        "endChar": 7
+      },
+      "revId": "d9335de4075a65053d958aeee4a6234b28bdfe75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
