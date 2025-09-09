@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a873698_4ad00a05",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-09-09T08:01:06Z",
+      "side": 1,
+      "message": "Thanks! IMO This is still not super obvious. We should probably do another refactoring/renaming pass over CheckPosition/LoadCharacter.\n\nBut this CL LGTM",
+      "revId": "5b5f432878155647b939bdeda658e51be89eea39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
