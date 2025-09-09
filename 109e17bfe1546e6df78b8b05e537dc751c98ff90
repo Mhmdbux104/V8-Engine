@@ -104,6 +104,30 @@
       },
       "revId": "109e17bfe1546e6df78b8b05e537dc751c98ff90",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c46b5802_fb130749",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 7576,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-09-09T13:03:21Z",
+      "side": 1,
+      "message": "Ack, done, and rewrote to `--deopt-every-n-times` (with dashes) to make it more look like an argument.",
+      "parentUuid": "99ff987d_a04df92c",
+      "range": {
+        "startLine": 7576,
+        "startChar": 24,
+        "endLine": 7576,
+        "endChar": 25
+      },
+      "revId": "109e17bfe1546e6df78b8b05e537dc751c98ff90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
