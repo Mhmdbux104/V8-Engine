@@ -33,6 +33,29 @@
       "message": "stamp",
       "revId": "9e8de56fef71f6e5c59cdad442393f2b40e64a8b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "614758fe_b1000ad5",
+        "filename": "src/wasm/canonical-types.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-09-09T12:23:56Z",
+      "side": 1,
+      "message": "Drive-by cleanup. This change doesn\u0027t do anything for now, but makes the code slightly more robust: now it doesn\u0027t rely on the fact that the decoder would reject `size \u003e kMaxCanonicalTypes`, instead it relies on the existing list not having grown bigger than allowed.",
+      "range": {
+        "startLine": 40,
+        "startChar": 18,
+        "endLine": 40,
+        "endChar": 22
+      },
+      "revId": "9e8de56fef71f6e5c59cdad442393f2b40e64a8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
