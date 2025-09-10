@@ -282,15 +282,6 @@ class CallArguments {
     return args_[i];
   }
 
-  void set_arg(size_t i, ValueNode* node) {
-    if (receiver_mode_ != ConvertReceiverMode::kNullOrUndefined) {
-      i++;
-    }
-    DCHECK_LT(i, args_.size());
-    DCHECK(!node->properties().is_conversion());
-    args_[i] = node;
-  }
-
   Mode mode() const { return mode_; }
 
   ConvertReceiverMode receiver_mode() const { return receiver_mode_; }
@@ -374,8 +365,7 @@ class V8_NODISCARD MaglevGraphBuilder::SaveCallSpeculationScope {
       return SpeculationMode::kDisallowSpeculation;
     compiler::ProcessedFeedback const& processed_feedback =
         broker->GetFeedbackForCall(feedback_source);
-    if (processed_feedback.IsInsufficient())
-      return SpeculationMode::kDisallowSpeculation;
+    CHECK(!processed_feedback.IsInsufficient());
     return processed_feedback.AsCall().speculation_mode();
   }
 };
@@ -1943,7 +1933,7 @@ using GenericNodeForOperation =
 // Bitwise operations reinterprets the numeric input as Int32 bits for a
 // bitwise operation, which means we want to do slightly different conversions.
 template <Operation kOperation>
-constexpr bool BinaryOperationIsBitwiseInt32() {
+consteval bool BinaryOperationIsBitwiseInt32() {
   switch (kOperation) {
     case Operation::kBitwiseNot:
     case Operation::kBitwiseAnd:
