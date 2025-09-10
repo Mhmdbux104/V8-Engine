@@ -50,6 +50,57 @@
       "message": "Redirecting to Manos since Daniel is out today. PTAL.",
       "revId": "4c62eeed592fd802fc2c075085a559bba215d2f8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c2bf990_75d146fe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-09-10T13:50:15Z",
+      "side": 1,
+      "message": "LGTM (sorry for the slow response, had some reading to do on exact types etc.)",
+      "revId": "4c62eeed592fd802fc2c075085a559bba215d2f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5307009_b704d1a2",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 6012,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-09-10T13:50:15Z",
+      "side": 1,
+      "message": "optional nit: add link like `// See example at https://github.com/WebAssembly/custom-descriptors/issues/48` here, since that\u0027s a tiny bit easier to find than going via blame, finding this CL, and following the link in the commit message.",
+      "revId": "4c62eeed592fd802fc2c075085a559bba215d2f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0fdde0e4_f27b252a",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 6019,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-09-10T13:50:15Z",
+      "side": 1,
+      "message": "Can we strengthen / simplify this further, namely that we can only have indexed input heap types here, if not `none` and `bottom`? I.e., `DCHECK(ref.type.has_index())`?",
+      "revId": "4c62eeed592fd802fc2c075085a559bba215d2f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
