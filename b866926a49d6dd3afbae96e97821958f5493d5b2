@@ -88,6 +88,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8abe40a7_24b019a6",
+        "filename": "src/regexp/arm64/regexp-macro-assembler-arm64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 863,
+      "author": {
+        "id": 1447139
+      },
+      "writtenOn": "2025-09-10T16:38:09Z",
+      "side": 1,
+      "message": "Thinking a bit more about this, you might be able to combine this `ORR` instruction with the subsequent `XTN` into a `UZP1`.",
+      "revId": "b866926a49d6dd3afbae96e97821958f5493d5b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "83502f78_3d9df61c",
         "filename": "src/regexp/arm64/regexp-macro-assembler-arm64.cc",
         "patchSetId": 4
