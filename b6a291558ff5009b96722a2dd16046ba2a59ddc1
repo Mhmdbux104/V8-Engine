@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "d84a0659_55a43144",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-09-10T12:34:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb545f80_291549d5",
+      "range": {
+        "startLine": 7,
+        "startChar": 11,
+        "endLine": 7,
+        "endChar": 24
+      },
+      "revId": "b6a291558ff5009b96722a2dd16046ba2a59ddc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "49b70dc1_708576f4",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 6
@@ -81,6 +105,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0e1dcf0_63265cae",
+        "filename": "src/maglev/maglev-kna-processor.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-09-10T12:34:44Z",
+      "side": 1,
+      "message": "Eliminated the tracing altogether. Not really that useful.",
+      "parentUuid": "bc8f2836_40b61889",
+      "range": {
+        "startLine": 18,
+        "startChar": 19,
+        "endLine": 18,
+        "endChar": 56
+      },
+      "revId": "b6a291558ff5009b96722a2dd16046ba2a59ddc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "24f209b2_5a945e11",
@@ -98,6 +146,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ca200b8_e71c449d",
+        "filename": "src/maglev/maglev-kna-processor.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-09-10T12:34:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "24f209b2_5a945e11",
+      "revId": "b6a291558ff5009b96722a2dd16046ba2a59ddc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8a5459c9_878a0976",
@@ -111,6 +177,30 @@
       "writtenOn": "2025-09-10T09:14:07Z",
       "side": 1,
       "message": "Why do you need to do this? Is this just to avoid mistakenly reusing them? Because I think that with `fallthrough_ \u003d false`, we should reload known_node_aspects when processing the next block anyways.",
+      "range": {
+        "startLine": 94,
+        "startChar": 4,
+        "endLine": 94,
+        "endChar": 34
+      },
+      "revId": "b6a291558ff5009b96722a2dd16046ba2a59ddc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0e97bbc_a1dc6ea7",
+        "filename": "src/maglev/maglev-kna-processor.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-09-10T12:34:44Z",
+      "side": 1,
+      "message": "Yes, for debugging. I want to crash if we forget to reset the KNA. I used #ifdef guards.",
+      "parentUuid": "8a5459c9_878a0976",
       "range": {
         "startLine": 94,
         "startChar": 4,
@@ -144,6 +234,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1435f462_5ab375c2",
+        "filename": "src/maglev/maglev-kna-processor.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-09-10T12:34:44Z",
+      "side": 1,
+      "message": "Same answer.",
+      "parentUuid": "f2510b48_3b1a49a9",
+      "range": {
+        "startLine": 117,
+        "startChar": 4,
+        "endLine": 117,
+        "endChar": 34
+      },
+      "revId": "b6a291558ff5009b96722a2dd16046ba2a59ddc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1b55abed_d00973f5",
@@ -157,6 +271,30 @@
       "writtenOn": "2025-09-10T09:14:07Z",
       "side": 1,
       "message": "Shouldn\u0027t this do a Merge of some kind?",
+      "range": {
+        "startLine": 144,
+        "startChar": 3,
+        "endLine": 144,
+        "endChar": 76
+      },
+      "revId": "b6a291558ff5009b96722a2dd16046ba2a59ddc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae6166d7_e05a57cb",
+        "filename": "src/maglev/maglev-kna-processor.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-09-10T12:34:44Z",
+      "side": 1,
+      "message": "We do! I made a mistake here! Thanks! I re-did the class, I think it is nicer now.",
+      "parentUuid": "1b55abed_d00973f5",
       "range": {
         "startLine": 144,
         "startChar": 3,
