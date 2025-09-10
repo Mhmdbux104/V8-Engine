@@ -16,6 +16,46 @@
       "message": "PTAL, Jakob for src/execution, Clemens for the rest.",
       "revId": "6952b799acc942ecb0dace2b61ebe8d0d474057c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92c0859e_d817043a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-09-10T09:21:50Z",
+      "side": 1,
+      "message": "`src/execution/` LGTM with a nit.",
+      "revId": "6952b799acc942ecb0dace2b61ebe8d0d474057c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "580fd9fa_1afc694f",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 6681,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-09-10T09:21:50Z",
+      "side": 1,
+      "message": "`DirectHandle\u003cWasmSuspenderObject\u003e`, please.",
+      "range": {
+        "startLine": 6681,
+        "startChar": 4,
+        "endLine": 6681,
+        "endChar": 8
+      },
+      "revId": "6952b799acc942ecb0dace2b61ebe8d0d474057c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
