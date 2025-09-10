@@ -52,6 +52,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "23530556_4b4de549",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 23
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-09-10T18:29:12Z",
+      "side": 1,
+      "message": "lgtm, thanks",
+      "revId": "4fa3b812213d1103144cf6bd18a20e5b544f31c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1c6aed00_f297a88c",
@@ -65,6 +82,24 @@
       "writtenOn": "2025-09-10T15:17:53Z",
       "side": 1,
       "message": "We could make the write barrier use OLD_TO_NEW instead of OLD_TO_NEW_BACKGROUND if you prefer. We would need to e.g. split RecordYoungSlot::kYes into kYesForBarrier and kYesForConcurrentMarking.",
+      "revId": "4fa3b812213d1103144cf6bd18a20e5b544f31c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78f39209_59e43379",
+        "filename": "src/heap/mark-compact-inl.h",
+        "patchSetId": 23
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-09-10T18:29:12Z",
+      "side": 1,
+      "message": "Let\u0027s leave it like that for simplicity.",
+      "parentUuid": "1c6aed00_f297a88c",
       "revId": "4fa3b812213d1103144cf6bd18a20e5b544f31c6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
