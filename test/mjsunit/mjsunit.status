@@ -2694,7 +2694,6 @@
   'compiler/number-modulus': [FAIL],
   'compiler/number-toboolean': [FAIL],
   'compiler/number-comparison-truncations': [FAIL],
-  'regress/regress-2132': [FAIL],
   'compiler/regress-1199345': [FAIL],
   'wasm/bigint-opt': [FAIL],
   # Maglev doesn't inline the call being tested here.

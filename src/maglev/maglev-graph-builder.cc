@@ -1956,11 +1956,14 @@ ReduceResult MaglevGraphBuilder::BuildInt32BinaryOperationNode() {
   static_assert(!BinaryOperationIsBitwiseInt32<kOperation>());
   ValueNode* left = LoadRegister(0);
   ValueNode* right = GetAccumulator();
+  printf("BuildInt32BinaryOperationNode\n");
   PROCESS_AND_RETURN_IF_DONE(
       reducer_.TryFoldInt32BinaryOperation<kOperation>(left, right),
       SetAccumulator);
   using OpNodeT = Int32NodeFor<kOperation>;
+  printf("adding the new node\n");
   SetAccumulator(AddNewNode<OpNodeT>({left, right}));
+  printf("adding the new node done\n");
   return ReduceResult::Done();
 }
 
@@ -2010,13 +2013,16 @@ template <Operation kOperation>
 ReduceResult
 MaglevGraphBuilder::BuildTruncatingInt32BinarySmiOperationNodeForToNumber(
     NodeType allowed_input_type) {
+  printf("BuildTruncatingInt32BinarySmiOperationNodeForToNumber\n");
   static_assert(BinaryOperationIsBitwiseInt32<kOperation>());
   ValueNode* left = GetTruncatedInt32ForToNumber(
       current_interpreter_frame_.accumulator(), allowed_input_type);
   int32_t constant = iterator_.GetImmediateOperand(0);
+  printf("Trying to fold\n");
   PROCESS_AND_RETURN_IF_DONE(
       reducer_.TryFoldInt32BinaryOperation<kOperation>(left, constant),
       SetAccumulator);
+  printf("folding failed\n");
   ValueNode* right = GetInt32Constant(constant);
   SetAccumulator(AddNewNode<Int32NodeFor<kOperation>>({left, right}));
   return ReduceResult::Done();
@@ -2439,6 +2445,9 @@ ReduceResult MaglevGraphBuilder::BuildStringConcat(ValueNode* left,
 
 template <Operation kOperation>
 ReduceResult MaglevGraphBuilder::VisitBinaryOperation() {
+  printf("VisitBinaryOperation\n");
+  if (kOperation == Operation::kAdd) {printf("add\n");}
+  if (kOperation == Operation::kSubtract) {printf("subtract\n");}
   FeedbackNexus nexus = FeedbackNexusForOperand(1);
   BinaryOperationHint feedback_hint = nexus.GetBinaryOperationFeedback();
   switch (feedback_hint) {
@@ -2453,6 +2462,7 @@ ReduceResult MaglevGraphBuilder::VisitBinaryOperation() {
       NodeType allowed_input_type =
           BinopHintToNodeTypeAndConversionType(feedback_hint);
       if constexpr (BinaryOperationIsBitwiseInt32<kOperation>()) {
+        printf("is bitwise int32 and feedback is number etc\n");
         return BuildTruncatingInt32BinaryOperationNodeForToNumber<kOperation>(
             allowed_input_type);
       } else if (feedback_hint == BinaryOperationHint::kSignedSmall) {
@@ -2460,6 +2470,7 @@ ReduceResult MaglevGraphBuilder::VisitBinaryOperation() {
           // Exponentiate never updates the feedback to be a Smi.
           UNREACHABLE();
         } else {
+          printf("is int32 binary operation and feedback smi\n");
           return BuildInt32BinaryOperationNode<kOperation>();
         }
       } else {
@@ -2513,7 +2524,9 @@ ReduceResult MaglevGraphBuilder::VisitBinaryOperation() {
 
 template <Operation kOperation>
 ReduceResult MaglevGraphBuilder::VisitBinarySmiOperation() {
+  printf("VisitBinarySmiOperation\n");
   FeedbackNexus nexus = FeedbackNexusForOperand(1);
+
   BinaryOperationHint feedback_hint = nexus.GetBinaryOperationFeedback();
   switch (feedback_hint) {
     case BinaryOperationHint::kNone:
@@ -2527,6 +2540,7 @@ ReduceResult MaglevGraphBuilder::VisitBinarySmiOperation() {
       NodeType allowed_input_type =
           BinopHintToNodeTypeAndConversionType(feedback_hint);
       if constexpr (BinaryOperationIsBitwiseInt32<kOperation>()) {
+        printf("is bitwise int32\n");
         return BuildTruncatingInt32BinarySmiOperationNodeForToNumber<
             kOperation>(allowed_input_type);
       } else if (feedback_hint == BinaryOperationHint::kSignedSmall) {
@@ -5627,6 +5641,7 @@ MaybeReduceResult MaglevGraphBuilder::TryBuildNamedAccess(
 }
 
 ReduceResult MaglevGraphBuilder::GetInt32ElementIndex(ValueNode* object) {
+  printf("GetElementIndex maybe recording hint\n");
   object->MaybeRecordUseReprHint(UseRepresentation::kInt32);
 
   switch (object->properties().value_representation()) {
