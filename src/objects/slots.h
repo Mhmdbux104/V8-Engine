@@ -593,6 +593,9 @@ inline void MemsetTagged(Tagged_t* start, Tagged<MaybeObject> value,
 template <typename T>
 inline void MemsetTagged(SlotBase<T, Tagged_t> start, Tagged<MaybeObject> value,
                          size_t count);
+template <typename T>
+V8_INLINE void MemsetTagged(SlotBase<T, Tagged_t> start, Tagged_t raw_value,
+                            size_t count);
 
 // Fills `start` with `count` `value`s using relaxed atomic stores.
 inline void Relaxed_MemsetTagged(Tagged_t* start, Tagged<MaybeObject> value,

@@ -331,7 +331,7 @@ void CopyChars(DstType* dst, const SrcType* src, size_t count) {
 
 // Fills `destination` with `count` `value`s.
 template <typename T, typename U>
-constexpr void Memset(T* destination, U value, size_t count)
+V8_INLINE constexpr void Memset(T* destination, U value, size_t count)
   requires std::is_trivially_assignable_v<T&, U>
 {
   for (size_t i = 0; i < count; i++) {
@@ -341,7 +341,7 @@ constexpr void Memset(T* destination, U value, size_t count)
 
 // Fills `destination` with `count` `value`s.
 template <typename T>
-inline void Relaxed_Memset(T* destination, T value, size_t count)
+V8_INLINE void Relaxed_Memset(T* destination, T value, size_t count)
   requires std::is_integral_v<T>
 {
   for (size_t i = 0; i < count; i++) {
