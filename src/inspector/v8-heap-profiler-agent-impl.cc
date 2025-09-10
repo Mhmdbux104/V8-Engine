@@ -571,9 +571,11 @@ Response V8HeapProfilerAgentImpl::startSampling(
     flags |= v8::HeapProfiler::kSamplingIncludeObjectsCollectedByMinorGC;
   }
   m_state->setInteger(HeapProfilerAgentState::samplingHeapProfilerFlags, flags);
-  profiler->StartSamplingHeapProfiler(
-      static_cast<uint64_t>(samplingIntervalValue), 128,
-      static_cast<v8::HeapProfiler::SamplingFlags>(flags));
+  if (!profiler->StartSamplingHeapProfiler(
+          static_cast<uint64_t>(samplingIntervalValue), 128,
+          static_cast<v8::HeapProfiler::SamplingFlags>(flags))) {
+    return Response::ServerError("The heap profiler has been started");
+  }
   return Response::Success();
 }
 
