@@ -86,6 +86,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f979048_5e7210f1",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 6012,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-09-10T16:41:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f5307009_b704d1a2",
+      "revId": "4c62eeed592fd802fc2c075085a559bba215d2f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0fdde0e4_f27b252a",
@@ -99,6 +117,24 @@
       "writtenOn": "2025-09-10T13:50:15Z",
       "side": 1,
       "message": "Can we strengthen / simplify this further, namely that we can only have indexed input heap types here, if not `none` and `bottom`? I.e., `DCHECK(ref.type.has_index())`?",
+      "revId": "4c62eeed592fd802fc2c075085a559bba215d2f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4f61050_85840385",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 6019,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-09-10T16:41:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0fdde0e4_f27b252a",
       "revId": "4c62eeed592fd802fc2c075085a559bba215d2f8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
