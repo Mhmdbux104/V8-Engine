@@ -33,6 +33,23 @@
       "message": "I can\u0027t vote, but LGTM!",
       "revId": "4c62eeed592fd802fc2c075085a559bba215d2f8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f83a86c7_9438a973",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-09-10T08:41:09Z",
+      "side": 1,
+      "message": "Redirecting to Manos since Daniel is out today. PTAL.",
+      "revId": "4c62eeed592fd802fc2c075085a559bba215d2f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
