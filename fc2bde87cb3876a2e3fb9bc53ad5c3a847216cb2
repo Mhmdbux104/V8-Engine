@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c34d5881_bf1f7225",
+        "filename": "src/builtins/weak-ref.tq",
+        "patchSetId": 10
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-09-10T18:39:38Z",
+      "side": 1,
+      "message": "... as that method can trigger GC and is otherwise not observable from JS.\n\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/src/heap/heap.cc;l\u003d7180;drc\u003d48d6f7175422b2c969c14258f9f8d5b196c28d18;bpv\u003d1;bpt\u003d1\n\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/src/heap/heap.cc;l\u003d7186;drc\u003d48d6f7175422b2c969c14258f9f8d5b196c28d18;bpv\u003d1;bpt\u003d1",
+      "range": {
+        "startLine": 40,
+        "startChar": 72,
+        "endLine": 41,
+        "endChar": 40
+      },
+      "revId": "fc2bde87cb3876a2e3fb9bc53ad5c3a847216cb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
