@@ -74,6 +74,30 @@
       },
       "revId": "5c3e109eec1554d3da5995f6aa9238d0928b8e8a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6058169e_64651ee0",
+        "filename": "src/inspector/v8-heap-profiler-agent-impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 4144632
+      },
+      "writtenOn": "2025-09-10T12:25:23Z",
+      "side": 1,
+      "message": "I used the implementation of the samplingInterval option as a reference. It’s probably using double because the value comes from JS. The conversion to int happens later. If we change it to int here, then the refactoring should also affect samplingInterval.",
+      "parentUuid": "b2ccc7db_2fc44dee",
+      "range": {
+        "startLine": 288,
+        "startChar": 0,
+        "endLine": 288,
+        "endChar": 48
+      },
+      "revId": "5c3e109eec1554d3da5995f6aa9238d0928b8e8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
