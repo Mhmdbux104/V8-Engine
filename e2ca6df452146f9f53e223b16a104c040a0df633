@@ -16,6 +16,23 @@
       "message": "The bug was approved for M138. PTAL.",
       "revId": "e2ca6df452146f9f53e223b16a104c040a0df633",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89cd42ec_b1925481",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559997
+      },
+      "writtenOn": "2025-09-10T06:50:49Z",
+      "side": 1,
+      "message": "LTS Sheriff LGTM",
+      "revId": "e2ca6df452146f9f53e223b16a104c040a0df633",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
