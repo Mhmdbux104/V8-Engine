@@ -16,6 +16,40 @@
       "message": "PTAL.",
       "revId": "9a1467590331647f0473e7a914e675112757b2bd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9ae94ad_89fccec4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-09-10T09:56:06Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "9a1467590331647f0473e7a914e675112757b2bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7cf2d912_1b22c378",
+        "filename": "test/fuzzer/wasm/fuzzer-common.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-09-10T09:56:06Z",
+      "side": 1,
+      "message": "This should be enough?\n```suggestion\n            if (IsWasmNull(lhs_ref)) break;\n```",
+      "revId": "9a1467590331647f0473e7a914e675112757b2bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
