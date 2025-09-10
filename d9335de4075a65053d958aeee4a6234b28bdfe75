@@ -80,6 +80,30 @@
       },
       "revId": "d9335de4075a65053d958aeee4a6234b28bdfe75",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b77ead95_5ba10b6a",
+        "filename": "test/debugger/debug/side-effect/debug-evaluate-no-side-effect-runtime-check.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2025-09-10T04:41:34Z",
+      "side": 1,
+      "message": "lgtm, thanks!",
+      "parentUuid": "bf644a65_76d88d94",
+      "range": {
+        "startLine": 138,
+        "startChar": 0,
+        "endLine": 138,
+        "endChar": 7
+      },
+      "revId": "d9335de4075a65053d958aeee4a6234b28bdfe75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
