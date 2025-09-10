@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "424ea6ff_b82718dc",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3791,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-09-10T10:28:11Z",
+      "side": 1,
+      "message": "I think they should both have 0.8 here and we can Finch various values separately.",
+      "parentUuid": "18ecc171_6c8191b3",
+      "range": {
+        "startLine": 3791,
+        "startChar": 45,
+        "endLine": 3791,
+        "endChar": 48
+      },
+      "revId": "03f90b9ce9ce67dce37ed8ad9b0a95d81f6f9458",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "be8ee181_0885c582",
