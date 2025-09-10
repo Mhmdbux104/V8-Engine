@@ -22,6 +22,30 @@
       },
       "revId": "0a7e2e593eac612f022a516acc961d9e33c0c28c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5df5c143_e82d2cbc",
+        "filename": "test/fuzzer/wasm/fuzzer-common.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-09-10T10:38:46Z",
+      "side": 1,
+      "message": "But we\u0027ll need the `WasmNull` check for most of the cases above and the `Null` check for `kExtern`?",
+      "parentUuid": "2e077b78_4903d39f",
+      "range": {
+        "startLine": 213,
+        "startChar": 31,
+        "endLine": 213,
+        "endChar": 54
+      },
+      "revId": "0a7e2e593eac612f022a516acc961d9e33c0c28c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
