@@ -38,6 +38,7 @@ bool OperatorProperties::NeedsExactContext(const Operator* op) {
     case IrOpcode::kJSCreateLiteralArray:
     case IrOpcode::kJSCreateEmptyLiteralArray:
     case IrOpcode::kJSCreateLiteralObject:
+    case IrOpcode::kJSSetPrototypeProperties:
     case IrOpcode::kJSCreateEmptyLiteralObject:
     case IrOpcode::kJSCreateArrayFromIterable:
     case IrOpcode::kJSCreateLiteralRegExp:
@@ -143,6 +144,8 @@ bool OperatorProperties::NeedsExactContext(const Operator* op) {
 // static
 bool OperatorProperties::HasFrameStateInput(const Operator* op) {
   switch (op->opcode()) {
+    case IrOpcode::kJSSetPrototypeProperties:
+      return true;
     case IrOpcode::kCheckpoint:
     case IrOpcode::kFrameState:
       return true;
