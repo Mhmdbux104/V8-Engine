@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa60c332_de145c77",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 23
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-09-10T15:17:53Z",
+      "side": 1,
+      "message": "I\u0027ve switched inserting into OLD_TO_NEW_BACKGROUND",
+      "revId": "4fa3b812213d1103144cf6bd18a20e5b544f31c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86d7875c_52da7a62",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 23
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-09-10T15:17:53Z",
+      "side": 1,
+      "message": "I\u0027ve switched to OLD_TO_NEW_BACKGROUND now. PTALA",
+      "revId": "4fa3b812213d1103144cf6bd18a20e5b544f31c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0adcb6dc_76c80218",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 23
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-09-10T15:17:53Z",
+      "side": 1,
+      "message": "I\u0027ve switched inserting into OLD_TO_NEW_BACKGROUND",
+      "revId": "4fa3b812213d1103144cf6bd18a20e5b544f31c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c6aed00_f297a88c",
+        "filename": "src/heap/mark-compact-inl.h",
+        "patchSetId": 23
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-09-10T15:17:53Z",
+      "side": 1,
+      "message": "We could make the write barrier use OLD_TO_NEW instead of OLD_TO_NEW_BACKGROUND if you prefer. We would need to e.g. split RecordYoungSlot::kYes into kYesForBarrier and kYesForConcurrentMarking.",
+      "revId": "4fa3b812213d1103144cf6bd18a20e5b544f31c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
