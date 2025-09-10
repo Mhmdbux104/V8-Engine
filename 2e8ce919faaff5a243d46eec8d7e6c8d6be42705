@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55a55f7b_4fba504c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-09-10T07:58:44Z",
+      "side": 1,
+      "message": "LGTM!",
+      "revId": "2e8ce919faaff5a243d46eec8d7e6c8d6be42705",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "240b4bbb_00b6564d",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 15162,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-09-10T07:58:44Z",
+      "side": 1,
+      "message": "Nit: ::Function:: is not really needed.\n`Throw::kThrowSuperAlreadyCalledError` would be more readable.",
+      "range": {
+        "startLine": 15162,
+        "startChar": 31,
+        "endLine": 15162,
+        "endChar": 39
+      },
+      "revId": "2e8ce919faaff5a243d46eec8d7e6c8d6be42705",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0f6855e_11606a29",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4601,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-09-10T07:58:44Z",
+      "side": 1,
+      "message": "Maybe the best fix for this (in a follow up) is to actually support constant nodes in IsRootConstant. It should be pretty straighforwward.",
+      "range": {
+        "startLine": 4598,
+        "startChar": 0,
+        "endLine": 4601,
+        "endChar": 52
+      },
+      "revId": "2e8ce919faaff5a243d46eec8d7e6c8d6be42705",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b290b39_b32d8191",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 6967,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-09-10T07:58:44Z",
+      "side": 1,
+      "message": "Why not `if (has_input()) { UseAny(value_input(); }` ?",
+      "range": {
+        "startLine": 6967,
+        "startChar": 0,
+        "endLine": 6967,
+        "endChar": 19
+      },
+      "revId": "2e8ce919faaff5a243d46eec8d7e6c8d6be42705",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
