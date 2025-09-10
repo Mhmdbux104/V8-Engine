@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14ee9ad0_740f919b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2025-09-10T09:01:42Z",
+      "side": 1,
+      "message": "PTAL szuend@chromium.org for js_protocol.pdl (We don\u0027t do a minor version bump for added options / fields?)",
+      "revId": "5c3e109eec1554d3da5995f6aa9238d0928b8e8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2ccc7db_2fc44dee",
+        "filename": "src/inspector/v8-heap-profiler-agent-impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2025-09-10T09:01:42Z",
+      "side": 1,
+      "message": "nit: can this be an integerProperty instead?",
+      "range": {
+        "startLine": 288,
+        "startChar": 0,
+        "endLine": 288,
+        "endChar": 48
+      },
+      "revId": "5c3e109eec1554d3da5995f6aa9238d0928b8e8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
