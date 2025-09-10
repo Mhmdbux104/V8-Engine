@@ -2200,7 +2200,22 @@ void BytecodeGraphBuilder::BuildNamedStore(NamedStoreMode store_mode) {
   environment()->RecordAfterState(node, Environment::kAttachFrameState);
 }
 
-void BytecodeGraphBuilder::VisitSetPrototypeProperties() { UNREACHABLE(); }
+void BytecodeGraphBuilder::VisitSetPrototypeProperties() {
+  // VisitSetPrototypeProperties <name_index>
+  // Generic fallback.
+
+  Node* acc = environment()->LookupAccumulator();
+  ObjectBoilerplateDescriptionRef constant_properties =
+      MakeRefForConstantForIndexOperand<ObjectBoilerplateDescription>(0);
+  const Operator* op =
+      javascript()->SetPrototypeProperties(constant_properties);
+  // Node* literal =
+  // NewNode(op, feedback_vector_node());
+  Node* node = NewNode(op, acc);
+  // MakeNode(op, 1, static_cast<Node**>(nullptr), false);
+  //  environment()->BindAccumulator(literal);
+  environment()->RecordAfterState(node, Environment::kAttachFrameState);
+}
 
 void BytecodeGraphBuilder::VisitSetNamedProperty() {
   BuildNamedStore(NamedStoreMode::kSet);
