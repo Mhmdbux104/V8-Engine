@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3d67e51_921d6584",
+        "filename": "src/builtins/arm/builtins-arm.cc",
+        "patchSetId": 49
+      },
+      "lineNbr": 2072,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2025-09-10T12:49:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8b764ef8_9b1dc894",
+      "range": {
+        "startLine": 2072,
+        "startChar": 21,
+        "endLine": 2072,
+        "endChar": 23
+      },
+      "revId": "0e27ea1d15ca6ac16afee49d6a80e6cd86f6d773",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b6d31967_a85caff0",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-09-09T15:16:41Z",
       "side": 1,
       "message": "check for aliasing against argc and target",
+      "range": {
+        "startLine": 2086,
+        "startChar": 21,
+        "endLine": 2086,
+        "endChar": 23
+      },
+      "revId": "0e27ea1d15ca6ac16afee49d6a80e6cd86f6d773",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40a8f0fa_50255783",
+        "filename": "src/builtins/arm/builtins-arm.cc",
+        "patchSetId": 49
+      },
+      "lineNbr": 2086,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2025-09-10T12:49:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b6d31967_a85caff0",
       "range": {
         "startLine": 2086,
         "startChar": 21,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffc84a5c_71b919b9",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 49
+      },
+      "lineNbr": 2388,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2025-09-10T12:49:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "53100dda_d4c802af",
+      "range": {
+        "startLine": 2388,
+        "startChar": 21,
+        "endLine": 2388,
+        "endChar": 23
+      },
+      "revId": "0e27ea1d15ca6ac16afee49d6a80e6cd86f6d773",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f7a9b77a_c5d22467",
@@ -83,6 +155,30 @@
       "writtenOn": "2025-09-09T15:16:41Z",
       "side": 1,
       "message": "not needed? you should prefer `src/heap/factory-inl.h`",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 30
+      },
+      "revId": "0e27ea1d15ca6ac16afee49d6a80e6cd86f6d773",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75d43ec8_217eeb30",
+        "filename": "src/builtins/builtins-call-gen.cc",
+        "patchSetId": 49
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2025-09-10T12:49:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f7a9b77a_c5d22467",
       "range": {
         "startLine": 15,
         "startChar": 0,
