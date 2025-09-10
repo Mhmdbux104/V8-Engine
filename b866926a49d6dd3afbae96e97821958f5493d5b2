@@ -16,6 +16,108 @@
       "message": "PTAL",
       "revId": "b866926a49d6dd3afbae96e97821958f5493d5b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89fe5d32_501b32e5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1447139
+      },
+      "writtenOn": "2025-09-10T16:16:28Z",
+      "side": 1,
+      "message": "Hello, I have also done some SIMD optimizations on AArch64 in V8, so I hope that you wouldn\u0027t mind several suggestions.",
+      "revId": "b866926a49d6dd3afbae96e97821958f5493d5b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c18cddde_3dfb282d",
+        "filename": "src/regexp/arm64/regexp-macro-assembler-arm64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 791,
+      "author": {
+        "id": 1447139
+      },
+      "writtenOn": "2025-09-10T16:16:28Z",
+      "side": 1,
+      "message": "There is already a constant `kQRegSize` defined in `src/codegen/arm64/constants-arm64.h`.",
+      "revId": "b866926a49d6dd3afbae96e97821958f5493d5b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2420e88_7a9b7823",
+        "filename": "src/regexp/arm64/regexp-macro-assembler-arm64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 830,
+      "author": {
+        "id": 1447139
+      },
+      "writtenOn": "2025-09-10T16:16:28Z",
+      "side": 1,
+      "message": "Have you considered using an unscaled load of a Q register, i.e. `LDUR`, which would avoid the additions?",
+      "revId": "b866926a49d6dd3afbae96e97821958f5493d5b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "085a6582_26f27f9d",
+        "filename": "src/regexp/arm64/regexp-macro-assembler-arm64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 862,
+      "author": {
+        "id": 1447139
+      },
+      "writtenOn": "2025-09-10T16:16:28Z",
+      "side": 1,
+      "message": "This instruction could be an operation that executes in parallel with the previous one, i.e.:\n\n    __ Orr(tmp_vec3.V16B(), tmp_vec3.V16B(), tmp_vec4.V16B());",
+      "revId": "b866926a49d6dd3afbae96e97821958f5493d5b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83502f78_3d9df61c",
+        "filename": "src/regexp/arm64/regexp-macro-assembler-arm64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 870,
+      "author": {
+        "id": 1447139
+      },
+      "writtenOn": "2025-09-10T16:16:28Z",
+      "side": 1,
+      "message": "FYI a slightly shorter version is:\n\n    __ Fmov(result, combined_result.D());",
+      "revId": "b866926a49d6dd3afbae96e97821958f5493d5b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c81adb4_ea8b7b61",
+        "filename": "src/regexp/arm64/regexp-macro-assembler-arm64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 902,
+      "author": {
+        "id": 1447139
+      },
+      "writtenOn": "2025-09-10T16:16:28Z",
+      "side": 1,
+      "message": "Given that scalar operations are much cheaper than vector ones and that we deal with at most 16 characters here, do we really need the fast initial check? You could also keep both `AND` instructions together.",
+      "revId": "b866926a49d6dd3afbae96e97821958f5493d5b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
