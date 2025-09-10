@@ -105,6 +105,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a2c19216_db276915",
+        "filename": "src/regexp/arm64/regexp-macro-assembler-arm64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 863,
+      "author": {
+        "id": 1447139
+      },
+      "writtenOn": "2025-09-10T17:03:50Z",
+      "side": 1,
+      "message": "Sorry, that wouldn\u0027t quite work. I think that it should be possible to use the two register table variant of the `TBL` instruction, given that you need at most the lowest 8 bits (or any other in fact) from each 32-bit element.",
+      "parentUuid": "8abe40a7_24b019a6",
+      "revId": "b866926a49d6dd3afbae96e97821958f5493d5b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "83502f78_3d9df61c",
         "filename": "src/regexp/arm64/regexp-macro-assembler-arm64.cc",
         "patchSetId": 4
