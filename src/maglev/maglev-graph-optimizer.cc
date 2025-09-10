@@ -41,16 +41,17 @@ constexpr ValueRepresentation ValueRepresentationFromUse(
 MaglevGraphOptimizer::MaglevGraphOptimizer(Graph* graph)
     : reducer_(this, graph), empty_known_node_aspects_(graph->zone()) {}
 
-BlockProcessResult MaglevGraphOptimizer::PreProcessBasicBlock(
+BlockPreProcessResult MaglevGraphOptimizer::PreProcessBasicBlock(
     BasicBlock* block) {
   reducer_.set_current_block(block);
-  return BlockProcessResult::kContinue;
+  return BlockPreProcessResult::kContinue;
 }
 
-void MaglevGraphOptimizer::PostProcessBasicBlock(BasicBlock* block) {
+BlockPostProcessResult MaglevGraphOptimizer::PostProcessBasicBlock(BasicBlock* block) {
   reducer_.FlushNodesToBlock();
   // TODO(victorgomes): Support merging KNAs.
   empty_known_node_aspects_.ClearAll();
+  return BlockPostProcessResult::kContinue;
 }
 
 void MaglevGraphOptimizer::PreProcessNode(Node*, const ProcessingState& state) {
@@ -899,6 +900,11 @@ ProcessResult MaglevGraphOptimizer::VisitDefineKeyedOwnGeneric() {
 }
 
 ProcessResult MaglevGraphOptimizer::VisitPhi() {
+  // TODO(b/424157317): Optimize.
+  return ProcessResult::kContinue;
+}
+
+ProcessResult MaglevGraphOptimizer::VisitEscapeAnalysisPhi() {
   // TODO(b/424157317): Optimize.
   return ProcessResult::kContinue;
 }

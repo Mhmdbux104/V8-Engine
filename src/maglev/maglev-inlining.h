@@ -11,6 +11,7 @@
 #include "src/maglev/maglev-compilation-info.h"
 #include "src/maglev/maglev-compilation-unit.h"
 #include "src/maglev/maglev-graph-builder.h"
+#include "src/maglev/maglev-graph-processor.h"
 #include "src/maglev/maglev-ir.h"
 
 namespace v8::internal::maglev {
@@ -22,9 +23,11 @@ class ReturnedValueRepresentationSelector {
  public:
   void PreProcessGraph(Graph* graph) {}
   void PostProcessGraph(Graph* graph) {}
-  void PostProcessBasicBlock(BasicBlock* block) {}
-  BlockProcessResult PreProcessBasicBlock(BasicBlock* block) {
-    return BlockProcessResult::kContinue;
+  BlockPostProcessResult PostProcessBasicBlock(BasicBlock* block) {
+    return BlockPostProcessResult::kContinue;
+  }
+  BlockPreProcessResult PreProcessBasicBlock(BasicBlock* block) {
+    return BlockPreProcessResult::kContinue;
   }
   void PostPhiProcessing() {}
   ProcessResult Process(NodeBase* node, const ProcessingState& state) {

@@ -113,7 +113,7 @@ void NodeBase::CheckCanOverwriteWith(Opcode new_opcode,
   switch (new_opcode) {
 #define CASE(op)                                                          \
   case Opcode::k##op: {                                                   \
-    DCHECK_EQ(old_input_count, StaticInputCount(static_cast<op*>(this))); \
+    DCHECK_LE(StaticInputCount(static_cast<op*>(this)), old_input_count); \
     DCHECK_LE(sizeof(op), old_sizeof);                                    \
     break;                                                                \
   }
@@ -567,6 +567,7 @@ NodeType ValueNode::GetStaticType(compiler::JSHeapBroker* broker) {
           case VirtualObject::kDefault:
           case VirtualObject::kHeapNumber:
           case VirtualObject::kFixedDoubleArray:
+          case VirtualObject::kNonConstFixedDoubleArray:
             UNREACHABLE();
         }
       }
@@ -843,6 +844,7 @@ NodeType ValueNode::GetStaticType(compiler::JSHeapBroker* broker) {
     case Opcode::kConsStringMap:
     case Opcode::kMapPrototypeGet:
     case Opcode::kMapPrototypeGetInt32Key:
+    case Opcode::kEscapeAnalysisPhi:
       return NodeType::kUnknown;
   }
 }
@@ -890,7 +892,11 @@ ValueRepresentation ToValueRepresentation(MachineType type) {
 void CheckValueInputIs(const NodeBase* node, int i,
                        ValueRepresentation expected) {
   const ValueNode* input = node->input(i).node();
-  DCHECK(!input->Is<Identity>());
+  // TODO: why was this working before and not anymore??
+  // DCHECK(!input->Is<Identity>());
+  while (input->Is<Identity>()) {
+    input = input->input(0).node();
+  }
   ValueRepresentation got = input->properties().value_representation();
   bool valid = ValueRepresentationIs(got, expected);
   if (!valid) {

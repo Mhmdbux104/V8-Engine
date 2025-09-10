@@ -38,8 +38,10 @@ class MaglevPrintingVisitor {
 
   void PreProcessGraph(Graph* graph);
   void PostProcessGraph(Graph* graph) {}
-  void PostProcessBasicBlock(BasicBlock* block) {}
-  BlockProcessResult PreProcessBasicBlock(BasicBlock* block);
+  BlockPostProcessResult PostProcessBasicBlock(BasicBlock* block) {
+    return BlockPostProcessResult::kContinue;
+  }
+  BlockPreProcessResult PreProcessBasicBlock(BasicBlock* block);
   void PostPhiProcessing() {}
   ProcessResult Process(Phi* phi, const ProcessingState& state);
   ProcessResult Process(Node* node, const ProcessingState& state);
@@ -70,8 +72,11 @@ class MaglevPrintingVisitor {
 
   void PreProcessGraph(Graph* graph) {}
   void PostProcessGraph(Graph* graph) {}
-  BlockProcessResult PreProcessBasicBlock(BasicBlock* block) {
-    return BlockProcessResult::kContinue;
+  BlockPreProcessResult PreProcessBasicBlock(BasicBlock* block) {
+    return BlockPreProcessResult::kContinue;
+  }
+  BlockPostProcessResult PostProcessBasicBlock(BasicBlock* block) {
+    return BlockPostProcessResult::kContinue;
   }
   void PostPhiProcessing() {}
   ProcessResult Process(Phi* phi, const ProcessingState& state) {

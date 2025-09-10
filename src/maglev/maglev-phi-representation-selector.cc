@@ -37,7 +37,7 @@ MaglevPhiRepresentationSelector::MaglevPhiRepresentationSelector(Graph* graph)
       phi_taggings_(zone()),
       predecessors_(zone()) {}
 
-BlockProcessResult MaglevPhiRepresentationSelector::PreProcessBasicBlock(
+BlockPreProcessResult MaglevPhiRepresentationSelector::PreProcessBasicBlock(
     BasicBlock* block) {
   BasicBlock* old_block = reducer_.current_block();
   reducer_.set_current_block(block);
@@ -77,7 +77,7 @@ BlockProcessResult MaglevPhiRepresentationSelector::PreProcessBasicBlock(
 
   // This forces the newly added nodes to be revisited.
   reducer_.FlushNodesToBlock();
-  return BlockProcessResult::kContinue;
+  return BlockPreProcessResult::kContinue;
 }
 
 bool MaglevPhiRepresentationSelector::CanHoistUntaggingTo(BasicBlock* block) {
@@ -870,9 +870,10 @@ ProcessResult MaglevPhiRepresentationSelector::UpdateNodePhiInput(
   }
 }
 
-void MaglevPhiRepresentationSelector::PostProcessBasicBlock(BasicBlock* block) {
+BlockPostProcessResult MaglevPhiRepresentationSelector::PostProcessBasicBlock(BasicBlock* block) {
   DCHECK_EQ(block, reducer_.current_block());
   reducer_.FlushNodesToBlock();
+  return BlockPostProcessResult::kContinue;
 }
 
 // If the input of a StoreTaggedFieldNoWriteBarrier was a Phi that got

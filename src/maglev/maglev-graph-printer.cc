@@ -315,7 +315,7 @@ void MaglevPrintingVisitor::PreProcessGraph(Graph* graph) {
                      [](BasicBlock* block) { return block == nullptr; }));
 }
 
-BlockProcessResult MaglevPrintingVisitor::PreProcessBasicBlock(
+BlockPreProcessResult MaglevPrintingVisitor::PreProcessBasicBlock(
     BasicBlock* block) {
   size_t loop_position = static_cast<size_t>(-1);
   if (loop_headers_.erase(block) > 0) {
@@ -398,7 +398,7 @@ BlockProcessResult MaglevPrintingVisitor::PreProcessBasicBlock(
   os_ << "\n";
 
   MaglevPrintingVisitorOstream::cast(os_for_additional_info_)->set_padding(1);
-  return BlockProcessResult::kContinue;
+  return BlockPreProcessResult::kContinue;
 }
 
 namespace {
@@ -703,74 +703,74 @@ void MaybePrintLazyDeoptOrExceptionHandler(std::ostream& os,
   }
 }
 
-void MaybePrintProvenance(std::ostream& os, std::vector<BasicBlock*> targets,
-                          MaglevGraphLabeller::Provenance provenance,
-                          MaglevGraphLabeller::Provenance existing_provenance) {
-  DisallowGarbageCollection no_gc;
+// void MaybePrintProvenance(std::ostream& os, std::vector<BasicBlock*> targets,
+//                           MaglevGraphLabeller::Provenance provenance,
+//                           MaglevGraphLabeller::Provenance
+//                           existing_provenance) {
+//   DisallowGarbageCollection no_gc;
 
-  // Print function every time the compilation unit changes.
-  bool needs_function_print = provenance.unit != existing_provenance.unit;
-  Tagged<Script> script;
-  Script::PositionInfo position_info;
-  bool has_position_info = false;
+//   // Print function every time the compilation unit changes.
+//   bool needs_function_print = provenance.unit != existing_provenance.unit;
+//   Tagged<Script> script;
+//   Script::PositionInfo position_info;
+//   bool has_position_info = false;
 
-  // Print position inside function every time either the position or the
-  // compilation unit changes.
-  if (provenance.position.IsKnown() &&
-      (provenance.position != existing_provenance.position ||
-       provenance.unit != existing_provenance.unit)) {
-    script = Cast<Script>(
-        provenance.unit->shared_function_info().object()->script());
-    has_position_info = script->GetPositionInfo(
-        provenance.position.ScriptOffset(), &position_info,
-        Script::OffsetFlag::kWithOffset);
-    needs_function_print = true;
-  }
+//   // Print position inside function every time either the position or the
+//   // compilation unit changes.
+//   if (provenance.position.IsKnown() &&
+//       (provenance.position != existing_provenance.position ||
+//        provenance.unit != existing_provenance.unit)) {
+//     script = Cast<Script>(
+//         provenance.unit->shared_function_info().object()->script());
+//     has_position_info = script->GetPositionInfo(
+//         provenance.position.ScriptOffset(), &position_info,
+//         Script::OffsetFlag::kWithOffset);
+//     needs_function_print = true;
+//   }
 
-  // Do the actual function + position print.
-  if (needs_function_print) {
-    if (script.is_null()) {
-      script = Cast<Script>(
-          provenance.unit->shared_function_info().object()->script());
-    }
-    PrintVerticalArrows(os, targets);
-    if (v8_flags.log_colour) {
-      os << "\033[1;34m";
-    }
-    os << *provenance.unit->shared_function_info().object() << " ("
-       << script->GetNameOrSourceURL();
-    if (has_position_info) {
-      os << ":" << position_info.line << ":" << position_info.column;
-    } else if (provenance.position.IsKnown()) {
-      os << "@" << provenance.position.ScriptOffset();
-    }
-    os << ")\n";
-    if (v8_flags.log_colour) {
-      os << "\033[m";
-    }
-  }
+//   // Do the actual function + position print.
+//   if (needs_function_print) {
+//     if (script.is_null()) {
+//       script = Cast<Script>(
+//           provenance.unit->shared_function_info().object()->script());
+//     }
+//     PrintVerticalArrows(os, targets);
+//     if (v8_flags.log_colour) {
+//       os << "\033[1;34m";
+//     }
+//     os << *provenance.unit->shared_function_info().object() << " ("
+//        << script->GetNameOrSourceURL();
+//     if (has_position_info) {
+//       os << ":" << position_info.line << ":" << position_info.column;
+//     } else if (provenance.position.IsKnown()) {
+//       os << "@" << provenance.position.ScriptOffset();
+//     }
+//     os << ")\n";
+//     if (v8_flags.log_colour) {
+//       os << "\033[m";
+//     }
+//   }
 
-  // Print current bytecode every time the offset or current compilation unit
-  // (i.e. bytecode array) changes.
-  if (!provenance.bytecode_offset.IsNone() &&
-      (provenance.bytecode_offset != existing_provenance.bytecode_offset ||
-       provenance.unit != existing_provenance.unit)) {
-    PrintVerticalArrows(os, targets);
+//   // Print current bytecode every time the offset or current compilation unit
+//   // (i.e. bytecode array) changes.
+//   if (!provenance.bytecode_offset.IsNone() &&
+//       (provenance.bytecode_offset != existing_provenance.bytecode_offset ||
+//        provenance.unit != existing_provenance.unit)) {
+//     PrintVerticalArrows(os, targets);
 
-    interpreter::BytecodeArrayIterator iterator(
-        provenance.unit->bytecode().object(),
-        provenance.bytecode_offset.ToInt(), no_gc);
-    if (v8_flags.log_colour) {
-      os << "\033[0;34m";
-    }
-    os << std::setw(4) << iterator.current_offset() << " : ";
-    interpreter::BytecodeDecoder::Decode(os, iterator.current_address(), false);
-    os << "\n";
-    if (v8_flags.log_colour) {
-      os << "\033[m";
-    }
-  }
-}
+//     interpreter::BytecodeArrayIterator iterator(
+//         provenance.unit->bytecode().object(),
+//         provenance.bytecode_offset.ToInt(), no_gc);
+//     if (v8_flags.log_colour) {
+//       os << "\033[0;34m";
+//     }
+//     os << std::setw(4) << iterator.current_offset() << " : ";
+//     interpreter::BytecodeDecoder::Decode(os, iterator.current_address(),
+//     false); os << "\n"; if (v8_flags.log_colour) {
+//       os << "\033[m";
+//     }
+//   }
+// }
 
 }  // namespace
 
@@ -847,12 +847,12 @@ ProcessResult MaglevPrintingVisitor::Process(Phi* phi,
 
 ProcessResult MaglevPrintingVisitor::Process(Node* node,
                                              const ProcessingState& state) {
-  MaglevGraphLabeller::Provenance provenance =
-      GetCurrentGraphLabeller()->GetNodeProvenance(node);
-  if (provenance.unit != nullptr) {
-    MaybePrintProvenance(os_, targets_, provenance, existing_provenance_);
-    existing_provenance_ = provenance;
-  }
+  // MaglevGraphLabeller::Provenance provenance =
+  //     GetCurrentGraphLabeller()->GetNodeProvenance(node);
+  // if (provenance.unit != nullptr) {
+  //   MaybePrintProvenance(os_, targets_, provenance, existing_provenance_);
+  //   existing_provenance_ = provenance;
+  // }
 
   MaybePrintEagerDeopt(os_, targets_, node, max_node_id_);
 
@@ -872,13 +872,14 @@ ProcessResult MaglevPrintingVisitor::Process(Node* node,
 
 ProcessResult MaglevPrintingVisitor::Process(ControlNode* control_node,
                                              const ProcessingState& state) {
-  MaglevGraphLabeller::Provenance provenance =
-      GetCurrentGraphLabeller()->GetNodeProvenance(control_node);
-  if (provenance.unit != nullptr) {
-    MaybePrintProvenance(os_, targets_, provenance, existing_provenance_);
-    existing_provenance_ = provenance;
-  }
 
+  // MaglevGraphLabeller::Provenance provenance =
+  //     GetCurrentGraphLabeller()->GetNodeProvenance(control_node);
+  // if (provenance.unit != nullptr) {
+  //   MaybePrintProvenance(os_, targets_, provenance, existing_provenance_);
+  //   existing_provenance_ = provenance;
+  // }
+  
   MaybePrintEagerDeopt(os_, targets_, control_node, max_node_id_);
 
   bool has_fallthrough = false;

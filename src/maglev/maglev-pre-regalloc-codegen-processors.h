@@ -22,9 +22,11 @@ class RegallocNodeInfoAllocationProcessor {
  public:
   void PreProcessGraph(Graph* graph) { zone_ = graph->zone(); }
   void PostProcessGraph(Graph* graph) {}
-  void PostProcessBasicBlock(BasicBlock* block) {}
-  BlockProcessResult PreProcessBasicBlock(BasicBlock* block) {
-    return BlockProcessResult::kContinue;
+  BlockPostProcessResult PostProcessBasicBlock(BasicBlock* block) {
+    return BlockPostProcessResult::kContinue;
+  }
+  BlockPreProcessResult PreProcessBasicBlock(BasicBlock* block) {
+    return BlockPreProcessResult::kContinue;
   }
   void PostPhiProcessing() {}
 
@@ -48,9 +50,11 @@ class ValueLocationConstraintProcessor {
  public:
   void PreProcessGraph(Graph* graph) {}
   void PostProcessGraph(Graph* graph) {}
-  void PostProcessBasicBlock(BasicBlock* block) {}
-  BlockProcessResult PreProcessBasicBlock(BasicBlock* block) {
-    return BlockProcessResult::kContinue;
+  BlockPostProcessResult PostProcessBasicBlock(BasicBlock* block) {
+    return BlockPostProcessResult::kContinue;
+  }
+  BlockPreProcessResult PreProcessBasicBlock(BasicBlock* block) {
+    return BlockPreProcessResult::kContinue;
   }
   void PostPhiProcessing() {}
 
@@ -67,9 +71,11 @@ class DecompressedUseMarkingProcessor {
  public:
   void PreProcessGraph(Graph* graph) {}
   void PostProcessGraph(Graph* graph) {}
-  void PostProcessBasicBlock(BasicBlock* block) {}
-  BlockProcessResult PreProcessBasicBlock(BasicBlock* block) {
-    return BlockProcessResult::kContinue;
+  BlockPostProcessResult PostProcessBasicBlock(BasicBlock* block) {
+    return BlockPostProcessResult::kContinue;
+  }
+  BlockPreProcessResult PreProcessBasicBlock(BasicBlock* block) {
+    return BlockPreProcessResult::kContinue;
   }
   void PostPhiProcessing() {}
 
@@ -89,9 +95,11 @@ class MaxCallDepthProcessor {
     graph->set_max_call_stack_args(max_call_stack_args_);
     graph->set_max_deopted_stack_size(max_deopted_stack_size_);
   }
-  void PostProcessBasicBlock(BasicBlock* block) {}
-  BlockProcessResult PreProcessBasicBlock(BasicBlock* block) {
-    return BlockProcessResult::kContinue;
+  BlockPostProcessResult PostProcessBasicBlock(BasicBlock* block) {
+    return BlockPostProcessResult::kContinue;
+  }
+  BlockPreProcessResult PreProcessBasicBlock(BasicBlock* block) {
+    return BlockPreProcessResult::kContinue;
   }
   void PostPhiProcessing() {}
 
@@ -183,14 +191,16 @@ class LiveRangeAndNextUseProcessor {
 
   void PreProcessGraph(Graph* graph) {}
   void PostProcessGraph(Graph* graph) { DCHECK(loop_used_nodes_.empty()); }
-  void PostProcessBasicBlock(BasicBlock* block) {}
-  BlockProcessResult PreProcessBasicBlock(BasicBlock* block) {
-    if (!block->has_state()) return BlockProcessResult::kContinue;
+  BlockPostProcessResult PostProcessBasicBlock(BasicBlock* block) {
+    return BlockPostProcessResult::kContinue;
+  }
+  BlockPreProcessResult PreProcessBasicBlock(BasicBlock* block) {
+    if (!block->has_state()) return BlockPreProcessResult::kContinue;
     if (block->state()->is_loop()) {
       loop_used_nodes_.push_back(
           LoopUsedNodes{{}, kInvalidNodeId, kInvalidNodeId, block});
     }
-    return BlockProcessResult::kContinue;
+    return BlockPreProcessResult::kContinue;
   }
   void PostPhiProcessing() {}
 

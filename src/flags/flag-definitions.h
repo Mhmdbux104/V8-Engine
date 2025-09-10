@@ -1647,6 +1647,14 @@ DEFINE_EXPERIMENTAL_FEATURE(
     "enable Turbolev features that we want to ship in the not-too-far future")
 DEFINE_IMPLICATION(turbolev_future, turbolev)
 
+DEFINE_EXPERIMENTAL_FEATURE(turbolev_escape_analysis,
+                            "enable escape analysis for Turbolev")
+// TODO: remove weak-implication and instead introduce turbolev-future.
+DEFINE_WEAK_IMPLICATION(turbolev, turbolev_escape_analysis)
+// TODO: flig trace flag to false.
+DEFINE_DEBUG_BOOL(trace_turbolev_escape_analysis, true,
+                  "enable tracing for Turbolev's escape analysis phase")
+
 DEFINE_BOOL(
     typed_array_length_loading, true,
     "Enable specializing loading the TypedArray length in Maglev / Turbofan")
