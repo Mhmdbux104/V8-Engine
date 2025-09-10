@@ -219,6 +219,18 @@ bool ValuesEquivalent(const WasmValue& init_lhs, const WasmValue& init_rhs,
               if (lhs_ref != rhs_ref) return false;
             }
             break;
+          case HeapType::kString: {
+            if (IsWasmNull(lhs_ref)) break;
+
+            Tagged<String> lhs_str = Cast<String>(lhs_ref);
+            Tagged<String> rhs_str = Cast<String>(rhs_ref);
+
+            if (!lhs_str->Equals(rhs_str)) {
+              return false;
+            }
+
+            break;
+          }
           default:
             CHECK(lhs.type().has_index());
             if (IsWasmNull(lhs_ref)) break;
