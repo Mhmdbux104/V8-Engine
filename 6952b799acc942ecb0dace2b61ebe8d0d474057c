@@ -69,6 +69,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9dc309c_c3338353",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1319,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2025-09-10T16:22:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "24808d23_0c92584e",
+      "revId": "6952b799acc942ecb0dace2b61ebe8d0d474057c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "580fd9fa_1afc694f",
@@ -82,6 +100,30 @@
       "writtenOn": "2025-09-10T09:21:50Z",
       "side": 1,
       "message": "`DirectHandle\u003cWasmSuspenderObject\u003e`, please.",
+      "range": {
+        "startLine": 6681,
+        "startChar": 4,
+        "endLine": 6681,
+        "endChar": 8
+      },
+      "revId": "6952b799acc942ecb0dace2b61ebe8d0d474057c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f07e76d3_6b1ab5aa",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 6681,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2025-09-10T16:22:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "580fd9fa_1afc694f",
       "range": {
         "startLine": 6681,
         "startChar": 4,
@@ -109,6 +151,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7fae9c98_ce5bf421",
+        "filename": "src/wasm/wasm-external-refs.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 963,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2025-09-10T16:22:28Z",
+      "side": 1,
+      "message": "Sure, I can give it a try.\nCode size: It would certainly be better because we don\u0027t have to calculate the isolate address and move it to the argument register at the call site.\nPerformance: I\u0027m more skeptical, the generated code currently gets the isolate from the root register, and then passes it as a register to the C call if there aren\u0027t too many params. Getting it from TLS could be slower.",
+      "parentUuid": "0443024b_76d77b83",
+      "revId": "6952b799acc942ecb0dace2b61ebe8d0d474057c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1d95df3c_dc373e6a",
@@ -126,6 +186,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "25b0cd19_a800f42e",
+        "filename": "src/wasm/wasm-external-refs.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 980,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2025-09-10T16:22:28Z",
+      "side": 1,
+      "message": "Done. I\u0027ll also try to move the active stack update from the builtin to the C call (in a follow up), I agree that it would be more intuitive this way, and maybe simplify the builtins a bit.",
+      "parentUuid": "1d95df3c_dc373e6a",
+      "revId": "6952b799acc942ecb0dace2b61ebe8d0d474057c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e90670d5_bb91b136",
@@ -139,6 +217,24 @@
       "writtenOn": "2025-09-10T15:36:27Z",
       "side": 1,
       "message": "Other external references return an `int32_t` which is `0` or `1`, instead of returning bool. That would avoid this sign extension, right? Should we use that approach instead here?",
+      "revId": "6952b799acc942ecb0dace2b61ebe8d0d474057c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5dabaf6_6e4a6783",
+        "filename": "src/wasm/wrappers-inl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 457,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2025-09-10T16:22:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e90670d5_bb91b136",
       "revId": "6952b799acc942ecb0dace2b61ebe8d0d474057c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
