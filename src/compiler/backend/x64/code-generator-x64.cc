@@ -474,13 +474,19 @@ class OutOfLineRecordWrite final : public OutOfLineCode {
 class OutOfLineVerifySkippedWriteBarrier final : public OutOfLineCode {
  public:
   OutOfLineVerifySkippedWriteBarrier(CodeGenerator* gen, Register object,
-                                     Register value)
+                                     Register value, Register temp)
       : OutOfLineCode(gen),
         object_(object),
         value_(value),
+        temp_(temp),
         zone_(gen->zone()) {}
 
   void Generate() final {
+    __ leaq(temp_, Operand(object_, -1));
+    __ cmpq(temp_, Operand(kRootRegister,
+                           IsolateData::last_young_allocation_offset()));
+    __ j(Condition::equal, exit());
+
     if (COMPRESS_POINTERS_BOOL) {
       __ DecompressTagged(value_, value_);
     }
@@ -496,6 +502,7 @@ class OutOfLineVerifySkippedWriteBarrier final : public OutOfLineCode {
  private:
   Register const object_;
   Register const value_;
+  Register const temp_;
   Zone* zone_;
 };
 
@@ -1946,8 +1953,8 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       Register value = i.InputRegister(index);
 
       DCHECK(v8_flags.verify_write_barriers);
-      auto ool =
-          zone()->New<OutOfLineVerifySkippedWriteBarrier>(this, object, value);
+      auto ool = zone()->New<OutOfLineVerifySkippedWriteBarrier>(
+          this, object, value, i.TempRegister(0));
       __ JumpIfNotSmi(value, ool->entry());
       __ bind(ool->exit());
 
