@@ -16,6 +16,57 @@
       "message": "ptal",
       "revId": "481f7edc653421a9b4eedf56855e78534eddae4f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af113ef1_3c49bdd5",
+        "filename": "src/heap/scavenger.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-09-10T15:08:12Z",
+      "side": 1,
+      "message": "Nit: DCHECK(!allow_weakness) first?\n\nI guess instead of `allow_weakness_ \u003d true` we could also use `allow_weakness_ \u003d v8_flags.handle_weak_ref_weakly_in_minor_gc`. Then the VisitCustomWeakPointers above would only need to check one variable.",
+      "revId": "481f7edc653421a9b4eedf56855e78534eddae4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d2247a2_69498fc9",
+        "filename": "src/heap/scavenger.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-09-10T15:08:12Z",
+      "side": 1,
+      "message": "Nit: IMHO we could add this overload to RememberedSet directly as well. Might be useful to have this in other parts as well.",
+      "revId": "481f7edc653421a9b4eedf56855e78534eddae4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69f2919b_84d7ad8b",
+        "filename": "src/heap/scavenger.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1194,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-09-10T15:08:12Z",
+      "side": 1,
+      "message": "What do you think about passing WeakObjectAge as template argument? That helps the compiler a bit but also signals to us that this is some static property at the call site and not really dynamic computed from page flags or so.",
+      "revId": "481f7edc653421a9b4eedf56855e78534eddae4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

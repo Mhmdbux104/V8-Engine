@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb438a9b_2c3798e8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-09-10T15:08:12Z",
+      "side": 1,
+      "message": "Cool, LGTM with comments",
+      "revId": "c914b0448bfe51be0530062f7cd08e970788db7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77c20c0f_82d6f099",
+        "filename": "src/heap/scavenger-inl.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 455,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-09-10T15:08:12Z",
+      "side": 1,
+      "message": "I had some troubles understanding the purpose of this function from the name: What about e.g. just `ForwardWeakPointers`?",
+      "revId": "c914b0448bfe51be0530062f7cd08e970788db7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d235d625_e0ffeee5",
+        "filename": "src/heap/scavenger-inl.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 467,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-09-10T15:08:12Z",
+      "side": 1,
+      "message": "Do we really treat references strong here?",
+      "revId": "c914b0448bfe51be0530062f7cd08e970788db7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63a200ca_52233585",
+        "filename": "src/heap/scavenger.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-09-10T15:08:12Z",
+      "side": 1,
+      "message": "Nit: Please add a comment here that we strongify the reference in this case.\n\nI guess we could also invoke VisitPointersImpl here directly to emphasize that those are now strong references.",
+      "revId": "c914b0448bfe51be0530062f7cd08e970788db7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
