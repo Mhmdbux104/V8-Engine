@@ -3377,6 +3377,25 @@ v8_header_set("v8_flags") {
   ]
 }
 
+action("make_temporal_zoneinfo_cpp") {
+  script = "tools/include-file-as-bytes.py"
+  if (defined(build_with_node) && build_with_node) {
+    # build_with_node CI doesn't have ICU4C. Use the copy from the zoneinfo64 crate
+    # NOTE: the zoneinfo64 crate doesn't make guarantees about the versioning of this file.
+    # Timezone data may be out of date.
+    inputs = [ "third_party/rust/chromium_crates_io/vendor/zoneinfo64-v0_2/src/data/zoneinfo64.res" ]
+  } else {
+    inputs = [ "third_party/icu/tzres/zoneinfo64.res" ]
+  }
+  outputs =
+      [ "$target_gen_dir/src/builtins/builtins-temporal-zoneinfo64-data.cc" ]
+  args = [
+    rebase_path(inputs[0], root_build_dir),
+    rebase_path(outputs[0], root_build_dir),
+    "zoneinfo64_static_data",
+  ]
+}
+
 v8_header_set("v8_internal_headers") {
   configs = [ ":internal_config" ]
 
@@ -4420,6 +4439,7 @@ v8_header_set("v8_internal_headers") {
     sources += [
       "src/objects/js-temporal-objects-inl.h",
       "src/objects/js-temporal-objects.h",
+      "src/objects/js-temporal-zoneinfo64.h",
     ]
   }
 
@@ -5957,6 +5977,7 @@ v8_source_set("v8_base_without_compiler") {
     sources += [
       "src/builtins/builtins-temporal.cc",
       "src/objects/js-temporal-objects.cc",
+      "src/objects/js-temporal-zoneinfo64.cc",
     ]
   }
 
@@ -6467,6 +6488,14 @@ v8_source_set("v8_base_without_compiler") {
       "$v8_zlib_path",
       "$v8_zlib_path/google:compression_utils_portable",
     ]
+  }
+
+  # In i18n mode, we can use ICU4C to load ICU4C's builtin zoneinfo64.res data
+  # In non-i18n mode, we need to copy that into the binary
+  if (v8_enable_temporal_support && !v8_enable_i18n_support) {
+    sources +=
+        [ "$target_gen_dir/src/builtins/builtins-temporal-zoneinfo64-data.cc" ]
+    deps += [ ":make_temporal_zoneinfo_cpp" ]
   }
 
   if (v8_postmortem_support) {
