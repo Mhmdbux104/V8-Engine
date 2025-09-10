@@ -400,6 +400,10 @@ class MergePointInterpreterFrameState {
     return known_node_aspects_->Clone(zone);
   }
 
+  void SetKnownNodeAspects(KnownNodeAspects* known_node_aspects) {
+    known_node_aspects_ = known_node_aspects;
+  }
+
   const CompactInterpreterFrameState& frame_state() const {
     return frame_state_;
   }
