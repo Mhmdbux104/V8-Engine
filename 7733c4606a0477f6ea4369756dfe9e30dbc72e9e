@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16c37770_8a8784c7",
+        "filename": "test/fuzzer/wasm/fuzzer-common.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-09-10T12:06:03Z",
+      "side": 1,
+      "message": "This is going to DCHECK-fail if `rhs` isn\u0027t also a string, which AFAICS hasn\u0027t been checked yet. But `CheckStruct` has the same problem, so that\u0027s a bigger fix; and it\u0027s also not super important because this isn\u0027t production code, and if it ever does crash then at least we\u0027ll know that something is wrong, which is the main goal.",
+      "range": {
+        "startLine": 223,
+        "startChar": 39,
+        "endLine": 223,
+        "endChar": 60
+      },
+      "revId": "7733c4606a0477f6ea4369756dfe9e30dbc72e9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
