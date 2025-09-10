@@ -15,7 +15,169 @@
 #include "src/compiler/write-barrier-kind.h"
 #include "src/objects/js-function.h"
 
+#define DEFINE_NEXT_INDEX(name)                                \
+  static constexpr const size_t name =                         \
+      decltype(index_counter(detail::IndexTag<255>{}))::value; \
+  static constexpr detail::IndexTag<name + 1> index_counter(   \
+      detail::IndexTag<name + 1>);
+
+// Use this macro to define Arguments in builtins' Descriptor's Arguments.
+#define ARG(type, name)                                                        \
+  type name;                                                                   \
+  DEFINE_NEXT_INDEX(name##_index)                                              \
+  static_assert(name##_index < kMaxArgumentCount);                             \
+  static constexpr base::tmp::append_t<                                        \
+      decltype(make_args_type_list_n(detail::IndexTag<name##_index>{})), type> \
+      make_args_type_list_n(detail::IndexTag<name##_index + 1>);               \
+  template <size_t I>                                                          \
+    requires(I == name##_index + 1)                                            \
+  void CollectArguments(arguments_vector_t& args, detail::IndexTag<I>) const { \
+  }                                                                            \
+  void CollectArguments(arguments_vector_t& args,                              \
+                        detail::IndexTag<name##_index>) const {                \
+    args.push_back(name);                                                      \
+    CollectArguments(args, detail::IndexTag<name##_index + 1>{});              \
+  }
+
 namespace v8::internal::compiler::turboshaft {
+
+namespace detail {
+template <size_t I>
+struct IndexTag : public IndexTag<I - 1> {
+  static constexpr size_t value = I;
+};
+template <>
+struct IndexTag<0> {
+  static constexpr size_t value = 0;
+};
+}  // namespace detail
+
+// TODO(nicohartmann): Consider a different name, but currently everything that
+// is not lengthy is already used in so many other places that constant name
+// collisions are unavoidable.
+struct builtin {
+  // TODO(nicohartmann@): Unfortunately, we cannot define builtins with
+  // void/never return types properly (e.g. in Torque), but they typically have
+  // a JSAny dummy return type. Use Void/Never sentinels to express that in
+  // Turboshaft's descriptors. We should find a better way to model this.
+  using Void = std::tuple<OpIndex>;
+  using Never = std::tuple<OpIndex>;
+  // The maximum number of arguments is chosen arbitrarily and can be increased
+  // if necessary.
+  static constexpr std::size_t kMaxArgumentCount = 8;
+  using arguments_vector_t = base::SmallVector<OpIndex, kMaxArgumentCount>;
+
+  static constexpr OpEffects base_effects = OpEffects().CanDependOnChecks();
+
+  template <typename Derived>
+  struct Descriptor {
+    struct ArgumentsBase {
+      static constexpr detail::IndexTag<0> index_counter(detail::IndexTag<0>);
+      static constexpr base::tmp::list<> make_args_type_list_n(
+          detail::IndexTag<0>);
+
+      arguments_vector_t ToVector() const {
+        arguments_vector_t result;
+        static_cast<const Derived::Arguments*>(this)->CollectArguments(
+            result, detail::IndexTag<0>{});
+        return result;
+      }
+
+      static constexpr size_t GetArgumentCount() {
+        return decltype(Derived::Arguments::index_counter(
+            detail::IndexTag<kMaxArgumentCount>{}))::value;
+      }
+    };
+
+    static const TSCallDescriptor* Create(
+        StubCallMode call_mode, Zone* zone,
+        LazyDeoptOnThrow lazy_deopt_on_throw = LazyDeoptOnThrow::kNo,
+        bool caller_can_deopt = true) {
+      CallInterfaceDescriptor interface_descriptor =
+          Builtins::CallInterfaceDescriptorFor(Derived::kFunction);
+      auto descriptor = Linkage::GetStubCallDescriptor(
+          zone, interface_descriptor,
+          interface_descriptor.GetStackParameterCount(),
+          (Derived::kCanTriggerLazyDeopt && caller_can_deopt)
+              ? CallDescriptor::kNeedsFrameState
+              : CallDescriptor::kNoFlags,
+          Derived::kProperties, call_mode);
+#ifdef DEBUG
+      Derived::Verify(descriptor, caller_can_deopt);
+#endif  // DEBUG
+      bool can_throw = !(Derived::kProperties & Operator::kNoThrow);
+      return TSCallDescriptor::Create(
+          descriptor, can_throw ? CanThrow::kYes : CanThrow::kNo,
+          lazy_deopt_on_throw, zone);
+    }
+
+#ifdef DEBUG
+    static void Verify(const CallDescriptor* desc, bool caller_can_deopt) {
+      using results_t = typename Derived::results_t;
+      const size_t arguments_count = Derived::Arguments::GetArgumentCount();
+      DCHECK_EQ(desc->ReturnCount(), std::tuple_size_v<results_t>);
+      if constexpr (std::tuple_size_v<results_t> >= 1) {
+        using result0_t = std::tuple_element_t<0, results_t>;
+        DCHECK(AllowsRepresentation<result0_t>(
+            RegisterRepresentation::FromMachineRepresentation(
+                desc->GetReturnType(0).representation())));
+      }
+      if constexpr (std::tuple_size_v<results_t> >= 2) {
+        using result1_t = std::tuple_element_t<1, results_t>;
+        DCHECK(AllowsRepresentation<result1_t>(
+            RegisterRepresentation::FromMachineRepresentation(
+                desc->GetReturnType(1).representation())));
+      }
+      DCHECK_EQ(desc->NeedsFrameState(),
+                (Derived::kCanTriggerLazyDeopt && !caller_can_deopt));
+      DCHECK_EQ(desc->properties(), Derived::kProperties);
+      DCHECK_EQ(desc->ParameterCount(),
+                arguments_count + (Derived::kNeedsContext ? 1 : 0));
+
+      using arguments_t = decltype(Derived::Arguments::make_args_type_list_n(
+          detail::IndexTag<kMaxArgumentCount>{}));
+      DCHECK_EQ(base::tmp::length_v<arguments_t>, arguments_count);
+      base::tmp::call_foreach<arguments_t, VerifyArgument>(desc);
+    }
+
+   private:
+    template <typename T, size_t I>
+    struct VerifyArgument {
+      void operator()(const CallDescriptor* desc) const {
+        DCHECK(AllowsRepresentation<T>(
+            RegisterRepresentation::FromMachineRepresentation(
+                desc->GetParameterType(I).representation())));
+      }
+    };
+
+    template <typename T>
+    static bool AllowsRepresentation(RegisterRepresentation rep) {
+      if constexpr (std::is_same_v<T, OpIndex>) {
+        return true;
+      } else {
+        // T is V<...>
+        return T::allows_representation(rep);
+      }
+    }
+#endif  // DEBUG
+  };
+
+  struct BigIntAdd : public Descriptor<BigIntAdd> {
+    static constexpr auto kFunction = internal::Builtin::kBigIntAdd;
+    struct Arguments : public ArgumentsBase {
+      ARG(V<Numeric>, left)
+      ARG(V<Numeric>, right)
+    };
+    using results_t = std::tuple<V<BigInt>>;
+
+    static constexpr bool kCanTriggerLazyDeopt = false;
+    static constexpr bool kNeedsContext = true;
+    static constexpr Operator::Properties kProperties = Operator::kNoProperties;
+    static constexpr OpEffects kEffects = base_effects.CanCallAnything();
+  };
+};
+
+namespace deprecated {
 
 struct BuiltinCallDescriptor {
  private:
@@ -105,7 +267,7 @@ struct BuiltinCallDescriptor {
 
  public:
   struct BigIntAdd : public Descriptor<BigIntAdd> {
-    static constexpr auto kFunction = Builtin::kBigIntAdd;
+    static constexpr auto kFunction = internal::Builtin::kBigIntAdd;
     using arguments_t = std::tuple<V<Numeric>, V<Numeric>>;
     using results_t = std::tuple<V<BigInt>>;
 
@@ -116,7 +278,7 @@ struct BuiltinCallDescriptor {
   };
 
   struct CheckTurbofanType : public Descriptor<CheckTurbofanType> {
-    static constexpr auto kFunction = Builtin::kCheckTurbofanType;
+    static constexpr auto kFunction = internal::Builtin::kCheckTurbofanType;
     using arguments_t = std::tuple<V<Object>, V<TurbofanType>, V<Smi>>;
     using results_t = std::tuple<V<Object>>;
 
@@ -130,7 +292,7 @@ struct BuiltinCallDescriptor {
 
 #define DECL_GENERIC_BINOP(Name)                                          \
   struct Name : public Descriptor<Name> {                                 \
-    static constexpr auto kFunction = Builtin::k##Name;                   \
+    static constexpr auto kFunction = internal::Builtin::k##Name;         \
     using arguments_t = std::tuple<V<Object>, V<Object>>;                 \
     using results_t = std::tuple<V<Object>>;                              \
                                                                           \
@@ -145,7 +307,7 @@ struct BuiltinCallDescriptor {
 
 #define DECL_GENERIC_UNOP(Name)                                           \
   struct Name : public Descriptor<Name> {                                 \
-    static constexpr auto kFunction = Builtin::k##Name;                   \
+    static constexpr auto kFunction = internal::Builtin::k##Name;         \
     using arguments_t = std::tuple<V<Object>>;                            \
     using results_t = std::tuple<V<Object>>;                              \
                                                                           \
@@ -159,7 +321,7 @@ struct BuiltinCallDescriptor {
 #undef DECL_GENERIC_UNOP
 
   struct DetachContextCell : public Descriptor<DetachContextCell> {
-    static constexpr auto kFunction = Builtin::kDetachContextCell;
+    static constexpr auto kFunction = internal::Builtin::kDetachContextCell;
     using arguments_t = std::tuple<V<Context>, V<Object>, V<WordPtr>>;
     using results_t = std::tuple<V<Object>>;
 
@@ -171,7 +333,7 @@ struct BuiltinCallDescriptor {
   };
 
   struct ToNumber : public Descriptor<ToNumber> {
-    static constexpr auto kFunction = Builtin::kToNumber;
+    static constexpr auto kFunction = internal::Builtin::kToNumber;
     using arguments_t = std::tuple<V<Object>>;
     using results_t = std::tuple<V<Number>>;
 
@@ -182,7 +344,7 @@ struct BuiltinCallDescriptor {
   };
 
   struct NonNumberToNumber : public Descriptor<NonNumberToNumber> {
-    static constexpr auto kFunction = Builtin::kNonNumberToNumber;
+    static constexpr auto kFunction = internal::Builtin::kNonNumberToNumber;
     using arguments_t = std::tuple<V<JSAnyNotNumber>>;
     using results_t = std::tuple<V<Number>>;
 
@@ -193,7 +355,7 @@ struct BuiltinCallDescriptor {
   };
 
   struct ToNumeric : public Descriptor<ToNumeric> {
-    static constexpr auto kFunction = Builtin::kToNumeric;
+    static constexpr auto kFunction = internal::Builtin::kToNumeric;
     using arguments_t = std::tuple<V<Object>>;
     using results_t = std::tuple<V<Numeric>>;
 
@@ -204,7 +366,7 @@ struct BuiltinCallDescriptor {
   };
 
   struct NonNumberToNumeric : public Descriptor<NonNumberToNumeric> {
-    static constexpr auto kFunction = Builtin::kNonNumberToNumeric;
+    static constexpr auto kFunction = internal::Builtin::kNonNumberToNumeric;
     using arguments_t = std::tuple<V<JSAnyNotNumber>>;
     using results_t = std::tuple<V<Numeric>>;
 
@@ -216,7 +378,8 @@ struct BuiltinCallDescriptor {
 
   struct CopyFastSmiOrObjectElements
       : public Descriptor<CopyFastSmiOrObjectElements> {
-    static constexpr auto kFunction = Builtin::kCopyFastSmiOrObjectElements;
+    static constexpr auto kFunction =
+        internal::Builtin::kCopyFastSmiOrObjectElements;
     using arguments_t = std::tuple<V<Object>>;
     using results_t = std::tuple<V<Object>>;
 
@@ -227,7 +390,7 @@ struct BuiltinCallDescriptor {
         base_effects.CanWriteMemory().CanReadMemory().CanAllocate();
   };
 
-  template <Builtin B, typename Input>
+  template <internal::Builtin B, typename Input>
   struct DebugPrint : public Descriptor<DebugPrint<B, Input>> {
     static constexpr auto kFunction = B;
     using StringOrSmi = Union<String, Smi>;
@@ -248,7 +411,7 @@ struct BuiltinCallDescriptor {
   using DebugPrintFloat32 = DebugPrint<Builtin::kDebugPrintFloat32, Float32>;
   using DebugPrintFloat64 = DebugPrint<Builtin::kDebugPrintFloat64, Float64>;
 
-  template <Builtin B>
+  template <internal::Builtin B>
   struct FindOrderedHashEntry : public Descriptor<FindOrderedHashEntry<B>> {
     static constexpr auto kFunction = B;
     using arguments_t = std::tuple<V<Object>, V<Smi>>;
@@ -261,11 +424,11 @@ struct BuiltinCallDescriptor {
         base_effects.AssumesConsistentHeap().CanReadMemory().CanAllocate();
   };
   using FindOrderedHashMapEntry =
-      FindOrderedHashEntry<Builtin::kFindOrderedHashMapEntry>;
+      FindOrderedHashEntry<internal::Builtin::kFindOrderedHashMapEntry>;
   using FindOrderedHashSetEntry =
-      FindOrderedHashEntry<Builtin::kFindOrderedHashSetEntry>;
+      FindOrderedHashEntry<internal::Builtin::kFindOrderedHashSetEntry>;
 
-  template <Builtin B>
+  template <internal::Builtin B>
   struct GrowFastElements : public Descriptor<GrowFastElements<B>> {
     static constexpr auto kFunction = B;
     using arguments_t = std::tuple<V<Object>, V<Smi>>;
@@ -278,11 +441,11 @@ struct BuiltinCallDescriptor {
         base_effects.CanWriteMemory().CanReadMemory().CanAllocate();
   };
   using GrowFastDoubleElements =
-      GrowFastElements<Builtin::kGrowFastDoubleElements>;
+      GrowFastElements<internal::Builtin::kGrowFastDoubleElements>;
   using GrowFastSmiOrObjectElements =
-      GrowFastElements<Builtin::kGrowFastSmiOrObjectElements>;
+      GrowFastElements<internal::Builtin::kGrowFastSmiOrObjectElements>;
 
-  template <Builtin B>
+  template <internal::Builtin B>
   struct NewArgumentsElements : public Descriptor<NewArgumentsElements<B>> {
     static constexpr auto kFunction = B;
     // TODO(nicohartmann@): First argument should be replaced by a proper
@@ -296,14 +459,14 @@ struct BuiltinCallDescriptor {
     static constexpr OpEffects kEffects = base_effects.CanAllocate();
   };
   using NewSloppyArgumentsElements =
-      NewArgumentsElements<Builtin::kNewSloppyArgumentsElements>;
+      NewArgumentsElements<internal::Builtin::kNewSloppyArgumentsElements>;
   using NewStrictArgumentsElements =
-      NewArgumentsElements<Builtin::kNewStrictArgumentsElements>;
+      NewArgumentsElements<internal::Builtin::kNewStrictArgumentsElements>;
   using NewRestArgumentsElements =
-      NewArgumentsElements<Builtin::kNewRestArgumentsElements>;
+      NewArgumentsElements<internal::Builtin::kNewRestArgumentsElements>;
 
   struct NumberToString : public Descriptor<NumberToString> {
-    static constexpr auto kFunction = Builtin::kNumberToString;
+    static constexpr auto kFunction = internal::Builtin::kNumberToString;
     using arguments_t = std::tuple<V<Number>>;
     using results_t = std::tuple<V<String>>;
 
@@ -315,7 +478,7 @@ struct BuiltinCallDescriptor {
   };
 
   struct ToString : public Descriptor<ToString> {
-    static constexpr auto kFunction = Builtin::kToString;
+    static constexpr auto kFunction = internal::Builtin::kToString;
     using arguments_t = std::tuple<V<Object>>;
     using results_t = std::tuple<V<String>>;
 
@@ -326,7 +489,8 @@ struct BuiltinCallDescriptor {
   };
 
   struct PlainPrimitiveToNumber : public Descriptor<PlainPrimitiveToNumber> {
-    static constexpr auto kFunction = Builtin::kPlainPrimitiveToNumber;
+    static constexpr auto kFunction =
+        internal::Builtin::kPlainPrimitiveToNumber;
     using arguments_t = std::tuple<V<PlainPrimitive>>;
     using results_t = std::tuple<V<Number>>;
 
@@ -338,7 +502,7 @@ struct BuiltinCallDescriptor {
   };
 
   struct SameValue : public Descriptor<SameValue> {
-    static constexpr auto kFunction = Builtin::kSameValue;
+    static constexpr auto kFunction = internal::Builtin::kSameValue;
     using arguments_t = std::tuple<V<Object>, V<Object>>;
     using results_t = std::tuple<V<Boolean>>;
 
@@ -350,7 +514,7 @@ struct BuiltinCallDescriptor {
   };
 
   struct SameValueNumbersOnly : public Descriptor<SameValueNumbersOnly> {
-    static constexpr auto kFunction = Builtin::kSameValueNumbersOnly;
+    static constexpr auto kFunction = internal::Builtin::kSameValueNumbersOnly;
     using arguments_t = std::tuple<V<Object>, V<Object>>;
     using results_t = std::tuple<V<Boolean>>;
 
@@ -361,7 +525,7 @@ struct BuiltinCallDescriptor {
   };
 
   struct StringAdd_CheckNone : public Descriptor<StringAdd_CheckNone> {
-    static constexpr auto kFunction = Builtin::kStringAdd_CheckNone;
+    static constexpr auto kFunction = internal::Builtin::kStringAdd_CheckNone;
     using arguments_t = std::tuple<V<String>, V<String>>;
     using results_t = std::tuple<V<String>>;
 
@@ -377,7 +541,8 @@ struct BuiltinCallDescriptor {
 
 #if V8_ENABLE_WEBASSEMBLY
   struct WasmStringAdd_CheckNone : public Descriptor<WasmStringAdd_CheckNone> {
-    static constexpr auto kFunction = Builtin::kWasmStringAdd_CheckNone;
+    static constexpr auto kFunction =
+        internal::Builtin::kWasmStringAdd_CheckNone;
     using arguments_t = std::tuple<V<String>, V<String>>;
     using results_t = std::tuple<V<String>>;
 
@@ -393,7 +558,7 @@ struct BuiltinCallDescriptor {
 #endif
 
   struct StringEqual : public Descriptor<StringEqual> {
-    static constexpr auto kFunction = Builtin::kStringEqual;
+    static constexpr auto kFunction = internal::Builtin::kStringEqual;
     using arguments_t = std::tuple<V<String>, V<String>, V<WordPtr>>;
     using results_t = std::tuple<V<Boolean>>;
 
@@ -407,7 +572,7 @@ struct BuiltinCallDescriptor {
   };
 
   struct StringFromCodePointAt : public Descriptor<StringFromCodePointAt> {
-    static constexpr auto kFunction = Builtin::kStringFromCodePointAt;
+    static constexpr auto kFunction = internal::Builtin::kStringFromCodePointAt;
     using arguments_t = std::tuple<V<String>, V<WordPtr>>;
     using results_t = std::tuple<V<String>>;
 
@@ -419,7 +584,7 @@ struct BuiltinCallDescriptor {
   };
 
   struct StringIndexOf : public Descriptor<StringIndexOf> {
-    static constexpr auto kFunction = Builtin::kStringIndexOf;
+    static constexpr auto kFunction = internal::Builtin::kStringIndexOf;
     using arguments_t = std::tuple<V<String>, V<String>, V<Smi>>;
     using results_t = std::tuple<V<Smi>>;
 
@@ -433,7 +598,7 @@ struct BuiltinCallDescriptor {
   };
 
   struct StringCompare : public Descriptor<StringCompare> {
-    static constexpr auto kFunction = Builtin::kStringCompare;
+    static constexpr auto kFunction = internal::Builtin::kStringCompare;
     using arguments_t = std::tuple<V<String>, V<String>>;
     using results_t = std::tuple<V<Smi>>;
 
@@ -444,7 +609,7 @@ struct BuiltinCallDescriptor {
         base_effects.CanReadMemory().CanAllocateWithoutIdentity();
   };
 
-  template <Builtin B>
+  template <internal::Builtin B>
   struct StringComparison : public Descriptor<StringComparison<B>> {
     static constexpr auto kFunction = B;
     using arguments_t = std::tuple<V<String>, V<String>>;
@@ -456,12 +621,12 @@ struct BuiltinCallDescriptor {
     static constexpr OpEffects kEffects =
         base_effects.CanReadMemory().CanAllocateWithoutIdentity();
   };
-  using StringLessThan = StringComparison<Builtin::kStringLessThan>;
+  using StringLessThan = StringComparison<internal::Builtin::kStringLessThan>;
   using StringLessThanOrEqual =
-      StringComparison<Builtin::kStringLessThanOrEqual>;
+      StringComparison<internal::Builtin::kStringLessThanOrEqual>;
 
   struct StringSubstring : public Descriptor<StringSubstring> {
-    static constexpr auto kFunction = Builtin::kStringSubstring;
+    static constexpr auto kFunction = internal::Builtin::kStringSubstring;
     using arguments_t = std::tuple<V<String>, V<WordPtr>, V<WordPtr>>;
     using results_t = std::tuple<V<String>>;
 
@@ -474,7 +639,7 @@ struct BuiltinCallDescriptor {
 
 #ifdef V8_INTL_SUPPORT
   struct StringToLowerCaseIntl : public Descriptor<StringToLowerCaseIntl> {
-    static constexpr auto kFunction = Builtin::kStringToLowerCaseIntl;
+    static constexpr auto kFunction = internal::Builtin::kStringToLowerCaseIntl;
     using arguments_t = std::tuple<V<String>>;
     using results_t = std::tuple<V<String>>;
 
@@ -489,7 +654,7 @@ struct BuiltinCallDescriptor {
 
 #if V8_ENABLE_WEBASSEMBLY
   struct WasmJSStringEqual : public Descriptor<WasmJSStringEqual> {
-    static constexpr auto kFunction = Builtin::kWasmJSStringEqual;
+    static constexpr auto kFunction = internal::Builtin::kWasmJSStringEqual;
     using arguments_t = std::tuple<V<String>, V<String>, V<WordPtr>>;
     using results_t = std::tuple<V<Boolean>>;
 
@@ -503,7 +668,7 @@ struct BuiltinCallDescriptor {
   };
 
   struct WasmStringCompare : public Descriptor<WasmStringCompare> {
-    static constexpr auto kFunction = Builtin::kWasmStringCompare;
+    static constexpr auto kFunction = internal::Builtin::kWasmStringCompare;
     using arguments_t = std::tuple<V<String>, V<String>>;
     using results_t = std::tuple<V<Smi>>;
 
@@ -515,7 +680,7 @@ struct BuiltinCallDescriptor {
   };
 
   struct WasmStringIndexOf : public Descriptor<WasmStringIndexOf> {
-    static constexpr auto kFunction = Builtin::kWasmStringIndexOf;
+    static constexpr auto kFunction = internal::Builtin::kWasmStringIndexOf;
     using arguments_t = std::tuple<V<String>, V<String>, V<Smi>>;
     using results_t = std::tuple<V<Smi>>;
 
@@ -531,7 +696,8 @@ struct BuiltinCallDescriptor {
 #ifdef V8_INTL_SUPPORT
   struct WasmStringToLowerCaseIntl
       : public Descriptor<WasmStringToLowerCaseIntl> {
-    static constexpr auto kFunction = Builtin::kWasmStringToLowerCaseIntl;
+    static constexpr auto kFunction =
+        internal::Builtin::kWasmStringToLowerCaseIntl;
     using arguments_t = std::tuple<V<String>>;
     using results_t = std::tuple<V<String>>;
 
@@ -546,7 +712,7 @@ struct BuiltinCallDescriptor {
 #endif
 
   struct StringToNumber : public Descriptor<StringToNumber> {
-    static constexpr auto kFunction = Builtin::kStringToNumber;
+    static constexpr auto kFunction = internal::Builtin::kStringToNumber;
     using arguments_t = std::tuple<V<String>>;
     using results_t = std::tuple<V<Number>>;
 
@@ -558,7 +724,7 @@ struct BuiltinCallDescriptor {
   };
 
   struct ToBoolean : public Descriptor<ToBoolean> {
-    static constexpr auto kFunction = Builtin::kToBoolean;
+    static constexpr auto kFunction = internal::Builtin::kToBoolean;
     using arguments_t = std::tuple<V<Object>>;
     using results_t = std::tuple<V<Boolean>>;
 
@@ -569,7 +735,7 @@ struct BuiltinCallDescriptor {
   };
 
   struct ToObject : public Descriptor<ToObject> {
-    static constexpr auto kFunction = Builtin::kToObject;
+    static constexpr auto kFunction = internal::Builtin::kToObject;
     using arguments_t = std::tuple<V<JSPrimitive>>;
     using results_t = std::tuple<V<JSReceiver>>;
 
@@ -580,7 +746,7 @@ struct BuiltinCallDescriptor {
         base_effects.CanReadMemory().CanAllocate();
   };
 
-  template <Builtin B>
+  template <internal::Builtin B>
   struct CreateFunctionContext : public Descriptor<CreateFunctionContext<B>> {
     static constexpr auto kFunction = B;
     using arguments_t = std::tuple<V<ScopeInfo>, V<Word32>>;
@@ -594,12 +760,12 @@ struct BuiltinCallDescriptor {
   };
 
   using FastNewFunctionContextFunction =
-      CreateFunctionContext<Builtin::kFastNewFunctionContextFunction>;
+      CreateFunctionContext<internal::Builtin::kFastNewFunctionContextFunction>;
   using FastNewFunctionContextEval =
-      CreateFunctionContext<Builtin::kFastNewFunctionContextEval>;
+      CreateFunctionContext<internal::Builtin::kFastNewFunctionContextEval>;
 
   struct FastNewClosure : public Descriptor<FastNewClosure> {
-    static constexpr auto kFunction = Builtin::kFastNewClosure;
+    static constexpr auto kFunction = internal::Builtin::kFastNewClosure;
     using arguments_t = std::tuple<V<SharedFunctionInfo>, V<FeedbackCell>>;
     using results_t = std::tuple<V<JSFunction>>;
 
@@ -612,7 +778,7 @@ struct BuiltinCallDescriptor {
   };
 
   struct Typeof : public Descriptor<Typeof> {
-    static constexpr auto kFunction = Builtin::kTypeof;
+    static constexpr auto kFunction = internal::Builtin::kTypeof;
     using arguments_t = std::tuple<V<Object>>;
     using results_t = std::tuple<V<String>>;
 
@@ -624,7 +790,8 @@ struct BuiltinCallDescriptor {
 
   struct CheckTurboshaftWord32Type
       : public Descriptor<CheckTurboshaftWord32Type> {
-    static constexpr auto kFunction = Builtin::kCheckTurboshaftWord32Type;
+    static constexpr auto kFunction =
+        internal::Builtin::kCheckTurboshaftWord32Type;
     using arguments_t = std::tuple<V<Word32>, V<TurboshaftWord32Type>, V<Smi>>;
     using results_t = std::tuple<V<Oddball>>;
     static constexpr bool kNeedsFrameState = false;
@@ -635,7 +802,8 @@ struct BuiltinCallDescriptor {
 
   struct CheckTurboshaftWord64Type
       : public Descriptor<CheckTurboshaftWord64Type> {
-    static constexpr auto kFunction = Builtin::kCheckTurboshaftWord64Type;
+    static constexpr auto kFunction =
+        internal::Builtin::kCheckTurboshaftWord64Type;
     using arguments_t =
         std::tuple<V<Word32>, V<Word32>, V<TurboshaftWord64Type>, V<Smi>>;
     using results_t = std::tuple<V<Oddball>>;
@@ -647,7 +815,8 @@ struct BuiltinCallDescriptor {
 
   struct CheckTurboshaftFloat32Type
       : public Descriptor<CheckTurboshaftFloat32Type> {
-    static constexpr auto kFunction = Builtin::kCheckTurboshaftFloat32Type;
+    static constexpr auto kFunction =
+        internal::Builtin::kCheckTurboshaftFloat32Type;
     using arguments_t =
         std::tuple<V<Float32>, V<TurboshaftFloat64Type>, V<Smi>>;
     using results_t = std::tuple<V<Oddball>>;
@@ -659,7 +828,8 @@ struct BuiltinCallDescriptor {
 
   struct CheckTurboshaftFloat64Type
       : public Descriptor<CheckTurboshaftFloat64Type> {
-    static constexpr auto kFunction = Builtin::kCheckTurboshaftFloat64Type;
+    static constexpr auto kFunction =
+        internal::Builtin::kCheckTurboshaftFloat64Type;
     using arguments_t =
         std::tuple<V<Float64>, V<TurboshaftFloat64Type>, V<Smi>>;
     using results_t = std::tuple<V<Oddball>>;
@@ -672,7 +842,7 @@ struct BuiltinCallDescriptor {
 #ifdef V8_ENABLE_WEBASSEMBLY
 
   struct WasmStringAsWtf8 : public Descriptor<WasmStringAsWtf8> {
-    static constexpr auto kFunction = Builtin::kWasmStringAsWtf8;
+    static constexpr auto kFunction = internal::Builtin::kWasmStringAsWtf8;
     using arguments_t = std::tuple<V<String>>;
     using results_t = std::tuple<V<ByteArray>>;
 
@@ -684,7 +854,7 @@ struct BuiltinCallDescriptor {
   };
 
   struct WasmStringAsWtf16 : public Descriptor<WasmStringAsWtf16> {
-    static constexpr auto kFunction = Builtin::kWasmStringAsWtf16;
+    static constexpr auto kFunction = internal::Builtin::kWasmStringAsWtf16;
     using arguments_t = std::tuple<V<String>>;
     using results_t = std::tuple<V<String>>;
 
@@ -696,7 +866,7 @@ struct BuiltinCallDescriptor {
   };
 
   struct WasmInt32ToHeapNumber : public Descriptor<WasmInt32ToHeapNumber> {
-    static constexpr auto kFunction = Builtin::kWasmInt32ToHeapNumber;
+    static constexpr auto kFunction = internal::Builtin::kWasmInt32ToHeapNumber;
     using arguments_t = std::tuple<V<Word32>>;
     using results_t = std::tuple<V<HeapNumber>>;
 
@@ -709,7 +879,8 @@ struct BuiltinCallDescriptor {
 
   struct WasmInt32ToSharedHeapNumber
       : public Descriptor<WasmInt32ToSharedHeapNumber> {
-    static constexpr auto kFunction = Builtin::kWasmInt32ToSharedHeapNumber;
+    static constexpr auto kFunction =
+        internal::Builtin::kWasmInt32ToSharedHeapNumber;
     using arguments_t = std::tuple<V<Word32>>;
     using results_t = std::tuple<V<HeapNumber>>;
 
@@ -721,7 +892,7 @@ struct BuiltinCallDescriptor {
   };
 
   struct WasmRefFunc : public Descriptor<WasmRefFunc> {
-    static constexpr auto kFunction = Builtin::kWasmRefFunc;
+    static constexpr auto kFunction = internal::Builtin::kWasmRefFunc;
     using arguments_t = std::tuple<V<Word32>, V<Word32>>;
     using results_t = std::tuple<V<WasmFuncRef>>;
 
@@ -734,7 +905,8 @@ struct BuiltinCallDescriptor {
 
   struct WasmAllocateDescriptorStruct
       : public Descriptor<WasmAllocateDescriptorStruct> {
-    static constexpr auto kFunction = Builtin::kWasmAllocateDescriptorStruct;
+    static constexpr auto kFunction =
+        internal::Builtin::kWasmAllocateDescriptorStruct;
     using arguments_t = std::tuple<V<Map>, V<Word32>, V<Object>>;
     using results_t = std::tuple<V<WasmStruct>>;
 
@@ -745,7 +917,7 @@ struct BuiltinCallDescriptor {
   };
 
   struct WasmGetOwnProperty : public Descriptor<WasmGetOwnProperty> {
-    static constexpr auto kFunction = Builtin::kWasmGetOwnProperty;
+    static constexpr auto kFunction = internal::Builtin::kWasmGetOwnProperty;
     using arguments_t = std::tuple<V<Object>, V<Symbol>>;
     using results_t = std::tuple<V<Object>>;
 
@@ -756,7 +928,7 @@ struct BuiltinCallDescriptor {
   };
 
   struct WasmRethrow : public Descriptor<WasmRethrow> {
-    static constexpr auto kFunction = Builtin::kWasmRethrow;
+    static constexpr auto kFunction = internal::Builtin::kWasmRethrow;
     using arguments_t = std::tuple<V<Object>>;
     using results_t = std::tuple<OpIndex>;
 
@@ -767,7 +939,7 @@ struct BuiltinCallDescriptor {
   };
 
   struct WasmThrowRef : public Descriptor<WasmThrowRef> {
-    static constexpr auto kFunction = Builtin::kWasmThrowRef;
+    static constexpr auto kFunction = internal::Builtin::kWasmThrowRef;
     using arguments_t = std::tuple<V<Object>>;
     using results_t = std::tuple<OpIndex>;
 
@@ -778,7 +950,7 @@ struct BuiltinCallDescriptor {
   };
 
   struct WasmMemoryGrow : public Descriptor<WasmMemoryGrow> {
-    static constexpr auto kFunction = Builtin::kWasmMemoryGrow;
+    static constexpr auto kFunction = internal::Builtin::kWasmMemoryGrow;
     using arguments_t = std::tuple<V<Word32>, V<Word32>>;
     using results_t = std::tuple<V<Word32>>;
 
@@ -790,7 +962,8 @@ struct BuiltinCallDescriptor {
   };
 
   struct WasmStringFromCodePoint : public Descriptor<WasmStringFromCodePoint> {
-    static constexpr auto kFunction = Builtin::kWasmStringFromCodePoint;
+    static constexpr auto kFunction =
+        internal::Builtin::kWasmStringFromCodePoint;
     using arguments_t = std::tuple<V<Word32>>;
     using results_t = std::tuple<V<String>>;
 
@@ -803,7 +976,8 @@ struct BuiltinCallDescriptor {
   };
 
   struct WasmStringNewWtf8Array : public Descriptor<WasmStringNewWtf8Array> {
-    static constexpr auto kFunction = Builtin::kWasmStringNewWtf8Array;
+    static constexpr auto kFunction =
+        internal::Builtin::kWasmStringNewWtf8Array;
     using arguments_t = std::tuple<V<Word32>, V<Word32>, V<WasmArray>, V<Smi>>;
     using results_t = std::tuple<V<WasmStringRefNullable>>;
 
@@ -817,7 +991,8 @@ struct BuiltinCallDescriptor {
   };
 
   struct WasmStringNewWtf16Array : public Descriptor<WasmStringNewWtf16Array> {
-    static constexpr auto kFunction = Builtin::kWasmStringNewWtf16Array;
+    static constexpr auto kFunction =
+        internal::Builtin::kWasmStringNewWtf16Array;
     using arguments_t = std::tuple<V<WasmArray>, V<Word32>, V<Word32>>;
     using results_t = std::tuple<V<String>>;
 
@@ -831,7 +1006,8 @@ struct BuiltinCallDescriptor {
   };
 
   struct WasmStringViewWtf8Slice : public Descriptor<WasmStringViewWtf8Slice> {
-    static constexpr auto kFunction = Builtin::kWasmStringViewWtf8Slice;
+    static constexpr auto kFunction =
+        internal::Builtin::kWasmStringViewWtf8Slice;
     using arguments_t = std::tuple<V<ByteArray>, V<Word32>, V<Word32>>;
     using results_t = std::tuple<V<String>>;
 
@@ -844,7 +1020,8 @@ struct BuiltinCallDescriptor {
 
   struct WasmStringViewWtf16Slice
       : public Descriptor<WasmStringViewWtf16Slice> {
-    static constexpr auto kFunction = Builtin::kWasmStringViewWtf16Slice;
+    static constexpr auto kFunction =
+        internal::Builtin::kWasmStringViewWtf16Slice;
     using arguments_t = std::tuple<V<String>, V<Word32>, V<Word32>>;
     using results_t = std::tuple<V<String>>;
 
@@ -857,7 +1034,8 @@ struct BuiltinCallDescriptor {
 
   struct WasmStringEncodeWtf8Array
       : public Descriptor<WasmStringEncodeWtf8Array> {
-    static constexpr auto kFunction = Builtin::kWasmStringEncodeWtf8Array;
+    static constexpr auto kFunction =
+        internal::Builtin::kWasmStringEncodeWtf8Array;
     using arguments_t = std::tuple<V<String>, V<WasmArray>, V<Word32>, V<Smi>>;
     using results_t = std::tuple<V<Word32>>;
 
@@ -870,7 +1048,7 @@ struct BuiltinCallDescriptor {
   };
 
   struct WasmStringToUtf8Array : public Descriptor<WasmStringToUtf8Array> {
-    static constexpr auto kFunction = Builtin::kWasmStringToUtf8Array;
+    static constexpr auto kFunction = internal::Builtin::kWasmStringToUtf8Array;
     using arguments_t = std::tuple<V<String>>;
     using results_t = std::tuple<V<WasmArray>>;
     static constexpr bool kNeedsFrameState = false;
@@ -883,7 +1061,8 @@ struct BuiltinCallDescriptor {
 
   struct WasmStringEncodeWtf16Array
       : public Descriptor<WasmStringEncodeWtf16Array> {
-    static constexpr auto kFunction = Builtin::kWasmStringEncodeWtf16Array;
+    static constexpr auto kFunction =
+        internal::Builtin::kWasmStringEncodeWtf16Array;
     using arguments_t = std::tuple<V<String>, V<WasmArray>, V<Word32>>;
     using results_t = std::tuple<V<Word32>>;
 
@@ -897,7 +1076,7 @@ struct BuiltinCallDescriptor {
   };
 
   struct WasmFloat64ToString : public Descriptor<WasmFloat64ToString> {
-    static constexpr auto kFunction = Builtin::kWasmFloat64ToString;
+    static constexpr auto kFunction = internal::Builtin::kWasmFloat64ToString;
     using arguments_t = std::tuple<V<Float64>>;
     using results_t = std::tuple<V<String>>;
 
@@ -909,7 +1088,7 @@ struct BuiltinCallDescriptor {
   };
 
   struct WasmIntToString : public Descriptor<WasmIntToString> {
-    static constexpr auto kFunction = Builtin::kWasmIntToString;
+    static constexpr auto kFunction = internal::Builtin::kWasmIntToString;
     using arguments_t = std::tuple<V<Word32>, V<Word32>>;
     using results_t = std::tuple<V<String>>;
 
@@ -921,7 +1100,7 @@ struct BuiltinCallDescriptor {
   };
 
   struct WasmStringToDouble : public Descriptor<WasmStringToDouble> {
-    static constexpr auto kFunction = Builtin::kWasmStringToDouble;
+    static constexpr auto kFunction = internal::Builtin::kWasmStringToDouble;
     using arguments_t = std::tuple<V<String>>;
     using results_t = std::tuple<V<Float64>>;
 
@@ -932,7 +1111,8 @@ struct BuiltinCallDescriptor {
   };
 
   struct WasmAllocateFixedArray : public Descriptor<WasmAllocateFixedArray> {
-    static constexpr auto kFunction = Builtin::kWasmAllocateFixedArray;
+    static constexpr auto kFunction =
+        internal::Builtin::kWasmAllocateFixedArray;
     using arguments_t = std::tuple<V<WordPtr>>;
     using results_t = std::tuple<V<FixedArray>>;
 
@@ -943,7 +1123,7 @@ struct BuiltinCallDescriptor {
   };
 
   struct WasmThrow : public Descriptor<WasmThrow> {
-    static constexpr auto kFunction = Builtin::kWasmThrow;
+    static constexpr auto kFunction = internal::Builtin::kWasmThrow;
     using arguments_t = std::tuple<V<Object>, V<FixedArray>>;
     using results_t = std::tuple<OpIndex>;
 
@@ -955,7 +1135,7 @@ struct BuiltinCallDescriptor {
   };
 
   struct WasmI32AtomicWait : public Descriptor<WasmI32AtomicWait> {
-    static constexpr auto kFunction = Builtin::kWasmI32AtomicWait;
+    static constexpr auto kFunction = internal::Builtin::kWasmI32AtomicWait;
     using arguments_t = std::tuple<V<Word32>, V<WordPtr>, V<Word32>, V<BigInt>>;
     using results_t = std::tuple<V<Word32>>;
 
@@ -966,7 +1146,7 @@ struct BuiltinCallDescriptor {
   };
 
   struct WasmI64AtomicWait : public Descriptor<WasmI64AtomicWait> {
-    static constexpr auto kFunction = Builtin::kWasmI64AtomicWait;
+    static constexpr auto kFunction = internal::Builtin::kWasmI64AtomicWait;
     using arguments_t = std::tuple<V<Word32>, V<WordPtr>, V<BigInt>, V<BigInt>>;
     using results_t = std::tuple<V<Word32>>;
 
@@ -977,7 +1157,7 @@ struct BuiltinCallDescriptor {
   };
 
   struct WasmFunctionTableGet : public Descriptor<WasmFunctionTableGet> {
-    static constexpr auto kFunction = Builtin::kWasmFunctionTableGet;
+    static constexpr auto kFunction = internal::Builtin::kWasmFunctionTableGet;
     using arguments_t = std::tuple<V<WordPtr>, V<WordPtr>, V<Word32>>;
     using results_t = std::tuple<V<Object>>;
 
@@ -989,7 +1169,7 @@ struct BuiltinCallDescriptor {
   };
 
   struct WasmTableSetFuncRef : public Descriptor<WasmTableSetFuncRef> {
-    static constexpr auto kFunction = Builtin::kWasmTableSetFuncRef;
+    static constexpr auto kFunction = internal::Builtin::kWasmTableSetFuncRef;
     using arguments_t =
         std::tuple<V<WordPtr>, V<Word32>, V<WordPtr>, V<WasmFuncRef>>;
     using results_t = std::tuple<V<Object>>;
@@ -1001,7 +1181,7 @@ struct BuiltinCallDescriptor {
   };
 
   struct WasmTableSet : public Descriptor<WasmTableSet> {
-    static constexpr auto kFunction = Builtin::kWasmTableSet;
+    static constexpr auto kFunction = internal::Builtin::kWasmTableSet;
     using arguments_t =
         std::tuple<V<WordPtr>, V<Word32>, V<WordPtr>, V<Object>>;
     using results_t = std::tuple<V<Object>>;
@@ -1013,7 +1193,7 @@ struct BuiltinCallDescriptor {
   };
 
   struct WasmTableInit : public Descriptor<WasmTableInit> {
-    static constexpr auto kFunction = Builtin::kWasmTableInit;
+    static constexpr auto kFunction = internal::Builtin::kWasmTableInit;
     using arguments_t =
         std::tuple<V<WordPtr>, V<Word32>, V<Word32>, V<Smi>, V<Smi>, V<Smi>>;
     using results_t = std::tuple<V<Object>>;
@@ -1025,7 +1205,7 @@ struct BuiltinCallDescriptor {
   };
 
   struct WasmTableCopy : public Descriptor<WasmTableCopy> {
-    static constexpr auto kFunction = Builtin::kWasmTableCopy;
+    static constexpr auto kFunction = internal::Builtin::kWasmTableCopy;
     using arguments_t =
         std::tuple<V<WordPtr>, V<WordPtr>, V<WordPtr>, V<Smi>, V<Smi>, V<Smi>>;
     using results_t = std::tuple<V<Object>>;
@@ -1038,7 +1218,7 @@ struct BuiltinCallDescriptor {
   };
 
   struct WasmTableGrow : public Descriptor<WasmTableGrow> {
-    static constexpr auto kFunction = Builtin::kWasmTableGrow;
+    static constexpr auto kFunction = internal::Builtin::kWasmTableGrow;
     using arguments_t = std::tuple<V<Smi>, V<WordPtr>, V<Word32>, V<Object>>;
     using results_t = std::tuple<V<Smi>>;
 
@@ -1050,7 +1230,7 @@ struct BuiltinCallDescriptor {
   };
 
   struct WasmTableFill : public Descriptor<WasmTableFill> {
-    static constexpr auto kFunction = Builtin::kWasmTableFill;
+    static constexpr auto kFunction = internal::Builtin::kWasmTableFill;
     using arguments_t =
         std::tuple<V<WordPtr>, V<WordPtr>, V<Word32>, V<Smi>, V<Object>>;
     using results_t = std::tuple<V<Object>>;
@@ -1062,7 +1242,7 @@ struct BuiltinCallDescriptor {
   };
 
   struct WasmArrayNewSegment : public Descriptor<WasmArrayNewSegment> {
-    static constexpr auto kFunction = Builtin::kWasmArrayNewSegment;
+    static constexpr auto kFunction = internal::Builtin::kWasmArrayNewSegment;
     using arguments_t =
         std::tuple<V<Word32>, V<Word32>, V<Word32>, V<Smi>, V<Smi>, V<Map>>;
     using results_t = std::tuple<V<WasmArray>>;
@@ -1075,7 +1255,7 @@ struct BuiltinCallDescriptor {
   };
 
   struct WasmArrayInitSegment : public Descriptor<WasmArrayInitSegment> {
-    static constexpr auto kFunction = Builtin::kWasmArrayInitSegment;
+    static constexpr auto kFunction = internal::Builtin::kWasmArrayInitSegment;
     using arguments_t = std::tuple<V<Word32>, V<Word32>, V<Word32>, V<Smi>,
                                    V<Smi>, V<Smi>, V<HeapObject>>;
     using results_t = std::tuple<V<Object>>;
@@ -1088,7 +1268,7 @@ struct BuiltinCallDescriptor {
   };
 
   struct WasmStringNewWtf8 : public Descriptor<WasmStringNewWtf8> {
-    static constexpr auto kFunction = Builtin::kWasmStringNewWtf8;
+    static constexpr auto kFunction = internal::Builtin::kWasmStringNewWtf8;
     using arguments_t = std::tuple<V<WordPtr>, V<Word32>, V<Word32>, V<Smi>>;
     using results_t = std::tuple<V<WasmStringRefNullable>>;
 
@@ -1102,7 +1282,7 @@ struct BuiltinCallDescriptor {
   };
 
   struct WasmStringNewWtf16 : public Descriptor<WasmStringNewWtf16> {
-    static constexpr auto kFunction = Builtin::kWasmStringNewWtf16;
+    static constexpr auto kFunction = internal::Builtin::kWasmStringNewWtf16;
     using arguments_t = std::tuple<V<Word32>, V<WordPtr>, V<Word32>>;
     using results_t = std::tuple<V<String>>;
 
@@ -1117,7 +1297,8 @@ struct BuiltinCallDescriptor {
 
   struct WasmStringFromDataSegment
       : public Descriptor<WasmStringFromDataSegment> {
-    static constexpr auto kFunction = Builtin::kWasmStringFromDataSegment;
+    static constexpr auto kFunction =
+        internal::Builtin::kWasmStringFromDataSegment;
     using arguments_t =
         std::tuple<V<Word32>, V<Word32>, V<Word32>, V<Smi>, V<Smi>, V<Smi>>;
     using results_t = std::tuple<V<WasmStringRefNullable>>;
@@ -1131,7 +1312,7 @@ struct BuiltinCallDescriptor {
   };
 
   struct WasmStringConst : public Descriptor<WasmStringConst> {
-    static constexpr auto kFunction = Builtin::kWasmStringConst;
+    static constexpr auto kFunction = internal::Builtin::kWasmStringConst;
     using arguments_t = std::tuple<V<Word32>>;
     using results_t = std::tuple<V<String>>;
 
@@ -1144,7 +1325,7 @@ struct BuiltinCallDescriptor {
   };
 
   struct WasmStringMeasureUtf8 : public Descriptor<WasmStringMeasureUtf8> {
-    static constexpr auto kFunction = Builtin::kWasmStringMeasureUtf8;
+    static constexpr auto kFunction = internal::Builtin::kWasmStringMeasureUtf8;
     using arguments_t = std::tuple<V<String>>;
     using results_t = std::tuple<V<Word32>>;
 
@@ -1155,7 +1336,7 @@ struct BuiltinCallDescriptor {
   };
 
   struct WasmStringMeasureWtf8 : public Descriptor<WasmStringMeasureWtf8> {
-    static constexpr auto kFunction = Builtin::kWasmStringMeasureWtf8;
+    static constexpr auto kFunction = internal::Builtin::kWasmStringMeasureWtf8;
     using arguments_t = std::tuple<V<String>>;
     using results_t = std::tuple<V<Word32>>;
 
@@ -1166,7 +1347,7 @@ struct BuiltinCallDescriptor {
   };
 
   struct WasmStringEncodeWtf8 : public Descriptor<WasmStringEncodeWtf8> {
-    static constexpr auto kFunction = Builtin::kWasmStringEncodeWtf8;
+    static constexpr auto kFunction = internal::Builtin::kWasmStringEncodeWtf8;
     using arguments_t = std::tuple<V<WordPtr>, V<Word32>, V<Word32>, V<String>>;
     using results_t = std::tuple<V<Word32>>;
 
@@ -1179,7 +1360,7 @@ struct BuiltinCallDescriptor {
   };
 
   struct WasmStringEncodeWtf16 : public Descriptor<WasmStringEncodeWtf16> {
-    static constexpr auto kFunction = Builtin::kWasmStringEncodeWtf16;
+    static constexpr auto kFunction = internal::Builtin::kWasmStringEncodeWtf16;
     using arguments_t = std::tuple<V<String>, V<WordPtr>, V<Word32>>;
     using results_t = std::tuple<V<Word32>>;
 
@@ -1192,7 +1373,7 @@ struct BuiltinCallDescriptor {
   };
 
   struct WasmStringEqual : public Descriptor<WasmStringEqual> {
-    static constexpr auto kFunction = Builtin::kWasmStringEqual;
+    static constexpr auto kFunction = internal::Builtin::kWasmStringEqual;
     using arguments_t = std::tuple<V<String>, V<String>>;
     using results_t = std::tuple<V<Word32>>;
 
@@ -1204,7 +1385,8 @@ struct BuiltinCallDescriptor {
   };
 
   struct WasmStringIsUSVSequence : public Descriptor<WasmStringIsUSVSequence> {
-    static constexpr auto kFunction = Builtin::kWasmStringIsUSVSequence;
+    static constexpr auto kFunction =
+        internal::Builtin::kWasmStringIsUSVSequence;
     using arguments_t = std::tuple<V<String>>;
     using results_t = std::tuple<V<Word32>>;
 
@@ -1216,7 +1398,8 @@ struct BuiltinCallDescriptor {
 
   struct WasmStringViewWtf8Advance
       : public Descriptor<WasmStringViewWtf8Advance> {
-    static constexpr auto kFunction = Builtin::kWasmStringViewWtf8Advance;
+    static constexpr auto kFunction =
+        internal::Builtin::kWasmStringViewWtf8Advance;
     using arguments_t = std::tuple<V<ByteArray>, V<Word32>, V<Word32>>;
     using results_t = std::tuple<V<Word32>>;
 
@@ -1228,7 +1411,8 @@ struct BuiltinCallDescriptor {
 
   struct WasmStringViewWtf8Encode
       : public Descriptor<WasmStringViewWtf8Encode> {
-    static constexpr auto kFunction = Builtin::kWasmStringViewWtf8Encode;
+    static constexpr auto kFunction =
+        internal::Builtin::kWasmStringViewWtf8Encode;
     using arguments_t = std::tuple<V<WordPtr>, V<Word32>, V<Word32>,
                                    V<ByteArray>, V<Smi>, V<Smi>>;
     using results_t = std::tuple<V<Word32>, V<Word32>>;
@@ -1243,7 +1427,8 @@ struct BuiltinCallDescriptor {
 
   struct WasmStringViewWtf16Encode
       : public Descriptor<WasmStringViewWtf16Encode> {
-    static constexpr auto kFunction = Builtin::kWasmStringViewWtf16Encode;
+    static constexpr auto kFunction =
+        internal::Builtin::kWasmStringViewWtf16Encode;
     using arguments_t =
         std::tuple<V<WordPtr>, V<Word32>, V<Word32>, V<String>, V<Smi>>;
     using results_t = std::tuple<V<Word32>>;
@@ -1258,7 +1443,8 @@ struct BuiltinCallDescriptor {
 
   struct WasmStringViewWtf16GetCodeUnit
       : public Descriptor<WasmStringViewWtf16GetCodeUnit> {
-    static constexpr auto kFunction = Builtin::kWasmStringViewWtf16GetCodeUnit;
+    static constexpr auto kFunction =
+        internal::Builtin::kWasmStringViewWtf16GetCodeUnit;
     using arguments_t = std::tuple<V<String>, V<Word32>>;
     using results_t = std::tuple<V<Word32>>;
 
@@ -1269,7 +1455,7 @@ struct BuiltinCallDescriptor {
   };
 
   struct WasmStringCodePointAt : public Descriptor<WasmStringCodePointAt> {
-    static constexpr auto kFunction = Builtin::kWasmStringCodePointAt;
+    static constexpr auto kFunction = internal::Builtin::kWasmStringCodePointAt;
     using arguments_t = std::tuple<V<String>, V<Word32>>;
     using results_t = std::tuple<V<Word32>>;
 
@@ -1280,7 +1466,7 @@ struct BuiltinCallDescriptor {
   };
 
   struct WasmStringAsIter : public Descriptor<WasmStringAsIter> {
-    static constexpr auto kFunction = Builtin::kWasmStringAsIter;
+    static constexpr auto kFunction = internal::Builtin::kWasmStringAsIter;
     using arguments_t = std::tuple<V<String>>;
     using results_t = std::tuple<V<WasmStringViewIter>>;
 
@@ -1291,7 +1477,8 @@ struct BuiltinCallDescriptor {
   };
 
   struct WasmStringViewIterNext : public Descriptor<WasmStringViewIterNext> {
-    static constexpr auto kFunction = Builtin::kWasmStringViewIterNext;
+    static constexpr auto kFunction =
+        internal::Builtin::kWasmStringViewIterNext;
     using arguments_t = std::tuple<V<WasmStringViewIter>>;
     using results_t = std::tuple<V<Word32>>;
 
@@ -1304,7 +1491,8 @@ struct BuiltinCallDescriptor {
 
   struct WasmStringViewIterAdvance
       : public Descriptor<WasmStringViewIterAdvance> {
-    static constexpr auto kFunction = Builtin::kWasmStringViewIterAdvance;
+    static constexpr auto kFunction =
+        internal::Builtin::kWasmStringViewIterAdvance;
     using arguments_t = std::tuple<V<WasmStringViewIter>, V<Word32>>;
     using results_t = std::tuple<V<Word32>>;
 
@@ -1317,7 +1505,8 @@ struct BuiltinCallDescriptor {
 
   struct WasmStringViewIterRewind
       : public Descriptor<WasmStringViewIterRewind> {
-    static constexpr auto kFunction = Builtin::kWasmStringViewIterRewind;
+    static constexpr auto kFunction =
+        internal::Builtin::kWasmStringViewIterRewind;
     using arguments_t = std::tuple<V<WasmStringViewIter>, V<Word32>>;
     using results_t = std::tuple<V<Word32>>;
 
@@ -1329,7 +1518,8 @@ struct BuiltinCallDescriptor {
   };
 
   struct WasmStringViewIterSlice : public Descriptor<WasmStringViewIterSlice> {
-    static constexpr auto kFunction = Builtin::kWasmStringViewIterSlice;
+    static constexpr auto kFunction =
+        internal::Builtin::kWasmStringViewIterSlice;
     using arguments_t = std::tuple<V<WasmStringViewIter>, V<Word32>>;
     using results_t = std::tuple<V<String>>;
 
@@ -1341,7 +1531,7 @@ struct BuiltinCallDescriptor {
   };
 
   struct WasmStringHash : public Descriptor<WasmStringHash> {
-    static constexpr auto kFunction = Builtin::kWasmStringHash;
+    static constexpr auto kFunction = internal::Builtin::kWasmStringHash;
     using arguments_t = std::tuple<V<String>>;
     using results_t = std::tuple<V<Word32>>;
 
@@ -1353,7 +1543,8 @@ struct BuiltinCallDescriptor {
 
   struct ThrowDataViewDetachedError
       : public Descriptor<ThrowDataViewDetachedError> {
-    static constexpr auto kFunction = Builtin::kThrowDataViewDetachedError;
+    static constexpr auto kFunction =
+        internal::Builtin::kThrowDataViewDetachedError;
     using arguments_t = std::tuple<>;
     using results_t = std::tuple<OpIndex>;
 
@@ -1365,7 +1556,8 @@ struct BuiltinCallDescriptor {
 
   struct ThrowDataViewOutOfBounds
       : public Descriptor<ThrowDataViewOutOfBounds> {
-    static constexpr auto kFunction = Builtin::kThrowDataViewOutOfBounds;
+    static constexpr auto kFunction =
+        internal::Builtin::kThrowDataViewOutOfBounds;
     using arguments_t = std::tuple<>;
     using results_t = Never;
 
@@ -1376,7 +1568,8 @@ struct BuiltinCallDescriptor {
   };
 
   struct ThrowDataViewTypeError : public Descriptor<ThrowDataViewTypeError> {
-    static constexpr auto kFunction = Builtin::kThrowDataViewTypeError;
+    static constexpr auto kFunction =
+        internal::Builtin::kThrowDataViewTypeError;
     using arguments_t = std::tuple<V<JSDataView>>;
     using results_t = Never;
 
@@ -1389,7 +1582,8 @@ struct BuiltinCallDescriptor {
 
   struct ThrowIndexOfCalledOnNull
       : public Descriptor<ThrowIndexOfCalledOnNull> {
-    static constexpr auto kFunction = Builtin::kThrowIndexOfCalledOnNull;
+    static constexpr auto kFunction =
+        internal::Builtin::kThrowIndexOfCalledOnNull;
     using arguments_t = std::tuple<>;
     using results_t = Never;
 
@@ -1401,7 +1595,8 @@ struct BuiltinCallDescriptor {
 
   struct ThrowToLowerCaseCalledOnNull
       : public Descriptor<ThrowToLowerCaseCalledOnNull> {
-    static constexpr auto kFunction = Builtin::kThrowToLowerCaseCalledOnNull;
+    static constexpr auto kFunction =
+        internal::Builtin::kThrowToLowerCaseCalledOnNull;
     using arguments_t = std::tuple<>;
     using results_t = Never;
 
@@ -1414,7 +1609,7 @@ struct BuiltinCallDescriptor {
   struct WasmFastApiCallTypeCheckAndUpdateIC
       : public Descriptor<WasmFastApiCallTypeCheckAndUpdateIC> {
     static constexpr auto kFunction =
-        Builtin::kWasmFastApiCallTypeCheckAndUpdateIC;
+        internal::Builtin::kWasmFastApiCallTypeCheckAndUpdateIC;
     using arguments_t = std::tuple<V<Object>, V<Object>>;
     using results_t = std::tuple<V<Smi>>;
 
@@ -1426,7 +1621,8 @@ struct BuiltinCallDescriptor {
   };
 
   struct WasmPropagateException : public Descriptor<WasmPropagateException> {
-    static constexpr auto kFunction = Builtin::kWasmPropagateException;
+    static constexpr auto kFunction =
+        internal::Builtin::kWasmPropagateException;
     using arguments_t = std::tuple<>;
     using results_t = Never;
 
@@ -1437,7 +1633,7 @@ struct BuiltinCallDescriptor {
   };
 
   struct WasmFXResume : public Descriptor<WasmFXResume> {
-    static constexpr auto kFunction = Builtin::kWasmFXResume;
+    static constexpr auto kFunction = internal::Builtin::kWasmFXResume;
     using arguments_t = std::tuple<V<WordPtr>>;  // StackMemory to be resumed.
     using results_t = std::tuple<>;
 
@@ -1449,6 +1645,8 @@ struct BuiltinCallDescriptor {
 
 #endif  // V8_ENABLE_WEBASSEMBLY
 };
+
+}  // namespace deprecated
 
 }  // namespace v8::internal::compiler::turboshaft
 

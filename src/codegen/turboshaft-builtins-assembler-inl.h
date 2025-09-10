@@ -40,7 +40,8 @@
   using Float64 = compiler::turboshaft::Float64;                               \
   using RegisterRepresentation = compiler::turboshaft::RegisterRepresentation; \
   using MemoryRepresentation = compiler::turboshaft::MemoryRepresentation;     \
-  using BuiltinCallDescriptor = compiler::turboshaft::BuiltinCallDescriptor;   \
+  using BuiltinCallDescriptor =                                                \
+      compiler::turboshaft::deprecated::BuiltinCallDescriptor;                 \
   using AccessBuilderTS = compiler::turboshaft::AccessBuilderTS;
 
 #define BUILTIN_REDUCER(name)          \
