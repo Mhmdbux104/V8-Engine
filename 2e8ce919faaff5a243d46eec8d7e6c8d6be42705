@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5265eceb_3f738af7",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 15162,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-10T08:53:57Z",
+      "side": 1,
+      "message": "Ah, neat, thanks :)",
+      "parentUuid": "240b4bbb_00b6564d",
+      "range": {
+        "startLine": 15162,
+        "startChar": 31,
+        "endLine": 15162,
+        "endChar": 39
+      },
+      "revId": "2e8ce919faaff5a243d46eec8d7e6c8d6be42705",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a0f6855e_11606a29",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b627e7e_30605348",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4601,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-10T08:53:57Z",
+      "side": 1,
+      "message": "Yea, should be somewhat doable; but as discussed offline, let\u0027s keep the DCHECK to get alerted when we are missing optimizations :D",
+      "parentUuid": "a0f6855e_11606a29",
+      "range": {
+        "startLine": 4598,
+        "startChar": 0,
+        "endLine": 4601,
+        "endChar": 52
+      },
+      "revId": "2e8ce919faaff5a243d46eec8d7e6c8d6be42705",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9b290b39_b32d8191",
@@ -77,6 +125,30 @@
       "writtenOn": "2025-09-10T07:58:44Z",
       "side": 1,
       "message": "Why not `if (has_input()) { UseAny(value_input(); }` ?",
+      "range": {
+        "startLine": 6967,
+        "startChar": 0,
+        "endLine": 6967,
+        "endChar": 19
+      },
+      "revId": "2e8ce919faaff5a243d46eec8d7e6c8d6be42705",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14f4a366_1b709362",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 6967,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-10T08:53:57Z",
+      "side": 1,
+      "message": "Cf the comment above, we still define it in order to avoid needing to special-case it in the register allocator (which otherwise will complain that this input doesn\u0027t have a location constraint or something like that). Shouldn\u0027t be costly, since this is SmiConstant(0), which, as a constant, shouldn\u0027t occupy any register or slot :)",
+      "parentUuid": "9b290b39_b32d8191",
       "range": {
         "startLine": 6967,
         "startChar": 0,
