@@ -763,6 +763,166 @@ bool RegExpMacroAssemblerARM64::SkipUntilBitInTableUseSimd(int advance_by) {
   return v8_flags.regexp_simd && advance_by * char_size() == 1;
 }
 
+void RegExpMacroAssemblerARM64::SkipUntilOneOfMasked(
+    int cp_offset, int advance_by, unsigned both_chars, unsigned both_mask,
+    int max_offset, unsigned chars1, unsigned mask1, unsigned chars2,
+    unsigned mask2, Label* on_match1, Label* on_match2, Label* on_failure) {
+  Label scalar_repeat;
+  const bool use_simd = SkipUntilOneOfMaskedUseSimd(advance_by);
+  const int character_count =
+      4 - base::bits::CountLeadingZeros32(both_chars) / CHAR_BIT;
+  DCHECK_EQ(character_count,
+            4 - base::bits::CountLeadingZeros32(both_mask) / CHAR_BIT);
+  DCHECK_EQ(character_count, 4);  // TODO(pthier): Support other variants.
+  if (use_simd) {
+    // We load the 16 characters from the subject into 4 different vector
+    // registers, each offset by 1. This is required as we want to check 4
+    // contigious characters.
+    // E.g. "This is a sample subject" will be loaded as:
+    // input_vec1 = "This is a sample"
+    // input_vec2 = "his is a sample "
+    // input_vec3 = "is is a sample s"
+    // input_vec4 = "s is a sample su"
+    // We then check each of this vectors against both_mask and both_chars (each
+    // containing 4 characters). Whenever we find a match, we simply delegate
+    // the task of finding the exact match index to the scalar version (getting
+    // the correct index from vector registers is complicated and slower).
+    Label simd_repeat, found, scalar;
+    static constexpr int kVectorSize = 16;
+    const int kCharsPerVector = kVectorSize / char_size();
+
+    // Fallback to scalar version if there are less than kCharsPerVector +
+    // character_count - 1 chars left in the subject. We subtract 1 from
+    // kCharsPerVector because CheckPosition assumes we are reading 1 character
+    // plus max_offset. So the -1 is the the character that is assumed to be
+    // read by default.
+    const int max_stride_offset =
+        max_offset + kCharsPerVector - 1 + character_count - 1;
+    CheckPosition(max_stride_offset, &scalar);
+
+    // Load constants.
+    VRegister both_chars_vec = v0;
+    VRegister both_mask_vec = v1;
+    VRegister chars1_vec = v2;
+    VRegister mask1_vec = v3;
+    VRegister chars2_vec = v4;
+    VRegister mask2_vec = v5;
+    __ Movi(both_chars_vec.V4S(), both_chars);
+    __ Movi(both_mask_vec.V4S(), both_mask);
+    __ Movi(chars1_vec.V4S(), chars1);
+    __ Movi(mask1_vec.V4S(), mask1);
+    __ Movi(chars2_vec.V4S(), chars2);
+    __ Movi(mask2_vec.V4S(), mask2);
+
+    Bind(&simd_repeat);
+
+    // Load next characters into vectors.
+    VRegister input_vec1 = v20;
+    VRegister input_vec2 = v21;
+    VRegister input_vec3 = v22;
+    VRegister input_vec4 = v23;
+
+    Register input_index = x8;
+    __ Add(input_index, input_end(), Operand(current_input_offset(), SXTW));
+    __ Add(input_index, input_index, cp_offset * char_size());
+    __ Ld1(input_vec1.V16B(), MemOperand(input_index));
+    __ Add(input_index, input_index, 1);
+    __ Ld1(input_vec2.V16B(), MemOperand(input_index));
+    __ Add(input_index, input_index, 1);
+    __ Ld1(input_vec3.V16B(), MemOperand(input_index));
+    __ Add(input_index, input_index, 1);
+    __ Ld1(input_vec4.V16B(), MemOperand(input_index));
+
+    // Helper to check if any of 4 input vectors matches. I.e. computes (input &
+    // mask) == characters for each input. If any input matched, |result| is set
+    // to a value != 0. We don't try to compute the exact match index, as this
+    // is rather expensive on ARM64. Instead we use the scalar version to find
+    // the exact match index within a block.
+    VRegister tmp_vec1 = v24;
+    VRegister tmp_vec2 = v25;
+    VRegister tmp_vec3 = v26;
+    VRegister tmp_vec4 = v27;
+    auto AndCheck4CharsSimd = [&](Register result, VRegister characters,
+                                  VRegister mask) {
+      __ And(tmp_vec1.V16B(), mask.V16B(), input_vec1.V16B());
+      __ And(tmp_vec2.V16B(), mask.V16B(), input_vec2.V16B());
+      __ And(tmp_vec3.V16B(), mask.V16B(), input_vec3.V16B());
+      __ And(tmp_vec4.V16B(), mask.V16B(), input_vec4.V16B());
+
+      // Compare each word (4 characters).
+      // This will result in either FFFF or 0000 for each word.
+      __ Cmeq(tmp_vec1.V4S(), characters.V4S(), tmp_vec1.V4S());
+      __ Cmeq(tmp_vec2.V4S(), characters.V4S(), tmp_vec2.V4S());
+      __ Cmeq(tmp_vec3.V4S(), characters.V4S(), tmp_vec3.V4S());
+      __ Cmeq(tmp_vec4.V4S(), characters.V4S(), tmp_vec4.V4S());
+
+      // Combine all results into a single vector.
+      VRegister combined_result = tmp_vec1;
+      __ Orr(combined_result.V16B(), tmp_vec1.V16B(), tmp_vec2.V16B());
+      __ Orr(combined_result.V16B(), combined_result.V16B(), tmp_vec3.V16B());
+      __ Orr(combined_result.V16B(), combined_result.V16B(), tmp_vec4.V16B());
+
+      // Narrow 128-bit combined result to 64-bit. Each 32-bit word is narrowed
+      // to a 16-bit half-word (FFFF becomes FF). The result is written into the
+      // lower 64-bit of combined_result.
+      __ Xtn(combined_result.V4H(), combined_result.V4S());
+      // Move the first lane (lower 64-bit) into a general purpose register.
+      __ Umov(result, combined_result.V1D(), 0);
+    };
+
+    Register result = ReassignRegister(input_index);
+    // Check both_chars with both_mask.
+    AndCheck4CharsSimd(result, both_chars_vec, both_mask_vec);
+    __ Cbnz(result, &found);
+    AdvanceCurrentPosition(kCharsPerVector);
+    CheckPosition(max_stride_offset, &scalar);
+    __ B(&simd_repeat);
+
+    Bind(&found);
+    // Check chars1 with mask1.
+    AndCheck4CharsSimd(result, chars1_vec, mask1_vec);
+    __ Cbnz(result, &scalar);
+    // Check chars2 with mask2.
+    AndCheck4CharsSimd(result, chars2_vec, mask2_vec);
+    __ Cbnz(result, &scalar);
+
+    AdvanceCurrentPosition(kCharsPerVector);
+    CheckPosition(max_stride_offset, &scalar);
+    __ B(&simd_repeat);
+
+    Bind(&scalar);
+  }
+
+  // Scalar version.
+  {
+    Label found;
+    Bind(&scalar_repeat);
+    CheckPosition(max_offset, on_failure);
+    LoadCurrentCharacterUnchecked(cp_offset, character_count);
+    __ And(w10, current_character(), both_mask);
+    __ Cmp(w10, both_chars);
+    __ B(eq, &found);
+    AdvanceCurrentPosition(advance_by);
+    __ B(&scalar_repeat);
+
+    Bind(&found);
+    __ And(w10, current_character(), mask1);
+    __ Cmp(w10, chars1);
+    __ B(eq, on_match1);
+    __ And(w10, current_character(), mask2);
+    __ Cmp(w10, chars2);
+    __ B(eq, on_match2);
+    AdvanceCurrentPosition(advance_by);
+    __ B(&scalar_repeat);
+  }
+}
+
+bool RegExpMacroAssemblerARM64::SkipUntilOneOfMaskedUseSimd(int advance_by) {
+  // We only use SIMD instead of the scalar version if we advance by 1 byte
+  // in each iteration. For higher values the scalar version performs better.
+  return v8_flags.regexp_simd && advance_by * char_size() == 1;
+}
+
 bool RegExpMacroAssemblerARM64::CheckSpecialClassRanges(
     StandardCharacterSet type, Label* on_no_match) {
   // Range checks (c in min..max) are generally implemented by an unsigned
