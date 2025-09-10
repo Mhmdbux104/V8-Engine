@@ -220,6 +220,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "02eafd40_280a0702",
+        "filename": "include/v8-inspector.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-09-10T10:51:55Z",
+      "side": 1,
+      "message": "Sounds good",
+      "parentUuid": "a9b1b5b3_0b711564",
+      "range": {
+        "startLine": 292,
+        "startChar": 15,
+        "endLine": 292,
+        "endChar": 32
+      },
+      "revId": "250071df357fbbebc40e7c5db7482a1523e52b5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "00140dac_f775f92e",
@@ -257,6 +281,30 @@
       "side": 1,
       "message": "Yes, changed that. Can we resolve this ?",
       "parentUuid": "00140dac_f775f92e",
+      "range": {
+        "startLine": 301,
+        "startChar": 70,
+        "endLine": 301,
+        "endChar": 73
+      },
+      "revId": "250071df357fbbebc40e7c5db7482a1523e52b5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26605d0e_c02ca0f2",
+        "filename": "include/v8-inspector.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-09-10T10:51:55Z",
+      "side": 1,
+      "message": "Yes -- you can mark things resolved yourself once you do it.",
+      "parentUuid": "6dbf2382_ff3c8cba",
       "range": {
         "startLine": 301,
         "startChar": 70,
