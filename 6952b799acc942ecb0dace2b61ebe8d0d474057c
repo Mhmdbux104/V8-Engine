@@ -35,6 +35,40 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b3e1d30_4549967b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-09-10T15:36:27Z",
+      "side": 1,
+      "message": "LGTM with minor comments.",
+      "revId": "6952b799acc942ecb0dace2b61ebe8d0d474057c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24808d23_0c92584e",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1319,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-09-10T15:36:27Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this still be `direct_handle`?",
+      "revId": "6952b799acc942ecb0dace2b61ebe8d0d474057c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "580fd9fa_1afc694f",
@@ -54,6 +88,57 @@
         "endLine": 6681,
         "endChar": 8
       },
+      "revId": "6952b799acc942ecb0dace2b61ebe8d0d474057c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0443024b_76d77b83",
+        "filename": "src/wasm/wasm-external-refs.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 963,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-09-10T15:36:27Z",
+      "side": 1,
+      "message": "Unrelated to this CL: You could check if using `Isolate::Current()` instead of passing the isolate is more efficient in terms of code size and performance (also for other external references).",
+      "revId": "6952b799acc942ecb0dace2b61ebe8d0d474057c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d95df3c_dc373e6a",
+        "filename": "src/wasm/wasm-external-refs.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 980,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-09-10T15:36:27Z",
+      "side": 1,
+      "message": "I was surprised by this line, because the load the stack we are switching to as the active stack on the isolate. But then I saw that the builtin updates this already before calling this function.\nCan you add a comment here to mention this?",
+      "revId": "6952b799acc942ecb0dace2b61ebe8d0d474057c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e90670d5_bb91b136",
+        "filename": "src/wasm/wrappers-inl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 457,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-09-10T15:36:27Z",
+      "side": 1,
+      "message": "Other external references return an `int32_t` which is `0` or `1`, instead of returning bool. That would avoid this sign extension, right? Should we use that approach instead here?",
       "revId": "6952b799acc942ecb0dace2b61ebe8d0d474057c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
