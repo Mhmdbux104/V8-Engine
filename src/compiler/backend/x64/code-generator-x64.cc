@@ -481,6 +481,10 @@ class OutOfLineVerifySkippedWriteBarrier final : public OutOfLineCode {
         zone_(gen->zone()) {}
 
   void Generate() final {
+    __ cmpq(object_, Operand(kRootRegister,
+                             IsolateData::last_young_allocation_offset()));
+    __ j(Condition::equal, exit());
+
     if (COMPRESS_POINTERS_BOOL) {
       __ DecompressTagged(value_, value_);
     }
