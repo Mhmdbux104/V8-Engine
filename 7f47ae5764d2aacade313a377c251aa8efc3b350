@@ -16,6 +16,24 @@
       "message": "Hi Clemens,\n\nI have noticed random failures on s390x with `SNaN , NaN` inputs as f32, i.e:\n```\nOperation f32.max on inputs -nan (0xffffdffa) and -nan (0xffb7ad49)\nDifferent results for different configs: [-nan (0xfff7ad49), -nan (0xfff7ad49), -nan (0xfff7ad49), -nan (0xfff7ad49), -nan (0xfff7ad49), -nan (0xfff7ad49), -nan (0xfff7ad49), -nan (0xffffdffa), -nan (0xffffdffa)]\n```\nThis scenario is hard to reproduce on other platforms even when using the same seed `export FUZZTEST_PRNG_SEED\u003dMTEzMzA5ODAyOAAA`.\n\nEssentially it seems like when params are being passed by `f32` they go through `JSToWasmWrapper -\u003e WasmTaggedToFloat32`:\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/src/builtins/js-to-wasm.tq;l\u003d710;bpv\u003d0;bpt\u003d1\n\nWhich essentially does `TruncateFloat64ToFloat32` which turns SNaN to QNaN on most platforms. From here the final result may differ compared to when params are passes as `i32`.\n\nThis CL just skips such scenarios when params are passed as f32, please let me know if you have any alternative suggestions.",
       "revId": "7f47ae5764d2aacade313a377c251aa8efc3b350",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ca99ba8_db13602e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-09-10T12:36:27Z",
+      "side": 1,
+      "message": "Yeah, I see the problem. I wonder why this is no problem on other platforms.\nI don\u0027t see another option, so LGTM. Hopefully this does not hide differences we would care about. If so, we might need another mode where we load the float from memory instead of passing them as parameter. But for now I would assume that the mode that encodes the constants as integers covers all interesting cases already.",
+      "parentUuid": "b6a39f1c_0bf17b73",
+      "revId": "7f47ae5764d2aacade313a377c251aa8efc3b350",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
