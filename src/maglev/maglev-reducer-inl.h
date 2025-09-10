@@ -269,7 +269,13 @@ template <UseReprHintRecording hint>
 ValueNode* MaglevReducer<BaseT>::ConvertInputTo(ValueNode* input,
                                                 ValueRepresentation expected) {
   ValueRepresentation repr = input->properties().value_representation();
-  if (repr == expected) return input;
+  if (repr == expected) {
+    UseRepresentation use_representation;
+    if (CorrespondingUseRepresentation(repr, use_representation)) {
+      input->MaybeRecordUseReprHint(use_representation);
+    }
+    return input;
+  }
   // If the reducer base does not track KNA, it must convert its own input.
   if constexpr (ReducerBaseWithKNA<BaseT>) {
     switch (expected) {
@@ -672,7 +678,10 @@ ValueNode* MaglevReducer<BaseT>::GetTruncatedInt32ForToNumber(
 
   ValueRepresentation representation =
       value->properties().value_representation();
-  if (representation == ValueRepresentation::kInt32) return value;
+  if (representation == ValueRepresentation::kInt32) {
+    // RemoveOverflowChecks(value);
+    return value;
+  }
   if (representation == ValueRepresentation::kUint32) {
     // This node is cheap (no code gen, just a bitcast), so don't cache it.
     return AddNewNodeNoInputConversion<TruncateUint32ToInt32>({value});
@@ -1080,6 +1089,15 @@ MaybeReduceResult MaglevReducer<BaseT>::TryFoldInt32BinaryOperation(
     return TryFoldInt32BinaryOperation<kOperation>(cst_left.value(), cst_right);
   }
   if (std::optional<int>(cst_right) == Int32Identity<kOperation>()) {
+    if (kOperation == Operation::kBitwiseOr &&
+        IsInt32ArithmeticOperationWithOverflowNode(left->opcode())) {
+      // Don't fold the |0 in (a + b)|0 and similar expressions, so that we can
+      // track whether removing the overflow checking from the "a + b" operation
+      // is fine.
+      graph()->set_may_have_truncation();
+      return {};
+    }
+
     // Deopt if {left} is not an Int32.
     EnsureInt32(left);
     if (left->properties().is_conversion()) {

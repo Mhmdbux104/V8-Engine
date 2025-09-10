@@ -184,7 +184,18 @@ class TruncationProcessor {
   }
   PROCESS_TRUNC_CONV(TruncateHoleyFloat64ToInt32)
   PROCESS_TRUNC_CONV(UnsafeHoleyFloat64ToInt32)
-#undef PROCESS_BINOP
+#undef PROCESS_TRUNC_CONV
+
+#define PROCESS_INT32_ARITHMETIC_OPERATION_WITH_OVERFLOW(Op)      \
+  ProcessResult Process(Op* node, const ProcessingState& state) { \
+    PreProcessNode(node, state);                                  \
+    ProcessInt32ArithmeticOperationWithOverflow<Op>(node);        \
+    PostProcessNode(node);                                        \
+    return ProcessResult::kContinue;                              \
+  }
+  INT32_ARITHMETIC_OPERATIONS_WITH_OVERFLOW_NODE_LIST(
+      PROCESS_INT32_ARITHMETIC_OPERATION_WITH_OVERFLOW)
+#undef PROCESS_INT32_ARITHMETIC_OPERATION_WITH_OVERFLOW
 
  private:
   MaglevReducer<TruncationProcessor> reducer_;
@@ -229,6 +240,32 @@ class TruncationProcessor {
         break;
       default:
         UNREACHABLE();
+    }
+  }
+
+  static void RemoveOverflowCheck(ValueNode* value) {
+    switch (value->opcode()) {
+#define CASE(old_op, new_op)                 \
+  case Opcode::k##old_op:                    \
+    value->OverwriteWith(Opcode::k##new_op); \
+    break;
+
+      CASE(Int32AddWithOverflow, Int32Add)
+      CASE(Int32SubtractWithOverflow, Int32Subtract)
+      CASE(Int32MultiplyWithOverflow, Int32Multiply)
+      CASE(Int32DivideWithOverflow, Int32Divide)
+
+#undef CASE
+      default:
+        return;
+    }
+  }
+
+  template <typename NodeT>
+  void ProcessInt32ArithmeticOperationWithOverflow(NodeT* node) {
+    if (node->get_uses_repr_hints().contains_only(
+            UseRepresentation::kTruncatedInt32)) {
+      RemoveOverflowCheck(node);
     }
   }
 
