@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79b4865e_c8e2c272",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1526357
+      },
+      "writtenOn": "2025-09-10T23:45:34Z",
+      "side": 1,
+      "message": "This needs https://chromium-review.googlesource.com/c/chromium/src/+/6937352 to land and sync to v8",
+      "revId": "645bf44ec217c93c7eefe228c786a4a16c435ae2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
