@@ -46,6 +46,23 @@
       },
       "revId": "0a7e2e593eac612f022a516acc961d9e33c0c28c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10e13d33_ac899466",
+        "filename": "test/fuzzer/wasm/fuzzer-common.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-09-10T10:39:35Z",
+      "side": 1,
+      "message": "Ah, but we also should check for `String` here and compare them if they are string.",
+      "revId": "0a7e2e593eac612f022a516acc961d9e33c0c28c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
