@@ -251,7 +251,7 @@ class ScavengerCollector {
   };
   using PinnedObjects = std::vector<PinnedObjectEntry>;
 
-  static const int kMaxScavengerTasks = 8;
+  static const int kMaxScavengerTasks = 4;
   static const int kMainThreadId = 0;
 
   explicit ScavengerCollector(Heap* heap);
