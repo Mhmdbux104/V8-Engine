@@ -328,6 +328,45 @@ Reduction JSInliningHeuristic::Reduce(Node* node) {
     return NoChange();
   }
 
+  auto is_create = [&](IrOpcode::Value op) {
+    switch (op) {
+      case IrOpcode::kJSCreate:
+      case IrOpcode::kJSCreateArguments:
+      case IrOpcode::kJSCreateArray:
+      case IrOpcode::kJSCreateArrayIterator:
+      case IrOpcode::kJSCreateAsyncFunctionObject:
+      case IrOpcode::kJSCreateBoundFunction:
+      case IrOpcode::kJSCreateClosure:
+      case IrOpcode::kJSCreateCollectionIterator:
+      case IrOpcode::kJSCreateIterResultObject:
+      case IrOpcode::kJSCreateStringIterator:
+      case IrOpcode::kJSCreateKeyValueArray:
+      case IrOpcode::kJSCreatePromise:
+      case IrOpcode::kJSCreateLiteralArray:
+      case IrOpcode::kJSCreateLiteralObject:
+      case IrOpcode::kJSCreateLiteralRegExp:
+      case IrOpcode::kJSGetTemplateObject:
+      case IrOpcode::kJSCreateEmptyLiteralArray:
+      case IrOpcode::kJSCreateEmptyLiteralObject:
+      case IrOpcode::kJSCreateFunctionContext:
+      case IrOpcode::kJSCreateWithContext:
+      case IrOpcode::kJSCreateCatchContext:
+      case IrOpcode::kJSCreateBlockContext:
+      case IrOpcode::kJSCreateGeneratorObject:
+      case IrOpcode::kJSCreateObject:
+      case IrOpcode::kJSCreateStringWrapper:
+        return true;
+      default:
+        return false;
+    }
+  };
+
+  for (Node* input : node->inputs()) {
+    if (is_create(input->opcode())) {
+      candidate.could_unblock_escape_analysis = true;
+    }
+  }
+
   // In the general case we remember the candidate for later.
   candidates_.insert(candidate);
   return NoChange();
@@ -870,6 +909,15 @@ Reduction JSInliningHeuristic::InlineCandidate(Candidate const& candidate,
 bool JSInliningHeuristic::CandidateCompare::operator()(
     const Candidate& left, const Candidate& right) const {
   constexpr bool kInlineLeftFirst = true, kInlineRightFirst = false;
+
+  if (left.could_unblock_escape_analysis &&
+      !right.could_unblock_escape_analysis) {
+    return kInlineLeftFirst;
+  }
+  if (right.could_unblock_escape_analysis &&
+      !left.could_unblock_escape_analysis) {
+    return kInlineRightFirst;
+  }
 
   if (right.frequency.IsUnknown()) {
     if (left.frequency.IsUnknown()) {

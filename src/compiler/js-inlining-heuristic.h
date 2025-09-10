@@ -87,6 +87,7 @@ class JSInliningHeuristic final : public AdvancedReducer {
     int total_size = 0;
     int own_size = 0;
     bool has_heapnumber_params = false;
+    bool could_unblock_escape_analysis = false;
   };
 
   // Comparator for candidates.
