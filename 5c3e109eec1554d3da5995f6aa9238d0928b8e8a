@@ -18,6 +18,41 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc51c17d_b9b7c819",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2025-09-10T09:10:47Z",
+      "side": 1,
+      "message": "No, the version is fixed nowadays to 1.3 and we mostly add new things via \"experimental\". New optional fields are backwards compatible in any case (since everything is name-based and not order-based).",
+      "parentUuid": "14ee9ad0_740f919b",
+      "revId": "5c3e109eec1554d3da5995f6aa9238d0928b8e8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0266acaa_f06b6e4f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2025-09-10T09:10:47Z",
+      "side": 1,
+      "message": "protocol lgtm",
+      "revId": "5c3e109eec1554d3da5995f6aa9238d0928b8e8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b2ccc7db_2fc44dee",
