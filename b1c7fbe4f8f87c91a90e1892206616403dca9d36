@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2646fd0e_274354af",
+        "filename": "src/builtins/weak-ref.tq",
+        "patchSetId": 12
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-09-11T21:13:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ae7f8410_e9732fc1",
+      "range": {
+        "startLine": 39,
+        "startChar": 5,
+        "endLine": 39,
+        "endChar": 6
+      },
+      "revId": "b1c7fbe4f8f87c91a90e1892206616403dca9d36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1fb98b8d_cd3e913a",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-09-11T15:58:00Z",
       "side": 1,
       "message": "Can we split off the interesting WeakRef weak pointers from `VisitCustomWeakPointers`? The code here seems correct but is not very nice to read because of the way the filters need to be set up.",
+      "range": {
+        "startLine": 90,
+        "startChar": 17,
+        "endLine": 90,
+        "endChar": 40
+      },
+      "revId": "b1c7fbe4f8f87c91a90e1892206616403dca9d36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f433f42a_1d3b7509",
+        "filename": "src/heap/scavenger.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-09-11T21:13:30Z",
+      "side": 1,
+      "message": "Are you referring to `allow_weakness_`? These should be gone once `WeakCell` and `JSFinalizationRegistry` are also handled weakly.\nWe could introduce a new method, propagate it through all the visitor and call it from the body descriptor, but frankly I doubt it\u0027s worth it,",
+      "parentUuid": "1fb98b8d_cd3e913a",
       "range": {
         "startLine": 90,
         "startChar": 17,
@@ -72,6 +120,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9039e717_aa5d3053",
+        "filename": "src/heap/scavenger.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1194,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-09-11T21:13:30Z",
+      "side": 1,
+      "message": "I will reuse this enum in the next CL for `WeakCell`s which is why I chose a more generic name.",
+      "parentUuid": "fdb1934d_6e5819e0",
+      "range": {
+        "startLine": 1194,
+        "startChar": 35,
+        "endLine": 1194,
+        "endChar": 38
+      },
+      "revId": "b1c7fbe4f8f87c91a90e1892206616403dca9d36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "08275afd_5f72bc3b",
         "filename": "src/heap/scavenger.h",
         "patchSetId": 12
@@ -83,6 +155,30 @@
       "writtenOn": "2025-09-11T15:58:00Z",
       "side": 1,
       "message": "nit: What would const here mean? I don\u0027t think that const transfers over to JSWeakRef.",
+      "range": {
+        "startLine": 214,
+        "startChar": 31,
+        "endLine": 214,
+        "endChar": 36
+      },
+      "revId": "b1c7fbe4f8f87c91a90e1892206616403dca9d36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71e8655b_067997a0",
+        "filename": "src/heap/scavenger.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-09-11T21:13:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "08275afd_5f72bc3b",
       "range": {
         "startLine": 214,
         "startChar": 31,
