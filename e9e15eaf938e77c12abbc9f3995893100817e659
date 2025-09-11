@@ -16,6 +16,40 @@
       "message": "@Thibaud, could you generally review the regalloc parts?\n@Clemens, could you review the new `ZoneAbslBTreeSet` and `DEPS` change?\n\n@Darius: This lowers memory usage from the reproducer somewhat and also speeds it up, but the fundamental issue of tons of blocks due to the `TypeAssertionsPhase` and then tons of copies of the `BlockAssessments` remains.",
       "revId": "e9e15eaf938e77c12abbc9f3995893100817e659",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52c14783_f619857c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-09-11T13:58:34Z",
+      "side": 1,
+      "message": "Nice, LGTM, with one question / comment.",
+      "revId": "e9e15eaf938e77c12abbc9f3995893100817e659",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13133445_477e043b",
+        "filename": "src/compiler/backend/register-allocator-verifier.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-09-11T13:58:34Z",
+      "side": 1,
+      "message": "Do you need to get `map().end()` in every iteration because erasing an element changes the `end()`?\nOtherwise it might be a tiny bit faster to cache `map().end()` like in the old code.",
+      "revId": "e9e15eaf938e77c12abbc9f3995893100817e659",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
