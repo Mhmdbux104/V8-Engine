@@ -1771,6 +1771,7 @@ DEFINE_BOOL(wasm_tier_up, V8_ENABLE_TURBOFAN_BOOL,
             "have an effect)")
 DEFINE_BOOL(wasm_dynamic_tiering, V8_ENABLE_TURBOFAN_BOOL,
             "enable dynamic tier up to the optimizing compiler")
+DEFINE_NEG_IMPLICATION(wasm_tier_up, wasm_dynamic_tiering)
 DEFINE_NEG_NEG_IMPLICATION(liftoff, wasm_dynamic_tiering)
 DEFINE_BOOL(wasm_sync_tier_up, false,
             "run tier up jobs synchronously for testing")
