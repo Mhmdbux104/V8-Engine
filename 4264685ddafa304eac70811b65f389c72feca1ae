@@ -3,6 +3,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "eb521f5d_c3e0d5c9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-09-11T04:46:03Z",
+      "side": 1,
+      "message": "Looks good to me.",
+      "revId": "4264685ddafa304eac70811b65f389c72feca1ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "2b6bb7ef_ffbb05f6",
         "filename": "src/codegen/constant-pool.cc",
         "patchSetId": 1
@@ -14,6 +31,40 @@
       "writtenOn": "2025-09-10T10:37:28Z",
       "side": 1,
       "message": "All the changes of constant-pool.cc belong to risc-v version.",
+      "revId": "4264685ddafa304eac70811b65f389c72feca1ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8d0764e_51b40f7e",
+        "filename": "src/codegen/constant-pool.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 569,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-09-11T04:46:03Z",
+      "side": 1,
+      "message": "Nit: I\u0027d typically put the expected value as the first argument to `DCHECK_EQ`. It sometimes leads to more understandable prints when the checks fail.",
+      "revId": "4264685ddafa304eac70811b65f389c72feca1ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4dde55b1_1b14d197",
+        "filename": "src/codegen/riscv/macro-assembler-riscv.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 7455,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-09-11T04:46:03Z",
+      "side": 1,
+      "message": "Maybe explain this a bit better?\n\n```\n// If the RCV extension is enabled, we may have to emit multiple NOPs to have\n// enough space for patching in the deopt trampoline.\n```",
       "revId": "4264685ddafa304eac70811b65f389c72feca1ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
