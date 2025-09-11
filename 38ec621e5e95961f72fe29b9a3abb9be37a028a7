@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "26873a7d_9ef4c3c1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4344956
+      },
+      "writtenOn": "2025-09-11T09:13:11Z",
+      "side": 1,
+      "message": "Thanks for your review. I think this is not a bug but returning error as early as possible can prevent the caller from continuing to call stopSamplingHeapProfile or do some unnecessary operations.",
+      "parentUuid": "984f232a_ba986faf",
+      "revId": "38ec621e5e95961f72fe29b9a3abb9be37a028a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "275a2fe7_9afe1058",
         "filename": "src/inspector/v8-heap-profiler-agent-impl.cc",
         "patchSetId": 1
