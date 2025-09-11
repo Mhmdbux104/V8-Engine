@@ -16,6 +16,46 @@
       "message": "Please help review this PR, thank you very much !",
       "revId": "38ec621e5e95961f72fe29b9a3abb9be37a028a7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "984f232a_ba986faf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1369666
+      },
+      "writtenOn": "2025-09-11T08:40:40Z",
+      "side": 1,
+      "message": "The need for this bug is unclear to me. Can you explain what goes wrong when this returns success when the profiler is already running? Is there a bug report?",
+      "revId": "38ec621e5e95961f72fe29b9a3abb9be37a028a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "275a2fe7_9afe1058",
+        "filename": "src/inspector/v8-heap-profiler-agent-impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 577,
+      "author": {
+        "id": 1369666
+      },
+      "writtenOn": "2025-09-11T08:40:40Z",
+      "side": 1,
+      "message": "This doesn\u0027t sound like an error. I think \"The heap profiler has already been started\" would be clearer.",
+      "range": {
+        "startLine": 577,
+        "startChar": 34,
+        "endLine": 577,
+        "endChar": 68
+      },
+      "revId": "38ec621e5e95961f72fe29b9a3abb9be37a028a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
