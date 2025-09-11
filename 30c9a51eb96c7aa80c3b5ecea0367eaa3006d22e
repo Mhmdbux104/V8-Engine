@@ -16,6 +16,23 @@
       "message": "LGTM.",
       "revId": "30c9a51eb96c7aa80c3b5ecea0367eaa3006d22e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef59ed5e_f7ceefd4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-09-11T08:07:07Z",
+      "side": 1,
+      "message": "Looks like the \"code owners\" requirement is having a hard time with this one...",
+      "revId": "30c9a51eb96c7aa80c3b5ecea0367eaa3006d22e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
