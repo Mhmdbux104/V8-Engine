@@ -90,6 +90,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "23ba39a2_601286c2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-09-11T07:56:17Z",
+      "side": 1,
+      "message": "Honestly I don\u0027t have a good gut feeling what is best here. What does TF do?\n\nI wouldn\u0027t do anything, until we find a good example on-the-wild (or in the benchmarks).",
+      "parentUuid": "01869d6a_f354d5ec",
+      "revId": "2b84ea6e560e24158f6cd91f5c7e55dde64e561e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3f308817_e0fd0f0b",
         "filename": "src/maglev/maglev-graph-builder.cc",
         "patchSetId": 5
@@ -220,6 +238,30 @@
       "side": 1,
       "message": "I\u0027ve rewritten this to use NodeType helpers.",
       "parentUuid": "ba270ed5_111b15bc",
+      "range": {
+        "startLine": 12251,
+        "startChar": 0,
+        "endLine": 12253,
+        "endChar": 66
+      },
+      "revId": "2b84ea6e560e24158f6cd91f5c7e55dde64e561e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a43dfc4_8650f77c",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 12253,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-09-11T07:56:17Z",
+      "side": 1,
+      "message": "Looks nice!",
+      "parentUuid": "4dc53e33_2e312a05",
       "range": {
         "startLine": 12251,
         "startChar": 0,
