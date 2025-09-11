@@ -16,6 +16,24 @@
       "message": "side-note: can we also bump the min windows version? I think win10 is slightly outdated.",
       "revId": "97860022e5854105c35f7dda436407efe8e8f3a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "818e72d6_f30190f4",
+        "filename": "builders/crossbench.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1538487
+      },
+      "writtenOn": "2025-09-11T22:30:18Z",
+      "side": 1,
+      "message": "Done.\n\nI checked to make sure sure the `luci.flex.try` pool has enough [Windows 11 machines](https://chromium-swarm.appspot.com/botlist?c\u003did\u0026c\u003dtask\u0026c\u003dos\u0026c\u003dstatus\u0026d\u003dasc\u0026f\u003dcpu%3Ax86-64\u0026f\u003dpool%3Aluci.flex.try\u0026f\u003dos%3AWindows-11\u0026k\u003dos\u0026s\u003did)\n\nHowever, I wasn\u0027t able to test this change with the LED command. I am getting `rpc error: code \u003d InvalidArgument desc \u003d bad request: build: pool: luci.flex.try not allowed` error. It seems we need to stop using the `luci.flex.try` pool soon.",
+      "parentUuid": "de507448_f566efa2",
+      "revId": "97860022e5854105c35f7dda436407efe8e8f3a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
