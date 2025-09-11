@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "aa1606b0_02fd3f01",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-09-11T10:44:53Z",
+      "side": 1,
+      "message": "~2.5x on JetStream2/regex-dna-SP on M3.",
+      "parentUuid": "5073a807_9a095516",
+      "revId": "b866926a49d6dd3afbae96e97821958f5493d5b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "445ad3e0_4c7d0b2a",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 4
@@ -69,6 +87,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a46bf657_8316edf3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-09-11T10:44:53Z",
+      "side": 1,
+      "message": "Appreciate it, thanks!",
+      "parentUuid": "89fe5d32_501b32e5",
+      "revId": "b866926a49d6dd3afbae96e97821958f5493d5b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "54e44a53_56ce6902",
@@ -82,6 +118,24 @@
       "writtenOn": "2025-09-11T05:00:44Z",
       "side": 1,
       "message": "nit: kBitsPerByte is much more common in v8. Also, this requires `mode_ \u003d\u003d  LATIN1`, right?",
+      "revId": "b866926a49d6dd3afbae96e97821958f5493d5b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5706b08a_ae580007",
+        "filename": "src/regexp/arm64/regexp-macro-assembler-arm64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 773,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-09-11T10:44:53Z",
+      "side": 1,
+      "message": "Yeah right now `character_count \u003d\u003d 4` implies `mode_ \u003d\u003d LATIN1`. In general it should work with minor tweaks. Added a `DCHECK` + `TODO`",
+      "parentUuid": "54e44a53_56ce6902",
       "revId": "b866926a49d6dd3afbae96e97821958f5493d5b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -103,6 +157,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "789ade2e_4306e1fb",
+        "filename": "src/regexp/arm64/regexp-macro-assembler-arm64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 774,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-09-11T10:44:53Z",
+      "side": 1,
+      "message": "No. the previous line is for `both_chars`. This line checks that the number of characters for `both_chars` and `both_mask` are equal.",
+      "parentUuid": "f506dca8_1c9028eb",
+      "revId": "b866926a49d6dd3afbae96e97821958f5493d5b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6f210d3b_79a54177",
@@ -116,6 +188,30 @@
       "writtenOn": "2025-09-11T05:00:44Z",
       "side": 1,
       "message": "```suggestion\n    // contiguous characters.\n```",
+      "range": {
+        "startLine": 780,
+        "startChar": 7,
+        "endLine": 780,
+        "endChar": 17
+      },
+      "revId": "b866926a49d6dd3afbae96e97821958f5493d5b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7481928b_5b4a66ab",
+        "filename": "src/regexp/arm64/regexp-macro-assembler-arm64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 780,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-09-11T10:44:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6f210d3b_79a54177",
       "range": {
         "startLine": 780,
         "startChar": 7,
@@ -149,6 +245,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0298efae_47749ba9",
+        "filename": "src/regexp/arm64/regexp-macro-assembler-arm64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 786,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-09-11T10:44:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9c643c08_6602d1c0",
+      "range": {
+        "startLine": 786,
+        "startChar": 29,
+        "endLine": 786,
+        "endChar": 33
+      },
+      "revId": "b866926a49d6dd3afbae96e97821958f5493d5b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c18cddde_3dfb282d",
@@ -162,6 +282,24 @@
       "writtenOn": "2025-09-10T16:16:28Z",
       "side": 1,
       "message": "There is already a constant `kQRegSize` defined in `src/codegen/arm64/constants-arm64.h`.",
+      "revId": "b866926a49d6dd3afbae96e97821958f5493d5b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "037a98f4_833b1938",
+        "filename": "src/regexp/arm64/regexp-macro-assembler-arm64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 791,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-09-11T10:44:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c18cddde_3dfb282d",
       "revId": "b866926a49d6dd3afbae96e97821958f5493d5b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -183,6 +321,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3fa6e51_f5dcc893",
+        "filename": "src/regexp/arm64/regexp-macro-assembler-arm64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 830,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-09-11T10:44:53Z",
+      "side": 1,
+      "message": "I wasn\u0027t aware that `LDUR` can deal with Q registers. Thanks for the input!",
+      "parentUuid": "d2420e88_7a9b7823",
+      "revId": "b866926a49d6dd3afbae96e97821958f5493d5b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "085a6582_26f27f9d",
@@ -196,6 +352,24 @@
       "writtenOn": "2025-09-10T16:16:28Z",
       "side": 1,
       "message": "This instruction could be an operation that executes in parallel with the previous one, i.e.:\n\n    __ Orr(tmp_vec3.V16B(), tmp_vec3.V16B(), tmp_vec4.V16B());",
+      "revId": "b866926a49d6dd3afbae96e97821958f5493d5b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd484d46_53038dcb",
+        "filename": "src/regexp/arm64/regexp-macro-assembler-arm64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 862,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-09-11T10:44:53Z",
+      "side": 1,
+      "message": "Good point!",
+      "parentUuid": "085a6582_26f27f9d",
       "revId": "b866926a49d6dd3afbae96e97821958f5493d5b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -235,6 +409,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "06439dfc_4dc4d181",
+        "filename": "src/regexp/arm64/regexp-macro-assembler-arm64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 863,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-09-11T10:44:53Z",
+      "side": 1,
+      "message": "Nice idea!",
+      "parentUuid": "a2c19216_db276915",
+      "revId": "b866926a49d6dd3afbae96e97821958f5493d5b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "83502f78_3d9df61c",
@@ -248,6 +440,24 @@
       "writtenOn": "2025-09-10T16:16:28Z",
       "side": 1,
       "message": "FYI a slightly shorter version is:\n\n    __ Fmov(result, combined_result.D());",
+      "revId": "b866926a49d6dd3afbae96e97821958f5493d5b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c33dd37a_c644dcb9",
+        "filename": "src/regexp/arm64/regexp-macro-assembler-arm64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 870,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-09-11T10:44:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "83502f78_3d9df61c",
       "revId": "b866926a49d6dd3afbae96e97821958f5493d5b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -269,6 +479,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "27b7bcf9_08a169f6",
+        "filename": "src/regexp/arm64/regexp-macro-assembler-arm64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 902,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-09-11T10:44:53Z",
+      "side": 1,
+      "message": "We can deal with more than 16 characters here. The SIMD path is not always executed. Would like to keep this as is.",
+      "parentUuid": "9c81adb4_ea8b7b61",
+      "revId": "b866926a49d6dd3afbae96e97821958f5493d5b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "39bcb4c4_72295a8c",
@@ -282,6 +510,30 @@
       "writtenOn": "2025-09-11T05:00:44Z",
       "side": 1,
       "message": "```suggestion\n  // We only use SIMD instead of the scalar version if we advance by 1 character\n```",
+      "range": {
+        "startLine": 921,
+        "startChar": 71,
+        "endLine": 921,
+        "endChar": 75
+      },
+      "revId": "b866926a49d6dd3afbae96e97821958f5493d5b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2fe2afdf_0f6f8962",
+        "filename": "src/regexp/arm64/regexp-macro-assembler-arm64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 921,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-09-11T10:44:53Z",
+      "side": 1,
+      "message": "It is actually 1 byte (`advance_by * char_size() \u003d\u003d 1`).",
+      "parentUuid": "39bcb4c4_72295a8c",
       "range": {
         "startLine": 921,
         "startChar": 71,
