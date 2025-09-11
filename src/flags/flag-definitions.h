@@ -2395,11 +2395,7 @@ DEFINE_BOOL_READONLY(verify_heap, false,
                      "verify heap pointers before and after GC")
 #endif
 #if V8_VERIFY_WRITE_BARRIERS
-#ifdef ENABLE_SLOW_DCHECKS
 DEFINE_BOOL(verify_write_barriers, true, "verify skipped write barriers")
-#else
-DEFINE_BOOL(verify_write_barriers, false, "verify skipped write barriers")
-#endif  // ENABLE_SLOW_DCHECKS
 #else   // V8_VERIFY_WRITE_BARRIERS
 DEFINE_BOOL_READONLY(verify_write_barriers, false,
                      "verify skipped write barriers")
