@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6d88d9fc_680e72f7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1369666
+      },
+      "writtenOn": "2025-09-11T11:22:21Z",
+      "side": 1,
+      "message": "But returning an error could also cause the caller to retry, or prevent it from continuing with the heap profile even though one is underway. If you aren\u0027t seeing any buggy behavior as a result of this, it\u0027s best not to change it.",
+      "parentUuid": "26873a7d_9ef4c3c1",
+      "revId": "38ec621e5e95961f72fe29b9a3abb9be37a028a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "275a2fe7_9afe1058",
         "filename": "src/inspector/v8-heap-profiler-agent-impl.cc",
         "patchSetId": 1
