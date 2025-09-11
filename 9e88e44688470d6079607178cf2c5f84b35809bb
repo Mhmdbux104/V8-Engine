@@ -20,6 +20,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "7384bb6c_e70239eb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-09-11T16:07:07Z",
+      "side": 1,
+      "message": "LGTM with question",
+      "revId": "9e88e44688470d6079607178cf2c5f84b35809bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "e3db0ae9_242c76c5",
         "filename": "src/runtime/runtime-wasm.cc",
         "patchSetId": 1
@@ -60,6 +77,23 @@
         "endLine": 6,
         "endChar": 55
       },
+      "revId": "9e88e44688470d6079607178cf2c5f84b35809bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2de2b4f4_b5e96de6",
+        "filename": "test/unittests/wasm/wasm-disassembler-unittest-custom-descriptors.wat.inc",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-09-11T16:07:07Z",
+      "side": 1,
+      "message": "Just to clarify: This `exact` is not wrapped in parentheses (i.e., `ref.cast_desc (exact $type0)`), because it\u0027s an instruction immediate, unlike, e.g., in other places, e.g., in https://github.com/WebAssembly/custom-descriptors/blob/a2f5769af645af4c89f5c65a385b4c9d4ca2c4bf/proposals/custom-descriptors/Overview.md?plain\u003d1#L331, right?",
       "revId": "9e88e44688470d6079607178cf2c5f84b35809bb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
