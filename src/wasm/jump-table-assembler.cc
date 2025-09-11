@@ -714,24 +714,24 @@ void JumpTableAssembler::EmitLazyCompileJumpSlot(uint32_t func_index,
 
 bool JumpTableAssembler::EmitJumpSlot(Address target) {
   static_assert(kInstrSize == kInt32Size);
-  static_assert(kJumpTableSlotSize == 2 * kInstrSize);
+  static_assert(kJumpTableSlotSize == 1 * kInstrSize);
+
   intptr_t relative_target = target - pc_;
-  if (!is_int32(relative_target)) {
-    return false;
-  }
+  if (!is_int21(relative_target)) return false;
 
-  uint32_t inst[kJumpTableSlotSize / kInstrSize] = {kNopByte, kNopByte};
-  int64_t high_20 = (relative_target + 0x800) >> 12;
-  int64_t low_12 = int64_t(relative_target) << 52 >> 52;
-  inst[0] = (RO_AUIPC | (t6.code() << kRdShift) |
-             int32_t(high_20 << kImm20Shift));  // auipc t6, high_20
-  inst[1] =
-      (RO_JALR | (zero_reg.code() << kRdShift) | (t6.code() << kRs1Shift) |
-       int32_t(low_12 << kImm12Shift));  // jalr t6, t6, low_12
+  int32_t imm21 = static_cast<int32_t>(relative_target);
+  DCHECK(((imm21 & 1) == 0));
+  uint32_t instr = RO_JAL | (zero_reg.code() << kRdShift) |
+                   (imm21 & 0xff000) |          // bits 19-12
+                   ((imm21 & 0x800) << 9) |     // bit  11
+                   ((imm21 & 0x7fe) << 20) |    // bits 10-1
+                   ((imm21 & 0x100000) << 11);  // bit  20
 
-  // This function is also used for patching existing jump slots and the writes
-  // need to be atomic.
-  emit<uint64_t>(*reinterpret_cast<uint64_t*>(inst), kRelaxedStore);
+  // This function is also used for patching existing jump slots, so both
+  // the writes here and the reads from the CPU (or simulator) have to be
+  // atomic. For that reason, we can't construct the jump offset across
+  // multiple instructions using 'auipc' and 'jalr'.
+  emit(instr);
   return true;
 }
 
