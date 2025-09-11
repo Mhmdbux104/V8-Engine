@@ -126,6 +126,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "23aaff86_d6039162",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-09-11T08:10:58Z",
+      "side": 1,
+      "message": "Interesting... As I said, not gut feeling. Maybe try in a follow up and see the impact in the benchmarks?",
+      "parentUuid": "301bc568_b4f46c3d",
+      "revId": "2b84ea6e560e24158f6cd91f5c7e55dde64e561e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3f308817_e0fd0f0b",
         "filename": "src/maglev/maglev-graph-builder.cc",
         "patchSetId": 5
