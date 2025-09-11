@@ -96,14 +96,9 @@ V8_OBJECT class WeakCell : public HeapObjectLayout {
                            WriteBarrierMode mode = UPDATE_WRITE_BARRIER);
 
   inline Tagged<UnionOf<Symbol, JSReceiver, Undefined>> target() const;
-  inline void set_target(Tagged<UnionOf<Symbol, JSReceiver, Undefined>> value,
-                         WriteBarrierMode mode = UPDATE_WRITE_BARRIER);
 
   inline Tagged<UnionOf<Symbol, JSReceiver, Undefined>> unregister_token()
       const;
-  inline void set_unregister_token(
-      Tagged<UnionOf<Symbol, JSReceiver, Undefined>> value,
-      WriteBarrierMode mode = UPDATE_WRITE_BARRIER);
 
   inline Tagged<UnionOf<WeakCell, Undefined>> prev() const;
   inline void set_prev(Tagged<UnionOf<WeakCell, Undefined>> value,
@@ -144,10 +139,18 @@ V8_OBJECT class WeakCell : public HeapObjectLayout {
   inline void RemoveFromFinalizationRegistryCells(Isolate* isolate);
 
  private:
+  inline void set_target(Tagged<UnionOf<Symbol, JSReceiver, Undefined>> value,
+                         WriteBarrierMode mode = UPDATE_WRITE_BARRIER);
+  inline void set_unregister_token(
+      Tagged<UnionOf<Symbol, JSReceiver, Undefined>> value,
+      WriteBarrierMode mode = UPDATE_WRITE_BARRIER);
+
   friend class JSFinalizationRegistry;
   friend class MarkCompactCollector;
   template <typename ConcreteVisitor>
   friend class MarkingVisitorBase;
+  friend class Scavenger;
+  friend class ScavengerCollector;
   friend class TorqueGeneratedWeakCellAsserts;
   friend class V8HeapExplorer;
 
