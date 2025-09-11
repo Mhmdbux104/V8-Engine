@@ -16,6 +16,24 @@
       "message": "LGTM. We are at version 104 already though... but it\u0027s also fine to roll the older one clean first.",
       "revId": "a2a329fd827c5c72b74d61bb99a491acc29dc5a4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe17836a_dd41a5a5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-09-11T09:47:58Z",
+      "side": 1,
+      "message": "Yeah I like to roll the patch as small as possible, in case the error hid other errors in the same roll.",
+      "parentUuid": "a8bb8d30_a72cf970",
+      "revId": "a2a329fd827c5c72b74d61bb99a491acc29dc5a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
