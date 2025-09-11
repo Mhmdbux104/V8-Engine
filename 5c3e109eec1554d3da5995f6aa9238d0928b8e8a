@@ -53,6 +53,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0987b174_1a5b7ff7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2025-09-11T16:33:35Z",
+      "side": 1,
+      "message": "LGTM with nit",
+      "revId": "5c3e109eec1554d3da5995f6aa9238d0928b8e8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b2ccc7db_2fc44dee",
@@ -95,6 +112,53 @@
         "startChar": 0,
         "endLine": 288,
         "endChar": 48
+      },
+      "revId": "5c3e109eec1554d3da5995f6aa9238d0928b8e8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "832772cd_0a96ff05",
+        "filename": "src/inspector/v8-heap-profiler-agent-impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2025-09-11T16:33:35Z",
+      "side": 1,
+      "message": "Fair I guess... I see we can\u0027t really set this in the pdl",
+      "parentUuid": "6058169e_64651ee0",
+      "range": {
+        "startLine": 288,
+        "startChar": 0,
+        "endLine": 288,
+        "endChar": 48
+      },
+      "revId": "5c3e109eec1554d3da5995f6aa9238d0928b8e8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd27608b_02c0dec7",
+        "filename": "test/inspector/heap-profiler/sampling-heap-profiler-call-stack.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2025-09-11T16:33:35Z",
+      "side": 1,
+      "message": "nit: maybe return false here\n```suggestion\n  assertFalse(await captureProfilerWithDepth(0));\n```",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 36
       },
       "revId": "5c3e109eec1554d3da5995f6aa9238d0928b8e8a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
