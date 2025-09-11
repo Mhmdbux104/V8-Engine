@@ -1,0 +1,16 @@
+#!special-case-list-v2
+
+#############################################################################
+# UBSan ignorelist.
+# Documentation: https://clang.llvm.org/docs/SanitizerSpecialCaseList.html
+
+# This exists to remove instrumentation from the (usually) defaulted
+# compiler config that enables `-fsanitize=array-bounds` in Chromium.
+# See also: https://crbug.com/386992829
+
+#############################################################################
+# V8
+
+# SmallVector<T>
+# See also: https://crbug.com/429783018
+type:v8::base::SmallVector*
