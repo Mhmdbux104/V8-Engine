@@ -37,6 +37,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "2c7dbbce_d5f0b316",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-09-11T17:09:52Z",
+      "side": 1,
+      "message": "Thanks for the review! Question answered; landing.",
+      "revId": "9e88e44688470d6079607178cf2c5f84b35809bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "e3db0ae9_242c76c5",
         "filename": "src/runtime/runtime-wasm.cc",
         "patchSetId": 1
@@ -94,6 +111,24 @@
       "writtenOn": "2025-09-11T16:07:07Z",
       "side": 1,
       "message": "Just to clarify: This `exact` is not wrapped in parentheses (i.e., `ref.cast_desc (exact $type0)`), because it\u0027s an instruction immediate, unlike, e.g., in other places, e.g., in https://github.com/WebAssembly/custom-descriptors/blob/a2f5769af645af4c89f5c65a385b4c9d4ca2c4bf/proposals/custom-descriptors/Overview.md?plain\u003d1#L331, right?",
+      "revId": "9e88e44688470d6079607178cf2c5f84b35809bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d81bfe7_94e4e5e5",
+        "filename": "test/unittests/wasm/wasm-disassembler-unittest-custom-descriptors.wat.inc",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-09-11T17:09:52Z",
+      "side": 1,
+      "message": "Great question. Technically, it\u0027s not wrapped because that\u0027s how we choose print it :P\nIt follows the style of `ref.cast null $type0`, which is a bit of a historical artifact but nicely concise.\nArguably the most formally correct way to print a nullable exact reftype immediate would be `ref.cast (ref null (exact $type0))`, but just as arguably compared to the status quo that would just add verbosity without benefit to human readers. So I\u0027ll leave it as is until there\u0027s a tangible reason to change it.",
+      "parentUuid": "2de2b4f4_b5e96de6",
       "revId": "9e88e44688470d6079607178cf2c5f84b35809bb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
