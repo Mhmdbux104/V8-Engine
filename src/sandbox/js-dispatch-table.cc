@@ -85,12 +85,6 @@ void JSDispatchTable::InitializePreAllocatedEntry(Space* space,
                                 parameter_count, space->allocate_black());
 }
 
-#if V8_VERIFY_WRITE_BARRIERS
-bool JSDispatchTable::IsMarked(JSDispatchHandle handle) {
-  return at(HandleToIndex(handle)).IsMarked();
-}
-#endif  // V8_VERIFY_WRITE_BARRIERS
-
 void JSDispatchTable::PrintEntry(JSDispatchHandle handle) {
   uint32_t index = HandleToIndex(handle);
   i::PrintF("JSDispatchEntry @ %p\n", &at(index));
