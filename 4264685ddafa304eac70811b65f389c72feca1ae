@@ -60,6 +60,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "002c1053_0522f32f",
+        "filename": "src/codegen/constant-pool.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 564,
+      "author": {
+        "id": 4043735
+      },
+      "writtenOn": "2025-09-11T06:45:53Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "0fa52d6f_1ed7d601",
+      "range": {
+        "startLine": 559,
+        "startChar": 2,
+        "endLine": 564,
+        "endChar": 3
+      },
+      "revId": "4264685ddafa304eac70811b65f389c72feca1ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "c8d0764e_51b40f7e",
         "filename": "src/codegen/constant-pool.cc",
         "patchSetId": 1
@@ -77,6 +101,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "bb295dce_4cead100",
+        "filename": "src/codegen/constant-pool.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 569,
+      "author": {
+        "id": 4043735
+      },
+      "writtenOn": "2025-09-11T06:45:53Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "c8d0764e_51b40f7e",
+      "revId": "4264685ddafa304eac70811b65f389c72feca1ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "4dde55b1_1b14d197",
         "filename": "src/codegen/riscv/macro-assembler-riscv.cc",
         "patchSetId": 1
@@ -88,6 +130,24 @@
       "writtenOn": "2025-09-11T04:46:03Z",
       "side": 1,
       "message": "Maybe explain this a bit better?\n\n```\n// If the RCV extension is enabled, we may have to emit multiple NOPs to have\n// enough space for patching in the deopt trampoline.\n```",
+      "revId": "4264685ddafa304eac70811b65f389c72feca1ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d72cdf7_f4dc1aab",
+        "filename": "src/codegen/riscv/macro-assembler-riscv.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 7455,
+      "author": {
+        "id": 4043735
+      },
+      "writtenOn": "2025-09-11T06:45:53Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "4dde55b1_1b14d197",
       "revId": "4264685ddafa304eac70811b65f389c72feca1ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
