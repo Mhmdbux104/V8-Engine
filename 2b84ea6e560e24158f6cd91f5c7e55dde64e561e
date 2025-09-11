@@ -108,6 +108,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "301bc568_b4f46c3d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-09-11T08:09:04Z",
+      "side": 1,
+      "message": "See https://source.chromium.org/chromium/chromium/src/+/main:v8/src/compiler/js-create-lowering.cc;l\u003d596;drc\u003d845d2024791ea649a25c4074bf25263b1f648ff9, Turbofan selects the elements_kind based on the static types. For nodes without static types infos TF inserts CheckSmi and CheckNumber nodes.",
+      "parentUuid": "23ba39a2_601286c2",
+      "revId": "2b84ea6e560e24158f6cd91f5c7e55dde64e561e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3f308817_e0fd0f0b",
         "filename": "src/maglev/maglev-graph-builder.cc",
         "patchSetId": 5
