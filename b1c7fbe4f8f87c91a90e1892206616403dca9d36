@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae7f8410_e9732fc1",
+        "filename": "src/builtins/weak-ref.tq",
+        "patchSetId": 12
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-09-11T15:58:00Z",
+      "side": 1,
+      "message": "We usuall keep the numbering from the spec. Since we reorder it maybe we preserve the spec numbering with a note?",
+      "range": {
+        "startLine": 39,
+        "startChar": 5,
+        "endLine": 39,
+        "endChar": 6
+      },
+      "revId": "b1c7fbe4f8f87c91a90e1892206616403dca9d36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1fb98b8d_cd3e913a",
+        "filename": "src/heap/scavenger.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-09-11T15:58:00Z",
+      "side": 1,
+      "message": "Can we split off the interesting WeakRef weak pointers from `VisitCustomWeakPointers`? The code here seems correct but is not very nice to read because of the way the filters need to be set up.",
+      "range": {
+        "startLine": 90,
+        "startChar": 17,
+        "endLine": 90,
+        "endChar": 40
+      },
+      "revId": "b1c7fbe4f8f87c91a90e1892206616403dca9d36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fdb1934d_6e5819e0",
+        "filename": "src/heap/scavenger.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1194,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-09-11T15:58:00Z",
+      "side": 1,
+      "message": "WeakRefAge",
+      "range": {
+        "startLine": 1194,
+        "startChar": 35,
+        "endLine": 1194,
+        "endChar": 38
+      },
+      "revId": "b1c7fbe4f8f87c91a90e1892206616403dca9d36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08275afd_5f72bc3b",
+        "filename": "src/heap/scavenger.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-09-11T15:58:00Z",
+      "side": 1,
+      "message": "nit: What would const here mean? I don\u0027t think that const transfers over to JSWeakRef.",
+      "range": {
+        "startLine": 214,
+        "startChar": 31,
+        "endLine": 214,
+        "endChar": 36
+      },
+      "revId": "b1c7fbe4f8f87c91a90e1892206616403dca9d36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
