@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d515aab9_300b708c",
+        "filename": "test/fuzzer/wasm/fuzzer-common.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-09-11T14:30:16Z",
+      "side": 0,
+      "message": "For example, it didn\u0027t make much sense to have `i31` handling here, but then not repeating that for `anyref` below.",
+      "range": {
+        "startLine": 193,
+        "startChar": 10,
+        "endLine": 194,
+        "endChar": 37
+      },
+      "revId": "357d26845eea55e2283b224ca69ad6909e74930a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

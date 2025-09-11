@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff1da598_d3f5ea19",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-09-11T14:30:16Z",
+      "side": 1,
+      "message": "PTAL. Nikolas: you can do the primary review, but your LGTM probably doesn\u0027t count, so I\u0027m adding Matthias for formal approval.",
+      "revId": "e41d750a19fdf9b2095e537f5a7333034cd90c54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33cc1ff4_32d11b12",
+        "filename": "test/fuzzer/wasm/fuzzer-common.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-09-11T14:30:16Z",
+      "side": 1,
+      "message": "I didn\u0027t do that in this CL because it seems risky: there are so many types that aren\u0027t implemented that I\u0027d expect fuzzers to encounter them every so often.",
+      "range": {
+        "startLine": 189,
+        "startChar": 9,
+        "endLine": 189,
+        "endChar": 64
+      },
+      "revId": "e41d750a19fdf9b2095e537f5a7333034cd90c54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "665bf3b4_c1933907",
+        "filename": "test/fuzzer/wasm/fuzzer-common.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-09-11T14:30:16Z",
+      "side": 1,
+      "message": "This single condition effectively replaces the former `switch`. Most of the changes below are just indentation -- and we need to `continue` the loop instead of `break`ing out of the switch.",
+      "range": {
+        "startLine": 228,
+        "startChar": 6,
+        "endLine": 228,
+        "endChar": 42
+      },
+      "revId": "e41d750a19fdf9b2095e537f5a7333034cd90c54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
