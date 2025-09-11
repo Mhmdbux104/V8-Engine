@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27326699_d528f950",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-09-11T12:30:54Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "0dce232a878cc3c9ed66973beb4ae2981182433a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f60fae3f_c566236a",
+        "filename": "src/wasm/wasm-tracing.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-09-11T12:30:54Z",
+      "side": 1,
+      "message": "Putting a `V8_EXPORT_PRIVATE` annotation onto this method should fix the failing shared-library builds.",
+      "range": {
+        "startLine": 80,
+        "startChar": 28,
+        "endLine": 80,
+        "endChar": 51
+      },
+      "revId": "0dce232a878cc3c9ed66973beb4ae2981182433a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
