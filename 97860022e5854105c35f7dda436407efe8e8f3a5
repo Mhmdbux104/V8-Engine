@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de507448_f566efa2",
+        "filename": "builders/crossbench.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2025-09-11T21:39:16Z",
+      "side": 1,
+      "message": "side-note: can we also bump the min windows version? I think win10 is slightly outdated.",
+      "revId": "97860022e5854105c35f7dda436407efe8e8f3a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
