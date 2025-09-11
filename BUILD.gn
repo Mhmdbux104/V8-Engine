@@ -4323,6 +4323,7 @@ v8_header_set("v8_internal_headers") {
     "src/sandbox/sandboxed-pointer-inl.h",
     "src/sandbox/sandboxed-pointer.h",
     "src/sandbox/tagged-payload.h",
+    "src/sandbox/testing-sanitizer-support.h",
     "src/sandbox/testing.h",
     "src/sandbox/trusted-pointer-scope.h",
     "src/sandbox/trusted-pointer-table-inl.h",
@@ -6490,6 +6491,12 @@ v8_source_set("v8_base_without_compiler") {
       "src/extensions/vtunedomain-support-extension.h",
     ]
     deps += [ "third_party/vtune:v8_vtune_trace_mark" ]
+  }
+
+  if (is_asan || is_msan || is_ubsan) {
+    sources += [ "src/sandbox/testing-sanitizer-support-real.cc" ]
+  } else {
+    sources += [ "src/sandbox/testing-sanitizer-support-stubs.cc" ]
   }
 }
 
