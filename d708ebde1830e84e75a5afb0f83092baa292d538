@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "26a54576_7eee12d9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 4197404
+      },
+      "writtenOn": "2025-09-11T07:56:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d13ce918_81326e50",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 8
+      },
+      "revId": "d708ebde1830e84e75a5afb0f83092baa292d538",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "668db24d_e5593e55",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 10
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ffd9d3c_2b164155",
+        "filename": "src/compiler/js-operator.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 632,
+      "author": {
+        "id": 4197404
+      },
+      "writtenOn": "2025-09-11T07:56:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a179591f_379ad718",
+      "range": {
+        "startLine": 632,
+        "startChar": 2,
+        "endLine": 632,
+        "endChar": 8
+      },
+      "revId": "d708ebde1830e84e75a5afb0f83092baa292d538",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f8b7a80c_899806fb",
@@ -77,6 +125,30 @@
       "writtenOn": "2025-09-10T14:19:24Z",
       "side": 1,
       "message": "Should probably be in JS_OBJECT_OP_LIST instead.",
+      "range": {
+        "startLine": 175,
+        "startChar": 4,
+        "endLine": 175,
+        "endChar": 28
+      },
+      "revId": "d708ebde1830e84e75a5afb0f83092baa292d538",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "366c7b77_73976671",
+        "filename": "src/compiler/opcodes.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 4197404
+      },
+      "writtenOn": "2025-09-11T07:56:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f8b7a80c_899806fb",
       "range": {
         "startLine": 175,
         "startChar": 4,
@@ -110,6 +182,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "73fc30af_d6fb0e2b",
+        "filename": "src/compiler/operator-properties.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 4197404
+      },
+      "writtenOn": "2025-09-11T07:56:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4d89f397_e8864712",
+      "range": {
+        "startLine": 41,
+        "startChar": 4,
+        "endLine": 41,
+        "endChar": 45
+      },
+      "revId": "d708ebde1830e84e75a5afb0f83092baa292d538",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "35281f17_61696952",
@@ -123,6 +219,30 @@
       "writtenOn": "2025-09-10T14:19:24Z",
       "side": 1,
       "message": "Should be `UNREACHABLE()` (this node doesn\u0027t return a value and should have no value uses)\n\n(also, probably move this to later in this file, close to TypeJSSetKeyedProperty \u0026 co)",
+      "range": {
+        "startLine": 1575,
+        "startChar": 2,
+        "endLine": 1575,
+        "endChar": 29
+      },
+      "revId": "d708ebde1830e84e75a5afb0f83092baa292d538",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26afcb75_4fe8b568",
+        "filename": "src/compiler/turbofan-typer.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1575,
+      "author": {
+        "id": 4197404
+      },
+      "writtenOn": "2025-09-11T07:56:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "35281f17_61696952",
       "range": {
         "startLine": 1575,
         "startChar": 2,
@@ -156,6 +276,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "73b5ca5a_bcf1728f",
+        "filename": "src/compiler/verifier.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 786,
+      "author": {
+        "id": 4197404
+      },
+      "writtenOn": "2025-09-11T07:56:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5789e772_6433d59e",
+      "range": {
+        "startLine": 786,
+        "startChar": 4,
+        "endLine": 786,
+        "endChar": 6
+      },
+      "revId": "d708ebde1830e84e75a5afb0f83092baa292d538",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c78e4791_2490c36d",
@@ -169,6 +313,30 @@
       "writtenOn": "2025-09-10T14:19:24Z",
       "side": 1,
       "message": "```suggestion\n  return BuildCallRuntime(Runtime::kSetPrototypeProperties,\n                   {GetTaggedValue(acc), index});\n```",
+      "range": {
+        "startLine": 7487,
+        "startChar": 0,
+        "endLine": 7491,
+        "endChar": 30
+      },
+      "revId": "d708ebde1830e84e75a5afb0f83092baa292d538",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b95fd74f_64ecb59d",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 7491,
+      "author": {
+        "id": 4197404
+      },
+      "writtenOn": "2025-09-11T07:56:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c78e4791_2490c36d",
       "range": {
         "startLine": 7487,
         "startChar": 0,
