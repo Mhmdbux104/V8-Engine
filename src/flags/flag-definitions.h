@@ -1917,10 +1917,6 @@ FOREACH_WASM_SHIPPED_FEATURE_FLAG(DECL_WASM_FLAG)
 #undef DECL_WASM_FLAG
 #undef DECL_EXPERIMENTAL_WASM_FLAG
 
-DEFINE_IMPLICATION(experimental_wasm_stack_switching, experimental_wasm_jspi)
-
-DEFINE_IMPLICATION(experimental_wasm_growable_stacks, experimental_wasm_jspi)
-
 DEFINE_IMPLICATION(experimental_wasm_imported_strings_utf8,
                    experimental_wasm_imported_strings)
 

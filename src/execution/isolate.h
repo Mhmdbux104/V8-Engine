@@ -507,7 +507,6 @@ using DebugObjectCache = std::vector<Handle<HeapObject>>;
     wasm_imported_strings_enabled_callback, nullptr)                        \
   V(WasmCustomDescriptorsEnabledCallback,                                   \
     wasm_custom_descriptors_enabled_callback, nullptr)                      \
-  V(WasmJSPIEnabledCallback, wasm_jspi_enabled_callback, nullptr)           \
   V(IsJSApiWrapperNativeErrorCallback,                                      \
     is_js_api_wrapper_native_error_callback, nullptr)                       \
   /* State for Relocatable. */                                              \
