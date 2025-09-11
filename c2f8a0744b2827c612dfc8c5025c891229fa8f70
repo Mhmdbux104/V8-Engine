@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de03ce26_ad4282d3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 12
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2025-09-11T09:27:55Z",
+      "side": 1,
+      "message": "nit: maybe mention SetPrototypeProperties here? Currently the title is quite vague.",
+      "range": {
+        "startLine": 7,
+        "startChar": 19,
+        "endLine": 7,
+        "endChar": 53
+      },
+      "revId": "c2f8a0744b2827c612dfc8c5025c891229fa8f70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
