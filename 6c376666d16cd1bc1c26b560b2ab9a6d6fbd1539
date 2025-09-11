@@ -573,6 +573,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1553cad_4cb3b747",
+        "filename": "test/fuzzer/wasm/fuzzer-common.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 820,
+      "author": {
+        "id": 4208972
+      },
+      "writtenOn": "2025-09-11T12:05:38Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "b0cef06d_1de58052",
+      "range": {
+        "startLine": 820,
+        "startChar": 22,
+        "endLine": 820,
+        "endChar": 28
+      },
+      "revId": "6c376666d16cd1bc1c26b560b2ab9a6d6fbd1539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b2f96be2_db22a4d3",
@@ -586,6 +610,24 @@
       "writtenOn": "2025-09-08T09:22:40Z",
       "side": 1,
       "message": "As discussed offline: What about test cases for this?",
+      "revId": "6c376666d16cd1bc1c26b560b2ab9a6d6fbd1539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4eea35b7_635688e1",
+        "filename": "test/fuzzer/wasm/fuzzer-common.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 872,
+      "author": {
+        "id": 4208972
+      },
+      "writtenOn": "2025-09-11T12:05:38Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "b2f96be2_db22a4d3",
       "revId": "6c376666d16cd1bc1c26b560b2ab9a6d6fbd1539",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
