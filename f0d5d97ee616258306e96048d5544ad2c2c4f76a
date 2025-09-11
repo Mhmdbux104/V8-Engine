@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36482573_955a7528",
+        "filename": "src/compiler/js-operator.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 772,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-09-11T11:35:00Z",
+      "side": 1,
+      "message": "why HeapObjectRef and not ObjectBoilerplateDescriptionRef?",
+      "range": {
+        "startLine": 772,
+        "startChar": 44,
+        "endLine": 772,
+        "endChar": 57
+      },
+      "revId": "f0d5d97ee616258306e96048d5544ad2c2c4f76a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "784db0d2_47e15a3d",
+        "filename": "test/mjsunit/ignition/optimize-proto-assign-seq.js",
+        "patchSetId": 14
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-09-11T11:35:00Z",
+      "side": 1,
+      "message": "I assume you wanted `fail()` here -- you should probably just wrap the whole thing in `assertThrows`",
+      "range": {
+        "startLine": 265,
+        "startChar": 0,
+        "endLine": 268,
+        "endChar": 28
+      },
+      "revId": "f0d5d97ee616258306e96048d5544ad2c2c4f76a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84f24adf_cbcd19ee",
+        "filename": "test/mjsunit/ignition/optimize-proto-assign-seq.js",
+        "patchSetId": 14
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-09-11T11:35:00Z",
+      "side": 1,
+      "message": "remove commented lines",
+      "range": {
+        "startLine": 276,
+        "startChar": 0,
+        "endLine": 276,
+        "endChar": 30
+      },
+      "revId": "f0d5d97ee616258306e96048d5544ad2c2c4f76a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c804733_a1ecb56f",
+        "filename": "test/mjsunit/ignition/optimize-proto-assign-seq.js",
+        "patchSetId": 14
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-09-11T11:35:00Z",
+      "side": 1,
+      "message": "add some `assertOptimized` here",
+      "range": {
+        "startLine": 356,
+        "startChar": 7,
+        "endLine": 356,
+        "endChar": 8
+      },
+      "revId": "f0d5d97ee616258306e96048d5544ad2c2c4f76a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
