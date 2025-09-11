@@ -16,6 +16,29 @@
       "message": "PTAL!",
       "revId": "f9e453f5cbc5d4f2c8b0102228c6b761c4bd9923",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99bd5488_ee343957",
+        "filename": "test/mjsunit/maglev/regress-443300701.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-09-11T12:40:09Z",
+      "side": 1,
+      "message": "Nit: as per machenbach@ preso, would make sense to remove the unnecessary stuff from this test, to help the fuzzer discover variants better",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 30
+      },
+      "revId": "f9e453f5cbc5d4f2c8b0102228c6b761c4bd9923",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
