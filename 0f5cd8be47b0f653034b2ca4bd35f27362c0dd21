@@ -70,6 +70,46 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7bcf76fe_45290e9a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2025-09-11T10:58:34Z",
+      "side": 1,
+      "message": "Thanks guys for the reviews. I know the template stuff can be a bit obscure at times. I\u0027ll try to give some brief explanations, I\u0027m happy to discuss more offline.\n\nPlease take another quick look at the last patchset. Thanks!",
+      "revId": "0f5cd8be47b0f653034b2ca4bd35f27362c0dd21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68be6757_f5b707da",
+        "filename": "src/base/template-meta-programming/list.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2025-09-11T10:58:34Z",
+      "side": 1,
+      "message": "So what this thing does (as the implementation for the `call_foreach` below) is that:\n\nGiven a type list, e.g. `using MyList \u003d list\u003cWord32, Object\u003e;` you \"call\" (technically that\u0027s all template instantiations) with a template type that takes a type parameter and an integral parameter and an object of which is callable. So for example with\n```\ntemplate\u003ctypename T, size_t I\u003e\nstruct F {\n  void operator()() { /* do whatever */ }\n};\n```\nthe statement `call_foreach\u003cMyList, F\u003e();` will then lead to `F` being instantiated with all the types (and respective index) of the elements in the list and that instance will then be called. So here this leads basically to:\n```\nF\u003cWord32, 0\u003e{}(); F\u003cObject, 1\u003e{}();\n```\nThe last thing is then only the additional `Args...` which is there to allow to pass additional arguments through into the call of `F` if any are needed. In the use case in this CL, that\u0027s passing through the `CallDescriptor* desc` so the call\n```\ncall_foreach\u003cMyList, F\u003e(desc);\n```\nthen leads to\n```\nF\u003cWord32, 0\u003e{}(desc); F\u003cObject, 1\u003e{}(desc);\n```\n\nConcretely, we have the list of argument types of a builtin in a type list and then we have the small struct template\n```\ntemplate \u003ctypename T, size_t I\u003e\n    struct VerifyArgument {\n      void operator()(const CallDescriptor* desc) const {\n        DCHECK(AllowsRepresentation\u003cT\u003e(\n            RegisterRepresentation::FromMachineRepresentation(\n                desc-\u003eGetParameterType(I).representation())));\n      }\n    };\n```\nwhich means we will verify that the representation `T` at index `I` in the arguments matches that of the `CallDescriptor`\u0027s respective parameter.",
+      "range": {
+        "startLine": 170,
+        "startChar": 7,
+        "endLine": 170,
+        "endChar": 24
+      },
+      "revId": "0f5cd8be47b0f653034b2ca4bd35f27362c0dd21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2213dea0_0a220c53",
@@ -83,6 +123,30 @@
       "writtenOn": "2025-09-11T08:39:33Z",
       "side": 1,
       "message": "`index_type` as in `V\u003cWord32\u003e` etc.?",
+      "range": {
+        "startLine": 3729,
+        "startChar": 10,
+        "endLine": 3729,
+        "endChar": 26
+      },
+      "revId": "0f5cd8be47b0f653034b2ca4bd35f27362c0dd21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1729f76a_1bacc1c8",
+        "filename": "src/compiler/turboshaft/assembler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 3729,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2025-09-11T10:58:34Z",
+      "side": 1,
+      "message": "Yes, this is exactly the same as in the old versions. What this does is basically handle the unwrapping of the `std::tuple`, so if a Builtin\u0027s `result_t` is `std::tuple\u003cV\u003cWord32\u003e\u003e` this turns that into the result type `V\u003cWord32\u003e`.\n\nI am thinking we could maybe change the descriptors to just avoid the `std::tuple\u003c\u003e` in the first place for single-return builtins, but that would mean that all the other code needs to handle this separately. I will take a quick look into that though in a follow up.",
+      "parentUuid": "2213dea0_0a220c53",
       "range": {
         "startLine": 3729,
         "startChar": 10,
@@ -118,6 +182,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d13dbe5e_d8f4d710",
+        "filename": "src/compiler/turboshaft/assembler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 3732,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2025-09-11T10:58:34Z",
+      "side": 1,
+      "message": "We don\u0027t have included the `define-assembler-macros.inc` here, so we would have to either include that or have a separate define for `__`, which I thought wasn\u0027t necessary here as this is only used in the limited amount of mechanism/verfication code and all the builtin definitions are not impacted. But I don\u0027t feel super strong about it. If you think it\u0027s helpful to replace it here, I can do that.",
+      "parentUuid": "6ae718bf_1ed75e14",
+      "range": {
+        "startLine": 3732,
+        "startChar": 20,
+        "endLine": 3732,
+        "endChar": 26
+      },
+      "revId": "0f5cd8be47b0f653034b2ca4bd35f27362c0dd21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f17001db_60707888",
         "filename": "src/compiler/turboshaft/builtin-call-descriptors.h",
         "patchSetId": 3
@@ -129,6 +217,30 @@
       "writtenOn": "2025-09-11T08:39:33Z",
       "side": 1,
       "message": "What is the `IndexTag` used for? It isn\u0027t very clear to me why they inherit from each other? So if something expects an `IndexTag\u003c0\u003e` we can also pass in an `IndexTag\u003c1\u003e` instead?",
+      "range": {
+        "startLine": 44,
+        "startChar": 7,
+        "endLine": 44,
+        "endChar": 40
+      },
+      "revId": "0f5cd8be47b0f653034b2ca4bd35f27362c0dd21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb6e5a56_7351cf20",
+        "filename": "src/compiler/turboshaft/builtin-call-descriptors.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2025-09-11T10:58:34Z",
+      "side": 1,
+      "message": "This is the basis behind the `ARG` macro and it\u0027s required to compute indices for the arguments. I\u0027ll try to briefly explain here how this works.\n\nPrimarily what we want to do is automatically generate a function (or sequence of functions) that puts all the argument fields into a vector to pass to the call op. While there are a number of ways to do that, most of them involve some amount of UB \u003d)\n\nSo let\u0027s say we generate (through the macro) for each field `name` a `CollectArguments` function that pushes that field into the vector, but then we need to call `CollectArguments` for the next field. Let\u0027s assume for now we have a `static constexpr index` for each field that is that\u0027s field index in the struct (details on how to compute those later), then we generically generate the function\n```\nvoid CollectArguments(arguments_vector_t\u0026 args, detail::IndexTag\u003cindex\u003e) const {\n  args.push_back(name);\n  CollectArguments(args, detail::IndexTag\u003cindex + 1\u003e);\n}\n```\nwhich will (assuming a struct with 3 args) to those three overloads being generated:\n```\nvoid CollectArguments(..., IndexTag\u003c0\u003e) const; // (0)\nvoid CollectArguments(..., IndexTag\u003c1\u003e) const; // (1)\nvoid CollectArguments(..., IndexTag\u003c2\u003e) const; // (2)\n```\nwhich we later call with `CollectArguments(result, IndexTag\u003c0\u003e);` for which `(0)` is the only matching candidate, so we call that, which will then internally call `CollectArguments(result, IndexTag\u003c1\u003e)` and how both `(0)` and `(1)` are viable, but `(1)` is the \"better\" overload, because the types match better because calling `(1)` doesn\u0027t required any up-casts while `(0)` would, so we end up calling `(1)` which will then call `(2)` and that will then call the empty templated version which stops the recursion.\n\nNow to the more magical part: How to generate these incides. So at first, when the compiler sees the declaration from the first use of `ARG` that is\n```\nstatic constexpr const size_t name##_index\n  \u003d decltype(index_counter(IndexTag\u003c8\u003e{}))::value;\n```\nthen the only function of `index_counter` that is declared at this point is the one in the base class\n```\nstatic constexpr IndexTag\u003c0\u003e index_counter(IndexTag\u003c0\u003e);\n```\nso `decltype` will compute the type of the result as if we would call `index_counter(IndexTag\u003c8\u003e{})` and since `IndexTag\u003c8\u003e` is convertible to `IndexTag\u003c0\u003e`, this one candidate is valid and the result type of that call is `IndexTag\u003c0\u003e` and the `::value` of that provides `0`, which then initializes `name##_index`.\n\nNow the next line of the macro declares a new overload of `index_counter` for `IndexTag\u003cname##_index + 1\u003e` which will then lead to:\n```\nstatic constexpr IndexTag\u003c1\u003e index_counter(IndexTag\u003c1\u003e);\n```\nThen we are done here, now when we define the second argument using `ARG`, the declaration of the index for that field now is\n```\nstatic constexpr const size_t name##_index \u003d\n      decltype(index_counter(IndexTag\u003c8\u003e{}))::value;\n```\nbut when `decltype` now tries to identify what the result type of the call `index_counter(IndexTag\u003c8\u003e{})` would be, there are now two overloads of `index_counter`:\n```\nstatic constexpr IndexTag\u003c0\u003e index_counter(IndexTag\u003c0\u003e); // (0)\nstatic constexpr IndexTag\u003c1\u003e index_counter(IndexTag\u003c1\u003e); // (1)\n```\n(technically, (0) from the base class is not visible anymore because of shadowing, but that\u0027s not important here and for the purpose of generalization just imagine it would be there, because for all following arguments there will be multiple visible).\nFollowing the same reasoning as before the overload `(1)` is what `index_counter(IndexTag\u003c8\u003e{})` would call, because `IndexTag\u003c1\u003e` requires less upcasting than `IndexTag\u003c0\u003e` because it\u0027s closer in the inheritance hierarchy and such is the better pick. Hence, in this case `decltype(...)::value` will be `1` and initialize the `name##_index` for this field with `1` and after generating the next overload\n```\nstatic constexpr IndexTag\u003c2\u003e index_counter(IndexTag\u003c2\u003e);\n```\nand then everything just repeats because for the third argument, this will then be the best pick so its index will be 2 and so forth...\n\nI skipped a few details here and there but I hope this helps with understanding this beauty of C++.\n\nEdit: One crucial point that makes this entire mechanism work here is that, in C++, when the function body is evaluated, the surrounding struct type is already complete and all function declarations are visible, but at the time the declaration is processed (e.g. return and argument types are determined) the type is still incomplete and only the things that come before in the declaration are available.",
+      "parentUuid": "f17001db_60707888",
       "range": {
         "startLine": 44,
         "startChar": 7,
@@ -162,6 +274,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8027045c_39963fcf",
+        "filename": "src/compiler/turboshaft/builtin-call-descriptors.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2025-09-11T10:58:34Z",
+      "side": 1,
+      "message": "Good point. I just copied that from the old implementation. I think we never have more than two return types so far. But I changed it anyways. Since we already have a way to invoke a function for all types of a list, that\u0027s an easy thing. Please quickly review the last patchset.\n\nI\u0027m in general considering if using type lists for return types instead of `std::tuple` would be the more appropriate thing anyway. Will look into that in a potential follow-up.",
+      "parentUuid": "202fcbf7_1ec54759",
+      "range": {
+        "startLine": 117,
+        "startChar": 0,
+        "endLine": 128,
+        "endChar": 7
+      },
+      "revId": "0f5cd8be47b0f653034b2ca4bd35f27362c0dd21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f4131731_6aadf87b",
@@ -175,6 +311,30 @@
       "writtenOn": "2025-09-11T08:39:33Z",
       "side": 1,
       "message": "Can\u0027t `BigIntAdd` trigger lazy deopt when allocating?",
+      "range": {
+        "startLine": 171,
+        "startChar": 49,
+        "endLine": 171,
+        "endChar": 54
+      },
+      "revId": "0f5cd8be47b0f653034b2ca4bd35f27362c0dd21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26ad620f_0775ec9c",
+        "filename": "src/compiler/turboshaft/builtin-call-descriptors.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2025-09-11T10:58:34Z",
+      "side": 1,
+      "message": "Good question. I just renamed the field here without thinking much about it. Is it possible that we had this wrong all the time?",
+      "parentUuid": "f4131731_6aadf87b",
       "range": {
         "startLine": 171,
         "startChar": 49,
