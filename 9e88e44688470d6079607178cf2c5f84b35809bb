@@ -131,6 +131,24 @@
       "parentUuid": "2de2b4f4_b5e96de6",
       "revId": "9e88e44688470d6079607178cf2c5f84b35809bb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0de8f3ea_72d989f1",
+        "filename": "test/unittests/wasm/wasm-disassembler-unittest-custom-descriptors.wat.inc",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-09-11T17:44:51Z",
+      "side": 1,
+      "message": "Makes sense, thanks!",
+      "parentUuid": "3d81bfe7_94e4e5e5",
+      "revId": "9e88e44688470d6079607178cf2c5f84b35809bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
