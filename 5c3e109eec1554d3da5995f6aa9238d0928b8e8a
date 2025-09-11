@@ -162,6 +162,30 @@
       },
       "revId": "5c3e109eec1554d3da5995f6aa9238d0928b8e8a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f680a6fa_66b4a224",
+        "filename": "test/inspector/heap-profiler/sampling-heap-profiler-call-stack.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 4144632
+      },
+      "writtenOn": "2025-09-11T20:04:55Z",
+      "side": 1,
+      "message": "assertFalse() doesn\u0027t work for these tests under some setups. I believe it\u0027s not so important what the function returns, since the results are already covered by the expected output.",
+      "parentUuid": "bd27608b_02c0dec7",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 36
+      },
+      "revId": "5c3e109eec1554d3da5995f6aa9238d0928b8e8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
