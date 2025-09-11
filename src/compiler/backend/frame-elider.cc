@@ -37,7 +37,12 @@ void FrameElider::MarkBlocks() {
       const Instruction* instr = InstructionAt(i);
       if (instr->IsCall() || instr->IsDeoptimizeCall() ||
           instr->arch_opcode() == ArchOpcode::kArchStackPointerGreaterThan ||
-          instr->arch_opcode() == ArchOpcode::kArchFramePointer) {
+          instr->arch_opcode() == ArchOpcode::kArchFramePointer ||
+          instr->arch_opcode() == ArchOpcode::kArchStoreSkippedWriteBarrier ||
+          instr->arch_opcode() ==
+              ArchOpcode::kArchStoreIndirectSkippedWriteBarrier ||
+          instr->arch_opcode() ==
+              ArchOpcode::kArchAtomicStoreSkippedWriteBarrier) {
         block->mark_needs_frame();
         break;
       }
