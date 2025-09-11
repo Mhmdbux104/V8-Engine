@@ -16,6 +16,57 @@
       "message": "LGTM.",
       "revId": "564e1ee0cc23630b05ba013de36a2ba6feecbfc8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ffdfacc9_ab71d84e",
+        "filename": "src/compiler/backend/riscv/instruction-selector-riscv64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1794,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-09-11T04:53:38Z",
+      "side": 1,
+      "message": "```suggestion\n                            kMaxInt)) {\n```",
+      "revId": "564e1ee0cc23630b05ba013de36a2ba6feecbfc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e39763bf_4e533150",
+        "filename": "src/compiler/backend/riscv/instruction-selector-riscv64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1816,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-09-11T04:53:38Z",
+      "side": 1,
+      "message": "```suggestion\n               base::IsInRange(constant.signed_integral(), 0, kMaxInt)) {\n```",
+      "revId": "564e1ee0cc23630b05ba013de36a2ba6feecbfc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe05ee9e_ed292b43",
+        "filename": "src/compiler/backend/riscv/instruction-selector-riscv64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1819,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-09-11T04:53:38Z",
+      "side": 1,
+      "message": "```suggestion\n               base::IsInRange(constant.smi().value(), 0, kMaxInt)) {\n```",
+      "revId": "564e1ee0cc23630b05ba013de36a2ba6feecbfc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
