@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc1a29e7_aab9774a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-09-11T07:24:04Z",
+      "side": 1,
+      "message": "LGTM! Marja could you have a look as second reviewer? Thanks.",
+      "revId": "14be8e6d7a20ddd3412c01d141731b15b8caccf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
