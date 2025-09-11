@@ -37,6 +37,29 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "0fa52d6f_1ed7d601",
+        "filename": "src/codegen/constant-pool.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 564,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-09-11T06:02:15Z",
+      "side": 1,
+      "message": "The `DCHECK_LE` might be a bit over-the-top 😊\n\n```suggestion\n  int code_size \u003d assm_-\u003eSizeOfCodeGeneratedSince(\u0026size_check);\n  DCHECK_LE(code_size, size);\n  if (v8_flags.riscv_c_extension) {\n    while (code_size \u003c size) {\n      assm_-\u003edb(0xcc);\n      code_size++;\n    }\n  }\n```",
+      "range": {
+        "startLine": 559,
+        "startChar": 2,
+        "endLine": 564,
+        "endChar": 3
+      },
+      "revId": "4264685ddafa304eac70811b65f389c72feca1ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "c8d0764e_51b40f7e",
         "filename": "src/codegen/constant-pool.cc",
         "patchSetId": 1
