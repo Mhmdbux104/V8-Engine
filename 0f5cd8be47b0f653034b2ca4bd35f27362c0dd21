@@ -33,6 +33,156 @@
       "message": "Overall LGTM, and it looks much better at the use sites!\n\nStill the template stuff is unfortunately somewhat beyond me, so mliedtke@chromium.org please take an additional look in particular at src/base/template-meta-programming/list.h \u0026 src/compiler/turboshaft/builtin-call-descriptors.h",
       "revId": "0f5cd8be47b0f653034b2ca4bd35f27362c0dd21",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "637b3477_a62098a2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-09-11T08:39:33Z",
+      "side": 1,
+      "message": "LGTM, this looks much nicer at the usages! 😊",
+      "revId": "0f5cd8be47b0f653034b2ca4bd35f27362c0dd21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "636c32ed_f9894778",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-09-11T08:39:33Z",
+      "side": 1,
+      "message": "A bunch of `\u003c`, `\u003e`, `...`, so looking good? 😂\nThings like `template \u003ctypename... Ts, template \u003ctypename, size_t\u003e typename Fn, size_t... Indices\u003e` are also beyond me. :D",
+      "parentUuid": "d8169bfc_cd6545bd",
+      "revId": "0f5cd8be47b0f653034b2ca4bd35f27362c0dd21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2213dea0_0a220c53",
+        "filename": "src/compiler/turboshaft/assembler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 3729,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-09-11T08:39:33Z",
+      "side": 1,
+      "message": "`index_type` as in `V\u003cWord32\u003e` etc.?",
+      "range": {
+        "startLine": 3729,
+        "startChar": 10,
+        "endLine": 3729,
+        "endChar": 26
+      },
+      "revId": "0f5cd8be47b0f653034b2ca4bd35f27362c0dd21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ae718bf_1ed75e14",
+        "filename": "src/compiler/turboshaft/assembler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 3732,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-09-11T08:39:33Z",
+      "side": 1,
+      "message": "You use a lot of `Asm().` where most of the other code uses `__ `. I really don\u0027t care, but as I noticed it, I thought I\u0027ll just flag it and leave it to you if we want to change that or not.",
+      "range": {
+        "startLine": 3732,
+        "startChar": 20,
+        "endLine": 3732,
+        "endChar": 26
+      },
+      "revId": "0f5cd8be47b0f653034b2ca4bd35f27362c0dd21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f17001db_60707888",
+        "filename": "src/compiler/turboshaft/builtin-call-descriptors.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-09-11T08:39:33Z",
+      "side": 1,
+      "message": "What is the `IndexTag` used for? It isn\u0027t very clear to me why they inherit from each other? So if something expects an `IndexTag\u003c0\u003e` we can also pass in an `IndexTag\u003c1\u003e` instead?",
+      "range": {
+        "startLine": 44,
+        "startChar": 7,
+        "endLine": 44,
+        "endChar": 40
+      },
+      "revId": "0f5cd8be47b0f653034b2ca4bd35f27362c0dd21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "202fcbf7_1ec54759",
+        "filename": "src/compiler/turboshaft/builtin-call-descriptors.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-09-11T08:39:33Z",
+      "side": 1,
+      "message": "So we do this verification for at most 2 return types? Couldn\u0027t we do it for all of them?",
+      "range": {
+        "startLine": 117,
+        "startChar": 0,
+        "endLine": 128,
+        "endChar": 7
+      },
+      "revId": "0f5cd8be47b0f653034b2ca4bd35f27362c0dd21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4131731_6aadf87b",
+        "filename": "src/compiler/turboshaft/builtin-call-descriptors.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-09-11T08:39:33Z",
+      "side": 1,
+      "message": "Can\u0027t `BigIntAdd` trigger lazy deopt when allocating?",
+      "range": {
+        "startLine": 171,
+        "startChar": 49,
+        "endLine": 171,
+        "endChar": 54
+      },
+      "revId": "0f5cd8be47b0f653034b2ca4bd35f27362c0dd21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
