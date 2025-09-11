@@ -55,6 +55,46 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "de58da39_5b6f9fb5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-09-11T15:07:42Z",
+      "side": 1,
+      "message": "LGTM with a comment",
+      "revId": "e41d750a19fdf9b2095e537f5a7333034cd90c54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4142f348_288adca9",
+        "filename": "test/fuzzer/wasm/fuzzer-common.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-09-11T15:07:42Z",
+      "side": 1,
+      "message": "I\u0027d argue that all `DCHECK`s here should be `CHECK`s. They are consistency checks and they should be run even if v8 and the fuzzer is built without `DCHECK`s enabled?",
+      "range": {
+        "startLine": 151,
+        "startChar": 4,
+        "endLine": 151,
+        "endChar": 10
+      },
+      "revId": "e41d750a19fdf9b2095e537f5a7333034cd90c54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "33cc1ff4_32d11b12",
         "filename": "test/fuzzer/wasm/fuzzer-common.cc",
         "patchSetId": 2
@@ -66,6 +106,30 @@
       "writtenOn": "2025-09-11T14:30:16Z",
       "side": 1,
       "message": "I didn\u0027t do that in this CL because it seems risky: there are so many types that aren\u0027t implemented that I\u0027d expect fuzzers to encounter them every so often.",
+      "range": {
+        "startLine": 189,
+        "startChar": 9,
+        "endLine": 189,
+        "endChar": 64
+      },
+      "revId": "e41d750a19fdf9b2095e537f5a7333034cd90c54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c8f3967_6868717e",
+        "filename": "test/fuzzer/wasm/fuzzer-common.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-09-11T15:07:42Z",
+      "side": 1,
+      "message": "Hm, I\u0027d assume we wouldn\u0027t because this can only contain objects that the fuzzer can generate which should not include anything else given that we don\u0027t import any JS functions or builtins (other than string builtins) afaik?\nEither way, @nikolaskaipel@google.com: We should see if we can add this `UNIMPLEMENTED()` call.",
+      "parentUuid": "33cc1ff4_32d11b12",
       "range": {
         "startLine": 189,
         "startChar": 9,
