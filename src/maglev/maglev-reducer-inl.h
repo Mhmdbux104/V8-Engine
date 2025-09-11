@@ -344,12 +344,7 @@ NodeT* MaglevReducer<BaseT>::AttachExtraInfoAndAddToGraph(NodeT* node) {
   if constexpr (ReducerBaseWithEffectTracking<NodeT, BaseT>) {
     base_->template MarkPossibleSideEffect<NodeT>(node);
   }
-  if constexpr (NodeT::kProperties.value_representation() ==
-                ValueRepresentation::kFloat64) {
-    if (v8_flags.maglev_truncation) {
-      UpdateRange(node);
-    }
-  }
+  MarkForInt32Truncation(node);
   return node;
 }
 
@@ -408,6 +403,23 @@ void MaglevReducer<BaseT>::MarkPossibleSideEffect(NodeT* node) {
 
   if constexpr (ReducerBaseWithKNA<BaseT>) {
     known_node_aspects().increment_effect_epoch();
+  }
+}
+
+template <typename BaseT>
+template <typename NodeT>
+void MaglevReducer<BaseT>::MarkForInt32Truncation(NodeT* node) {
+  if constexpr (NodeT::kProperties.value_representation() ==
+                ValueRepresentation::kFloat64) {
+    if (v8_flags.maglev_truncation) {
+      UpdateRange(node);
+    }
+  }
+  if constexpr (NodeT::template opcode_of<NodeT> ==
+                    Opcode::kInt32AddWithOverflow ||
+                NodeT::template opcode_of<NodeT> ==
+                    Opcode::kInt32AddWithOverflow) {
+    node->set_can_truncate_to_int32(true);
   }
 }
 
@@ -672,7 +684,9 @@ ValueNode* MaglevReducer<BaseT>::GetTruncatedInt32ForToNumber(
 
   ValueRepresentation representation =
       value->properties().value_representation();
-  if (representation == ValueRepresentation::kInt32) return value;
+  if (representation == ValueRepresentation::kInt32) {
+    return value;
+  }
   if (representation == ValueRepresentation::kUint32) {
     // This node is cheap (no code gen, just a bitcast), so don't cache it.
     return AddNewNodeNoInputConversion<TruncateUint32ToInt32>({value});
@@ -1080,6 +1094,15 @@ MaybeReduceResult MaglevReducer<BaseT>::TryFoldInt32BinaryOperation(
     return TryFoldInt32BinaryOperation<kOperation>(cst_left.value(), cst_right);
   }
   if (std::optional<int>(cst_right) == Int32Identity<kOperation>()) {
+    if (kOperation == Operation::kBitwiseOr &&
+        IsInt32ArithmeticOperationWithOverflowNode(left->opcode())) {
+      // Don't fold the |0 in (a + b)|0 and similar expressions, so that we can
+      // track whether removing the overflow checking from the "a + b" operation
+      // is fine.
+      graph()->set_may_have_truncation();
+      return {};
+    }
+
     // Deopt if {left} is not an Int32.
     EnsureInt32(left);
     if (left->properties().is_conversion()) {
