@@ -20,6 +20,41 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "9c7f467a_c2a698d3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4208972
+      },
+      "writtenOn": "2025-09-11T14:51:48Z",
+      "side": 1,
+      "message": "LGTM.",
+      "revId": "e41d750a19fdf9b2095e537f5a7333034cd90c54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "125e4631_03f0533b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4208972
+      },
+      "writtenOn": "2025-09-11T14:51:48Z",
+      "side": 1,
+      "message": "Yes, I can\u0027t even vote.",
+      "parentUuid": "ff1da598_d3f5ea19",
+      "revId": "e41d750a19fdf9b2095e537f5a7333034cd90c54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "33cc1ff4_32d11b12",
         "filename": "test/fuzzer/wasm/fuzzer-common.cc",
         "patchSetId": 2
