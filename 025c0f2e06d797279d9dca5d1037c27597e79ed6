@@ -33,6 +33,24 @@
       "message": "Nit: we\u0027re not calculating anything, maybe call it `IsEabiHardFloat()`",
       "revId": "025c0f2e06d797279d9dca5d1037c27597e79ed6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eface084_78fb8ba1",
+        "filename": "src/codegen/arm/assembler-arm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 4321126
+      },
+      "writtenOn": "2025-09-11T02:51:15Z",
+      "side": 1,
+      "message": "done",
+      "parentUuid": "c1b9228d_51e877e3",
+      "revId": "025c0f2e06d797279d9dca5d1037c27597e79ed6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
