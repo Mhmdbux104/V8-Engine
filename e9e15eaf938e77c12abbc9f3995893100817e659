@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99e25d6d_7eaf09e8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-09-11T13:51:10Z",
+      "side": 1,
+      "message": "@Thibaud, could you generally review the regalloc parts?\n@Clemens, could you review the new `ZoneAbslBTreeSet` and `DEPS` change?\n\n@Darius: This lowers memory usage from the reproducer somewhat and also speeds it up, but the fundamental issue of tons of blocks due to the `TypeAssertionsPhase` and then tons of copies of the `BlockAssessments` remains.",
+      "revId": "e9e15eaf938e77c12abbc9f3995893100817e659",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
