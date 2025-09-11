@@ -112,6 +112,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6be24ee4_9454f72d",
+        "filename": "src/base/template-meta-programming/list.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-09-11T14:50:01Z",
+      "side": 1,
+      "message": "Awesome, thanks for the explanation!",
+      "parentUuid": "68be6757_f5b707da",
+      "range": {
+        "startLine": 170,
+        "startChar": 7,
+        "endLine": 170,
+        "endChar": 24
+      },
+      "revId": "0f5cd8be47b0f653034b2ca4bd35f27362c0dd21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2213dea0_0a220c53",
         "filename": "src/compiler/turboshaft/assembler.h",
         "patchSetId": 3
@@ -204,6 +228,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "af86f17b_ead2ad07",
+        "filename": "src/compiler/turboshaft/assembler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 3732,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-09-11T14:50:01Z",
+      "side": 1,
+      "message": "Nah, if we don\u0027t have it available already and there are just some places where we use it, that\u0027s more than good enough as a reason.",
+      "parentUuid": "d13dbe5e_d8f4d710",
+      "range": {
+        "startLine": 3732,
+        "startChar": 20,
+        "endLine": 3732,
+        "endChar": 26
+      },
+      "revId": "0f5cd8be47b0f653034b2ca4bd35f27362c0dd21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f17001db_60707888",
@@ -241,6 +289,30 @@
       "side": 1,
       "message": "This is the basis behind the `ARG` macro and it\u0027s required to compute indices for the arguments. I\u0027ll try to briefly explain here how this works.\n\nPrimarily what we want to do is automatically generate a function (or sequence of functions) that puts all the argument fields into a vector to pass to the call op. While there are a number of ways to do that, most of them involve some amount of UB \u003d)\n\nSo let\u0027s say we generate (through the macro) for each field `name` a `CollectArguments` function that pushes that field into the vector, but then we need to call `CollectArguments` for the next field. Let\u0027s assume for now we have a `static constexpr index` for each field that is that\u0027s field index in the struct (details on how to compute those later), then we generically generate the function\n```\nvoid CollectArguments(arguments_vector_t\u0026 args, detail::IndexTag\u003cindex\u003e) const {\n  args.push_back(name);\n  CollectArguments(args, detail::IndexTag\u003cindex + 1\u003e);\n}\n```\nwhich will (assuming a struct with 3 args) to those three overloads being generated:\n```\nvoid CollectArguments(..., IndexTag\u003c0\u003e) const; // (0)\nvoid CollectArguments(..., IndexTag\u003c1\u003e) const; // (1)\nvoid CollectArguments(..., IndexTag\u003c2\u003e) const; // (2)\n```\nwhich we later call with `CollectArguments(result, IndexTag\u003c0\u003e);` for which `(0)` is the only matching candidate, so we call that, which will then internally call `CollectArguments(result, IndexTag\u003c1\u003e)` and how both `(0)` and `(1)` are viable, but `(1)` is the \"better\" overload, because the types match better because calling `(1)` doesn\u0027t required any up-casts while `(0)` would, so we end up calling `(1)` which will then call `(2)` and that will then call the empty templated version which stops the recursion.\n\nNow to the more magical part: How to generate these incides. So at first, when the compiler sees the declaration from the first use of `ARG` that is\n```\nstatic constexpr const size_t name##_index\n  \u003d decltype(index_counter(IndexTag\u003c8\u003e{}))::value;\n```\nthen the only function of `index_counter` that is declared at this point is the one in the base class\n```\nstatic constexpr IndexTag\u003c0\u003e index_counter(IndexTag\u003c0\u003e);\n```\nso `decltype` will compute the type of the result as if we would call `index_counter(IndexTag\u003c8\u003e{})` and since `IndexTag\u003c8\u003e` is convertible to `IndexTag\u003c0\u003e`, this one candidate is valid and the result type of that call is `IndexTag\u003c0\u003e` and the `::value` of that provides `0`, which then initializes `name##_index`.\n\nNow the next line of the macro declares a new overload of `index_counter` for `IndexTag\u003cname##_index + 1\u003e` which will then lead to:\n```\nstatic constexpr IndexTag\u003c1\u003e index_counter(IndexTag\u003c1\u003e);\n```\nThen we are done here, now when we define the second argument using `ARG`, the declaration of the index for that field now is\n```\nstatic constexpr const size_t name##_index \u003d\n      decltype(index_counter(IndexTag\u003c8\u003e{}))::value;\n```\nbut when `decltype` now tries to identify what the result type of the call `index_counter(IndexTag\u003c8\u003e{})` would be, there are now two overloads of `index_counter`:\n```\nstatic constexpr IndexTag\u003c0\u003e index_counter(IndexTag\u003c0\u003e); // (0)\nstatic constexpr IndexTag\u003c1\u003e index_counter(IndexTag\u003c1\u003e); // (1)\n```\n(technically, (0) from the base class is not visible anymore because of shadowing, but that\u0027s not important here and for the purpose of generalization just imagine it would be there, because for all following arguments there will be multiple visible).\nFollowing the same reasoning as before the overload `(1)` is what `index_counter(IndexTag\u003c8\u003e{})` would call, because `IndexTag\u003c1\u003e` requires less upcasting than `IndexTag\u003c0\u003e` because it\u0027s closer in the inheritance hierarchy and such is the better pick. Hence, in this case `decltype(...)::value` will be `1` and initialize the `name##_index` for this field with `1` and after generating the next overload\n```\nstatic constexpr IndexTag\u003c2\u003e index_counter(IndexTag\u003c2\u003e);\n```\nand then everything just repeats because for the third argument, this will then be the best pick so its index will be 2 and so forth...\n\nI skipped a few details here and there but I hope this helps with understanding this beauty of C++.\n\nEdit: One crucial point that makes this entire mechanism work here is that, in C++, when the function body is evaluated, the surrounding struct type is already complete and all function declarations are visible, but at the time the declaration is processed (e.g. return and argument types are determined) the type is still incomplete and only the things that come before in the declaration are available.",
       "parentUuid": "f17001db_60707888",
+      "range": {
+        "startLine": 44,
+        "startChar": 7,
+        "endLine": 44,
+        "endChar": 40
+      },
+      "revId": "0f5cd8be47b0f653034b2ca4bd35f27362c0dd21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b2f6a07_02729fb7",
+        "filename": "src/compiler/turboshaft/builtin-call-descriptors.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-09-11T14:50:01Z",
+      "side": 1,
+      "message": "I guess, I\u0027ll add an OKR for next quarter for me to get to understand this comment. 😂\nThere are sections that I understand (the shadowing part that isn\u0027t really relevant here or the overload part where the subclass variant matches better than the superclass variant at overload resolution.)\n\nHow we get from these concepts to the magic that is happening in the `ARG` macro, I\u0027m not really sure. 😄\n\nAnd so going from the implementation back to the conceptual level:\nThis whole magic is so that `ARG(T, a); ARG(T, b);` basically works in a way that there is an \"auto-increment\", so that `a` gets index 0 and `b` gets index 1 in that argument array?",
+      "parentUuid": "bb6e5a56_7351cf20",
       "range": {
         "startLine": 44,
         "startChar": 7,
@@ -335,6 +407,30 @@
       "side": 1,
       "message": "Good question. I just renamed the field here without thinking much about it. Is it possible that we had this wrong all the time?",
       "parentUuid": "f4131731_6aadf87b",
+      "range": {
+        "startLine": 171,
+        "startChar": 49,
+        "endLine": 171,
+        "endChar": 54
+      },
+      "revId": "0f5cd8be47b0f653034b2ca4bd35f27362c0dd21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33cd095a_1ee51f44",
+        "filename": "src/compiler/turboshaft/builtin-call-descriptors.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-09-11T14:50:01Z",
+      "side": 1,
+      "message": "My question doesn\u0027t mean that I think this can deopt. I have no idea whether it can and the whole \"GCs can trigger lazy deopt but not for the top of the call stack\" has left me more confused than ever before because I\u0027m unsure if \"JS calls builtin that allocates\" would correpond to \"top of the call stack\" or not because technically the builtin is the top of the callstack in this scenario when the allocation happens).",
+      "parentUuid": "26ad620f_0775ec9c",
       "range": {
         "startLine": 171,
         "startChar": 49,
