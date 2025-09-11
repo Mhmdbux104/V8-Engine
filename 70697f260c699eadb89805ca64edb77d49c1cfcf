@@ -33,6 +33,121 @@
       "message": "PTAL.",
       "revId": "70697f260c699eadb89805ca64edb77d49c1cfcf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1705f3d2_6a8c42a5",
+        "filename": "BUILD.gn",
+        "patchSetId": 13
+      },
+      "lineNbr": 4603,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-09-11T09:43:09Z",
+      "side": 1,
+      "message": "This list is part of `v8_header_set(\"v8_internal_headers\")`, `.cc` files don\u0027t belong here.",
+      "range": {
+        "startLine": 4603,
+        "startChar": 6,
+        "endLine": 4603,
+        "endChar": 33
+      },
+      "revId": "70697f260c699eadb89805ca64edb77d49c1cfcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15e978e1_8a689f11",
+        "filename": "src/runtime/runtime-test-wasm.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 539,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-09-11T09:43:09Z",
+      "side": 1,
+      "message": "Looks like all of this is now dead code.",
+      "range": {
+        "startLine": 518,
+        "startChar": 0,
+        "endLine": 539,
+        "endChar": 15
+      },
+      "revId": "70697f260c699eadb89805ca64edb77d49c1cfcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ffe4395_fc6ae4a0",
+        "filename": "src/wasm/wasm-tracing.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-09-11T09:43:09Z",
+      "side": 1,
+      "message": "This should be `Address`, our general-purpose type for random memory addresses. In particular, `ptr` isn\u0027t aligned to `BitRepT`\u0027s requirements, so it shouldn\u0027t be cast to `BitRepT*`.",
+      "range": {
+        "startLine": 33,
+        "startChar": 60,
+        "endLine": 33,
+        "endChar": 68
+      },
+      "revId": "70697f260c699eadb89805ca64edb77d49c1cfcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52490409_8d1117f3",
+        "filename": "src/wasm/wasm-tracing.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-09-11T09:43:09Z",
+      "side": 1,
+      "message": "Shorter:\n`T value \u003d base::bit_cast\u003cT\u003e(hex_value);`",
+      "range": {
+        "startLine": 35,
+        "startChar": 2,
+        "endLine": 36,
+        "endChar": 40
+      },
+      "revId": "70697f260c699eadb89805ca64edb77d49c1cfcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e629372e_3bbda1e1",
+        "filename": "src/wasm/wasm-tracing.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-09-11T09:43:09Z",
+      "side": 1,
+      "message": "This, too, should be `Address`, and then you need `+ 4` instead of `+ 1` (etc) in lines 97-99, like the old code did it.",
+      "range": {
+        "startLine": 95,
+        "startChar": 6,
+        "endLine": 95,
+        "endChar": 15
+      },
+      "revId": "70697f260c699eadb89805ca64edb77d49c1cfcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
