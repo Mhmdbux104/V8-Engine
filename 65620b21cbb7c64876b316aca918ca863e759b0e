@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3bca572c_49224f80",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-09-11T09:54:05Z",
+      "side": 1,
+      "message": "Just some nits",
+      "revId": "65620b21cbb7c64876b316aca918ca863e759b0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a89db415_7aa92492",
@@ -43,6 +60,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b80eb30d_43bba632",
+        "filename": "src/objects/js-temporal-zoneinfo64.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-09-11T09:54:05Z",
+      "side": 1,
+      "message": "also 2025 here and below",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "65620b21cbb7c64876b316aca918ca863e759b0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "268a171b_83b67333",
         "filename": "tools/include-file-as-bytes.py",
         "patchSetId": 7
@@ -59,6 +99,29 @@
         "startChar": 12,
         "endLine": 2,
         "endChar": 16
+      },
+      "revId": "65620b21cbb7c64876b316aca918ca863e759b0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ed1e81a_0bdb9590",
+        "filename": "tools/include-file-as-bytes.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-09-11T09:54:05Z",
+      "side": 1,
+      "message": "nit: line lengths",
+      "range": {
+        "startLine": 5,
+        "startChar": 3,
+        "endLine": 5,
+        "endChar": 7
       },
       "revId": "65620b21cbb7c64876b316aca918ca863e759b0e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
