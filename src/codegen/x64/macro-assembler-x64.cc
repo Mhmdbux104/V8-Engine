@@ -5052,6 +5052,14 @@ void MacroAssembler::JumpIfNotMarking(Label* not_marking,
   j(zero, not_marking, condition_met_distance);
 }
 
+void MacroAssembler::JumpIfLastYoungAllocation(Register object,
+                                               Register scratch, Label* match) {
+  leaq(scratch, Operand(object, -kHeapObjectTag));
+  cmpq(scratch,
+       Operand(kRootRegister, IsolateData::last_young_allocation_offset()));
+  j(Condition::equal, match);
+}
+
 void MacroAssembler::CheckMarkBit(Register object, Register scratch0,
                                   Register scratch1, Condition cc,
                                   Label* condition_met,
