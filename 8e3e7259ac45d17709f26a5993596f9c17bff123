@@ -43,6 +43,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "8cfd561e_35323723",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3154,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-09-11T10:48:15Z",
+      "side": 1,
+      "message": "This method is also used to re-initialize JSGlobal and JSGlobalProxy in which case it\u0027s hard to see whether we need the atomic store or not... I\u0027d leave that as is for now as it\u0027s only used for these \"slow\" objects anyways.",
+      "parentUuid": "e5c5749e_86da3495",
+      "range": {
+        "startLine": 3154,
+        "startChar": 62,
+        "endLine": 3154,
+        "endChar": 75
+      },
+      "revId": "8e3e7259ac45d17709f26a5993596f9c17bff123",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "a642e517_2773a401",
         "filename": "src/json/json-parser.cc",
         "patchSetId": 2
