@@ -16,6 +16,23 @@
       "message": "@leszeks@chromium.org PTAL at the resolution for the remaining two open questions since the author explicitly asked for feedback on those. Thank you!",
       "revId": "0d45aed1895ea1a3bd2235303bd3b0aa385983f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1f17058_f8f182f2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-09-11T08:55:35Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "0d45aed1895ea1a3bd2235303bd3b0aa385983f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
