@@ -16,6 +16,57 @@
       "message": "Thank you Anton and Jakob!",
       "revId": "2521b28cb2f387351b51c49e770d2ecd525b4beb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48359d05_d3fdfa84",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1447139
+      },
+      "writtenOn": "2025-09-11T12:28:56Z",
+      "side": 1,
+      "message": "LGTM, with 2 minor nits.",
+      "revId": "2521b28cb2f387351b51c49e770d2ecd525b4beb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f2f66bc_dfda58b2",
+        "filename": "src/regexp/arm64/regexp-macro-assembler-arm64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 858,
+      "author": {
+        "id": 1447139
+      },
+      "writtenOn": "2025-09-11T12:28:56Z",
+      "side": 1,
+      "message": "If we are talking about a word, shouldn\u0027t it be `FFFFFFFF` actually?",
+      "revId": "2521b28cb2f387351b51c49e770d2ecd525b4beb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da7f0df7_ecd91a20",
+        "filename": "src/regexp/arm64/regexp-macro-assembler-arm64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 872,
+      "author": {
+        "id": 1447139
+      },
+      "writtenOn": "2025-09-11T12:28:56Z",
+      "side": 1,
+      "message": "Now that we are no longer indexing any lanes:\n\n```suggestion\n      // Move the lower 64 bits into a general-purpose register.\n```",
+      "revId": "2521b28cb2f387351b51c49e770d2ecd525b4beb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
