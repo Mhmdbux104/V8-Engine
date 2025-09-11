@@ -16,6 +16,23 @@
       "message": "PTAL, thanks.",
       "revId": "969cced92afd7f8dded8eb6b97bce189a5ca19eb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1bd6e742_876cb123",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-09-11T00:43:26Z",
+      "side": 1,
+      "message": "Some tests such as test/mjsunit/es6/iteration-semantics.js and test/test262/data/test/language/statements/for-of/iterator-next-result-type.js were failing because of this missing check.",
+      "revId": "969cced92afd7f8dded8eb6b97bce189a5ca19eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
