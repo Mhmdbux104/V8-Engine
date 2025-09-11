@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd683ccc_09bb828f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-09-11T08:35:51Z",
+      "side": 1,
+      "message": "LGTM on the python and GN parts.",
+      "revId": "65620b21cbb7c64876b316aca918ca863e759b0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a89db415_7aa92492",
+        "filename": "BUILD.gn",
+        "patchSetId": 7
+      },
+      "lineNbr": 6486,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-09-11T08:35:51Z",
+      "side": 1,
+      "message": "nit: Remove that? Since you found a way...",
+      "range": {
+        "startLine": 6486,
+        "startChar": 32,
+        "endLine": 6486,
+        "endChar": 46
+      },
+      "revId": "65620b21cbb7c64876b316aca918ca863e759b0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "268a171b_83b67333",
+        "filename": "tools/include-file-as-bytes.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-09-11T08:35:51Z",
+      "side": 1,
+      "message": "nit: 2025",
+      "range": {
+        "startLine": 2,
+        "startChar": 12,
+        "endLine": 2,
+        "endChar": 16
+      },
+      "revId": "65620b21cbb7c64876b316aca918ca863e759b0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91eb85a3_a2c75bbc",
+        "filename": "tools/include-file-as-bytes.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-09-11T08:35:51Z",
+      "side": 1,
+      "message": "nit: sorted",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 13
+      },
+      "revId": "65620b21cbb7c64876b316aca918ca863e759b0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
