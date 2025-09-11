@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77a26f8f_4d2ef175",
+        "filename": "tools/clusterfuzz/foozzie/v8_fuzz_flags.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-09-11T09:27:31Z",
+      "side": 0,
+      "message": "Consider adding the --no-additive-safe-int-feedback behavior here with a smaller probability. E.g. 0.1. To keep differentially comparing them for a while.",
+      "range": {
+        "startLine": 52,
+        "startChar": 9,
+        "endLine": 52,
+        "endChar": 37
+      },
+      "revId": "8ca0c3133f4785519c19b5c0f6287fa000c1cf4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
