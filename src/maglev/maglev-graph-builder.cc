@@ -8085,8 +8085,8 @@ bool MaglevGraphBuilder::CanInlineCall(compiler::SharedFunctionInfoRef shared,
   }
   // TODO(victorgomes): Support NewTarget/RegisterInput in inlined functions.
   compiler::BytecodeArrayRef bytecode = shared.GetBytecodeArray(broker());
-  if (bytecode.incoming_new_target_or_generator_register().is_valid()) {
-    TRACE_CANNOT_INLINE("use unsupported NewTargetOrGenerator register");
+  if (IsResumableFunction(shared.kind())) {
+    TRACE_CANNOT_INLINE("cannot inline resumable function");
     return false;
   }
   if (call_frequency < min_inlining_frequency()) {
