@@ -50,6 +50,24 @@
       "message": "Do you need to get `map().end()` in every iteration because erasing an element changes the `end()`?\nOtherwise it might be a tiny bit faster to cache `map().end()` like in the old code.",
       "revId": "e9e15eaf938e77c12abbc9f3995893100817e659",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe7298cc_bd990d83",
+        "filename": "src/compiler/backend/register-allocator-verifier.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-09-11T14:11:03Z",
+      "side": 1,
+      "message": "Indeed, that\u0027s required. Quoting from the Abseil docs:\n\"When values are inserted or removed from a B-tree, nodes can be split or merged and values can be moved within and between nodes (for the purpose of maintaining tree balance). This means that when values are inserted or removed from a B-tree container, pointers and iterators to other values in the B-tree can be invalidated. Abseil B-trees therefore do not provide pointer stability or iterator stability - this is in contrast to STL sorted containers that do provide these guarantees.\"\nActually that\u0027s why I changed this part (besides being more idiomatic), the prior code caused a DCHECK failure inside Abseil.",
+      "parentUuid": "13133445_477e043b",
+      "revId": "e9e15eaf938e77c12abbc9f3995893100817e659",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
