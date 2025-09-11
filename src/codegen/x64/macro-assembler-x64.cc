@@ -5052,6 +5052,34 @@ void MacroAssembler::JumpIfNotMarking(Label* not_marking,
   j(zero, not_marking, condition_met_distance);
 }
 
+void MacroAssembler::CheckSkippedWriteBarrier(Register object, Register value,
+                                              Register scratch, Label* ok) {
+  leaq(scratch, Operand(object, -kHeapObjectTag));
+  cmpq(scratch,
+       Operand(kRootRegister, IsolateData::last_young_allocation_offset()));
+  j(Condition::equal, ok);
+
+  if (COMPRESS_POINTERS_BOOL) {
+    DecompressTagged(value, value);
+  }
+
+  CheckPageFlag(value, scratch, MemoryChunk::kIsInReadOnlyHeapMask, not_zero,
+                ok);
+
+  Label not_ok;
+
+  leaq(scratch, Operand(object, -kHeapObjectTag));
+  cmpq(object,
+       Operand(kRootRegister, IsolateData::new_allocation_info_start_offset()));
+  j(Condition::kUnsignedLessThan, &not_ok);
+
+  cmpq(object,
+       Operand(kRootRegister, IsolateData::new_allocation_info_top_offset()));
+  j(Condition::kUnsignedLessThan, ok);
+
+  bind(&not_ok);
+}
+
 void MacroAssembler::CheckMarkBit(Register object, Register scratch0,
                                   Register scratch1, Condition cc,
                                   Label* condition_met,
