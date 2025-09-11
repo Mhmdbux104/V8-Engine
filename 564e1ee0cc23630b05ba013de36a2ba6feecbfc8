@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4f547ab_dfe2a9c6",
+        "filename": "src/compiler/backend/riscv/instruction-selector-riscv64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1794,
+      "author": {
+        "id": 4043735
+      },
+      "writtenOn": "2025-09-11T07:06:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ffdfacc9_ab71d84e",
+      "revId": "564e1ee0cc23630b05ba013de36a2ba6feecbfc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e39763bf_4e533150",
@@ -52,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c818683_e2b2476a",
+        "filename": "src/compiler/backend/riscv/instruction-selector-riscv64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1816,
+      "author": {
+        "id": 4043735
+      },
+      "writtenOn": "2025-09-11T07:06:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e39763bf_4e533150",
+      "revId": "564e1ee0cc23630b05ba013de36a2ba6feecbfc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fe05ee9e_ed292b43",
@@ -65,6 +101,24 @@
       "writtenOn": "2025-09-11T04:53:38Z",
       "side": 1,
       "message": "```suggestion\n               base::IsInRange(constant.smi().value(), 0, kMaxInt)) {\n```",
+      "revId": "564e1ee0cc23630b05ba013de36a2ba6feecbfc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0416bce8_1d73fb73",
+        "filename": "src/compiler/backend/riscv/instruction-selector-riscv64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1819,
+      "author": {
+        "id": 4043735
+      },
+      "writtenOn": "2025-09-11T07:06:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fe05ee9e_ed292b43",
       "revId": "564e1ee0cc23630b05ba013de36a2ba6feecbfc8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
