@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "011b7b9e_1b2de046",
+        "filename": "test/cctest/wasm/test-jump-table-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-09-12T09:27:12Z",
+      "side": 1,
+      "message": "Without this, we would quickly run out of slots for thunks.",
+      "revId": "53486a4a0c68769b9e1f7125d646803abaea38da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
