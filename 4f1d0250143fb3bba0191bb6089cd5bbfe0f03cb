@@ -33,6 +33,23 @@
       "message": "I\u0027ll need a second reviewer, pthier@ can you take a look?",
       "revId": "4f1d0250143fb3bba0191bb6089cd5bbfe0f03cb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a9ed913_d38a40d5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-09-12T16:11:09Z",
+      "side": 1,
+      "message": "redirecting",
+      "revId": "4f1d0250143fb3bba0191bb6089cd5bbfe0f03cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
