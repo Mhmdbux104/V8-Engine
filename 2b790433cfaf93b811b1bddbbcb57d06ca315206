@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbc68368_7f042951",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-09-12T10:54:34Z",
+      "side": 1,
+      "message": "the segfaults here might be new, caused by not handling the undefined double code after unmapping the hole",
+      "revId": "2b790433cfaf93b811b1bddbbcb57d06ca315206",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
