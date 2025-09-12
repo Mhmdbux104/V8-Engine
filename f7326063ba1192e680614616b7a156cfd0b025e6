@@ -74,6 +74,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f8f57db3_10d4af19",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-09-12T09:51:59Z",
+      "side": 1,
+      "message": "Sorry, I didn\u0027t get that. Maybe we are talking about different things / problems.\n\n`FindJumpTablesForRegionLocked` assumes that a near jump table can reach everything within `kDefaultMaxWasmCodeSpaceSizeMb` range. And we use that in `AddCodeSpaceLocked` to decide whether we need a far jump table for that new code space.\nSo if we wrongly return something in `FindJumpTablesForRegionLocked`, we won\u0027t allocate the far jump table, and then we would later fail when patching jump table slots.",
+      "parentUuid": "084cad56_178f2bca",
+      "revId": "f7326063ba1192e680614616b7a156cfd0b025e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c26a6eac_2debcb8d",
         "filename": "src/wasm/jump-table-assembler.cc",
         "patchSetId": 2
