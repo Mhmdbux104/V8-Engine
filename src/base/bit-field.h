@@ -8,6 +8,7 @@
 #include <stdint.h>
 
 #include <algorithm>
+#include <type_traits>
 
 #include "src/base/macros.h"
 
@@ -53,7 +54,18 @@ class BitField final {
 
   // Returns a type U with the bit field value encoded.
   static constexpr U encode(T value) {
-    DCHECK(is_valid(value));
+    if constexpr (std::is_enum_v<T>) {
+      // For enums, we trust that they are within the valid range, since they
+      // are typed and we assume that the enum itself has a valid value. DCHECK
+      // just in case (e.g. in case valid enum values are outside the bitfield
+      // size).
+      DCHECK(is_valid(value));
+    } else {
+      // For non-enums (in practice, integers), we don't trust that they are
+      // valid, since we pass them around without static value interval
+      // information.
+      CHECK(is_valid(value));
+    }
     return static_cast<U>(value) << kShift;
   }
 
