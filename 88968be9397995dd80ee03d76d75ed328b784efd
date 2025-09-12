@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "757671d0_919c0b99",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 26
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-09-12T14:02:22Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "88968be9397995dd80ee03d76d75ed328b784efd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc117ba4_452ba598",
+        "filename": "src/heap/scavenger.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 1503,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-09-12T14:02:22Z",
+      "side": 1,
+      "message": "This can be free-standing now? (I don\u0027t see the collector dependency)",
+      "range": {
+        "startLine": 1503,
+        "startChar": 15,
+        "endLine": 1503,
+        "endChar": 33
+      },
+      "revId": "88968be9397995dd80ee03d76d75ed328b784efd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ea3e2ea_9bf70bb5",
+        "filename": "src/heap/scavenger.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 1554,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-09-12T14:02:22Z",
+      "side": 1,
+      "message": "nit: const auto (here and elsewhere)",
+      "range": {
+        "startLine": 1554,
+        "startChar": 2,
+        "endLine": 1554,
+        "endChar": 6
+      },
+      "revId": "88968be9397995dd80ee03d76d75ed328b784efd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
