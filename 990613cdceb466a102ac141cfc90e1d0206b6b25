@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9765eae9_65a7840e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-09-12T15:16:47Z",
+      "side": 1,
+      "message": "Overall lgtm",
+      "revId": "990613cdceb466a102ac141cfc90e1d0206b6b25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8404183a_18ab567a",
+        "filename": "src/codegen/reloc-info.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-09-12T15:16:47Z",
+      "side": 1,
+      "message": "I wonder if this should be moved inside `LAST_GCED_ENUM` -- I think the only range check it changes is `IsShareableRelocMode` which... maybe that\u0027s more correct.",
+      "range": {
+        "startLine": 191,
+        "startChar": 45,
+        "endLine": 191,
+        "endChar": 63
+      },
+      "revId": "990613cdceb466a102ac141cfc90e1d0206b6b25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
