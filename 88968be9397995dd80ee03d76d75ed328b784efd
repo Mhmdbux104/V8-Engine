@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "37847936_6e2c573a",
+        "filename": "src/heap/scavenger.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 1503,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-09-12T14:03:53Z",
+      "side": 1,
+      "message": "It could if pass it the heap pointer, which is possible. I though it made sense to keep it similar to `ShouldRecordWeakObject`, but I can change it.",
+      "parentUuid": "fc117ba4_452ba598",
+      "range": {
+        "startLine": 1503,
+        "startChar": 15,
+        "endLine": 1503,
+        "endChar": 33
+      },
+      "revId": "88968be9397995dd80ee03d76d75ed328b784efd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2ea3e2ea_9bf70bb5",
         "filename": "src/heap/scavenger.cc",
         "patchSetId": 26
