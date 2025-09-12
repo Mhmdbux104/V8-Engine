@@ -16,6 +16,29 @@
       "message": "PTAL both, I\u0027ll run a pinpoint",
       "revId": "6fcd0f05809726832e8ee6cbc66b1973a5cc5048",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a61a102a_bca8a3a9",
+        "filename": "src/base/bit-field.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-09-12T15:27:04Z",
+      "side": 1,
+      "message": "Could we add something to make this work without CHECK: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/heap/memory-chunk-metadata.h;l\u003d292?q\u003dmemory-chunk-metadata.h\u0026ss\u003dchromium",
+      "range": {
+        "startLine": 56,
+        "startChar": 9,
+        "endLine": 56,
+        "endChar": 18
+      },
+      "revId": "6fcd0f05809726832e8ee6cbc66b1973a5cc5048",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
