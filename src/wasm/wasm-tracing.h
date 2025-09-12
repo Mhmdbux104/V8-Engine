@@ -84,6 +84,12 @@ V8_EXPORT_PRIVATE void PrintMemoryTraceString(
 V8_EXPORT_PRIVATE void PrintGlobalTraceString(
     wasm::GlobalTraceEntry& trace_entry, wasm::NativeModule* native_module,
     std::ostream& outs);
+V8_EXPORT_PRIVATE uint32_t CompareAndPrintMemoryTraces(
+    wasm::MemoryTrace& memory_trace, wasm::MemoryTrace& ref_memory_trace,
+    NativeModule* native_module, std::ostream& outs);
+V8_EXPORT_PRIVATE uint32_t CompareAndPrintGlobalTraces(
+    wasm::GlobalTrace& global_trace, wasm::GlobalTrace& ref_global_trace,
+    NativeModule* native_module, std::ostream& outs);
 
 }  // namespace v8::internal::wasm
 
