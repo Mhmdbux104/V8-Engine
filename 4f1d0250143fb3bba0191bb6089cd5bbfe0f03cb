@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15258be6_f39c72d5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157920
+      },
+      "writtenOn": "2025-09-12T15:34:54Z",
+      "side": 1,
+      "message": "This flag is to de-risk the ICU 77 upgrade, so that we could revert just this change using Finch.\n\nNote that both tests are identical now, but the first assert in the \"off\" variant will have to change to \"4321\" when we upgrade to ICU 77.",
+      "revId": "4f1d0250143fb3bba0191bb6089cd5bbfe0f03cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
