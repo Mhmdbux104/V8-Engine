@@ -16,6 +16,24 @@
       "message": "Nit: *reference",
       "revId": "36bf1e61e406a484f3dc400fbad560ba333b3715",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2080511f_ce4eafb9",
+        "filename": "src/builtins/weak-ref.tq",
+        "patchSetId": 13
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-09-12T07:45:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "31d9dcb7_487843be",
+      "revId": "36bf1e61e406a484f3dc400fbad560ba333b3715",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
