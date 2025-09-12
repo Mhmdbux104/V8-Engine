@@ -501,6 +501,8 @@ class ScavengeVisitor final : public NewSpaceVisitor<ScavengeVisitor> {
                                       ExternalPointerSlot slot) final;
   V8_INLINE size_t VisitJSWeakRef(Tagged<Map> map, Tagged<JSWeakRef> object,
                                   MaybeObjectSize maybe_size);
+  V8_INLINE size_t VisitWeakCell(Tagged<Map> map, Tagged<WeakCell> object,
+                                 MaybeObjectSize maybe_size);
 
   V8_INLINE static constexpr bool CanEncounterFillerOrFreeSpace() {
     return false;
@@ -521,7 +523,6 @@ class ScavengeVisitor final : public NewSpaceVisitor<ScavengeVisitor> {
                                    TSlot end);
 
   Scavenger* const scavenger_;
-  bool allow_weakness_ = false;
 
   friend class Scavenger;
 };
@@ -529,7 +530,7 @@ class ScavengeVisitor final : public NewSpaceVisitor<ScavengeVisitor> {
 void ScavengeVisitor::VisitCustomWeakPointers(Tagged<HeapObject> host,
                                               ObjectSlot start,
                                               ObjectSlot end) {
-  if (!allow_weakness_) {
+  if (!v8_flags.handle_weak_ref_weakly_in_minor_gc) {
     // Strongify the weak pointers.
     VisitPointersImpl(host, start, end);
     return;
@@ -637,12 +638,14 @@ size_t ScavengeVisitor::VisitEphemeronHashTable(
 size_t ScavengeVisitor::VisitJSWeakRef(Tagged<Map> map,
                                        Tagged<JSWeakRef> object,
                                        MaybeObjectSize maybe_size) {
-  DCHECK(!allow_weakness_);
-  allow_weakness_ = v8_flags.handle_weak_ref_weakly_in_minor_gc;
-  const size_t size = Base::VisitJSWeakRef(map, object, maybe_size);
-  allow_weakness_ = false;
   scavenger_->RecordJSWeakRefIfNeeded<Scavenger::WeakObjectAge::kYoung>(object);
-  return size;
+  return Base::VisitJSWeakRef(map, object, maybe_size);
+}
+
+size_t ScavengeVisitor::VisitWeakCell(Tagged<Map> map, Tagged<WeakCell> object,
+                                      MaybeObjectSize maybe_size) {
+  scavenger_->RecordWeakCellIfNeeded<Scavenger::WeakObjectAge::kYoung>(object);
+  return Base::VisitWeakCell(map, object, maybe_size);
 }
 
 }  // namespace internal
