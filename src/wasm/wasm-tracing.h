@@ -41,6 +41,12 @@ struct GlobalTracingInfo {
   uint8_t is_store;  // 0 or 1
 };
 
+struct TableTracingInfo {
+  uint32_t table_index;
+  uint32_t entry_index;
+  uint8_t is_store;  // 0 or 1
+};
+
 struct GlobalTraceEntry {
   int function_index;
   uint32_t global_index;
@@ -64,14 +70,27 @@ struct MemoryTraceEntry {
   uint8_t value_bytes[16];
 };
 
+struct TableTraceEntry {
+  int function_index;
+  uint32_t table_index;
+  uint32_t entry_index;
+  int frame_position;
+  wasm::ExecutionTier tier;
+  bool is_store;
+
+  uint8_t value_bytes[16];
+};
+
 using GlobalTrace = std::vector<GlobalTraceEntry>;
 using MemoryTrace = std::vector<MemoryTraceEntry>;
+using TableTrace = std::vector<TableTraceEntry>;
 
 struct WasmTracesForTesting {
   // Store the entry structs instead of strings for more flexibility when
   // processing the traces and the structs are smaller in size than the strings.
   GlobalTrace global_trace;
   MemoryTrace memory_trace;
+  TableTrace table_trace;
   // This flag decides whether the memory and global traces are stored in the
   // above vectors or are printed to stdout.
   bool should_store_trace = false;
@@ -84,7 +103,18 @@ V8_EXPORT_PRIVATE void PrintMemoryTraceString(
 V8_EXPORT_PRIVATE void PrintGlobalTraceString(
     wasm::GlobalTraceEntry& trace_entry, wasm::NativeModule* native_module,
     std::ostream& outs);
-
+V8_EXPORT_PRIVATE void PrintTableTraceString(wasm::TableTraceEntry& trace_entry,
+                                             wasm::NativeModule* native_module,
+                                             std::ostream& outs);
+V8_EXPORT_PRIVATE uint32_t CompareAndPrintMemoryTraces(
+    wasm::MemoryTrace& memory_trace, wasm::MemoryTrace& ref_memory_trace,
+    NativeModule* native_module, std::ostream& outs);
+V8_EXPORT_PRIVATE uint32_t CompareAndPrintGlobalTraces(
+    wasm::GlobalTrace& global_trace, wasm::GlobalTrace& ref_global_trace,
+    NativeModule* native_module, std::ostream& outs);
+V8_EXPORT_PRIVATE uint32_t CompareAndPrintTableTraces(
+    wasm::TableTrace& table_trace, wasm::TableTrace& ref_table_trace,
+    NativeModule* native_module, std::ostream& outs);
 }  // namespace v8::internal::wasm
 
 #endif  // V8_WASM_WASM_TRACING_H_

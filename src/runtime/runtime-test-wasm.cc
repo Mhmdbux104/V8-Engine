@@ -566,6 +566,63 @@ RUNTIME_FUNCTION(Runtime_WasmTraceGlobal) {
   return ReadOnlyRoots(isolate).undefined_value();
 }
 
+RUNTIME_FUNCTION(Runtime_WasmTraceTable) {
+  CHECK(v8_flags.trace_wasm_tables);
+  SealHandleScope scope(isolate);
+  if (args.length() != 1 || !IsSmi(args[0])) {
+    return CrashUnlessFuzzing(isolate);
+  }
+  DisallowGarbageCollection no_gc;
+  auto info_addr = Cast<Smi>(args[0]);
+
+  wasm::TableTracingInfo* info =
+      reinterpret_cast<wasm::TableTracingInfo*>(info_addr.ptr());
+
+  wasm::WasmCodeRefScope wasm_code_ref_scope;
+  DebuggableStackFrameIterator it(isolate);
+  DCHECK(!it.done());
+  DCHECK(it.is_wasm());
+#if V8_ENABLE_DRUMBRAKE
+  DCHECK(!it.is_wasm_interpreter_entry());
+#endif  // V8_ENABLE_DRUMBRAKE
+  WasmFrame* frame = WasmFrame::cast(it.frame());
+
+  wasm::ExecutionTier tier = frame->wasm_code()->tier();
+
+  wasm::TableTraceEntry trace_entry = {};
+  trace_entry.function_index = frame->function_index();
+  trace_entry.table_index = info->table_index;
+  trace_entry.entry_index = info->entry_index;
+  trace_entry.frame_position = frame->position();
+  trace_entry.tier = tier;
+  trace_entry.is_store = info->is_store;
+
+  Tagged<WasmInstanceObject> instance = frame->wasm_instance();
+  auto table = direct_handle(
+      Cast<WasmTableObject>(
+          instance->trusted_data(isolate)->tables()->get(info->table_index)),
+      isolate);
+  auto entry = WasmTableObject::Get(isolate, table, info->entry_index);
+  const wasm::WasmModule* module = instance->module();
+  wasm::ValueType type = module->tables[info->table_index].type;
+  wasm::WasmValue value(entry, module->canonical_type(type));
+  if (type.is_numeric()) {
+    value.CopyTo(trace_entry.value_bytes);
+  } else {
+    memcpy(trace_entry.value_bytes, &entry, sizeof(Address));
+  }
+
+  wasm::WasmTracesForTesting* traces = wasm::GetWasmTracesForTesting();
+  if (traces->should_store_trace) {
+    traces->table_trace.push_back(trace_entry);
+  } else {
+    std::string trace_string =
+        wasm::BuildTableTraceString(trace_entry, frame->native_module());
+    PrintF("%s\n", trace_string.c_str());
+  }
+  return ReadOnlyRoots(isolate).undefined_value();
+}
+
 RUNTIME_FUNCTION(Runtime_WasmTraceMemory) {
   SealHandleScope scope(isolate);
   if (args.length() != 1 || !IsSmi(args[0])) {

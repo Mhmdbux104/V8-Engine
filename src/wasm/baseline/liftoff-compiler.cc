@@ -3345,6 +3345,11 @@ class LiftoffCompiler {
     RegisterDebugSideTableEntry(decoder, DebugSideTableBuilder::kDidSpill);
 
     __ PushRegister(type.kind(), LiftoffRegister(kReturnRegister0));
+
+    if (V8_UNLIKELY(v8_flags.trace_wasm_tables)) {
+      TraceTableOperation(imm.index, index.i32_const(), false,
+                          decoder->position());
+    }
   }
 
   void TableSet(FullDecoder* decoder, const Value&, const Value&,
@@ -3370,6 +3375,11 @@ class LiftoffCompiler {
                 decoder->position());
 
     RegisterDebugSideTableEntry(decoder, DebugSideTableBuilder::kDidSpill);
+
+    if (V8_UNLIKELY(v8_flags.trace_wasm_tables)) {
+      TraceTableOperation(imm.index, index.i32_const(), true,
+                          decoder->position());
+    }
   }
 
   Builtin GetBuiltinForTrapReason(TrapReason reason) {
@@ -3928,6 +3938,41 @@ class LiftoffCompiler {
     DefineSafepoint();
 
     __ DeallocateStackSlot(sizeof(MemoryTracingInfo));
+  }
+
+  void TraceTableOperation(uint32_t table_index, uint32_t entry_index,
+                           bool is_store, WasmCodePosition position) {
+    __ SpillAllRegisters();
+
+    LiftoffRegList pinned;
+
+    LiftoffRegister info = pinned.set(__ GetUnusedRegister(kGpReg, pinned));
+    __ AllocateStackSlot(info.gp(), sizeof(TableTracingInfo));
+
+    LiftoffRegister data = pinned.set(__ GetUnusedRegister(kGpReg, pinned));
+
+    __ LoadConstant(data, WasmValue(table_index));
+    __ Store(info.gp(), no_reg, offsetof(TableTracingInfo, table_index), data,
+             StoreType::kI32Store, pinned);
+    __ LoadConstant(data, WasmValue(entry_index));
+    __ Store(info.gp(), no_reg, offsetof(TableTracingInfo, entry_index), data,
+             StoreType::kI32Store, pinned);
+    __ LoadConstant(data, WasmValue(is_store ? 1 : 0));
+    __ Store(info.gp(), no_reg, offsetof(TableTracingInfo, is_store), data,
+             StoreType::kI32Store8, pinned);
+
+    WasmTraceTableDescriptor descriptor;
+    DCHECK_EQ(0, descriptor.GetStackParameterCount());
+    DCHECK_EQ(1, descriptor.GetRegisterParameterCount());
+    Register param_reg = descriptor.GetRegisterParameter(0);
+    if (info.gp() != param_reg) {
+      __ Move(param_reg, info.gp(), kIntPtrKind);
+    }
+    source_position_table_builder_.AddPosition(__ pc_offset(),
+                                               SourcePosition(position), false);
+    __ CallBuiltin(Builtin::kWasmTraceTable);
+    DefineSafepoint();
+    __ DeallocateStackSlot(sizeof(TableTracingInfo));
   }
 
   bool IndexStaticallyInBounds(const WasmMemory* memory,
