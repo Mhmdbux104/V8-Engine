@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95c8bd2d_d0c72336",
+        "filename": "src/maglev/maglev-graph-optimizer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-12T07:04:22Z",
+      "side": 1,
+      "message": "This feels a little bit too pessimistic imo. We call this function from some Unsafe and some Checked nodes. The Checked ones will have deopt frames. The Unsafe ones won\u0027t, but by definition, they should only appear after a previous check that made sure that it was indeed \"safe\" to use the unsafe node... no?\n\nThis means that a less pessimistic fix would be to pass an additional `bool unsafe` or `bool needs_check` flag to GetInt32/GetTruncationInt32ForToNumber/etc. \n\nwdyt?",
+      "range": {
+        "startLine": 146,
+        "startChar": 0,
+        "endLine": 152,
+        "endChar": 3
+      },
+      "revId": "2ab5c9d8fe37a03ff786d7a6ca5af226edab8b26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
