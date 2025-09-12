@@ -188,7 +188,7 @@ class RelocInfo {
   }
   // Is the relocation mode affected by GC?
   static constexpr bool IsGCRelocMode(Mode mode) {
-    return mode <= LAST_GCED_ENUM;
+    return mode <= LAST_GCED_ENUM || mode == JS_DISPATCH_HANDLE;
   }
   static constexpr bool IsShareableRelocMode(Mode mode) {
     return mode == RelocInfo::NO_INFO ||
@@ -354,6 +354,11 @@ class RelocInfo {
   // Return the JSDispatchHandle this relocation applies to;
   // can only be called if rmode_ is JS_DISPATCH_HANDLE.
   V8_INLINE JSDispatchHandle js_dispatch_handle();
+
+  // Returns address and size of a slot for garbage collection reasons. Only
+  // usable if `IsGCRelocMode()` is true.
+  V8_INLINE Address target_address_address_for_gc();
+  V8_INLINE uint32_t target_address_size_for_gc();
 
   template <typename ObjectVisitor>
   void Visit(Tagged<InstructionStream> host, ObjectVisitor* visitor);
