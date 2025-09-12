@@ -134,6 +134,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7710035e_06c55ae6",
+        "filename": "src/base/template-meta-programming/list.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-12T07:33:08Z",
+      "side": 1,
+      "message": "Thanks for the explanation! :)",
+      "parentUuid": "6be24ee4_9454f72d",
+      "range": {
+        "startLine": 170,
+        "startChar": 7,
+        "endLine": 170,
+        "endChar": 24
+      },
+      "revId": "0f5cd8be47b0f653034b2ca4bd35f27362c0dd21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2213dea0_0a220c53",
@@ -431,6 +455,30 @@
       "side": 1,
       "message": "My question doesn\u0027t mean that I think this can deopt. I have no idea whether it can and the whole \"GCs can trigger lazy deopt but not for the top of the call stack\" has left me more confused than ever before because I\u0027m unsure if \"JS calls builtin that allocates\" would correpond to \"top of the call stack\" or not because technically the builtin is the top of the callstack in this scenario when the allocation happens).",
       "parentUuid": "26ad620f_0775ec9c",
+      "range": {
+        "startLine": 171,
+        "startChar": 49,
+        "endLine": 171,
+        "endChar": 54
+      },
+      "revId": "0f5cd8be47b0f653034b2ca4bd35f27362c0dd21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "616bef67_5d5751f6",
+        "filename": "src/compiler/turboshaft/builtin-call-descriptors.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-12T07:33:08Z",
+      "side": 1,
+      "message": "\u003e Is it possible that we had this wrong all the time?\n\nI think that we did yea. \n\nCan you add a `DCHECK_IMPLIES(kEffects.can_allocate(), kCanTriggerLazyDeopt \u003d\u003d true)` somewhere? (this is the one I tried adding a while ago, but it was failing because of the builtin pipeline I think, but maybe with your change it\u0027s fine? idk, but probably worth trying)",
+      "parentUuid": "33cd095a_1ee51f44",
       "range": {
         "startLine": 171,
         "startChar": 49,
