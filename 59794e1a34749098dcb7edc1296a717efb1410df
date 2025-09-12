@@ -20,6 +20,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "c2ed4815_b891fe62",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-09-12T10:00:08Z",
+      "side": 1,
+      "message": "thanks!",
+      "revId": "59794e1a34749098dcb7edc1296a717efb1410df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "fe56e6a3_50bc900b",
         "filename": "src/objects/objects-inl.h",
         "patchSetId": 1
@@ -54,6 +71,30 @@
       "writtenOn": "2025-09-12T09:52:27Z",
       "side": 1,
       "message": "since we\u0027re here already, this is not actually true, right? We still return `false` for partially reserved sandboxes, if the address is inside the partial reservation.",
+      "range": {
+        "startLine": 341,
+        "startChar": 56,
+        "endLine": 341,
+        "endChar": 77
+      },
+      "revId": "59794e1a34749098dcb7edc1296a717efb1410df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a24cfb54_db500a25",
+        "filename": "src/sandbox/sandbox.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-09-12T10:00:08Z",
+      "side": 1,
+      "message": "changed to\n\n``\n// Returns true when the sandbox is disabled, or when the sandbox is partially\n// reserved and the address is outside the reservation.\n```",
+      "parentUuid": "ceb0a265_b621e006",
       "range": {
         "startLine": 341,
         "startChar": 56,
