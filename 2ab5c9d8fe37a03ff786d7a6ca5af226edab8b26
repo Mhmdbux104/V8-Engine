@@ -22,6 +22,30 @@
       },
       "revId": "2ab5c9d8fe37a03ff786d7a6ca5af226edab8b26",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "088273bf_bac0ccf8",
+        "filename": "src/maglev/maglev-graph-optimizer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-09-12T07:06:24Z",
+      "side": 1,
+      "message": "True, but maybe the KNA should recover the correct information... and we should be able to call GetXXX and not need an eager deopt. I am still thinking about it. This was only a quick fix.",
+      "parentUuid": "95c8bd2d_d0c72336",
+      "range": {
+        "startLine": 146,
+        "startChar": 0,
+        "endLine": 152,
+        "endChar": 3
+      },
+      "revId": "2ab5c9d8fe37a03ff786d7a6ca5af226edab8b26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
