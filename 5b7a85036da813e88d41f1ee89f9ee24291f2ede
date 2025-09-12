@@ -33,6 +33,23 @@
       "message": "Thank you for pointing me in this direction, Clemens!",
       "revId": "5b7a85036da813e88d41f1ee89f9ee24291f2ede",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1ba7f1d_534ac166",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-09-12T13:08:09Z",
+      "side": 1,
+      "message": "Nice solution! LGTM.",
+      "revId": "5b7a85036da813e88d41f1ee89f9ee24291f2ede",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
