@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "be2dbc37_c6b9527b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-09-12T09:26:31Z",
+      "side": 1,
+      "message": "I\u0027ll take a look at `NativeModule::FindJumpTablesForRegionLocked`. Thanks!\n\nI\u0027ve fixed the test and re-enabled it and on RISCV-64, I only allocate 1MB for the jump tables and the thunks in the test.\n\nI\u0027m working on an improve test that also checks the patching of jump table entries that have the far slot and need that patched. Not quite working for me yet 😊",
+      "parentUuid": "4e36b198_b5854738",
+      "revId": "f7326063ba1192e680614616b7a156cfd0b025e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c26a6eac_2debcb8d",
@@ -49,6 +67,24 @@
       "writtenOn": "2025-09-12T09:13:16Z",
       "side": 1,
       "message": "Is this because the distance is always a multiple of `kInstrSize`? You could make the check even stronger then.",
+      "revId": "f7326063ba1192e680614616b7a156cfd0b025e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8abf7278_8da9a56a",
+        "filename": "src/wasm/jump-table-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 723,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-09-12T09:26:31Z",
+      "side": 1,
+      "message": "You can have compact instructions (half size), so the check here is like in the assembler.",
+      "parentUuid": "c26a6eac_2debcb8d",
       "revId": "f7326063ba1192e680614616b7a156cfd0b025e6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
