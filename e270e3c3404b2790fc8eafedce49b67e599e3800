@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57a450c7_1a2c568e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4269674
+      },
+      "writtenOn": "2025-09-12T10:17:52Z",
+      "side": 1,
+      "message": "@leszeks@chromium.org @szuend@chromium.org\nI added myself to AUTHORS, and fixing formatting.\nPlease review. Thanks.",
+      "revId": "e270e3c3404b2790fc8eafedce49b67e599e3800",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
