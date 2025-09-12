@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c6ec5a0_45533c55",
+        "filename": "src/heap/scavenger.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 1265,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-09-12T12:51:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a80cc5df_cae7f2a5",
+      "revId": "1b75f33615b13a9fbb5c50f3fafb203bdc34081b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cfe60f31_83280efd",
@@ -65,6 +83,24 @@
       "writtenOn": "2025-09-12T08:46:20Z",
       "side": 1,
       "message": "Nit: I guess this wasn\u0027t intentional?",
+      "revId": "1b75f33615b13a9fbb5c50f3fafb203bdc34081b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52d34983_57f7aec6",
+        "filename": "src/heap/scavenger.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 1569,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-09-12T12:51:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cfe60f31_83280efd",
       "revId": "1b75f33615b13a9fbb5c50f3fafb203bdc34081b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -86,6 +122,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f35c54c_aee338a4",
+        "filename": "src/heap/scavenger.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 1603,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-09-12T12:51:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "76b58684_902cd794",
+      "revId": "1b75f33615b13a9fbb5c50f3fafb203bdc34081b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "13ec56a8_75dc702b",
@@ -103,6 +157,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8e3c7aa_68078116",
+        "filename": "src/heap/scavenger.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 1631,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-09-12T12:51:31Z",
+      "side": 1,
+      "message": "`JSWeakRef` is torque generated and `WeakCell` is a C++ definition. One uses offsets and the other fields, and their `set_target` implementations are different. I don\u0027t think it\u0027s possible to fully align them.\n\nI aligned as much as I think it possible.",
+      "parentUuid": "13ec56a8_75dc702b",
+      "revId": "1b75f33615b13a9fbb5c50f3fafb203bdc34081b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9303bd1a_a7fa3ac9",
@@ -116,6 +188,24 @@
       "writtenOn": "2025-09-12T08:46:20Z",
       "side": 1,
       "message": "Nit: There seem to be a few words missing at the end.",
+      "revId": "1b75f33615b13a9fbb5c50f3fafb203bdc34081b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b83dfc3c_42f0847c",
+        "filename": "test/mjsunit/harmony/weakrefs/minor-gc-cleanup.js",
+        "patchSetId": 22
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-09-12T12:51:31Z",
+      "side": 1,
+      "message": "Done (this was copied over from the non-minor-gc variant of this test)",
+      "parentUuid": "9303bd1a_a7fa3ac9",
       "revId": "1b75f33615b13a9fbb5c50f3fafb203bdc34081b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

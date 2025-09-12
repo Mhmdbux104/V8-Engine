@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "67cfe398_52b23322",
+        "filename": "src/heap/scavenger.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 1584,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-09-12T12:51:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f062389_770e5ab8",
+      "range": {
+        "startLine": 1584,
+        "startChar": 25,
+        "endLine": 1584,
+        "endChar": 39
+      },
+      "revId": "ce3393de0aca7fbc3b006f999e76befb8f860609",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "57a6e55b_f72427f4",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-09-12T08:45:46Z",
       "side": 1,
       "message": "There\u0027s quite a bit of duplication in here. \n\nCan this be structured as\n```\nauto handle_weak_object \u003d [](auto alive_callback, auto dead_callback){ ... };\nauto weak_cell_alive_cb \u003d ...;\nauto weak_cell_dead_cb \u003d ...;\nauto unregister_token_alive_cb \u003d ...;\nauto unregister_token_dead_cb \u003d ...;\n\nhandle_weak_object(weak_cell_alive_cb, weak_cell_dead_cb, weak_cell);\nhandle_weak_object(unregister_token_alive_cb, unregister_token_dead_cb, unregister_token);\n```\n\nI think this would make it easier to follow.",
+      "range": {
+        "startLine": 1600,
+        "startChar": 4,
+        "endLine": 1600,
+        "endChar": 10
+      },
+      "revId": "ce3393de0aca7fbc3b006f999e76befb8f860609",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "807a8f6b_5d54e44b",
+        "filename": "src/heap/scavenger.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 1600,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-09-12T12:51:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "57a6e55b_f72427f4",
       "range": {
         "startLine": 1600,
         "startChar": 4,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8fe44b0e_ca9bc21c",
+        "filename": "src/objects/js-weak-refs-inl.h",
+        "patchSetId": 23
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-09-12T12:51:31Z",
+      "side": 1,
+      "message": "I added this method under `HeapLayout`.\nI went through all other usages of `ToForwardingAddress` and didn\u0027t find any others that would benefit from the new method.",
+      "parentUuid": "89f3e827_28fc83d6",
+      "range": {
+        "startLine": 184,
+        "startChar": 7,
+        "endLine": 184,
+        "endChar": 77
+      },
+      "revId": "ce3393de0aca7fbc3b006f999e76befb8f860609",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4f955e3a_53d81879",
@@ -83,6 +155,30 @@
       "writtenOn": "2025-09-12T08:45:46Z",
       "side": 1,
       "message": "Let\u0027s add `// For ...` to these friends.",
+      "range": {
+        "startLine": 152,
+        "startChar": 15,
+        "endLine": 152,
+        "endChar": 24
+      },
+      "revId": "ce3393de0aca7fbc3b006f999e76befb8f860609",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5a65689_635bd828",
+        "filename": "src/objects/js-weak-refs.h",
+        "patchSetId": 23
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-09-12T12:51:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4f955e3a_53d81879",
       "range": {
         "startLine": 152,
         "startChar": 15,
@@ -116,6 +212,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "27eb4588_8e7c2234",
+        "filename": "src/objects/js-weak-refs.h",
+        "patchSetId": 23
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-09-12T12:51:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f6fb5945_fd6aa311",
+      "range": {
+        "startLine": 155,
+        "startChar": 2,
+        "endLine": 155,
+        "endChar": 8
+      },
+      "revId": "ce3393de0aca7fbc3b006f999e76befb8f860609",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fd2cd765_2d7bfb29",
@@ -129,6 +249,30 @@
       "writtenOn": "2025-09-12T08:45:46Z",
       "side": 1,
       "message": "Unrelated to this CL: I think we should move the tests away from `/harmony/` which is a flag for staged JS features. WeakRef is long considered a stable part of the language.",
+      "range": {
+        "startLine": 1,
+        "startChar": 2,
+        "endLine": 1,
+        "endChar": 3
+      },
+      "revId": "ce3393de0aca7fbc3b006f999e76befb8f860609",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81ff0519_2f032cc9",
+        "filename": "test/mjsunit/harmony/weakrefs/minor-gc-cleanup.js",
+        "patchSetId": 23
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-09-12T12:51:31Z",
+      "side": 1,
+      "message": "I\u0027ll add a followup to move the `weakrefs` directory out of `harmony`.",
+      "parentUuid": "fd2cd765_2d7bfb29",
       "range": {
         "startLine": 1,
         "startChar": 2,
