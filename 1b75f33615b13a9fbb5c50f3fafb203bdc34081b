@@ -33,6 +33,91 @@
       "message": "ptal",
       "revId": "1b75f33615b13a9fbb5c50f3fafb203bdc34081b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a80cc5df_cae7f2a5",
+        "filename": "src/heap/scavenger.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 1265,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-09-12T08:46:20Z",
+      "side": 1,
+      "message": "I suppose we can de-duplicate this code here with a method/lambda which takes a WeakCell and a ObjectSlot (or field offset).",
+      "revId": "1b75f33615b13a9fbb5c50f3fafb203bdc34081b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cfe60f31_83280efd",
+        "filename": "src/heap/scavenger.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 1569,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-09-12T08:46:20Z",
+      "side": 1,
+      "message": "Nit: I guess this wasn\u0027t intentional?",
+      "revId": "1b75f33615b13a9fbb5c50f3fafb203bdc34081b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76b58684_902cd794",
+        "filename": "src/heap/scavenger.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 1603,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-09-12T08:46:20Z",
+      "side": 1,
+      "message": "It feels like this code can be shared between target() and unregister_token() but also in the JSWeakRef case. The then-branch seems to differ (which could be a lambda) but the else-branch is pretty much the same. Wdyt? See also my comment below.",
+      "revId": "1b75f33615b13a9fbb5c50f3fafb203bdc34081b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13ec56a8_75dc702b",
+        "filename": "src/heap/scavenger.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 1631,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-09-12T08:46:20Z",
+      "side": 1,
+      "message": "I would prefer if the updating and recording would be uniform with the JSWeakRef-case, where we manually record the slot (without triggering the write barrier). If it\u0027s uniform with JSWeakRef, this code should also be easier to reuse for all 3 fields (see comment above).\n\nPersonally I believe that we shouldn\u0027t trigger regular write barriers during GC. I don\u0027t think we have such cases in the GC atm, all slots are recorded manually. It\u0027s hard to make sense of how the write-barrier may behave during GC (e.g. state of from/to-interesting).",
+      "revId": "1b75f33615b13a9fbb5c50f3fafb203bdc34081b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9303bd1a_a7fa3ac9",
+        "filename": "test/mjsunit/harmony/weakrefs/minor-gc-cleanup.js",
+        "patchSetId": 22
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-09-12T08:46:20Z",
+      "side": 1,
+      "message": "Nit: There seem to be a few words missing at the end.",
+      "revId": "1b75f33615b13a9fbb5c50f3fafb203bdc34081b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
