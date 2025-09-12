@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f4efc61_46cd231e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-09-12T15:20:27Z",
+      "side": 1,
+      "message": "PTAL both, I\u0027ll run a pinpoint",
+      "revId": "6fcd0f05809726832e8ee6cbc66b1973a5cc5048",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
