@@ -104,6 +104,30 @@
       },
       "revId": "6fcd0f05809726832e8ee6cbc66b1973a5cc5048",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac0385a2_5088879b",
+        "filename": "src/base/bit-field.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-09-12T16:01:16Z",
+      "side": 1,
+      "message": "Done -- also for exact fits of other types.",
+      "parentUuid": "55a0e50d_e71eeaff",
+      "range": {
+        "startLine": 56,
+        "startChar": 9,
+        "endLine": 56,
+        "endChar": 18
+      },
+      "revId": "6fcd0f05809726832e8ee6cbc66b1973a5cc5048",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
