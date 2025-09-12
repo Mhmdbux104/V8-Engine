@@ -33,6 +33,24 @@
       "message": "Note this failed also here in a seemingly normal variant:\nhttps://logs.chromium.org/logs/v8/buildbucket/cr-buildbucket/8703946129021571601/+/u/Mjsunit__flakes_/minor-gc-two-weakrefs",
       "revId": "e84031b84ff653c3f8c356e5a32888f3912b7ca8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f413133d_00c3a224",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-09-12T13:25:51Z",
+      "side": 1,
+      "message": "That seems like a different issue. I\u0027ll look into that separately.",
+      "parentUuid": "ba1b3be8_22358e30",
+      "revId": "e84031b84ff653c3f8c356e5a32888f3912b7ca8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
