@@ -95,6 +95,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "6edcf5e0_b03a5733",
+        "filename": "test/fuzzer/wasm/fuzzer-common.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-09-12T08:35:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4142f348_288adca9",
+      "range": {
+        "startLine": 151,
+        "startChar": 4,
+        "endLine": 151,
+        "endChar": 10
+      },
+      "revId": "e41d750a19fdf9b2095e537f5a7333034cd90c54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "33cc1ff4_32d11b12",
         "filename": "test/fuzzer/wasm/fuzzer-common.cc",
         "patchSetId": 2
