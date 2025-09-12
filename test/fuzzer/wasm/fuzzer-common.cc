@@ -804,31 +804,19 @@ int ExecuteAgainstReference(Isolate* isolate,
 
   if (should_trace_memory) {
     std::ostringstream ss;
-    ss << "\nMemory trace of the actual run.\n";
-    for (uint32_t i = 0; i < memory_trace.size(); ++i) {
-      PrintMemoryTraceString(memory_trace[i], native_module, ss);
-      ss << "\n";
-    }
-    ss << "\nMemory trace of the reference run.\n";
-    for (uint32_t i = 0; i < ref_memory_trace.size(); ++i) {
-      PrintMemoryTraceString(ref_memory_trace[i], native_module, ss);
-      ss << "\n";
-    }
+    ss << "\nMemory trace.\n";
+    uint32_t mismatches = CompareAndPrintMemoryTraces(
+        memory_trace, ref_memory_trace, native_module, ss);
+    ss << "Found " << mismatches << " mismatches in memory trace!\n";
     base::OS::PrintError("%s", ss.str().c_str());
   }
 
   if (should_trace_globals) {
     std::ostringstream ss;
-    ss << "\nGlobal trace of the actual run.\n";
-    for (uint32_t i = 0; i < global_trace.size(); ++i) {
-      PrintGlobalTraceString(global_trace[i], native_module, ss);
-      ss << "\n";
-    }
-    ss << "\nGlobal trace of the reference run.\n";
-    for (uint32_t i = 0; i < ref_global_trace.size(); ++i) {
-      PrintGlobalTraceString(ref_global_trace[i], native_module, ss);
-      ss << "\n";
-    }
+    ss << "\nGlobal trace.\n";
+    uint32_t mismatches = CompareAndPrintGlobalTraces(
+        global_trace, ref_global_trace, native_module, ss);
+    ss << "Found " << mismatches << " mismatches in global trace!\n";
     base::OS::PrintError("%s", ss.str().c_str());
   }
 
