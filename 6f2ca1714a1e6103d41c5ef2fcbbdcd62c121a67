@@ -16,6 +16,24 @@
       "message": "If enable pointer_compression, SMI is 32bit and the max of smi is kMaxInt31.",
       "revId": "6f2ca1714a1e6103d41c5ef2fcbbdcd62c121a67",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26b85d7b_cd727b47",
+        "filename": "src/compiler/backend/riscv/instruction-selector-riscv64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1819,
+      "author": {
+        "id": 4043735
+      },
+      "writtenOn": "2025-09-12T01:53:32Z",
+      "side": 1,
+      "message": "But kMaxInt31 is also within the range of kMaxInt. As long as the value is within the range of kMaxInt, the \u0027slli a5, a5, 32\u0027 instruction doesn\u0027t need to be executed.",
+      "parentUuid": "d72b52b5_726e913d",
+      "revId": "6f2ca1714a1e6103d41c5ef2fcbbdcd62c121a67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
