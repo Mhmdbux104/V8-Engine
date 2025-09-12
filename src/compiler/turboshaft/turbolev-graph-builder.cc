@@ -57,6 +57,7 @@
 #include "src/maglev/maglev-phi-representation-selector.h"
 #include "src/maglev/maglev-post-hoc-optimizations-processors.h"
 #include "src/maglev/maglev-truncation.h"
+#include "src/maglev/turbolev-escape-analysis.h"
 #include "src/objects/contexts.h"
 #include "src/objects/elements-kind.h"
 #include "src/objects/heap-object.h"
@@ -591,8 +592,11 @@ class GraphBuildingNodeProcessor {
     return is_main_switch_block;
   }
 
-  void PostProcessBasicBlock(maglev::BasicBlock* maglev_block) {}
-  maglev::BlockProcessResult PreProcessBasicBlock(
+  maglev::BlockPostProcessResult PostProcessBasicBlock(
+      maglev::BasicBlock* maglev_block) {
+    return maglev::BlockPostProcessResult::kContinue;
+  }
+  maglev::BlockPreProcessResult PreProcessBasicBlock(
       maglev::BasicBlock* maglev_block) {
     TRACE("\nMaglev block: b" << maglev_block->id());
 
@@ -626,7 +630,7 @@ class GraphBuildingNodeProcessor {
 
     if (maglev_block->is_exception_handler_block()) {
       StartExceptionBlock(maglev_block);
-      return maglev::BlockProcessResult::kContinue;
+      return maglev::BlockPreProcessResult::kContinue;
     }
 
     // SetMaglevInputBlock should have been called before calling Bind, and the
@@ -634,7 +638,7 @@ class GraphBuildingNodeProcessor {
     DCHECK_EQ(__ maglev_input_block(), maglev_block);
     if (!__ Bind(turboshaft_block)) {
       // The current block is not reachable.
-      return maglev::BlockProcessResult::kContinue;
+      return maglev::BlockPreProcessResult::kContinue;
     }
 
     if (maglev_block->is_loop()) {
@@ -642,16 +646,17 @@ class GraphBuildingNodeProcessor {
       // apply to loops, since loops always have 2 predecessors in Turboshaft,
       // and in both Turboshaft and Maglev, the backedge is always the last
       // predecessors, so we never need to reorder phi inputs.
-      return maglev::BlockProcessResult::kContinue;
+      return maglev::BlockPreProcessResult::kContinue;
     } else if (maglev_block->is_exception_handler_block()) {
-      // We need to emit the CatchBlockBegin at the begining of this block. Note
-      // that if this block has multiple predecessors (because multiple throwing
-      // operations are caught by the same catch handler), then edge splitting
-      // will have already created CatchBlockBegin operations in the
-      // predecessors, and calling `__ CatchBlockBegin` now will actually only
-      // emit a Phi of the CatchBlockBegin of the predecessors (which is exactly
-      // what we want). See the comment above CatchBlockBegin in
-      // TurboshaftAssemblerOpInterface.
+      // TODO: to remove, this is unreachable (we check and return above for
+      // exception handler) We need to emit the CatchBlockBegin at the begining
+      // of this block. Note that if this block has multiple predecessors
+      // (because multiple throwing operations are caught by the same catch
+      // handler), then edge splitting will have already created CatchBlockBegin
+      // operations in the predecessors, and calling `__ CatchBlockBegin` now
+      // will actually only emit a Phi of the CatchBlockBegin of the
+      // predecessors (which is exactly what we want). See the comment above
+      // CatchBlockBegin in TurboshaftAssemblerOpInterface.
       catch_block_begin_ = __ CatchBlockBegin();
     }
 
@@ -668,22 +673,21 @@ class GraphBuildingNodeProcessor {
     // predecessor index to Turboshaft predecessor index, and we'll use this
     // later when emitting Phis to reorder their inputs.
     predecessor_permutation_.clear();
-    if (maglev_block->has_phi() &&
-        // We ignore this for exception phis since they have no inputs in Maglev
-        // anyways, and in Turboshaft we rely on {regs_to_vars_} to populate
-        // their inputs (and also, Maglev exception blocks have no
-        // predecessors).
-        !maglev_block->is_exception_handler_block()) {
-      ComputePredecessorPermutations(maglev_block, turboshaft_block, false,
-                                     false);
-    }
-    return maglev::BlockProcessResult::kContinue;
+    // TODO(dmercadier): only call ComputePredecessorPermutations if block has
+    // Phis or EscapeAnalysisPhis.
+    DCHECK(!maglev_block->is_exception_handler_block());
+    ComputePredecessorPermutations(maglev_block, turboshaft_block, false,
+                                   false);
+
+    return maglev::BlockPreProcessResult::kContinue;
   }
 
   void ComputePredecessorPermutations(maglev::BasicBlock* maglev_block,
                                       Block* turboshaft_block,
                                       bool skip_backedge,
                                       bool ignore_last_predecessor) {
+    predecessor_permutation_.clear();
+
     // This function is only called for loops that need a "single block
     // predecessor" (from EmitLoopSinglePredecessorBlock). The backedge should
     // always be skipped in thus cases. Additionally, this means that when
@@ -692,7 +696,13 @@ class GraphBuildingNodeProcessor {
     DCHECK_EQ(skip_backedge, maglev_block->is_loop());
     DCHECK(!turboshaft_block->IsLoop());
 
-    DCHECK(maglev_block->has_phi());
+    if (maglev_block->predecessor_count() == 1) {
+      // This block has a single predecessor ==> trivial.
+      predecessor_permutation_.push_back(0);
+      return;
+    }
+
+    DCHECK(maglev_block->has_state());
     DCHECK(turboshaft_block->IsBound());
     DCHECK_EQ(__ current_block(), turboshaft_block);
 
@@ -704,7 +714,6 @@ class GraphBuildingNodeProcessor {
       maglev_predecessors[i] = maglev_block->predecessor_at(i);
     }
 
-    predecessor_permutation_.clear();
     predecessor_permutation_.resize(maglev_block->predecessor_count(),
                                     Block::kInvalidPredecessorIndex);
     int index = turboshaft_block->PredecessorCount() - 1;
@@ -913,7 +922,13 @@ class GraphBuildingNodeProcessor {
     Block* loop_pred = loop_single_edge_predecessors_[maglev_loop_header];
     __ Bind(loop_pred);
 
-    if (maglev_loop_header->has_phi()) {
+    // TODO: it's awkward here to have EscapeAnalysisPhi not in the list of phi.
+    // Consider changing this.
+    if (maglev_loop_header->has_phi() ||
+        (!maglev_loop_header->nodes().empty() &&
+         maglev_loop_header->nodes()
+             .front()
+             ->Is<maglev::EscapeAnalysisPhi>())) {
       ComputePredecessorPermutations(maglev_loop_header, loop_pred, true,
                                      has_special_generator_handling);
 
@@ -943,6 +958,46 @@ class GraphBuildingNodeProcessor {
               break;
             case maglev::ValueRepresentation::kIntPtr:
             case maglev::ValueRepresentation::kNone:
+              // Maglev doesn't have IntPtr Phis.
+              UNREACHABLE();
+          }
+          loop_phis_first_input_.push_back(
+              MakePhiMaybePermuteInputs(phi, input_count, additional_input));
+        } else {
+          loop_phis_first_input_.push_back(
+              MakePhiMaybePermuteInputs(phi, input_count));
+        }
+      }
+
+      // TODO: this is a bit redundant with the loop above; consider moving to
+      // helper.
+      for (maglev::NodeBase* node : maglev_loop_header->nodes()) {
+        if (node == nullptr) continue;
+        if (!node->Is<maglev::EscapeAnalysisPhi>()) break;
+        maglev::EscapeAnalysisPhi* phi =
+            node->Cast<maglev::EscapeAnalysisPhi>();
+
+        constexpr int kSkipBackedge = 1;
+        int input_count = phi->input_count() - kSkipBackedge;
+
+        if (has_special_generator_handling) {
+          // Adding an input to the Phis to account for the additional
+          // generator-related predecessor.
+          V<Any> additional_input;
+          switch (phi->value_representation()) {
+            case maglev::ValueRepresentation::kTagged:
+              additional_input = dummy_object_input_;
+              break;
+            case maglev::ValueRepresentation::kInt32:
+            case maglev::ValueRepresentation::kUint32:
+              additional_input = dummy_word32_input_;
+              break;
+            case maglev::ValueRepresentation::kFloat64:
+            case maglev::ValueRepresentation::kHoleyFloat64:
+              additional_input = dummy_float64_input_;
+              break;
+            case maglev::ValueRepresentation::kNone:
+            case maglev::ValueRepresentation::kIntPtr:
               // Maglev doesn't have IntPtr Phis.
               UNREACHABLE();
           }
@@ -1192,11 +1247,51 @@ class GraphBuildingNodeProcessor {
     return maglev::ProcessResult::kContinue;
   }
 
+  void MakeLoopPhi(maglev::ValueNode* phi,
+                   const maglev::ProcessingState& state) {
+    DCHECK(phi->Is<maglev::Phi>() || phi->Is<maglev::EscapeAnalysisPhi>());
+    DCHECK(__ current_block()->IsLoop());
+    DCHECK(state.block()->is_loop());
+    OpIndex first_phi_input;
+    if (state.block()->predecessor_count() > 2 ||
+        generator_analyzer_.HeaderIsBypassed(state.block())) {
+      // This loop has multiple forward edges in Maglev, so we should have
+      // created an intermediate block in Turboshaft, which will be the only
+      // predecessor of the Turboshaft loop, and from which we'll find the
+      // first input for this loop phi.
+      DCHECK_EQ(loop_phis_first_input_.size(),
+                static_cast<size_t>(state.block()->phis()->LengthForTest()));
+      DCHECK_GE(loop_phis_first_input_index_, 0);
+      DCHECK_LT(loop_phis_first_input_index_, loop_phis_first_input_.size());
+      DCHECK(loop_single_edge_predecessors_.contains(state.block()));
+      DCHECK_EQ(loop_single_edge_predecessors_[state.block()],
+                __ current_block()->LastPredecessor());
+      first_phi_input = loop_phis_first_input_[loop_phis_first_input_index_];
+      loop_phis_first_input_index_++;
+    } else {
+      DCHECK_EQ(phi->input_count(), 2);
+      DCHECK_EQ(state.block()->predecessor_count(), 2);
+      DCHECK(loop_phis_first_input_.empty());
+      first_phi_input = Map(phi->input(0));
+    }
+    RegisterRepresentation rep =
+        RegisterRepresentationFor(phi->value_representation());
+    SetMap(phi, __ PendingLoopPhi(first_phi_input, rep));
+  }
+
+  maglev::ProcessResult Process(maglev::EscapeAnalysisPhi* node,
+                                const maglev::ProcessingState& state) {
+    if (__ current_block()->IsLoop()) {
+      MakeLoopPhi(node, state);
+    } else {
+      SetMap(node, MakePhiMaybePermuteInputs(node, node->input_count()));
+    }
+    return maglev::ProcessResult::kContinue;
+  }
+
   maglev::ProcessResult Process(maglev::Phi* node,
                                 const maglev::ProcessingState& state) {
     int input_count = node->input_count();
-    RegisterRepresentation rep =
-        RegisterRepresentationFor(node->value_representation());
     if (node->is_exception_phi()) {
       if (node->owner() == interpreter::Register::virtual_accumulator()) {
         DCHECK(catch_block_begin_.valid());
@@ -1212,30 +1307,7 @@ class GraphBuildingNodeProcessor {
       return maglev::ProcessResult::kContinue;
     }
     if (__ current_block()->IsLoop()) {
-      DCHECK(state.block()->is_loop());
-      OpIndex first_phi_input;
-      if (state.block()->predecessor_count() > 2 ||
-          generator_analyzer_.HeaderIsBypassed(state.block())) {
-        // This loop has multiple forward edges in Maglev, so we should have
-        // created an intermediate block in Turboshaft, which will be the only
-        // predecessor of the Turboshaft loop, and from which we'll find the
-        // first input for this loop phi.
-        DCHECK_EQ(loop_phis_first_input_.size(),
-                  static_cast<size_t>(state.block()->phis()->LengthForTest()));
-        DCHECK_GE(loop_phis_first_input_index_, 0);
-        DCHECK_LT(loop_phis_first_input_index_, loop_phis_first_input_.size());
-        DCHECK(loop_single_edge_predecessors_.contains(state.block()));
-        DCHECK_EQ(loop_single_edge_predecessors_[state.block()],
-                  __ current_block()->LastPredecessor());
-        first_phi_input = loop_phis_first_input_[loop_phis_first_input_index_];
-        loop_phis_first_input_index_++;
-      } else {
-        DCHECK_EQ(input_count, 2);
-        DCHECK_EQ(state.block()->predecessor_count(), 2);
-        DCHECK(loop_phis_first_input_.empty());
-        first_phi_input = Map(node->input(0));
-      }
-      SetMap(node, __ PendingLoopPhi(first_phi_input, rep));
+      MakeLoopPhi(node, state);
     } else {
       SetMap(node, MakePhiMaybePermuteInputs(node, input_count));
     }
@@ -2701,6 +2773,10 @@ class GraphBuildingNodeProcessor {
 
   maglev::ProcessResult Process(maglev::AllocationBlock* node,
                                 const maglev::ProcessingState& state) {
+    if (!node->is_used()) {
+      // TODO: re-run DCE to remove this case.
+      return maglev::ProcessResult::kContinue;
+    }
     DCHECK(
         node->is_used());  // Should have been dead-code eliminated otherwise.
     int size = 0;
@@ -5167,14 +5243,18 @@ class GraphBuildingNodeProcessor {
 
   OptionalV<FrameState> BuildFrameState(
       maglev::LazyDeoptInfo* lazy_deopt_info) {
+    // std::cout << "\n\n\nBuildFrameState(LazyDeoptInfo)\n";
     deduplicator_.Reset();
     const maglev::VirtualObjectList virtual_objects =
         lazy_deopt_info->top_frame().GetVirtualObjects();
     switch (lazy_deopt_info->top_frame().type()) {
-      case maglev::DeoptFrame::FrameType::kInterpretedFrame:
-        return BuildFrameState(
+      case maglev::DeoptFrame::FrameType::kInterpretedFrame: {
+        OptionalV<FrameState> res = BuildFrameState(
             lazy_deopt_info->top_frame().as_interpreted(), virtual_objects,
             lazy_deopt_info->result_location(), lazy_deopt_info->result_size());
+        // std::cout << "After\n\n\n";
+        return res;
+      }
       case maglev::DeoptFrame::FrameType::kConstructInvokeStubFrame:
         return BuildFrameState(lazy_deopt_info->top_frame().as_construct_stub(),
                                virtual_objects);
@@ -5370,11 +5450,13 @@ class GraphBuildingNodeProcessor {
     FrameStateData::Builder builder;
 
     if (frame.parent() != nullptr) {
+      // std::cout << "Will build a ParentFrameState\n";
       OptionalV<FrameState> parent_frame =
           BuildParentFrameState(*frame.parent(), virtual_objects);
       if (!parent_frame.has_value()) return OptionalV<FrameState>::Nullopt();
       builder.AddParentFrameState(parent_frame.value());
     }
+    // std::cout << "Done building ParentFrameState\n";
 
     // Closure
     AddDeoptInput(builder, virtual_objects, frame.closure());
@@ -5441,8 +5523,14 @@ class GraphBuildingNodeProcessor {
                      const maglev::VirtualObjectList& virtual_objects,
                      const maglev::ValueNode* node) {
     node = node->UnwrapIdentities();
+    if (const maglev::VirtualObject* vobj =
+            node->TryCast<maglev::VirtualObject>()) {
+      AddVirtualObjectInput(builder, virtual_objects, vobj);
+      return;
+    }
     if (const maglev::InlinedAllocation* alloc =
             node->TryCast<maglev::InlinedAllocation>()) {
+      // TODO: remove
       DCHECK(alloc->HasBeenAnalysed());
       if (alloc->HasBeenElided()) {
         AddVirtualObjectInput(builder, virtual_objects,
@@ -5468,6 +5556,9 @@ class GraphBuildingNodeProcessor {
   void AddVirtualObjectInput(FrameStateData::Builder& builder,
                              const maglev::VirtualObjectList& virtual_objects,
                              const maglev::VirtualObject* vobj) {
+    // std::cout << "AddVirtualObjectInput " << vobj << "\n  > ";
+    // vobj->Print();
+    // std::cout << "\n";
     if (vobj->type() == maglev::VirtualObject::kHeapNumber) {
       // We need to add HeapNumbers as dematerialized HeapNumbers (rather than
       // simply NumberConstant), because they could be mutable HeapNumber
@@ -5484,9 +5575,11 @@ class GraphBuildingNodeProcessor {
 
     Deduplicator::DuplicatedId dup_id = deduplicator_.GetDuplicatedId(vobj);
     if (dup_id.duplicated) {
+      // std::cout << "Yea it's a duplicate\n";
       builder.AddDematerializedObjectReference(dup_id.id);
       return;
     }
+    // std::cout << "Seems to be the 1st time\n";
 
     switch (vobj->type()) {
       case maglev::VirtualObject::kHeapNumber:
@@ -5519,16 +5612,23 @@ class GraphBuildingNodeProcessor {
         }
         return;
       }
-      case maglev::VirtualObject::kDefault:
+      case maglev::VirtualObject::kDefault: {
         constexpr int kMapFieldCount = 1;
         uint32_t field_count = vobj->slot_count() + kMapFieldCount;
         builder.AddDematerializedObject(dup_id.id, field_count);
         builder.AddInput(MachineType::AnyTagged(),
                          __ HeapConstantNoHole(vobj->map().object()));
         vobj->ForEachInput([&](maglev::ValueNode* value_node) {
+          // std::cout << "Input For the vobj: " << value_node << "\n";
+          // std::cout << "   => ";
+          // value_node->Print();
+          // std::cout << "\n";
           AddVirtualObjectNestedValue(builder, virtual_objects, value_node);
         });
         break;
+      }
+      case maglev::VirtualObject::kNonConstFixedDoubleArray:
+        UNIMPLEMENTED();
     }
   }
 
@@ -5610,7 +5710,9 @@ class GraphBuildingNodeProcessor {
         builder.AddRestLength();
         break;
       case maglev::Opcode::kVirtualObject:
-        UNREACHABLE();
+        AddVirtualObjectInput(builder, virtual_objects,
+                              value->Cast<maglev::VirtualObject>());
+        break;
       default:
         AddDeoptInput(builder, virtual_objects, value);
         break;
@@ -5981,22 +6083,39 @@ class GraphBuildingNodeProcessor {
 
   void FixLoopPhis(maglev::BasicBlock* loop) {
     DCHECK(loop->is_loop());
-    if (!loop->has_phi()) return;
-    for (maglev::Phi* maglev_phi : *loop->phis()) {
-      // Note that we've already emited the backedge Goto, which means that
-      // we're currently not in a block, which means that we need to pass
-      // can_be_invalid=false to `Map`, otherwise it will think that we're
-      // currently emitting unreachable operations and return
-      // OpIndex::Invalid().
+    if (loop->has_phi()) {
+      for (maglev::Phi* maglev_phi : *loop->phis()) {
+        // Note that we've already emited the backedge Goto, which means that
+        // we're currently not in a block, which means that we need to pass
+        // can_be_invalid=false to `Map`, otherwise it will think that we're
+        // currently emitting unreachable operations and return
+        // OpIndex::Invalid().
+        constexpr bool kIndexCanBeInvalid = false;
+        OpIndex phi_index = Map(maglev_phi, kIndexCanBeInvalid);
+        PendingLoopPhiOp& pending_phi =
+            __ output_graph().Get(phi_index).Cast<PendingLoopPhiOp>();
+        __ output_graph().Replace<PhiOp>(
+            phi_index,
+            base::VectorOf(
+                {pending_phi.first(),
+                 Map(maglev_phi -> backedge_input(), kIndexCanBeInvalid)}),
+            pending_phi.rep);
+      }
+    }
+
+    for (maglev::NodeBase* node : loop->nodes()) {
+      if (node == nullptr) continue;
+      if (!node->Is<maglev::EscapeAnalysisPhi>()) break;
+      maglev::EscapeAnalysisPhi* phi = node->Cast<maglev::EscapeAnalysisPhi>();
+      // TODO: avoid redundancy with loop above.
       constexpr bool kIndexCanBeInvalid = false;
-      OpIndex phi_index = Map(maglev_phi, kIndexCanBeInvalid);
+      OpIndex phi_index = Map(phi, kIndexCanBeInvalid);
       PendingLoopPhiOp& pending_phi =
           __ output_graph().Get(phi_index).Cast<PendingLoopPhiOp>();
       __ output_graph().Replace<PhiOp>(
           phi_index,
-          base::VectorOf(
-              {pending_phi.first(),
-               Map(maglev_phi -> backedge_input(), kIndexCanBeInvalid)}),
+          base::VectorOf({pending_phi.first(),
+                          Map(phi -> backedge_input(), kIndexCanBeInvalid)}),
           pending_phi.rep);
     }
   }
@@ -6449,11 +6568,13 @@ class NodeProcessorBase : public GraphBuildingNodeProcessor {
     OpIndex end_index_before = graph_.EndIndex();
     maglev::ProcessResult result =
         GraphBuildingNodeProcessor::Process(node, state);
-    DCHECK_IMPLIES(result == maglev::ProcessResult::kContinue &&
-                       !GraphBuildingNodeProcessor::Asm()
-                            .generating_unreachable_operations() &&
-                       maglev::IsValueNode(node->opcode()),
-                   IsMapped(node));
+    // TODO: re-enable this DCHECK (it requires runnign DCE to remove unused
+    // AllocationBlock)
+    // DCHECK_IMPLIES(result == maglev::ProcessResult::kContinue &&
+    //                    !GraphBuildingNodeProcessor::Asm()
+    //                         .generating_unreachable_operations() &&
+    //                    maglev::IsValueNode(node->opcode()),
+    //                IsMapped(node));
 
     // Recording the SourcePositions of the OpIndex that were just created.
     SourcePosition source =
@@ -6509,7 +6630,7 @@ bool ShouldPrintMaglevGraph(PipelineData* data) {
 // analysis...).
 bool RunMaglevOptimizations(PipelineData* data,
                             maglev::MaglevCompilationInfo* compilation_info,
-                            maglev::Graph* maglev_graph) {
+                            maglev::Graph* maglev_graph, Zone* temp_zone) {
   // Non-eager inlining.
   if (v8_flags.turbolev_non_eager_inlining) {
     maglev::MaglevInliner inliner(maglev_graph);
@@ -6543,11 +6664,27 @@ bool RunMaglevOptimizations(PipelineData* data,
   }
 
   // Escape analysis.
+  // {
+  //   maglev::GraphMultiProcessor<maglev::AnyUseMarkingProcessor> processor;
+  //   processor.ProcessGraph(maglev_graph);
+  // }
+  if (v8_flags.turbolev_escape_analysis) {
+    maglev::EscapeAnalysis::Run(maglev_graph, compilation_info, temp_zone);
+    if (V8_UNLIKELY(data->info()->trace_turbo_graph())) {
+      PrintMaglevGraph(*data, maglev_graph, "Right after escape analysis");
+    }
+  }
+
   {
     maglev::GraphMultiProcessor<maglev::ReturnedValueRepresentationSelector,
                                 maglev::AnyUseMarkingProcessor>
-        processor;
+        processor(
+            maglev::AnyUseMarkingProcessor{!v8_flags.turbolev_escape_analysis});
     processor.ProcessGraph(maglev_graph);
+  }
+
+  if (V8_UNLIKELY(data->info()->trace_turbo_graph())) {
+    PrintMaglevGraph(*data, maglev_graph, "After AnyUseMarkingProcessor");
   }
 
 #ifdef DEBUG
@@ -6558,8 +6695,12 @@ bool RunMaglevOptimizations(PipelineData* data,
 
   // Dead nodes elimination (which, amongst other things, cleans up the left
   // overs of escape analysis).
+  // TODO: maybe also enable for turbolev_escape_analysis? Might need to split
+  // DeadNodeSweepingProcessor in 2 parts: the DCE parts (which is useful for
+  // turbolev_escape_analysis), and the escape analysis part.
   {
-    maglev::GraphMultiProcessor<maglev::DeadNodeSweepingProcessor> processor;
+    maglev::GraphProcessor<maglev::DeadNodeSweepingProcessor> processor(
+        !v8_flags.turbolev_escape_analysis);
     processor.ProcessGraph(maglev_graph);
   }
 
@@ -6615,7 +6756,7 @@ std::optional<BailoutReason> TurbolevGraphBuildingPhase::Run(PipelineData* data,
     PrintMaglevGraph(*data, maglev_graph, "After graph building");
   }
 
-  if (!RunMaglevOptimizations(data, compilation_info.get(), maglev_graph)) {
+  if (!RunMaglevOptimizations(data, compilation_info.get(), maglev_graph, temp_zone)) {
     return BailoutReason::kMaglevGraphBuildingFailed;
   }
 

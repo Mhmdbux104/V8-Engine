@@ -13756,6 +13756,8 @@ InlinedAllocation* MaglevGraphBuilder::BuildInlinedAllocation(
       }
       break;
     }
+    case VirtualObject::kNonConstFixedDoubleArray:
+      UNREACHABLE();
   }
   if (v8_flags.maglev_allocation_folding < 2) {
     ClearCurrentAllocationBlock();

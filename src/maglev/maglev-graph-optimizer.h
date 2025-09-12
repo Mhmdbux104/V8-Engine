@@ -25,8 +25,8 @@ class MaglevGraphOptimizer {
 
   void PreProcessGraph(Graph* graph) {}
   void PostProcessGraph(Graph* graph) {}
-  BlockProcessResult PreProcessBasicBlock(BasicBlock* block);
-  void PostProcessBasicBlock(BasicBlock* block);
+  BlockPreProcessResult PreProcessBasicBlock(BasicBlock* block);
+  BlockPostProcessResult PostProcessBasicBlock(BasicBlock* block);
   void PostPhiProcessing() {}
 
 #define DECLARE_PROCESS(NodeT)                                        \

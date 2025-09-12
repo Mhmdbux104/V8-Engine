@@ -53,15 +53,17 @@ class RecomputeKnownNodeAspectsProcessor {
     }
   }
   void PostProcessGraph(Graph* graph) {}
-  BlockProcessResult PreProcessBasicBlock(BasicBlock* block) {
+  BlockPreProcessResult PreProcessBasicBlock(BasicBlock* block) {
     if (block->has_state()) {
       known_node_aspects_ = block->state()->TakeKnownNodeAspects();
     }
     DCHECK_IMPLIES(known_node_aspects_ == nullptr,
                    block->is_edge_split_block());
-    return BlockProcessResult::kContinue;
+    return BlockPreProcessResult::kContinue;
   }
-  void PostProcessBasicBlock(BasicBlock* block) {}
+  BlockPostProcessResult PostProcessBasicBlock(BasicBlock* block) {
+    return BlockPostProcessResult::kContinue;
+  }
   void PostPhiProcessing() {}
 
   template <IsNodeT NodeT>

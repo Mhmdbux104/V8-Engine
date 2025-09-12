@@ -32,7 +32,7 @@ namespace maglev {
 //   void PostProcessGraph(Graph* graph);
 //
 //   // A function that processes each basic block before its nodes are walked.
-//   BlockProcessResult PreProcessBasicBlock(BasicBlock* block);
+//   BlockPreProcessResult PreProcessBasicBlock(BasicBlock* block);
 //
 //   // Process methods for each Node type. The GraphProcessor switches over
 //   // the Node's opcode, casts it to the appropriate FooNode, and dispatches
@@ -46,9 +46,15 @@ class GraphProcessor;
 template <typename NodeProcessor>
 class GraphBackwardProcessor;
 
-enum class BlockProcessResult {
+enum class BlockPreProcessResult {
   kContinue,  // Process exited normally.
   kSkip,      // Skip processing this block (no MultiProcessor support).
+};
+
+enum class BlockPostProcessResult {
+  kContinue,     // Process exited normally.
+  kRevisitLoop,  // Revisit the current loop, assuming that the current block
+                 // ends with a JumpLoop (no MultiProcessor support).
 };
 
 enum class ProcessResult {
@@ -69,22 +75,19 @@ class ProcessingState {
  public:
   static constexpr int kNoNodeIndex = -1;
 
-  explicit ProcessingState(BlockConstIterator block_end,
-                           BlockConstIterator block_it,
+  explicit ProcessingState(Graph* graph, int current_block_index_,
                            int node_index = kNoNodeIndex)
-      : block_end_(block_end), block_it_(block_it), node_index_(node_index) {
-    DCHECK_IMPLIES(node_index != kNoNodeIndex, node_index >= 0);
-  }
+      : graph_(graph),
+        current_block_index_(current_block_index_),
+        node_index_(node_index) {}
 
   // Disallow copies, since the underlying frame states stay mutable.
   ProcessingState(const ProcessingState&) = delete;
   ProcessingState& operator=(const ProcessingState&) = delete;
 
-  BasicBlock* block() const { return *block_it_; }
+  BasicBlock* block() const { return graph_->blocks()[current_block_index_]; }
   BasicBlock* next_block() const {
-    BlockConstIterator next_block_it = block_it_ + 1;
-    if (next_block_it == block_end_) return nullptr;
-    return *next_block_it;
+    return graph_->blocks()[current_block_index_ + 1];
   }
 
   int node_index() const {
@@ -93,8 +96,8 @@ class ProcessingState {
   }
 
  private:
-  BlockConstIterator block_end_;
-  BlockConstIterator block_it_;
+  Graph* graph_;
+  int current_block_index_;
   const int node_index_;  // Index inside the basic block.
 };
 
@@ -119,6 +122,7 @@ class GraphProcessor {
             ++it;
             break;
           case ProcessResult::kRemove:
+            // TODO: update uses?
             it = map.erase(it);
             break;
           case ProcessResult::kHoist:
@@ -139,16 +143,17 @@ class GraphProcessor {
     process_constants(graph->heap_number());
     process_constants(graph->trusted_constants());
 
-    for (block_it_ = graph->begin(); block_it_ != graph->end(); ++block_it_) {
-      BasicBlock* block = *block_it_;
+    for (current_block_index_ = 0; current_block_index_ < graph->num_blocks();
+         current_block_index_++) {
+      BasicBlock* block = graph->blocks()[current_block_index_];
       if (V8_UNLIKELY(block->is_dead())) continue;
 
-      BlockProcessResult preprocess_result =
+      BlockPreProcessResult preprocess_result =
           node_processor_.PreProcessBasicBlock(block);
       switch (preprocess_result) {
-        [[likely]] case BlockProcessResult::kContinue:
+        [[likely]] case BlockPreProcessResult::kContinue:
           break;
-        case BlockProcessResult::kSkip:
+        case BlockPreProcessResult::kSkip:
           continue;
       }
 
@@ -163,10 +168,16 @@ class GraphProcessor {
               ++it;
               break;
             case ProcessResult::kRemove:
+              // TODO: remove uses
               it = phis.RemoveAt(it);
               break;
-            case ProcessResult::kAbort:
+            case ProcessResult::kAbort: {
+              BlockPostProcessResult post_action =
+                  node_processor_.PostProcessBasicBlock(block);
+              USE(post_action);
+              DCHECK_EQ(post_action, BlockPostProcessResult::kContinue);
               return;
+            }
             case ProcessResult::kSkipBlock:
               goto skip_block;
             case ProcessResult::kHoist:
@@ -187,6 +198,7 @@ class GraphProcessor {
           [[likely]] case ProcessResult::kContinue:
             break;
           case ProcessResult::kRemove:
+            // TODO: remove uses?
             *node_it_ = nullptr;
             break;
           case ProcessResult::kHoist: {
@@ -201,8 +213,13 @@ class GraphProcessor {
             node_it_ = block->nodes().begin();
             break;
           }
-          case ProcessResult::kAbort:
+          case ProcessResult::kAbort: {
+            BlockPostProcessResult post_action =
+                node_processor_.PostProcessBasicBlock(block);
+            USE(post_action);
+            DCHECK_EQ(post_action, BlockPostProcessResult::kContinue);
             return;
+          }
           case ProcessResult::kSkipBlock:
             goto skip_block;
         }
@@ -215,15 +232,30 @@ class GraphProcessor {
           [[likely]] case ProcessResult::kContinue:
           case ProcessResult::kSkipBlock:
             break;
-          case ProcessResult::kAbort:
+          case ProcessResult::kAbort: {
+            BlockPostProcessResult post_action =
+                node_processor_.PostProcessBasicBlock(block);
+            USE(post_action);
+            DCHECK_EQ(post_action, BlockPostProcessResult::kContinue);
             return;
+          }
           case ProcessResult::kRemove:
           case ProcessResult::kHoist:
             UNREACHABLE();
         }
       }
     skip_block:
-      node_processor_.PostProcessBasicBlock(block);
+      BlockPostProcessResult post_action =
+          node_processor_.PostProcessBasicBlock(block);
+      switch (post_action) {
+        case BlockPostProcessResult::kContinue:
+          break;
+        case BlockPostProcessResult::kRevisitLoop: {
+          JumpLoop* jump = block->control_node()->Cast<JumpLoop>();
+          current_block_index_ = graph->block_id(jump->target()) - 1;
+          break;
+        }
+      }
       continue;
     }
 
@@ -236,7 +268,7 @@ class GraphProcessor {
  private:
   ProcessingState GetCurrentState(
       size_t node_index = ProcessingState::kNoNodeIndex) {
-    return ProcessingState(graph_->end(), block_it_,
+    return ProcessingState(graph_, current_block_index_,
                            static_cast<int>(node_index));
   }
 
@@ -256,7 +288,7 @@ class GraphProcessor {
 
   NodeProcessor node_processor_;
   Graph* graph_;
-  BlockConstIterator block_it_;
+  int current_block_index_;
   NodeIterator node_it_;
 };
 
@@ -379,10 +411,12 @@ class NodeMultiProcessor<> {
  public:
   void PreProcessGraph(Graph* graph) {}
   void PostProcessGraph(Graph* graph) {}
-  BlockProcessResult PreProcessBasicBlock(BasicBlock* block) {
-    return BlockProcessResult::kContinue;
+  BlockPreProcessResult PreProcessBasicBlock(BasicBlock* block) {
+    return BlockPreProcessResult::kContinue;
   }
-  void PostProcessBasicBlock(BasicBlock* block) {}
+  BlockPostProcessResult PostProcessBasicBlock(BasicBlock* block) {
+    return BlockPostProcessResult::kContinue;
+  }
   V8_INLINE ProcessResult Process(NodeBase* node,
                                   const ProcessingState& state) {
     return ProcessResult::kContinue;
@@ -429,16 +463,23 @@ class NodeMultiProcessor<Processor, Processors...>
     Base::PostProcessGraph(graph);
     processor_.PostProcessGraph(graph);
   }
-  void PostProcessBasicBlock(BasicBlock* block) {
-    Base::PostProcessBasicBlock(block);
-    processor_.PostProcessBasicBlock(block);
+  BlockPostProcessResult PostProcessBasicBlock(BasicBlock* block) {
+    BlockPostProcessResult post_action = Base::PostProcessBasicBlock(block);
+    switch (post_action) {
+      [[likely]] case BlockPostProcessResult::kContinue:
+        return processor_.PostProcessBasicBlock(block);
+      case BlockPostProcessResult::kRevisitLoop:
+        // TODO(dmercadier): How to combine this with multiple processors
+        // depends on the needs of the actual processors. Implement once needed.
+        UNREACHABLE();
+    }
   }
-  BlockProcessResult PreProcessBasicBlock(BasicBlock* block) {
-    BlockProcessResult res = processor_.PreProcessBasicBlock(block);
+  BlockPreProcessResult PreProcessBasicBlock(BasicBlock* block) {
+    BlockPreProcessResult res = processor_.PreProcessBasicBlock(block);
     switch (res) {
-      [[likely]] case BlockProcessResult::kContinue:
+      [[likely]] case BlockPreProcessResult::kContinue:
         return Base::PreProcessBasicBlock(block);
-      case BlockProcessResult::kSkip:
+      case BlockPreProcessResult::kSkip:
         return res;
     }
   }

@@ -27,12 +27,14 @@ class MaglevGraphVerifier {
 
   void PreProcessGraph(Graph* graph) { seen_.resize(graph->max_block_id()); }
   void PostProcessGraph(Graph* graph) {}
-  void PostProcessBasicBlock(BasicBlock* block) {}
-  BlockProcessResult PreProcessBasicBlock(BasicBlock* block) {
+  BlockPostProcessResult PostProcessBasicBlock(BasicBlock* block) {
+    return BlockPostProcessResult::kContinue;
+  }
+  BlockPreProcessResult PreProcessBasicBlock(BasicBlock* block) {
     // Check Ids are unique.
     CHECK(!seen_[block->id()]);
     seen_[block->id()] = true;
-    return BlockProcessResult::kContinue;
+    return BlockPreProcessResult::kContinue;
   }
   void PostPhiProcessing() {}
 

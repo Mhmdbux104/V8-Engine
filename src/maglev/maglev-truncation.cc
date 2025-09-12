@@ -18,15 +18,16 @@ void TruncationProcessor::UnwrapInputs(NodeBase* node) {
   }
 }
 
-BlockProcessResult TruncationProcessor::PreProcessBasicBlock(
+BlockPreProcessResult TruncationProcessor::PreProcessBasicBlock(
     BasicBlock* block) {
   reducer_.set_current_block(block);
   current_node_index_ = 0;
-  return BlockProcessResult::kContinue;
+  return BlockPreProcessResult::kContinue;
 }
 
-void TruncationProcessor::PostProcessBasicBlock(BasicBlock* block) {
+BlockPostProcessResult TruncationProcessor::PostProcessBasicBlock(BasicBlock* block) {
   reducer_.FlushNodesToBlock();
+  return BlockPostProcessResult::kContinue;
 }
 
 void TruncationProcessor::PreProcessNode(Node* node,
