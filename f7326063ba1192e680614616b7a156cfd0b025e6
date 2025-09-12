@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "084cad56_178f2bca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-09-12T09:35:04Z",
+      "side": 1,
+      "message": "I looked briefly at `NativeModule::FindJumpTablesForRegionLocked`, but I\u0027m not sure it is an issue because we will happily use (unpatchable) far jumps to the jump table. It is only the near jumps *in* the jump table that have this restriction, because we need them to be atomically patchable. WDYT?",
+      "parentUuid": "be2dbc37_c6b9527b",
+      "revId": "f7326063ba1192e680614616b7a156cfd0b025e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c26a6eac_2debcb8d",
