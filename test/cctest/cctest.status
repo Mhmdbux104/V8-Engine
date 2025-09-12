@@ -422,6 +422,12 @@
   'test-run-wasm-f16/*': [SKIP],
 }],  # 'arch == riscv64 or (arch == riscv32)'
 
+['arch == riscv64', {
+  # TODO(kasperl@rivosinc.com): The test needs to be rewritten to account for the
+  # limited range of near jump table slots (signed 21 bits, so 1MB range).
+  'test-jump-table-assembler/JumpTablePatchingStress': [SKIP],
+}],  # 'arch == riscv64'
+
 ['arch == riscv32', {
   # Some Wasm functionality is not implemented yet.
   'test-run-wasm-64/*': [SKIP],
