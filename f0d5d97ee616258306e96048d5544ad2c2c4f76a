@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7c9f7f6_df7411a2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-09-12T09:24:48Z",
+      "side": 1,
+      "message": "Note: This breaks lite mode:\nhttps://ci.chromium.org/ui/p/v8/builders/ci/V8%20Linux%20-%20arm%20-%20sim%20-%20lite%20-%20debug/36946/overview\n\nMaybe test needs to be skipped there or needs another flag?",
+      "revId": "f0d5d97ee616258306e96048d5544ad2c2c4f76a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "36482573_955a7528",
