@@ -43,10 +43,17 @@ constexpr size_t kThunkBufferSize = 64 * KB;
 // We need the branches (from CompileJumpTableThunk) to be within near-call
 // range of the jump table slots. The address hint to AllocateAssemblerBuffer
 // is not reliable enough to guarantee that we can always achieve this with
-// separate allocations, so we generate all code in a single
-// kMaxCodeMemory-sized chunk.
+// separate allocations, so we generate all code in a single chunk.
+//
+// On RISCV64, the limit is just 1MB because jump offsets are signed and encoded
+// in 21 bits. On the other constrained platforms, we can use an area of size
+// kDefaultMaxWasmCodeSpaceSizeMb.
+#if V8_TARGET_ARCH_RISCV64
+constexpr size_t kAssemblerBufferSize = 1 * MB;
+#else
 constexpr size_t kAssemblerBufferSize =
     size_t{kDefaultMaxWasmCodeSpaceSizeMb} * MB;
+#endif
 constexpr uint32_t kAvailableBufferSlots =
     (kAssemblerBufferSize - kJumpTableSize) / kThunkBufferSize;
 constexpr uint32_t kBufferSlotStartOffset =
@@ -63,9 +70,8 @@ Address AllocateJumpTableThunk(
     std::vector<std::unique_ptr<TestingAssemblerBuffer>>* thunk_buffers) {
 #if V8_TARGET_ARCH_ARM64 || V8_TARGET_ARCH_X64 || V8_TARGET_ARCH_LOONG64 || \
     V8_TARGET_ARCH_RISCV64
-  // To guarantee that the branch range lies within the near-call range,
-  // generate the thunk in the same (kMaxWasmCodeSpaceSize-sized) buffer as the
-  // jump_target itself.
+  // To guarantee that the branch range lies within the near-jump range,
+  // generate the thunk in the same buffer as the jump_target itself.
   //
   // Allocate a slot that we haven't already used. This is necessary because
   // each test iteration expects to generate two unique addresses and we leave
@@ -73,7 +79,7 @@ Address AllocateJumpTableThunk(
   base::RandomNumberGenerator* rng =
       CcTest::i_isolate()->random_number_generator();
   // Ensure a chance of completion without too much thrashing.
-  DCHECK(used_slots->count() < (used_slots->size() / 2));
+  DCHECK_LT(used_slots->count(), used_slots->size() / 2);
   int buffer_index;
   do {
     buffer_index = rng->NextInt(kAvailableBufferSlots);
@@ -326,6 +332,7 @@ TEST(JumpTablePatchingStress) {
     for (auto& patcher : patchers) patcher.Join();
     global_stop_bit = -1;  // Signal runners to stop.
     for (auto& runner : runners) runner.Join();
+    used_thunk_slots.reset();
   }
 }
 
