@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51b1d496_d33a5b47",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-09-12T05:24:29Z",
+      "side": 1,
+      "message": "I\u0027ll work on rewriting the test next. My plan is to allow the test to use a far jump table (as a companion to the near one) and maybe that could be useful to also exercise on the platforms where the test currently insists on keeping everything in one `kDefaultMaxWasmCodeSpaceSize`-sized area? \n\nLet me know what you think before I go overboard 😊",
+      "revId": "f7326063ba1192e680614616b7a156cfd0b025e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
