@@ -10,6 +10,7 @@
 
 #include "src/base/macros.h"
 #include "src/common/globals.h"
+#include "src/objects/heap-object.h"
 #include "src/objects/objects.h"
 #include "src/objects/tagged.h"
 
@@ -51,6 +52,9 @@ class HeapLayout final : public AllStatic {
   static bool IsSelfForwarded(Tagged<HeapObject> object,
                               PtrComprCageBase cage_base);
   static bool IsSelfForwarded(Tagged<HeapObject> object, MapWord map_word);
+
+  static bool IsForwardedPointerTo(Tagged<HeapObject> src,
+                                   Tagged<HeapObject> dest);
 
  private:
   V8_EXPORT static bool InYoungGenerationForStickyMarkbits(
