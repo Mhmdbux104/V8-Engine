@@ -312,6 +312,8 @@ class StraightForwardRegisterAllocator {
     return graph_->graph_labeller();
   }
 
+  ProcessingState GetCurrentProcessingState() const;
+
   MaglevCompilationInfo* compilation_info_;
   std::unique_ptr<MaglevPrintingVisitor> printing_visitor_;
   Graph* graph_;
@@ -321,7 +323,7 @@ class StraightForwardRegisterAllocator {
   };
   ZoneVector<BlockPatch> patches_;
 
-  BlockConstIterator block_it_;
+  int current_block_id_;
   NodeIterator node_it_;
   // The current node, whether a Node in the body or the ControlNode.
   NodeBase* current_node_;

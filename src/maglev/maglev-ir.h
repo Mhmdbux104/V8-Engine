@@ -174,7 +174,8 @@ class ExceptionHandlerInfo;
   V(NewConsString)                  \
   V(MapPrototypeGet)                \
   V(MapPrototypeGetInt32Key)        \
-  V(SetPrototypeHas)
+  V(SetPrototypeHas)                \
+  V(EscapeAnalysisPhi)
 
 #define TURBOLEV_NON_VALUE_NODE_LIST(V) V(TransitionAndStoreArrayElement)
 
@@ -1708,7 +1709,9 @@ class DeoptFrame {
 
   struct InterpretedFrameData {
     const MaglevCompilationUnit& unit;
-    const CompactInterpreterFrameState* frame_state;
+    // TODO: I hope it's fine to remove the "const" from here. Otherwise, we can
+    // just re-create the whole thing, but it feels wasteful.
+    CompactInterpreterFrameState* frame_state;
     ValueNode* closure;
     VirtualObject* last_virtual_object;
     const BytecodeOffset bytecode_position;
@@ -1784,7 +1787,7 @@ class DeoptFrame {
 class InterpretedDeoptFrame : public DeoptFrame {
  public:
   InterpretedDeoptFrame(const MaglevCompilationUnit& unit,
-                        const CompactInterpreterFrameState* frame_state,
+                        CompactInterpreterFrameState* frame_state,
                         ValueNode* closure, VirtualObject* last_vo,
                         BytecodeOffset bytecode_position,
                         SourcePosition source_position, DeoptFrame* parent)
@@ -1796,12 +1799,18 @@ class InterpretedDeoptFrame : public DeoptFrame {
   const CompactInterpreterFrameState* frame_state() const {
     return data().frame_state;
   }
+  CompactInterpreterFrameState* mutable_frame_state() {
+    return data().frame_state;
+  }
   ValueNode*& closure() { return data().closure; }
   ValueNode* closure() const { return data().closure; }
   BytecodeOffset bytecode_position() const { return data().bytecode_position; }
   SourcePosition source_position() const { return data().source_position; }
   VirtualObject* last_virtual_object() const {
     return data().last_virtual_object;
+  } 
+  void set_last_virtual_object(VirtualObject* last_vobj) {
+    data().last_virtual_object = last_vobj;
   }
 
   int ComputeReturnOffset(interpreter::Register result_location,
@@ -2477,7 +2486,7 @@ class NodeBase : public ZoneObject {
   }
 
   void change_representation(ValueRepresentation new_repr) {
-    DCHECK_EQ(opcode(), Opcode::kPhi);
+    DCHECK(opcode() == Opcode::kPhi || opcode() == Opcode::kEscapeAnalysisPhi);
     bitfield_ = OpPropertiesField::update(
         bitfield_, properties().WithNewValueRepresentation(new_repr));
   }
@@ -2499,6 +2508,15 @@ class NodeBase : public ZoneObject {
            properties().is_deopt_checkpoint());
     new (eager_deopt_info())
         EagerDeoptInfo(zone, deopt_frame, feedback_to_update);
+  }
+
+  void SetLazyDeoptInfo(Zone* zone, DeoptFrame* deopt_frame,
+                        interpreter::Register result_location, int result_size,
+                        compiler::FeedbackSource feedback_to_update =
+                            compiler::FeedbackSource()) {
+    DCHECK(properties().can_lazy_deopt());
+    new (lazy_deopt_info()) LazyDeoptInfo(zone, deopt_frame, result_location,
+                                          result_size, feedback_to_update);
   }
 
   template <typename NodeT>
@@ -6085,6 +6103,7 @@ class VirtualObject : public FixedInputValueNodeT<0, VirtualObject> {
     kDefault,
     kHeapNumber,
     kFixedDoubleArray,
+    kNonConstFixedDoubleArray,
     kConsString,
 
     kLast = kConsString
@@ -6100,6 +6119,9 @@ class VirtualObject : public FixedInputValueNodeT<0, VirtualObject> {
         break;
       case kFixedDoubleArray:
         out << "double[]";
+        break;
+      case kNonConstFixedDoubleArray:
+        out << "double-nc[]";
         break;
       case kConsString:
         out << "ConsString";
@@ -6134,6 +6156,18 @@ class VirtualObject : public FixedInputValueNodeT<0, VirtualObject> {
     DCHECK(has_static_map());
   }
 
+  // TODO: this is a bit ugly; cleaner solution
+  explicit VirtualObject(uint64_t bitfield, compiler::MapRef map, int id,
+                         uint32_t slot_count, ValueNode** slots,
+                         bool is_fixed_double_array)
+      : Base(bitfield),
+        map_(map),
+        id_(id),
+        type_(is_fixed_double_array ? kNonConstFixedDoubleArray : kDefault),
+        slots_({slot_count, slots}) {
+    DCHECK(has_static_map());
+  }
+
   explicit VirtualObject(uint64_t bitfield, compiler::MapRef map, int id,
                          Float64 number)
       : Base(bitfield),
@@ -6164,6 +6198,7 @@ class VirtualObject : public FixedInputValueNodeT<0, VirtualObject> {
       case kDefault:
       case kHeapNumber:
       case kFixedDoubleArray:
+      case kNonConstFixedDoubleArray:
         return true;
       case kConsString:
         return false;
@@ -6187,6 +6222,8 @@ class VirtualObject : public FixedInputValueNodeT<0, VirtualObject> {
         return sizeof(HeapNumber);
       case kFixedDoubleArray:
         return FixedDoubleArray::SizeFor(double_elements_length());
+      case kNonConstFixedDoubleArray:
+        UNIMPLEMENTED();
     }
   }
 
@@ -6219,10 +6256,47 @@ class VirtualObject : public FixedInputValueNodeT<0, VirtualObject> {
     DCHECK(!IsSnapshot());
     // Values set here can leak to the interpreter frame state. Conversions
     // should be stored in known_node_aspects/NodeInfo.
-    DCHECK(!value->properties().is_conversion());
+    // TODO: when doing EscapeAnalysis during graph building, it's easy to
+    // maintain this "!is_conversion" invariant, but when doing it later, it
+    // requires untagging stuff, which isn't obvious.
+    // DCHECK(!value->properties().is_conversion());
     offset -= kTaggedSize;
     SBXCHECK_LT(offset / kTaggedSize, slot_count());
     slots_.data[offset / kTaggedSize] = value;
+  }
+
+  // TODO: this is somewhat of a temporary hack.... maybe?
+  ValueNode* get_for_double_array(uint32_t offset) const {
+    UNIMPLEMENTED();
+    // DCHECK_NE(offset, 0);  // Don't try to get the map through this getter.
+    // DCHECK_EQ(type_, kNonConstFixedDoubleArray);
+    // if (offset < FixedArrayBase::kHeaderSize) {
+    //   // Skipping map
+    //   offset -= kTaggedSize;
+    //   offset = offset / kTaggedSize;
+    // } else {
+    //   offset -= FixedArrayBase::kHeaderSize;
+    //   offset = offset / kDoubleSize;
+    // }
+    // return slots_.data[offset];
+  }
+  void set_for_double_array(uint32_t offset, ValueNode* value) {
+    UNIMPLEMENTED();
+    // DCHECK_NE(offset, 0);  // Don't try to set the map through this setter.
+    // DCHECK_EQ(type_, kNonConstFixedDoubleArray);
+    // DCHECK(!IsSnapshot());
+    // // Values set here can leak to the interpreter frame state. Conversions
+    // // should be stored in known_node_aspects/NodeInfo.
+    // DCHECK(!value->properties().is_conversion());
+    //  if (offset < FixedArrayBase::kHeaderSize) {
+    //   // Skipping map
+    //   offset -= kTaggedSize;
+    //   offset = offset / kTaggedSize;
+    // } else {
+    //   offset -= FixedArrayBase::kHeaderSize;
+    //   offset = offset / kDoubleSize;
+    // }
+    // slots_.data[offset / kTaggedSize] = value;
   }
 
   ValueNode* string_length() const {
@@ -6260,6 +6334,8 @@ class VirtualObject : public FixedInputValueNodeT<0, VirtualObject> {
       case kFixedDoubleArray:
       case kConsString:
         return true;
+      case kNonConstFixedDoubleArray:
+        UNIMPLEMENTED();
       case kDefault:
         return slot_count() == other->slot_count();
     }
@@ -6289,6 +6365,8 @@ class VirtualObject : public FixedInputValueNodeT<0, VirtualObject> {
         break;
       case kFixedDoubleArray:
         break;
+      case kNonConstFixedDoubleArray:
+        UNIMPLEMENTED();
     }
   }
 
@@ -6309,6 +6387,8 @@ class VirtualObject : public FixedInputValueNodeT<0, VirtualObject> {
         break;
       case kFixedDoubleArray:
         break;
+      case kNonConstFixedDoubleArray:
+        UNIMPLEMENTED();
     }
   }
 
@@ -6344,6 +6424,8 @@ class VirtualObject : public FixedInputValueNodeT<0, VirtualObject> {
         }
         break;
       }
+      case kNonConstFixedDoubleArray:
+        UNIMPLEMENTED();
     }
     return result;
   }
@@ -6362,6 +6444,8 @@ class VirtualObject : public FixedInputValueNodeT<0, VirtualObject> {
                                               slot_count(), slots);
         break;
       }
+      case kNonConstFixedDoubleArray:
+        UNIMPLEMENTED();
     }
     if (empty_clone) return result;
 
@@ -6377,22 +6461,26 @@ class VirtualObject : public FixedInputValueNodeT<0, VirtualObject> {
         }
         break;
       }
+      case kNonConstFixedDoubleArray:
+        UNIMPLEMENTED();
     }
     result->set_allocation(allocation());
     return result;
   }
 
   uint32_t slot_count() const {
-    DCHECK_EQ(type_, kDefault);
+    // DCHECK_EQ(type_, kDefault);
+    DCHECK(type_ == kDefault || type_ == kNonConstFixedDoubleArray);
     return slots_.count;
   }
 
- private:
+  // TODO: move back to private?
   ValueNode* get_by_index(uint32_t i) const {
     DCHECK_EQ(type_, kDefault);
     return slots_.data[i];
   }
 
+ private:
   void set_by_index(uint32_t i, ValueNode* value) {
     DCHECK_EQ(type_, kDefault);
     // Values set here can leak to the interpreter. Conversions should be stored
@@ -10323,6 +10411,21 @@ class Phi : public ValueNodeT<Phi> {
   };
 
   friend base::ThreadedListTraits<Phi>;
+};
+
+class EscapeAnalysisPhi : public ValueNodeT<EscapeAnalysisPhi> {
+  using Base = ValueNodeT<EscapeAnalysisPhi>;
+
+ public:
+  explicit EscapeAnalysisPhi(uint64_t bitfield) : Base(bitfield) {}
+
+  Input backedge_input() { return Base::input(input_count() - 1); }
+
+  void MarkTaggedInputsAsDecompressing() {}
+  void VerifyInputs() const {}
+  void SetValueLocationConstraints();
+  void GenerateCode(MaglevAssembler*, const ProcessingState&);
+  void PrintParams(std::ostream&) const {}
 };
 
 class Call : public ValueNodeT<Call> {

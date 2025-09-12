@@ -42,14 +42,15 @@ MaglevGraphOptimizer::MaglevGraphOptimizer(
     Graph* graph, RecomputeKnownNodeAspectsProcessor& kna_processor)
     : reducer_(this, graph), kna_processor_(kna_processor) {}
 
-BlockProcessResult MaglevGraphOptimizer::PreProcessBasicBlock(
+BlockPreProcessResult MaglevGraphOptimizer::PreProcessBasicBlock(
     BasicBlock* block) {
   reducer_.set_current_block(block);
-  return BlockProcessResult::kContinue;
+  return BlockPreProcessResult::kContinue;
 }
 
-void MaglevGraphOptimizer::PostProcessBasicBlock(BasicBlock* block) {
+BlockPostProcessResult MaglevGraphOptimizer::PostProcessBasicBlock(BasicBlock* block) {
   reducer_.FlushNodesToBlock();
+  return BlockPostProcessResult::kContinue;
 }
 
 void MaglevGraphOptimizer::PreProcessNode(Node*, const ProcessingState& state) {
@@ -968,6 +969,11 @@ ProcessResult MaglevGraphOptimizer::VisitDefineKeyedOwnGeneric() {
 }
 
 ProcessResult MaglevGraphOptimizer::VisitPhi() {
+  // TODO(b/424157317): Optimize.
+  return ProcessResult::kContinue;
+}
+
+ProcessResult MaglevGraphOptimizer::VisitEscapeAnalysisPhi() {
   // TODO(b/424157317): Optimize.
   return ProcessResult::kContinue;
 }
