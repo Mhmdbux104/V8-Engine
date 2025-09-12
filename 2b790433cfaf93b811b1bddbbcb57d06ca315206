@@ -16,6 +16,23 @@
       "message": "the segfaults here might be new, caused by not handling the undefined double code after unmapping the hole",
       "revId": "2b790433cfaf93b811b1bddbbcb57d06ca315206",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60eeb715_4b2f2545",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2025-09-12T14:17:27Z",
+      "side": 1,
+      "message": "Hi Nico,\nWe don\u0027t have this feature ported to ppc64/s390x yet, just wanted to ask if it\u0027s ok for us to keep this disabled on said platforms for the time being? or will this need to be ported soon?",
+      "revId": "2b790433cfaf93b811b1bddbbcb57d06ca315206",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
