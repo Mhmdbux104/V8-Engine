@@ -39,6 +39,30 @@
       },
       "revId": "6fcd0f05809726832e8ee6cbc66b1973a5cc5048",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6dff7199_02a79e09",
+        "filename": "src/base/bit-field.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-09-12T15:51:23Z",
+      "side": 1,
+      "message": "oh yeah probably we can assume bools are fine?",
+      "parentUuid": "a61a102a_bca8a3a9",
+      "range": {
+        "startLine": 56,
+        "startChar": 9,
+        "endLine": 56,
+        "endChar": 18
+      },
+      "revId": "6fcd0f05809726832e8ee6cbc66b1973a5cc5048",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
