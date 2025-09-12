@@ -3346,7 +3346,13 @@ DEFINE_SIZE_T(minor_ms_min_lab_size_kb, 0,
               "space allocations with minor ms. ")
 
 DEFINE_BOOL(
+<<<<<<< PATCH SET (f67bfd0078b9be02beeb644f90f0fe612548f0db [heap] Enable weak handling in Scavenger by default)
+    handle_weak_ref_weakly_in_minor_gc, true,
+||||||| BASE      (a1d0bf6b4d39bfc099e5172c2b7de2bfaa00f751 [codegen] Improve WB verification for allocation folding)
+    handle_weak_ref_weakly_in_minor_gc,
+=======
     handle_weak_ref_weakly_in_minor_gc, false,
+>>>>>>> BASE      (cda9d679c956e3b240e4438b7c347ecfa6bfd71a [heap] Make weak WeakRefs in Scavenger non-experimental)
     "Enables weak handling of WeakRef and FinalizationRegistry in minor GCs.")
 DEFINE_NEG_IMPLICATION(minor_ms, handle_weak_ref_weakly_in_minor_gc)
 
