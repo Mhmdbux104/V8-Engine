@@ -92,6 +92,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "13e5b09c_c57bc5ca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-09-12T10:05:43Z",
+      "side": 1,
+      "message": "Thanks. That is extremely helpful!\n\nSounds like I might be \"forced\" to start out by making the near jumps support atomically patchable jumps that cover the necessary range. I can always optimize it later to have smaller near jumps (the solution proposed in this CL) if I find a good way of dealing with the fallout.\n\nI\u0027ll leave this comment unresolved for now, but chances are that I\u0027ll have to abandon this CL and suggest a simpler one.",
+      "parentUuid": "f8f57db3_10d4af19",
+      "revId": "f7326063ba1192e680614616b7a156cfd0b025e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c26a6eac_2debcb8d",
         "filename": "src/wasm/jump-table-assembler.cc",
         "patchSetId": 2
