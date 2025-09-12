@@ -6075,8 +6075,19 @@ class CreateShallowObjectLiteral
   const int flags_;
 };
 
+class MaglevGraphBuilder;
+struct VirtualObjectCtorArgs {
+  uint32_t id;
+  MaglevGraphBuilder* builder;
+  Zone* zone;
+};
+
 // VirtualObject is a ValueNode only for convenience, it should never be added
 // to the Maglev graph.
+//
+// * Initialization, init all slots.
+// * InlinedAlloc, iterate slots and create stores of correct type.
+// * Materialization, iterate slots, get num fields.
 class VirtualObject : public FixedInputValueNodeT<0, VirtualObject> {
   using Base = FixedInputValueNodeT<0, VirtualObject>;
 
@@ -6134,6 +6145,12 @@ class VirtualObject : public FixedInputValueNodeT<0, VirtualObject> {
     DCHECK(has_static_map());
   }
 
+  // TODO
+ protected:
+  explicit VirtualObject(uint64_t bitfield, const VirtualObjectCtorArgs& cargs,
+                         compiler::MapRef map, uint32_t slot_count);
+
+ public:
   explicit VirtualObject(uint64_t bitfield, compiler::MapRef map, int id,
                          Float64 number)
       : Base(bitfield),
@@ -6393,6 +6410,7 @@ class VirtualObject : public FixedInputValueNodeT<0, VirtualObject> {
     return slots_.data[i];
   }
 
+ protected:
   void set_by_index(uint32_t i, ValueNode* value) {
     DCHECK_EQ(type_, kDefault);
     // Values set here can leak to the interpreter. Conversions should be stored
@@ -6401,6 +6419,7 @@ class VirtualObject : public FixedInputValueNodeT<0, VirtualObject> {
     slots_.data[i] = value;
   }
 
+ private:
   struct DoubleArray {
     uint32_t length;
     compiler::FixedDoubleArrayRef values;
@@ -6426,6 +6445,119 @@ class VirtualObject : public FixedInputValueNodeT<0, VirtualObject> {
 
   VirtualObject* next_ = nullptr;
   friend VirtualObjectList;
+};
+
+template <class Shape>
+class VirtualObjectBase : public VirtualObject {
+ public:
+  explicit VirtualObjectBase(uint64_t bitfield,
+                             const VirtualObjectCtorArgs& cargs,
+                             compiler::MapRef map, uint32_t slot_count)
+      : VirtualObject(bitfield, cargs, map, slot_count) {}
+
+  static constexpr int header_slot_count() { return Shape::header_slot_count; }
+};
+
+struct VirtualHeapObjectShape {
+  // TODO: Add a map slot. For backwards compat, it is currently omitted.
+  // #define FIELD_LIST(V) V(map, HeapObject::kMapOffset, Tagged<Map>)
+  static constexpr bool kMapSlotIsOmitted = true;
+  static constexpr int kOmittedMapSlotCount = 1;
+#define FIELD_LIST(V)
+
+  static constexpr bool kInstancesHaveStaticSize = true;
+
+  enum HeaderSlots {
+#define DEF_FIELD_ENUM(NAME, OFFSET, TYPE) NAME##_slot,
+    FIELD_LIST(DEF_FIELD_ENUM)
+#undef DEF_FIELD_ENUM
+        header_slot_count,
+    last_header_slot = header_slot_count - 1,
+  };
+
+  struct Field {
+    int slot_index;
+    int field_offset;
+    int field_size;
+  };
+
+#define DEF_FIELD_DESC(NAME, OFFSET, TYPE) \
+  static constexpr Field NAME_desc = {NAME##_slot, OFFSET, sizeof(TYPE)};
+  FIELD_LIST(DEF_FIELD_DESC)
+#undef DEF_FIELD_DESC
+#undef FIELD_LIST
+};
+
+template <class Shape>
+class VirtualHeapObject : public VirtualObjectBase<Shape> {
+  using Base = VirtualObjectBase<Shape>;
+
+ public:
+  explicit VirtualHeapObject(uint64_t bitfield,
+                             const VirtualObjectCtorArgs& cargs,
+                             compiler::MapRef map, uint32_t slot_count)
+      : Base(bitfield, cargs, map, slot_count) {}
+};
+
+struct VirtualFixedArrayShape : VirtualHeapObjectShape {
+  using Base = VirtualHeapObjectShape;
+
+#define FIELD_LIST(V) V(length, FixedArrayBase::kLengthOffset, Tagged<Smi>)
+
+  static constexpr bool kInstancesHaveStaticSize = false;
+
+  enum HeaderSlots {
+    last_base_header_slot = Base::last_header_slot,
+#define DEF_FIELD_ENUM(NAME, OFFSET, TYPE) NAME##_slot,
+    FIELD_LIST(DEF_FIELD_ENUM)
+#undef DEF_FIELD_ENUM
+        header_slot_count,
+    last_header_slot = header_slot_count - 1,
+  };
+
+  struct Field {
+    int slot_index;
+    int field_offset;
+    int field_size;
+  };
+
+#define DEF_FIELD_DESC(NAME, OFFSET, TYPE) \
+  static constexpr Field NAME_desc = {NAME##_slot, OFFSET, sizeof(TYPE)};
+  FIELD_LIST(DEF_FIELD_DESC)
+#undef DEF_FIELD_DESC
+#undef FIELD_LIST
+};
+
+class VirtualFixedArray : public VirtualHeapObject<VirtualFixedArrayShape> {
+  using Shape = VirtualFixedArrayShape;
+  using Base = VirtualHeapObject<Shape>;
+
+ public:
+  explicit VirtualFixedArray(uint64_t bitfield,
+                             const VirtualObjectCtorArgs& cargs,
+                             uint32_t length);
+  explicit VirtualFixedArray(uint64_t bitfield,
+                             const VirtualObjectCtorArgs& cargs,
+                             base::Vector<ValueNode* const> values);
+
+  static constexpr uint32_t SlotCountForLength(uint32_t length) {
+    static_assert(Shape::kMapSlotIsOmitted);
+    DCHECK_EQ(header_slot_count() + length + Shape::kOmittedMapSlotCount,
+              static_cast<uint32_t>(FixedArray::SizeFor(length) / kTaggedSize));
+    return header_slot_count() + length;
+  }
+
+  void set_length(ValueNode* v) { set_by_index(Shape::length_slot, v); }
+  // TODO(jgruber): Rename to just `set` once the base class method is gone.
+  void set_element(int i, ValueNode* v) {
+    int slot = Shape::header_slot_count + i;
+    set_by_index(slot, v);
+  }
+};
+
+template <>
+struct detail::opcode_of_helper<VirtualFixedArray> {
+  static constexpr Opcode value = Opcode::kVirtualObject;
 };
 
 class VirtualObjectList {
