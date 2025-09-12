@@ -16,6 +16,23 @@
       "message": "ptal",
       "revId": "e84031b84ff653c3f8c356e5a32888f3912b7ca8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba1b3be8_22358e30",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-09-12T13:24:40Z",
+      "side": 1,
+      "message": "Note this failed also here in a seemingly normal variant:\nhttps://logs.chromium.org/logs/v8/buildbucket/cr-buildbucket/8703946129021571601/+/u/Mjsunit__flakes_/minor-gc-two-weakrefs",
+      "revId": "e84031b84ff653c3f8c356e5a32888f3912b7ca8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
