@@ -108,29 +108,38 @@ class ExceptionHandlerInfo;
   V(GenericGreaterThan)                 \
   V(GenericGreaterThanOrEqual)
 
-#define INT32_OPERATIONS_NODE_LIST(V) \
-  V(Int32AbsWithOverflow)             \
-  V(Int32Add)                         \
-  V(Int32Subtract)                    \
-  V(Int32Multiply)                    \
-  V(Int32MultiplyOverflownBits)       \
-  V(Int32Divide)                      \
-  V(Int32AddWithOverflow)             \
-  V(Int32SubtractWithOverflow)        \
-  V(Int32MultiplyWithOverflow)        \
-  V(Int32DivideWithOverflow)          \
-  V(Int32ModulusWithOverflow)         \
-  V(Int32BitwiseAnd)                  \
-  V(Int32BitwiseOr)                   \
-  V(Int32BitwiseXor)                  \
-  V(Int32ShiftLeft)                   \
-  V(Int32ShiftRight)                  \
-  V(Int32ShiftRightLogical)           \
-  V(Int32BitwiseNot)                  \
-  V(Int32NegateWithOverflow)          \
-  V(Int32IncrementWithOverflow)       \
-  V(Int32DecrementWithOverflow)       \
-  V(Int32Compare)                     \
+#define INT32_ARITHMETIC_OPERATIONS_WITH_OVERFLOW_NODE_LIST(V) \
+  V(Int32AddWithOverflow)                                      \
+  V(Int32SubtractWithOverflow)                                 \
+  V(Int32MultiplyWithOverflow)                                 \
+  V(Int32DivideWithOverflow)                                   \
+  V(Int32ModulusWithOverflow)
+
+#define INT32_BITWISE_BINARY_OPERATIONS_NODE_LIST(V) \
+  V(Int32BitwiseAnd)                                 \
+  V(Int32BitwiseOr)                                  \
+  V(Int32BitwiseXor)                                 \
+  V(Int32ShiftLeft)                                  \
+  V(Int32ShiftRight)                                 \
+  V(Int32ShiftRightLogical)
+
+#define INT32_BITWISE_OPERATIONS_NODE_LIST(V)  \
+  INT32_BITWISE_BINARY_OPERATIONS_NODE_LIST(V) \
+  V(Int32BitwiseNot)
+
+#define INT32_OPERATIONS_NODE_LIST(V)                    \
+  INT32_ARITHMETIC_OPERATIONS_WITH_OVERFLOW_NODE_LIST(V) \
+  INT32_BITWISE_OPERATIONS_NODE_LIST(V)                  \
+  V(Int32AbsWithOverflow)                                \
+  V(Int32Add)                                            \
+  V(Int32Subtract)                                       \
+  V(Int32Multiply)                                       \
+  V(Int32MultiplyOverflownBits)                          \
+  V(Int32Divide)                                         \
+  V(Int32NegateWithOverflow)                             \
+  V(Int32IncrementWithOverflow)                          \
+  V(Int32DecrementWithOverflow)                          \
+  V(Int32Compare)                                        \
   V(Int32ToBoolean)
 
 #define FLOAT64_OPERATIONS_NODE_LIST(V) \
@@ -578,6 +587,27 @@ constexpr bool IsTerminalControlNode(Opcode opcode) {
   return kFirstTerminalControlNodeOpcode <= opcode &&
          opcode <= kLastTerminalControlNodeOpcode;
 }
+
+constexpr bool IsInt32ArithmeticOperationWithOverflowNode(Opcode opcode) {
+#define PROCESS(op)              \
+  if (opcode == Opcode::k##op) { \
+    return true;                 \
+  }
+  INT32_ARITHMETIC_OPERATIONS_WITH_OVERFLOW_NODE_LIST(PROCESS)
+#undef PROCESS
+  return false;
+}
+
+constexpr bool IsInt32BitwiseOperationNode(Opcode opcode) {
+#define PROCESS(op)              \
+  if (opcode == Opcode::k##op) { \
+    return true;                 \
+  }
+  INT32_BITWISE_OPERATIONS_NODE_LIST(PROCESS)
+#undef PROCESS
+  return false;
+}
+
 // Simple field stores are stores which do nothing but change a field value
 // (i.e. no map transitions or calls into user code).
 constexpr bool IsSimpleFieldStore(Opcode opcode) {
@@ -600,6 +630,7 @@ constexpr bool IsTypedArrayStore(Opcode opcode) {
 }
 
 constexpr bool CanTriggerTruncationPass(Opcode opcode) {
+  if (IsInt32BitwiseOperationNode(opcode)) return true;
   switch (opcode) {
     case Opcode::kTruncateHoleyFloat64ToInt32:
     case Opcode::kCheckedHoleyFloat64ToInt32:
@@ -676,6 +707,18 @@ static constexpr std::optional<int> Int32Identity() {
   switch (kOperation) {
 #define CASE(op, _, identity) \
   case Operation::k##op:      \
+    return identity;
+    MAP_BINARY_OPERATION_TO_INT32_NODE(CASE)
+#undef CASE
+    default:
+      UNREACHABLE();
+  }
+}
+
+static constexpr std::optional<int> Int32Identity(Opcode opcode) {
+  switch (opcode) {
+#define CASE(_, op, identity) \
+  case Opcode::k##op:         \
     return identity;
     MAP_BINARY_OPERATION_TO_INT32_NODE(CASE)
 #undef CASE
@@ -3267,10 +3310,18 @@ class Int32BinaryWithOverflowNode : public FixedInputValueNodeT<2, Derived> {
   Input left_input() { return Node::input(kLeftIndex); }
   Input right_input() { return Node::input(kRightIndex); }
 
+  void RecordUseReprHint(UseRepresentationSet repr_mask) {
+    uses_repr_hint_.Add(repr_mask);
+  }
+
+  UseRepresentationSet get_uses_repr_hints() { return uses_repr_hint_; }
+
  protected:
   explicit Int32BinaryWithOverflowNode(uint64_t bitfield) : Base(bitfield) {}
 
   void PrintParams(std::ostream&) const {}
+
+  UseRepresentationSet uses_repr_hint_ = {};
 };
 
 #define DEF_OPERATION_NODE(Name, Super, OpName)                  \
@@ -11050,6 +11101,13 @@ void ValueNode::MaybeRecordUseReprHint(UseRepresentationSet repr_mask) {
     // std::cout << "Recording UseRepr hint for call : " << repr_mask << "\n";
     call->RecordUseReprHint(repr_mask);
   }
+
+#define PROCESS(op)                     \
+  if (op* node = TryCast<op>()) {       \
+    node->RecordUseReprHint(repr_mask); \
+  }
+  INT32_ARITHMETIC_OPERATIONS_WITH_OVERFLOW_NODE_LIST(PROCESS)
+#undef PROCESS
 }
 
 class ConstructWithSpread : public ValueNodeT<ConstructWithSpread> {
