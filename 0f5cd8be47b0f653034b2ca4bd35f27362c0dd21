@@ -205,6 +205,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "40854f89_f2dfaf0a",
+        "filename": "src/compiler/turboshaft/assembler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 3729,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2025-09-12T08:51:12Z",
+      "side": 1,
+      "message": "Marked as resolved.",
+      "parentUuid": "1729f76a_1bacc1c8",
+      "range": {
+        "startLine": 3729,
+        "startChar": 10,
+        "endLine": 3729,
+        "endChar": 26
+      },
+      "revId": "0f5cd8be47b0f653034b2ca4bd35f27362c0dd21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6ae718bf_1ed75e14",
@@ -347,6 +371,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "89bbcf2f_25fce26c",
+        "filename": "src/compiler/turboshaft/builtin-call-descriptors.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2025-09-12T08:51:12Z",
+      "side": 1,
+      "message": "Having an auto-incrementing index is just a means to be able to build a function that is called for all the fields automatically, here `CollectArguments`.\n\nI\u0027m happy to give more explanations offline.",
+      "parentUuid": "1b2f6a07_02729fb7",
+      "range": {
+        "startLine": 44,
+        "startChar": 7,
+        "endLine": 44,
+        "endChar": 40
+      },
+      "revId": "0f5cd8be47b0f653034b2ca4bd35f27362c0dd21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "202fcbf7_1ec54759",
@@ -479,6 +527,30 @@
       "side": 1,
       "message": "\u003e Is it possible that we had this wrong all the time?\n\nI think that we did yea. \n\nCan you add a `DCHECK_IMPLIES(kEffects.can_allocate(), kCanTriggerLazyDeopt \u003d\u003d true)` somewhere? (this is the one I tried adding a while ago, but it was failing because of the builtin pipeline I think, but maybe with your change it\u0027s fine? idk, but probably worth trying)",
       "parentUuid": "33cd095a_1ee51f44",
+      "range": {
+        "startLine": 171,
+        "startChar": 49,
+        "endLine": 171,
+        "endChar": 54
+      },
+      "revId": "0f5cd8be47b0f653034b2ca4bd35f27362c0dd21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc8b024d_123505e9",
+        "filename": "src/compiler/turboshaft/builtin-call-descriptors.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2025-09-12T08:51:12Z",
+      "side": 1,
+      "message": "Added a DCHECK and fixed the value. I figured out why this hasn\u0027t been an issue so far and that is because this builtin is currently only called throught the TSA builtin, which is behind an experimental build flag.",
+      "parentUuid": "616bef67_5d5751f6",
       "range": {
         "startLine": 171,
         "startChar": 49,
