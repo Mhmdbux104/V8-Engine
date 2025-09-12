@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d72b52b5_726e913d",
+        "filename": "src/compiler/backend/riscv/instruction-selector-riscv64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1819,
+      "author": {
+        "id": 1464828
+      },
+      "writtenOn": "2025-09-12T00:10:45Z",
+      "side": 1,
+      "message": "If enable pointer_compression, SMI is 32bit and the max of smi is kMaxInt31.",
+      "revId": "6f2ca1714a1e6103d41c5ef2fcbbdcd62c121a67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
