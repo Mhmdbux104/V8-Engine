@@ -395,6 +395,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7cb633b_5b851e80",
+        "filename": "src/compiler/turboshaft/builtin-call-descriptors.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-09-12T09:14:19Z",
+      "side": 1,
+      "message": "I\u0027d be interested, yes. 😊",
+      "parentUuid": "89bbcf2f_25fce26c",
+      "range": {
+        "startLine": 44,
+        "startChar": 7,
+        "endLine": 44,
+        "endChar": 40
+      },
+      "revId": "0f5cd8be47b0f653034b2ca4bd35f27362c0dd21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "202fcbf7_1ec54759",
@@ -551,6 +575,30 @@
       "side": 1,
       "message": "Added a DCHECK and fixed the value. I figured out why this hasn\u0027t been an issue so far and that is because this builtin is currently only called throught the TSA builtin, which is behind an experimental build flag.",
       "parentUuid": "616bef67_5d5751f6",
+      "range": {
+        "startLine": 171,
+        "startChar": 49,
+        "endLine": 171,
+        "endChar": 54
+      },
+      "revId": "0f5cd8be47b0f653034b2ca4bd35f27362c0dd21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aded2f99_0c84ab8f",
+        "filename": "src/compiler/turboshaft/builtin-call-descriptors.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-09-12T09:14:19Z",
+      "side": 1,
+      "message": "It\u0027s important for you to remember that I don\u0027t know anything about lazy deopts. \\*draws neuralizer* 😄",
+      "parentUuid": "fc8b024d_123505e9",
       "range": {
         "startLine": 171,
         "startChar": 49,
