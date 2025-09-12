@@ -34,6 +34,24 @@
       "parentUuid": "de507448_f566efa2",
       "revId": "97860022e5854105c35f7dda436407efe8e8f3a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c278302e_ab550680",
+        "filename": "builders/crossbench.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-09-12T07:43:50Z",
+      "side": 1,
+      "message": "Note there is also this change pending:\nhttps://crrev.com/c/6819836\n\nThat is still waiting for http://b/442375527 though. But in the meantime it\u0027s fine to land this.",
+      "parentUuid": "818e72d6_f30190f4",
+      "revId": "97860022e5854105c35f7dda436407efe8e8f3a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
