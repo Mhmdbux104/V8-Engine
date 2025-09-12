@@ -33,6 +33,24 @@
       "message": "Without this, we would quickly run out of slots for thunks.",
       "revId": "53486a4a0c68769b9e1f7125d646803abaea38da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "802cc7cd_68cb5cbc",
+        "filename": "test/cctest/wasm/test-jump-table-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-09-12T09:45:06Z",
+      "side": 1,
+      "message": "Yeah, with 1MB we don\u0027t have many thunk buffers (1M / 64k \u003d\u003d 16 buffers).\nBut I\u0027m not sure if we can reset them here. For every used thunk, we switched permissions to read-execute in line 183, so if we want to reuse it we would get a segfault when trying to write to that buffer.",
+      "parentUuid": "011b7b9e_1b2de046",
+      "revId": "53486a4a0c68769b9e1f7125d646803abaea38da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
