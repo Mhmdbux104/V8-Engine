@@ -95,6 +95,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2d4258a_9a064883",
+        "filename": "src/heap/scavenger.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-09-12T06:28:51Z",
+      "side": 1,
+      "message": "Okay, I don\u0027t think this necessarily makes things easier to review then.",
+      "parentUuid": "f433f42a_1d3b7509",
+      "range": {
+        "startLine": 90,
+        "startChar": 17,
+        "endLine": 90,
+        "endChar": 40
+      },
+      "revId": "b1c7fbe4f8f87c91a90e1892206616403dca9d36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fdb1934d_6e5819e0",
@@ -132,6 +156,30 @@
       "side": 1,
       "message": "I will reuse this enum in the next CL for `WeakCell`s which is why I chose a more generic name.",
       "parentUuid": "fdb1934d_6e5819e0",
+      "range": {
+        "startLine": 1194,
+        "startChar": 35,
+        "endLine": 1194,
+        "endChar": 38
+      },
+      "revId": "b1c7fbe4f8f87c91a90e1892206616403dca9d36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31b1534b_8b2aa410",
+        "filename": "src/heap/scavenger.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1194,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-09-12T06:28:51Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "9039e717_aa5d3053",
       "range": {
         "startLine": 1194,
         "startChar": 35,
