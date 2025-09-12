@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31d9dcb7_487843be",
+        "filename": "src/builtins/weak-ref.tq",
+        "patchSetId": 13
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-09-12T07:12:57Z",
+      "side": 1,
+      "message": "Nit: *reference",
+      "revId": "36bf1e61e406a484f3dc400fbad560ba333b3715",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
