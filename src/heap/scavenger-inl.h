@@ -501,7 +501,6 @@ class ScavengeVisitor final : public NewSpaceVisitor<ScavengeVisitor> {
                                    TSlot end);
 
   Scavenger* const scavenger_;
-  bool allow_weakness_ = false;
 
   friend class Scavenger;
 };
@@ -509,8 +508,7 @@ class ScavengeVisitor final : public NewSpaceVisitor<ScavengeVisitor> {
 void ScavengeVisitor::VisitCustomWeakPointers(Tagged<HeapObject> host,
                                               ObjectSlot start,
                                               ObjectSlot end) {
-  if (allow_weakness_) {
-    DCHECK(v8_flags.handle_weak_ref_weakly_in_minor_gc);
+  if (v8_flags.handle_weak_ref_weakly_in_minor_gc) {
     return;
   }
   // Strongify the weak pointers.
@@ -616,22 +614,14 @@ size_t ScavengeVisitor::VisitEphemeronHashTable(
 size_t ScavengeVisitor::VisitJSWeakRef(Tagged<Map> map,
                                        Tagged<JSWeakRef> object,
                                        MaybeObjectSize maybe_size) {
-  DCHECK(!allow_weakness_);
-  allow_weakness_ = v8_flags.handle_weak_ref_weakly_in_minor_gc;
-  const size_t size = Base::VisitJSWeakRef(map, object, maybe_size);
-  allow_weakness_ = false;
   scavenger_->RecordJSWeakRefIfNeeded<Scavenger::WeakObjectAge::kYoung>(object);
-  return size;
+  return Base::VisitJSWeakRef(map, object, maybe_size);
 }
 
 size_t ScavengeVisitor::VisitWeakCell(Tagged<Map> map, Tagged<WeakCell> object,
                                       MaybeObjectSize maybe_size) {
-  DCHECK(!allow_weakness_);
-  allow_weakness_ = v8_flags.handle_weak_ref_weakly_in_minor_gc;
-  const size_t size = Base::VisitWeakCell(map, object, maybe_size);
-  allow_weakness_ = false;
   scavenger_->RecordWeakCellIfNeeded<Scavenger::WeakObjectAge::kYoung>(object);
-  return size;
+  return Base::VisitWeakCell(map, object, maybe_size);
 }
 
 }  // namespace internal
