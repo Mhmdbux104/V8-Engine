@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aff9fb06_9e1484aa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-09-15T13:21:20Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "02bb6f61e1235d36e23ee04afd06b44e21512bc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e359e22_6fa4bb8c",
+        "filename": "src/maglev/maglev-graph-builder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 491,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-09-15T13:21:20Z",
+      "side": 1,
+      "message": "Instead of Old, what about NoAbort (similar to NoInputConv)",
+      "range": {
+        "startLine": 491,
+        "startChar": 9,
+        "endLine": 491,
+        "endChar": 22
+      },
+      "revId": "02bb6f61e1235d36e23ee04afd06b44e21512bc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
