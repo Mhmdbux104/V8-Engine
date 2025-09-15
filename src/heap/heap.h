@@ -252,6 +252,7 @@ class Heap final {
       const uint64_t amount_before =
           total_.fetch_add(delta, std::memory_order_relaxed);
       CHECK_GE(static_cast<int64_t>(amount_before), -delta);
+      CHECK_LE(amount_before + delta, 10000000000u);
       return amount_before + delta;
     }
 
@@ -1966,9 +1967,10 @@ class Heap final {
 
   void UpdateTotalGCTime(base::TimeDelta duration);
 
-  bool IsIneffectiveMarkCompact(size_t old_generation_size,
+  bool IsIneffectiveMarkCompact(size_t old_generation_size, size_t global_size,
                                 double mutator_utilization);
   void CheckIneffectiveMarkCompact(size_t old_generation_size,
+                                   size_t global_size,
                                    double mutator_utilization);
 
   inline void IncrementExternalBackingStoreBytes(ExternalBackingStoreType type,
