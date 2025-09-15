@@ -11901,9 +11901,8 @@ ValueNode* MaglevGraphBuilder::BuildGenericConstruct(
 
 ReduceResult MaglevGraphBuilder::BuildAndAllocateKeyValueArray(
     ValueNode* key, ValueNode* value) {
-  VirtualObject* elements = CreateFixedArray(broker()->fixed_array_map(), 2);
-  elements->set(FixedArray::OffsetOfElementAt(0), key);
-  elements->set(FixedArray::OffsetOfElementAt(1), value);
+  VirtualObject* elements =
+      CreateVirtualObject<VirtualFixedArray>(base::VectorOf({key, value}));
   compiler::MapRef map =
       broker()->target_native_context().js_array_packed_elements_map(broker());
   VirtualObject* array;
@@ -11963,11 +11962,9 @@ MaybeReduceResult MaglevGraphBuilder::TryBuildAndAllocateJSGeneratorObject(
     return {};
   }
   auto undefined = GetRootConstant(RootIndex::kUndefinedValue);
+  base::SmallVector<ValueNode*, 16> values(length, undefined);
   VirtualObject* register_file =
-      CreateFixedArray(broker()->fixed_array_map(), length);
-  for (int i = 0; i < length; i++) {
-    register_file->set(FixedArray::OffsetOfElementAt(i), undefined);
-  }
+      CreateVirtualObject<VirtualFixedArray>(base::VectorOf(values));
 
   // Create the JS[Async]GeneratorObject instance.
   compiler::SlackTrackingPrediction slack_tracking_prediction =
@@ -12013,13 +12010,9 @@ ValueNode* MaglevGraphBuilder::BuildElementsArray(int length) {
   if (length == 0) {
     return GetRootConstant(RootIndex::kEmptyFixedArray);
   }
-  VirtualObject* elements =
-      CreateFixedArray(broker()->fixed_array_map(), length);
-  auto hole = GetRootConstant(RootIndex::kTheHoleValue);
-  for (int i = 0; i < length; i++) {
-    elements->set(FixedArray::OffsetOfElementAt(i), hole);
-  }
-  return elements;
+  base::SmallVector<ValueNode*, 16> values(
+      length, GetRootConstant(RootIndex::kTheHoleValue));
+  return CreateVirtualObject<VirtualFixedArray>(base::VectorOf(values));
 }
 
 ValueNode* MaglevGraphBuilder::BuildElementsArray(
@@ -12030,12 +12023,7 @@ ValueNode* MaglevGraphBuilder::BuildElementsArray(
     UNIMPLEMENTED();
   }
 
-  VirtualObject* elements =
-      CreateFixedArray(broker()->fixed_array_map(), length);
-  for (int i = 0; i < length; i++) {
-    elements->set(FixedArray::OffsetOfElementAt(i), values[i]);
-  }
-  return elements;
+  return CreateVirtualObject<VirtualFixedArray>(values);
 }
 
 MaybeReduceResult MaglevGraphBuilder::TryReduceConstructArrayConstructor(
@@ -13251,8 +13239,10 @@ MaglevGraphBuilder::TryReadBoilerplateForFastLiteral(
     } else {
       int const size = FixedArray::SizeFor(elements_length);
       if (size > kMaxRegularHeapObjectSize) return {};
-      VirtualObject* elements =
-          CreateFixedArray(broker()->fixed_array_map(), elements_length);
+
+      base::SmallVector<ValueNode*, 16> values(
+          elements_length, GetRootConstant(RootIndex::kUndefinedValue));
+
       compiler::FixedArrayRef boilerplate_elements_as_fixed_array =
           boilerplate_elements.AsFixedArray();
       for (uint32_t i = 0; i < elements_length; ++i) {
@@ -13261,21 +13251,21 @@ MaglevGraphBuilder::TryReadBoilerplateForFastLiteral(
             boilerplate_elements_as_fixed_array.TryGet(broker(), i);
         if (!element_value.has_value()) return {};
         if (element_value->IsTheHole()) {
-          elements->set(FixedArray::OffsetOfElementAt(i),
-                        GetConstant(*element_value));
+          values[i] = GetConstant(*element_value);
         } else if (element_value->IsJSObject()) {
           std::optional<VirtualObject*> object =
               TryReadBoilerplateForFastLiteral(element_value->AsJSObject(),
                                                allocation, max_depth - 1,
                                                max_properties);
           if (!object.has_value()) return {};
-          elements->set(FixedArray::OffsetOfElementAt(i), *object);
+          values[i] = *object;
         } else {
-          elements->set(FixedArray::OffsetOfElementAt(i),
-                        GetConstant(*element_value));
+          values[i] = GetConstant(*element_value);
         }
       }
 
+      VirtualObject* elements =
+          CreateVirtualObject<VirtualFixedArray>(base::VectorOf(values));
       fast_literal->set(JSObject::kElementsOffset, elements);
     }
   }
@@ -13414,14 +13404,66 @@ VirtualObject* MaglevGraphBuilder::CreateJSConstructor(
   return object;
 }
 
-VirtualObject* MaglevGraphBuilder::CreateFixedArray(compiler::MapRef map,
-                                                    int length) {
-  int slot_count = FixedArray::SizeFor(length) / kTaggedSize;
-  VirtualObject* array = CreateVirtualObject(map, slot_count);
-  array->set(offsetof(FixedArray, length_), GetInt32Constant(length));
-  array->ClearSlots(offsetof(FixedArray, length_),
-                    GetRootConstant(RootIndex::kOnePointerFillerMap));
-  return array;
+VirtualObject::VirtualObject(uint64_t bitfield,
+                             const VirtualObjectCtorArgs& cargs,
+                             compiler::MapRef map, uint32_t slot_count)
+    : Base(bitfield),
+      map_(map),
+      id_(cargs.id),
+      type_(kDefault),
+      object_layout_(cargs.object_layout) {
+  DCHECK(has_static_map());
+  ValueNode** slots =
+      cargs.builder->zone()->AllocateArray<ValueNode*>(slot_count);
+  // TODO(jgruber): Slots shouldn't be initialized with the filler map now
+  // that slots may represent untagged fields. Consider simply initializing
+  // with nullptr.
+  std::fill_n(slots, slot_count,
+              cargs.builder->GetRootConstant(RootIndex::kOnePointerFillerMap));
+  slots_ = {slot_count, slots};
+}
+
+VirtualFixedArray::VirtualFixedArray(uint64_t bitfield,
+                                     const VirtualObjectCtorArgs& cargs,
+                                     uint32_t length)
+    : Base(bitfield, cargs, cargs.builder->broker()->fixed_array_map(),
+           SlotCountForLength(length)) {
+  DCHECK_NE(length, 0);  // Use kEmptyFixedArray instead.
+  set_length(cargs.builder->GetInt32Constant(length));
+  // TODO(jgruber): Remove this ctor in favor of the one that initializes
+  // element values.
+  // Alternatively (if allocating an uninitialized FA is useful), initialize
+  // with undefined_value to be consistent with runtime.
+}
+
+VirtualFixedArray::VirtualFixedArray(uint64_t bitfield,
+                                     const VirtualObjectCtorArgs& cargs,
+                                     base::Vector<ValueNode* const> values)
+    : Base(bitfield, cargs, cargs.builder->broker()->fixed_array_map(),
+           SlotCountForLength(values.length())) {
+  const int length = values.length();
+  DCHECK_NE(length, 0);  // Use kEmptyFixedArray instead.
+  // TODO: This is a smi field. Do we prefer creating the int32 constant first?
+  set_length(cargs.builder->GetInt32Constant(length));
+  for (int i = 0; i < length; i++) {
+    DCHECK_NOT_NULL(values[i]);
+    set_element(i, values[i]);
+  }
+}
+
+VirtualFixedDoubleArray::VirtualFixedDoubleArray(
+    uint64_t bitfield, const VirtualObjectCtorArgs& cargs,
+    base::Vector<ValueNode* const> values)
+    : Base(bitfield, cargs, cargs.builder->broker()->fixed_double_array_map(),
+           SlotCountForLength(values.length())) {
+  const int length = values.length();
+  DCHECK_NE(length, 0);  // Use kEmptyFixedArray instead.
+  // TODO: This is a smi field. Do we prefer creating the int32 constant first?
+  set_length(cargs.builder->GetInt32Constant(length));
+  for (int i = 0; i < length; i++) {
+    DCHECK_NOT_NULL(values[i]);
+    set_element(i, values[i]);
+  }
 }
 
 VirtualObject* MaglevGraphBuilder::CreateContext(
@@ -13706,8 +13748,10 @@ InlinedAllocation* MaglevGraphBuilder::BuildInlinedAllocation(
           BuildInlinedAllocationForConsString(vobject, allocation_type);
       break;
     case VirtualObject::kDefault: {
-      SmallZoneVector<ValueNode*, 8> values(zone());
-      vobject->ForEachInput([&](ValueNode*& node) {
+      using ValueAndDesc = std::pair<ValueNode*, FieldDesc>;
+      SmallZoneVector<ValueAndDesc, 8> values(zone());
+      vobject->ForEachInput2([&](ValueNode*& node,
+                                 FieldDesc field_description) {
         ValueNode* value_to_push;
         if (node->Is<VirtualObject>()) {
           VirtualObject* nested = node->Cast<VirtualObject>();
@@ -13720,7 +13764,7 @@ InlinedAllocation* MaglevGraphBuilder::BuildInlinedAllocation(
         } else {
           value_to_push = GetTaggedValue(node);
         }
-        values.push_back(value_to_push);
+        values.push_back({value_to_push, field_description});
       });
       allocation =
           ExtendOrReallocateCurrentAllocationBlock(allocation_type, vobject);
@@ -13732,7 +13776,8 @@ InlinedAllocation* MaglevGraphBuilder::BuildInlinedAllocation(
         CHECK(!result.IsDoneWithAbort());
       }
       for (uint32_t i = 0; i < values.size(); i++) {
-        BuildInitializeStore(allocation, values[i], (i + 1) * kTaggedSize);
+        const auto [value, field_description] = values[i];
+        BuildInitializeStore(allocation, value, field_description.field_offset);
       }
       if (is_loop_effect_tracking()) {
         loop_effects_->allocations.insert(allocation);
@@ -13752,13 +13797,8 @@ ValueNode* MaglevGraphBuilder::BuildInlinedArgumentsElements(int start_index,
   if (length == 0) {
     return GetRootConstant(RootIndex::kEmptyFixedArray);
   }
-  VirtualObject* elements =
-      CreateFixedArray(broker()->fixed_array_map(), length);
-  for (int i = 0; i < length; i++) {
-    elements->set(FixedArray::OffsetOfElementAt(i),
-                  caller_details_->arguments[i + start_index + 1]);
-  }
-  return elements;
+  return CreateVirtualObject<VirtualFixedArray>(
+      base::VectorOf(&caller_details_->arguments[start_index + 1], length));
 }
 
 ValueNode* MaglevGraphBuilder::BuildInlinedUnmappedArgumentsElements(
@@ -13767,18 +13807,14 @@ ValueNode* MaglevGraphBuilder::BuildInlinedUnmappedArgumentsElements(
   if (length == 0) {
     return GetRootConstant(RootIndex::kEmptyFixedArray);
   }
-  VirtualObject* unmapped_elements =
-      CreateFixedArray(broker()->fixed_array_map(), length);
-  int i = 0;
-  for (; i < mapped_count; i++) {
-    unmapped_elements->set(FixedArray::OffsetOfElementAt(i),
-                           GetRootConstant(RootIndex::kTheHoleValue));
+
+  base::SmallVector<ValueNode*, 16> values(
+      length, GetRootConstant(RootIndex::kTheHoleValue));
+  for (int i = mapped_count; i < length; i++) {
+    values[i] = caller_details_->arguments[i + 1];
   }
-  for (; i < length; i++) {
-    unmapped_elements->set(FixedArray::OffsetOfElementAt(i),
-                           caller_details_->arguments[i + 1]);
-  }
-  return unmapped_elements;
+
+  return CreateVirtualObject<VirtualFixedArray>(base::VectorOf(values));
 }
 
 template <CreateArgumentsType type>
@@ -16557,6 +16593,8 @@ ValueNode* MaglevGraphBuilder::BuildLoadTaggedField(ValueNode* object,
     ValueNode* value;
     CHECK_NE(vobject->type(), VirtualObject::kHeapNumber);
     if (vobject->type() == VirtualObject::kDefault) {
+      // TODO: ObjectLayout should contain whether a field is tagged; add a
+      // check here.
       value = vobject->get(offset);
     } else {
       DCHECK_EQ(vobject->type(), VirtualObject::kFixedDoubleArray);

@@ -6075,8 +6075,74 @@ class CreateShallowObjectLiteral
   const int flags_;
 };
 
+class MaglevGraphBuilder;
+struct FieldDesc;
+
+enum class FieldType {
+  kNone,
+  kTagged,
+  kFloat64,
+};
+
+constexpr int FieldSizeOf(FieldType type) {
+  switch (type) {
+    case FieldType::kTagged:
+      return kTaggedSize;
+    case FieldType::kFloat64:
+      return kDoubleSize;
+    case FieldType::kNone:
+      UNREACHABLE();
+  }
+}
+
+struct ObjectLayout {
+  constexpr ObjectLayout(base::Vector<const FieldDesc> header_fields)
+      : header_fields(header_fields) {}
+  constexpr ObjectLayout(base::Vector<const FieldDesc> header_fields,
+                         FieldType body_field_type)
+      : header_fields(header_fields), body_field_type(body_field_type) {}
+
+  // Describes all fields that are part of the static object header.
+  base::Vector<const FieldDesc> header_fields;
+
+  // Some types such as FixedArray have a variable number of body fields
+  // following the header.
+  FieldType body_field_type = FieldType::kNone;
+};
+struct VirtualObjectCtorArgs {
+  uint32_t id;
+  MaglevGraphBuilder* builder;
+  Zone* zone;  // TODO remove
+  const ObjectLayout* object_layout;
+};
+
+template <class T>
+struct is_tagged_t : std::false_type {};
+template <class U>
+struct is_tagged_t<Tagged<U>> : std::true_type {};
+
+template <class T>
+struct field_size_t {
+  static constexpr int value = is_tagged_t<T>::value ? kTaggedSize : sizeof(T);
+};
+
+struct FieldDesc {
+  constexpr FieldDesc(int slot_index, int field_offset, FieldType field_type)
+      : slot_index(slot_index),
+        field_offset(field_offset),
+        field_type(field_type) {}
+  static constexpr int kNoSlotIndex = -1;
+  int slot_index;
+  int field_offset;
+  FieldType field_type;
+};
+
 // VirtualObject is a ValueNode only for convenience, it should never be added
 // to the Maglev graph.
+//
+// * Initialization, init all slots.
+// * InlinedAlloc, iterate slots and create stores of correct type.
+// * Materialization, iterate slots, get num fields.
 class VirtualObject : public FixedInputValueNodeT<0, VirtualObject> {
   using Base = FixedInputValueNodeT<0, VirtualObject>;
 
@@ -6134,6 +6200,15 @@ class VirtualObject : public FixedInputValueNodeT<0, VirtualObject> {
     DCHECK(has_static_map());
   }
 
+  // TODO
+ protected:
+  explicit VirtualObject(uint64_t bitfield, const VirtualObjectCtorArgs& cargs,
+                         compiler::MapRef map, uint32_t slot_count);
+
+  // TODO remove this once all are ported.
+  bool is_new_style_vobj() const { return object_layout_ != nullptr; }
+
+ public:
   explicit VirtualObject(uint64_t bitfield, compiler::MapRef map, int id,
                          Float64 number)
       : Base(bitfield),
@@ -6177,7 +6252,9 @@ class VirtualObject : public FixedInputValueNodeT<0, VirtualObject> {
   Type type() const { return type_; }
   uint32_t id() const { return id_; }
 
-  size_t size() const {
+  // TODO remove `virtual`. We have to store slot offsets in this untemplated
+  // base class in order to do so. Alternatively, keep virtual.
+  virtual size_t size() const {
     switch (type_) {
       case kDefault:
         return (slot_count() + 1) * kTaggedSize;
@@ -6272,6 +6349,55 @@ class VirtualObject : public FixedInputValueNodeT<0, VirtualObject> {
   bool IsSnapshot() const { return snapshotted_; }
   void Snapshot() { snapshotted_ = true; }
 
+  // TODO: It could be simpler to move caller logic into functions on
+  // VirtualObject.
+  template <typename Function>
+  inline void ForEachInput2(Function&& callback) {
+    if (is_new_style_vobj()) {
+      switch (type_) {
+        case kDefault:
+          for (uint32_t i = 0; i < header_slot_count(); i++) {
+            callback(slots_.data[i], object_layout_->header_fields[i]);
+          }
+          for (uint32_t i = header_slot_count(); i < slot_count(); i++) {
+            callback(slots_.data[i],
+                     FieldDesc{static_cast<int>(i),
+                               static_cast<int>(header_size() +
+                                                (i - header_slot_count()) *
+                                                    body_field_size()),
+                               object_layout_->body_field_type});
+          }
+          break;
+        case kConsString:
+        case kHeapNumber:
+        case kFixedDoubleArray:
+          UNREACHABLE();
+      }
+    } else {
+      switch (type_) {
+        case kDefault:
+          for (uint32_t i = 0; i < slot_count(); i++) {
+            callback(slots_.data[i],
+                     FieldDesc{FieldDesc::kNoSlotIndex,
+                               static_cast<int>((i + 1) * kTaggedSize),
+                               FieldType::kTagged});
+          }
+          break;
+        case kConsString:
+          callback(cons_string_.data[0],
+                   FieldDesc{FieldDesc::kNoSlotIndex,
+                             offsetof(ConsString, first_), FieldType::kTagged});
+          callback(
+              cons_string_.data[1],
+              FieldDesc{FieldDesc::kNoSlotIndex, offsetof(ConsString, second_),
+                        FieldType::kTagged});
+          break;
+        case kHeapNumber:
+        case kFixedDoubleArray:
+          UNREACHABLE();
+      }
+    }
+  }
   template <typename Function>
   inline void ForEachInput(Function&& callback) {
     switch (type_) {
@@ -6387,12 +6513,32 @@ class VirtualObject : public FixedInputValueNodeT<0, VirtualObject> {
     return slots_.count;
   }
 
+  uint32_t header_slot_count() const {
+    DCHECK_EQ(type_, kDefault);
+    return static_cast<uint32_t>(object_layout_->header_fields.size());
+  }
+
+  uint32_t header_size() const {
+    DCHECK_EQ(type_, kDefault);
+    // TODO this should be part of the static type desc.
+    const FieldDesc& last = object_layout_->header_fields.last();
+    return static_cast<uint32_t>(last.field_offset +
+                                 FieldSizeOf(last.field_type));
+  }
+
+  uint32_t body_field_size() const {
+    DCHECK_EQ(type_, kDefault);
+    DCHECK_NE(object_layout_->body_field_type, FieldType::kNone);
+    return static_cast<uint32_t>(FieldSizeOf(object_layout_->body_field_type));
+  }
+
  private:
   ValueNode* get_by_index(uint32_t i) const {
     DCHECK_EQ(type_, kDefault);
     return slots_.data[i];
   }
 
+ protected:
   void set_by_index(uint32_t i, ValueNode* value) {
     DCHECK_EQ(type_, kDefault);
     // Values set here can leak to the interpreter. Conversions should be stored
@@ -6401,6 +6547,7 @@ class VirtualObject : public FixedInputValueNodeT<0, VirtualObject> {
     slots_.data[i] = value;
   }
 
+ protected:
   struct DoubleArray {
     uint32_t length;
     compiler::FixedDoubleArrayRef values;
@@ -6422,10 +6569,217 @@ class VirtualObject : public FixedInputValueNodeT<0, VirtualObject> {
     ObjectFields slots_;
     VirtualConsString cons_string_;
   };
+  const ObjectLayout* object_layout_ = nullptr;
   mutable InlinedAllocation* allocation_ = nullptr;
 
   VirtualObject* next_ = nullptr;
   friend VirtualObjectList;
+};
+
+// TODO: naming, hiding in detail ns.
+template <typename T, std::size_t N, typename... Elems, std::size_t... Is>
+constexpr auto extend_array_impl(const std::array<T, N>& arr,
+                                 std::index_sequence<Is...>,
+                                 Elems&&... new_elems) {
+  return std::array<T, N + sizeof...(Elems)>{arr[Is]...,
+                                             std::forward<Elems>(new_elems)...};
+}
+
+template <typename T, std::size_t N, typename... Elems>
+constexpr auto extend_array(const std::array<T, N>& arr, Elems&&... new_elems) {
+  return extend_array_impl(arr, std::make_index_sequence<N>{},
+                           std::forward<Elems>(new_elems)...);
+}
+
+template <class Shape>
+class VirtualObjectBase : public VirtualObject {
+ public:
+  explicit VirtualObjectBase(uint64_t bitfield,
+                             const VirtualObjectCtorArgs& cargs,
+                             compiler::MapRef map, uint32_t slot_count)
+      : VirtualObject(bitfield, cargs, map, slot_count) {}
+
+  static constexpr int header_slot_count() { return Shape::header_slot_count; }
+};
+
+#define DEF_FIELD_ENUM(NAME, OFFSET, TYPE) NAME##_slot,
+
+#define DEF_FIELD_DESC(NAME, OFFSET, TYPE) \
+  static constexpr FieldDesc NAME##_desc = {NAME##_slot, OFFSET, TYPE};
+
+#define DEF_FIELD_LIST(NAME, OFFSET, TYPE) , NAME##_desc
+
+#define CHECK_SLOT_INDEX(NAME, OFFSET, TYPE) \
+  static_assert(NAME##_slot == kFields[NAME##_slot].slot_index);
+
+#define DEF_SHAPE(BASE, FIELD_LIST)                           \
+  enum HeaderSlots {                                          \
+    last_base_header_slot = BASE::last_header_slot,           \
+    FIELD_LIST(DEF_FIELD_ENUM) header_slot_count,             \
+    last_header_slot = header_slot_count - 1,                 \
+  };                                                          \
+  FIELD_LIST(DEF_FIELD_DESC)                                  \
+  static constexpr auto kFields =                             \
+      extend_array(BASE::kFields FIELD_LIST(DEF_FIELD_LIST)); \
+  FIELD_LIST(CHECK_SLOT_INDEX)                                \
+  static_assert(kFields.size() == header_slot_count);         \
+  static constexpr ObjectLayout kObjectLayout {               \
+    base::VectorOf(kFields), kBodyFieldType                   \
+  }
+
+// Used by DEF_SHAPE.
+struct VirtualHeapObjectShapeBase {
+  enum HeaderSlots { last_header_slot = -1 };
+  static constexpr std::array<FieldDesc, 0> kFields;
+};
+
+struct VirtualHeapObjectShape {
+  using Base = VirtualHeapObjectShapeBase;
+
+  // TODO: Add a map slot. For backwards compat, it is currently omitted.
+  // #define FIELD_LIST(V) V(map, HeapObject::kMapOffset, Tagged<Map>)
+  static constexpr bool kMapSlotIsOmitted = true;
+  static constexpr int kOmittedMapSlotCount = 1;
+
+  static constexpr bool kInstancesHaveStaticSize = true;
+  static constexpr FieldType kBodyFieldType = FieldType::kNone;
+
+#define FIELD_LIST(V)
+
+  DEF_SHAPE(Base, FIELD_LIST);
+#undef FIELD_LIST
+};
+
+template <class Shape>
+class VirtualHeapObject : public VirtualObjectBase<Shape> {
+  using Base = VirtualObjectBase<Shape>;
+
+ public:
+  explicit VirtualHeapObject(uint64_t bitfield,
+                             const VirtualObjectCtorArgs& cargs,
+                             compiler::MapRef map, uint32_t slot_count)
+      : Base(bitfield, cargs, map, slot_count) {}
+};
+
+struct VirtualFixedArrayShape : VirtualHeapObjectShape {
+  using Base = VirtualHeapObjectShape;
+
+  // The instance size is determined by array length.
+  static constexpr bool kInstancesHaveStaticSize = false;
+  // Array elements are tagged.
+  static constexpr FieldType kBodyFieldType = FieldType::kTagged;
+
+#define FIELD_LIST(V) \
+  V(length, FixedArrayBase::kLengthOffset, FieldType::kTagged)
+
+  DEF_SHAPE(Base, FIELD_LIST);
+#undef FIELD_LIST
+};
+
+class VirtualFixedArray : public VirtualHeapObject<VirtualFixedArrayShape> {
+ public:
+  using Shape = VirtualFixedArrayShape;
+  using Base = VirtualHeapObject<Shape>;
+
+  explicit VirtualFixedArray(uint64_t bitfield,
+                             const VirtualObjectCtorArgs& cargs,
+                             uint32_t length);
+  explicit VirtualFixedArray(uint64_t bitfield,
+                             const VirtualObjectCtorArgs& cargs,
+                             base::Vector<ValueNode* const> values);
+
+  static constexpr uint32_t SlotCountForLength(uint32_t length) {
+    static_assert(Shape::kMapSlotIsOmitted);
+    DCHECK_EQ(FixedArray::SizeFor(length) % FieldSizeOf(Shape::kBodyFieldType),
+              0);
+    DCHECK_EQ(header_slot_count() + length + Shape::kOmittedMapSlotCount,
+              static_cast<uint32_t>(FixedArray::SizeFor(length) /
+                                    FieldSizeOf(Shape::kBodyFieldType)));
+    return header_slot_count() + length;
+  }
+
+  static constexpr uint32_t LengthForSlotCount(uint32_t slot_count) {
+    static_assert(Shape::kMapSlotIsOmitted);
+    DCHECK_GT(slot_count, header_slot_count());
+    return slot_count - header_slot_count();
+  }
+
+  void set_length(ValueNode* v) { set_by_index(Shape::length_slot, v); }
+  // TODO(jgruber): Rename to just `set` once the base class method is gone.
+  void set_element(int i, ValueNode* v) {
+    int slot = Shape::header_slot_count + i;
+    set_by_index(slot, v);
+  }
+
+  size_t size() const override {
+    return FixedArray::SizeFor(LengthForSlotCount(slot_count()));
+  }
+};
+
+template <>
+struct detail::opcode_of_helper<VirtualFixedArray> {
+  static constexpr Opcode value = Opcode::kVirtualObject;
+};
+
+struct VirtualFixedDoubleArrayShape : VirtualHeapObjectShape {
+  using Base = VirtualHeapObjectShape;
+
+  static constexpr bool kInstancesHaveStaticSize = false;
+  static constexpr FieldType kBodyFieldType = FieldType::kFloat64;
+
+#define FIELD_LIST(V) \
+  V(length, FixedArrayBase::kLengthOffset, FieldType::kTagged)
+
+  DEF_SHAPE(Base, FIELD_LIST);
+#undef FIELD_LIST
+};
+
+class VirtualFixedDoubleArray
+    : public VirtualHeapObject<VirtualFixedDoubleArrayShape> {
+ public:
+  using Shape = VirtualFixedDoubleArrayShape;
+  using Base = VirtualHeapObject<Shape>;
+
+  explicit VirtualFixedDoubleArray(uint64_t bitfield,
+                                   const VirtualObjectCtorArgs& cargs,
+                                   base::Vector<ValueNode* const> values);
+
+  static constexpr uint32_t SlotCountForLength(uint32_t length) {
+    static_assert(Shape::kMapSlotIsOmitted);
+    DCHECK_EQ((FixedDoubleArray::OffsetOfElementAt(length) -
+               FixedDoubleArray::OffsetOfElementAt(0)) %
+                  FieldSizeOf(Shape::kBodyFieldType),
+              0);
+    DCHECK_EQ(
+        header_slot_count() + length + Shape::kOmittedMapSlotCount,
+        static_cast<uint32_t>((FixedArrayBase::kHeaderSize / kTaggedSize) +
+                              ((FixedDoubleArray::OffsetOfElementAt(length) -
+                                FixedDoubleArray::OffsetOfElementAt(0)) /
+                               FieldSizeOf(Shape::kBodyFieldType))));
+    return header_slot_count() + length;
+  }
+
+  static constexpr uint32_t LengthForSlotCount(uint32_t slot_count) {
+    static_assert(Shape::kMapSlotIsOmitted);
+    DCHECK_GT(slot_count, header_slot_count());
+    return slot_count - header_slot_count();
+  }
+
+  size_t size() const override {
+    return FixedDoubleArray::SizeFor(LengthForSlotCount(slot_count()));
+  }
+
+  void set_length(ValueNode* v) { set_by_index(Shape::length_slot, v); }
+  // TODO(jgruber): Rename to just `set` once the base class method is gone.
+  void set_element(int i, ValueNode* v) {
+    int slot = Shape::header_slot_count + i;
+    set_by_index(slot, v);
+  }
+};
+
+template <>
+struct detail::opcode_of_helper<VirtualFixedDoubleArray> {
+  static constexpr Opcode value = Opcode::kVirtualObject;
 };
 
 class VirtualObjectList {

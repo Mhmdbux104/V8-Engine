@@ -1466,6 +1466,15 @@ class MaglevGraphBuilder {
   VirtualObject* GetModifiableObjectFromAllocation(
       InlinedAllocation* allocation);
 
+  template <class T, typename... Args>
+    requires std::derived_from<T, VirtualObject>
+  T* CreateVirtualObject(Args&&... args) {
+    return NodeBase::New<T>(zone(), 0,
+                            VirtualObjectCtorArgs{NewObjectId(), this, zone(),
+                                                  &T::Shape::kObjectLayout},
+                            std::forward<Args>(args)...);
+  }
+
   VirtualObject* DeepCopyVirtualObject(VirtualObject* vobj);
   VirtualObject* CreateVirtualObject(compiler::MapRef map,
                                      uint32_t slot_count_including_map);
@@ -1481,7 +1490,6 @@ class MaglevGraphBuilder {
                                        ValueNode* iterated_object,
                                        IterationKind kind);
   VirtualObject* CreateJSConstructor(compiler::JSFunctionRef constructor);
-  VirtualObject* CreateFixedArray(compiler::MapRef map, int length);
   VirtualObject* CreateContext(compiler::MapRef map, int length,
                                compiler::ScopeInfoRef scope_info,
                                ValueNode* previous_context,
