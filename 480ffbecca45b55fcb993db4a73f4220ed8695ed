@@ -16,6 +16,40 @@
       "message": "Clemens: PTAL.\n\nLeszek: for `include/`. Chromium is already updated.",
       "revId": "480ffbecca45b55fcb993db4a73f4220ed8695ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8444b7f6_654d1678",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-09-15T13:48:35Z",
+      "side": 1,
+      "message": "LGTM with one comment (can be done in a follow-up).",
+      "revId": "480ffbecca45b55fcb993db4a73f4220ed8695ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d019ac82_68612e0e",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3751,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-09-15T13:48:35Z",
+      "side": 1,
+      "message": "If there is no plan for an origin trial, we should remove this method.",
+      "revId": "480ffbecca45b55fcb993db4a73f4220ed8695ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
