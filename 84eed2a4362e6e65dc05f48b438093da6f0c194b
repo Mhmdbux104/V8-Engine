@@ -72,6 +72,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b72444d9_5e44656d",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 5058,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-09-15T16:28:08Z",
+      "side": 1,
+      "message": "This triggers a failure in e.g. [0]. I can DCHECK though that scratch does not alias with either object or value.\n\n0: https://source.chromium.org/chromium/chromium/src/+/main:v8/test/mjsunit/compiler/escape-analysis-deopt-4.js;l\u003d45;drc\u003d31a3cfbc1092e573382f46ffd90bf11f2675ca0c",
+      "parentUuid": "d78ca4c9_e72c695a",
+      "revId": "84eed2a4362e6e65dc05f48b438093da6f0c194b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c21f3d39_ccf00aa4",
         "filename": "src/codegen/x64/macro-assembler-x64.cc",
         "patchSetId": 24
