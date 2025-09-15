@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51669444_e6ff01ca",
+        "filename": "test/unittests/wasm/wasm-tracing-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 4208972
+      },
+      "writtenOn": "2025-09-15T08:20:12Z",
+      "side": 1,
+      "message": "I am not sure where to declare/define these, also `wasm-tracing.h/cc`?",
+      "revId": "905c1b946ee726d7433f3bcbf0e1449fa571bccc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
