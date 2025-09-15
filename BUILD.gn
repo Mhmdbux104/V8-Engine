@@ -474,16 +474,6 @@ declare_args() {
   # Experimental testing mode where various limits are artificially set lower.
   v8_lower_limits_mode = false
 
-  # Enables the use of partition_alloc as the default allocator for standalone
-  # V8. This should be used for benchmarking and testing purposes to more
-  # closely mimic in-browser behavior.
-  #
-  # Currently used in d8.
-  v8_enable_partition_alloc =
-      !build_with_v8_embedder &&
-      !(defined(build_with_node) && build_with_node) &&
-      (v8_target_cpu != "ppc64" && v8_target_cpu != "s390x")
-
   # V8 uses Chrome's blink-gc clang plugin for checking V8's internal cppgc
   # usages. The plugin is not exhaustive but covers most common known pitfalls.
   use_cppgc_clang_plugin = true
@@ -616,6 +606,16 @@ if (v8_enable_maglev == "") {
 }
 assert(v8_enable_turbofan || !v8_enable_maglev,
        "Maglev is not available when Turbofan is disabled.")
+
+# Enables the use of partition_alloc as the default allocator for standalone
+# V8. This should be used for benchmarking and testing purposes to more
+# closely mimic in-browser behavior.
+#
+# Currently used in d8.
+v8_enable_partition_alloc =
+    !build_with_v8_embedder && !(defined(build_with_node) && build_with_node) &&
+    (v8_target_cpu != "ppc64" && v8_target_cpu != "s390x") &&
+    v8_enable_pointer_compression_shared_cage
 
 is_wasm_interpreter_mode_enabled =
     !v8_enable_sparkplug && !v8_enable_maglev && !v8_enable_turbofan &&
@@ -3382,7 +3382,8 @@ if (v8_enable_temporal_support) {
   # we "bake" in a zoneinfo64.res binary for Temporal
   action("make_temporal_zoneinfo_cpp") {
     script = "tools/include-file-as-bytes.py"
-    inputs = [  get_label_info("//third_party/icu/", "dir") + "/tzres/zoneinfo64.res" ]
+    inputs = [ get_label_info("//third_party/icu/", "dir") +
+               "/tzres/zoneinfo64.res" ]
     outputs =
         [ "$target_gen_dir/src/builtins/builtins-temporal-zoneinfo64-data.cc" ]
     args = [
