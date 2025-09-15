@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2cb4ac4d_10c902e0",
+        "filename": "BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 482,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-09-15T13:28:13Z",
+      "side": 0,
+      "message": "Please keep the comment here and define it as \"\" ...",
+      "revId": "89d4a2409391c632ec6e2f52a833b4a858e6fd78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
