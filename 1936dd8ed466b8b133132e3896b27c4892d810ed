@@ -33,6 +33,41 @@
       "message": "Nice! LGTM!! Can you run a pinpoint on default and on maglev only to see impact there as well? Be sure we don\u0027t regress anything.",
       "revId": "1936dd8ed466b8b133132e3896b27c4892d810ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8d9cb30_37138374",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-09-15T09:59:10Z",
+      "side": 1,
+      "message": "thanks!",
+      "revId": "1936dd8ed466b8b133132e3896b27c4892d810ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9fd8eb08_1db63df5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-09-15T09:59:10Z",
+      "side": 1,
+      "message": "The default config https://pinpoint-dot-chromeperf.appspot.com/job/15ea8f1a510000 and --no-turbofan https://pinpoint-dot-chromeperf.appspot.com/job/11cdd71a510000 seem fine",
+      "parentUuid": "e858dfe1_bb5e8bcc",
+      "revId": "1936dd8ed466b8b133132e3896b27c4892d810ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
