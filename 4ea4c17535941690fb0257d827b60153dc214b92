@@ -16,6 +16,40 @@
       "message": "PTAL.\n\nThe beauty of prototyping early-stage proposals is that sometimes you get to rip out 900 lines of your code just a couple of months after writing it.\n\nTests have already been updated in crrev.com/c/6862793 to not rely on these features any more.",
       "revId": "4ea4c17535941690fb0257d827b60153dc214b92",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77121882_5c5fb151",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-09-15T10:59:37Z",
+      "side": 1,
+      "message": "LGTM with background questions.",
+      "revId": "4ea4c17535941690fb0257d827b60153dc214b92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe4d2a83_a58241df",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2643,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-09-15T10:59:37Z",
+      "side": 1,
+      "message": "Out of interest / background knowledge: Why couldn\u0027t we switch to fast properties before? Was it because things were still going to be added to the exports object after instantiation, potentially going back to slow mode (i.e., a dictionary essentially, right?)?",
+      "revId": "4ea4c17535941690fb0257d827b60153dc214b92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

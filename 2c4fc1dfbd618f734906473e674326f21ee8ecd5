@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cca9457e_0e703362",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1944,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-09-15T10:59:37Z",
+      "side": 0,
+      "message": "Just to clarify: This is now the default (and only) kind of JS prototype field on descriptor structs, right? In other words, setting both `--no-wasm-explicit-prototypes` _and_ `--no-wasm-implicit-prototypes` wouldn\u0027t have been valid before, right? (You need one of the two, or possibly support for both, as it was before this CL.)",
+      "revId": "2c4fc1dfbd618f734906473e674326f21ee8ecd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "73bf033c_301b34bd",
         "filename": "src/wasm/module-instantiate.cc",
         "patchSetId": 1
@@ -14,6 +31,30 @@
       "writtenOn": "2025-09-15T09:27:38Z",
       "side": 0,
       "message": "This was a bug: the max valid index is `size - 1`.",
+      "range": {
+        "startLine": 981,
+        "startChar": 4,
+        "endLine": 981,
+        "endChar": 79
+      },
+      "revId": "2c4fc1dfbd618f734906473e674326f21ee8ecd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eee7523d_c73df867",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 981,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-09-15T10:59:37Z",
+      "side": 0,
+      "message": "Acknowledged",
+      "parentUuid": "73bf033c_301b34bd",
       "range": {
         "startLine": 981,
         "startChar": 4,
