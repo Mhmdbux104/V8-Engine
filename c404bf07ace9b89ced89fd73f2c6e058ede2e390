@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0dbe2df2_7947c73b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2025-09-15T20:58:31Z",
+      "side": 1,
+      "message": "Removing jspi flag from v8. (Already removed from Chrome)\n\nApologies for the huge number of reviewers. A lot of files are touched by this change.",
+      "revId": "c404bf07ace9b89ced89fd73f2c6e058ede2e390",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
