@@ -33,6 +33,23 @@
       "message": "It\u0027s time again",
       "revId": "f6ab38949425ae26d57dc426bbf877abc9703d70",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f76a3c1_39489fc7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-09-15T10:32:41Z",
+      "side": 1,
+      "message": "Cool! LGTM",
+      "revId": "f6ab38949425ae26d57dc426bbf877abc9703d70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
