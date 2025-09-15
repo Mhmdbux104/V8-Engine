@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a84333ee_559ccd4a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-15T14:50:21Z",
+      "side": 1,
+      "message": "LGTM :)",
+      "revId": "1086f64d40c2f680b8e4365979cd005b9aa0112b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05211c0b_574a5dcf",
+        "filename": "src/maglev/maglev-kna-processor.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-15T14:50:21Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this one be unsafe?",
+      "range": {
+        "startLine": 118,
+        "startChar": 2,
+        "endLine": 118,
+        "endChar": 19
+      },
+      "revId": "1086f64d40c2f680b8e4365979cd005b9aa0112b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
