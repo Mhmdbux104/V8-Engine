@@ -463,7 +463,7 @@ declare_args() {
   # Use the experimental encoding of undefined in double values.
   v8_enable_experimental_undefined_double = false
 
-  v8_dcheck_always_on = dcheck_always_on
+  v8_dcheck_always_on = true
 
   # Remote builds require an explicit dependency on icudat, but
   # this breaks locally building V8 with ICU support when the file
@@ -3382,7 +3382,8 @@ if (v8_enable_temporal_support) {
   # we "bake" in a zoneinfo64.res binary for Temporal
   action("make_temporal_zoneinfo_cpp") {
     script = "tools/include-file-as-bytes.py"
-    inputs = [  get_label_info("//third_party/icu/", "dir") + "/tzres/zoneinfo64.res" ]
+    inputs = [ get_label_info("//third_party/icu/", "dir") +
+               "/tzres/zoneinfo64.res" ]
     outputs =
         [ "$target_gen_dir/src/builtins/builtins-temporal-zoneinfo64-data.cc" ]
     args = [
