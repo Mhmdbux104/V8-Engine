@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d508eebe_02678c13",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-09-15T15:08:38Z",
+      "side": 1,
+      "message": "Since this CL touches several different components, I\u0027d like to split it into three small reviews:\nLeszek for `src/builtins/`.\nDarius for `src/compiler/`.\nDaniel for the rest.\n(Of course you\u0027re all free to look at everything to see how the pieces fit together.)\n\nBackground: the Wasm community prefers wrapping over \"stamping\" despite its startup performance cost, because it\u0027s considered the cleaner design. I\u0027m not deleting the code that supports stamping just yet, on the off chance that it\u0027ll come back due to its performance benefits, whose relative size will only increase when we optimize away other overhead (I have a CL coming up for that); I\u0027m not very hopeful though, so all the current search hits for `receiver_is_first_param` will probably disappear not too long from now, and we\u0027ll just have to live with the extra function allocations that this CL introduces.",
+      "revId": "7d0d0261030882a83561f92fa0cfbc0b0d90dc92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
