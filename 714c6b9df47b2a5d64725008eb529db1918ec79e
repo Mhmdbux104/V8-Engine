@@ -50,6 +50,24 @@
       "message": "... and set it here if it\u0027s not defined:\n```\nif (v8_enable_verify_heap \u003d\u003d \"\") {\n  v8_enable_partition_alloc \u003d ...\n}\n```\n\nPlease add a respective assert to catch issues early:\n```\nassert(!v8_enable_partition_alloc ||\n       !v8_enable_pointer_compression_shared_cage,\n       \"...\")\n```",
       "revId": "714c6b9df47b2a5d64725008eb529db1918ec79e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36622cef_1cddeaf3",
+        "filename": "BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 614,
+      "author": {
+        "id": 3313062
+      },
+      "writtenOn": "2025-09-15T14:36:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c71d8e83_dc5d3bd4",
+      "revId": "714c6b9df47b2a5d64725008eb529db1918ec79e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

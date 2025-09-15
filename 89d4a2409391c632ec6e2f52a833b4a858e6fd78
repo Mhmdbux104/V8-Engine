@@ -16,6 +16,24 @@
       "message": "Please keep the comment here and define it as \"\" ...",
       "revId": "89d4a2409391c632ec6e2f52a833b4a858e6fd78",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d5be325_f250e55c",
+        "filename": "BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 482,
+      "author": {
+        "id": 3313062
+      },
+      "writtenOn": "2025-09-15T14:36:51Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "2cb4ac4d_10c902e0",
+      "revId": "89d4a2409391c632ec6e2f52a833b4a858e6fd78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
