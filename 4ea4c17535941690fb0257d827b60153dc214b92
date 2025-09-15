@@ -85,6 +85,24 @@
       "parentUuid": "fe4d2a83_a58241df",
       "revId": "4ea4c17535941690fb0257d827b60153dc214b92",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d3837bc_33468c02",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2643,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-09-15T14:19:11Z",
+      "side": 1,
+      "message": "Thanks, makes sense!",
+      "parentUuid": "738bda78_6ce812e7",
+      "revId": "4ea4c17535941690fb0257d827b60153dc214b92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
