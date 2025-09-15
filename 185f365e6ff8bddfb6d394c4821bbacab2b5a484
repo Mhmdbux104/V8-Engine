@@ -34,6 +34,24 @@
       "parentUuid": "32dce722_80e0bd3f",
       "revId": "185f365e6ff8bddfb6d394c4821bbacab2b5a484",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25eebb76_8395960c",
+        "filename": "src/heap/scavenger.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-09-15T15:25:53Z",
+      "side": 1,
+      "message": "I added DCHECKs despite the other types being unreachable.",
+      "parentUuid": "c0389657_717f6b96",
+      "revId": "185f365e6ff8bddfb6d394c4821bbacab2b5a484",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
