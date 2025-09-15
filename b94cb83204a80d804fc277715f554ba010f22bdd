@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ecb37023_c5187608",
+        "filename": "test/mjsunit/ignition/optimize-proto-assign-seq.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-15T14:54:49Z",
+      "side": 1,
+      "message": "Probably should be `assertMaglevved`.",
+      "range": {
+        "startLine": 351,
+        "startChar": 2,
+        "endLine": 351,
+        "endChar": 17
+      },
+      "revId": "b94cb83204a80d804fc277715f554ba010f22bdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
