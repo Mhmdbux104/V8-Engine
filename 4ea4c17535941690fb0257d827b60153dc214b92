@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "054520ae_204f1b70",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-09-15T09:27:38Z",
+      "side": 1,
+      "message": "PTAL.\n\nThe beauty of prototyping early-stage proposals is that sometimes you get to rip out 900 lines of your code just a couple of months after writing it.\n\nTests have already been updated in crrev.com/c/6862793 to not rely on these features any more.",
+      "revId": "4ea4c17535941690fb0257d827b60153dc214b92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
