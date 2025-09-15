@@ -16,6 +16,510 @@
       "message": "PTAL.",
       "revId": "0f56301a70bf692f12f9c6abc35c411b571c453f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23d44c49_5107c9ed",
+        "filename": "src/wasm/wasm-tracing.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-09-15T15:51:06Z",
+      "side": 1,
+      "message": "So this will never be printed if `trace.size() \u003c\u003d kMaxTracesToPrint`?",
+      "range": {
+        "startLine": 175,
+        "startChar": 4,
+        "endLine": 175,
+        "endChar": 71
+      },
+      "revId": "0f56301a70bf692f12f9c6abc35c411b571c453f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2bf888c4_21c2f7bf",
+        "filename": "src/wasm/wasm-tracing.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-09-15T15:51:06Z",
+      "side": 1,
+      "message": "Nit:\n```suggestion\n    outs \u003c\u003c \"[...]\\n\";\n```",
+      "revId": "0f56301a70bf692f12f9c6abc35c411b571c453f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a3be8dd_f5a1c1fc",
+        "filename": "src/wasm/wasm-tracing.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-09-15T15:51:06Z",
+      "side": 1,
+      "message": "```suggestion\n  outs \u003c\u003c \"\\nContext around the first mismatch at line \" \u003c\u003c (first_mismatch_idx+1)\n```\n?",
+      "range": {
+        "startLine": 195,
+        "startChar": 50,
+        "endLine": 195,
+        "endChar": 55
+      },
+      "revId": "0f56301a70bf692f12f9c6abc35c411b571c453f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a62ddd90_0401e1fc",
+        "filename": "src/wasm/wasm-tracing.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-09-15T15:51:06Z",
+      "side": 1,
+      "message": "What to do if it\u0027s a tight loop and we have hundreds of mismatches? I\u0027d assume we\u0027d want to limit it.",
+      "range": {
+        "startLine": 221,
+        "startChar": 2,
+        "endLine": 221,
+        "endChar": 56
+      },
+      "revId": "0f56301a70bf692f12f9c6abc35c411b571c453f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55e9e4a5_3eb4180e",
+        "filename": "src/wasm/wasm-tracing.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-09-15T15:51:06Z",
+      "side": 1,
+      "message": "```suggestion\n      outs \u003c\u003c \"[...]\\n\";\n```",
+      "revId": "0f56301a70bf692f12f9c6abc35c411b571c453f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "797a112e_f2dc1585",
+        "filename": "src/wasm/wasm-tracing.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-09-15T15:51:06Z",
+      "side": 1,
+      "message": "I\u0027d also print a line number here?",
+      "revId": "0f56301a70bf692f12f9c6abc35c411b571c453f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb1848a0_83047ef3",
+        "filename": "src/wasm/wasm-tracing.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-09-15T15:51:06Z",
+      "side": 1,
+      "message": "Can\u0027t we simply define a `bool operator\u003d\u003d(const wasm::MemoryTraceEntry\u0026) const` on `wasm::MemoryTraceEntry`?\nThen you could also just use operators inside the templated implementation.",
+      "range": {
+        "startLine": 251,
+        "startChar": 0,
+        "endLine": 257,
+        "endChar": 4
+      },
+      "revId": "0f56301a70bf692f12f9c6abc35c411b571c453f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0533209_c7f8e2d6",
+        "filename": "src/wasm/wasm-tracing.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-09-15T15:51:06Z",
+      "side": 1,
+      "message": "(Same question above): How does the `memcmp` work? Do we always zero-initialize all bytes, so that if the `kind` is e.g. an `i32` the unused bytes are guaranteed to be zero?",
+      "revId": "0f56301a70bf692f12f9c6abc35c411b571c453f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18b17fbb_795be661",
+        "filename": "src/wasm/wasm-tracing.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-09-15T15:51:06Z",
+      "side": 1,
+      "message": "Please add comments also explaining what this returns. An error-code? A count? Of what?",
+      "revId": "0f56301a70bf692f12f9c6abc35c411b571c453f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2a9b36e_a606560f",
+        "filename": "src/wasm/wasm-tracing.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-09-15T15:51:06Z",
+      "side": 1,
+      "message": "They aren\u0027t going to be used outside of fuzzing / tests, correct?\nCan we move them to `wasm-fuzzer-common.h`? This way we\u0027d make sure not to waste binary size for shipping this to users.",
+      "revId": "0f56301a70bf692f12f9c6abc35c411b571c453f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09c3c1b8_44e01f10",
+        "filename": "test/unittests/wasm/wasm-tracing-unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-09-15T15:51:06Z",
+      "side": 1,
+      "message": "```suggestion\n  std::string memory_trace;\n  std::string global_trace;\n```",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 34
+      },
+      "revId": "0f56301a70bf692f12f9c6abc35c411b571c453f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "267c4b04_db3740bd",
+        "filename": "test/unittests/wasm/wasm-tracing-unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-09-15T15:51:06Z",
+      "side": 1,
+      "message": "Please use `base::Vector`, `std::vector`, `std::initializer_list`, `std::array` or any other easy-to-use container type. 😊",
+      "range": {
+        "startLine": 44,
+        "startChar": 43,
+        "endLine": 45,
+        "endChar": 63
+      },
+      "revId": "0f56301a70bf692f12f9c6abc35c411b571c453f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "222dd4fa_4f4da997",
+        "filename": "test/unittests/wasm/wasm-tracing-unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-09-15T15:51:06Z",
+      "side": 1,
+      "message": "Your test case clearly would set this back to its original value, right? 😊\n\n\n```suggestion\n    i::FlagScope\u003cbool\u003e disable_native_module_cache(\u0026i::v8_flags.wasm_native_module_cache, false);\n```",
+      "range": {
+        "startLine": 48,
+        "startChar": 4,
+        "endLine": 48,
+        "endChar": 46
+      },
+      "revId": "0f56301a70bf692f12f9c6abc35c411b571c453f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf22d3b2_148870b3",
+        "filename": "test/unittests/wasm/wasm-tracing-unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-09-15T15:51:06Z",
+      "side": 1,
+      "message": "```suggestion\n    Isolate* v8_isolate \u003d reinterpret_cast\u003cIsolate*\u003e(isolate());\n```\nOr some other non-abbreviated name.",
+      "revId": "0f56301a70bf692f12f9c6abc35c411b571c453f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe6e83dc_ef4b33ce",
+        "filename": "test/unittests/wasm/wasm-tracing-unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-09-15T15:51:06Z",
+      "side": 1,
+      "message": "```suggestion\n    HandleScope handle_scope(iso);\n```",
+      "range": {
+        "startLine": 53,
+        "startChar": 16,
+        "endLine": 53,
+        "endChar": 21
+      },
+      "revId": "0f56301a70bf692f12f9c6abc35c411b571c453f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45f22c1d_b0a7a5b6",
+        "filename": "test/unittests/wasm/wasm-tracing-unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-09-15T15:51:06Z",
+      "side": 1,
+      "message": "I would assume we\u0027d also want to reset this flag once our test case is done? So this probably should also be a `FlagScope`?",
+      "range": {
+        "startLine": 80,
+        "startChar": 4,
+        "endLine": 80,
+        "endChar": 37
+      },
+      "revId": "0f56301a70bf692f12f9c6abc35c411b571c453f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c0eba5c_d649a2be",
+        "filename": "test/unittests/wasm/wasm-tracing-unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-09-15T15:51:06Z",
+      "side": 1,
+      "message": "```suggestion\n\n    MemoryTrace memory_trace_a \u003d std::move(traces.memory_trace);\n    GlobalTrace global_trace_a \u003d std::move(traces.global_trace);\n    traces.memory_trace.clear();\n    traces.global_trace.clear();\n```",
+      "range": {
+        "startLine": 84,
+        "startChar": 0,
+        "endLine": 88,
+        "endChar": 32
+      },
+      "revId": "0f56301a70bf692f12f9c6abc35c411b571c453f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f1da525_83b56b2a",
+        "filename": "test/unittests/wasm/wasm-tracing-unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-09-15T15:51:06Z",
+      "side": 1,
+      "message": "```suggestion\n  DirectHandle\u003cWasmInstanceObject\u003e CompileAndRun(const FunctionSig* sig,\n```",
+      "revId": "0f56301a70bf692f12f9c6abc35c411b571c453f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1b01ce8_12071799",
+        "filename": "test/unittests/wasm/wasm-tracing-unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-09-15T15:51:06Z",
+      "side": 1,
+      "message": "Same as above.",
+      "range": {
+        "startLine": 109,
+        "startChar": 0,
+        "endLine": 110,
+        "endChar": 68
+      },
+      "revId": "0f56301a70bf692f12f9c6abc35c411b571c453f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a42176e7_0e8b008c",
+        "filename": "test/unittests/wasm/wasm-tracing-unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-09-15T15:51:06Z",
+      "side": 1,
+      "message": "Same as above.",
+      "range": {
+        "startLine": 125,
+        "startChar": 13,
+        "endLine": 125,
+        "endChar": 16
+      },
+      "revId": "0f56301a70bf692f12f9c6abc35c411b571c453f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "558991e6_967369b1",
+        "filename": "test/unittests/wasm/wasm-tracing-unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-09-15T15:51:06Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this work as well?\n```suggestion\n            iso, \u0026thrower, base::VectorOf(buffer))\n```",
+      "range": {
+        "startLine": 130,
+        "startChar": 27,
+        "endLine": 130,
+        "endChar": 72
+      },
+      "revId": "0f56301a70bf692f12f9c6abc35c411b571c453f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5668d9ca_5550e8cd",
+        "filename": "test/unittests/wasm/wasm-tracing-unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-09-15T15:51:06Z",
+      "side": 1,
+      "message": "Do we need the wasm_zero here? Doesn\u0027t that emit a nop or something like that?\nSame in all caess below.",
+      "range": {
+        "startLine": 159,
+        "startChar": 6,
+        "endLine": 159,
+        "endChar": 15
+      },
+      "revId": "0f56301a70bf692f12f9c6abc35c411b571c453f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43bc6f70_f4160a76",
+        "filename": "test/unittests/wasm/wasm-tracing-unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-09-15T15:51:06Z",
+      "side": 1,
+      "message": "There aren\u0027t any globals, so shouldn\u0027t we be able to expect that it is empty?",
+      "range": {
+        "startLine": 202,
+        "startChar": 2,
+        "endLine": 202,
+        "endChar": 76
+      },
+      "revId": "0f56301a70bf692f12f9c6abc35c411b571c453f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ceb70ef0_d3ddbdf4",
+        "filename": "test/unittests/wasm/wasm-tracing-unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-09-15T15:51:06Z",
+      "side": 1,
+      "message": "Can we add another test case for a difference of two reference values? (even if the printing might not be great in that case)\n\nCan we also have another test case whre we have many mismatches (using a loop inside wasm to create many (same) mismatches) and then test that we properly do the `...` thingy and the \"context window\" handling.?",
+      "range": {
+        "startLine": 239,
+        "startChar": 24,
+        "endLine": 239,
+        "endChar": 50
+      },
+      "revId": "0f56301a70bf692f12f9c6abc35c411b571c453f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
