@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "382dada8_13f1a386",
+        "filename": "test/mjsunit/regress/wasm/regress-444049512.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-15T07:26:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8ef3201b_35810479",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 22
+      },
+      "revId": "36a83ba58cff648944457ebadce96e7149adb402",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bdc66649_64beafdd",
@@ -71,6 +95,30 @@
       "writtenOn": "2025-09-12T15:18:44Z",
       "side": 1,
       "message": "That\u0027s just under 4GB of memory (each page is 64KB). You\u0027ll either have to skip this test on 32-bit platforms via status file, or put line 23 into a `try..catch` and just return immediately if it throws an OOM `RangeError`.\n\nYou can probably also lower this constant a bit: since `VULN_OFFSET` is just under 2GB, 32769 pages (\u003d2GB plus 1 page) should be sufficient, and while that\u0027s not low enough to make the test work on 32-bit platforms, it might avoid the occasional OOM flake on some resource-constrained bot...",
+      "range": {
+        "startLine": 9,
+        "startChar": 21,
+        "endLine": 9,
+        "endChar": 26
+      },
+      "revId": "36a83ba58cff648944457ebadce96e7149adb402",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "340cb197_3deaa314",
+        "filename": "test/mjsunit/regress/wasm/regress-444049512.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-15T07:26:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bdc66649_64beafdd",
       "range": {
         "startLine": 9,
         "startChar": 21,
