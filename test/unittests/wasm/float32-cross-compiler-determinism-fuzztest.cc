@@ -11,14 +11,14 @@
 
 namespace v8::internal::wasm {
 
-class CrossCompilerDeterminismTest
+class Float32CrossCompilerDeterminismTest
     : public fuzztest::PerFuzzTestFixtureAdapter<TestWithNativeContext> {
  public:
-  CrossCompilerDeterminismTest() = default;
+  Float32CrossCompilerDeterminismTest() = default;
 
-  void TestFloat32Binop(WasmOpcode opcode, Float32 lhs, Float32 rhs);
+  void TestBinop(WasmOpcode opcode, Float32 lhs, Float32 rhs);
 
-  void TestFloat32Unop(WasmOpcode opcode, Float32 input);
+  void TestUnop(WasmOpcode opcode, Float32 input);
 
  private:
   // IntRepresentation and FloatRepresentation allow to parameterize the test
@@ -70,7 +70,7 @@ class CrossCompilerDeterminismTest
 
     // This can be called with one or two parameters (for unops or binops).
     template <typename... Args>
-      requires (std::is_same_v<Args, c_type> && ...)
+      requires(std::is_same_v<Args, c_type> && ...)
     static auto Call(runner_type& runner, Args...) {
       return runner.Call();
     }
@@ -123,8 +123,8 @@ class CrossCompilerDeterminismTest
   };
 
   template <typename Config>
-  Float32 GetFloat32BinopResult(TestExecutionTier tier, WasmOpcode opcode,
-                                Float32 lhs, Float32 rhs) {
+  Float32 GetBinopResult(TestExecutionTier tier, WasmOpcode opcode, Float32 lhs,
+                         Float32 rhs) {
     // Instantiate the WasmRunner of the right type.
     typename Config::runner_type runner(isolate(), tier);
     constexpr size_t kMaxBytecodeSize = 16;
@@ -147,8 +147,8 @@ class CrossCompilerDeterminismTest
   }
 
   template <typename Config>
-  Float32 GetFloat32UnopResult(TestExecutionTier tier, WasmOpcode opcode,
-                               Float32 input) {
+  Float32 GetUnopResult(TestExecutionTier tier, WasmOpcode opcode,
+                        Float32 input) {
     // Instantiate the WasmRunner of the right type.
     typename Config::runner_type runner(isolate(), tier);
     constexpr size_t kMaxBytecodeSize = 10;
@@ -168,13 +168,13 @@ class CrossCompilerDeterminismTest
   }
 };
 
-bool AllResultsEqual(base::Vector<const Float32> results) {
+inline bool AllResultsEqual(base::Vector<const Float32> results) {
   DCHECK(!results.empty());
   auto equals_first = [first = results[0]](Float32 v) { return v == first; };
   return std::all_of(results.begin() + 1, results.end(), equals_first);
 }
 
-void CrossCompilerDeterminismTest::TestFloat32Binop(WasmOpcode opcode,
+void Float32CrossCompilerDeterminismTest::TestBinop(WasmOpcode opcode,
                                                     Float32 lhs, Float32 rhs) {
   // For some binops, the bit pattern of one of the inputs is preserved,
   // including the signalling bit.
@@ -187,17 +187,17 @@ void CrossCompilerDeterminismTest::TestFloat32Binop(WasmOpcode opcode,
   base::SmallVector<Float32, 9> results = {
       // Liftoff does not special-handle float32 constants, so we only test this
       // one Liftoff mode.
-      GetFloat32BinopResult<ConstantInputs<IntRepresentation>>(
+      GetBinopResult<ConstantInputs<IntRepresentation>>(
           TestExecutionTier::kLiftoff, opcode, lhs, rhs),
 
       // Turbofan, inputs as i32.
-      GetFloat32BinopResult<ConstantInputs<IntRepresentation>>(
+      GetBinopResult<ConstantInputs<IntRepresentation>>(
           TestExecutionTier::kTurbofan, opcode, lhs, rhs),
-      GetFloat32BinopResult<ParamAndConstantInput<IntRepresentation, 0>>(
+      GetBinopResult<ParamAndConstantInput<IntRepresentation, 0>>(
           TestExecutionTier::kTurbofan, opcode, lhs, rhs),
-      GetFloat32BinopResult<ParamAndConstantInput<IntRepresentation, 1>>(
+      GetBinopResult<ParamAndConstantInput<IntRepresentation, 1>>(
           TestExecutionTier::kTurbofan, opcode, lhs, rhs),
-      GetFloat32BinopResult<TwoParamInputs<IntRepresentation>>(
+      GetBinopResult<TwoParamInputs<IntRepresentation>>(
           TestExecutionTier::kTurbofan, opcode, lhs, rhs),
   };
 
@@ -205,18 +205,16 @@ void CrossCompilerDeterminismTest::TestFloat32Binop(WasmOpcode opcode,
     ASSERT_TRUE(results[0].is_nan() && !results[0].is_quiet_nan());
   } else {
     // Turbofan, inputs as f32.
+    results.push_back(GetBinopResult<ConstantInputs<FloatRepresentation>>(
+        TestExecutionTier::kTurbofan, opcode, lhs, rhs));
     results.push_back(
-        GetFloat32BinopResult<ConstantInputs<FloatRepresentation>>(
+        GetBinopResult<ParamAndConstantInput<FloatRepresentation, 0>>(
             TestExecutionTier::kTurbofan, opcode, lhs, rhs));
     results.push_back(
-        GetFloat32BinopResult<ParamAndConstantInput<FloatRepresentation, 0>>(
+        GetBinopResult<ParamAndConstantInput<FloatRepresentation, 1>>(
             TestExecutionTier::kTurbofan, opcode, lhs, rhs));
-    results.push_back(
-        GetFloat32BinopResult<ParamAndConstantInput<FloatRepresentation, 1>>(
-            TestExecutionTier::kTurbofan, opcode, lhs, rhs));
-    results.push_back(
-        GetFloat32BinopResult<TwoParamInputs<FloatRepresentation>>(
-            TestExecutionTier::kTurbofan, opcode, lhs, rhs));
+    results.push_back(GetBinopResult<TwoParamInputs<FloatRepresentation>>(
+        TestExecutionTier::kTurbofan, opcode, lhs, rhs));
   }
 
   ASSERT_TRUE(AllResultsEqual(base::VectorOf(results)))
@@ -226,7 +224,7 @@ void CrossCompilerDeterminismTest::TestFloat32Binop(WasmOpcode opcode,
       << PrintCollection(base::VectorOf(results));
 }
 
-void CrossCompilerDeterminismTest::TestFloat32Unop(WasmOpcode opcode,
+void Float32CrossCompilerDeterminismTest::TestUnop(WasmOpcode opcode,
                                                    Float32 input) {
   // Some unops (neg and abs) do preserve the bit pattern, including the
   // signalling bit.
@@ -239,21 +237,21 @@ void CrossCompilerDeterminismTest::TestFloat32Unop(WasmOpcode opcode,
   base::SmallVector<Float32, 5> results = {
       // Liftoff does not special-handle float32 constants, so we only test this
       // one Liftoff mode.
-      GetFloat32UnopResult<ConstantInputs<IntRepresentation>>(
+      GetUnopResult<ConstantInputs<IntRepresentation>>(
           TestExecutionTier::kLiftoff, opcode, input),
 
       // Turbofan, inputs as i32.
-      GetFloat32UnopResult<ConstantInputs<IntRepresentation>>(
+      GetUnopResult<ConstantInputs<IntRepresentation>>(
           TestExecutionTier::kTurbofan, opcode, input),
-      GetFloat32UnopResult<OneParamInput<IntRepresentation>>(
+      GetUnopResult<OneParamInput<IntRepresentation>>(
           TestExecutionTier::kTurbofan, opcode, input)};
   if (preserve_signalling_nan) {
     ASSERT_TRUE(results[0].is_nan() && !results[0].is_quiet_nan());
   } else {
     // Turbofan, inputs as f32.
-    results.push_back(GetFloat32UnopResult<ConstantInputs<FloatRepresentation>>(
+    results.push_back(GetUnopResult<ConstantInputs<FloatRepresentation>>(
         TestExecutionTier::kTurbofan, opcode, input));
-    results.push_back(GetFloat32UnopResult<OneParamInput<FloatRepresentation>>(
+    results.push_back(GetUnopResult<OneParamInput<FloatRepresentation>>(
         TestExecutionTier::kTurbofan, opcode, input));
   };
 
@@ -264,7 +262,7 @@ void CrossCompilerDeterminismTest::TestFloat32Unop(WasmOpcode opcode,
       << PrintCollection(base::VectorOf(results));
 }
 
-fuzztest::Domain<Float32> ArbitraryFloat32() {
+inline fuzztest::Domain<Float32> ArbitraryFloat32() {
   return fuzztest::ReversibleMap(
       // Mapping function.
       [](uint32_t bits) { return Float32::FromBits(bits); },
@@ -274,18 +272,17 @@ fuzztest::Domain<Float32> ArbitraryFloat32() {
       fuzztest::Arbitrary<uint32_t>());
 }
 
-constexpr std::array kFloat32Binops = {
-    kExprF32Add, kExprF32Sub, kExprF32Mul,     kExprF32Div,
-    kExprF32Min, kExprF32Max, kExprF32CopySign};
+constexpr std::array kBinops = {kExprF32Add,     kExprF32Sub, kExprF32Mul,
+                                kExprF32Div,     kExprF32Min, kExprF32Max,
+                                kExprF32CopySign};
 // Check that we covered all float32 binops.
-#define CHECK_FLOAT32_BINOP(name, opcode, sig, ...) \
-  static_assert(                                    \
-      (std::string_view(#sig) == "f_ff") ==         \
-      std::count(kFloat32Binops.begin(), kFloat32Binops.end(), kExpr##name));
+#define CHECK_FLOAT32_BINOP(name, opcode, sig, ...)   \
+  static_assert((std::string_view(#sig) == "f_ff") == \
+                std::count(kBinops.begin(), kBinops.end(), kExpr##name));
 FOREACH_SIMPLE_OPCODE(CHECK_FLOAT32_BINOP)
 #undef CHECK_FLOAT32_BINOP
 
-constexpr std::tuple<WasmOpcode, Float32, Float32> kFloat32BinopSeeds[]{
+constexpr std::tuple<WasmOpcode, Float32, Float32> kBinopSeeds[]{
     // NaN + NaN
     {kExprF32Add, Float32::quiet_nan(), Float32::quiet_nan()},
     // NaN + -NaN
@@ -309,41 +306,40 @@ constexpr std::tuple<WasmOpcode, Float32, Float32> kFloat32BinopSeeds[]{
      Float32::FromBits(0x0a004929)},
 };
 
-constexpr std::array kFloat32Unops = {
-    kExprF32Abs,   kExprF32Neg,        kExprF32Ceil, kExprF32Floor,
-    kExprF32Trunc, kExprF32NearestInt, kExprF32Sqrt};
+constexpr std::array kUnops = {kExprF32Abs,   kExprF32Neg,   kExprF32Ceil,
+                               kExprF32Floor, kExprF32Trunc, kExprF32NearestInt,
+                               kExprF32Sqrt};
 
 // Check that we covered all float32 unops.
-#define CHECK_FLOAT32_UNOP(name, opcode, sig, ...) \
-  static_assert(                                   \
-      (std::string_view(#sig) == "f_f") ==         \
-      std::count(kFloat32Unops.begin(), kFloat32Unops.end(), kExpr##name));
+#define CHECK_FLOAT32_UNOP(name, opcode, sig, ...)   \
+  static_assert((std::string_view(#sig) == "f_f") == \
+                std::count(kUnops.begin(), kUnops.end(), kExpr##name));
 FOREACH_SIMPLE_OPCODE(CHECK_FLOAT32_UNOP)
 #undef CHECK_FLOAT32_UNOP
 
-constexpr std::tuple<WasmOpcode, Float32> kFloat32UnopSeeds[]{
+constexpr std::tuple<WasmOpcode, Float32> kUnopSeeds[]{
     // sqrt(NaN)
     {kExprF32Sqrt, Float32::quiet_nan()},
     // neg(signalling NaN)
     {kExprF32Neg, Float32::FromBits(0x7fbefebe)},
 };
 
-V8_FUZZ_TEST_F(CrossCompilerDeterminismTest, TestFloat32Binop)
+V8_FUZZ_TEST_F(Float32CrossCompilerDeterminismTest, TestBinop)
     .WithDomains(
         // opcode
-        fuzztest::ElementOf<WasmOpcode>(kFloat32Binops),
+        fuzztest::ElementOf<WasmOpcode>(kBinops),
         // lhs
         ArbitraryFloat32(),
         // rhs
         ArbitraryFloat32())
-    .WithSeeds(kFloat32BinopSeeds);
+    .WithSeeds(kBinopSeeds);
 
-V8_FUZZ_TEST_F(CrossCompilerDeterminismTest, TestFloat32Unop)
+V8_FUZZ_TEST_F(Float32CrossCompilerDeterminismTest, TestUnop)
     .WithDomains(
         // opcode
-        fuzztest::ElementOf<WasmOpcode>(kFloat32Unops),
+        fuzztest::ElementOf<WasmOpcode>(kUnops),
         // input
         ArbitraryFloat32())
-    .WithSeeds(kFloat32UnopSeeds);
+    .WithSeeds(kUnopSeeds);
 
 }  // namespace v8::internal::wasm
