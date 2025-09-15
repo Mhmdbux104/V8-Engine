@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbdbddb7_5285eeb2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-09-15T09:42:54Z",
+      "side": 1,
+      "message": "I\u0027m not sure if this is something that should be merged back. There\u0027s a bunch of work in this area, also a lot of back-and-forth because of various bugs, and I\u0027m not sure we should spend time on figuring a clean state to merge back. This is not a bugfix per se, just developing the sandbox to be better.",
+      "revId": "231d87072a9dc9373180ecb61fb5a89c3beae219",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
