@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78dfa55b_7ddefbe0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-09-15T07:52:18Z",
+      "side": 1,
+      "message": "PTAL merge 14.0.\nNot a clean build (check patchset diff 1..2), but the diff is only in non-eager inlining (experimental only) paths, so it should be harmless.",
+      "revId": "08d472bbb1a7063b1bdae6426fd134fdf3f1b5cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
