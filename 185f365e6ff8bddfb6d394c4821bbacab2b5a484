@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32dce722_80e0bd3f",
+        "filename": "src/heap/scavenger.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-09-15T15:04:42Z",
+      "side": 1,
+      "message": "Looking over objects-body-descriptors-inl.h it seems that not only WeakCell, JSWeakRef and FinalizationRegistry use CustomWeak, but they are the only ones occuring in the young generation. NativeContext for example seems to use CustomWeak as well.\n\nI think it would be good to DCHECK here that the host object has one of these 3 objects in case this ever changes.",
+      "revId": "185f365e6ff8bddfb6d394c4821bbacab2b5a484",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
