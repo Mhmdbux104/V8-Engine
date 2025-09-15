@@ -33,6 +33,109 @@
       "message": "builtins lgtm",
       "revId": "7d0d0261030882a83561f92fa0cfbc0b0d90dc92",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d56f8094_46a947da",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-09-15T16:58:57Z",
+      "side": 1,
+      "message": "Thanks for the background. Long-term, we would have to add the optimization (currently only in the TurboFan frontend) also for Turbolev, but that doesn\u0027t make sense while it\u0027s so early in the design process still, right?",
+      "parentUuid": "d508eebe_02678c13",
+      "revId": "7d0d0261030882a83561f92fa0cfbc0b0d90dc92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1245b2e_253e27a5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-09-15T16:58:57Z",
+      "side": 1,
+      "message": "Some high-level / background questions.",
+      "revId": "7d0d0261030882a83561f92fa0cfbc0b0d90dc92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "007503cf_d69bf3c3",
+        "filename": "src/builtins/builtins-wasm-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-09-15T16:58:57Z",
+      "side": 1,
+      "message": "High-level, possibly stupid question: This is just an example how this builtin behaves semantically, but in practice there won\u0027t be an explicit JavaScript `MakeMethod` wrapper and it is setup implicitly instead as part of the `configureAll` / `InstallMethod` below, right?",
+      "revId": "7d0d0261030882a83561f92fa0cfbc0b0d90dc92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb4564ba_33a87bc8",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3903,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-09-15T16:58:57Z",
+      "side": 1,
+      "message": "Just to double check my understanding: We have this optimization because otherwise we would, e.g., loose Wasm-in-JS inlining for such exported Wasm functions, since we cannot inline through the builtin. Right?",
+      "revId": "7d0d0261030882a83561f92fa0cfbc0b0d90dc92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83012782_c35f7eac",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3928,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-09-15T16:58:57Z",
+      "side": 1,
+      "message": "Should this be a CHECK then instead? If not, what does \"likely\" mean here? Is it that users can create input for `configureAll` that wraps a Wasm function but then does not have a target? If this path can be hit by user code, we should add a test for it.",
+      "revId": "7d0d0261030882a83561f92fa0cfbc0b0d90dc92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2069c32d_b1fb7730",
+        "filename": "test/mjsunit/wasm/custom-descriptors-interop.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-09-15T16:58:57Z",
+      "side": 1,
+      "message": "Why not give it the full `expected` stack trace and `assertEquals(stack.length, expected.length)` here?",
+      "revId": "7d0d0261030882a83561f92fa0cfbc0b0d90dc92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
