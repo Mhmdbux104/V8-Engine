@@ -34,6 +34,24 @@
       "parentUuid": "d72b52b5_726e913d",
       "revId": "6f2ca1714a1e6103d41c5ef2fcbbdcd62c121a67",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b21b857_f67a7395",
+        "filename": "src/compiler/backend/riscv/instruction-selector-riscv64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1819,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-09-15T04:59:35Z",
+      "side": 1,
+      "message": "Maybe this would be cleaner as a `constant.smi().value() \u003e\u003d 0` check?\n\nThere is something nice about the symmetry with the other constant checks, though.",
+      "parentUuid": "26b85d7b_cd727b47",
+      "revId": "6f2ca1714a1e6103d41c5ef2fcbbdcd62c121a67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
