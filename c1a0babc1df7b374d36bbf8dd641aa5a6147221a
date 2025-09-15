@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1e0df48_22c37ba1",
+        "filename": "include/v8-isolate.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1711,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-09-15T11:40:23Z",
+      "side": 0,
+      "message": "The Chromium-side callers have already been removed, so this removal should sail through smoothly.",
+      "range": {
+        "startLine": 1711,
+        "startChar": 7,
+        "endLine": 1711,
+        "endChar": 44
+      },
+      "revId": "c1a0babc1df7b374d36bbf8dd641aa5a6147221a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1d271e6_808198cd",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3759,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-09-15T11:40:23Z",
+      "side": 0,
+      "message": "This caused us to accidentally ship Stringref along with Imported Strings.",
+      "range": {
+        "startLine": 3759,
+        "startChar": 4,
+        "endLine": 3759,
+        "endChar": 60
+      },
+      "revId": "c1a0babc1df7b374d36bbf8dd641aa5a6147221a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6665e5d_4db8e9fe",
+        "filename": "test/mjsunit/wasm/origin-trial-flags.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-09-15T11:40:23Z",
+      "side": 0,
+      "message": "I argue that this test doesn\u0027t pull its weight.\nIt didn\u0027t prevent us from accidentally shipping stringref (despite making it fairly obvious that that was happening!).\nThere\u0027s no permanent way to write it: we could rewrite it (and the runtime function I\u0027m dropping in this CL) to use Custom Descriptors for now, but that would only mean that we\u0027ll drop it in a couple of months when that OT ends (or rewrite it again, if there happens to be another feature in OT then). So we might as well drop it now.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 2
+      },
+      "revId": "c1a0babc1df7b374d36bbf8dd641aa5a6147221a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

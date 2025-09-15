@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a2dfb73_7a522f2a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-09-15T11:40:23Z",
+      "side": 1,
+      "message": "Clemens: PTAL.\n\nLeszek: for `include/`. Chromium is already updated.",
+      "revId": "480ffbecca45b55fcb993db4a73f4220ed8695ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
