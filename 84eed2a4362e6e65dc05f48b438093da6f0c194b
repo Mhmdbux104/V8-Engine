@@ -16,6 +16,63 @@
       "message": "PTAL",
       "revId": "84eed2a4362e6e65dc05f48b438093da6f0c194b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7065a648_47c52edd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 24
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-15T14:20:59Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "84eed2a4362e6e65dc05f48b438093da6f0c194b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87695ccb_b05c7c59",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 5058,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-15T14:20:59Z",
+      "side": 1,
+      "message": "`DCHECK(!AreAliased(object, value, scratch))`",
+      "revId": "84eed2a4362e6e65dc05f48b438093da6f0c194b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c21f3d39_ccf00aa4",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 5073,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-15T14:20:59Z",
+      "side": 1,
+      "message": "Add a comment that you\u0027re reloading because CheckPageFlag clobbered `scratch`.",
+      "range": {
+        "startLine": 5073,
+        "startChar": 1,
+        "endLine": 5073,
+        "endChar": 50
+      },
+      "revId": "84eed2a4362e6e65dc05f48b438093da6f0c194b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

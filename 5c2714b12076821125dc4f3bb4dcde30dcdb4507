@@ -16,6 +16,24 @@
       "message": "I was emitting the wrong opcode here for indirect pointer stores.",
       "revId": "5c2714b12076821125dc4f3bb4dcde30dcdb4507",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4a00fd9_96b1b279",
+        "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 1281,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-15T14:20:59Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "4447120e_bba8be82",
+      "revId": "5c2714b12076821125dc4f3bb4dcde30dcdb4507",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
