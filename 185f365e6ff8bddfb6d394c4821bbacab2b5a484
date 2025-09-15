@@ -16,6 +16,24 @@
       "message": "Looking over objects-body-descriptors-inl.h it seems that not only WeakCell, JSWeakRef and FinalizationRegistry use CustomWeak, but they are the only ones occuring in the young generation. NativeContext for example seems to use CustomWeak as well.\n\nI think it would be good to DCHECK here that the host object has one of these 3 objects in case this ever changes.",
       "revId": "185f365e6ff8bddfb6d394c4821bbacab2b5a484",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0389657_717f6b96",
+        "filename": "src/heap/scavenger.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-09-15T15:08:18Z",
+      "side": 1,
+      "message": "`NewSpaceVisitor` already marks `NativeContext` and `AllocationSite` (the other 2 types that use custom weakness) as unreachable. See https://source.chromium.org/chromium/chromium/src/+/main:v8/src/heap/heap-visitor.h;drc\u003dc50f9628303dc8946eeb038666ad8eb83f02ceb2;l\u003d361.\nIs that sufficient?\n\nThe promoted object visitor doesn\u0027t yet inherit from `NewSpaceVisitor`, but I\u0027ll change that in a followup (crrev.com/c/6948151).",
+      "parentUuid": "32dce722_80e0bd3f",
+      "revId": "185f365e6ff8bddfb6d394c4821bbacab2b5a484",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
