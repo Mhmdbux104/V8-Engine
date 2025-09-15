@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2159e888_7e54b374",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-09-15T14:09:02Z",
+      "side": 1,
+      "message": "PTAL! No changes from before, the previous CL in the chain fixes the revert issue.",
+      "revId": "f9d5a6e4d13930e3ae0732ad0f81fde9015a532c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
