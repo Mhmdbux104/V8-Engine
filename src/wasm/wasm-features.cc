@@ -45,9 +45,6 @@ WasmEnabledFeatures WasmEnabledFeatures::FromContext(
     if (isolate->IsWasmStringRefEnabled(context)) {
       features.Add(WasmEnabledFeature::stringref);
     }
-    if (isolate->IsWasmImportedStringsEnabled(context)) {
-      features.Add(WasmEnabledFeature::imported_strings);
-    }
     if (isolate->IsWasmJSPIEnabled(context)) {
       features.Add(WasmEnabledFeature::jspi);
     }
