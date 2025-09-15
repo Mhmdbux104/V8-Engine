@@ -95,6 +95,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd45299b_b3ea840d",
+        "filename": "src/heap/scavenger.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 1605,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-09-15T12:06:11Z",
+      "side": 1,
+      "message": "Nit: Please mention here that the WeakCell (and because of that) also the JSFinalizationRegistry is guaranteed to be live in this case.",
+      "revId": "ce3393de0aca7fbc3b006f999e76befb8f860609",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "89f3e827_28fc83d6",
