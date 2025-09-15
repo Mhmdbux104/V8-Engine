@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "44569d61_fe99daec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-09-15T11:14:47Z",
+      "side": 1,
+      "message": "Thanks for the review! Questions answered; landing.",
+      "revId": "4ea4c17535941690fb0257d827b60153dc214b92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fe4d2a83_a58241df",
@@ -48,6 +65,24 @@
       "writtenOn": "2025-09-15T10:59:37Z",
       "side": 1,
       "message": "Out of interest / background knowledge: Why couldn\u0027t we switch to fast properties before? Was it because things were still going to be added to the exports object after instantiation, potentially going back to slow mode (i.e., a dictionary essentially, right?)?",
+      "revId": "4ea4c17535941690fb0257d827b60153dc214b92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "738bda78_6ce812e7",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2643,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-09-15T11:14:47Z",
+      "side": 1,
+      "message": "We did switch to fast properties before, see old code line 2222 in this CL. It was split out into a separate function because it had to run after evaluating the custom sections. Before prototyping this proposal we did it inline, and this CL is restoring that state: https://chromium-review.googlesource.com/c/v8/v8/+/6511756.",
+      "parentUuid": "fe4d2a83_a58241df",
       "revId": "4ea4c17535941690fb0257d827b60153dc214b92",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

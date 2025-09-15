@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e0dcb44_0f201945",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1944,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-09-15T11:14:47Z",
+      "side": 0,
+      "message": "Yes. The names of these flags predate the \"Modular\"/\"Direct\" naming, they are essentially equivalent to these two approaches. I introduced them because I expected that for benchmarking one we may want to disable the other; I don\u0027t think that ever actually turned out to be useful.",
+      "parentUuid": "cca9457e_0e703362",
+      "revId": "2c4fc1dfbd618f734906473e674326f21ee8ecd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "73bf033c_301b34bd",
