@@ -103,7 +103,7 @@ NodeT* MaglevReducer<BaseT>::AddNewNodeNoInputConversion(
 
 template <typename BaseT>
 template <typename NodeT, typename... Args>
-NodeT* MaglevReducer<BaseT>::AddNewNode(
+ReduceResult MaglevReducer<BaseT>::AddNewNode(
     std::initializer_list<ValueNode*> inputs, Args&&... args) {
   static_assert(IsFixedInputNode<NodeT>());
   if constexpr (Node::participate_in_cse(Node::opcode_of<NodeT>) &&
@@ -115,7 +115,25 @@ NodeT* MaglevReducer<BaseT>::AddNewNode(
   }
   NodeT* node =
       NodeBase::New<NodeT>(zone(), inputs.size(), std::forward<Args>(args)...);
-  SetNodeInputs(node, inputs);
+  RETURN_IF_ABORT(SetNodeInputs(node, inputs));
+  return AttachExtraInfoAndAddToGraph(node);
+}
+
+template <typename BaseT>
+template <typename NodeT, typename... Args>
+NodeT* MaglevReducer<BaseT>::AddNewNodeOld(
+    std::initializer_list<ValueNode*> inputs, Args&&... args) {
+  static_assert(IsFixedInputNode<NodeT>());
+  if constexpr (Node::participate_in_cse(Node::opcode_of<NodeT>) &&
+                ReducerBaseWithKNA<BaseT>) {
+    if (v8_flags.maglev_cse) {
+      return AddNewNodeOrGetEquivalent<NodeT>(true, inputs,
+                                              std::forward<Args>(args)...);
+    }
+  }
+  NodeT* node =
+      NodeBase::New<NodeT>(zone(), inputs.size(), std::forward<Args>(args)...);
+  SetNodeInputsOld(node, inputs);
   return AttachExtraInfoAndAddToGraph(node);
 }
 
@@ -157,7 +175,7 @@ void MaglevReducer<BaseT>::AddNewControlNode(
     std::initializer_list<ValueNode*> inputs, Args&&... args) {
   ControlNodeT* control_node = NodeBase::New<ControlNodeT>(
       zone(), inputs.size(), std::forward<Args>(args)...);
-  SetNodeInputs(control_node, inputs);
+  SetNodeInputsOld(control_node, inputs);
   AttachEagerDeoptInfo(control_node);
   AttachDeoptCheckpoint(control_node);
   static_assert(!ControlNodeT::kProperties.can_lazy_deopt());
@@ -297,7 +315,15 @@ ValueNode* MaglevReducer<BaseT>::ConvertInputTo(ValueNode* input,
 
 template <typename BaseT>
 template <typename NodeT, typename InputsT>
-void MaglevReducer<BaseT>::SetNodeInputs(NodeT* node, InputsT inputs) {
+ReduceResult MaglevReducer<BaseT>::SetNodeInputs(NodeT* node, InputsT inputs) {
+  // TODO(marja): Abort if input conversion fails.
+  SetNodeInputsOld(node, inputs);
+  return ReduceResult::Done();
+}
+
+template <typename BaseT>
+template <typename NodeT, typename InputsT>
+void MaglevReducer<BaseT>::SetNodeInputsOld(NodeT* node, InputsT inputs) {
   // Nodes with zero input count don't have kInputTypes defined.
   if constexpr (NodeT::kInputCount > 0) {
     constexpr UseReprHintRecording hint = ShouldRecordUseReprHint<NodeT>();
@@ -613,7 +639,7 @@ ValueNode* MaglevReducer<BaseT>::GetInt32(ValueNode* value,
       if (!IsEmptyNodeType(known_node_aspects().GetType(broker(), value)) &&
           node_info->is_smi()) {
         return alternative.set_int32(
-            AddNewNode<TruncateUint32ToInt32>({value}));
+            AddNewNodeOld<TruncateUint32ToInt32>({value}));
       }
       return alternative.set_int32(
           AddNewNodeNoInputConversion<CheckedUint32ToInt32>({value}));
@@ -623,7 +649,7 @@ ValueNode* MaglevReducer<BaseT>::GetInt32(ValueNode* value,
     // HoleyFloat64 as Float64.
     case ValueRepresentation::kHoleyFloat64: {
       return alternative.set_int32(
-          AddNewNode<CheckedHoleyFloat64ToInt32>({value}));
+          AddNewNodeOld<CheckedHoleyFloat64ToInt32>({value}));
     }
 
     case ValueRepresentation::kIntPtr:
@@ -846,10 +872,11 @@ ValueNode* MaglevReducer<BaseT>::GetFloat64ForToNumber(
       return BuildNumberOrOddballToFloat64(value, allowed_input_type);
     }
     case ValueRepresentation::kInt32:
-      return alternative.set_float64(AddNewNode<ChangeInt32ToFloat64>({value}));
+      return alternative.set_float64(
+          AddNewNodeOld<ChangeInt32ToFloat64>({value}));
     case ValueRepresentation::kUint32:
       return alternative.set_float64(
-          AddNewNode<ChangeUint32ToFloat64>({value}));
+          AddNewNodeOld<ChangeUint32ToFloat64>({value}));
     case ValueRepresentation::kHoleyFloat64: {
       switch (allowed_input_type) {
         case NodeType::kSmi:
@@ -861,19 +888,19 @@ ValueNode* MaglevReducer<BaseT>::GetFloat64ForToNumber(
           // booleans cannot occur here and kNumberOrBoolean can be grouped with
           // kNumber.
           return alternative.set_float64(
-              AddNewNode<CheckedHoleyFloat64ToFloat64>({value}));
+              AddNewNodeOld<CheckedHoleyFloat64ToFloat64>({value}));
         case NodeType::kNumberOrOddball:
           // NumberOrOddball->Float64 conversions are not exact alternatives,
           // since they lose the information that this is an oddball, so they
           // cannot become the canonical float64_alternative.
-          return AddNewNode<HoleyFloat64ToMaybeNanFloat64>({value});
+          return AddNewNodeOld<HoleyFloat64ToMaybeNanFloat64>({value});
         default:
           UNREACHABLE();
       }
     }
     case ValueRepresentation::kIntPtr:
       return alternative.set_float64(
-          AddNewNode<ChangeIntPtrToFloat64>({value}));
+          AddNewNodeOld<ChangeIntPtrToFloat64>({value}));
     case ValueRepresentation::kFloat64:
     case ValueRepresentation::kNone:
       UNREACHABLE();
@@ -1010,9 +1037,9 @@ ValueNode* MaglevReducer<BaseT>::BuildSmiUntag(ValueNode* node) {
         phi->SetUseRequires31BitValue();
       }
     }
-    return AddNewNode<UnsafeSmiUntag>({node});
+    return AddNewNodeOld<UnsafeSmiUntag>({node});
   } else {
-    return AddNewNode<CheckedSmiUntag>({node});
+    return AddNewNodeOld<CheckedSmiUntag>({node});
   }
 }
 
@@ -1024,12 +1051,13 @@ ValueNode* MaglevReducer<BaseT>::BuildNumberOrOddballToFloat64(
   if (EnsureType(node, allowed_input_type, &old_type)) {
     if (old_type == NodeType::kSmi) {
       ValueNode* untagged_smi = BuildSmiUntag(node);
-      return AddNewNode<ChangeInt32ToFloat64>({untagged_smi});
+      return AddNewNodeOld<ChangeInt32ToFloat64>({untagged_smi});
     }
-    return AddNewNode<UncheckedNumberOrOddballToFloat64>({node},
-                                                         conversion_type);
+    return AddNewNodeOld<UncheckedNumberOrOddballToFloat64>({node},
+                                                            conversion_type);
   } else {
-    return AddNewNode<CheckedNumberOrOddballToFloat64>({node}, conversion_type);
+    return AddNewNodeOld<CheckedNumberOrOddballToFloat64>({node},
+                                                          conversion_type);
   }
 }
 
@@ -1119,63 +1147,63 @@ MaybeReduceResult MaglevReducer<BaseT>::TryFoldInt32BinaryOperation(
     case Operation::kAdd:
       // x + 1 => x++
       if (cst_right == 1) {
-        return AddNewNode<Int32IncrementWithOverflow>({left});
+        return AddNewNodeOld<Int32IncrementWithOverflow>({left});
       }
       return {};
     case Operation::kSubtract:
       // x - 1 => x--
       if (cst_right == 1) {
-        return AddNewNode<Int32DecrementWithOverflow>({left});
+        return AddNewNodeOld<Int32DecrementWithOverflow>({left});
       }
       return {};
     case Operation::kMultiply:
       // x * 0 = 0
       if (cst_right == 0) {
-        AddNewNode<CheckInt32Condition>({left, GetInt32Constant(0)},
-                                        AssertCondition::kGreaterThanEqual,
-                                        DeoptimizeReason::kMinusZero);
+        AddNewNodeOld<CheckInt32Condition>({left, GetInt32Constant(0)},
+                                           AssertCondition::kGreaterThanEqual,
+                                           DeoptimizeReason::kMinusZero);
         return GetInt32Constant(0);
       }
       return {};
     case Operation::kDivide:
       // x / -1 = 0 - x
       if (cst_right == -1) {
-        AddNewNode<CheckInt32Condition>({left, GetInt32Constant(0)},
-                                        AssertCondition::kNotEqual,
-                                        DeoptimizeReason::kMinusZero);
-        return AddNewNode<Int32SubtractWithOverflow>(
+        AddNewNodeOld<CheckInt32Condition>({left, GetInt32Constant(0)},
+                                           AssertCondition::kNotEqual,
+                                           DeoptimizeReason::kMinusZero);
+        return AddNewNodeOld<Int32SubtractWithOverflow>(
             {GetInt32Constant(0), left});
       }
       if (cst_right != 0) {
         // x / n = x reciprocal_int_mult(x, n)
         if (cst_right < 0) {
           // Deopt if division would result in -0.
-          AddNewNode<CheckInt32Condition>({left, GetInt32Constant(0)},
-                                          AssertCondition::kNotEqual,
-                                          DeoptimizeReason::kMinusZero);
+          AddNewNodeOld<CheckInt32Condition>({left, GetInt32Constant(0)},
+                                             AssertCondition::kNotEqual,
+                                             DeoptimizeReason::kMinusZero);
         }
         base::MagicNumbersForDivision<int32_t> magic =
             base::SignedDivisionByConstant(cst_right);
-        ValueNode* quot = AddNewNode<Int32MultiplyOverflownBits>(
+        ValueNode* quot = AddNewNodeOld<Int32MultiplyOverflownBits>(
             {left, GetInt32Constant(magic.multiplier)});
         if (cst_right > 0 && magic.multiplier < 0) {
-          quot = AddNewNode<Int32Add>({quot, left});
+          quot = AddNewNodeOld<Int32Add>({quot, left});
         } else if (cst_right < 0 && magic.multiplier > 0) {
-          quot = AddNewNode<Int32Subtract>({quot, left});
+          quot = AddNewNodeOld<Int32Subtract>({quot, left});
         }
         ValueNode* sign_bit =
-            AddNewNode<Int32ShiftRightLogical>({left, GetInt32Constant(31)});
-        ValueNode* shifted_quot =
-            AddNewNode<Int32ShiftRight>({quot, GetInt32Constant(magic.shift)});
+            AddNewNodeOld<Int32ShiftRightLogical>({left, GetInt32Constant(31)});
+        ValueNode* shifted_quot = AddNewNodeOld<Int32ShiftRight>(
+            {quot, GetInt32Constant(magic.shift)});
         // TODO(victorgomes): This should actually be NodeType::kInt32, but we
         // don't have it. The idea here is that the value is either 0 or 1, so
         // we can cast Uint32 to Int32 without a check.
         EnsureType(sign_bit, NodeType::kSmi);
-        ValueNode* result = AddNewNode<Int32Add>({shifted_quot, sign_bit});
+        ValueNode* result = AddNewNodeOld<Int32Add>({shifted_quot, sign_bit});
         ValueNode* mult =
-            AddNewNode<Int32Multiply>({result, GetInt32Constant(cst_right)});
-        AddNewNode<CheckInt32Condition>({left, mult}, AssertCondition::kEqual,
-                                        DeoptimizeReason::kNotInt32);
+            AddNewNodeOld<Int32Multiply>({result, GetInt32Constant(cst_right)});
+        AddNewNodeOld<CheckInt32Condition>(
+            {left, mult}, AssertCondition::kEqual, DeoptimizeReason::kNotInt32);
         return result;
       }
       return {};
