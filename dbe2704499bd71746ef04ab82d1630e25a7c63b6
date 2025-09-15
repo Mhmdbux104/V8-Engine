@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc92dae8_dd3151fe",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1440373
+      },
+      "writtenOn": "2025-09-15T09:31:27Z",
+      "side": 1,
+      "message": "FWIW: This was already a case for deep serialization, where the blink\u0027s types were specified in V8\u0027s pdl: https://source.chromium.org/chromium/chromium/src/+/main:v8/include/js_protocol.pdl;l\u003d1092-1093?q\u003dinclude%2Fjs_protocol.pdl",
+      "revId": "dbe2704499bd71746ef04ab82d1630e25a7c63b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
