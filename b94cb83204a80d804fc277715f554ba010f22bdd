@@ -22,6 +22,30 @@
       },
       "revId": "b94cb83204a80d804fc277715f554ba010f22bdd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "583dcd60_51ab689b",
+        "filename": "test/mjsunit/ignition/optimize-proto-assign-seq.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 4197404
+      },
+      "writtenOn": "2025-09-15T14:59:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ecb37023_c5187608",
+      "range": {
+        "startLine": 351,
+        "startChar": 2,
+        "endLine": 351,
+        "endChar": 17
+      },
+      "revId": "b94cb83204a80d804fc277715f554ba010f22bdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
