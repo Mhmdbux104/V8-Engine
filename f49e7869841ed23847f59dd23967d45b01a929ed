@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18ed1828_5a19283c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2025-09-15T13:08:59Z",
+      "side": 1,
+      "message": "Hi Dominik and Igor,\n\nI\u0027ve notice this test intermittently crashing on powerpc with this error and trace:\n```\nFatal JavaScript out of memory: CALL_AND_RETRY_LAST\n...\nv8::internal::baseline::ConcurrentBaselineCompiler::JobDispatcher::Run\n...\n```\nI noticed this test was previously skipped with `stress_concurrent_allocation` for similar reasons: http://crrev.com/c/2594769 and also marked as \"[PASS, FAIL]\" on x64 debug builds: https://source.chromium.org/chromium/chromium/src/+/main:v8/test/inspector/inspector.status;l\u003d35\n\nSimilar tests have also been flagged to run with no concurrent sparkplug:\nhttp://crrev.com/c/3695594\n\nBased on the above I\u0027m assuming we are hitting the same problem on powerpc which goes away when this flag is added. Please take a look when you have a chance, thank you.",
+      "revId": "f49e7869841ed23847f59dd23967d45b01a929ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
