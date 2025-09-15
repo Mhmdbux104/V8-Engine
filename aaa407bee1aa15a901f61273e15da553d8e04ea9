@@ -16,6 +16,40 @@
       "message": "ptal (cc:d you in a chat with more info)",
       "revId": "aaa407bee1aa15a901f61273e15da553d8e04ea9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "994a0b39_015f6e2c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2025-09-15T12:41:37Z",
+      "side": 1,
+      "message": "lgtm % question",
+      "revId": "aaa407bee1aa15a901f61273e15da553d8e04ea9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ad08f7d_32818b55",
+        "filename": "src/sandbox/sandbox.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2025-09-15T12:41:37Z",
+      "side": 1,
+      "message": "It appears slightly strange to me that `OutsideSandbox(addr) !\u003d !InsideSandbox(addr)` for non-sandboxed builds. I understand why it\u0027s convienent to assume `true` for the checks, but perhaps would it be more intuitive not to SBXCHECK on the callsites if  `V8_ENABLE_SANDBOX` is false?",
+      "revId": "aaa407bee1aa15a901f61273e15da553d8e04ea9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
