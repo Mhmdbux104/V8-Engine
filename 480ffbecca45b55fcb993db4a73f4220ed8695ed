@@ -50,6 +50,24 @@
       "message": "If there is no plan for an origin trial, we should remove this method.",
       "revId": "480ffbecca45b55fcb993db4a73f4220ed8695ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b344f8c_64679081",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3751,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-09-15T15:18:47Z",
+      "side": 1,
+      "message": "Done. (No concrete plans; long-term future is unclear.)",
+      "parentUuid": "d019ac82_68612e0e",
+      "revId": "480ffbecca45b55fcb993db4a73f4220ed8695ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
