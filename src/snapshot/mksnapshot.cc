@@ -233,6 +233,10 @@ int main(int argc, char** argv) {
   // TODO(jgruber): Re-enable once a better fix is available.
   i::v8_flags.use_ic = false;
 
+#if V8_VERIFY_WRITE_BARRIERS
+  i::v8_flags.verify_write_barriers = true;
+#endif
+
   // Print the usage if an error occurs when parsing the command line
   // flags or if the help flag is set.
   using HelpOptions = i::FlagList::HelpOptions;
