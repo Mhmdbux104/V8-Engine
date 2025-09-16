@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "555e1c25_49708644",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-09-16T08:42:01Z",
+      "side": 1,
+      "message": "Jakob, you happen to be owner of both src/debug and src/deoptimizer. PTAL.",
+      "revId": "bf7ab9f42b4555de2bce01b60cdbab115d6907fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
