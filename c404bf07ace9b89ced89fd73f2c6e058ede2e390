@@ -52,6 +52,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f22052d_0badb23e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2025-09-16T10:02:04Z",
+      "side": 1,
+      "message": "LGTM with a comment.",
+      "revId": "c404bf07ace9b89ced89fd73f2c6e058ede2e390",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ea157d12_04d296e5",
@@ -94,6 +111,23 @@
         "endLine": 139,
         "endChar": 49
       },
+      "revId": "c404bf07ace9b89ced89fd73f2c6e058ede2e390",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2dc0ce8_bf2c9929",
+        "filename": "test/mjsunit/regress/wasm/regress-331383939.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2025-09-16T10:02:04Z",
+      "side": 1,
+      "message": "Just a note: this regression test had to do with type reflection, not JSPI itself. The implication has been removed for a long time already so this test did not really make sense anymore. But we will have to be careful not to reintroduce the issue if we do a conditional installation of type reflection again, since we don\u0027t have a proper regression test for it now.",
       "revId": "c404bf07ace9b89ced89fd73f2c6e058ede2e390",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
