@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b65c574f_e22f898f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4161775
+      },
+      "writtenOn": "2025-09-16T09:48:51Z",
+      "side": 1,
+      "message": "done.",
+      "parentUuid": "d5126db9_421de411",
+      "revId": "67906e430cc2525e3667f902725114788cbaab5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "21a8513c_c71f6882",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-09-16T05:09:38Z",
       "side": 1,
       "message": "`SetSimd128` and friends per coding style.\n\nhttps://google.github.io/styleguide/cppguide.html#Function_Names",
+      "revId": "67906e430cc2525e3667f902725114788cbaab5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44846fa8_1548ff6f",
+        "filename": "src/codegen/riscv/assembler-riscv.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 696,
+      "author": {
+        "id": 4161775
+      },
+      "writtenOn": "2025-09-16T09:48:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "21a8513c_c71f6882",
       "revId": "67906e430cc2525e3667f902725114788cbaab5c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
