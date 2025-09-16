@@ -16,6 +16,23 @@
       "message": "Hi @jkummerow@chromium.org, PTAL.",
       "revId": "37efb050b84459b9ff40bd06f2286699b1cde093",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9bd5c28c_f02eba08",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1285172
+      },
+      "writtenOn": "2025-09-16T11:16:22Z",
+      "side": 1,
+      "message": "+clemensb@ for additional vote\n\nHi @clemensb@chromium.org, PTAL.",
+      "revId": "37efb050b84459b9ff40bd06f2286699b1cde093",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
