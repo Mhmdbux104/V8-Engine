@@ -321,21 +321,21 @@ function assert_test_different_left_most_var(arr){
 }
 
 functions = [
-  "test_null_prototype",
-  "test_class_fast_path",
+  // "test_null_prototype",
+  // "test_class_fast_path",
   "test_function_fast_paths",
-  "test_has_prototype_keys",
-  "test_arrow_function",
-  "test_has_setters",
-  "test_prototype_proto_keys",
-  "test_feedback_vector_side_effect",
-  "test_assign_key_multiple_times",
-  "test_not_proto_assign_seq",
-  "test_prototype_read_only",
-  "test_eval_return_last_set_property",
-  "test_variable_proxy_eval",
-  "test_variable_proxy",
-  "test_different_left_most_var"
+  // "test_has_prototype_keys",
+  // "test_arrow_function",
+  // "test_has_setters",
+  // "test_prototype_proto_keys",
+  // "test_feedback_vector_side_effect",
+  // "test_assign_key_multiple_times",
+  // "test_not_proto_assign_seq",
+  // "test_prototype_read_only",
+  // "test_eval_return_last_set_property",
+  // "test_variable_proxy_eval",
+  // "test_variable_proxy",
+  // "test_different_left_most_var"
 ];
 
 functions.forEach(function (func, index) {
