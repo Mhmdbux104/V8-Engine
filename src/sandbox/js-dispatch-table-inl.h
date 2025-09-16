@@ -338,8 +338,12 @@ uint32_t JSDispatchTable::Sweep(Space* space, Counters* counters,
 // static
 bool JSDispatchTable::IsCompatibleCode(Tagged<Code> code,
                                        uint16_t parameter_count) {
-  if (code->entrypoint_tag() != kJSEntrypointTag) {
-    // Target code doesn't use JS linkage. This cannot be valid.
+  // Ensure code has JS linkage.
+  if (code->is_builtin()) {
+    if (!Builtins::HasJSLinkage(code->builtin_id())) {
+      return false;
+    }
+  } else if (code->entrypoint_tag() != kJSEntrypointTag) {
     return false;
   }
   if (code->parameter_count() == parameter_count) {
