@@ -15557,11 +15557,7 @@ ReduceResult MaglevGraphBuilder::VisitForOfNext() {
   CallBuiltin* result_struct =
       BuildCallBuiltin<Builtin::kForOfNextBaseline>({iterator, next_method});
 
-  ValueNode* value = result_struct;
-  ValueNode* done = GetSecondValue(result_struct);
-
-  StoreRegister(register_pair.first, value);
-  StoreRegister(register_pair.second, done);
+  StoreRegisterPair(register_pair, result_struct);
 
   return ReduceResult::Done();
 }
