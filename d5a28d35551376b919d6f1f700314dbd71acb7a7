@@ -33,6 +33,23 @@
       "message": "I think you need another reviewer here",
       "revId": "d5a28d35551376b919d6f1f700314dbd71acb7a7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a785adf1_a6276e03",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1228975
+      },
+      "writtenOn": "2025-09-16T16:11:15Z",
+      "side": 1,
+      "message": "Michael or Leszek, would one of you be able to perform the CQ submit action as I lack the required permissions?",
+      "revId": "d5a28d35551376b919d6f1f700314dbd71acb7a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
