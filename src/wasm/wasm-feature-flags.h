@@ -35,12 +35,6 @@
   /* V8 side owner: jabraham */                                                \
   V(instruction_tracing, "instruction tracing section", false)                 \
                                                                                \
-  /* Old flag for JavaScript Promise Integration proposal. */                  \
-  /* Use --experimental-wasm-jspi instead. */                                  \
-  /* https://github.com/WebAssembly/js-promise-integration */                  \
-  /* V8 side owner: thibaudm, fgm */                                           \
-  V(stack_switching, "stack switching", false)                                 \
-                                                                               \
   /* Custom Descriptors proposal. */                                           \
   /* https://github.com/WebAssembly/custom-descriptors */                      \
   /* Note: the JS Interop part of the proposal is enabled by */                \

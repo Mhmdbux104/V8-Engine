@@ -3693,7 +3693,7 @@ void WasmJs::InstallConditionalFeatures(Isolate* isolate,
   // }
 
   // Install JSPI-related features.
-  if (isolate->IsWasmJSPIRequested(context)) {
+  if (!v8_flags.wasm_jitless) {
     if (context->is_wasm_jspi_installed() == Smi::zero()) {
       isolate->WasmInitJSPIFeature();
       if (InstallJSPromiseIntegration(isolate, context, webassembly)) {
