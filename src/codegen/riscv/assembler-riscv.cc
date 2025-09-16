@@ -44,6 +44,10 @@
 #include "src/diagnostics/disassembler.h"
 #include "src/objects/heap-number-inl.h"
 
+#if defined(V8_HOST_ARCH_RISCV32) || defined(V8_HOST_ARCH_RISCV64)
+#include <riscv_vector.h>
+#endif
+
 namespace v8 {
 namespace internal {
 // Get the CPU features enabled by the build. For cross compilation the
@@ -125,6 +129,17 @@ void CpuFeatures::ProbeImpl(bool cross_compile) {
   // at runtime in builtins using an extern ref. Other callers should use
   // CpuFeatures::SupportWasmSimd128().
   CpuFeatures::supports_wasm_simd_128_ = CpuFeatures::SupportsWasmSimd128();
+
+#if defined(V8_HOST_ARCH_RISCV32) || defined(V8_HOST_ARCH_RISCV64)
+  // VLEN is the length in bits of the vector registers on RISC-V.
+  // The value is obtained from the VLENB CSR which contains the length in
+  // bytes.
+  if (CpuFeatures::IsSupported(RISCV_SIMD)) {
+    vlen_ = __riscv_vlenb() * 8;
+  }
+#else
+  vlen_ = kRvvVLEN;
+#endif
 }
 
 void CpuFeatures::PrintTarget() {}
