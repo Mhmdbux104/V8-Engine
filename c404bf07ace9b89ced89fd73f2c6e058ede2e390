@@ -180,6 +180,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "95d1d6f7_7d5736c7",
+        "filename": "src/wasm/wasm-feature-flags.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-09-16T20:59:25Z",
+      "side": 1,
+      "message": "For usage counters we have a separate mechanism (`FOREACH_WASM_NON_FLAG_FEATURE` in `src/wasm/wasm-features.h`).",
+      "parentUuid": "777ea022_40fe47d7",
+      "range": {
+        "startLine": 133,
+        "startChar": 2,
+        "endLine": 139,
+        "endChar": 49
+      },
+      "revId": "c404bf07ace9b89ced89fd73f2c6e058ede2e390",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "d2dc0ce8_bf2c9929",
