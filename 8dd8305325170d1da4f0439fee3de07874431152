@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c0638cb_cb32d66d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-09-16T09:36:09Z",
+      "side": 1,
+      "message": "ptal.\n\nLet\u0027s land this worklist change separately from the visitor refactoring in case it impacts memory usage (so it\u0027s easier to bisect)",
+      "revId": "8dd8305325170d1da4f0439fee3de07874431152",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
