@@ -352,14 +352,14 @@ size_t MarkingVisitorBase<ConcreteVisitor>::VisitJSFunction(
       js_function->Relaxed_ReadField<JSDispatchHandle::underlying_type>(
           JSFunction::kDispatchHandleOffset));
   if (handle != kNullJSDispatchHandle) {
-    Tagged<HeapObject> obj =
-        IsolateGroup::current()->js_dispatch_table()->GetCodeForGC(handle);
-    // TODO(saelo): maybe factor out common code with VisitIndirectPointer
-    // into a helper routine?
-    SynchronizePageAccess(obj);
-    const auto target_worklist = MarkingHelper::ShouldMarkObject(heap_, obj);
+    Tagged<HeapObject> code(
+        IsolateGroup::current()->js_dispatch_table()->GetCodePointerForGC(
+            handle));
+    SynchronizePageAccess(code);
+    const auto target_worklist = MarkingHelper::ShouldMarkObject(heap_, code);
     if (target_worklist) {
-      MarkObject(js_function, obj, target_worklist.value());
+      DCHECK(IsCode(code));
+      MarkObject(js_function, code, target_worklist.value());
     }
   }
 #else
@@ -831,24 +831,34 @@ void MarkingVisitorBase<ConcreteVisitor>::VisitDescriptorsForMap(
     return;
   }
 
-  Tagged<DescriptorArray> descriptors =
-      Cast<DescriptorArray>(maybe_descriptors);
-  // Synchronize reading of page flags for tsan.
-  SynchronizePageAccess(descriptors);
-  // Normal processing of descriptor arrays through the pointers iteration that
-  // follows this call:
-  // - Array in read only space;
-  // - Array in a black allocated page;
-  // - StrongDescriptor array;
-  if (HeapLayout::InReadOnlySpace(descriptors) ||
-      IsStrongDescriptorArray(descriptors)) {
+  Tagged<HeapObject> descriptors_as_heap_object;
+  if (maybe_descriptors.GetHeapObjectIfStrong(&descriptors_as_heap_object)) {
+    DCHECK_EQ(maybe_descriptors, Smi::uninitialized_deserialization_value());
+    return;
+  }
+  // We cannot cast to the DescriptorArray here because the cast would check
+  // that we are indeed dealing with a trusted object. This only works on fully
+  // published objects and not on e.g. black-allocated objects.
+  SynchronizePageAccess(descriptors_as_heap_object);
+  const auto maybe_worklist =
+      MarkingHelper::ShouldMarkObject(heap_, descriptors_as_heap_object);
+  if (!maybe_worklist.has_value()) {
+    DCHECK(!HeapLayout::InWritableSharedSpace(descriptors_as_heap_object));
+    // We bail out here for:
+    // - Array in RO space;
+    // - Array in a black allocated page.
     return;
   }
 
-  if (v8_flags.black_allocated_pages &&
-      HeapLayout::InBlackAllocatedPage(descriptors)) {
+  Tagged<DescriptorArray> descriptors =
+      Cast<DescriptorArray>(descriptors_as_heap_object);
+
+  if (IsStrongDescriptorArray(descriptors)) {
     return;
   }
+
+  // At this point we know that we are dealing with a regular weak descriptor
+  // array that has been properly synchronized.
 
   const int number_of_own_descriptors = map->NumberOfOwnDescriptors();
   if (number_of_own_descriptors) {
