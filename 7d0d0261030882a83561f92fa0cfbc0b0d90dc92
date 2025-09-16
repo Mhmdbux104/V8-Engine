@@ -87,6 +87,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b263c25_3dfdc408",
+        "filename": "src/builtins/builtins-wasm-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-09-16T08:48:44Z",
+      "side": 1,
+      "message": "Yes. Expanded the comment.",
+      "parentUuid": "007503cf_d69bf3c3",
+      "revId": "7d0d0261030882a83561f92fa0cfbc0b0d90dc92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cb4564ba_33a87bc8",
@@ -100,6 +118,24 @@
       "writtenOn": "2025-09-15T16:58:57Z",
       "side": 1,
       "message": "Just to double check my understanding: We have this optimization because otherwise we would, e.g., loose Wasm-in-JS inlining for such exported Wasm functions, since we cannot inline through the builtin. Right?",
+      "revId": "7d0d0261030882a83561f92fa0cfbc0b0d90dc92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9421129f_3242eda6",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3903,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-09-16T08:48:44Z",
+      "side": 1,
+      "message": "Yes. Inlining tiny accessors is crucially important for performance.",
+      "parentUuid": "cb4564ba_33a87bc8",
       "revId": "7d0d0261030882a83561f92fa0cfbc0b0d90dc92",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -121,6 +157,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c5bbd09_db2cd562",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3928,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-09-16T08:48:44Z",
+      "side": 1,
+      "message": "It means I don\u0027t know why an `OptionalObjectRef target` might not have a value. Let\u0027s see if this ever happens in practice. If it does, we can investigate why.",
+      "parentUuid": "83012782_c35f7eac",
+      "revId": "7d0d0261030882a83561f92fa0cfbc0b0d90dc92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2069c32d_b1fb7730",
@@ -134,6 +188,24 @@
       "writtenOn": "2025-09-15T16:58:57Z",
       "side": 1,
       "message": "Why not give it the full `expected` stack trace and `assertEquals(stack.length, expected.length)` here?",
+      "revId": "7d0d0261030882a83561f92fa0cfbc0b0d90dc92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69eb4100_2acd0ace",
+        "filename": "test/mjsunit/wasm/custom-descriptors-interop.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-09-16T08:48:44Z",
+      "side": 1,
+      "message": "Because we don\u0027t care about the test file name and such, only the top of the stack is interesting.",
+      "parentUuid": "2069c32d_b1fb7730",
       "revId": "7d0d0261030882a83561f92fa0cfbc0b0d90dc92",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
