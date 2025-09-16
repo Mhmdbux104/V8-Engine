@@ -16,6 +16,24 @@
       "message": "Names are intentionally omitted in production builds (unless explicitly enabled) to avoid increasing the binary size.\nAlways having the names available would indeed be convenient for debugging, but it\u0027s not currently an option.\nYou could try using \"Chrome for Testing\" instead (see https://developer.chrome.com/blog/chrome-for-testing/), which I believe should have the names enabled.",
       "revId": "760b7e633993ebb2f412fc9bc2533cd3d2d1ab38",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2131b30d_b8b4f404",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3902226
+      },
+      "writtenOn": "2025-09-16T08:19:09Z",
+      "side": 1,
+      "message": "I approve of your opinion that name omitted in production builds to avoid increasing the binary size. But some blink objects has explicitly specified names inherited NameProvider, we can obtain these blink objects name using NameProvide::GetHumanReadableName, the Human-readable name of these object is used to show in devtools heap snapshot. it doesn\u0027t increase the binary size. I think it is necessary that show these blink object in memory-infra.",
+      "parentUuid": "9088bc52_8a185c84",
+      "revId": "760b7e633993ebb2f412fc9bc2533cd3d2d1ab38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
