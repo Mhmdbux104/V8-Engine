@@ -516,7 +516,7 @@ void ScavengeVisitor::VisitCustomWeakPointers(Tagged<HeapObject> host,
       GCAwareObjectTypeCheck<JSWeakRef>(host, scavenger_->heap_) ||
       GCAwareObjectTypeCheck<WeakCell>(host, scavenger_->heap_) ||
       GCAwareObjectTypeCheck<JSFinalizationRegistry>(host, scavenger_->heap_));
-  if (v8_flags.handle_weak_ref_weakly_in_minor_gc) {
+  if (scavenger_->ShouldTreatWeakObjectsWeakly()) {
     return;
   }
   // Strongify the weak pointers.

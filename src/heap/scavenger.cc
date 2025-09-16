@@ -94,7 +94,7 @@ class IterateAndScavengePromotedObjectsVisitor final
            GCAwareObjectTypeCheck<WeakCell>(host, scavenger_->heap_) ||
            GCAwareObjectTypeCheck<JSFinalizationRegistry>(host,
                                                           scavenger_->heap_));
-    if (v8_flags.handle_weak_ref_weakly_in_minor_gc) {
+    if (scavenger_->ShouldTreatWeakObjectsWeakly()) {
       return;
     }
     // Strongify the weak pointers.
@@ -876,11 +876,20 @@ void ScavengerCollector::CollectGarbage() {
   const int num_scavenge_tasks = NumberOfScavengeTasks();
   std::vector<std::unique_ptr<Scavenger>> scavengers;
 
+  const Heap::StackScanMode stack_scan_mode =
+      heap_->ConservativeStackScanningModeForMinorGC();
+  const bool is_using_conservative_pinning =
+      stack_scan_mode != Heap::StackScanMode::kNone && heap_->IsGCWithStack();
+  const bool is_using_precise_pinning =
+      heap_->ShouldUsePrecisePinningForMinorGC();
+
   const bool is_logging = isolate_->log_object_relocation();
   for (int i = 0; i < num_scavenge_tasks; ++i) {
     scavengers.emplace_back(new Scavenger(
-        this, heap_, is_logging, &empty_chunks, &copied_list, &promoted_list,
-        &ephemeron_table_list, &js_weak_refs_list, &weak_cells_list));
+        this, heap_, is_logging,
+        is_using_conservative_pinning || is_using_precise_pinning,
+        &empty_chunks, &copied_list, &promoted_list, &ephemeron_table_list,
+        &js_weak_refs_list, &weak_cells_list));
   }
   Scavenger& main_thread_scavenger = *scavengers[kMainThreadId].get();
 
@@ -909,10 +918,7 @@ void ScavengerCollector::CollectGarbage() {
           }
         });
 
-    const Heap::StackScanMode stack_scan_mode =
-        heap_->ConservativeStackScanningModeForMinorGC();
-    if (stack_scan_mode != Heap::StackScanMode::kNone &&
-        heap_->IsGCWithStack()) {
+    if (is_using_conservative_pinning) {
       // Pinning objects must be the first step and must happen before
       // scavenging any objects. Specifically we must all pin all objects
       // before visiting other pinned objects. If we scavenge some object X
@@ -935,8 +941,6 @@ void ScavengerCollector::CollectGarbage() {
         heap_->IterateRootsForPrecisePinning(&handles_visitor);
       }
     }
-    const bool is_using_precise_pinning =
-        heap_->ShouldUsePrecisePinningForMinorGC();
     if (is_using_precise_pinning) {
       PreciseObjectPinningVisitor precise_pinning_visitor(
           heap_, main_thread_scavenger, pinned_objects);
@@ -1161,6 +1165,7 @@ int ScavengerCollector::NumberOfScavengeTasks() {
 }
 
 Scavenger::Scavenger(ScavengerCollector* collector, Heap* heap, bool is_logging,
+                     bool could_have_pinned_objects,
                      EmptyChunksList* empty_chunks,
                      ScavengedObjectList* copied_list,
                      ScavengedObjectList* promoted_list,
@@ -1182,19 +1187,16 @@ Scavenger::Scavenger(ScavengerCollector* collector, Heap* heap, bool is_logging,
                            heap->isolate()->has_shared_space()),
       mark_shared_heap_(heap->isolate()->is_shared_space_isolate()),
       shortcut_strings_(
-          heap->CanShortcutStringsDuringGC(GarbageCollector::SCAVENGER)) {
+          heap->CanShortcutStringsDuringGC(GarbageCollector::SCAVENGER)),
+      could_have_pinned_objects_(could_have_pinned_objects) {
   DCHECK(!heap->incremental_marking()->IsMarking());
 }
 
 template <Scavenger::WeakObjectAge Age>
 V8_INLINE bool Scavenger::ShouldRecordWeakObject(Tagged<HeapObject> host,
                                                  ObjectSlot slot) {
-  DCHECK_EQ(Age == WeakObjectAge::kOld,
-            !HeapLayout::InYoungGeneration(host) ||
-                (HeapLayout::IsSelfForwarded(host) &&
-                 MemoryChunkMetadata::FromHeapObject(heap_->isolate(), host)
-                     ->will_be_promoted()));
-  if (!v8_flags.handle_weak_ref_weakly_in_minor_gc) {
+  DCHECK_EQ(Age == WeakObjectAge::kYoung, HeapLayout::InYoungGeneration(host));
+  if (!ShouldTreatWeakObjectsWeakly()) {
     return false;
   }
 
@@ -1212,8 +1214,7 @@ V8_INLINE bool Scavenger::ShouldRecordWeakObject(Tagged<HeapObject> host,
   }
   Tagged<HeapObject> new_object = map_word.ToForwardingAddress(object);
   SynchronizePageAccess(new_object);
-  DCHECK_IMPLIES(!HeapLayout::IsSelfForwarded(object),
-                 !Heap::InFromPage(new_object));
+  DCHECK(!Heap::InFromPage(new_object));
   slot.store(new_object);
   if constexpr (Age == WeakObjectAge::kYoung) {
     return false;
@@ -1528,7 +1529,7 @@ void ScavengerCollector::ProcessWeakObjects(
 void ProcessWeakObjectField(const Heap* heap, Tagged<HeapObject> host,
                             ObjectSlot slot, auto dead_callback) {
   Tagged<HeapObject> object = Cast<HeapObject>(slot.load());
-  DCHECK(!Heap::InFromPage(host) || HeapLayout::IsSelfForwarded(host));
+  DCHECK(!Heap::InFromPage(host));
   if (Heap::InFromPage(object)) {
     DCHECK(!IsUndefined(object));
     if (IsUnscavengedHeapObject(object)) {
@@ -1540,8 +1541,7 @@ void ProcessWeakObjectField(const Heap* heap, Tagged<HeapObject> host,
       MapWord map_word = object->map_word(kRelaxedLoad);
       DCHECK(map_word.IsForwardingAddress());
       Tagged<HeapObject> new_object = map_word.ToForwardingAddress(object);
-      DCHECK(!Heap::InFromPage(new_object) ||
-             HeapLayout::IsSelfForwarded(new_object));
+      DCHECK(!Heap::InFromPage(new_object));
       // `host` is younger than `object`, but in rare cases
       // `host` could be promoted to old gen while `object` remains in
       // young gen. For such cases a write barrier is needed to update the
@@ -1560,9 +1560,8 @@ void ScavengerCollector::ProcessJSWeakRefs(
     Scavenger::JSWeakRefsList& js_weak_refs) {
   const auto on_dead_target_callback = [this](Tagged<HeapObject> host,
                                               Tagged<HeapObject>) {
-    GCSafeCast<JSWeakRef>(host, heap_)
-        ->set_target(ReadOnlyRoots(heap_->isolate()).undefined_value(),
-                     SKIP_WRITE_BARRIER);
+    Cast<JSWeakRef>(host)->set_target(
+        ReadOnlyRoots(heap_->isolate()).undefined_value(), SKIP_WRITE_BARRIER);
   };
 
   Scavenger::JSWeakRefsList::Local local_js_weak_refs(js_weak_refs);
@@ -1588,12 +1587,11 @@ void ScavengerCollector::ProcessWeakCells(
   const auto on_dead_target_callback = [this, on_slot_updated_callback](
                                            Tagged<HeapObject> host,
                                            Tagged<HeapObject>) {
-    Tagged<WeakCell> weak_cell = GCSafeCast<WeakCell>(host, heap_);
+    Tagged<WeakCell> weak_cell = Cast<WeakCell>(host);
     // The WeakCell is liove but its value is dead. WeakCell retains the
     // JSFinalizationRegistry, so it's also guaranteed to be live.
     Tagged<JSFinalizationRegistry> finalization_registry =
-        GCSafeCast<JSFinalizationRegistry>(weak_cell->finalization_registry(),
-                                           heap_);
+        weak_cell->finalization_registry();
     if (!finalization_registry->scheduled_for_cleanup()) {
       heap_->EnqueueDirtyJSFinalizationRegistry(finalization_registry,
                                                 on_slot_updated_callback);
@@ -1608,15 +1606,14 @@ void ScavengerCollector::ProcessWeakCells(
   const auto on_dead_unregister_token_callback =
       [this, on_slot_updated_callback](
           Tagged<HeapObject> host, Tagged<HeapObject> dead_unregister_token) {
-        Tagged<WeakCell> weak_cell = GCSafeCast<WeakCell>(host, heap_);
+        Tagged<WeakCell> weak_cell = Cast<WeakCell>(host);
         // The unregister token is dead. Remove any corresponding entries in the
         // key map. Multiple WeakCell with the same token will have all their
         // unregister_token field set to undefined when processing the first
         // WeakCell. Like above, we're modifying pointers during GC, so record
         // the slots.
         Tagged<JSFinalizationRegistry> finalization_registry =
-            GCSafeCast<JSFinalizationRegistry>(
-                weak_cell->finalization_registry(), heap_);
+            weak_cell->finalization_registry();
         finalization_registry->RemoveUnregisterToken(
             dead_unregister_token, heap_->isolate(),
             JSFinalizationRegistry::kKeepMatchedCellsInRegistry,
