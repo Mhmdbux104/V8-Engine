@@ -109,6 +109,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c67c4f1c_bfbfc5a1",
+        "filename": "src/objects/module.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2025-09-16T16:29:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8838f5d1_e503b8cb",
+      "range": {
+        "startLine": 74,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 80
+      },
+      "revId": "12f77bb2770e0e65925f5d457f69a7431b6281a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "da7cb7e1_4c508ee5",
@@ -122,6 +146,30 @@
       "writtenOn": "2025-09-16T13:31:41Z",
       "side": 1,
       "message": "So just to confirm: this import index is unique only per module, so you will not get a globally unique import index.",
+      "range": {
+        "startLine": 358,
+        "startChar": 0,
+        "endLine": 358,
+        "endChar": 72
+      },
+      "revId": "12f77bb2770e0e65925f5d457f69a7431b6281a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3adb1f7a_92dcc433",
+        "filename": "src/objects/source-text-module.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2025-09-16T16:29:53Z",
+      "side": 1,
+      "message": "Yes, Node.js maintains a v8::Module -\u003e ModuleWrap mapping to resolve the requests on a per-module basis. The tests here are just using global for convenience.",
+      "parentUuid": "da7cb7e1_4c508ee5",
       "range": {
         "startLine": 358,
         "startChar": 0,
