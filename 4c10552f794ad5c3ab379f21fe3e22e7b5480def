@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e55154e_f1f1ee6b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-09-16T05:18:06Z",
+      "side": 1,
+      "message": "Looks good to me, but it would be nice to get this rebased and make sure the test still run.",
+      "revId": "4c10552f794ad5c3ab379f21fe3e22e7b5480def",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb8a15e0_8d2a0c5f",
+        "filename": "src/codegen/riscv/assembler-riscv.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-09-16T05:18:06Z",
+      "side": 1,
+      "message": "Is this for the simulator? Maybe add a comment.",
+      "revId": "4c10552f794ad5c3ab379f21fe3e22e7b5480def",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e5c8d9d_524c013a",
+        "filename": "src/compiler/backend/riscv/code-generator-riscv.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3629,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-09-16T05:18:06Z",
+      "side": 1,
+      "message": "Does the simulator support vlen \u003e 128? Do we test this on any bots?",
+      "revId": "4c10552f794ad5c3ab379f21fe3e22e7b5480def",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
