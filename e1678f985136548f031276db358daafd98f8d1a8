@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0054ad67_862c6c39",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-09-16T12:06:21Z",
+      "side": 1,
+      "message": "PTAL; I just found that `std::bit_cast` is `constexpr` and then used it to make all `Simd128` constructors `constexpr` (https://crrev.com/c/6948109). I can then define constant seeds to my new fuzzer (https://crrev.com/c/6948110).\nI think we should use it more; see question below.",
+      "revId": "e1678f985136548f031276db358daafd98f8d1a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84184f3e_d48f3eac",
+        "filename": "src/base/macros.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-09-16T12:06:21Z",
+      "side": 1,
+      "message": "I would propose to replace all callers directly by `std::bit_cast`, even thought we would lose these checks. WDYT?",
+      "revId": "e1678f985136548f031276db358daafd98f8d1a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
