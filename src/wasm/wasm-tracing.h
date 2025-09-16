@@ -49,7 +49,16 @@ struct GlobalTraceEntry {
   wasm::ValueKind kind;
   bool is_store;
 
-  uint8_t value_bytes[16];
+  // The value_bytes should be initialized to zero so that the memcmp in the
+  // equality operator below works regardless of the ValueKind.
+  uint8_t value_bytes[16]{};
+
+  bool operator==(const GlobalTraceEntry& other) const {
+    return (function_index == other.function_index) &&
+           (global_index == other.global_index) &&
+           (is_store == other.is_store) && (kind == other.kind) &&
+           (memcmp(value_bytes, other.value_bytes, sizeof(value_bytes)) == 0);
+  }
 };
 
 struct MemoryTraceEntry {
@@ -61,7 +70,17 @@ struct MemoryTraceEntry {
   MachineRepresentation representation;
   bool is_store;
 
-  uint8_t value_bytes[16];
+  // The value_bytes should be initialized to zero so that the memcmp in the
+  // equality operator below works regardless of the representation.
+  uint8_t value_bytes[16]{};
+
+  bool operator==(const MemoryTraceEntry& other) const {
+    return (function_index == other.function_index) &&
+           (mem_index == other.mem_index) && (is_store == other.is_store) &&
+           (representation == other.representation) &&
+           (offset == other.offset) &&
+           (memcmp(value_bytes, other.value_bytes, sizeof(value_bytes)) == 0);
+  }
 };
 
 using GlobalTrace = std::vector<GlobalTraceEntry>;
