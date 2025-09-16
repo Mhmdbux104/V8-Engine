@@ -134,6 +134,24 @@
       "parentUuid": "389ef009_7a4decaa",
       "revId": "e1678f985136548f031276db358daafd98f8d1a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce2c85a5_e0d9bdc1",
+        "filename": "src/base/macros.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-09-16T14:18:45Z",
+      "side": 1,
+      "message": "Ack, I opened a tracking bug. I am not sure currently where to implement the presubmit check.",
+      "parentUuid": "0f7dffcd_7585cd03",
+      "revId": "e1678f985136548f031276db358daafd98f8d1a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
