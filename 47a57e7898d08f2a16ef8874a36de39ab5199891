@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ace66d76_82275d8c",
+        "filename": "src/sandbox/js-dispatch-table-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-09-16T15:04:24Z",
+      "side": 0,
+      "message": "Please resurrect this comment.",
+      "revId": "47a57e7898d08f2a16ef8874a36de39ab5199891",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
