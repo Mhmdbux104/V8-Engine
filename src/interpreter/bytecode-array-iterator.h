@@ -14,6 +14,7 @@
 #include "src/interpreter/bytecodes.h"
 #include "src/objects/objects.h"
 #include "src/objects/smi.h"
+#include "src/objects/type-hints.h"
 #include "src/runtime/runtime.h"
 
 namespace v8 {
@@ -113,6 +114,13 @@ class V8_EXPORT_PRIVATE BytecodeArrayIterator {
   int current_offset() const {
     return static_cast<int>(cursor_ - start_ - prefix_size_);
   }
+  int current_operand_offset(int operand_index) const {
+    return Bytecodes::GetOperandOffset(current_bytecode(), operand_index,
+                                       current_operand_scale());
+  }
+#ifdef DEBUG
+  int current_prefix_size() const { return prefix_size_; }
+#endif  // DEBUG
   uint8_t* current_address() const { return cursor_ - prefix_size_; }
   int next_offset() const { return current_offset() + current_bytecode_size(); }
   Bytecode next_bytecode() const {
@@ -175,6 +183,9 @@ class V8_EXPORT_PRIVATE BytecodeArrayIterator {
   }
 
   void UpdatePointers();
+
+  CompareOperationHint GetEmbeddedCompareOperationHint();
+  int GetEmbeddedFeedbackOffset(int operand_index);
 
   inline bool done() const { return cursor_ >= end_; }
 
