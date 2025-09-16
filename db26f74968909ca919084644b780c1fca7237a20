@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0bcb48f9_7592139f",
+        "filename": "src/sandbox/js-dispatch-table-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 3247695
+      },
+      "writtenOn": "2025-09-16T15:41:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "76f916e6_623a8ca6",
+      "range": {
+        "startLine": 342,
+        "startChar": 0,
+        "endLine": 345,
+        "endChar": 5
+      },
+      "revId": "db26f74968909ca919084644b780c1fca7237a20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dff2fcaf_84163f7c",
@@ -54,6 +78,24 @@
       "writtenOn": "2025-09-16T15:04:24Z",
       "side": 1,
       "message": "Please move the test to `test/mjsunit/sandbox/regress/` directory.",
+      "revId": "db26f74968909ca919084644b780c1fca7237a20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbe5b72a_ede6e1f4",
+        "filename": "test/mjsunit/sandbox/regress-445209324.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 3247695
+      },
+      "writtenOn": "2025-09-16T15:41:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dff2fcaf_84163f7c",
       "revId": "db26f74968909ca919084644b780c1fca7237a20",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

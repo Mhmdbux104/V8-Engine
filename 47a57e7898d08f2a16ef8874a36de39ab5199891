@@ -16,6 +16,24 @@
       "message": "Please resurrect this comment.",
       "revId": "47a57e7898d08f2a16ef8874a36de39ab5199891",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9847176b_9f26e72c",
+        "filename": "src/sandbox/js-dispatch-table-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 3247695
+      },
+      "writtenOn": "2025-09-16T15:41:33Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "ace66d76_82275d8c",
+      "revId": "47a57e7898d08f2a16ef8874a36de39ab5199891",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
