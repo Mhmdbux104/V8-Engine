@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e586c3bf_378fd9d7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3247695
+      },
+      "writtenOn": "2025-09-16T14:46:51Z",
+      "side": 1,
+      "message": "PTAL, thanks! Need both reviews as I\u0027m an external contributor.",
+      "revId": "f25bb1ae4c72a721c0262f365b81c6ddd654802b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
