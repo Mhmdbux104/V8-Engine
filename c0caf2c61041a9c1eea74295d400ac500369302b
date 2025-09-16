@@ -39,6 +39,30 @@
       },
       "revId": "c0caf2c61041a9c1eea74295d400ac500369302b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33865af1_f6c27e0e",
+        "filename": "src/heap/scavenger.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 884,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-09-16T20:20:33Z",
+      "side": 1,
+      "message": "This is simply the condition we already had on ToT.\nPrecise pinning is not *currently* explicitly dependent on the stack (although, implicitly, no stack likely means also no handle scopes).",
+      "parentUuid": "218d4f4d_308c6841",
+      "range": {
+        "startLine": 884,
+        "startChar": 47,
+        "endLine": 884,
+        "endChar": 48
+      },
+      "revId": "c0caf2c61041a9c1eea74295d400ac500369302b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
