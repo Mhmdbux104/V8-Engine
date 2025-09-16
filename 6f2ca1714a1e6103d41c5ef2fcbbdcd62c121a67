@@ -52,6 +52,24 @@
       "parentUuid": "26b85d7b_cd727b47",
       "revId": "6f2ca1714a1e6103d41c5ef2fcbbdcd62c121a67",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5bccd87b_07809c94",
+        "filename": "src/compiler/backend/riscv/instruction-selector-riscv64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1819,
+      "author": {
+        "id": 4043735
+      },
+      "writtenOn": "2025-09-16T07:07:18Z",
+      "side": 1,
+      "message": "I think having explicit upper and lower bounds is more appropriate, as it makes the meaning clearer and emphasizes that any data within the range of 0 to 0x7FFFFFFF can be optimized, regardless of its specific value.",
+      "parentUuid": "1b21b857_f67a7395",
+      "revId": "6f2ca1714a1e6103d41c5ef2fcbbdcd62c121a67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
