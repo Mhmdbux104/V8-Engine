@@ -55,8 +55,10 @@ struct HeapStatistics final {
     size_t resident_size_bytes = 0;
     /** Amount of memory actually used on the page. */
     size_t used_size_bytes = 0;
-    /** Statistics for object allocated on the page. Filled only when
-     * NameProvider::SupportsCppClassNamesAsObjectNames() is true. */
+    /**
+     * Statistics for object allocated on the page. The dom objects name was
+     * provided. The internal cpp object name is not provided unless enable
+     * CPPGC_SUPPORTS_OBJECT_NAMES. */
     std::vector<ObjectStatsEntry> object_statistics;
   };
 
