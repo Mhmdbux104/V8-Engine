@@ -5,6 +5,7 @@
 #ifndef V8_BASE_MACROS_H_
 #define V8_BASE_MACROS_H_
 
+#include <bit>
 #include <limits>
 #include <type_traits>
 
@@ -134,29 +135,16 @@ char (&ArraySizeHelper(const T (&array)[N]))[N];
 namespace v8::base {
 
 template <class Dest, class Source>
-V8_INLINE Dest bit_cast(Source const& source) {
-  static_assert(!std::is_pointer_v<Source>,
-                "bit_cast must not be used on pointer types");
-  static_assert(!std::is_pointer_v<Dest>,
-                "bit_cast must not be used on pointer types");
-  static_assert(!std::is_reference_v<Dest>,
-                "bit_cast must not be used on reference types");
-  static_assert(
-      sizeof(Dest) == sizeof(Source),
-      "bit_cast requires source and destination types to be the same size");
-  static_assert(std::is_trivially_copyable_v<Source>,
-                "bit_cast requires the source type to be trivially copyable");
-  static_assert(
-      std::is_trivially_copyable_v<Dest>,
-      "bit_cast requires the destination type to be trivially copyable");
+  requires(
+      // Those conditions point at errornous usage of `base::bit_cast`.
+      !std::is_pointer_v<Source> && !std::is_pointer_v<Dest> &&
+      !std::is_reference_v<Dest> &&
 
-#if V8_HAS_BUILTIN_BIT_CAST
-  return __builtin_bit_cast(Dest, source);
-#else
-  Dest dest;
-  memcpy(&dest, &source, sizeof(dest));
-  return dest;
-#endif
+      // Those conditions are a requirement of `std::bit_cast`.
+      sizeof(Dest) == sizeof(Source) && std::is_trivially_copyable_v<Source> &&
+      std::is_trivially_copyable_v<Dest>)
+V8_INLINE constexpr Dest bit_cast(Source const& source) noexcept {
+  return std::bit_cast<Dest, Source>(source);
 }
 
 }  // namespace v8::base
