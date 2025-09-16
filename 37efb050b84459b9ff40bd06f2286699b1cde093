@@ -50,6 +50,24 @@
       "message": "LGTM. Alternatively, you could have added this to `INCOMPATIBLE_FLAGS_PER_VARIANT` in `tools/testrunner/local/variants.py`, then all tests with `--no-jitless` would automatically be skipped in the `jitless` variant.\nBut currently it only affects this one test.",
       "revId": "37efb050b84459b9ff40bd06f2286699b1cde093",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0eb4db5_b04a4f5c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1285172
+      },
+      "writtenOn": "2025-09-16T11:25:20Z",
+      "side": 1,
+      "message": "Thanks! If I find additional failures later, I\u0027ll add it.",
+      "parentUuid": "4496d2e3_6b9f8296",
+      "revId": "37efb050b84459b9ff40bd06f2286699b1cde093",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
