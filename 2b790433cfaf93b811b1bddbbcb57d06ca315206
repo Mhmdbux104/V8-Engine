@@ -33,6 +33,24 @@
       "message": "Hi Nico,\nWe don\u0027t have this feature ported to ppc64/s390x yet, just wanted to ask if it\u0027s ok for us to keep this disabled on said platforms for the time being? or will this need to be ported soon?",
       "revId": "2b790433cfaf93b811b1bddbbcb57d06ca315206",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9bf32e54_e1946324",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2025-09-16T10:03:05Z",
+      "side": 1,
+      "message": "It should be fine to keep this disabled. We prepare for turbulences when shipping this, so we will maintain the current implementation for some time so that we can revert if necessary. I don\u0027t think there is a lot of platform specific stuff that you need to port, but if you run into issues getting it working, feel free to ping me.",
+      "parentUuid": "60eeb715_4b2f2545",
+      "revId": "2b790433cfaf93b811b1bddbbcb57d06ca315206",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
