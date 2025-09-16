@@ -155,6 +155,7 @@ inline Holder<To> TrustedCast(
     Holder<From> value, SourceLocation loc = SourceLocation::CurrentIfDebug()) {
   DCHECK_WITH_MSG_AND_LOC(NullOrIs<To>(value),
                           V8_PRETTY_FUNCTION_VALUE_OR("Cast type check"), loc);
+  CHECK(NullOrIs<To>(value));
   return UncheckedCast<To>(value);
 }
 
