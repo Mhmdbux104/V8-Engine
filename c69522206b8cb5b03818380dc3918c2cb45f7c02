@@ -50,6 +50,24 @@
       "message": "Nit: Is it now time to move this to RememberedSet? Then we would use the \"regular\" API to insert slots: `RememberedSet\u003cOLD_TO_NEW\u003e::Insert(...)`.",
       "revId": "c69522206b8cb5b03818380dc3918c2cb45f7c02",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e8f312d_2116a68a",
+        "filename": "src/heap/scavenger.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-09-16T18:09:05Z",
+      "side": 1,
+      "message": "I looked over other instances of `OLD_TO_NEW\u003e::Insert` and `OLD_TO_SHARED\u003e::Insert`. I only found one other location (out of 16) that would benefit from this method (see [1]). I\u0027m not sure there\u0027s really a benefit to moving it to RememberedSet.\n\n[1] https://source.chromium.org/chromium/chromium/src/+/main:v8/src/heap/mark-compact.cc;drc\u003d51b324c6d189eeca06b84200d1acbdfba85f5c9b;l\u003d1129",
+      "parentUuid": "6d527607_e02abafb",
+      "revId": "c69522206b8cb5b03818380dc3918c2cb45f7c02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
