@@ -364,6 +364,22 @@ void BytecodeArrayIterator::UpdatePointers() {
   }
 }
 
+CompareOperationHint BytecodeArrayIterator::GetEmbeddedCompareOperationHint() {
+  DCHECK(current_bytecode() == Bytecode::kTestEqualStrict);
+  DCHECK_EQ(Bytecodes::GetOperandType(current_bytecode(), 1),
+            OperandType::kFlag16);
+  uint32_t type_feedback = GetFlag16Operand(1);
+  auto hint = v8::internal::CompareOperationHintFromFeedback(type_feedback);
+  return hint;
+}
+
+int BytecodeArrayIterator::GetEmbeddedFeedbackOffset(int operand_index) {
+  DCHECK_EQ(Bytecodes::GetOperandType(current_bytecode(), operand_index),
+            OperandType::kFlag16);
+  return BytecodeArray::kHeaderSize - kHeapObjectTag + current_offset() +
+         current_operand_offset(operand_index);
+}
+
 JumpTableTargetOffsets::JumpTableTargetOffsets(
     const BytecodeArrayIterator* iterator, int table_start, int table_size,
     int case_value_base)
