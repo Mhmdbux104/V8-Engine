@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee2be5d2_c15591de",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-09-16T11:20:27Z",
+      "side": 1,
+      "message": "Please add a title to your CL and format it accordingly.\n\"\"\"\nTitle\n\nDescription...\n\nBug: \n\"\"\"",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 7
+      },
+      "revId": "760b7e633993ebb2f412fc9bc2533cd3d2d1ab38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "9088bc52_8a185c84",
@@ -32,6 +55,46 @@
       "side": 1,
       "message": "I approve of your opinion that name omitted in production builds to avoid increasing the binary size. But some blink objects has explicitly specified names inherited NameProvider, we can obtain these blink objects name using NameProvide::GetHumanReadableName, the Human-readable name of these object is used to show in devtools heap snapshot. it doesn\u0027t increase the binary size. I think it is necessary that show these blink object in memory-infra.",
       "parentUuid": "9088bc52_8a185c84",
+      "revId": "760b7e633993ebb2f412fc9bc2533cd3d2d1ab38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33affbda_0567022c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-09-16T11:20:27Z",
+      "side": 1,
+      "message": "This is not exposting the names but merely providing stats that squash all types under \"InternalType\", right?",
+      "revId": "760b7e633993ebb2f412fc9bc2533cd3d2d1ab38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90c7750d_cf195ee1",
+        "filename": "include/cppgc/heap-statistics.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-09-16T11:20:27Z",
+      "side": 1,
+      "message": "We generally don\u0027t refer to terms like DOM from V8 as that concept doesn\u0027t exist here on the API.\n\nIf we go through with this change, this would need to saysomething along the lnes of \n\n\"Statistics for object allocated on the page. Note that objects without names are coerced to a single type.\"",
+      "range": {
+        "startLine": 59,
+        "startChar": 59,
+        "endLine": 59,
+        "endChar": 60
+      },
       "revId": "760b7e633993ebb2f412fc9bc2533cd3d2d1ab38",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
