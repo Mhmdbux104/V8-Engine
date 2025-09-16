@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39892b5d_7484650a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2025-09-16T11:35:50Z",
+      "side": 1,
+      "message": "@Leszek: I need a few owners\u0027 lgmts. Thanks",
+      "revId": "0964e591e1d8677d0ed29b1fd59ff8ce37b8ff40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
