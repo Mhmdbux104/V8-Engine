@@ -33,6 +33,23 @@
       "message": "Cool, thanks a lot! LGTM",
       "revId": "c69522206b8cb5b03818380dc3918c2cb45f7c02",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d527607_e02abafb",
+        "filename": "src/heap/scavenger.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-09-16T17:53:48Z",
+      "side": 1,
+      "message": "Nit: Is it now time to move this to RememberedSet? Then we would use the \"regular\" API to insert slots: `RememberedSet\u003cOLD_TO_NEW\u003e::Insert(...)`.",
+      "revId": "c69522206b8cb5b03818380dc3918c2cb45f7c02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
