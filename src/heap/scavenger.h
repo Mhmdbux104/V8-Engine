@@ -8,6 +8,7 @@
 #include <atomic>
 
 #include "src/base/platform/condition-variable.h"
+#include "src/flags/flags.h"
 #include "src/heap/base/worklist.h"
 #include "src/heap/ephemeron-remembered-set.h"
 #include "src/heap/evacuation-allocator.h"
@@ -62,7 +63,8 @@ class Scavenger {
   using EmptyChunksList = ::heap::base::Worklist<MutablePageMetadata*, 64>;
 
   Scavenger(ScavengerCollector* collector, Heap* heap, bool is_logging,
-            EmptyChunksList* empty_chunks, ScavengedObjectList* copied_list,
+            bool could_have_pinned_objects, EmptyChunksList* empty_chunks,
+            ScavengedObjectList* copied_list,
             ScavengedObjectList* promoted_list,
             EphemeronRememberedSet::TableList* ephemeron_table_list,
             JSWeakRefsList* js_weak_refs_list, WeakCellsList* weak_cells_list);
@@ -207,6 +209,12 @@ class Scavenger {
   template <WeakObjectAge>
   void RecordWeakCellIfNeeded(Tagged<WeakCell> weak_cell);
 
+  bool ShouldTreatWeakObjectsWeakly() const {
+    // TODO(340777103): Support weak handling with pinning?
+    return v8_flags.handle_weak_ref_weakly_in_minor_gc &&
+           !could_have_pinned_objects_;
+  }
+
   ScavengerCollector* const collector_;
   Heap* const heap_;
   EmptyChunksList::Local local_empty_chunks_;
@@ -226,6 +234,7 @@ class Scavenger {
   const bool shared_string_table_;
   const bool mark_shared_heap_;
   const bool shortcut_strings_;
+  const bool could_have_pinned_objects_;
 
   friend class IterateAndScavengePromotedObjectsVisitor;
   friend class RootScavengeVisitor;
