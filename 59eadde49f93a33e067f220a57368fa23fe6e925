@@ -16,6 +16,23 @@
       "message": "I think I have addressed your comments. PTALA",
       "revId": "59eadde49f93a33e067f220a57368fa23fe6e925",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "722f148d_0ca2c6e3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 28
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-16T05:54:35Z",
+      "side": 1,
+      "message": "still LGTM",
+      "revId": "59eadde49f93a33e067f220a57368fa23fe6e925",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -88,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "32a78317_74c21853",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 5058,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-16T05:54:35Z",
+      "side": 1,
+      "message": "Ah yea fair point. But yea, I was mainly worried about the scratch aliasing with object \u0026 value and thought that you could DCHECK that with a single AreAliased check, but I forgot about object \u0026 value aliasing. Looks good! :)",
+      "parentUuid": "b72444d9_5e44656d",
+      "revId": "84eed2a4362e6e65dc05f48b438093da6f0c194b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c21f3d39_ccf00aa4",
