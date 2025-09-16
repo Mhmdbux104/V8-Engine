@@ -22,6 +22,30 @@
       },
       "revId": "67c4b1e0081c997d04e61480a0e1a234093e973b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c43f61c_5de62c44",
+        "filename": "src/heap/marking-visitor-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-09-16T08:50:01Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "ac40f5ff_73100604",
+      "range": {
+        "startLine": 356,
+        "startChar": 54,
+        "endLine": 356,
+        "endChar": 73
+      },
+      "revId": "67c4b1e0081c997d04e61480a0e1a234093e973b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
