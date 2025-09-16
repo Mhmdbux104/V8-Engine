@@ -16,6 +16,74 @@
       "message": "lgtm",
       "revId": "c19910274b677c736927f3015159950ea467c913",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f06cbcd_a6104beb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 27
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-09-16T05:43:14Z",
+      "side": 1,
+      "message": "Very cool! LGTM as well",
+      "revId": "c19910274b677c736927f3015159950ea467c913",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2468ddda_25a1bd29",
+        "filename": "src/heap/scavenger.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 1521,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-09-16T05:43:14Z",
+      "side": 1,
+      "message": "Nit: I think it would be really helpful to have a high-level comment here describing what this method does. It took me a bit to think through this and in a few weeks I probably won\u0027t remember anymore.\n\nIt doesn\u0027t have to be a lot, just that we iterate the weak list of dirty JSFinalizationRegistry objects and forward them if copied or drop them from the list if dead.\n\nUnrelated to this CL (and we could discuss this offline as well): I wonder why we didn\u0027t have to do this in the past. I guess because all dirty finalization registries were in old space? But then I am wondering whether this was also the case before we were promoting everything on a full GC.",
+      "revId": "c19910274b677c736927f3015159950ea467c913",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1780c198_0d594093",
+        "filename": "src/heap/scavenger.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 1523,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-09-16T05:43:14Z",
+      "side": 1,
+      "message": "Here that we clear the target field if it was collected.",
+      "revId": "c19910274b677c736927f3015159950ea467c913",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "172bb865_8186e899",
+        "filename": "src/heap/scavenger.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 1524,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-09-16T05:43:14Z",
+      "side": 1,
+      "message": "Maybe here that we clear the target and unregister_token field if they were collected. And that we post a task to run the JSFinalizationRegistry callback if a target was collected as well.",
+      "revId": "c19910274b677c736927f3015159950ea467c913",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
