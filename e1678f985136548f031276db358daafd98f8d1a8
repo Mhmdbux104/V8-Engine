@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c1ecb47_981d70f1",
+        "filename": "src/base/macros.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-09-16T12:23:34Z",
+      "side": 1,
+      "message": "This would raise an error at the call site, not inside this function then. I thought that\u0027s nicer. But see below, reverted that to stay closer to chromium\u0027s implementation.",
+      "parentUuid": "be276ab6_189651a3",
+      "range": {
+        "startLine": 138,
+        "startChar": 2,
+        "endLine": 138,
+        "endChar": 10
+      },
+      "revId": "e1678f985136548f031276db358daafd98f8d1a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "84184f3e_d48f3eac",
@@ -72,6 +96,24 @@
       "side": 1,
       "message": "we\u0027re just copying Chromium\u0027s extra safety here (https://source.chromium.org/chromium/chromium/src/+/main:base/bit_cast.h), I wouldn\u0027t diverge from that if we don\u0027t have a reason to.",
       "parentUuid": "84184f3e_d48f3eac",
+      "revId": "e1678f985136548f031276db358daafd98f8d1a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "389ef009_7a4decaa",
+        "filename": "src/base/macros.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-09-16T12:23:34Z",
+      "side": 1,
+      "message": "Oh, I wasn\u0027t aware that this is copied from chromium. I added that as a comment and kept the old style.\nDoes that mean that we should replace existing uses of `std::bit_cast` by `base::bit_cast`? And maybe have a presubmit check?",
+      "parentUuid": "8e3e955b_48db434b",
       "revId": "e1678f985136548f031276db358daafd98f8d1a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
