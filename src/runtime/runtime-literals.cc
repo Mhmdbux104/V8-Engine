@@ -671,25 +671,33 @@ RUNTIME_FUNCTION(Runtime_SetPrototypeProperties) {
                                             object_boilerplate_description));
   }
 
-  // Make sure None of the keys we are writing to are setters/getters
-  // TODO(rherouart): if prototype is empty we can skip these checks
+  bool is_default_function_prototype =
+      (js_proto->map()->is_dictionary_map() &&
+       js_proto->property_dictionary()->NumberOfElements() == 0 &&
+       js_proto->map()->prototype()->map() ==
+           *isolate->object_function_prototype_map());
+
   int length = object_boilerplate_description->boilerplate_properties_count();
-  for (int index = 0; index < length; index++) {
-    PropertyDescriptor desc;
-    DirectHandle<Object> key(object_boilerplate_description->name(index),
-                             isolate);
-    PropertyKey lookup_key(isolate, key);
+  if (!is_default_function_prototype) {
+    // Make sure None of the keys we are writing to are setters/getters
+    // TODO(rherouart): if prototype is empty we can skip these checks
+    for (int index = 0; index < length; index++) {
+      PropertyDescriptor desc;
+      DirectHandle<Object> key(object_boilerplate_description->name(index),
+                               isolate);
+      PropertyKey lookup_key(isolate, key);
 
-    LookupIterator it(isolate, js_proto, lookup_key,
-                      LookupIterator::PROTOTYPE_CHAIN);
+      LookupIterator it(isolate, js_proto, lookup_key,
+                        LookupIterator::PROTOTYPE_CHAIN);
 
-    if (it.state() == LookupIterator::NOT_FOUND) {
-      continue;
-    }
-    if (it.state() != LookupIterator::DATA || it.IsReadOnly()) {
-      RETURN_RESULT_OR_FAILURE(
-          isolate, SetPrototypePropertiesSlow(isolate, context, obj,
+      if (it.state() == LookupIterator::NOT_FOUND) {
+        continue;
+      }
+      if (it.state() != LookupIterator::DATA || it.IsReadOnly()) {
+        RETURN_RESULT_OR_FAILURE(isolate, SetPrototypePropertiesSlow(
+                                              isolate, context, obj,
                                               object_boilerplate_description));
+      }
     }
   }
 
@@ -710,9 +718,17 @@ RUNTIME_FUNCTION(Runtime_SetPrototypeProperties) {
 
     DirectHandle<String> name = Cast<String>(key);
     DCHECK(!name->IsArrayIndex());
-    JSObject::SetOwnPropertyIgnoreAttributes(js_proto, name, value, NONE)
-        .Check();
-
+    if (!is_default_function_prototype) {
+      JSObject::SetOwnPropertyIgnoreAttributes(js_proto, name, value, NONE)
+          .Check();
+    } else {
+      DCHECK(!IsTheHole(*value));
+      LookupIterator it(isolate, js_proto, name, LookupIterator::OWN);
+      Object::TransitionAndWriteDataProperty(&it, value, NONE, Just(kDontThrow),
+                                             StoreOrigin::kNamed)
+          .Check();
+      ;
+    }
     result = value;
   }
 
