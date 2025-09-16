@@ -290,6 +290,14 @@ constexpr auto Compare_BaselineDescriptor::registers() {
 }
 
 // static
+constexpr auto Compare_WithFeedbackSlotDescriptor::registers() {
+  // a1: left operand
+  // a0: right operand
+  // a2: feedback value slot
+  return RegisterArray(a1, a0, a2);
+}
+
+// static
 constexpr auto BinaryOpDescriptor::registers() { return RegisterArray(a1, a0); }
 
 // static

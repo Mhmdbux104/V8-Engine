@@ -577,6 +577,7 @@ constexpr bool CanTriggerGC(T... properties) {
   F(GetAbstractModuleSource, 0, 1)                                       \
   F(GetCallable, 1, 1)                                                   \
   F(GetFeedback, 1, 1)                                                   \
+  F(GetEmbeddedFeedback, 1, 1)                                           \
   F(GetFunctionForCurrentFrame, 0, 1)                                    \
   F(GetInitializerFunction, 1, 1)                                        \
   F(GetOptimizationStatus, 1, 1)                                         \
