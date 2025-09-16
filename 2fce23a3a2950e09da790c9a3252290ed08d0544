@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eae49acf_29ed309d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-09-16T12:53:12Z",
+      "side": 1,
+      "message": "First review...",
+      "revId": "2fce23a3a2950e09da790c9a3252290ed08d0544",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db9f99a9_258b3a64",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 8680,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-09-16T12:53:12Z",
+      "side": 1,
+      "message": "I would not use this constructor.\nJust pass what you need. You can also use Graph* to get the zone and GetRootConstant.",
+      "range": {
+        "startLine": 8680,
+        "startChar": 41,
+        "endLine": 8680,
+        "endChar": 62
+      },
+      "revId": "2fce23a3a2950e09da790c9a3252290ed08d0544",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dce8e69d_c626b729",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 6119,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-09-16T12:53:12Z",
+      "side": 1,
+      "message": "What\u0027s this used for?",
+      "range": {
+        "startLine": 6119,
+        "startChar": 2,
+        "endLine": 6119,
+        "endChar": 15
+      },
+      "revId": "2fce23a3a2950e09da790c9a3252290ed08d0544",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54145d54_43d8cc3b",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 6138,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-09-16T12:53:12Z",
+      "side": 1,
+      "message": "What\u0027s the benefit of this?",
+      "range": {
+        "startLine": 6138,
+        "startChar": 1,
+        "endLine": 6138,
+        "endChar": 25
+      },
+      "revId": "2fce23a3a2950e09da790c9a3252290ed08d0544",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df1f04ea_8ddf5efe",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 6446,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-09-16T12:53:12Z",
+      "side": 1,
+      "message": "just DCHECK_EQ(type_, kDefault)",
+      "range": {
+        "startLine": 6445,
+        "startChar": 6,
+        "endLine": 6446,
+        "endChar": 22
+      },
+      "revId": "2fce23a3a2950e09da790c9a3252290ed08d0544",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0bf312c5_e651cbd1",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 6828,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-09-16T12:53:12Z",
+      "side": 1,
+      "message": "I don\u0027t see the huge benefit of this.",
+      "range": {
+        "startLine": 6702,
+        "startChar": 0,
+        "endLine": 6828,
+        "endChar": 2
+      },
+      "revId": "2fce23a3a2950e09da790c9a3252290ed08d0544",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
