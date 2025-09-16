@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbb5e799_979a155b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-09-16T08:40:13Z",
+      "side": 1,
+      "message": "thanks!",
+      "revId": "aaa407bee1aa15a901f61273e15da553d8e04ea9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9ad08f7d_32818b55",
@@ -48,6 +65,24 @@
       "writtenOn": "2025-09-15T12:41:37Z",
       "side": 1,
       "message": "It appears slightly strange to me that `OutsideSandbox(addr) !\u003d !InsideSandbox(addr)` for non-sandboxed builds. I understand why it\u0027s convienent to assume `true` for the checks, but perhaps would it be more intuitive not to SBXCHECK on the callsites if  `V8_ENABLE_SANDBOX` is false?",
+      "revId": "aaa407bee1aa15a901f61273e15da553d8e04ea9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99e4771d_be606f98",
+        "filename": "src/sandbox/sandbox.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-09-16T08:40:13Z",
+      "side": 1,
+      "message": "Not only for sandboxed builds but also for partially reserved sandboxes (that was the bug why I had to revert the previous version).\n\nFor partially reserved sandboxes, some values are inside the sandbox address space but not inside the reservation. For those we need to make both InsideSandbox(value) and OutsideSandbox(value) return true.\n\n-\u003e We need to always know whether we\u0027re asserting that \"something is outside\" or that \"something is inside\". We can never use SBXCHECK(!InsideSancbox(...)); or SBXCHECK(!OutsideSandbox(...)).\n\nAs the partially reserved sandboxes have some values where InsideSandbox and OutsideSandbox both return true, I think it makes sense to extend that to non-sandboxed platforms: there all values are such values, and the SBXCHECKs always pass.\n\nWe could make non-sandboxed builds say \"nothing is inside the sandbox\" and then wrap the SBXCHECK(InsideSandbox(value)); inside #ifdef V8_SANDBOX (OutsideSandbox checks could still stay as is), but I don\u0027t think that version would be neater than this version..\n\n(Can still do a follow up if we figure out a neater solution!)",
+      "parentUuid": "9ad08f7d_32818b55",
       "revId": "aaa407bee1aa15a901f61273e15da553d8e04ea9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
