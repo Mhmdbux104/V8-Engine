@@ -39,6 +39,7 @@
 #include "src/maglev/maglev-code-gen-state.h"
 #endif
 #include "src/maglev/maglev-compilation-unit.h"
+#include "src/maglev/maglev-graph-builder.h"
 #include "src/maglev/maglev-graph-labeller.h"
 #include "src/maglev/maglev-graph-processor.h"
 #include "src/maglev/maglev-ir-inl.h"
@@ -1185,8 +1186,8 @@ void AllocationBlock::TryPretenure() {
   }
   allocation_type_ = AllocationType::kOld;
   for (auto alloc : allocation_list_) {
-    alloc->object()->ForEachInput(
-        [&](ValueNode* value) { TryPretenure(value); });
+    alloc->object()->ForEachSlot(
+        [&](ValueNode* value, vobj::Field desc) { TryPretenure(value); });
   }
 }
 
@@ -8660,6 +8661,69 @@ RangeType ValueNode::GetRange() const {
       }
     default:
       return {};
+  }
+}
+
+#define DEF_VIRTUAL_OBJECT_AS(NAME)                      \
+  const Virtual##NAME* VirtualObject::As##NAME() const { \
+    DCHECK(Is##NAME());                                  \
+    return static_cast<const Virtual##NAME*>(this);      \
+  }                                                      \
+  Virtual##NAME* VirtualObject::As##NAME() {             \
+    DCHECK(Is##NAME());                                  \
+    return static_cast<Virtual##NAME*>(this);            \
+  }
+MAGLEV_VIRTUAL_OBJECT_TYPE_LIST(DEF_VIRTUAL_OBJECT_AS)
+#undef DEF_VIRTUAL_OBJECT_AS
+
+VirtualObject::VirtualObject(uint64_t bitfield,
+                             const vobj::VirtualObjectCtorArgs& cargs,
+                             compiler::MapRef map, uint32_t slot_count)
+    : Base(bitfield),
+      map_(map),
+      id_(cargs.id),
+      type_(kDefault),
+      object_layout_(cargs.object_layout) {
+  DCHECK(has_static_map());
+  ValueNode** slots =
+      cargs.builder->zone()->AllocateArray<ValueNode*>(slot_count);
+  // TODO(jgruber): Slots shouldn't be initialized with the filler map now
+  // that slots may represent untagged fields. Consider simply initializing
+  // with nullptr.
+  std::fill_n(slots, slot_count,
+              cargs.builder->GetRootConstant(RootIndex::kOnePointerFillerMap));
+  slots_ = {slot_count, slots};
+}
+
+VirtualFixedArray::VirtualFixedArray(uint64_t bitfield,
+                                     const vobj::VirtualObjectCtorArgs& cargs,
+                                     base::Vector<ValueNode* const> values)
+    : Base(bitfield, cargs, cargs.builder->broker()->fixed_array_map(),
+           SlotCountForLength(values.length())) {
+  const int length = values.length();
+  DCHECK_NE(length, 0);  // Use kEmptyFixedArray instead.
+  // TODO(jgruber): This is a smi field. Do we prefer creating the int32
+  // constant first?
+  set_length(cargs.builder->GetInt32Constant(length));
+  for (int i = 0; i < length; i++) {
+    DCHECK_NOT_NULL(values[i]);
+    set_element(i, values[i]);
+  }
+}
+
+VirtualFixedDoubleArray::VirtualFixedDoubleArray(
+    uint64_t bitfield, const vobj::VirtualObjectCtorArgs& cargs,
+    base::Vector<ValueNode* const> values)
+    : Base(bitfield, cargs, cargs.builder->broker()->fixed_double_array_map(),
+           SlotCountForLength(values.length())) {
+  const int length = values.length();
+  DCHECK_NE(length, 0);  // Use kEmptyFixedArray instead.
+  // TODO(jgruber): This is a smi field. Do we prefer creating the int32
+  // constant first?
+  set_length(cargs.builder->GetInt32Constant(length));
+  for (int i = 0; i < length; i++) {
+    DCHECK_NOT_NULL(values[i]);
+    set_element(i, values[i]);
   }
 }
 
