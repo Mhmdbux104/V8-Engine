@@ -16,6 +16,115 @@
       "message": "PTAL",
       "revId": "77ff05b6e25bdd7851819b999c263f9bddab4307",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d35cab96_92b0bce1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-09-16T14:56:48Z",
+      "side": 1,
+      "message": "LGTM with comments",
+      "revId": "77ff05b6e25bdd7851819b999c263f9bddab4307",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df47e83d_630a5504",
+        "filename": "test/unittests/wasm/simd-cross-compiler-determinism-fuzztest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-09-16T14:56:48Z",
+      "side": 1,
+      "message": "Nit: `TestTernOp` or even better `TestTernaryOp`?",
+      "range": {
+        "startLine": 19,
+        "startChar": 7,
+        "endLine": 19,
+        "endChar": 17
+      },
+      "revId": "77ff05b6e25bdd7851819b999c263f9bddab4307",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16d4710f_1bbcb847",
+        "filename": "test/unittests/wasm/simd-cross-compiler-determinism-fuzztest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-09-16T14:56:48Z",
+      "side": 1,
+      "message": "Same as above, if we abbreviate names, we should at least start the next part with an uppercase letter.",
+      "range": {
+        "startLine": 52,
+        "startChar": 10,
+        "endLine": 52,
+        "endChar": 25
+      },
+      "revId": "77ff05b6e25bdd7851819b999c263f9bddab4307",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af2db8e8_bb0267e2",
+        "filename": "test/unittests/wasm/simd-cross-compiler-determinism-fuzztest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-09-16T14:56:48Z",
+      "side": 1,
+      "message": "Where do these numbers come from? Those seem very specific, maybe it would be a better option if we just used a plain `std::vector` instead that is cached inside the `SimdCrossCompilerDeterminismTest` assuming that doesn\u0027t get recreated on each run?",
+      "range": {
+        "startLine": 61,
+        "startChar": 40,
+        "endLine": 61,
+        "endChar": 47
+      },
+      "revId": "77ff05b6e25bdd7851819b999c263f9bddab4307",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7996abcd_4ae27c49",
+        "filename": "test/unittests/wasm/simd-cross-compiler-determinism-fuzztest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-09-16T14:56:48Z",
+      "side": 1,
+      "message": "Does the order matter for what turbofan does? Just trying to figure out if this is just a set of configurations or if we think that covers all interesting combinations.",
+      "range": {
+        "startLine": 124,
+        "startChar": 37,
+        "endLine": 124,
+        "endChar": 66
+      },
+      "revId": "77ff05b6e25bdd7851819b999c263f9bddab4307",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
