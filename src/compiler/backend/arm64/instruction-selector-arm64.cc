@@ -2560,7 +2560,7 @@ void EmitInt32MulWithOverflow(InstructionSelector* selector, OpIndex node,
                    g.TempImmediate(32));
   } else {
     InstructionOperand right = g.UseRegister(mul.right());
-    selector->Emit(kArm64Smull, result, left, right);
+    selector->Emit(kArm64Mul32, result, left, right);
   }
 
   InstructionCode opcode =
