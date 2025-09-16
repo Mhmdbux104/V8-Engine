@@ -464,13 +464,15 @@ void MacroAssembler::RecordWriteField(Register object, int offset,
   // catch stores of Smis and read-only objects.
   Label done;
 
-#if V8_STATIC_ROOTS_BOOL
   if (ro_check == ReadOnlyCheck::kInline) {
+#if CONTIGUOUS_COMPRESSED_READ_ONLY_SPACE_BOOL
+    JumpIfUnsignedLessThan(value, kContiguousReadOnlyReservationSize, &done);
+#elif V8_STATIC_ROOTS_BOOL
     // Quick check for Read-only and small Smi values.
     static_assert(StaticReadOnlyRoot::kLastAllocatedRoot < kRegularPageSize);
     JumpIfUnsignedLessThan(value, kRegularPageSize, &done);
-  }
 #endif  // V8_STATIC_ROOTS_BOOL
+  }
 
   // Skip barrier if writing a smi.
   if (smi_check == SmiCheck::kInline) {
@@ -1262,13 +1264,16 @@ void MacroAssembler::RecordWrite(Register object, Register slot_address,
   // young generation.
   Label done;
 
-#if V8_STATIC_ROOTS_BOOL
   if (ro_check == ReadOnlyCheck::kInline) {
-    // Quick check for Read-only and small Smi values.
+#if CONTIGUOUS_COMPRESSED_READ_ONLY_SPACE_BOOL
+    // This check is precise and will cover all RO values and smal Smi values.
+    JumpIfUnsignedLessThan(value, kContiguousReadOnlyReservationSize, &done);
+#elif V8_STATIC_ROOTS_BOOL
+    // Quick check for static read-only roots and small Smi values.
     static_assert(StaticReadOnlyRoot::kLastAllocatedRoot < kRegularPageSize);
     JumpIfUnsignedLessThan(value, kRegularPageSize, &done);
-  }
 #endif  // V8_STATIC_ROOTS_BOOL
+  }
 
   if (smi_check == SmiCheck::kInline) {
     // Skip barrier if writing a smi.
@@ -1289,8 +1294,16 @@ void MacroAssembler::RecordWrite(Register object, Register slot_address,
     movq(kScratchDoubleReg, slot_address);
     Register scratch0 = slot_address;
     CheckMarkBit(object, kScratchRegister, scratch0, carry, &done);
+#if CONTIGUOUS_COMPRESSED_READ_ONLY_SPACE_BOOL
+    // If we didn't do a precise RO space check already (see above) we need to
+    // do it here.
+    if (ro_check != ReadOnlyCheck::kInline) {
+      JumpIfUnsignedLessThan(value, kContiguousReadOnlyReservationSize, &done);
+    }
+#else   // !CONTIGUOUS_COMPRESSED_READ_ONLY_SPACE_BOOL
     CheckPageFlag(value, kScratchRegister, MemoryChunk::kIsInReadOnlyHeapMask,
                   not_zero, &done, Label::kFar);
+#endif  // !CONTIGUOUS_COMPRESSED_READ_ONLY_SPACE_BOOL
     CheckMarkBit(value, kScratchRegister, scratch0, carry, &done);
     movq(slot_address, kScratchDoubleReg);
     bind(&stub_call);

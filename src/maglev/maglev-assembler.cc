@@ -559,7 +559,9 @@ void MaglevAssembler::CheckAndEmitDeferredWriteBarrier(
     AssertNotSmi(value);
   }
 
-#if V8_STATIC_ROOTS_BOOL
+#if CONTIGUOUS_COMPRESSED_READ_ONLY_SPACE_BOOL
+  JumpIfUnsignedLessThan(value, kContiguousReadOnlyReservationSize, *done);
+#elif V8_STATIC_ROOTS_BOOL
   // Quick check for Read-only and small Smi values.
   static_assert(StaticReadOnlyRoot::kLastAllocatedRoot < kRegularPageSize);
   JumpIfUnsignedLessThan(value, kRegularPageSize, *done);

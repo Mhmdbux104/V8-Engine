@@ -3951,13 +3951,16 @@ void MacroAssembler::RecordWriteField(
   // catch stores of Smis and read-only objects.
   Label done;
 
-#if V8_STATIC_ROOTS_BOOL
   if (ro_check == ReadOnlyCheck::kInline) {
-    // Quick check for Read-only and small Smi values.
+#if CONTIGUOUS_COMPRESSED_READ_ONLY_SPACE_BOOL
+    // This check is precise and will cover all RO values and small Smi values.
+    JumpIfUnsignedLessThan(value, kContiguousReadOnlyReservationSize, &done);
+#elif V8_STATIC_ROOTS_BOOL
+    // Quick check for static read-only roots and small Smi values.
     static_assert(StaticReadOnlyRoot::kLastAllocatedRoot < kRegularPageSize);
     JumpIfUnsignedLessThan(value, kRegularPageSize, &done);
-  }
 #endif  // V8_STATIC_ROOTS_BOOL
+  }
 
   // Skip the barrier if writing a smi.
   if (smi_check == SmiCheck::kInline) {
@@ -4548,13 +4551,16 @@ void MacroAssembler::RecordWrite(Register object, Operand offset,
   // young generation.
   Label done;
 
-#if V8_STATIC_ROOTS_BOOL
   if (ro_check == ReadOnlyCheck::kInline) {
-    // Quick check for Read-only and small Smi values.
+#if CONTIGUOUS_COMPRESSED_READ_ONLY_SPACE_BOOL
+    // This check is precise and will cover all RO values and small Smi values.
+    JumpIfUnsignedLessThan(value, kContiguousReadOnlyReservationSize, &done);
+#elif V8_STATIC_ROOTS_BOOL
+    // Quick check for static read-only roots and small Smi values.
     static_assert(StaticReadOnlyRoot::kLastAllocatedRoot < kRegularPageSize);
     JumpIfUnsignedLessThan(value, kRegularPageSize, &done);
-  }
 #endif  // V8_STATIC_ROOTS_BOOL
+  }
 
   if (smi_check == SmiCheck::kInline) {
     DCHECK_EQ(0, kSmiTag);
