@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23eb9a35_73c76cda",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-09-16T08:31:39Z",
+      "side": 1,
+      "message": "ptal.\n\nWe actually already have fuzzer coverage because I added mjsunit tests and the fuzzers pick those up, but this CL will give us more explicit coverage.",
+      "revId": "ca47a489b09a893ebcbc7141495e2f5dc2e9d880",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
