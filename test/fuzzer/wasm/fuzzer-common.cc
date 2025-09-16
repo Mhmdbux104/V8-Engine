@@ -761,8 +761,8 @@ int ExecuteAgainstReference(Isolate* isolate,
   CHECK(ref_result_traced.should_execute_non_reference);
 
   // Copy the traces from the reference run to preserve them.
-  wasm::MemoryTrace memory_trace = traces.memory_trace;
-  wasm::GlobalTrace global_trace = traces.global_trace;
+  wasm::MemoryTrace memory_trace = std::move(traces.memory_trace);
+  wasm::GlobalTrace global_trace = std::move(traces.global_trace);
   // Reset the vectors to store the traces for the actual run.
   traces.memory_trace.clear();
   traces.global_trace.clear();
@@ -804,31 +804,17 @@ int ExecuteAgainstReference(Isolate* isolate,
 
   if (should_trace_memory) {
     std::ostringstream ss;
-    ss << "\nMemory trace of the actual run.\n";
-    for (uint32_t i = 0; i < memory_trace.size(); ++i) {
-      PrintMemoryTraceString(memory_trace[i], native_module, ss);
-      ss << "\n";
-    }
-    ss << "\nMemory trace of the reference run.\n";
-    for (uint32_t i = 0; i < ref_memory_trace.size(); ++i) {
-      PrintMemoryTraceString(ref_memory_trace[i], native_module, ss);
-      ss << "\n";
-    }
+    ss << "\nMemory trace.\n";
+    CompareAndPrintMemoryTraces(memory_trace, ref_memory_trace, native_module,
+                                ss);
     base::OS::PrintError("%s", ss.str().c_str());
   }
 
   if (should_trace_globals) {
     std::ostringstream ss;
-    ss << "\nGlobal trace of the actual run.\n";
-    for (uint32_t i = 0; i < global_trace.size(); ++i) {
-      PrintGlobalTraceString(global_trace[i], native_module, ss);
-      ss << "\n";
-    }
-    ss << "\nGlobal trace of the reference run.\n";
-    for (uint32_t i = 0; i < ref_global_trace.size(); ++i) {
-      PrintGlobalTraceString(ref_global_trace[i], native_module, ss);
-      ss << "\n";
-    }
+    ss << "\nGlobal trace.\n";
+    CompareAndPrintGlobalTraces(global_trace, ref_global_trace, native_module,
+                                ss);
     base::OS::PrintError("%s", ss.str().c_str());
   }
 

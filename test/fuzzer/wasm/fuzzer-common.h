@@ -102,6 +102,14 @@ class WasmExecutionFuzzer {
                               ZoneBuffer* buffer) = 0;
 };
 
+bool GlobalsMatch(Isolate* isolate, const WasmModule* module,
+                  Tagged<WasmTrustedInstanceData> instance_data,
+                  Tagged<WasmTrustedInstanceData> ref_instance_data,
+                  bool print_difference);
+bool MemoriesMatch(Isolate* isolate, const WasmModule* module,
+                   Tagged<WasmTrustedInstanceData> instance_data,
+                   Tagged<WasmTrustedInstanceData> ref_instance_data,
+                   bool print_difference);
 bool ValuesEquivalent(const WasmValue& init_lhs, const WasmValue& init_rhs,
                       Isolate* isolate);
 void PrintValue(std::ostream& os, const WasmValue& value);

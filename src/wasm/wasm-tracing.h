@@ -49,7 +49,16 @@ struct GlobalTraceEntry {
   wasm::ValueKind kind;
   bool is_store;
 
-  uint8_t value_bytes[16];
+  // The value_bytes should be initialized to zero so that the memcmp in the
+  // equality operator below works regardless of the ValueKind.
+  uint8_t value_bytes[16]{};
+
+  bool operator==(const GlobalTraceEntry& other) const {
+    return (function_index == other.function_index) &&
+           (global_index == other.global_index) &&
+           (is_store == other.is_store) && (kind == other.kind) &&
+           (memcmp(value_bytes, other.value_bytes, sizeof(value_bytes)) == 0);
+  }
 };
 
 struct MemoryTraceEntry {
@@ -61,7 +70,17 @@ struct MemoryTraceEntry {
   MachineRepresentation representation;
   bool is_store;
 
-  uint8_t value_bytes[16];
+  // The value_bytes should be initialized to zero so that the memcmp in the
+  // equality operator below works regardless of the representation.
+  uint8_t value_bytes[16]{};
+
+  bool operator==(const MemoryTraceEntry& other) const {
+    return (function_index == other.function_index) &&
+           (mem_index == other.mem_index) && (is_store == other.is_store) &&
+           (representation == other.representation) &&
+           (offset == other.offset) &&
+           (memcmp(value_bytes, other.value_bytes, sizeof(value_bytes)) == 0);
+  }
 };
 
 using GlobalTrace = std::vector<GlobalTraceEntry>;
@@ -84,6 +103,14 @@ V8_EXPORT_PRIVATE void PrintMemoryTraceString(
 V8_EXPORT_PRIVATE void PrintGlobalTraceString(
     wasm::GlobalTraceEntry& trace_entry, wasm::NativeModule* native_module,
     std::ostream& outs);
+// This function compares two memory traces and prints the differences.
+V8_EXPORT_PRIVATE void CompareAndPrintMemoryTraces(
+    wasm::MemoryTrace& memory_trace, wasm::MemoryTrace& ref_memory_trace,
+    NativeModule* native_module, std::ostream& outs);
+// This function compares two global traces and prints the differences.
+V8_EXPORT_PRIVATE void CompareAndPrintGlobalTraces(
+    wasm::GlobalTrace& global_trace, wasm::GlobalTrace& ref_global_trace,
+    NativeModule* native_module, std::ostream& outs);
 
 }  // namespace v8::internal::wasm
 

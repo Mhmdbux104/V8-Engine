@@ -13,6 +13,7 @@
 #include "src/base/memory.h"
 #include "src/wasm/function-body-decoder.h"
 #include "src/wasm/wasm-opcodes-inl.h"
+#include "v8-internal.h"
 
 namespace v8::internal::wasm {
 
@@ -42,6 +43,7 @@ static void PrintMemoryTraceValue(uint8_t* ptr, const char* type_str,
   } else {
     outs << value << " / 0x" << std::hex << hex_value;
   }
+  outs << std::dec;
 }
 
 void PrintMemoryTraceString(wasm::MemoryTraceEntry& trace_entry,
@@ -100,7 +102,7 @@ void PrintMemoryTraceString(wasm::MemoryTraceEntry& trace_entry,
            << std::hex << std::setw(8) << std::setfill('0') << a << " "
            << std::setw(8) << std::setfill('0') << b << " " << std::setw(8)
            << std::setfill('0') << c << " " << std::setw(8) << std::setfill('0')
-           << d;
+           << d << std::dec;
       break;
     }
     default:
@@ -123,14 +125,158 @@ void PrintGlobalTraceString(wasm::GlobalTraceEntry& trace_entry,
   const wasm::WasmModule* module = native_module->module();
   wasm::CanonicalValueType type =
       module->canonical_type(module->globals[trace_entry.global_index].type);
-  wasm::WasmValue value = wasm::WasmValue(trace_entry.value_bytes, type);
 
   outs << std::left << std::setw(8) << ExecutionTierToString(trace_entry.tier)
        << std::right << " func " << std::setw(5) << trace_entry.function_index
        << ":0x" << std::hex << std::left << std::setw(4)
        << trace_entry.frame_position << std::dec << " "
        << wasm::WasmOpcodes::OpcodeName(opcode) << " "
-       << trace_entry.global_index << " val: " << type.name() << ":"
-       << value.to_string();
+       << trace_entry.global_index << " val: " << type.name() << ":";
+
+  if (type.is_numeric()) {
+    wasm::WasmValue value = wasm::WasmValue(trace_entry.value_bytes, type);
+    outs << value.to_string();
+  } else {
+    Address addr = base::ReadUnalignedValue<Address>(
+        reinterpret_cast<Address>(trace_entry.value_bytes));
+    outs << "0x" << std::hex << addr << std::dec;
+  }
 }
+
+template <typename TraceEntry, typename PrintEntryFunc>
+void CompareAndPrintTraces(std::vector<TraceEntry>& trace,
+                           std::vector<TraceEntry>& ref_trace,
+                           NativeModule* native_module, std::ostream& outs,
+                           PrintEntryFunc print_entry) {
+  CHECK_EQ(trace.size(), ref_trace.size());
+
+  static constexpr size_t kMaxTracesToPrint = 50;
+  static constexpr size_t kFirstMismatchContextSize = 10;
+
+  // If the trace is small enough, just print everything.
+  if (trace.size() <= kMaxTracesToPrint) {
+    uint32_t mismatches = 0;
+    for (size_t i = 0; i < trace.size(); ++i) {
+      if (trace[i] != ref_trace[i]) {
+        outs << "Mismatch @ line " << (i + 1) << "\n";
+        outs << "  Reference: ";
+        print_entry(ref_trace[i], native_module, outs);
+        outs << "\n  Actual:    ";
+        print_entry(trace[i], native_module, outs);
+        mismatches++;
+      } else {
+        print_entry(trace[i], native_module, outs);
+      }
+      outs << "\n";
+    }
+    if (mismatches == 0) {
+      outs << "Traces are identical (" << trace.size() << " entries).\n";
+    } else {
+      outs << "Found " << mismatches << " mismatches in " << trace.size()
+           << " entries.\n";
+    }
+    return;
+  }
+
+  // Get the indices of each mismatch.
+  std::vector<size_t> mismatch_indices;
+  for (size_t i = 0; i < trace.size(); ++i) {
+    if (trace[i] != ref_trace[i]) {
+      mismatch_indices.push_back(i);
+    }
+  }
+
+  // If there are no mismatches, print the start and end of the trace.
+  if (mismatch_indices.empty()) {
+    outs << "Traces are identical (" << trace.size() << " entries).\n";
+    size_t half = kMaxTracesToPrint / 2;
+    for (size_t i = 0; i < half; ++i) {
+      print_entry(trace[i], native_module, outs);
+      outs << "\n";
+    }
+    outs << "[...]\n";
+    for (size_t i = trace.size() - half; i < trace.size(); ++i) {
+      print_entry(trace[i], native_module, outs);
+      outs << "\n";
+    }
+    return;
+  }
+
+  // If there are mismatches, print the first mismatch with context and then the
+  // rest of the mismatches.
+  outs << "Found " << mismatch_indices.size() << " mismatches in "
+       << trace.size() << " entries.\n";
+
+  size_t first_mismatch_idx = mismatch_indices[0];
+  outs << "\nContext around the first mismatch at line "
+       << (first_mismatch_idx + 1) << ":\n";
+  size_t start_context = (first_mismatch_idx > kFirstMismatchContextSize)
+                             ? (first_mismatch_idx - kFirstMismatchContextSize)
+                             : 0;
+  size_t end_context = std::min(
+      trace.size(), first_mismatch_idx + kFirstMismatchContextSize + 1);
+
+  for (size_t i = start_context; i < end_context; ++i) {
+    if (trace[i] != ref_trace[i]) {
+      outs << "Mismatch @ line " << (i + 1) << "\n";
+      outs << "  Reference: ";
+      print_entry(ref_trace[i], native_module, outs);
+      outs << "\n  Actual:    ";
+      print_entry(trace[i], native_module, outs);
+      outs << "\n";
+    } else {
+      outs << "Match    @ line " << (i + 1) << ": ";
+      print_entry(trace[i], native_module, outs);
+      outs << "\n";
+    }
+  }
+
+  // Print the rest of mismatches.
+  size_t last_printed_idx_in_context = end_context - 1;
+
+  size_t mismatches_to_print =
+      std::min(mismatch_indices.size(), kMaxTracesToPrint);
+  for (size_t i = 1; i < mismatches_to_print; ++i) {
+    size_t current_mismatch_idx = mismatch_indices[i];
+
+    // Skip if this mismatch was already shown in the initial context.
+    if (current_mismatch_idx <= last_printed_idx_in_context) {
+      continue;
+    }
+
+    // If there's a gap between this mismatch and the previous one, print
+    // "[...]".
+    if (current_mismatch_idx > mismatch_indices[i - 1] + 1) {
+      outs << "[...]\n";
+    }
+
+    outs << "Mismatch @ line " << (current_mismatch_idx + 1) << "\n";
+    outs << "  Reference: ";
+    print_entry(ref_trace[current_mismatch_idx], native_module, outs);
+    outs << "\n  Actual:    ";
+    print_entry(trace[current_mismatch_idx], native_module, outs);
+    outs << "\n";
+  }
+  if (mismatch_indices.size() > kMaxTracesToPrint) {
+    outs << "[... " << (mismatch_indices.size() - kMaxTracesToPrint)
+         << " more mismatches not shown]\n";
+  }
+}
+
+void CompareAndPrintMemoryTraces(wasm::MemoryTrace& memory_trace,
+                                 wasm::MemoryTrace& ref_memory_trace,
+                                 NativeModule* native_module,
+                                 std::ostream& outs) {
+  CompareAndPrintTraces(memory_trace, ref_memory_trace, native_module, outs,
+                        PrintMemoryTraceString);
+}
+
+void CompareAndPrintGlobalTraces(wasm::GlobalTrace& global_trace,
+                                 wasm::GlobalTrace& ref_global_trace,
+                                 NativeModule* native_module,
+                                 std::ostream& outs) {
+  CompareAndPrintTraces(global_trace, ref_global_trace, native_module, outs,
+                        PrintGlobalTraceString);
+}
+
 }  // namespace v8::internal::wasm
