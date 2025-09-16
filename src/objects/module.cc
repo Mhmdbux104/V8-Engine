@@ -507,8 +507,13 @@ bool Module::IsGraphAsync(Isolate* isolate) const {
     DCHECK_GE(current->status(), kLinked);
 
     if (current->has_toplevel_await()) return true;
+    Tagged<FixedArray> requests = current->info()->module_requests();
     Tagged<FixedArray> requested_modules = current->requested_modules();
     for (int i = 0, length = requested_modules->length(); i < length; ++i) {
+      Tagged<ModuleRequest> request = Cast<ModuleRequest>(requests->get(i));
+      if (request->phase() != ModuleImportPhase::kEvaluation) {
+        continue;
+      }
       Tagged<Module> descendant = Cast<Module>(requested_modules->get(i));
       if (IsSourceTextModule(descendant)) {
         const bool cycle = !visited.insert(descendant).second;
