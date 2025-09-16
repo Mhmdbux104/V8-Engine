@@ -16,6 +16,29 @@
       "message": "ptal",
       "revId": "c0caf2c61041a9c1eea74295d400ac500369302b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "218d4f4d_308c6841",
+        "filename": "src/heap/scavenger.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 884,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-09-16T19:27:24Z",
+      "side": 1,
+      "message": "Why don\u0027t we make this conditional (both conditions) on IsGCWithStack()?\n\nIf we don\u0027t have a stack then the GC can treat references weakly, independent of the mode we are in.",
+      "range": {
+        "startLine": 884,
+        "startChar": 47,
+        "endLine": 884,
+        "endChar": 48
+      },
+      "revId": "c0caf2c61041a9c1eea74295d400ac500369302b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
