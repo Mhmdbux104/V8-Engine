@@ -109,6 +109,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e17686b_cf984856",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3751,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2025-09-16T19:40:55Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "ea157d12_04d296e5",
+      "range": {
+        "startLine": 3751,
+        "startChar": 14,
+        "endLine": 3751,
+        "endChar": 33
+      },
+      "revId": "c404bf07ace9b89ced89fd73f2c6e058ede2e390",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ea32860e_90807f30",
@@ -122,6 +146,30 @@
       "writtenOn": "2025-09-16T08:35:15Z",
       "side": 1,
       "message": "Didn\u0027t you want to drop this as well?",
+      "range": {
+        "startLine": 133,
+        "startChar": 2,
+        "endLine": 139,
+        "endChar": 49
+      },
+      "revId": "c404bf07ace9b89ced89fd73f2c6e058ede2e390",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "777ea022_40fe47d7",
+        "filename": "src/wasm/wasm-feature-flags.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2025-09-16T19:40:55Z",
+      "side": 1,
+      "message": "Want to keep this for now. It is also used in usage counters.",
+      "parentUuid": "ea32860e_90807f30",
       "range": {
         "startLine": 133,
         "startChar": 2,

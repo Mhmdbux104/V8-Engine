@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c68ebcac_9bb9f4d3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2025-09-16T19:40:55Z",
+      "side": 1,
+      "message": "Simplified some of the code.\n\nStill keeping jspi initialization in installConditionalFeatures for now.",
+      "revId": "b1f2339fc914e67522e59dc517de6b0f8903919c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
