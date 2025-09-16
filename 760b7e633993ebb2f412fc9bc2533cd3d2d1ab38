@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9088bc52_8a185c84",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-09-16T07:48:01Z",
+      "side": 1,
+      "message": "Names are intentionally omitted in production builds (unless explicitly enabled) to avoid increasing the binary size.\nAlways having the names available would indeed be convenient for debugging, but it\u0027s not currently an option.\nYou could try using \"Chrome for Testing\" instead (see https://developer.chrome.com/blog/chrome-for-testing/), which I believe should have the names enabled.",
+      "revId": "760b7e633993ebb2f412fc9bc2533cd3d2d1ab38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
