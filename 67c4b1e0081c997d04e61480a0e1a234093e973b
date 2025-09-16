@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac40f5ff_73100604",
+        "filename": "src/heap/marking-visitor-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-09-16T07:58:11Z",
+      "side": 1,
+      "message": "I also reworked this part because it was actually wrong: We are not supposed to look at the contents of objects on black allocated pages as they didn\u0027t go through any synchronization.",
+      "range": {
+        "startLine": 356,
+        "startChar": 54,
+        "endLine": 356,
+        "endChar": 73
+      },
+      "revId": "67c4b1e0081c997d04e61480a0e1a234093e973b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
