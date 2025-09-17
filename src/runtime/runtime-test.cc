@@ -2417,6 +2417,57 @@ RUNTIME_FUNCTION(Runtime_GetFeedback) {
 #endif  // not V8_JITLESS
 }
 
+RUNTIME_FUNCTION(Runtime_GetEmbeddedFeedback) {
+  HandleScope scope(isolate);
+  if (args.length() != 1) {
+    return CrashUnlessFuzzing(isolate);
+  }
+  DirectHandle<Object> function_object = args.at(0);
+  if (!IsJSFunction(*function_object)) return CrashUnlessFuzzing(isolate);
+  DirectHandle<JSFunction> function = Cast<JSFunction>(function_object);
+
+  if (!function->shared()->HasBytecodeArray()) {
+    return CrashUnlessFuzzing(isolate);
+  }
+
+#ifdef V8_JITLESS
+  // No feedback is collected in jitless mode, so tests calling
+  // %GetEmbeddedFeedback don't make sense.
+  return ReadOnlyRoots(isolate).undefined_value();
+#else
+#ifdef OBJECT_PRINT
+  Handle<BytecodeArray> bytecode_array =
+      handle(function->shared()->GetBytecodeArray(isolate), isolate);
+
+  DirectHandle<ArrayList> result = isolate->factory()->NewArrayList(5);
+
+  interpreter::BytecodeArrayIterator it(bytecode_array);
+  for (; !it.done(); it.Advance()) {
+    auto bytecode = it.current_bytecode();
+    if (!interpreter::Bytecodes::IsEmbeddedFeedbackBytecode(bytecode)) {
+      continue;
+    }
+
+    std::ostringstream out;
+    if (interpreter::Bytecodes::IsCompareWithEmbeddedFeedback(bytecode)) {
+      out << "CompareOp:" << it.GetEmbeddedCompareOperationHint();
+    } else {
+      return CrashUnlessFuzzing(isolate);
+    }
+
+    result = ArrayList::Add(
+        isolate, result,
+        isolate->factory()->NewStringFromAsciiChecked(out.str().c_str()));
+  }
+
+  return *isolate->factory()->NewJSArrayWithElements(
+      ArrayList::ToFixedArray(isolate, result));
+#else
+  return ReadOnlyRoots(isolate).undefined_value();
+#endif  // OBJECT_PRINT
+#endif  // not V8_JITLESS
+}
+
 RUNTIME_FUNCTION(Runtime_ArrayBufferDetachForceWasm) {
   HandleScope scope(isolate);
   DisallowGarbageCollection no_gc;
