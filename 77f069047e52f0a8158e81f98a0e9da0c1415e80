@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b509a213_232e55e5",
+        "filename": "src/runtime/runtime-test-wasm.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 564,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-09-17T10:27:39Z",
+      "side": 1,
+      "message": "What do we use this address for?\nThis could move on GC, so how can we use it for any useful comparison?",
+      "range": {
+        "startLine": 562,
+        "startChar": 0,
+        "endLine": 564,
+        "endChar": 30
+      },
+      "revId": "77f069047e52f0a8158e81f98a0e9da0c1415e80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbc95f36_e8bced27",
+        "filename": "src/wasm/wasm-tracing.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-09-17T10:27:39Z",
+      "side": 1,
+      "message": "Wouldn\u0027t it be just as easy to use the `kind` here to only compare the actual used bytes? That would be much easier to understand than zero-initialized memory and hoping that we never reuse any entry and overwrite it with a differently-sized value.",
+      "range": {
+        "startLine": 60,
+        "startChar": 51,
+        "endLine": 60,
+        "endChar": 70
+      },
+      "revId": "77f069047e52f0a8158e81f98a0e9da0c1415e80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e175d2e7_d648e745",
+        "filename": "test/fuzzer/wasm/fuzzer-common.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-09-17T10:27:39Z",
+      "side": 1,
+      "message": "Why are these non-const?",
+      "range": {
+        "startLine": 287,
+        "startChar": 27,
+        "endLine": 288,
+        "endChar": 62
+      },
+      "revId": "77f069047e52f0a8158e81f98a0e9da0c1415e80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "185148f1_bcb3ce8e",
+        "filename": "test/fuzzer/wasm/fuzzer-common.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-09-17T10:27:39Z",
+      "side": 1,
+      "message": "It\u0027s one more character and less cryptic. 😊\n```suggestion\n        outs \u003c\u003c \"Mismatch at line \" \u003c\u003c (i + 1) \u003c\u003c \"\\n\";\n```\n(Also multiple places below.)",
+      "revId": "77f069047e52f0a8158e81f98a0e9da0c1415e80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b069031_105da273",
+        "filename": "test/unittests/wasm/wasm-tracing-unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-09-17T10:27:39Z",
+      "side": 1,
+      "message": "```suggestion\n  EXPECT(result.memory_trace.empty());\n  EXPECT(result.global_trace.empty());\n```",
+      "range": {
+        "startLine": 177,
+        "startChar": 0,
+        "endLine": 178,
+        "endChar": 47
+      },
+      "revId": "77f069047e52f0a8158e81f98a0e9da0c1415e80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d30a3b87_89d31d10",
+        "filename": "test/unittests/wasm/wasm-tracing-unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-09-17T10:27:39Z",
+      "side": 1,
+      "message": "By the way: Can we replace all the find + npos with something like:\n```suggestion\n  EXPECT_THAT(result.global_trace, HasSubstr(\"Found 1 mismatches in 1 entries\"));\n```",
+      "range": {
+        "startLine": 286,
+        "startChar": 0,
+        "endLine": 287,
+        "endChar": 31
+      },
+      "revId": "77f069047e52f0a8158e81f98a0e9da0c1415e80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4335305a_e3344d83",
+        "filename": "test/unittests/wasm/wasm-tracing-unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-09-17T10:27:39Z",
+      "side": 1,
+      "message": "Does this print the GC address? Isn\u0027t that a different value even if the actual \"check if the global has an equivalent value\" returns success?",
+      "range": {
+        "startLine": 290,
+        "startChar": 75,
+        "endLine": 290,
+        "endChar": 77
+      },
+      "revId": "77f069047e52f0a8158e81f98a0e9da0c1415e80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -956,6 +956,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8cb8d6d_26216300",
+        "filename": "test/unittests/wasm/wasm-tracing-unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-09-17T10:27:39Z",
+      "side": 1,
+      "message": "Wow, that\u0027s an unfortunate name then...",
+      "parentUuid": "3bb70750_9b4cc43f",
+      "range": {
+        "startLine": 159,
+        "startChar": 6,
+        "endLine": 159,
+        "endChar": 15
+      },
+      "revId": "0f56301a70bf692f12f9c6abc35c411b571c453f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "43bc6f70_f4160a76",
