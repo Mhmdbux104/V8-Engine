@@ -86,6 +86,24 @@
       "message": "A few questions, otherwise LGTM!",
       "revId": "72230376e65b5ce102ba2933e465f7fd88c76b37",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58054009_471391da",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-09-17T09:10:04Z",
+      "side": 1,
+      "message": "The coverage is about what we hit during compilation, not execution -- since we don\u0027t have static information about the Array\u0027s length, just about the FixedArray inside it, we don\u0027t prune the dead branch where i \u003e array.length, and end up generating code here for something that should at runtime never be taken.\n\nThe enum cache stuff should be fine, it might get into an illegal state if there\u0027s a within-sandbox exploit that mutates the enum cache but that then stays a within-sandbox corruption.",
+      "parentUuid": "b3cbd717_5daf4411",
+      "revId": "72230376e65b5ce102ba2933e465f7fd88c76b37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
