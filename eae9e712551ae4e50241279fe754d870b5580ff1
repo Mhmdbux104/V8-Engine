@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12362f1c_f1e3a54f",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 7161,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-09-17T08:10:35Z",
+      "side": 1,
+      "message": "`IsUndefined` compares the object address against the known root address, so it\u0027s safe even if the object has a forwarding address instead of a map.",
+      "range": {
+        "startLine": 7161,
+        "startChar": 9,
+        "endLine": 7161,
+        "endChar": 20
+      },
+      "revId": "eae9e712551ae4e50241279fe754d870b5580ff1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38c2577e_95884d6a",
+        "filename": "src/objects/js-weak-refs-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-09-17T08:10:35Z",
+      "side": 1,
+      "message": "When called from Scavenger, `unregister_token` is unscavenged and thus is guaranteed to not have a forwarding address.",
+      "range": {
+        "startLine": 89,
+        "startChar": 40,
+        "endLine": 89,
+        "endChar": 56
+      },
+      "revId": "eae9e712551ae4e50241279fe754d870b5580ff1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3de3a9f_899d51ae",
+        "filename": "src/objects/js-weak-refs-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-09-17T08:10:35Z",
+      "side": 1,
+      "message": "`target` is also unscavenged hence safe to use.",
+      "range": {
+        "startLine": 252,
+        "startChar": 33,
+        "endLine": 252,
+        "endChar": 39
+      },
+      "revId": "eae9e712551ae4e50241279fe754d870b5580ff1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
