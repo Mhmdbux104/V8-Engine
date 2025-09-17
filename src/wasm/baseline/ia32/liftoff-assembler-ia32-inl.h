@@ -595,10 +595,6 @@ void LiftoffAssembler::StoreTaggedPointer(Register dst_addr,
   if (v8_flags.disable_write_barriers) return;
 
   if (skip_write_barrier) {
-    if (v8_flags.verify_write_barriers) {
-      CallVerifySkippedWriteBarrierStubSaveRegisters(dst_addr, src,
-                                                     SaveFPRegsMode::kSave);
-    }
     return;
   }
 

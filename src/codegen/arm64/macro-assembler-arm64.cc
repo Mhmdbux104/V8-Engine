@@ -2,6 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#include "src/codegen/macro-assembler.h"
 #if V8_TARGET_ARCH_ARM64
 
 #include <optional>
@@ -3919,21 +3920,29 @@ void MacroAssembler::PreCheckSkippedWriteBarrier(Register object,
 
   Label not_ok;
 
-  // Handle allocation folding: Allow write barrier removal if LAB start <=
-  // object < LAB top.
+  // Handle allocation folding, allow WB removal if:
+  //   LAB start <= last_young_allocation_ < (object address+1) < LAB top
+
   {
     UseScratchRegisterScope temps(this);
     Register scratch1 = temps.AcquireX();
-    // Recompute object address here because scratch was clobbered by
-    // CheckPageFlag.
-    sub(scratch, object, kHeapObjectTag);
-    Ldr(scratch1, MemOperand(kRootRegister,
-                             IsolateData::new_allocation_info_start_offset()));
+
+    // Check LAB start <= last_young_allocation_.
+    ldr(scratch, MemOperand(kRootRegister,
+                            IsolateData::new_allocation_info_start_offset()));
+    ldr(scratch1,
+        MemOperand(kRootRegister, IsolateData::last_young_allocation_offset()));
     cmp(scratch, scratch1);
-    B(Condition::kUnsignedLessThan, &not_ok);
-    Ldr(scratch1, MemOperand(kRootRegister,
-                             IsolateData::new_allocation_info_top_offset()));
-    cmp(scratch, scratch1);
+    B(Condition::kGreaterThan, &not_ok);
+
+    // Check last_young_allocation_ < (object address+1).
+    cmp(scratch1, object);
+    B(Condition::kUnsignedGreaterThanEqual, &not_ok);
+
+    // Check (object address+1) < LAB top.
+    ldr(scratch, MemOperand(kRootRegister,
+                            IsolateData::new_allocation_info_top_offset()));
+    cmp(object, scratch);
     B(Condition::kUnsignedLessThan, ok);
   }
 

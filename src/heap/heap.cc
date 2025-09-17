@@ -6728,6 +6728,7 @@ void Heap::VerifySkippedWriteBarrier(Address object, Address value) {
   } else {
     CHECK(tagged.IsSmi());
   }
+  CHECK(false);
 #else
   UNREACHABLE();
 #endif  // V8_VERIFY_WRITE_BARRIERS
