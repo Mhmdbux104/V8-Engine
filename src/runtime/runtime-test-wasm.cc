@@ -3,6 +3,7 @@
 // found in the LICENSE file.
 
 #include <cinttypes>
+#include <cstring>
 #include <type_traits>
 
 #include "include/v8-wasm.h"
@@ -11,6 +12,7 @@
 #include "src/builtins/builtins-inl.h"
 #include "src/execution/arguments-inl.h"
 #include "src/execution/frames-inl.h"
+#include "src/handles/handles.h"
 #include "src/heap/heap-inl.h"
 #include "src/objects/property-descriptor.h"
 #include "src/objects/smi.h"
@@ -539,6 +541,7 @@ RUNTIME_FUNCTION(Runtime_WasmTraceGlobal) {
 
   wasm::ExecutionTier tier = frame->wasm_code()->tier();
 
+  HandleScope handle_scope(isolate);
   wasm::WasmValue value =
       instance->trusted_data(isolate)->GetGlobalValue(isolate, global);
 
@@ -551,7 +554,15 @@ RUNTIME_FUNCTION(Runtime_WasmTraceGlobal) {
       .is_store = static_cast<bool>(info->is_store),
       .value_bytes = {}};
   CHECK_GE(sizeof(trace_entry.value_bytes), value.type().value_kind_size());
-  value.CopyTo(trace_entry.value_bytes);
+
+  if (value.type().is_numeric()) {
+    value.CopyTo(trace_entry.value_bytes);
+  } else {
+    DirectHandle<Object> ref_handle = value.to_ref();
+    base::WriteUnalignedValue<Address>(
+        reinterpret_cast<Address>(trace_entry.value_bytes),
+        ref_handle.address());
+  }
 
   wasm::WasmTracesForTesting& traces = wasm::GetWasmTracesForTesting();
   if (traces.should_store_trace) {
