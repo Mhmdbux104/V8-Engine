@@ -22,6 +22,30 @@
       },
       "revId": "48b9a6d6d6fd5a2feca196b4e0003fa92356f5a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "817a527e_58e2fba2",
+        "filename": "src/base/cpu.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 4161775
+      },
+      "writtenOn": "2025-09-17T18:01:20Z",
+      "side": 1,
+      "message": "The closest (attribute with target) I could find is the target attribute for avx2: https://chromium.googlesource.com/v8/v8.git/+/refs/heads/main/src/objects/simd.cc#272\n\nDo you prefer if I create a define for the attribute instead of pasting it directly?",
+      "parentUuid": "efc578cd_a112eeca",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 35
+      },
+      "revId": "48b9a6d6d6fd5a2feca196b4e0003fa92356f5a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
