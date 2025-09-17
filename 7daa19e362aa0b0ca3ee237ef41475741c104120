@@ -20,6 +20,98 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cc802101_60156977",
+        "filename": "src/runtime/runtime-literals.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 644,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-09-17T09:42:35Z",
+      "side": 1,
+      "message": "default value to not pass this through everywhere?",
+      "range": {
+        "startLine": 644,
+        "startChar": 76,
+        "endLine": 644,
+        "endChar": 77
+      },
+      "revId": "7daa19e362aa0b0ca3ee237ef41475741c104120",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7053f9f_ee63e187",
+        "filename": "src/runtime/runtime-literals.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 698,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-09-17T09:42:35Z",
+      "side": 1,
+      "message": "this branch and the third look very similar, can we merge them?",
+      "range": {
+        "startLine": 698,
+        "startChar": 6,
+        "endLine": 698,
+        "endChar": 8
+      },
+      "revId": "7daa19e362aa0b0ca3ee237ef41475741c104120",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a31525bc_782aa5f9",
+        "filename": "src/runtime/runtime-literals.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 722,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-09-17T09:42:35Z",
+      "side": 1,
+      "message": "extract to helper",
+      "range": {
+        "startLine": 716,
+        "startChar": 0,
+        "endLine": 722,
+        "endChar": 9
+      },
+      "revId": "7daa19e362aa0b0ca3ee237ef41475741c104120",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c45dc971_111b6e0e",
+        "filename": "src/runtime/runtime-literals.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 748,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-09-17T09:42:35Z",
+      "side": 1,
+      "message": "this is already checked.",
+      "range": {
+        "startLine": 746,
+        "startChar": 0,
+        "endLine": 748,
+        "endChar": 21
+      },
+      "revId": "7daa19e362aa0b0ca3ee237ef41475741c104120",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3e61840d_1b60908a",
         "filename": "src/runtime/runtime-literals.cc",
         "patchSetId": 6
@@ -36,6 +128,29 @@
         "startChar": 0,
         "endLine": 750,
         "endChar": 0
+      },
+      "revId": "7daa19e362aa0b0ca3ee237ef41475741c104120",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54f97bd3_ef5cbf8c",
+        "filename": "src/runtime/runtime-literals.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 754,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-09-17T09:42:35Z",
+      "side": 1,
+      "message": "add a TODO to add a helper for writing the data property directly",
+      "range": {
+        "startLine": 752,
+        "startChar": 7,
+        "endLine": 754,
+        "endChar": 21
       },
       "revId": "7daa19e362aa0b0ca3ee237ef41475741c104120",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
