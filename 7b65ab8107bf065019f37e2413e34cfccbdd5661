@@ -16,6 +16,24 @@
       "message": "It would still print the address, right? Does it print both traces or just one?",
       "revId": "7b65ab8107bf065019f37e2413e34cfccbdd5661",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08c2dfba_46d5e295",
+        "filename": "test/unittests/wasm/wasm-tracing-unittest.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 4208972
+      },
+      "writtenOn": "2025-09-17T14:37:39Z",
+      "side": 1,
+      "message": "Oh, it still prints the address, I just lost the 0x start for the test. It just prints the Trace of the non-reference run, because, before, they actually were identical. I suppose I should print both of them and probably with a message saying that the addresses for the references are not compared?",
+      "parentUuid": "44293bdd_edf2f9f1",
+      "revId": "7b65ab8107bf065019f37e2413e34cfccbdd5661",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
