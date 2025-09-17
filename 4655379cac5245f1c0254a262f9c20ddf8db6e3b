@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b11e8e8_d7f407c4",
+        "filename": "src/codegen/riscv/macro-assembler-riscv.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 805,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-09-17T04:59:40Z",
+      "side": 1,
+      "message": "Maybe give this a better name? It has a singular purpose in this scope.",
+      "revId": "4655379cac5245f1c0254a262f9c20ddf8db6e3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15575b0c_afadb6b8",
+        "filename": "src/codegen/riscv/macro-assembler-riscv.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 806,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-09-17T04:59:40Z",
+      "side": 1,
+      "message": "Here we\u0027re doing an equality comparison, so adjusting for `kHeapObjectTag` seems right.",
+      "revId": "4655379cac5245f1c0254a262f9c20ddf8db6e3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f960900_d5065eab",
+        "filename": "src/codegen/riscv/macro-assembler-riscv.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 824,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-09-17T04:59:40Z",
+      "side": 1,
+      "message": "Doesn\u0027t really feel like a scratch register here. Maybe call it something with temporary instead?",
+      "revId": "4655379cac5245f1c0254a262f9c20ddf8db6e3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7acc0164_7dd1b43a",
+        "filename": "src/codegen/riscv/macro-assembler-riscv.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 825,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-09-17T04:59:40Z",
+      "side": 1,
+      "message": "Is this really necessary? Maybe. It feels you could adjust the comparisons for the `kHeapObjectTag` offset, but it is probably overkill.",
+      "revId": "4655379cac5245f1c0254a262f9c20ddf8db6e3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
