@@ -316,6 +316,30 @@
       },
       "revId": "77f069047e52f0a8158e81f98a0e9da0c1415e80",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0c12ce4_a2926ecd",
+        "filename": "test/unittests/wasm/wasm-tracing-unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-09-17T13:52:17Z",
+      "side": 1,
+      "message": "I think printing the address has some use as it allows identifying \"ah, this is the same object in the `global.get` as we stored in the `global.set` above\".\nBut we shouldn\u0027t treat different addresses as \"Mismatches\" I think.",
+      "parentUuid": "45021741_9598fa91",
+      "range": {
+        "startLine": 290,
+        "startChar": 75,
+        "endLine": 290,
+        "endChar": 77
+      },
+      "revId": "77f069047e52f0a8158e81f98a0e9da0c1415e80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
