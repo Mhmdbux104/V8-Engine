@@ -359,16 +359,41 @@ MaglevInliner::InliningResult MaglevInliner::BuildInlineFunction(
     graph_->Add(bb);
   }
 
-  if (auto alloc = returned_value->TryCast<InlinedAllocation>()) {
-    // TODO(victorgomes): Support eliding VOs.
-    alloc->ForceEscaping();
-#ifdef DEBUG
-    alloc->set_is_returned_value_from_inline_call();
-#endif  // DEBUG
-  }
+  RecursivelyMarkVOsFromInlineCall(returned_value);
   call_node->OverwriteWithReturnValue(returned_value);
 
   return InliningResult::kDone;
+}
+
+void MaglevInliner::RecursivelyMarkVOsFromInlineCall(ValueNode* node) {
+#ifdef ENABLE_SLOW_DCHECKS
+  if (auto alloc = node->TryCast<InlinedAllocation>()) {
+    // TODO(victorgomes): Support eliding VOs.
+    // No need to mark the object escaping, since FindAllocatedWith will
+    // returned nullptr, so essentially we will always escape the object.
+    alloc->set_is_returned_value_from_inline_call();
+    return;
+  }
+  bool skip_backedge = false;
+  if (auto phi = node->TryCast<Phi>()) {
+    if (phi->is_loop_phi()) {
+      skip_backedge = true;
+    }
+  }
+  for (int i = 0; i < node->input_count() - (skip_backedge ? 1 : 0); i++) {
+    ValueNode* input = node->input_node(i);
+    if (input == nullptr) continue;
+    RecursivelyMarkVOsFromInlineCall(input);
+  }
+  if (node->properties().can_eager_deopt()) {
+    node->eager_deopt_info()->ForEachInput(
+        [&](ValueNode* node) { RecursivelyMarkVOsFromInlineCall(node); });
+  }
+  if (node->properties().can_lazy_deopt()) {
+    node->lazy_deopt_info()->ForEachInput(
+        [&](ValueNode* node) { RecursivelyMarkVOsFromInlineCall(node); });
+  }
+#endif  // ENABLE_SLOW_DCHECKS
 }
 
 std::vector<BasicBlock*> MaglevInliner::TruncateGraphAt(BasicBlock* block) {
