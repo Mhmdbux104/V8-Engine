@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "e86eba7b3f64ccec88e750ca1c5af3c32866c94f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c26e1f6_cacd574b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-09-17T13:05:02Z",
+      "side": 1,
+      "message": "Interesting, this was a CL from Oli: https://chromium-review.googlesource.com/c/v8/v8/+/6678673\n\nI wonder if he saw an improvement somewhere. The CL doesn\u0027t say anything,",
+      "revId": "e86eba7b3f64ccec88e750ca1c5af3c32866c94f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
