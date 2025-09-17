@@ -16,6 +16,24 @@
       "message": "Is there a tracking `Bug: ` for this work?",
       "revId": "130fa46c9fc78e31d1e9f68c5847c442a1ae3221",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd2de6db_81199575",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 4197404
+      },
+      "writtenOn": "2025-09-17T13:51:45Z",
+      "side": 1,
+      "message": "Added.",
+      "parentUuid": "f345d87f_1d9e92ad",
+      "revId": "130fa46c9fc78e31d1e9f68c5847c442a1ae3221",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
