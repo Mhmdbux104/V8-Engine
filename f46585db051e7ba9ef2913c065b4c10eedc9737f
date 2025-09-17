@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8663496d_6792c009",
+        "filename": "src/codegen/riscv/assembler-riscv.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-09-17T06:38:22Z",
+      "side": 1,
+      "message": "You\u0027ll be missing a newline if `!CpuFeatures::SupportsWasmSimd128()`.",
+      "revId": "f46585db051e7ba9ef2913c065b4c10eedc9737f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
