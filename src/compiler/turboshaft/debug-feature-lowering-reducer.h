@@ -39,9 +39,73 @@ class DebugFeatureLoweringReducer : public Next {
       DCHECK(__ data()->is_wasm());
       DCHECK(
           !label.has_value());  // String constants are not supported in wasm.
+<<<<<<< PATCH SET (87936c8234929026eb662ece0c5de0a4bfb68550 Revert "[turboshaft] Change BuiltinCallDescriptors to Argume)
+      switch (rep.value()) {
+        case RegisterRepresentation::Word32():
+          __ template WasmCallBuiltinThroughJumptable<
+              BuiltinCallDescriptor::DebugPrintWord32>(__ NoContextConstant(),
+                                                       {label_or_0, input});
+          break;
+        case RegisterRepresentation::Word64():
+          __ template WasmCallBuiltinThroughJumptable<
+              BuiltinCallDescriptor::DebugPrintWord64>(__ NoContextConstant(),
+                                                       {label_or_0, input});
+          break;
+        case RegisterRepresentation::Float32():
+          __ template WasmCallBuiltinThroughJumptable<
+              BuiltinCallDescriptor::DebugPrintFloat32>(__ NoContextConstant(),
+                                                        {label_or_0, input});
+          break;
+        case RegisterRepresentation::Float64():
+          __ template WasmCallBuiltinThroughJumptable<
+              BuiltinCallDescriptor::DebugPrintFloat64>(__ NoContextConstant(),
+                                                        {label_or_0, input});
+          break;
+        case RegisterRepresentation::Tagged():
+          __ template WasmCallBuiltinThroughJumptable<
+              BuiltinCallDescriptor::DebugPrintObject>(__ NoContextConstant(),
+                                                       {label_or_0, input});
+          break;
+        default:
+          // TODO(mliedtke): Support other representations.
+          UNIMPLEMENTED();
+      }
+||||||| BASE      (595dd4597acef7baa3e5574829be873422f0ba7b [turboshaft] Change BuiltinCallDescriptors to Arguments stru)
+      switch (rep.value()) {
+        case RegisterRepresentation::Word32():
+          __ template WasmCallBuiltinThroughJumptable<
+              deprecated::BuiltinCallDescriptor::DebugPrintWord32>(
+              __ NoContextConstant(), {label_or_0, input});
+          break;
+        case RegisterRepresentation::Word64():
+          __ template WasmCallBuiltinThroughJumptable<
+              deprecated::BuiltinCallDescriptor::DebugPrintWord64>(
+              __ NoContextConstant(), {label_or_0, input});
+          break;
+        case RegisterRepresentation::Float32():
+          __ template WasmCallBuiltinThroughJumptable<
+              deprecated::BuiltinCallDescriptor::DebugPrintFloat32>(
+              __ NoContextConstant(), {label_or_0, input});
+          break;
+        case RegisterRepresentation::Float64():
+          __ template WasmCallBuiltinThroughJumptable<
+              deprecated::BuiltinCallDescriptor::DebugPrintFloat64>(
+              __ NoContextConstant(), {label_or_0, input});
+          break;
+        case RegisterRepresentation::Tagged():
+          __ template WasmCallBuiltinThroughJumptable<
+              deprecated::BuiltinCallDescriptor::DebugPrintObject>(
+              __ NoContextConstant(), {label_or_0, input});
+          break;
+        default:
+          // TODO(mliedtke): Support other representations.
+          UNIMPLEMENTED();
+      }
+=======
       __ template WasmCallBuiltinThroughJumptable<Desc>(
           __ NoContextConstant(),
           {.label_or_0 = __ SmiZeroConstant(), .value = value});
+>>>>>>> BASE      (a02bd2eb793ca1b4c4240db5e6920efb324aaeb0 Revert "Reland "[heap] Enable contiguous read-only space"")
 #else
       UNREACHABLE();
 #endif
