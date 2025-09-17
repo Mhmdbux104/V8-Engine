@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "da03f75b_7f8dec77",
+        "filename": "src/runtime/runtime-test-wasm.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 564,
+      "author": {
+        "id": 4208972
+      },
+      "writtenOn": "2025-09-17T13:39:45Z",
+      "side": 1,
+      "message": "We cannot use it for any useful comparison. It is the same behavior as before. The `value.CopyTo` function only works on numeric types, which is why I had to change it. We can\u0027t really compare the value of the traces for references. Is there a way to make the value comparison work? I guess you could probably build a string representation of the struct/array or whatever during runtime and store and compare that?",
+      "parentUuid": "b509a213_232e55e5",
+      "range": {
+        "startLine": 562,
+        "startChar": 0,
+        "endLine": 564,
+        "endChar": 30
+      },
+      "revId": "77f069047e52f0a8158e81f98a0e9da0c1415e80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bbc95f36_e8bced27",
         "filename": "src/wasm/wasm-tracing.h",
         "patchSetId": 5
@@ -37,6 +61,30 @@
       "writtenOn": "2025-09-17T10:27:39Z",
       "side": 1,
       "message": "Wouldn\u0027t it be just as easy to use the `kind` here to only compare the actual used bytes? That would be much easier to understand than zero-initialized memory and hoping that we never reuse any entry and overwrite it with a differently-sized value.",
+      "range": {
+        "startLine": 60,
+        "startChar": 51,
+        "endLine": 60,
+        "endChar": 70
+      },
+      "revId": "77f069047e52f0a8158e81f98a0e9da0c1415e80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c3ce2e6_657c9a6f",
+        "filename": "src/wasm/wasm-tracing.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 4208972
+      },
+      "writtenOn": "2025-09-17T13:39:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bbc95f36_e8bced27",
       "range": {
         "startLine": 60,
         "startChar": 51,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a02c399c_df1e5a7c",
+        "filename": "test/fuzzer/wasm/fuzzer-common.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 4208972
+      },
+      "writtenOn": "2025-09-17T13:39:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e175d2e7_d648e745",
+      "range": {
+        "startLine": 287,
+        "startChar": 27,
+        "endLine": 288,
+        "endChar": 62
+      },
+      "revId": "77f069047e52f0a8158e81f98a0e9da0c1415e80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "185148f1_bcb3ce8e",
@@ -87,6 +159,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4a536f7_2d344d94",
+        "filename": "test/fuzzer/wasm/fuzzer-common.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 4208972
+      },
+      "writtenOn": "2025-09-17T13:39:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "185148f1_bcb3ce8e",
+      "revId": "77f069047e52f0a8158e81f98a0e9da0c1415e80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5b069031_105da273",
@@ -100,6 +190,30 @@
       "writtenOn": "2025-09-17T10:27:39Z",
       "side": 1,
       "message": "```suggestion\n  EXPECT(result.memory_trace.empty());\n  EXPECT(result.global_trace.empty());\n```",
+      "range": {
+        "startLine": 177,
+        "startChar": 0,
+        "endLine": 178,
+        "endChar": 47
+      },
+      "revId": "77f069047e52f0a8158e81f98a0e9da0c1415e80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9bff89cf_851ec95c",
+        "filename": "test/unittests/wasm/wasm-tracing-unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 4208972
+      },
+      "writtenOn": "2025-09-17T13:39:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5b069031_105da273",
       "range": {
         "startLine": 177,
         "startChar": 0,
@@ -133,6 +247,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b62b28ce_38df7a90",
+        "filename": "test/unittests/wasm/wasm-tracing-unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 4208972
+      },
+      "writtenOn": "2025-09-17T13:39:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d30a3b87_89d31d10",
+      "range": {
+        "startLine": 286,
+        "startChar": 0,
+        "endLine": 287,
+        "endChar": 31
+      },
+      "revId": "77f069047e52f0a8158e81f98a0e9da0c1415e80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4335305a_e3344d83",
@@ -146,6 +284,30 @@
       "writtenOn": "2025-09-17T10:27:39Z",
       "side": 1,
       "message": "Does this print the GC address? Isn\u0027t that a different value even if the actual \"check if the global has an equivalent value\" returns success?",
+      "range": {
+        "startLine": 290,
+        "startChar": 75,
+        "endLine": 290,
+        "endChar": 77
+      },
+      "revId": "77f069047e52f0a8158e81f98a0e9da0c1415e80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45021741_9598fa91",
+        "filename": "test/unittests/wasm/wasm-tracing-unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 4208972
+      },
+      "writtenOn": "2025-09-17T13:39:45Z",
+      "side": 1,
+      "message": "Yes, it just prints all the traces of reference values because the address is always different. Should I just drop the printing of the address or try building the string representation?",
+      "parentUuid": "4335305a_e3344d83",
       "range": {
         "startLine": 290,
         "startChar": 75,
