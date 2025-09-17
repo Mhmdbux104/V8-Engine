@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1693ac5d_d65e5733",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-09-17T11:31:55Z",
+      "side": 1,
+      "message": "thanks for having a look; wdyt about this version? it\u0027s necessarily a bit awkward, since i\u0027m adding a 3rd state (no payload, valuenode payload, non-valuenode payload), and many checks are checking either of those 2 states or the negation of them, so, it\u0027s non-trivial to check whether DCHECK(!valuenode payload) actually means DCHECK(no payload) and vice versa, like, how do they want to handle the 3rd option. but this seems to pass the tests so...",
+      "revId": "0ee88e238b000e367550b6d68e342dfa1d955347",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ed0dd323_0364bf22",
@@ -31,6 +48,30 @@
       "writtenOn": "2025-09-17T10:09:42Z",
       "side": 1,
       "message": "nit: I guess these could now be `return SetAcc...`",
+      "range": {
+        "startLine": 7789,
+        "startChar": 0,
+        "endLine": 7790,
+        "endChar": 34
+      },
+      "revId": "0ee88e238b000e367550b6d68e342dfa1d955347",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d56a594_952e2db3",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 7790,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-09-17T11:31:55Z",
+      "side": 1,
+      "message": "no :)",
+      "parentUuid": "ed0dd323_0364bf22",
       "range": {
         "startLine": 7789,
         "startChar": 0,
@@ -64,6 +105,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e5907cc_fc15d494",
+        "filename": "src/maglev/maglev-reducer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-09-17T11:31:55Z",
+      "side": 1,
+      "message": "Renamed to kDoneWithPayload",
+      "parentUuid": "b432dd09_6e6ed32f",
+      "range": {
+        "startLine": 29,
+        "startChar": 4,
+        "endLine": 29,
+        "endChar": 18
+      },
+      "revId": "0ee88e238b000e367550b6d68e342dfa1d955347",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "197c5073_6185b85d",
@@ -77,6 +142,30 @@
       "writtenOn": "2025-09-17T10:09:42Z",
       "side": 1,
       "message": "Analogous.",
+      "range": {
+        "startLine": 31,
+        "startChar": 4,
+        "endLine": 31,
+        "endChar": 21
+      },
+      "revId": "0ee88e238b000e367550b6d68e342dfa1d955347",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3026459c_e9bc0715",
+        "filename": "src/maglev/maglev-reducer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-09-17T11:31:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "197c5073_6185b85d",
       "range": {
         "startLine": 31,
         "startChar": 4,
