@@ -104,40 +104,6 @@ void EmulatedVirtualAddressSubspace::FreePages(Address address, size_t size) {
   }
 }
 
-Address EmulatedVirtualAddressSubspace::AllocateSharedPages(
-    Address hint, size_t size, PagePermissions permissions,
-    PlatformSharedMemoryHandle handle, uint64_t offset) {
-  // Can only allocate shared pages in the unmapped region.
-  if (!IsUsableSizeForUnmappedRegion(size)) return kNullAddress;
-
-  static constexpr int kMaxAttempts = 10;
-  for (int i = 0; i < kMaxAttempts; i++) {
-    // See AllocatePages() for why this loop usually terminates quickly.
-    DCHECK_GE(unmapped_size(), mapped_size());
-    while (!UnmappedRegionContains(hint, size)) {
-      hint = RandomPageAddress();
-    }
-
-    Address region = parent_space_->AllocateSharedPages(hint, size, permissions,
-                                                        handle, offset);
-    if (UnmappedRegionContains(region, size)) {
-      return region;
-    } else if (region) {
-      parent_space_->FreeSharedPages(region, size);
-    }
-
-    hint = RandomPageAddress();
-  }
-
-  return kNullAddress;
-}
-
-void EmulatedVirtualAddressSubspace::FreeSharedPages(Address address,
-                                                     size_t size) {
-  DCHECK(UnmappedRegionContains(address, size));
-  parent_space_->FreeSharedPages(address, size);
-}
-
 bool EmulatedVirtualAddressSubspace::SetPagePermissions(
     Address address, size_t size, PagePermissions permissions) {
   DCHECK(Contains(address, size));

@@ -280,23 +280,6 @@ void OS::Free(void* address, size_t size) {
 }
 
 // static
-void* OS::AllocateShared(void* address, size_t size,
-                         OS::MemoryPermission access,
-                         PlatformSharedMemoryHandle handle, uint64_t offset) {
-  PlacementMode placement =
-      address != nullptr ? PlacementMode::kUseHint : PlacementMode::kAnywhere;
-  zx::unowned_vmo vmo(VMOFromSharedMemoryHandle(handle));
-  return MapVmo(*zx::vmar::root_self(), g_root_vmar_base, AllocatePageSize(),
-                address, *vmo, offset, placement, size, AllocatePageSize(),
-                access);
-}
-
-// static
-void OS::FreeShared(void* address, size_t size) {
-  CHECK(UnmapVmo(*zx::vmar::root_self(), AllocatePageSize(), address, size));
-}
-
-// static
 void OS::Release(void* address, size_t size) { Free(address, size); }
 
 // static
@@ -448,23 +431,6 @@ bool AddressSpaceReservation::Allocate(void* address, size_t size,
 }
 
 bool AddressSpaceReservation::Free(void* address, size_t size) {
-  DCHECK(Contains(address, size));
-  return UnmapVmo(*zx::unowned_vmar(vmar_), OS::AllocatePageSize(), address,
-                  size);
-}
-
-bool AddressSpaceReservation::AllocateShared(void* address, size_t size,
-                                             OS::MemoryPermission access,
-                                             PlatformSharedMemoryHandle handle,
-                                             uint64_t offset) {
-  DCHECK(Contains(address, size));
-  zx::unowned_vmo vmo(VMOFromSharedMemoryHandle(handle));
-  return MapVmo(*zx::unowned_vmar(vmar_), base(), OS::AllocatePageSize(),
-                address, *vmo, offset, PlacementMode::kFixed, size,
-                OS::AllocatePageSize(), access);
-}
-
-bool AddressSpaceReservation::FreeShared(void* address, size_t size) {
   DCHECK(Contains(address, size));
   return UnmapVmo(*zx::unowned_vmar(vmar_), OS::AllocatePageSize(), address,
                   size);

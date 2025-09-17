@@ -610,69 +610,6 @@ class PageAllocator {
     // TODO(360048056): make it pure once it's implemented on Chromium side.
     return false;
   }
-
-  /**
-   * INTERNAL ONLY: This interface has not been stabilised and may change
-   * without notice from one release to another without being deprecated first.
-   */
-  class SharedMemoryMapping {
-   public:
-    // Implementations are expected to free the shared memory mapping in the
-    // destructor.
-    virtual ~SharedMemoryMapping() = default;
-    virtual void* GetMemory() const = 0;
-  };
-
-  /**
-   * INTERNAL ONLY: This interface has not been stabilised and may change
-   * without notice from one release to another without being deprecated first.
-   */
-  class SharedMemory {
-   public:
-    // Implementations are expected to free the shared memory in the destructor.
-    virtual ~SharedMemory() = default;
-    virtual std::unique_ptr<SharedMemoryMapping> RemapTo(
-        void* new_address) const = 0;
-    virtual void* GetMemory() const = 0;
-    virtual size_t GetSize() const = 0;
-  };
-
-  /**
-   * INTERNAL ONLY: This interface has not been stabilised and may change
-   * without notice from one release to another without being deprecated first.
-   *
-   * Reserve pages at a fixed address returning whether the reservation is
-   * possible. The reserved memory is detached from the PageAllocator and so
-   * should not be freed by it. It's intended for use with
-   * SharedMemory::RemapTo, where ~SharedMemoryMapping would free the memory.
-   */
-  virtual bool ReserveForSharedMemoryMapping(void* address, size_t size) {
-    return false;
-  }
-
-  /**
-   * INTERNAL ONLY: This interface has not been stabilised and may change
-   * without notice from one release to another without being deprecated first.
-   *
-   * Allocates shared memory pages. Not all PageAllocators need support this and
-   * so this method need not be overridden.
-   * Allocates a new read-only shared memory region of size |length| and copies
-   * the memory at |original_address| into it.
-   */
-  virtual std::unique_ptr<SharedMemory> AllocateSharedPages(
-      size_t length, const void* original_address) {
-    return {};
-  }
-
-  /**
-   * INTERNAL ONLY: This interface has not been stabilised and may change
-   * without notice from one release to another without being deprecated first.
-   *
-   * If not overridden and changed to return true, V8 will not attempt to call
-   * AllocateSharedPages or RemapSharedPages. If overridden, AllocateSharedPages
-   * and RemapSharedPages must also be overridden.
-   */
-  virtual bool CanAllocateSharedPages() { return false; }
 };
 
 /**
@@ -948,43 +885,6 @@ class VirtualAddressSpace {
    * the size passed to AllocateGuardRegion when the region was created.
    */
   virtual void FreeGuardRegion(Address address, size_t size) = 0;
-
-  /**
-   * Allocates shared memory pages with the given permissions.
-   *
-   * \param hint Placement hint. See AllocatePages.
-   *
-   * \param size The size of the allocation in bytes. Must be a multiple of the
-   * allocation_granularity().
-   *
-   * \param permissions The page permissions of the newly allocated pages.
-   *
-   * \param handle A platform-specific handle to a shared memory object. See
-   * the SharedMemoryHandleFromX routines above for ways to obtain these.
-   *
-   * \param offset The offset in the shared memory object at which the mapping
-   * should start. Must be a multiple of the allocation_granularity().
-   *
-   * \returns the start address of the allocated pages on success, zero on
-   * failure.
-   */
-  virtual V8_WARN_UNUSED_RESULT Address
-  AllocateSharedPages(Address hint, size_t size, PagePermissions permissions,
-                      PlatformSharedMemoryHandle handle, uint64_t offset) = 0;
-
-  /**
-   * Frees previously allocated shared pages.
-   *
-   * This function will terminate the process on failure as this implies a bug
-   * in the client. As such, there is no return value.
-   *
-   * \param address The start address of the pages to free. This address must
-   * have been obtained through a call to AllocateSharedPages.
-   *
-   * \param size The size in bytes of the region to free. This must match the
-   * size passed to AllocateSharedPages when the pages were allocated.
-   */
-  virtual void FreeSharedPages(Address address, size_t size) = 0;
 
   /**
    * Memory protection key support.

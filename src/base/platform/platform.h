@@ -386,20 +386,7 @@ class V8_BASE_EXPORT OS {
                                               size_t alignment,
                                               MemoryPermission access);
 
-  V8_WARN_UNUSED_RESULT static void* AllocateShared(size_t size,
-                                                    MemoryPermission access);
-
-  V8_WARN_UNUSED_RESULT static void* RemapShared(void* old_address,
-                                                 void* new_address,
-                                                 size_t size);
-
   static void Free(void* address, size_t size);
-
-  V8_WARN_UNUSED_RESULT static void* AllocateShared(
-      void* address, size_t size, OS::MemoryPermission access,
-      PlatformSharedMemoryHandle handle, uint64_t offset);
-
-  static void FreeShared(void* address, size_t size);
 
   static void Release(void* address, size_t size);
 
@@ -472,13 +459,6 @@ class V8_BASE_EXPORT AddressSpaceReservation {
                                       OS::MemoryPermission access);
 
   V8_WARN_UNUSED_RESULT bool Free(void* address, size_t size);
-
-  V8_WARN_UNUSED_RESULT bool AllocateShared(void* address, size_t size,
-                                            OS::MemoryPermission access,
-                                            PlatformSharedMemoryHandle handle,
-                                            uint64_t offset);
-
-  V8_WARN_UNUSED_RESULT bool FreeShared(void* address, size_t size);
 
   V8_WARN_UNUSED_RESULT bool SetPermissions(void* address, size_t size,
                                             OS::MemoryPermission access);

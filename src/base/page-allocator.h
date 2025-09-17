@@ -14,8 +14,6 @@
 namespace v8 {
 namespace base {
 
-class SharedMemory;
-
 class V8_BASE_EXPORT PageAllocator
     : public NON_EXPORTED_BASE(::v8::PageAllocator) {
  public:
@@ -32,11 +30,6 @@ class V8_BASE_EXPORT PageAllocator
 
   void* AllocatePages(void* hint, size_t size, size_t alignment,
                       PageAllocator::Permission access) override;
-
-  bool CanAllocateSharedPages() override;
-
-  std::unique_ptr<v8::PageAllocator::SharedMemory> AllocateSharedPages(
-      size_t size, const void* original_address) override;
 
   bool FreePages(void* address, size_t size) override;
 
@@ -55,10 +48,6 @@ class V8_BASE_EXPORT PageAllocator
   bool SealPages(void* address, size_t size) override;
 
  private:
-  friend class v8::base::SharedMemory;
-
-  void* RemapShared(void* old_address, void* new_address, size_t size);
-
   const size_t allocate_page_size_;
   const size_t commit_page_size_;
 };

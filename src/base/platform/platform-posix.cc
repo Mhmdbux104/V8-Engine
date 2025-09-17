@@ -491,34 +491,8 @@ void* OS::Allocate(void* hint, size_t size, size_t alignment,
 }
 
 // static
-void* OS::AllocateShared(size_t size, MemoryPermission access) {
-  DCHECK_EQ(0, size % AllocatePageSize());
-  return base::Allocate(nullptr, size, access, PageType::kShared);
-}
-
-// static
 void OS::Free(void* address, size_t size) {
   DCHECK_EQ(0, reinterpret_cast<uintptr_t>(address) % AllocatePageSize());
-  DCHECK_EQ(0, size % AllocatePageSize());
-  CHECK_EQ(0, munmap(address, size));
-}
-
-// Darwin specific implementation in platform-darwin.cc.
-#if !defined(V8_OS_DARWIN)
-// static
-void* OS::AllocateShared(void* hint, size_t size, MemoryPermission access,
-                         PlatformSharedMemoryHandle handle, uint64_t offset) {
-  DCHECK_EQ(0, size % AllocatePageSize());
-  int prot = GetProtectionFromMemoryPermission(access);
-  int fd = FileDescriptorFromSharedMemoryHandle(handle);
-  void* result = mmap(hint, size, prot, MAP_SHARED, fd, offset);
-  if (result == MAP_FAILED) return nullptr;
-  return result;
-}
-#endif  // !defined(V8_OS_DARWIN)
-
-// static
-void OS::FreeShared(void* address, size_t size) {
   DCHECK_EQ(0, size % AllocatePageSize());
   CHECK_EQ(0, munmap(address, size));
 }
@@ -1129,29 +1103,6 @@ bool AddressSpaceReservation::Free(void* address, size_t size) {
   DCHECK(Contains(address, size));
   return OS::DecommitPages(address, size);
 }
-
-// z/OS specific implementation in platform-zos.cc.
-#if !defined(V8_OS_ZOS)
-// Darwin specific implementation in platform-darwin.cc.
-#if !defined(V8_OS_DARWIN)
-bool AddressSpaceReservation::AllocateShared(void* address, size_t size,
-                                             OS::MemoryPermission access,
-                                             PlatformSharedMemoryHandle handle,
-                                             uint64_t offset) {
-  DCHECK(Contains(address, size));
-  int prot = GetProtectionFromMemoryPermission(access);
-  int fd = FileDescriptorFromSharedMemoryHandle(handle);
-  return mmap(address, size, prot, MAP_SHARED | MAP_FIXED, fd, offset) !=
-         MAP_FAILED;
-}
-#endif  // !defined(V8_OS_DARWIN)
-
-bool AddressSpaceReservation::FreeShared(void* address, size_t size) {
-  DCHECK(Contains(address, size));
-  return mmap(address, size, PROT_NONE, MAP_FIXED | MAP_ANONYMOUS | MAP_PRIVATE,
-              -1, 0) == address;
-}
-#endif  // !V8_OS_ZOS
 
 bool AddressSpaceReservation::SetPermissions(void* address, size_t size,
                                              OS::MemoryPermission access) {

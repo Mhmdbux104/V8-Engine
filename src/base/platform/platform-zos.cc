@@ -75,38 +75,6 @@ double ZOSTimezoneCache::LocalTimeOffset(double time_ms, bool is_utc) {
 
 TimezoneCache* OS::CreateTimezoneCache() { return new ZOSTimezoneCache(); }
 
-// static
-void* OS::AllocateShared(void* hint, size_t size, MemoryPermission access,
-                         PlatformSharedMemoryHandle handle, uint64_t offset) {
-  DCHECK_EQ(0, size % AllocatePageSize());
-  int prot = GetProtectionFromMemoryPermission(access);
-  int fd = FileDescriptorFromSharedMemoryHandle(handle);
-  return mmap(hint, size, prot, MAP_SHARED, fd, offset);
-}
-
-// static
-void OS::FreeShared(void* address, size_t size) {
-  DCHECK_EQ(0, size % AllocatePageSize());
-  CHECK_EQ(0, munmap(address, size));
-}
-
-bool AddressSpaceReservation::AllocateShared(void* address, size_t size,
-                                             OS::MemoryPermission access,
-                                             PlatformSharedMemoryHandle handle,
-                                             uint64_t offset) {
-  DCHECK(Contains(address, size));
-  int prot = GetProtectionFromMemoryPermission(access);
-  int fd = FileDescriptorFromSharedMemoryHandle(handle);
-  return mmap(address, size, prot, MAP_SHARED | MAP_FIXED, fd, offset) !=
-         MAP_FAILED;
-}
-
-bool AddressSpaceReservation::FreeShared(void* address, size_t size) {
-  DCHECK(Contains(address, size));
-  return mmap(address, size, PROT_NONE, MAP_FIXED | MAP_PRIVATE, -1, 0) !=
-         MAP_FAILED;
-}
-
 std::vector<OS::SharedLibraryAddress> OS::GetSharedLibraryAddresses() {
   std::vector<SharedLibraryAddress> result;
   return result;

@@ -126,25 +126,6 @@ bool VirtualAddressSpace::CanAllocateSubspaces() {
   return OS::CanReserveAddressSpace();
 }
 
-Address VirtualAddressSpace::AllocateSharedPages(
-    Address hint, size_t size, PagePermissions permissions,
-    PlatformSharedMemoryHandle handle, uint64_t offset) {
-  DCHECK(IsAligned(hint, allocation_granularity()));
-  DCHECK(IsAligned(size, allocation_granularity()));
-  DCHECK(IsAligned(offset, allocation_granularity()));
-
-  return reinterpret_cast<Address>(OS::AllocateShared(
-      reinterpret_cast<void*>(hint), size,
-      static_cast<OS::MemoryPermission>(permissions), handle, offset));
-}
-
-void VirtualAddressSpace::FreeSharedPages(Address address, size_t size) {
-  DCHECK(IsAligned(address, allocation_granularity()));
-  DCHECK(IsAligned(size, allocation_granularity()));
-
-  OS::FreeShared(reinterpret_cast<void*>(address), size);
-}
-
 std::unique_ptr<v8::VirtualAddressSpace> VirtualAddressSpace::AllocateSubspace(
     Address hint, size_t size, size_t alignment,
     PagePermissions max_page_permissions,
@@ -335,41 +316,6 @@ void VirtualAddressSubspace::FreeGuardRegion(Address address, size_t size) {
   DCHECK(IsAligned(size, allocation_granularity()));
 
   MutexGuard guard(&mutex_);
-  CHECK_EQ(size, region_allocator_.FreeRegion(address));
-}
-
-Address VirtualAddressSubspace::AllocateSharedPages(
-    Address hint, size_t size, PagePermissions permissions,
-    PlatformSharedMemoryHandle handle, uint64_t offset) {
-  DCHECK(IsAligned(hint, allocation_granularity()));
-  DCHECK(IsAligned(size, allocation_granularity()));
-  DCHECK(IsAligned(offset, allocation_granularity()));
-
-  MutexGuard guard(&mutex_);
-
-  Address address =
-      region_allocator_.AllocateRegion(hint, size, allocation_granularity());
-  if (address == RegionAllocator::kAllocationFailure) return kNullAddress;
-
-  if (!reservation_.AllocateShared(
-          reinterpret_cast<void*>(address), size,
-          static_cast<OS::MemoryPermission>(permissions), handle, offset)) {
-    CHECK_EQ(size, region_allocator_.FreeRegion(address));
-    return kNullAddress;
-  }
-
-  return address;
-}
-
-void VirtualAddressSubspace::FreeSharedPages(Address address, size_t size) {
-  DCHECK(IsAligned(address, allocation_granularity()));
-  DCHECK(IsAligned(size, allocation_granularity()));
-
-  MutexGuard guard(&mutex_);
-  // The order here is important: on Windows, the allocation first has to be
-  // freed to a placeholder before the placeholder can be merged (during the
-  // merge_callback) with any surrounding placeholder mappings.
-  CHECK(reservation_.FreeShared(reinterpret_cast<void*>(address), size));
   CHECK_EQ(size, region_allocator_.FreeRegion(address));
 }
 

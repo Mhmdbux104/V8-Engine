@@ -70,13 +70,6 @@ class V8_BASE_EXPORT VirtualAddressSpace : public VirtualAddressSpaceBase {
 
   void FreeGuardRegion(Address address, size_t size) override;
 
-  Address AllocateSharedPages(Address hint, size_t size,
-                              PagePermissions permissions,
-                              PlatformSharedMemoryHandle handle,
-                              uint64_t offset) override;
-
-  void FreeSharedPages(Address address, size_t size) override;
-
   std::optional<MemoryProtectionKeyId> ActiveMemoryProtectionKey() override;
 
   bool CanAllocateSubspaces() override;
@@ -120,13 +113,6 @@ class V8_BASE_EXPORT VirtualAddressSubspace : public VirtualAddressSpaceBase {
   bool AllocateGuardRegion(Address address, size_t size) override;
 
   void FreeGuardRegion(Address address, size_t size) override;
-
-  Address AllocateSharedPages(Address hint, size_t size,
-                              PagePermissions permissions,
-                              PlatformSharedMemoryHandle handle,
-                              uint64_t offset) override;
-
-  void FreeSharedPages(Address address, size_t size) override;
 
   std::optional<MemoryProtectionKeyId> ActiveMemoryProtectionKey() override;
 

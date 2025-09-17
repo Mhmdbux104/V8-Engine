@@ -169,35 +169,6 @@ bool BoundedPageAllocator::ResizeAllocationAt(
   return true;
 }
 
-bool BoundedPageAllocator::ReserveForSharedMemoryMapping(void* ptr,
-                                                         size_t size) {
-  MutexGuard guard(&mutex_);
-
-  Address address = reinterpret_cast<Address>(ptr);
-  DCHECK(IsAligned(address, allocate_page_size_));
-  DCHECK(IsAligned(size, commit_page_size_));
-
-  DCHECK(region_allocator_.contains(address, size));
-
-  // Region allocator requires page size rather than commit size so just over-
-  // allocate there since any extra space couldn't be used anyway.
-  size_t region_size = RoundUp(size, allocate_page_size_);
-  if (!region_allocator_.AllocateRegionAt(
-          address, region_size, RegionAllocator::RegionState::kExcluded)) {
-    allocation_status_ = AllocationStatus::kHintedAddressTakenOrNotFound;
-    return false;
-  }
-
-  const bool success = page_allocator_->SetPermissions(
-      ptr, size, PageAllocator::Permission::kNoAccess);
-  if (success) {
-    allocation_status_ = AllocationStatus::kSuccess;
-  } else {
-    allocation_status_ = AllocationStatus::kFailedToCommit;
-  }
-  return success;
-}
-
 bool BoundedPageAllocator::FreePages(void* raw_address, size_t size) {
   // Careful: we are not locked here, do not touch BoundedPageAllocator
   // metadata.

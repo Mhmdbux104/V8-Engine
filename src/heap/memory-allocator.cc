@@ -490,12 +490,6 @@ ReadOnlyPageMetadata* MemoryAllocator::AllocateReadOnlyPage(
   return metadata;
 }
 
-std::unique_ptr<::v8::PageAllocator::SharedMemoryMapping>
-MemoryAllocator::RemapSharedPage(
-    ::v8::PageAllocator::SharedMemory* shared_memory, Address new_address) {
-  return shared_memory->RemapTo(reinterpret_cast<void*>(new_address));
-}
-
 namespace {
 bool IsPagePoolSupportedForLargeSpace(LargeObjectSpace* space) {
   const AllocationSpace identity = space->identity();

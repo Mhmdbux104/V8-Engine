@@ -106,9 +106,6 @@ class MemoryAllocator final {
   ReadOnlyPageMetadata* AllocateReadOnlyPage(ReadOnlySpace* space,
                                              Address hint = kNullAddress);
 
-  std::unique_ptr<::v8::PageAllocator::SharedMemoryMapping> RemapSharedPage(
-      ::v8::PageAllocator::SharedMemory* shared_memory, Address new_address);
-
   V8_EXPORT_PRIVATE void Free(MemoryAllocator::FreeMode mode,
                               MutablePageMetadata* page_metadata);
   void FreeReadOnlyPage(ReadOnlyPageMetadata* chunk);

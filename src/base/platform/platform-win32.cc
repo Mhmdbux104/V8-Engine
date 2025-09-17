@@ -1019,34 +1019,6 @@ void OS::Free(void* address, size_t size) {
 }
 
 // static
-void* OS::AllocateShared(void* hint, size_t size, MemoryPermission permission,
-                         PlatformSharedMemoryHandle handle, uint64_t offset) {
-  DCHECK_EQ(0, reinterpret_cast<uintptr_t>(hint) % AllocatePageSize());
-  DCHECK_EQ(0, size % AllocatePageSize());
-  DCHECK_EQ(0, offset % AllocatePageSize());
-
-  DWORD off_hi = static_cast<DWORD>(offset >> 32);
-  DWORD off_lo = static_cast<DWORD>(offset);
-  DWORD access = GetFileViewAccessFromMemoryPermission(permission);
-
-  HANDLE file_mapping = FileMappingFromSharedMemoryHandle(handle);
-  void* result =
-      MapViewOfFileEx(file_mapping, access, off_hi, off_lo, size, hint);
-
-  if (!result) {
-    // Retry without hint.
-    result = MapViewOfFile(file_mapping, access, off_hi, off_lo, size);
-  }
-
-  return result;
-}
-
-// static
-void OS::FreeShared(void* address, size_t size) {
-  CHECK(UnmapViewOfFile(address));
-}
-
-// static
 void OS::Release(void* address, size_t size) {
   DCHECK_EQ(0, reinterpret_cast<uintptr_t>(address) % CommitPageSize());
   DCHECK_EQ(0, size % CommitPageSize());
@@ -1399,27 +1371,6 @@ bool AddressSpaceReservation::Allocate(void* address, size_t size,
 bool AddressSpaceReservation::Free(void* address, size_t size) {
   DCHECK(Contains(address, size));
   return VirtualFree(address, size, MEM_RELEASE | MEM_PRESERVE_PLACEHOLDER);
-}
-
-bool AddressSpaceReservation::AllocateShared(void* address, size_t size,
-                                             OS::MemoryPermission access,
-                                             PlatformSharedMemoryHandle handle,
-                                             uint64_t offset) {
-  DCHECK(Contains(address, size));
-  CHECK(MapViewOfFile3);
-
-  DWORD protect = GetProtectionFromMemoryPermission(access);
-  HANDLE file_mapping = FileMappingFromSharedMemoryHandle(handle);
-  return MapViewOfFile3(file_mapping, GetCurrentProcess(), address, offset,
-                        size, MEM_REPLACE_PLACEHOLDER, protect, nullptr, 0);
-}
-
-bool AddressSpaceReservation::FreeShared(void* address, size_t size) {
-  DCHECK(Contains(address, size));
-  CHECK(UnmapViewOfFile2);
-
-  return UnmapViewOfFile2(GetCurrentProcess(), address,
-                          MEM_PRESERVE_PLACEHOLDER);
 }
 
 bool AddressSpaceReservation::SetPermissions(void* address, size_t size,
