@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "8a9f1515_b771c980",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1232329
+      },
+      "writtenOn": "2025-09-17T23:42:17Z",
+      "side": 1,
+      "message": "Thank you for pointing it out. Updated the comment.",
+      "parentUuid": "cae29dfe_2b1842f5",
+      "range": {
+        "startLine": 13,
+        "startChar": 27,
+        "endLine": 13,
+        "endChar": 70
+      },
+      "revId": "6320741bbf4733309e1c9d733e028e5ac1586495",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "8bb22e71_6c1fbad4",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
