@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a40ca64_57efe35e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-09-17T14:35:52Z",
+      "side": 1,
+      "message": "PTAL",
+      "revId": "f0872ef53d60342ac69c2b406031192b43e3a080",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68456e83_157798ce",
+        "filename": "tools/testrunner/testproc/fuzzer.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-09-17T14:35:52Z",
+      "side": 1,
+      "message": "Chose at max twice the values compared to the defaults.",
+      "revId": "f0872ef53d60342ac69c2b406031192b43e3a080",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
