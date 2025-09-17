@@ -113,6 +113,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "428d5eb6_5185da0c",
+        "filename": "src/runtime/runtime-literals.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 722,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-09-17T09:55:31Z",
+      "side": 1,
+      "message": "Long term we want to make these JSFunction creations lazy so I wouldn\u0027t want to do that.",
+      "parentUuid": "9043e3d5_8e4095d3",
+      "range": {
+        "startLine": 716,
+        "startChar": 0,
+        "endLine": 722,
+        "endChar": 9
+      },
+      "revId": "7daa19e362aa0b0ca3ee237ef41475741c104120",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c45dc971_111b6e0e",
         "filename": "src/runtime/runtime-literals.cc",
         "patchSetId": 6
