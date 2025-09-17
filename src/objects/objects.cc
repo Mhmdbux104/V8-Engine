@@ -646,6 +646,8 @@ MaybeDirectHandle<String> Object::NoSideEffectsToMaybeString(
                   .ToHandleChecked();
         } else if (IsJSFunction(*ctor)) {
           ctor_name = JSFunction::GetName(isolate, Cast<JSFunction>(ctor));
+        } else {
+          return {};
         }
 
         if (ctor_name->length() != 0) {
