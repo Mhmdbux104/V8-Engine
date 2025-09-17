@@ -1,0 +1,299 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f1b2ba9_bbd9db3a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-09-17T07:45:58Z",
+      "side": 1,
+      "message": "Looks good to me.",
+      "revId": "67ca4d6836beb4954357a2791f57444bde37421c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "90103f04_3cce7e67",
+        "filename": "src/codegen/riscv/constant-riscv-zimop.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-09-17T07:45:58Z",
+      "side": 1,
+      "message": "I\u0027d add a newline here.",
+      "revId": "67ca4d6836beb4954357a2791f57444bde37421c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc8eba23_e1415627",
+        "filename": "src/codegen/riscv/constant-riscv-zimop.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-09-17T07:45:58Z",
+      "side": 1,
+      "message": "I\u0027d add a newline here.",
+      "revId": "67ca4d6836beb4954357a2791f57444bde37421c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "146f8fe8_692d6a74",
+        "filename": "src/codegen/riscv/constant-riscv-zimop.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-09-17T07:45:58Z",
+      "side": 1,
+      "message": "I\u0027d prefer slightly more vertical spacing, but that might just be me. In this file, we have four things:\n\n(1) Header guard\n(2) Includes\n(3) Namespace\n(4) Constants\n\nI\u0027d consistently separate them for readability.\n\nhttps://google.github.io/styleguide/cppguide.html#Vertical_Whitespace",
+      "revId": "67ca4d6836beb4954357a2791f57444bde37421c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "720ab9b9_50e038f8",
+        "filename": "src/codegen/riscv/constant-riscv-zimop.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-09-17T07:45:58Z",
+      "side": 1,
+      "message": "Maybe we should introduce a named constant for `SYSTEM | (0b100 \u003c\u003c kFunct3Shift)` so we can use that here and in the `case`s?",
+      "revId": "67ca4d6836beb4954357a2791f57444bde37421c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d55fca9f_255141f6",
+        "filename": "src/codegen/riscv/constant-riscv-zimop.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-09-17T07:45:58Z",
+      "side": 1,
+      "message": "I\u0027d add a newline here.",
+      "revId": "67ca4d6836beb4954357a2791f57444bde37421c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "160de722_ff113d8c",
+        "filename": "src/codegen/riscv/extension-riscv-zimop.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-09-17T07:45:58Z",
+      "side": 1,
+      "message": "I\u0027d add a newline here.",
+      "revId": "67ca4d6836beb4954357a2791f57444bde37421c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ea22c0b_f84a5041",
+        "filename": "src/codegen/riscv/extension-riscv-zimop.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-09-17T07:45:58Z",
+      "side": 1,
+      "message": "I\u0027d add a newline here.",
+      "revId": "67ca4d6836beb4954357a2791f57444bde37421c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63f56fca_80d6b5a6",
+        "filename": "src/codegen/riscv/extension-riscv-zimop.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-09-17T07:45:58Z",
+      "side": 1,
+      "message": "I\u0027d add a newline here.",
+      "revId": "67ca4d6836beb4954357a2791f57444bde37421c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ff59239_45f285d4",
+        "filename": "src/codegen/riscv/extension-riscv-zimop.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-09-17T07:45:58Z",
+      "side": 1,
+      "message": "I\u0027d add a newline here.",
+      "revId": "67ca4d6836beb4954357a2791f57444bde37421c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22bf5bb0_baa9d20f",
+        "filename": "src/codegen/riscv/extension-riscv-zimop.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-09-17T07:45:58Z",
+      "side": 1,
+      "message": "I\u0027d add a newline here.",
+      "revId": "67ca4d6836beb4954357a2791f57444bde37421c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7acdd36_f0d532d8",
+        "filename": "src/diagnostics/riscv/disasm-riscv.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 849,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-09-17T07:45:58Z",
+      "side": 1,
+      "message": "Comment seems wrong.",
+      "revId": "67ca4d6836beb4954357a2791f57444bde37421c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6d26505_9d7e3195",
+        "filename": "src/diagnostics/riscv/disasm-riscv.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 852,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-09-17T07:45:58Z",
+      "side": 1,
+      "message": "Should this be 3?",
+      "revId": "67ca4d6836beb4954357a2791f57444bde37421c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a550049_f991a695",
+        "filename": "src/diagnostics/riscv/disasm-riscv.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1892,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-09-17T07:45:58Z",
+      "side": 1,
+      "message": "I think this would be better with a named constant for the `case`, but at least add a space before `\u0026` to make this look less like a reference.\n\n```suggestion\n    case RO_MOP_R_N \u0026 kITypeMask: {\n```",
+      "revId": "67ca4d6836beb4954357a2791f57444bde37421c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be21b1fe_e0cdd887",
+        "filename": "src/diagnostics/riscv/disasm-riscv.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1897,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-09-17T07:45:58Z",
+      "side": 1,
+      "message": "```suggestion\n        Format(instr, \"mop.rr.\u0027mop \u0027rd, \u0027rs1, \u0027rs2\");\n```",
+      "revId": "67ca4d6836beb4954357a2791f57444bde37421c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd701ce9_e1d0ff51",
+        "filename": "src/execution/riscv/simulator-riscv.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 5509,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-09-17T07:45:58Z",
+      "side": 1,
+      "message": "I think this would be better with a named constant for the case, but at least add a space before \u0026 to make this look less like a reference.\n\n```suggestion\n    case RO_MOP_R_N \u0026 kITypeMask: {\n```",
+      "revId": "67ca4d6836beb4954357a2791f57444bde37421c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "513b7243_d8e83133",
+        "filename": "test/unittests/assembler/disasm-riscv-unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-09-17T07:45:58Z",
+      "side": 1,
+      "message": "```suggestion\n  COMPARE(mop_r(10, s1, t3), \"89ee44f3       mop.r.10  s1, t3\");\n  COMPARE(mop_rr(5, a1, t1, t2), \"c67345f3       mop.rr.05 a1, t1, t2\");\n```",
+      "range": {
+        "startLine": 287,
+        "startChar": 2,
+        "endLine": 288,
+        "endChar": 72
+      },
+      "revId": "67ca4d6836beb4954357a2791f57444bde37421c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

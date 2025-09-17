@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "570ec8ff_09b102f5",
+        "filename": "src/codegen/riscv/base-constants-riscv.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 447,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-09-17T07:45:58Z",
+      "side": 0,
+      "message": "I\u0027d keep this newline.",
+      "revId": "8ca0c3133f4785519c19b5c0f6287fa000c1cf4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
