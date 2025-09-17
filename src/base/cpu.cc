@@ -58,6 +58,12 @@
 
 #if V8_HOST_ARCH_RISCV64
 #include <riscv_vector.h>
+
+// The __riscv_vlenb intrincic is only available when compiling with the RVV
+// extension enabled.
+__attribute__((target("arch=rv64gcv"))) static unsigned vlen_intrinsic() {
+  return static_cast<unsigned>(__riscv_vlenb() * 8);
+}
 #endif
 
 namespace v8 {
@@ -1036,7 +1042,7 @@ CPU::CPU()
   }
 #endif
   if (has_rvv_) {
-    vlen_ = static_cast<unsigned>(__riscv_vlenb() * 8);
+    vlen_ = vlen_intrinsic();
   }
 #endif  // V8_HOST_ARCH_RISCV64
 }
