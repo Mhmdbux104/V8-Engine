@@ -16,6 +16,29 @@
       "message": "PTAL!",
       "revId": "37e29cdc4a701e055770f71856d20733712221bb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16fb56ac_cccff91f",
+        "filename": "src/maglev/maglev-inlining.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-17T12:40:02Z",
+      "side": 1,
+      "message": "I\u0027m not sure I follow. This is iterating all inputs of the returned value, recursively, which means that it could reach the inputs of the function, which could be InlinedAllocation that are definitely not returned from the inlined call, no?",
+      "range": {
+        "startLine": 368,
+        "startChar": 0,
+        "endLine": 397,
+        "endChar": 1
+      },
+      "revId": "37e29cdc4a701e055770f71856d20733712221bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
