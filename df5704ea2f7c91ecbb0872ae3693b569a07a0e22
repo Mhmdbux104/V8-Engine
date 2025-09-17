@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8444d9ad_fa83accc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-09-17T12:38:03Z",
+      "side": 1,
+      "message": "LGTM % comment",
+      "revId": "df5704ea2f7c91ecbb0872ae3693b569a07a0e22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77013a31_1a389693",
+        "filename": "src/maglev/maglev-reducer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-09-17T12:38:03Z",
+      "side": 1,
+      "message": "Node (or Payload)",
+      "range": {
+        "startLine": 74,
+        "startChar": 17,
+        "endLine": 74,
+        "endChar": 26
+      },
+      "revId": "df5704ea2f7c91ecbb0872ae3693b569a07a0e22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
