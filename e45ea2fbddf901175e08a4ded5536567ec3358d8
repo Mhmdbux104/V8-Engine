@@ -16,6 +16,29 @@
       "message": "ptal",
       "revId": "e45ea2fbddf901175e08a4ded5536567ec3358d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3e9939f_3dace660",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 650,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-09-17T11:23:12Z",
+      "side": 1,
+      "message": "the only other option is JSWrappedFunction, so just call JSWrappedFunction::GetName",
+      "range": {
+        "startLine": 650,
+        "startChar": 9,
+        "endLine": 650,
+        "endChar": 20
+      },
+      "revId": "e45ea2fbddf901175e08a4ded5536567ec3358d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
