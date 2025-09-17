@@ -39,6 +39,30 @@
       },
       "revId": "fe4ee15d8b4156829bd7b8f4d65b68facbcd47c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d65e98d_86c2a250",
+        "filename": "tools/testrunner/local/variants.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-09-17T13:46:41Z",
+      "side": 1,
+      "message": "Correct! I added for completeness. I guess we could add to the bots, but I think stress_turbolev_future should catch all the interesting bugs.",
+      "parentUuid": "c46a12b4_d021b23d",
+      "range": {
+        "startLine": 89,
+        "startChar": 5,
+        "endLine": 89,
+        "endChar": 20
+      },
+      "revId": "fe4ee15d8b4156829bd7b8f4d65b68facbcd47c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
