@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "957faba6_c9962204",
+        "filename": "src/maglev/maglev-known-node-aspects.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-17T13:02:41Z",
+      "side": 0,
+      "message": "I\u0027m not 100% about this. It\u0027s not clear to me how up-to-date the vobj are / have to be, so I don\u0027t know if this is fully safe or not (in particular since this should only work from allocs that don\u0027t come from inlined function calls). Let me know what you think.",
+      "range": {
+        "startLine": 323,
+        "startChar": 0,
+        "endLine": 336,
+        "endChar": 5
+      },
+      "revId": "b26db81a0c3ffb435f6a183084e5d883f9525f0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
