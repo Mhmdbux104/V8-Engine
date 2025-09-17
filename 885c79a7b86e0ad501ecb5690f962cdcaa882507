@@ -56,6 +56,30 @@
       },
       "revId": "885c79a7b86e0ad501ecb5690f962cdcaa882507",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e4c0fe4_8a78b4df",
+        "filename": "src/objects/embedder-data-slot-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2025-09-17T15:01:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4bb16f5b_caf25f21",
+      "range": {
+        "startLine": 169,
+        "startChar": 41,
+        "endLine": 169,
+        "endChar": 62
+      },
+      "revId": "885c79a7b86e0ad501ecb5690f962cdcaa882507",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
