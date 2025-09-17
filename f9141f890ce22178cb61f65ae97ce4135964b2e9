@@ -56,6 +56,30 @@
       },
       "revId": "f9141f890ce22178cb61f65ae97ce4135964b2e9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fac9a34f_92bd3603",
+        "filename": "src/compiler/turboshaft/turbolev-graph-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1760,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2025-09-17T11:43:37Z",
+      "side": 1,
+      "message": "I thought about it but didn\u0027t go for it because I did think that it will not work in all cases. But will take another look (and make a follow-up if possible).",
+      "parentUuid": "12f16413_c6001c33",
+      "range": {
+        "startLine": 1760,
+        "startChar": 27,
+        "endLine": 1760,
+        "endChar": 64
+      },
+      "revId": "f9141f890ce22178cb61f65ae97ce4135964b2e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
