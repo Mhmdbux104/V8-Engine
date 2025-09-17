@@ -1773,46 +1773,91 @@ void InstructionSelector::VisitUnalignedStore(OpIndex node) {
 
 namespace {
 
-bool IsNodeUnsigned(InstructionSelector* selector, OpIndex n) {
+bool IsSignedWord32Compare(FlagsContinuation* cont) {
+  switch (cont->condition()) {
+    case kSignedLessThan:
+    case kSignedGreaterThanOrEqual:
+    case kSignedLessThanOrEqual:
+    case kSignedGreaterThan:
+      return true;
+    default:
+      return false;
+  }
+}
+
+bool IsNodeUnsigned(InstructionSelector* selector, OpIndex n,
+                    FlagsContinuation* cont) {
+  bool IsSigned = IsSignedWord32Compare(cont);
+
   const Operation& op = selector->Get(n);
   if (op.Is<LoadOp>()) {
     const LoadOp& load = op.Cast<LoadOp>();
-    return load.machine_type().IsUnsigned() ||
-           load.machine_type().IsCompressed();
+    if (load.machine_type().IsCompressed()) {
+      return !IsSigned;
+    } else if (load.machine_type().IsUnsigned()) {
+      auto load = selector->load_view(n);
+      turboshaft::MemoryRepresentation loaded_rep = load.ts_loaded_rep();
+      if (loaded_rep == MemoryRepresentation::Uint8() ||
+          loaded_rep == MemoryRepresentation::Uint16()) {
+        return true;
+      } else if (loaded_rep == MemoryRepresentation::Uint32()) {
+        return !IsSigned;
+      }
+    }
+    return false;
   } else if (op.Is<WordBinopOp>()) {
     const WordBinopOp& binop = op.Cast<WordBinopOp>();
     switch (binop.kind) {
       case WordBinopOp::Kind::kUnsignedDiv:
       case WordBinopOp::Kind::kUnsignedMod:
       case WordBinopOp::Kind::kUnsignedMulOverflownBits:
-        return true;
+        return !IsSigned;
+      case WordBinopOp::Kind::kBitwiseAnd: {
+        const Operation& rhs_op = selector->Get(binop.right());
+        if ((rhs_op.Is<Opmask::kWord32Constant>() ||
+             rhs_op.Is<Opmask::kWord64Constant>()) &&
+            base::IsInRange(rhs_op.Cast<ConstantOp>().signed_integral(), 0,
+                            kMaxInt)) {
+          return true;
+        }
+        return false;
+      }
       default:
         return false;
     }
-  } else if (op.Is<ChangeOrDeoptOp>()) {
+  } else if (op.Is<ChangeOrDeoptOp>() && !IsSigned) {
     const ChangeOrDeoptOp& change = op.Cast<ChangeOrDeoptOp>();
     return change.kind == ChangeOrDeoptOp::Kind::kFloat64ToUint32;
-  } else if (op.Is<ConvertJSPrimitiveToUntaggedOp>()) {
+  } else if (op.Is<ConvertJSPrimitiveToUntaggedOp>() && !IsSigned) {
     const ConvertJSPrimitiveToUntaggedOp& convert =
         op.Cast<ConvertJSPrimitiveToUntaggedOp>();
     return convert.kind ==
            ConvertJSPrimitiveToUntaggedOp::UntaggedKind::kUint32;
   } else if (op.Is<ConstantOp>()) {
     const ConstantOp& constant = op.Cast<ConstantOp>();
-    return constant.kind == ConstantOp::Kind::kCompressedHeapObject;
-  } else {
-    return false;
+    if (constant.kind == ConstantOp::Kind::kCompressedHeapObject) {
+      return !IsSigned;
+    } else if ((op.Is<Opmask::kWord32Constant>() ||
+                op.Is<Opmask::kWord64Constant>()) &&
+               base::IsInRange(constant.signed_integral(), 0, kMaxInt)) {
+      return true;
+    } else if (op.Is<Opmask::kSmiConstant>() &&
+               base::IsInRange(constant.smi().value(), 0, kMaxInt)) {
+      return true;
+    }
   }
+  return false;
 }
 
-bool CanUseOptimizedWord32Compare(InstructionSelector* selector, OpIndex node) {
+bool CanUseOptimizedWord32Compare(InstructionSelector* selector, OpIndex node,
+                                  FlagsContinuation* cont) {
   if (COMPRESS_POINTERS_BOOL) {
     return false;
   }
   const Operation& op = selector->Get(node);
   DCHECK_EQ(op.input_count, 2);
-  if (IsNodeUnsigned(selector, op.input(0)) ==
-      IsNodeUnsigned(selector, op.input(1))) {
+  if (IsNodeUnsigned(selector, op.input(0), cont) &&
+      IsNodeUnsigned(selector, op.input(1), cont)) {
     return true;
   }
   return false;
@@ -1878,9 +1923,9 @@ void VisitWord32Compare(InstructionSelector* selector, OpIndex node,
   const Operation& rhs = selector->Get(op.input(1));
   if (lhs.Is<DidntThrowOp>() || rhs.Is<DidntThrowOp>()) {
     VisitFullWord32Compare(selector, node, kRiscvCmp, cont);
-  } else if (!CanUseOptimizedWord32Compare(selector, node)) {
+  } else if (!CanUseOptimizedWord32Compare(selector, node, cont)) {
 #else
-  if (!CanUseOptimizedWord32Compare(selector, node)) {
+  if (!CanUseOptimizedWord32Compare(selector, node, cont)) {
 #endif
     VisitFullWord32Compare(selector, node, kRiscvCmp, cont);
   } else {
