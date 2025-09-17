@@ -89,6 +89,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9043e3d5_8e4095d3",
+        "filename": "src/runtime/runtime-literals.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 722,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-09-17T09:47:19Z",
+      "side": 1,
+      "message": "BTW, for class and object literals we create JSFunctions on caller side using FastNewClosure builtin and pass them to the runtime function that instantiates the boilerplate. We might want to do the same here.",
+      "parentUuid": "a31525bc_782aa5f9",
+      "range": {
+        "startLine": 716,
+        "startChar": 0,
+        "endLine": 722,
+        "endChar": 9
+      },
+      "revId": "7daa19e362aa0b0ca3ee237ef41475741c104120",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c45dc971_111b6e0e",
         "filename": "src/runtime/runtime-literals.cc",
         "patchSetId": 6
