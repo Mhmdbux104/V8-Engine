@@ -2298,7 +2298,8 @@ void BytecodeGenerator::VisitDeclarations(Declaration::List* declarations) {
 bool BytecodeGenerator::IsPrototypeAssignment(
     Statement* stmt, Variable** var,
     base::SmallVector<std::pair<Property*, Expression*>, kInitialPropertyCount>&
-        properties) {
+        properties,
+    std::unordered_set<const AstRawString*>& duplicates) {
   // The expression Statement is an assignment
   // ========================================
   ExpressionStatement* expr_stmt = stmt->AsExpressionStatement();
@@ -2336,6 +2337,18 @@ bool BytecodeGenerator::IsPrototypeAssignment(
   if (!prop->key()->IsPropertyName()) {
     return false;
   }
+
+  if (prop->key()->AsLiteral()->AsRawString() ==
+      ast_string_constants()->proto_string()) {
+    return false;
+  }
+
+  if (duplicates.find(prop->key()->AsLiteral()->AsRawString()) !=
+      duplicates.end()) {
+    return false;
+  }
+
+  duplicates.insert(prop->key()->AsLiteral()->AsRawString());
 
   // The target Object is the "prototype" property
   // =============================================
@@ -2405,10 +2418,10 @@ void BytecodeGenerator::VisitStatements(
       base::SmallVector<std::pair<Property*, Expression*>,
                         kInitialPropertyCount>
           properties;
-
+      std::unordered_set<const AstRawString*> duplicates;
       while (proto_assign_idx < statements->length() &&
              IsPrototypeAssignment(statements->at(proto_assign_idx), &var,
-                                   properties)) {
+                                   properties, duplicates)) {
         ++proto_assign_idx;
       }
 
