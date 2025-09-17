@@ -33,6 +33,24 @@
       "message": "LGTM but can you add a regression test?",
       "revId": "ff2a99d1f6d5aede9c6c0b894ae6c7e4135d12a4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2843a798_b9728713",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-17T11:47:48Z",
+      "side": 1,
+      "message": "(accidentally marked this as resolved; unmarking)",
+      "parentUuid": "0a3133a1_3be15a17",
+      "revId": "ff2a99d1f6d5aede9c6c0b894ae6c7e4135d12a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
