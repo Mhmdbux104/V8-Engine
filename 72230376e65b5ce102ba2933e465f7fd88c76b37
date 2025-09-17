@@ -51,6 +51,41 @@
       "parentUuid": "761d8713_6f67fadf",
       "revId": "72230376e65b5ce102ba2933e465f7fd88c76b37",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3cbd717_5daf4411",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-09-17T09:04:50Z",
+      "side": 1,
+      "message": "I see... but how do we ever hit?\n```\n  if (index \u003c 0 || index \u003e\u003d FixedArray::kMaxLength) {\n    return GetRootConstant(RootIndex::kTheHoleValue);\n  }\n```\nAt least coverage seems to suggest that happens:\nhttps://analysis.chromium.org/coverage/p/chromium/file?host\u003dchromium.googlesource.com\u0026project\u003dchromium/src\u0026ref\u003drefs/heads/main\u0026revision\u003d066a0b873a9c8f5f488d8ca777b3420fdac34f3e\u0026path\u003d//v8/src/maglev/maglev-graph-builder.cc\u0026platform\u003dfuzzilli-x64\u0026test_suite_type\u003dany\u0026modifier_id\u003d0#4810\n\nThere is no coverage of module variable, so it must be from the other call site.\n\nIs this one safe?\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/src/maglev/maglev-graph-builder.cc;drc\u003d693f06700fd9b978f690957cde985a98463a0d87;l\u003d7221\nor this one\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/src/maglev/maglev-graph-builder.cc;drc\u003d693f06700fd9b978f690957cde985a98463a0d87;l\u003d15155\n\nThe others look safe...",
+      "parentUuid": "baa8c112_e9f1a675",
+      "revId": "72230376e65b5ce102ba2933e465f7fd88c76b37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "346a07ec_5ddb95ae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-09-17T09:04:50Z",
+      "side": 1,
+      "message": "A few questions, otherwise LGTM!",
+      "revId": "72230376e65b5ce102ba2933e465f7fd88c76b37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
