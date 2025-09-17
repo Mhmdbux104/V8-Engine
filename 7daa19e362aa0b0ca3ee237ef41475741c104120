@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "26c807fe_0b358e50",
+        "filename": "src/runtime/runtime-literals.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 644,
+      "author": {
+        "id": 4197404
+      },
+      "writtenOn": "2025-09-17T13:31:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cc802101_60156977",
+      "range": {
+        "startLine": 644,
+        "startChar": 76,
+        "endLine": 644,
+        "endChar": 77
+      },
+      "revId": "7daa19e362aa0b0ca3ee237ef41475741c104120",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d7053f9f_ee63e187",
@@ -54,6 +78,30 @@
       "writtenOn": "2025-09-17T09:42:35Z",
       "side": 1,
       "message": "this branch and the third look very similar, can we merge them?",
+      "range": {
+        "startLine": 698,
+        "startChar": 6,
+        "endLine": 698,
+        "endChar": 8
+      },
+      "revId": "7daa19e362aa0b0ca3ee237ef41475741c104120",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66437c02_e10600ae",
+        "filename": "src/runtime/runtime-literals.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 698,
+      "author": {
+        "id": 4197404
+      },
+      "writtenOn": "2025-09-17T13:31:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d7053f9f_ee63e187",
       "range": {
         "startLine": 698,
         "startChar": 6,
@@ -135,6 +183,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b03d31d3_9ab947fe",
+        "filename": "src/runtime/runtime-literals.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 722,
+      "author": {
+        "id": 4197404
+      },
+      "writtenOn": "2025-09-17T13:31:14Z",
+      "side": 1,
+      "message": "@ishell@chromium.org Plan is to replace the runtime call by a builtin later on anyway, for the whole stuff.",
+      "parentUuid": "9043e3d5_8e4095d3",
+      "range": {
+        "startLine": 716,
+        "startChar": 0,
+        "endLine": 722,
+        "endChar": 9
+      },
+      "revId": "7daa19e362aa0b0ca3ee237ef41475741c104120",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c45dc971_111b6e0e",
@@ -148,6 +220,30 @@
       "writtenOn": "2025-09-17T09:42:35Z",
       "side": 1,
       "message": "this is already checked.",
+      "range": {
+        "startLine": 746,
+        "startChar": 0,
+        "endLine": 748,
+        "endChar": 21
+      },
+      "revId": "7daa19e362aa0b0ca3ee237ef41475741c104120",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a32ad94_2908ebef",
+        "filename": "src/runtime/runtime-literals.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 748,
+      "author": {
+        "id": 4197404
+      },
+      "writtenOn": "2025-09-17T13:31:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c45dc971_111b6e0e",
       "range": {
         "startLine": 746,
         "startChar": 0,
@@ -181,6 +277,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2a913eb_fa45495e",
+        "filename": "src/runtime/runtime-literals.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 750,
+      "author": {
+        "id": 4197404
+      },
+      "writtenOn": "2025-09-17T13:31:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e61840d_1b60908a",
+      "range": {
+        "startLine": 746,
+        "startChar": 0,
+        "endLine": 750,
+        "endChar": 0
+      },
+      "revId": "7daa19e362aa0b0ca3ee237ef41475741c104120",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "54f97bd3_ef5cbf8c",
@@ -194,6 +314,30 @@
       "writtenOn": "2025-09-17T09:42:35Z",
       "side": 1,
       "message": "add a TODO to add a helper for writing the data property directly",
+      "range": {
+        "startLine": 752,
+        "startChar": 7,
+        "endLine": 754,
+        "endChar": 21
+      },
+      "revId": "7daa19e362aa0b0ca3ee237ef41475741c104120",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "115685af_c3461dd4",
+        "filename": "src/runtime/runtime-literals.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 754,
+      "author": {
+        "id": 4197404
+      },
+      "writtenOn": "2025-09-17T13:31:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "54f97bd3_ef5cbf8c",
       "range": {
         "startLine": 752,
         "startChar": 7,
