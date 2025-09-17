@@ -16,6 +16,23 @@
       "message": "There are some build error",
       "revId": "2cb0fcf1998302e443759f53921230ffa34b6948",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b92a7161_424dfbbf",
+        "filename": "src/codegen/riscv/assembler-riscv.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 609,
+      "author": {
+        "id": 1464828
+      },
+      "writtenOn": "2025-09-17T00:55:07Z",
+      "side": 1,
+      "message": "I think this case also can optimized by jal if offset is int12.",
+      "revId": "2cb0fcf1998302e443759f53921230ffa34b6948",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
