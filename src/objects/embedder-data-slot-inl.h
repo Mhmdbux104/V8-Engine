@@ -166,9 +166,9 @@ bool EmbedderDataSlot::store_handle(IsolateForSandbox isolate,
                                     ExternalPointerHandle handle) {
   DCHECK_NE(handle, kNullExternalPointerHandle);
   ExternalPointerTable& table =
-      isolate.GetExternalPointerTableFor(kEmbedderDataSlotPayloadTag);
+      isolate.GetExternalPointerTableFor(kFirstEmbedderDataTag);
   ExternalPointerTable::Space* space = isolate.GetExternalPointerTableSpaceFor(
-      kEmbedderDataSlotPayloadTag, host.address());
+      kFirstEmbedderDataTag, host.address());
 
   ExternalPointerHandle new_handle = table.DuplicateEntry(space, handle);
   if (new_handle == kNullExternalPointerHandle) return false;
@@ -182,8 +182,10 @@ bool EmbedderDataSlot::store_handle(IsolateForSandbox isolate,
   // Use `offset` to avoid compilation issues for gn arg
   // `v8_disable_write_barriers = true`.
   USE(offset);
+  // The actual type tag does not matter here, as it is only used in the write
+  // barrier to load the correct external pointer table and space.
   EXTERNAL_POINTER_WRITE_BARRIER(host, static_cast<int>(offset),
-                                 kEmbedderDataSlotPayloadTag);
+                                 kFirstEmbedderDataTag);
   ObjectSlot(address() + kTaggedPayloadOffset).Relaxed_Store(Smi::zero());
   return true;
 }
