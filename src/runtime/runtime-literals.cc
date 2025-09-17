@@ -596,11 +596,12 @@ RUNTIME_FUNCTION(Runtime_CreateObjectLiteral) {
 
 static MaybeDirectHandle<Object> SetPrototypePropertiesSlow(
     Isolate* isolate, DirectHandle<Context> context, DirectHandle<JSObject> obj,
-    Handle<ObjectBoilerplateDescription> object_boilerplate_description) {
+    Handle<ObjectBoilerplateDescription> object_boilerplate_description,
+    int start_index) {
   MaybeHandle<Object> result;
 
   int length = object_boilerplate_description->boilerplate_properties_count();
-  for (int index = 0; index < length; index++) {
+  for (int index = start_index; index < length; index++) {
     DirectHandle<Object> proto;
     ASSIGN_RETURN_ON_EXCEPTION(
         isolate, proto,
@@ -640,14 +641,14 @@ RUNTIME_FUNCTION(Runtime_SetPrototypeProperties) {
   if (!IsJSFunction(*obj)) {
     RETURN_RESULT_OR_FAILURE(
         isolate, SetPrototypePropertiesSlow(isolate, context, obj,
-                                            object_boilerplate_description));
+                                            object_boilerplate_description, 0));
   }
 
   DirectHandle<JSFunction> acc_fun = Cast<JSFunction>(obj);
   if (!acc_fun->has_prototype_slot()) {
     RETURN_RESULT_OR_FAILURE(
         isolate, SetPrototypePropertiesSlow(isolate, context, obj,
-                                            object_boilerplate_description));
+                                            object_boilerplate_description, 0));
   }
 
   DirectHandle<Object> prototype =
@@ -661,59 +662,100 @@ RUNTIME_FUNCTION(Runtime_SetPrototypeProperties) {
   if (IsNull(*prototype)) {
     RETURN_RESULT_OR_FAILURE(
         isolate, SetPrototypePropertiesSlow(isolate, context, obj,
-                                            object_boilerplate_description));
+                                            object_boilerplate_description, 0));
   }
 
   DirectHandle<JSObject> js_proto;
   if (!TryCast<JSObject>(prototype, &js_proto)) {
     RETURN_RESULT_OR_FAILURE(
         isolate, SetPrototypePropertiesSlow(isolate, context, obj,
-                                            object_boilerplate_description));
+                                            object_boilerplate_description, 0));
   }
 
-  // Make sure None of the keys we are writing to are setters/getters
-  // TODO(rherouart): if prototype is empty we can skip these checks
-  int length = object_boilerplate_description->boilerplate_properties_count();
-  for (int index = 0; index < length; index++) {
-    PropertyDescriptor desc;
-    DirectHandle<Object> key(object_boilerplate_description->name(index),
-                             isolate);
-    PropertyKey lookup_key(isolate, key);
-
-    LookupIterator it(isolate, js_proto, lookup_key,
-                      LookupIterator::PROTOTYPE_CHAIN);
-
-    if (it.state() == LookupIterator::NOT_FOUND) {
-      continue;
-    }
-    if (it.state() != LookupIterator::DATA || it.IsReadOnly()) {
-      RETURN_RESULT_OR_FAILURE(
-          isolate, SetPrototypePropertiesSlow(isolate, context, obj,
-                                              object_boilerplate_description));
-    }
-  }
+  bool is_default_function_prototype =
+      (js_proto->map()->is_dictionary_map() &&
+       js_proto->property_dictionary()->NumberOfElements() == 0 &&
+       js_proto->map()->prototype()->map() ==
+           *isolate->object_function_prototype_map());
 
   // It should now be safe to perform a fast merge
   MaybeHandle<Object> result;
-  for (int index = 0; index < length; index++) {
-    DirectHandle<Object> key(object_boilerplate_description->name(index),
-                             isolate);
-    Handle<Object> value(object_boilerplate_description->value(index), isolate);
+  int length = object_boilerplate_description->boilerplate_properties_count();
+  if (!is_default_function_prototype) {
+    // Make sure None of the keys we are writing to are setters/getters
+    // TODO(rherouart): if prototype is empty we can skip these checks
+    for (int index = 0; index < length; index++) {
+      PropertyDescriptor desc;
+      DirectHandle<Object> key(object_boilerplate_description->name(index),
+                               isolate);
+      Handle<Object> value(object_boilerplate_description->value(index),
+                           isolate);
+      PropertyKey lookup_key(isolate, key);
 
-    if (Handle<SharedFunctionInfo> shared;
-        TryCast<SharedFunctionInfo>(value, &shared)) {
-      // TODO(rherouart): Add a feedback cell to the JSFunction
-      value = Factory::JSFunctionBuilder{isolate, shared, context}
-                  .set_allocation_type(AllocationType::kYoung)
-                  .Build();
+      LookupIterator it(isolate, js_proto, lookup_key,
+                        LookupIterator::PROTOTYPE_CHAIN);
+
+      if (it.state() == LookupIterator::NOT_FOUND) {
+        DCHECK(!IsTheHole(*value));
+        if (Handle<SharedFunctionInfo> shared;
+            TryCast<SharedFunctionInfo>(value, &shared)) {
+          // TODO(rherouart): Add a feedback cell to the JSFunction
+          value = Factory::JSFunctionBuilder{isolate, shared, context}
+                      .set_allocation_type(AllocationType::kYoung)
+                      .Build();
+        }
+        Object::TransitionAndWriteDataProperty(
+            &it, value, NONE, Just(kDontThrow), StoreOrigin::kNamed)
+            .Check();
+      } else if (it.state() != LookupIterator::DATA || it.IsReadOnly()) {
+        RETURN_RESULT_OR_FAILURE(
+            isolate,
+            SetPrototypePropertiesSlow(isolate, context, obj,
+                                       object_boilerplate_description, index));
+      } else {
+        if (Handle<SharedFunctionInfo> shared;
+            TryCast<SharedFunctionInfo>(value, &shared)) {
+          // TODO(rherouart): Add a feedback cell to the JSFunction
+          value = Factory::JSFunctionBuilder{isolate, shared, context}
+                      .set_allocation_type(AllocationType::kYoung)
+                      .Build();
+        }
+        DirectHandle<String> name = Cast<String>(key);
+        JSObject::SetOwnPropertyIgnoreAttributes(js_proto, name, value, NONE)
+            .Check();
+      }
+      result = value;
     }
+  } else {
+    for (int index = 0; index < length; index++) {
+      DirectHandle<Object> key(object_boilerplate_description->name(index),
+                               isolate);
+      Handle<Object> value(object_boilerplate_description->value(index),
+                           isolate);
 
-    DirectHandle<String> name = Cast<String>(key);
-    DCHECK(!name->IsArrayIndex());
-    JSObject::SetOwnPropertyIgnoreAttributes(js_proto, name, value, NONE)
-        .Check();
+      if (Handle<SharedFunctionInfo> shared;
+          TryCast<SharedFunctionInfo>(value, &shared)) {
+        // TODO(rherouart): Add a feedback cell to the JSFunction
+        value = Factory::JSFunctionBuilder{isolate, shared, context}
+                    .set_allocation_type(AllocationType::kYoung)
+                    .Build();
+      }
 
-    result = value;
+      DirectHandle<String> name = Cast<String>(key);
+      DCHECK(!name->IsArrayIndex());
+      if (!is_default_function_prototype) {
+        JSObject::SetOwnPropertyIgnoreAttributes(js_proto, name, value, NONE)
+            .Check();
+      } else {
+        DCHECK(!IsTheHole(*value));
+        LookupIterator it(isolate, js_proto, name, LookupIterator::OWN);
+        Object::TransitionAndWriteDataProperty(
+            &it, value, NONE, Just(kDontThrow), StoreOrigin::kNamed)
+            .Check();
+        ;
+      }
+      result = value;
+    }
   }
 
   return *result.ToHandleChecked();
