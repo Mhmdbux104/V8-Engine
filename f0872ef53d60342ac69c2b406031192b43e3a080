@@ -20,6 +20,46 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "10f0f7f9_8f1d3329",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-09-17T14:45:10Z",
+      "side": 1,
+      "message": "LGTM!",
+      "revId": "f0872ef53d60342ac69c2b406031192b43e3a080",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d143f6d_96601d6a",
+        "filename": "infra/testing/builders.pyl",
+        "patchSetId": 3
+      },
+      "lineNbr": 2929,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-09-17T14:45:10Z",
+      "side": 1,
+      "message": "Why is this duplicated?",
+      "range": {
+        "startLine": 2929,
+        "startChar": 10,
+        "endLine": 2929,
+        "endChar": 38
+      },
+      "revId": "f0872ef53d60342ac69c2b406031192b43e3a080",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "68456e83_157798ce",
         "filename": "tools/testrunner/testproc/fuzzer.py",
         "patchSetId": 3
