@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85dbf948_df2a4f48",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4161775
+      },
+      "writtenOn": "2025-09-17T10:02:26Z",
+      "side": 1,
+      "message": "@leszeks@chromium.org The CL should be ready now.\nCould you review the changes to the shared src/base and src/codegen files?",
+      "revId": "b803ca21fd368b24c91babc772ff68c69dd770dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
