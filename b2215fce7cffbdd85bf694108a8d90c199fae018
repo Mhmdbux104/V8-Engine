@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0e29119_979b5526",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-09-17T11:13:57Z",
+      "side": 1,
+      "message": "Code looks good to me. Just the comments can be slightly improved. Thanks.",
+      "revId": "b2215fce7cffbdd85bf694108a8d90c199fae018",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d0f5839_445852f1",
+        "filename": "include/cppgc/heap-statistics.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-09-17T11:13:57Z",
+      "side": 1,
+      "message": "Please replace this comment with the following:\n```\n/**\n  * Statistics for object allocated on the page. If an object provides a\n  * name by inheriting from NameProvider, its name will be displayed in\n  * memory-infra. Other objects, without an explicit name, are merged under a\n  * single type unless the CPPGC_SUPPORTS_OBJECT_NAME build flag is enabled.\n  */\n```",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 0
+      },
+      "revId": "b2215fce7cffbdd85bf694108a8d90c199fae018",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da1aa0a0_3c7ba9ea",
+        "filename": "src/heap/cppgc/heap-statistics-collector.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-09-17T11:13:57Z",
+      "side": 1,
+      "message": "Please replace this paragraph with the following:\n```\n// Internal cpp objects that do not inherit from NameProvider are recorded\n// as and merged under \"InternalNode\". For more detailed statistics Enable\n// the build flag CPPGC_SUPPORTS_OBJECT_NAMES to instead use the C++ class\n// name for more detailed statistics.\n```",
+      "range": {
+        "startLine": 81,
+        "startChar": 0,
+        "endLine": 84,
+        "endChar": 0
+      },
+      "revId": "b2215fce7cffbdd85bf694108a8d90c199fae018",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
