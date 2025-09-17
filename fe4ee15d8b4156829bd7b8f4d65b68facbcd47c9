@@ -16,6 +16,29 @@
       "message": "PTAL!",
       "revId": "fe4ee15d8b4156829bd7b8f4d65b68facbcd47c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c46a12b4_d021b23d",
+        "filename": "tools/testrunner/local/variants.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-09-17T13:38:38Z",
+      "side": 1,
+      "message": "So this isn\u0027t added to any bot?",
+      "range": {
+        "startLine": 89,
+        "startChar": 5,
+        "endLine": 89,
+        "endChar": 20
+      },
+      "revId": "fe4ee15d8b4156829bd7b8f4d65b68facbcd47c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
