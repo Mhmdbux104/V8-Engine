@@ -33,6 +33,24 @@
       "message": "I am not sure if this is correct. For ModuleVariable probably is, but for ElementLoadJSArray might not be. We emit a HoleToUndefined. check https://source.chromium.org/chromium/chromium/src/+/main:v8/src/maglev/maglev-graph-builder.cc;drc\u003d48d6f7175422b2c969c14258f9f8d5b196c28d18;l\u003d6136\n\nMaybe we need a bool treat_hole_as_undefined or something. If true we return the Undefined object otherwise we deopt. Wdyt?",
       "revId": "72230376e65b5ce102ba2933e465f7fd88c76b37",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "baa8c112_e9f1a675",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-09-17T08:51:57Z",
+      "side": 1,
+      "message": "I thought this too, but then I realised that we _first_ check the bounds outside this load, in https://source.chromium.org/chromium/chromium/src/+/main:v8/src/maglev/maglev-graph-builder.cc;l\u003d6157;drc\u003d48d6f7175422b2c969c14258f9f8d5b196c28d18\n\nThis is the reason why the non-statically-known load is safe, otherwise it\u0027d also be broken. This could in fact be an Assert rather than a deopt come to think of it.",
+      "parentUuid": "761d8713_6f67fadf",
+      "revId": "72230376e65b5ce102ba2933e465f7fd88c76b37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
