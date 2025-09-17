@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f29e3807_6a68e7b0",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 7161,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-09-17T11:32:21Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "12362f1c_f1e3a54f",
+      "range": {
+        "startLine": 7161,
+        "startChar": 9,
+        "endLine": 7161,
+        "endChar": 20
+      },
+      "revId": "eae9e712551ae4e50241279fe754d870b5580ff1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "38c2577e_95884d6a",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a265fdd_34304fa9",
+        "filename": "src/objects/js-weak-refs-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-09-17T11:32:21Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "38c2577e_95884d6a",
+      "range": {
+        "startLine": 89,
+        "startChar": 40,
+        "endLine": 89,
+        "endChar": 56
+      },
+      "revId": "eae9e712551ae4e50241279fe754d870b5580ff1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e3de3a9f_899d51ae",
@@ -60,6 +108,30 @@
       "writtenOn": "2025-09-17T08:10:35Z",
       "side": 1,
       "message": "`target` is also unscavenged hence safe to use.",
+      "range": {
+        "startLine": 252,
+        "startChar": 33,
+        "endLine": 252,
+        "endChar": 39
+      },
+      "revId": "eae9e712551ae4e50241279fe754d870b5580ff1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc31691d_deeb9566",
+        "filename": "src/objects/js-weak-refs-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-09-17T11:32:21Z",
+      "side": 1,
+      "message": "That\u0027s because this runs after actual scavenge, right?",
+      "parentUuid": "e3de3a9f_899d51ae",
       "range": {
         "startLine": 252,
         "startChar": 33,
