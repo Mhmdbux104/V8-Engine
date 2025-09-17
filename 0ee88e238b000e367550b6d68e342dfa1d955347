@@ -16,6 +16,75 @@
       "message": "ptal",
       "revId": "0ee88e238b000e367550b6d68e342dfa1d955347",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed0dd323_0364bf22",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 7790,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-09-17T10:09:42Z",
+      "side": 1,
+      "message": "nit: I guess these could now be `return SetAcc...`",
+      "range": {
+        "startLine": 7789,
+        "startChar": 0,
+        "endLine": 7790,
+        "endChar": 34
+      },
+      "revId": "0ee88e238b000e367550b6d68e342dfa1d955347",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b432dd09_6e6ed32f",
+        "filename": "src/maglev/maglev-reducer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-09-17T10:09:42Z",
+      "side": 1,
+      "message": "We should rename this. It is confusing now.\nMaybe kDoneWithNode? or kDoneWithPayload?",
+      "range": {
+        "startLine": 29,
+        "startChar": 4,
+        "endLine": 29,
+        "endChar": 18
+      },
+      "revId": "0ee88e238b000e367550b6d68e342dfa1d955347",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "197c5073_6185b85d",
+        "filename": "src/maglev/maglev-reducer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-09-17T10:09:42Z",
+      "side": 1,
+      "message": "Analogous.",
+      "range": {
+        "startLine": 31,
+        "startChar": 4,
+        "endLine": 31,
+        "endChar": 21
+      },
+      "revId": "0ee88e238b000e367550b6d68e342dfa1d955347",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
