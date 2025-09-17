@@ -130,6 +130,15 @@ class V8_EXPORT_PRIVATE SimdShuffle {
     return true;
   }
 
+  // Tries to match a lane, not byte, shuffle to a scalar splat operation.
+  // Returns the index of the lane if successful.
+  template <int LANES>
+  static bool TryMatchSplat(std::array<uint8_t, LANES>& shuffle, int* index) {
+    *index = shuffle[0];
+    return std::all_of(shuffle.begin(), shuffle.end(),
+                       [&index](uint8_t lane) { return lane == *index; });
+  }
+
   // Tries to match a 32x4 rotate, only makes sense if the inputs are equal
   // (is_swizzle). A rotation is a shuffle like [1, 2, 3, 0]. This will always
   // match a Concat, but can have better codegen.
