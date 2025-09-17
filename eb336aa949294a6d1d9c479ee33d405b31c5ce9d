@@ -16,6 +16,23 @@
       "message": "PTAL! I\u0027ll use the state (current basic block) in a follow up.",
       "revId": "eb336aa949294a6d1d9c479ee33d405b31c5ce9d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "525e1044_80a2bca1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-17T14:05:11Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "eb336aa949294a6d1d9c479ee33d405b31c5ce9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
