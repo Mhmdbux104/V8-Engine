@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb5d0ef9_30f0a3b3",
+        "filename": "test/unittests/wasm/simd-cross-compiler-determinism-fuzztest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-09-17T13:04:29Z",
+      "side": 1,
+      "message": "Yeah, it was copied from `TestUnop` and `TestBinop`.\nFor consistency, I renamed those to to `TestUnOp` and `TestBinOp`, and I\u0027m using `TestTernOp` here.",
+      "parentUuid": "df47e83d_630a5504",
+      "range": {
+        "startLine": 19,
+        "startChar": 7,
+        "endLine": 19,
+        "endChar": 17
+      },
+      "revId": "77ff05b6e25bdd7851819b999c263f9bddab4307",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "16d4710f_1bbcb847",
@@ -71,6 +95,30 @@
       "writtenOn": "2025-09-16T14:56:48Z",
       "side": 1,
       "message": "Same as above, if we abbreviate names, we should at least start the next part with an uppercase letter.",
+      "range": {
+        "startLine": 52,
+        "startChar": 10,
+        "endLine": 52,
+        "endChar": 25
+      },
+      "revId": "77ff05b6e25bdd7851819b999c263f9bddab4307",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a47ff0d8_eb50950d",
+        "filename": "test/unittests/wasm/simd-cross-compiler-determinism-fuzztest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-09-17T13:04:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "16d4710f_1bbcb847",
       "range": {
         "startLine": 52,
         "startChar": 10,
@@ -104,6 +152,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cae467d1_715e9ded",
+        "filename": "test/unittests/wasm/simd-cross-compiler-determinism-fuzztest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-09-17T13:04:29Z",
+      "side": 1,
+      "message": "I don\u0027t know how the engine will call the test. So ideally each test is self-contained and safe to run concurrently.\nI tried switching to `std::vector`, but that\u0027s missing an `insert` method that takes an arbitrary container, so the code gets significantly more ugly. So I added a comment to that constant for now. If we choose it too low we will immediately get `DCHECK` failures below, and choosing it slightly too large is not a problem.",
+      "parentUuid": "af2db8e8_bb0267e2",
+      "range": {
+        "startLine": 61,
+        "startChar": 40,
+        "endLine": 61,
+        "endChar": 47
+      },
+      "revId": "77ff05b6e25bdd7851819b999c263f9bddab4307",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7996abcd_4ae27c49",
@@ -117,6 +189,30 @@
       "writtenOn": "2025-09-16T14:56:48Z",
       "side": 1,
       "message": "Does the order matter for what turbofan does? Just trying to figure out if this is just a set of configurations or if we think that covers all interesting combinations.",
+      "range": {
+        "startLine": 124,
+        "startChar": 37,
+        "endLine": 124,
+        "endChar": 66
+      },
+      "revId": "77ff05b6e25bdd7851819b999c263f9bddab4307",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2a4484b_1ede85dd",
+        "filename": "test/unittests/wasm/simd-cross-compiler-determinism-fuzztest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-09-17T13:04:29Z",
+      "side": 1,
+      "message": "Hard to say which combinations specifically we should test. At least we should test the configuration where all inputs are constants or all inputs are dynamic. I also included the three configs now where exactly one input is constant and the rest is dynamic. For floating point, there we special optimizations when one input was constant but not all of them.\nI added a short comment for each config. If we see something missing later, we can still add it.",
+      "parentUuid": "7996abcd_4ae27c49",
       "range": {
         "startLine": 124,
         "startChar": 37,
