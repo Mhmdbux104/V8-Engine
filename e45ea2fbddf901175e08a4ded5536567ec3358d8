@@ -39,6 +39,30 @@
       },
       "revId": "e45ea2fbddf901175e08a4ded5536567ec3358d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "489f9e69_fcbe0987",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 650,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-09-17T11:36:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f3e9939f_3dace660",
+      "range": {
+        "startLine": 650,
+        "startChar": 9,
+        "endLine": 650,
+        "endChar": 20
+      },
+      "revId": "e45ea2fbddf901175e08a4ded5536567ec3358d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
