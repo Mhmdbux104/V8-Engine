@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "01088637_ad068299",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3902226
+      },
+      "writtenOn": "2025-09-17T11:37:46Z",
+      "side": 1,
+      "message": "Thank you for your advice. I have improved it.",
+      "parentUuid": "a0e29119_979b5526",
+      "revId": "b2215fce7cffbdd85bf694108a8d90c199fae018",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4d0f5839_445852f1",
@@ -41,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b948cac9_d4b2a616",
+        "filename": "include/cppgc/heap-statistics.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 3902226
+      },
+      "writtenOn": "2025-09-17T11:37:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4d0f5839_445852f1",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 0
+      },
+      "revId": "b2215fce7cffbdd85bf694108a8d90c199fae018",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "da1aa0a0_3c7ba9ea",
@@ -54,6 +96,30 @@
       "writtenOn": "2025-09-17T11:13:57Z",
       "side": 1,
       "message": "Please replace this paragraph with the following:\n```\n// Internal cpp objects that do not inherit from NameProvider are recorded\n// as and merged under \"InternalNode\". For more detailed statistics Enable\n// the build flag CPPGC_SUPPORTS_OBJECT_NAMES to instead use the C++ class\n// name for more detailed statistics.\n```",
+      "range": {
+        "startLine": 81,
+        "startChar": 0,
+        "endLine": 84,
+        "endChar": 0
+      },
+      "revId": "b2215fce7cffbdd85bf694108a8d90c199fae018",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39031dee_4bc59af0",
+        "filename": "src/heap/cppgc/heap-statistics-collector.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 3902226
+      },
+      "writtenOn": "2025-09-17T11:37:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da1aa0a0_3c7ba9ea",
       "range": {
         "startLine": 81,
         "startChar": 0,
