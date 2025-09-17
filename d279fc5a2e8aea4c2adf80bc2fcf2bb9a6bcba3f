@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89a83da4_71d9e0f1",
+        "filename": "src/runtime/runtime-literals.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 674,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-09-17T09:39:46Z",
+      "side": 1,
+      "message": "We also need to check that the object is extensible: `js_proto-\u003emap()-\u003eis_extensible()`, otherwise the stores might need to throw exceptions.\n\nPlease consider loading `js_proto-\u003emap()` to a variable to avoid multiple loads.",
+      "revId": "d279fc5a2e8aea4c2adf80bc2fcf2bb9a6bcba3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
