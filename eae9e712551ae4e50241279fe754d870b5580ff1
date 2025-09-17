@@ -140,6 +140,30 @@
       },
       "revId": "eae9e712551ae4e50241279fe754d870b5580ff1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c7257a9_4830cc7e",
+        "filename": "src/objects/js-weak-refs-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-09-17T11:35:43Z",
+      "side": 1,
+      "message": "Correct. This is the method used for dead targets.",
+      "parentUuid": "fc31691d_deeb9566",
+      "range": {
+        "startLine": 252,
+        "startChar": 33,
+        "endLine": 252,
+        "endChar": 39
+      },
+      "revId": "eae9e712551ae4e50241279fe754d870b5580ff1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
