@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "de438b80b7e6e6dbe2931dcd516e8a37717a959f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b069d86e_6145eded",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-09-17T14:51:34Z",
+      "side": 1,
+      "message": "cc rezvan, this is the maglev deopt issue.",
+      "revId": "de438b80b7e6e6dbe2931dcd516e8a37717a959f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
