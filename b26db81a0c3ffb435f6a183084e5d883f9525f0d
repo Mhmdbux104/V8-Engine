@@ -22,6 +22,30 @@
       },
       "revId": "b26db81a0c3ffb435f6a183084e5d883f9525f0d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2c0840a_a98ffaf5",
+        "filename": "src/maglev/maglev-known-node-aspects.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-17T13:24:22Z",
+      "side": 0,
+      "message": "As discussed offline, removing this seems correct.",
+      "parentUuid": "957faba6_c9962204",
+      "range": {
+        "startLine": 323,
+        "startChar": 0,
+        "endLine": 336,
+        "endChar": 5
+      },
+      "revId": "b26db81a0c3ffb435f6a183084e5d883f9525f0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
