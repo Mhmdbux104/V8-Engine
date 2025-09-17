@@ -34,6 +34,24 @@
       "parentUuid": "44293bdd_edf2f9f1",
       "revId": "7b65ab8107bf065019f37e2413e34cfccbdd5661",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "043169ae_28d90395",
+        "filename": "test/unittests/wasm/wasm-tracing-unittest.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-09-17T15:13:45Z",
+      "side": 1,
+      "message": "\u003e I suppose I should print both of them and probably with a message saying that the addresses for the references are not compared?\n\nPossibly? Can you try it out, look at the result and consider if it seems useful this way?",
+      "parentUuid": "08c2dfba_46d5e295",
+      "revId": "7b65ab8107bf065019f37e2413e34cfccbdd5661",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
