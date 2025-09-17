@@ -16,6 +16,46 @@
       "message": "PTAL",
       "revId": "885c79a7b86e0ad501ecb5690f962cdcaa882507",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23e88f5f_1533108c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-09-17T13:56:30Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "885c79a7b86e0ad501ecb5690f962cdcaa882507",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4bb16f5b_caf25f21",
+        "filename": "src/objects/embedder-data-slot-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-09-17T13:56:30Z",
+      "side": 1,
+      "message": "Maybe introduce a kAnyTag to signal that the actual tag doesn\u0027t matter?",
+      "range": {
+        "startLine": 169,
+        "startChar": 41,
+        "endLine": 169,
+        "endChar": 62
+      },
+      "revId": "885c79a7b86e0ad501ecb5690f962cdcaa882507",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
