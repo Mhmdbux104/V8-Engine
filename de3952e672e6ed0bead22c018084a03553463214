@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54582e8c_4ec7862e",
+        "filename": "src/compiler/backend/riscv/instruction-selector-riscv64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1788,
+      "author": {
+        "id": 4161775
+      },
+      "writtenOn": "2025-09-17T14:22:35Z",
+      "side": 1,
+      "message": "This doesn\u0027t feel right.\nA node is either unsigned or not. That shouldn\u0027t depend on how the node is then later used.\nMaybe split the check into two?\n```\nbool CanUseOptimizedWord32Compare(InstructionSelector* selector, OpIndex node,\n                                  FlagsContinuation* cont) {\n  if (IsUint16(selector, op.input(0)) \u0026\u0026 IsUint16(selector, op.input(1)) return true;\n  if (IsSignedWord32Compare(cont)) return false;\n  return IsNodeUnsigned(selector, op.input(0)) \u0026\u0026 IsNodeUnsigned(selector, op.input(1));\n}\n```\n\nI believe that would keep this function unchanged.",
+      "revId": "de3952e672e6ed0bead22c018084a03553463214",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
