@@ -86,6 +86,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9973b8a9_25158100",
+        "filename": "src/codegen/riscv/constant-riscv-zimop.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1464828
+      },
+      "writtenOn": "2025-09-17T09:35:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "146f8fe8_692d6a74",
+      "revId": "67ca4d6836beb4954357a2791f57444bde37421c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "720ab9b9_50e038f8",
@@ -99,6 +117,24 @@
       "writtenOn": "2025-09-17T07:45:58Z",
       "side": 1,
       "message": "Maybe we should introduce a named constant for `SYSTEM | (0b100 \u003c\u003c kFunct3Shift)` so we can use that here and in the `case`s?",
+      "revId": "67ca4d6836beb4954357a2791f57444bde37421c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc7b361a_482961d4",
+        "filename": "src/codegen/riscv/constant-riscv-zimop.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1464828
+      },
+      "writtenOn": "2025-09-17T09:35:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "720ab9b9_50e038f8",
       "revId": "67ca4d6836beb4954357a2791f57444bde37421c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -222,6 +258,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "711cd1f6_f24a480d",
+        "filename": "src/diagnostics/riscv/disasm-riscv.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 849,
+      "author": {
+        "id": 1464828
+      },
+      "writtenOn": "2025-09-17T09:35:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e7acdd36_f0d532d8",
+      "revId": "67ca4d6836beb4954357a2791f57444bde37421c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f6d26505_9d7e3195",
@@ -235,6 +289,24 @@
       "writtenOn": "2025-09-17T07:45:58Z",
       "side": 1,
       "message": "Should this be 3?",
+      "revId": "67ca4d6836beb4954357a2791f57444bde37421c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c3d59f5_76a5515d",
+        "filename": "src/diagnostics/riscv/disasm-riscv.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 852,
+      "author": {
+        "id": 1464828
+      },
+      "writtenOn": "2025-09-17T09:35:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f6d26505_9d7e3195",
       "revId": "67ca4d6836beb4954357a2791f57444bde37421c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -256,6 +328,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3cdf7d40_3a91580a",
+        "filename": "src/diagnostics/riscv/disasm-riscv.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1892,
+      "author": {
+        "id": 1464828
+      },
+      "writtenOn": "2025-09-17T09:35:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9a550049_f991a695",
+      "revId": "67ca4d6836beb4954357a2791f57444bde37421c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "be21b1fe_e0cdd887",
@@ -269,6 +359,24 @@
       "writtenOn": "2025-09-17T07:45:58Z",
       "side": 1,
       "message": "```suggestion\n        Format(instr, \"mop.rr.\u0027mop \u0027rd, \u0027rs1, \u0027rs2\");\n```",
+      "revId": "67ca4d6836beb4954357a2791f57444bde37421c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04f13fa4_ebc9de97",
+        "filename": "src/diagnostics/riscv/disasm-riscv.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1897,
+      "author": {
+        "id": 1464828
+      },
+      "writtenOn": "2025-09-17T09:35:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be21b1fe_e0cdd887",
       "revId": "67ca4d6836beb4954357a2791f57444bde37421c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -290,6 +398,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b4b85ea_9c509e91",
+        "filename": "src/execution/riscv/simulator-riscv.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 5509,
+      "author": {
+        "id": 1464828
+      },
+      "writtenOn": "2025-09-17T09:35:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fd701ce9_e1d0ff51",
+      "revId": "67ca4d6836beb4954357a2791f57444bde37421c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "513b7243_d8e83133",
@@ -303,6 +429,30 @@
       "writtenOn": "2025-09-17T07:45:58Z",
       "side": 1,
       "message": "```suggestion\n  COMPARE(mop_r(10, s1, t3), \"89ee44f3       mop.r.10  s1, t3\");\n  COMPARE(mop_rr(5, a1, t1, t2), \"c67345f3       mop.rr.05 a1, t1, t2\");\n```",
+      "range": {
+        "startLine": 287,
+        "startChar": 2,
+        "endLine": 288,
+        "endChar": 72
+      },
+      "revId": "67ca4d6836beb4954357a2791f57444bde37421c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2995d840_a36f40df",
+        "filename": "test/unittests/assembler/disasm-riscv-unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1464828
+      },
+      "writtenOn": "2025-09-17T09:35:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "513b7243_d8e83133",
       "range": {
         "startLine": 287,
         "startChar": 2,
