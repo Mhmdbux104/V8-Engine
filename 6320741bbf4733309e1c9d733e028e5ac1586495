@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8bb22e71_6c1fbad4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1232329
+      },
+      "writtenOn": "2025-09-17T13:28:37Z",
+      "side": 1,
+      "message": "The change of https://chromium-review.googlesource.com/c/v8/v8/+/6948109 weren\u0027t applied to wasm-interpreterFoo.cc files used by iOS Blink ports. So this CL applies the changes to them. PTAL.",
+      "revId": "6320741bbf4733309e1c9d733e028e5ac1586495",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
