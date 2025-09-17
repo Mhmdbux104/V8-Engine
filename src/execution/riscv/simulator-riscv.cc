@@ -5506,6 +5506,16 @@ void Simulator::DecodeRVIType() {
       }
       break;
     }
+    case RO_MOP_R_N& kITypeMask: {
+      if ((instr_.InstructionBits() & kMopMask) == RO_MOP_R_N) {
+        set_rd(0);
+      } else {
+        CHECK((instr_.InstructionBits() & kMopMask) == RO_MOP_RR_N,
+              "Unknown instruction");
+        set_rd(0);
+      }
+      break;
+    }
       // TODO(riscv): use Zifencei Standard Extension macro block
     case RO_FENCE_I: {
       // spike: flush icache.

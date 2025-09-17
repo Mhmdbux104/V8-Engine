@@ -281,6 +281,15 @@ TEST_F(DisasmRiscvTest, ZICOND) {
   VERIFY_RUN();
 }
 
+TEST_F(DisasmRiscvTest, ZIMOP) {
+  SET_UP();
+
+  COMPARE(mop_r(10, s1, t3), "0fc4d533       mop.r.10  a0, s1, t3");
+  COMPARE(mop_rr(5, a1, t1), "0e65f9b3       mop.rr.05 s3, a1, t1");
+
+  VERIFY_RUN();
+}
+
 #ifdef V8_TARGET_ARCH_RISCV64
 TEST_F(DisasmRiscvTest, RV64I) {
   SET_UP();

@@ -941,6 +941,12 @@ class InstructionGetters : public T {
     }
   }
 
+  inline int Mop() const {
+    DCHECK(this->InstructionBits() & kRvvMopMask == RO_MOP_R_N ||
+           this->InstructionBits() & kRvvMopMask == RO_MOP_RR_N);
+    return this->Bits(21, 20) | this->Bits(27, 26) << 2 | this->Bits(30, 30);
+  }
+
   inline int Imm12Value() const {
     DCHECK(this->InstructionType() == InstructionBase::kIType);
     int Value = this->Bits(kImm12Shift + kImm12Bits - 1, kImm12Shift);
