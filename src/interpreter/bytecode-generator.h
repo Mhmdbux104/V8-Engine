@@ -74,7 +74,8 @@ class BytecodeGenerator final : public AstVisitor<BytecodeGenerator> {
   bool IsPrototypeAssignment(
       Statement* stmt, Variable** var,
       base::SmallVector<std::pair<Property*, Expression*>,
-                        kInitialPropertyCount>& properties);
+                        kInitialPropertyCount>& properties,
+      std::unordered_set<const AstRawString*>& duplicate);
 
   void VisitConsecutivePrototypeAssignments(
       const base::SmallVector<std::pair<Property*, Expression*>,

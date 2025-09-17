@@ -34,7 +34,6 @@ function assert_test_class_fast_path(test_instance){
 function test_function_fast_paths() {
   function test_function() { }
 
-
   test_function.prototype.func = function () { return "test_function.prototype.func" };
   test_function.prototype.arrow_func = () => { return "test_function.prototype.arrow_func" };
   test_function.prototype.smi = 1
