@@ -16,6 +16,57 @@
       "message": "Could you please start reviewing this CL? Thanks!",
       "revId": "f34bc6ecc4cf8cea47d011c05e0f9cb9dda280fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a85b4bc7_9932ef85",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2025-09-17T09:04:23Z",
+      "side": 1,
+      "message": "Why are these statically copied rather than passing in the index? This seems pretty unnecessarily messy. Fixing this should vastly simplify the CL.",
+      "revId": "f34bc6ecc4cf8cea47d011c05e0f9cb9dda280fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3812006_ee86a704",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 4672,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2025-09-17T09:04:23Z",
+      "side": 1,
+      "message": "All of this prologue code is always the same; and I guess so is the epilogue. Can you create some helpers to share code.",
+      "revId": "f34bc6ecc4cf8cea47d011c05e0f9cb9dda280fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aef9ff22_f039f0e1",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 993,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2025-09-17T09:04:23Z",
+      "side": 1,
+      "message": "I don\u0027t particularly like the hint being passed around and then used for patching. (And all the required translations all over the place.) Can\u0027t we make IC::SetCache do all the work locally? That\u0027s kinda what it\u0027s there for. The data handler should contain all the info need to compute the target stub?",
+      "revId": "f34bc6ecc4cf8cea47d011c05e0f9cb9dda280fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
