@@ -16,6 +16,24 @@
       "message": "I think this cline should move to cpu.h",
       "revId": "124a710aeefc6a3316638683aa409e52f628ec62",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1d393da_38c676b0",
+        "filename": "src/codegen/cpu-features.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 4161775
+      },
+      "writtenOn": "2025-09-17T06:31:09Z",
+      "side": 1,
+      "message": "I think the CpuFeatures is for the target CPU, whereas the cpu is for the host CPU. However, I moved the vlen extraction to the cpu.cc file and expose the vlen from there now.",
+      "parentUuid": "8854915d_efb558f1",
+      "revId": "124a710aeefc6a3316638683aa409e52f628ec62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
