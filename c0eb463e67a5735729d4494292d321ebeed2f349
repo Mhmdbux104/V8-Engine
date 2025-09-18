@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "43679b2c_71af825c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-09-18T08:01:20Z",
+      "side": 1,
+      "message": "LGTM!",
+      "revId": "c0eb463e67a5735729d4494292d321ebeed2f349",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f23e26a_db8922d1",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 6184,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-09-18T08:01:20Z",
+      "side": 1,
+      "message": "Add DHCECK for that?",
+      "range": {
+        "startLine": 6183,
+        "startChar": 0,
+        "endLine": 6184,
+        "endChar": 35
+      },
+      "revId": "c0eb463e67a5735729d4494292d321ebeed2f349",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
