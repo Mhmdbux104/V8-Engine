@@ -16,6 +16,24 @@
       "message": "We might also need to ensure that the prototype contains exactly the \"constructor\" `kData` property and that it has `NONE` attributes. Otherwise, application of the boilerplate might not be correct if it has properties overlapping with the existing property.\n\nBTW, it would be nice to test that overwriting \"constructor\" (writable and non-writable) via boilerplate works correctly.",
       "revId": "dca1302a60adac9ac8d1582c443ecec2327364c5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6934a2e2_19e85bdd",
+        "filename": "src/runtime/runtime-literals.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 683,
+      "author": {
+        "id": 4197404
+      },
+      "writtenOn": "2025-09-18T08:53:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "44450dcb_1f6a168f",
+      "revId": "dca1302a60adac9ac8d1582c443ecec2327364c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
