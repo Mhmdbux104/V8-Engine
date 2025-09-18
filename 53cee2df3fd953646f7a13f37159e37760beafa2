@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d494c2ba_08ba4265",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2300,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-09-18T08:57:10Z",
+      "side": 1,
+      "message": "what if we just made this an ordered map of `const AstRawString*-\u003eExpression*`? I don\u0027t think you use anything from the `Property*` except its string?",
+      "range": {
+        "startLine": 2300,
+        "startChar": 3,
+        "endLine": 2300,
+        "endChar": 56
+      },
+      "revId": "53cee2df3fd953646f7a13f37159e37760beafa2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
