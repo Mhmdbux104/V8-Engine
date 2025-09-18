@@ -37,6 +37,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "f2373c84_52fc5435",
+        "filename": "src/wasm/baseline/riscv/liftoff-assembler-riscv64-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 943,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-09-18T12:20:08Z",
+      "side": 1,
+      "message": "They are. They are passed in through the `pinned` argument. I think the way the pinned register are *not* passed to `LiftoffAssembler::AtomicCompareExchange` is a bug waiting to happen, but fixing it requires touching all the other platforms.\n\nTo be more specific: If the caller of `LiftoffAssembler::AtomicCompareExchange` pins more than just the arguments passed, then those additional pinned registers might get overwritten, because we don\u0027t know about them here.",
+      "parentUuid": "64bb3c4f_f77a53e9",
+      "revId": "05afd0747a901b9493e1bc4c9f2916b23b53ad75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "ad52de0f_3209fc1a",
         "filename": "src/wasm/baseline/riscv/liftoff-assembler-riscv64-inl.h",
         "patchSetId": 2
@@ -65,6 +83,24 @@
       "writtenOn": "2025-09-18T12:16:15Z",
       "side": 1,
       "message": "Same: The dst_addr, expected, new_value, and result are not in the pinned set anymore.",
+      "revId": "05afd0747a901b9493e1bc4c9f2916b23b53ad75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a9a3cf8_5a664c54",
+        "filename": "src/wasm/baseline/riscv/liftoff-assembler-riscv64-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 949,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-09-18T12:20:08Z",
+      "side": 1,
+      "message": "Here too.",
+      "parentUuid": "330933c7_18b3c7c5",
       "revId": "05afd0747a901b9493e1bc4c9f2916b23b53ad75",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
