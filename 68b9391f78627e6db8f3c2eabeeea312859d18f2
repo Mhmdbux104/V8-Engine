@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e9c1b97_3de7a2f8",
+        "filename": "test/mjsunit/ignition/optimize-proto-assign-seq.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-09-18T13:19:49Z",
+      "side": 1,
+      "message": "just move these all into separate files, so that you don\u0027t have ordering issues. You can create a folder for optimize-proto-assign-seq.",
+      "range": {
+        "startLine": 377,
+        "startChar": 0,
+        "endLine": 377,
+        "endChar": 45
+      },
+      "revId": "68b9391f78627e6db8f3c2eabeeea312859d18f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
