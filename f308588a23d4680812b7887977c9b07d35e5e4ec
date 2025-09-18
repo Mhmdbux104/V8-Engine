@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88830416_134b522c",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 2346,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-09-18T10:42:09Z",
+      "side": 1,
+      "message": "iirc `insert` returns a pair of `iterator,bool` where the latter specifies whether or not this was inserted.",
+      "range": {
+        "startLine": 2346,
+        "startChar": 5,
+        "endLine": 2346,
+        "endChar": 51
+      },
+      "revId": "f308588a23d4680812b7887977c9b07d35e5e4ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3dbfdc3_ec1da5ec",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 2350,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-09-18T10:42:09Z",
+      "side": 1,
+      "message": "maybe do this after all the other checks, so that you don\u0027t unnecessarily expand (and potentially malloc) the unordered_set when the other checks will anyway fail.",
+      "range": {
+        "startLine": 2350,
+        "startChar": 13,
+        "endLine": 2350,
+        "endChar": 19
+      },
+      "revId": "f308588a23d4680812b7887977c9b07d35e5e4ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c2eb5e6_b07d16f4",
+        "filename": "src/runtime/runtime-literals.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 598,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-09-18T10:42:09Z",
+      "side": 1,
+      "message": "prefer returning the value `Handle` over mutating it, since side-effects like this are hard to see at the call site.\n\nAlso, I bet this could be a `DirectHandle`.",
+      "range": {
+        "startLine": 598,
+        "startChar": 48,
+        "endLine": 598,
+        "endChar": 53
+      },
+      "revId": "f308588a23d4680812b7887977c9b07d35e5e4ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1a20afc_5b7a34c0",
+        "filename": "src/runtime/runtime-literals.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 637,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-09-18T10:42:09Z",
+      "side": 1,
+      "message": "PleaseCapitaliseHelperFunctionNames",
+      "range": {
+        "startLine": 637,
+        "startChar": 12,
+        "endLine": 637,
+        "endChar": 41
+      },
+      "revId": "f308588a23d4680812b7887977c9b07d35e5e4ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42a2608b_9c3c01e0",
+        "filename": "src/runtime/runtime-literals.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 640,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-09-18T10:42:09Z",
+      "side": 1,
+      "message": "you\u0027re not, strictly speaking, checking this -- you\u0027re checking whether the prototype\u0027s map matches the unmodified initial Object function prototype\u0027s map.",
+      "range": {
+        "startLine": 640,
+        "startChar": 5,
+        "endLine": 640,
+        "endChar": 69
+      },
+      "revId": "f308588a23d4680812b7887977c9b07d35e5e4ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e045d6a8_2453dba2",
+        "filename": "src/runtime/runtime-literals.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 649,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-09-18T10:42:09Z",
+      "side": 1,
+      "message": "if the single statement doesn\u0027t fit on the same line as the if, it needs braces",
+      "range": {
+        "startLine": 649,
+        "startChar": 4,
+        "endLine": 649,
+        "endChar": 17
+      },
+      "revId": "f308588a23d4680812b7887977c9b07d35e5e4ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc431387_de49ddca",
+        "filename": "src/runtime/runtime-literals.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 706,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-09-18T10:42:09Z",
+      "side": 1,
+      "message": "nit: prefer writing the faster path first (unless the slow path is a simple bailout), like the ones above.",
+      "range": {
+        "startLine": 706,
+        "startChar": 2,
+        "endLine": 706,
+        "endChar": 4
+      },
+      "revId": "f308588a23d4680812b7887977c9b07d35e5e4ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
