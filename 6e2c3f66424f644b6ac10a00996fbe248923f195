@@ -46,6 +46,30 @@
       },
       "revId": "6e2c3f66424f644b6ac10a00996fbe248923f195",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8786707a_3222d81b",
+        "filename": "test/unittests/heap/heap-controller-unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-09-18T09:05:36Z",
+      "side": 0,
+      "message": "Acknowledged",
+      "parentUuid": "02d3c5a7_6f3b785e",
+      "range": {
+        "startLine": 66,
+        "startChar": 46,
+        "endLine": 66,
+        "endChar": 73
+      },
+      "revId": "6e2c3f66424f644b6ac10a00996fbe248923f195",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
