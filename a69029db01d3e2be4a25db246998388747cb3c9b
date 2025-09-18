@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b299baa_400bba8d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3313062
+      },
+      "writtenOn": "2025-09-18T09:59:46Z",
+      "side": 1,
+      "message": "Here I lifted file parameter to the AllocateSubspace level, it doesn\u0027t change nothing for V8 but it will allow a much smaller diff for the cloudflare changes (isolate group cloning).\nWDYT?",
+      "revId": "a69029db01d3e2be4a25db246998388747cb3c9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
