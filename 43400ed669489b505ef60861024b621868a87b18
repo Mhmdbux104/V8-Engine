@@ -39,6 +39,30 @@
       },
       "revId": "43400ed669489b505ef60861024b621868a87b18",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bcd931a1_19309594",
+        "filename": "src/objects/dictionary-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-09-18T12:44:18Z",
+      "side": 1,
+      "message": "Right, but we do actually check that the memory chunk metadata belongs to the isolate before returning it; so it should be safe.\nDo you propose to use `Isolate::Current()-\u003eheap()` instead?\nDid that, and also added a `SLOW_DCHECK` that the current isolate actually owns `this`. I thought the previous code expresses better what we actually want to check, but it\u0027s a slow dcheck only anyway, so not really important how exactly we write it.",
+      "parentUuid": "8a3697c6_18d461a7",
+      "range": {
+        "startLine": 56,
+        "startChar": 15,
+        "endLine": 56,
+        "endChar": 43
+      },
+      "revId": "43400ed669489b505ef60861024b621868a87b18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
