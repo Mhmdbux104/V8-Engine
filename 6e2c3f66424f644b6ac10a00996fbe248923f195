@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70372413_5780b54d",
+        "filename": "test/unittests/heap/heap-controller-unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-09-18T08:48:54Z",
+      "side": 0,
+      "message": "I don\u0027t understand why this the max growing factor is affected by the pointer multiplier. Do you understand this? Can we drop it?",
+      "range": {
+        "startLine": 66,
+        "startChar": 46,
+        "endLine": 66,
+        "endChar": 73
+      },
+      "revId": "6e2c3f66424f644b6ac10a00996fbe248923f195",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

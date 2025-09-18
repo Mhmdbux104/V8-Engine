@@ -16,6 +16,46 @@
       "message": "PTAL",
       "revId": "94f4d487d8ffe4e172142effda6a949c356f9edb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d5cdc78_5b30a496",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-09-18T08:48:54Z",
+      "side": 1,
+      "message": "lgtm % questions",
+      "revId": "94f4d487d8ffe4e172142effda6a949c356f9edb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd00ca97_c63b10dd",
+        "filename": "src/heap/pretenuring-handler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-09-18T08:48:54Z",
+      "side": 1,
+      "message": "nit: Can you replace this with `8 * MB`?",
+      "range": {
+        "startLine": 177,
+        "startChar": 70,
+        "endLine": 177,
+        "endChar": 79
+      },
+      "revId": "94f4d487d8ffe4e172142effda6a949c356f9edb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
