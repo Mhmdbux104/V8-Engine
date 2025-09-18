@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6883b2a_05d24d70",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2025-09-18T11:27:00Z",
+      "side": 1,
+      "message": "Added a mjsunit test too.",
+      "revId": "201adfa5aed90fe7a966f9b011c87703a308c7bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cbf1e890_322bfbca",
@@ -31,6 +48,30 @@
       "writtenOn": "2025-09-18T09:46:37Z",
       "side": 1,
       "message": "Why can the index be higher than the lane count?",
+      "range": {
+        "startLine": 5812,
+        "startChar": 4,
+        "endLine": 5812,
+        "endChar": 29
+      },
+      "revId": "201adfa5aed90fe7a966f9b011c87703a308c7bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32cdde12_17e32991",
+        "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 5812,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2025-09-18T11:27:00Z",
+      "side": 1,
+      "message": "Because this is the lane count of the result, but we have two inputs.",
+      "parentUuid": "cbf1e890_322bfbca",
       "range": {
         "startLine": 5812,
         "startChar": 4,
@@ -64,6 +105,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8029b65_e9e33f33",
+        "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 5828,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2025-09-18T11:27:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d08af75_64bcea85",
+      "range": {
+        "startLine": 5828,
+        "startChar": 54,
+        "endLine": 5828,
+        "endChar": 71
+      },
+      "revId": "201adfa5aed90fe7a966f9b011c87703a308c7bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d2d98c11_0e695f9b",
@@ -87,6 +152,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "edf34378_efb7d609",
+        "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 5837,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2025-09-18T11:27:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d2d98c11_0e695f9b",
+      "range": {
+        "startLine": 5837,
+        "startChar": 2,
+        "endLine": 5837,
+        "endChar": 6
+      },
+      "revId": "201adfa5aed90fe7a966f9b011c87703a308c7bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "10ff97d9_8cbf6d50",
@@ -100,6 +189,30 @@
       "writtenOn": "2025-09-18T09:46:37Z",
       "side": 1,
       "message": "This also returns the index if not successful. We might want to change that so it is consistent with the other interfaces?\nWould `lane` be a better name than `index`?",
+      "range": {
+        "startLine": 134,
+        "startChar": 5,
+        "endLine": 134,
+        "endChar": 49
+      },
+      "revId": "201adfa5aed90fe7a966f9b011c87703a308c7bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc3d3dea_5c49287d",
+        "filename": "src/wasm/simd-shuffle.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2025-09-18T11:27:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "10ff97d9_8cbf6d50",
       "range": {
         "startLine": 134,
         "startChar": 5,
