@@ -22,6 +22,52 @@
       },
       "revId": "53cee2df3fd953646f7a13f37159e37760beafa2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b22a7f94_29b92342",
+        "filename": "src/runtime/runtime-literals.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 695,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-09-18T09:03:26Z",
+      "side": 1,
+      "message": "please comment this a bit more, since it\u0027s quite a block. You may want to extract to a helper so that you don\u0027t need to keep checking `is_default_function_prototype \u0026\u0026`",
+      "range": {
+        "startLine": 681,
+        "startChar": 0,
+        "endLine": 695,
+        "endChar": 78
+      },
+      "revId": "53cee2df3fd953646f7a13f37159e37760beafa2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64f661b2_52bcdf7f",
+        "filename": "src/runtime/runtime-literals.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 732,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-09-18T09:03:26Z",
+      "side": 1,
+      "message": "how about using `JSObject::DefineOwnPropertyIgnoreAttributes`, since that takes a `LookupIterator` and a `value`? It also does extra stuff that I think is missing here, e.g. `UpdateProtector` or checking `ExtendingNonExtensible`.",
+      "range": {
+        "startLine": 724,
+        "startChar": 0,
+        "endLine": 732,
+        "endChar": 9
+      },
+      "revId": "53cee2df3fd953646f7a13f37159e37760beafa2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
