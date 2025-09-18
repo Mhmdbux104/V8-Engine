@@ -131,6 +131,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "772da899_c7046605",
+        "filename": "src/maglev/maglev-graph-processor.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-18T11:56:50Z",
+      "side": 1,
+      "message": "Ah yea, you\u0027d need an inner scope. Or maybe just \n```\nfor (bool process_control_block \u003d true; process_control_block; ) {\n\n}\n```\n\nInstead of \n```\nwhile (process_control_block) {\n\n}\n```\n\nBut I\u0027m not sure it\u0027s really an improvement, so feel free to keep what you have :)",
+      "parentUuid": "d1b50c6e_1ec4103a",
+      "range": {
+        "startLine": 147,
+        "startChar": 6,
+        "endLine": 147,
+        "endChar": 40
+      },
+      "revId": "774780292ee605447dc3aff2c459745a4c674858",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6d8ae353_9a76d5af",
         "filename": "src/maglev/maglev-graph-processor.h",
         "patchSetId": 2
