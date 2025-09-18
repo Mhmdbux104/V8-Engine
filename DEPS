@@ -284,7 +284,7 @@ deps = {
   'third_party/googletest/src':
     Var('chromium_url') + '/external/github.com/google/googletest.git' + '@' + '244cec869d12e53378fa0efb610cd4c32a454ec8',
   'third_party/highway/src':
-    Var('chromium_url') + '/external/github.com/google/highway.git' + '@' + '00fe003dac355b979f36157f9407c7c46448958e',
+    Var('chromium_url') + '/external/github.com/google/highway.git' + '@' + 'bc1ef144cdfd481f1fa2ebb69ccc1dd5107d3af0',
   'third_party/icu':
     Var('chromium_url') + '/chromium/deps/icu.git' + '@' + '1b2e3e8a421efae36141a7b932b41e315b089af8',
   'third_party/instrumented_libs': {
