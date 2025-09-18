@@ -214,6 +214,30 @@
       },
       "revId": "48b9a6d6d6fd5a2feca196b4e0003fa92356f5a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1bcb2cd_fb9ee7cb",
+        "filename": "src/base/cpu.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 4161775
+      },
+      "writtenOn": "2025-09-18T11:33:52Z",
+      "side": 1,
+      "message": "Acknowledged\nthanks for reviewing.",
+      "parentUuid": "6595c123_a09243ec",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 35
+      },
+      "revId": "48b9a6d6d6fd5a2feca196b4e0003fa92356f5a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
