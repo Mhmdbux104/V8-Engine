@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad52de0f_3209fc1a",
+        "filename": "src/wasm/baseline/riscv/liftoff-assembler-riscv64-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 944,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-09-18T12:07:04Z",
+      "side": 1,
+      "message": "This was all to avoid the `LiftoffRegister(scratch)` call that fails in a DCHECK.",
+      "revId": "05afd0747a901b9493e1bc4c9f2916b23b53ad75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
