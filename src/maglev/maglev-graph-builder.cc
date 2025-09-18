@@ -3174,16 +3174,24 @@ ValueNode* MaglevGraphBuilder::TrySpecializeLoadContextSlot(
       EnsureType(value, NodeType::kSmi);
       return value;
     }
-    case ContextCell::kInt32:
+    case ContextCell::kInt32: {
       broker()->dependencies()->DependOnContextCell(slot_ref, state);
-      return AddNewNodeNoAbort<LoadInt32>(
-          {GetConstant(slot_ref)},
-          static_cast<int>(offsetof(ContextCell, double_value_)));
-    case ContextCell::kFloat64:
+      ValueNode* value;
+      GET_VALUE_CHECKED(
+          value, AddNewNode<LoadInt32>(
+                     {GetConstant(slot_ref)},
+                     static_cast<int>(offsetof(ContextCell, double_value_))));
+      return value;
+    }
+    case ContextCell::kFloat64: {
       broker()->dependencies()->DependOnContextCell(slot_ref, state);
-      return AddNewNodeNoAbort<LoadFloat64>(
-          {GetConstant(slot_ref)},
-          static_cast<int>(offsetof(ContextCell, double_value_)));
+      ValueNode* value;
+      GET_VALUE_CHECKED(
+          value, AddNewNode<LoadFloat64>(
+                     {GetConstant(slot_ref)},
+                     static_cast<int>(offsetof(ContextCell, double_value_))));
+      return value;
+    }
     case ContextCell::kDetached:
       return BuildLoadTaggedField<LoadTaggedFieldForContextSlotNoCells>(
           context_node, offset);
@@ -4824,8 +4832,11 @@ ValueNode* MaglevGraphBuilder::BuildLoadFixedArrayElement(ValueNode* elements,
   if (index < 0 || index >= FixedArray::kMaxLength) {
     return GetRootConstant(RootIndex::kTheHoleValue);
   }
-  return AddNewNodeNoAbort<LoadTaggedField>(
-      {elements}, FixedArray::OffsetOfElementAt(index));
+  ValueNode* value;
+  GET_VALUE_CHECKED(
+      value, AddNewNode<LoadTaggedField>({elements},
+                                         FixedArray::OffsetOfElementAt(index)));
+  return value;
 }
 
 ReduceResult MaglevGraphBuilder::BuildLoadFixedArrayElement(ValueNode* elements,
@@ -4869,8 +4880,10 @@ ValueNode* MaglevGraphBuilder::BuildLoadFixedDoubleArrayElement(
   if (index < 0 || index >= FixedArray::kMaxLength) {
     return GetRootConstant(RootIndex::kTheHoleValue);
   }
-  return AddNewNodeNoAbort<LoadFixedDoubleArrayElement>(
-      {elements, GetInt32Constant(index)});
+  ValueNode* value;
+  GET_VALUE_CHECKED(value, AddNewNode<LoadFixedDoubleArrayElement>(
+                               {elements, GetInt32Constant(index)}));
+  return value;
 }
 
 ReduceResult MaglevGraphBuilder::BuildLoadFixedDoubleArrayElement(
