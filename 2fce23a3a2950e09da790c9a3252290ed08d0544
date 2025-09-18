@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "072322b6_67acaca3",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 8680,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-09-18T05:42:34Z",
+      "side": 1,
+      "message": "Not sure what you mean, that you want to pass filler ValueNode\u0027s to the ctor instead of passing Graph*/MaglevGraphBuilder*?\n\nOnce we have untagged slots, we have to change slot initialization anyways; either intialize with appropriate ValueNodes, or just initialize with nullptr.\n\nThe VirtualObjectCtorArgs wrapper struct is gone now the vobj subclasses have been removed.",
+      "parentUuid": "db9f99a9_258b3a64",
+      "range": {
+        "startLine": 8680,
+        "startChar": 41,
+        "endLine": 8680,
+        "endChar": 62
+      },
+      "revId": "2fce23a3a2950e09da790c9a3252290ed08d0544",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dce8e69d_c626b729",
         "filename": "src/maglev/maglev-ir.h",
         "patchSetId": 9
@@ -54,6 +78,30 @@
       "writtenOn": "2025-09-16T12:53:12Z",
       "side": 1,
       "message": "What\u0027s this used for?",
+      "range": {
+        "startLine": 6119,
+        "startChar": 2,
+        "endLine": 6119,
+        "endChar": 15
+      },
+      "revId": "2fce23a3a2950e09da790c9a3252290ed08d0544",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a8878cb_91aeaf02",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 6119,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-09-18T05:42:34Z",
+      "side": 1,
+      "message": "You can see below; it *was* used as the ObjectType of abstract types such as HeapObject for shape-defining macro. But as previously discussed offline, I\u0027ve gone back to a design without VObject subclasses, so this is gone now.",
+      "parentUuid": "dce8e69d_c626b729",
       "range": {
         "startLine": 6119,
         "startChar": 2,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2fb85341_69a3260f",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 6138,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-09-18T05:42:34Z",
+      "side": 1,
+      "message": "For casting. Again, this no longer exists.",
+      "parentUuid": "54145d54_43d8cc3b",
+      "range": {
+        "startLine": 6138,
+        "startChar": 1,
+        "endLine": 6138,
+        "endChar": 25
+      },
+      "revId": "2fce23a3a2950e09da790c9a3252290ed08d0544",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "df1f04ea_8ddf5efe",
@@ -110,6 +182,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "07e12960_b7cef2e2",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 6446,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-09-18T05:42:34Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "df1f04ea_8ddf5efe",
+      "range": {
+        "startLine": 6445,
+        "startChar": 6,
+        "endLine": 6446,
+        "endChar": 22
+      },
+      "revId": "2fce23a3a2950e09da790c9a3252290ed08d0544",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0bf312c5_e651cbd1",
@@ -123,6 +219,30 @@
       "writtenOn": "2025-09-16T12:53:12Z",
       "side": 1,
       "message": "I don\u0027t see the huge benefit of this.",
+      "range": {
+        "startLine": 6702,
+        "startChar": 0,
+        "endLine": 6828,
+        "endChar": 2
+      },
+      "revId": "2fce23a3a2950e09da790c9a3252290ed08d0544",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ca1b220_e0e74f2a",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 6828,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-09-18T05:42:34Z",
+      "side": 1,
+      "message": "Right, I\u0027ve previously mentioned that I was removing these. That\u0027s done in the new PS.\n\nThere is some benefit, such as having  initialization for fields belonging to superclasses (like JSReceiver::properties_or_hash) in the correct place in the VirtualObject hierachy instead of having to repeat it everywhere. But.. I agree it\u0027s too much VObj.",
+      "parentUuid": "0bf312c5_e651cbd1",
       "range": {
         "startLine": 6702,
         "startChar": 0,
