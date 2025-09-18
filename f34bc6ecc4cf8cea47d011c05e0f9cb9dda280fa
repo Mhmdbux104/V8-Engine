@@ -67,6 +67,24 @@
       "message": "I don\u0027t particularly like the hint being passed around and then used for patching. (And all the required translations all over the place.) Can\u0027t we make IC::SetCache do all the work locally? That\u0027s kinda what it\u0027s there for. The data handler should contain all the info need to compute the target stub?",
       "revId": "f34bc6ecc4cf8cea47d011c05e0f9cb9dda280fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5eab27e_613ede18",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 993,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2025-09-18T08:56:08Z",
+      "side": 1,
+      "message": "I did that mainly to avoid decoding the handler, I will try your solution and see if it does have performance impact. Thanks!",
+      "parentUuid": "aef9ff22_f039f0e1",
+      "revId": "f34bc6ecc4cf8cea47d011c05e0f9cb9dda280fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
