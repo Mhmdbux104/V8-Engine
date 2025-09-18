@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a62884d8_6d71cead",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-09-18T10:49:52Z",
+      "side": 1,
+      "message": "Darius, PTAL\n\nRezvan, FYI, this is the TF frame summarizer / lazy deopt issue for for-of -- our fix of adding AttachFrameState was correct, but insufficient",
+      "revId": "cd402a9f6c05e4642ba44dfe3f334bdabc9d44bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
