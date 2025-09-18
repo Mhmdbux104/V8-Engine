@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2d791ef_1c4ce2f0",
+        "filename": "src/codegen/riscv/macro-assembler-riscv.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 943,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-09-18T07:24:22Z",
+      "side": 1,
+      "message": "The formatting is now inconsistent with a good number of the trappers below.",
+      "revId": "76544bbb66cced9b50b4708e0aef7faa23325c19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e125fba_270d1e5c",
+        "filename": "src/codegen/riscv/macro-assembler-riscv.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 956,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-09-18T07:24:22Z",
+      "side": 1,
+      "message": "Maybe it is just this section where there is no space between `(int)` and `{}`.",
+      "revId": "76544bbb66cced9b50b4708e0aef7faa23325c19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb26c8af_187ea1e7",
+        "filename": "src/compiler/backend/riscv/code-generator-riscv.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3237,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-09-18T07:24:22Z",
+      "side": 1,
+      "message": "No need to set the state of the VU here?",
+      "revId": "76544bbb66cced9b50b4708e0aef7faa23325c19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
