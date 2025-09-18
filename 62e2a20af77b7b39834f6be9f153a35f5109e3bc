@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea76c1df_bf77bb15",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-09-18T13:00:22Z",
+      "side": 1,
+      "message": "Looks good to me.",
+      "revId": "62e2a20af77b7b39834f6be9f153a35f5109e3bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8d42233_0b65d573",
+        "filename": "src/regexp/riscv/regexp-macro-assembler-riscv.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 513,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-09-18T13:00:22Z",
+      "side": 1,
+      "message": "Why introduce this so early? It makes it smell like the label will be used from within the SIMD block, but it isn\u0027t.",
+      "revId": "62e2a20af77b7b39834f6be9f153a35f5109e3bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a016254_2e10c4f8",
+        "filename": "src/regexp/riscv/regexp-macro-assembler-riscv.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 549,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-09-18T13:00:22Z",
+      "side": 1,
+      "message": "Could `MacroAssembler::LoadAddress` be useful here?\n\nIf you look at its implementation, you may want to move the trampoline block scope out a bit so it covers the offset computation instead of being done too late. The offset needs to be computed while blocked, I think.",
+      "revId": "62e2a20af77b7b39834f6be9f153a35f5109e3bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6bff8ff_9a02c17f",
+        "filename": "src/regexp/riscv/regexp-macro-assembler-riscv.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 603,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-09-18T13:00:22Z",
+      "side": 1,
+      "message": "Can\u0027t we store the mask bits here?",
+      "revId": "62e2a20af77b7b39834f6be9f153a35f5109e3bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
