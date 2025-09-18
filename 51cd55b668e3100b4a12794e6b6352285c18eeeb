@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a20f0e9_a17f6ccd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-09-18T08:53:54Z",
+      "side": 1,
+      "message": "I don\u0027t really understand this change. Can you elaborate on what is the problem it solves? If you can also upload screenshots of what a trace looks like before and after this change, that would be great.",
+      "range": {
+        "startLine": 10,
+        "startChar": 2,
+        "endLine": 10,
+        "endChar": 59
+      },
+      "revId": "51cd55b668e3100b4a12794e6b6352285c18eeeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd7302a3_953bc1e4",
+        "filename": "src/heap/gc-tracer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1411,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-09-18T08:53:54Z",
+      "side": 1,
+      "message": "I think these counters should still use the same category it used before. Why do you want to change the category?",
+      "range": {
+        "startLine": 1411,
+        "startChar": 6,
+        "endLine": 1411,
+        "endChar": 10
+      },
+      "revId": "51cd55b668e3100b4a12794e6b6352285c18eeeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
