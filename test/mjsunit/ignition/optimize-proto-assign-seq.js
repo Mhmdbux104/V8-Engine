@@ -34,7 +34,6 @@ function assert_test_class_fast_path(test_instance){
 function test_function_fast_paths() {
   function test_function() { }
 
-
   test_function.prototype.func = function () { return "test_function.prototype.func" };
   test_function.prototype.arrow_func = () => { return "test_function.prototype.arrow_func" };
   test_function.prototype.smi = 1
@@ -320,6 +319,43 @@ function assert_test_different_left_most_var(arr){
   assertEquals(arr[1].prototype.k2, 4);
 }
 
+
+function test_proto_of_prototype_assigned() {
+  function test_function() { }
+
+  test_function.prototype.func = function () { return "test_function.prototype.func" };
+  test_function.prototype.__proto__ = Object.prototype.__proto__;
+  test_function.prototype.smi = 1
+
+  return new test_function();
+}
+
+function assert_test_proto_of_prototype_assigned(test_instance){
+  assertEquals(test_instance.func(), "test_function.prototype.func");
+  assertEquals(test_instance.smi, 1);
+}
+
+
+// Must be last
+// ------------
+function test_poison_default_proto() {
+  Function.prototype.__proto__.smi = 1;
+
+  function test_function() { }
+
+  test_function.prototype.func = function () { return "test_function.prototype.func" };
+  test_function.prototype.arrow_func = () => { return "test_function.prototype.arrow_func" };
+  test_function.prototype.str = "test_function.prototype.str"
+  return new test_function();
+}
+
+function assert_test_poison_default_proto(test_instance){
+  assertEquals(test_instance.func(), "test_function.prototype.func");
+  assertEquals(test_instance.arrow_func(), "test_function.prototype.arrow_func");
+  assertEquals(test_instance.smi, 1);
+  assertEquals(test_instance.str, "test_function.prototype.str");
+}
+
 functions = [
   "test_null_prototype",
   "test_class_fast_path",
@@ -335,7 +371,9 @@ functions = [
   "test_eval_return_last_set_property",
   "test_variable_proxy_eval",
   "test_variable_proxy",
-  "test_different_left_most_var"
+  "test_different_left_most_var",
+  "test_proto_of_prototype_assigned",
+  "test_poison_default_proto" // Must Be last
 ];
 
 functions.forEach(function (func, index) {
