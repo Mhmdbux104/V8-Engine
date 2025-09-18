@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6212932b_5eca444c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-18T08:36:59Z",
+      "side": 1,
+      "message": "FYI, the `bool commutative` argument to `VisitWordCompare` is never used (Gerrit is not letting me comment on the file directly, so I\u0027m commenting here).",
+      "revId": "de3952e672e6ed0bead22c018084a03553463214",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "54582e8c_4ec7862e",
         "filename": "src/compiler/backend/riscv/instruction-selector-riscv64.cc",
         "patchSetId": 2
@@ -50,6 +67,70 @@
       "side": 1,
       "message": "Thanks for that info.\nTo me this sounds, like the `IsNodeUnsigned` function then just shouldn\u0027t exist.\nWe have to reduce the optimization to:\nAvoid the sign-extension if:\n- the input is a 16-bit number.\n- the comparison is unsigned and the two operands are either both sign-extended or both not sign-extended. Note that a 16-bit input can be treated as sign-extended an not sign-extended at the same time.\n\nAccording to you (Darius), for any other case, the comparison operator decides how it wants to interpret the 32 bits that are given as input, and it doesn\u0027t matter whether these were \"designed\" to be unsigned or not.",
       "parentUuid": "ca204bdf_fe88d490",
+      "revId": "de3952e672e6ed0bead22c018084a03553463214",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9029d877_630e7f11",
+        "filename": "src/compiler/backend/riscv/instruction-selector-riscv64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1788,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-18T08:36:59Z",
+      "side": 1,
+      "message": "The name IsNodeUnsigned is at least confusing, so I\u0027m having a hard time to follow.\n\nI\u0027m guessing that what this is checking (or should be checking) is that the 2 inputs have the same sign-extension scheme (ie, either they are both zero-extended, or both sign-extended)?",
+      "parentUuid": "266cde40_e2c7d817",
+      "revId": "de3952e672e6ed0bead22c018084a03553463214",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9bd211c5_a1cfbc8f",
+        "filename": "src/compiler/backend/riscv/instruction-selector-riscv64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1861,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-18T08:36:59Z",
+      "side": 1,
+      "message": "Would be nice to have a comment before those lines explaining why they are necessary.",
+      "range": {
+        "startLine": 1858,
+        "startChar": 0,
+        "endLine": 1861,
+        "endChar": 38
+      },
+      "revId": "de3952e672e6ed0bead22c018084a03553463214",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bccfd95e_ea564e1e",
+        "filename": "src/compiler/backend/riscv/instruction-selector-riscv64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1916,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-18T08:36:59Z",
+      "side": 1,
+      "message": "I think that this needs some comments. What is CanUseOptimizedWord32Compare checking, really? What does it allow VisitOptimizedWord32Compare to do that VisitFullWord32Compare isn\u0027t allowed to do?",
+      "range": {
+        "startLine": 1911,
+        "startChar": 2,
+        "endLine": 1916,
+        "endChar": 3
+      },
       "revId": "de3952e672e6ed0bead22c018084a03553463214",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
