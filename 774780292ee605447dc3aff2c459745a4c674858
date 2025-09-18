@@ -153,6 +153,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "672400e4_18861ad0",
+        "filename": "src/maglev/maglev-graph-processor.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-09-18T11:58:31Z",
+      "side": 1,
+      "message": "I think it is quite clear as it. We might add more stuff, then we can rewrite then...",
+      "parentUuid": "772da899_c7046605",
+      "range": {
+        "startLine": 147,
+        "startChar": 6,
+        "endLine": 147,
+        "endChar": 40
+      },
+      "revId": "774780292ee605447dc3aff2c459745a4c674858",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6d8ae353_9a76d5af",
