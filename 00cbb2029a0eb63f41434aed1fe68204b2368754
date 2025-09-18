@@ -16,6 +16,23 @@
       "message": "still lgtm",
       "revId": "00cbb2029a0eb63f41434aed1fe68204b2368754",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a094f0fe_29a18a31",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-09-18T09:14:21Z",
+      "side": 1,
+      "message": "This only existed as an attempt to get similarish behavior when shipping ptr compression",
+      "revId": "00cbb2029a0eb63f41434aed1fe68204b2368754",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
