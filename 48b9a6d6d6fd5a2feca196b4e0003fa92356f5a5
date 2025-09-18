@@ -70,6 +70,30 @@
       },
       "revId": "48b9a6d6d6fd5a2feca196b4e0003fa92356f5a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85493f46_80c650c1",
+        "filename": "src/base/cpu.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 4161775
+      },
+      "writtenOn": "2025-09-18T08:48:40Z",
+      "side": 1,
+      "message": "Since we use feature detection to detect whether RVV is present, we can\u0027t use the compiler\u0027s defines. That\u0027s exactly the problem I ran into. The compiler runs without RVV support, and aborts the build because it claims that we aren\u0027t allowed to use `__riscv_vlenb`.\nBy using the attribute, we let the compiler think that the __RVV__ define (whichever it is) is actually present; just for this function.",
+      "parentUuid": "84074c1e_04e2c7bb",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 35
+      },
+      "revId": "48b9a6d6d6fd5a2feca196b4e0003fa92356f5a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
