@@ -1256,6 +1256,7 @@ class MaglevGraphBuilder {
                                             int offset);
   template <typename Instruction = LoadTaggedField, typename... Args>
   ValueNode* BuildLoadTaggedField(ValueNode* object, uint32_t offset,
+                                  LoadType type = LoadType::kUnknown,
                                   Args&&... args);
 
   ReduceResult BuildStoreTaggedField(ValueNode* object, ValueNode* value,
@@ -1271,8 +1272,8 @@ class MaglevGraphBuilder {
                                              StoreTaggedMode store_mode);
 
   ReduceResult BuildLoadFixedArrayElement(ValueNode* elements, int index);
-  ReduceResult BuildLoadFixedArrayElement(ValueNode* elements,
-                                          ValueNode* index);
+  ReduceResult BuildLoadFixedArrayElement(ValueNode* elements, ValueNode* index,
+                                          LoadType type = LoadType::kUnknown);
   ReduceResult BuildStoreFixedArrayElement(ValueNode* elements,
                                            ValueNode* index, ValueNode* value);
 
