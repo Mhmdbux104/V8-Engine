@@ -33,6 +33,23 @@
       "message": "I believe mlippautz had some concerns about not being able to rely on the UBSan macros, this probably falls into the same bucket",
       "revId": "8731d64946e36136b930a624b03e84a0b5f93ea6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f59d6b9_e6549449",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-09-18T11:49:40Z",
+      "side": 1,
+      "message": "This CL really just fixes a callsite while the general problem is that the feature detection macro is off, see e.g. here: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/base/macros.h;l\u003d225\n\nTo avoid confusion going forward: Can we turn all the `V8_USE_XYZ_SANITIZER` into `-D` gn defines depending on the corresponding GN feature? This would make the handling uniform again and avoid confusion around macro/GN having a different idea of what mode we are running in.",
+      "revId": "8731d64946e36136b930a624b03e84a0b5f93ea6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
