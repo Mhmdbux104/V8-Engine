@@ -63,6 +63,30 @@
       },
       "revId": "43400ed669489b505ef60861024b621868a87b18",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6701a799_19512528",
+        "filename": "src/objects/dictionary-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-09-18T12:50:26Z",
+      "side": 1,
+      "message": "Yeah I wouldn\u0027t even bother with that check, but it doesn\u0027t hurt.",
+      "parentUuid": "bcd931a1_19309594",
+      "range": {
+        "startLine": 56,
+        "startChar": 15,
+        "endLine": 56,
+        "endChar": 43
+      },
+      "revId": "43400ed669489b505ef60861024b621868a87b18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
