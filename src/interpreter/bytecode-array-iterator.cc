@@ -364,6 +364,37 @@ void BytecodeArrayIterator::UpdatePointers() {
   }
 }
 
+uint32_t BytecodeArrayIterator::GetEmbeddedFeedbackOperand(
+    int operand_index, OperandType operand_type) const {
+  DCHECK_GE(operand_index, 0);
+  DCHECK_LT(operand_index, Bytecodes::NumberOfOperands(current_bytecode()));
+  DCHECK_EQ(operand_type,
+            Bytecodes::GetOperandType(current_bytecode(), operand_index));
+  DCHECK(Bytecodes::IsUnsignedOperandType(operand_type));
+  Address operand_start =
+      reinterpret_cast<Address>(cursor_) +
+      Bytecodes::GetOperandOffset(current_bytecode(), operand_index,
+                                  current_operand_scale());
+  return BytecodeDecoder::DecodeUnsignedOperandAtomic(
+      operand_start, operand_type, current_operand_scale());
+}
+
+CompareOperationHint BytecodeArrayIterator::GetEmbeddedCompareOperationHint() {
+  DCHECK(current_bytecode() == Bytecode::kTestEqualStrict);
+  DCHECK_EQ(Bytecodes::GetOperandType(current_bytecode(), 1),
+            OperandType::kFlag16);
+  uint32_t type_feedback = GetEmbeddedFeedbackOperand(1, OperandType::kFlag16);
+  auto hint = v8::internal::CompareOperationHintFromFeedback(type_feedback);
+  return hint;
+}
+
+int BytecodeArrayIterator::GetEmbeddedFeedbackOffset(int operand_index) {
+  DCHECK_EQ(Bytecodes::GetOperandType(current_bytecode(), operand_index),
+            OperandType::kFlag16);
+  return BytecodeArray::kHeaderSize - kHeapObjectTag + current_offset() +
+         current_operand_offset(operand_index);
+}
+
 JumpTableTargetOffsets::JumpTableTargetOffsets(
     const BytecodeArrayIterator* iterator, int table_start, int table_size,
     int case_value_base)

@@ -36,6 +36,11 @@ class V8_EXPORT_PRIVATE BytecodeDecoder final {
                                         OperandType operand_type,
                                         OperandScale operand_scale);
 
+  // Atomically decodes an unsigned operand in a byte array.
+  static uint32_t DecodeUnsignedOperandAtomic(Address operand_start,
+                                              OperandType operand_type,
+                                              OperandScale operand_scale);
+
   // Decode a single bytecode and operands to |os|.
   static std::ostream& Decode(std::ostream& os, const uint8_t* bytecode_start,
                               bool with_hex = true);

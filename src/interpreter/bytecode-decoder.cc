@@ -71,6 +71,21 @@ uint32_t BytecodeDecoder::DecodeUnsignedOperand(Address operand_start,
   return 0;
 }
 
+// static
+uint32_t BytecodeDecoder::DecodeUnsignedOperandAtomic(
+    Address operand_start, OperandType operand_type,
+    OperandScale operand_scale) {
+  DCHECK(Bytecodes::IsUnsignedOperandType(operand_type));
+  switch (Bytecodes::SizeOfOperand(operand_type, operand_scale)) {
+    case OperandSize::kShort: {
+      return base::Relaxed_Load(
+          reinterpret_cast<base::Atomic16*>(operand_start));
+    }
+    default:
+      UNREACHABLE();
+  }
+}
+
 namespace {
 
 const char* NameForRuntimeId(Runtime::FunctionId idx) {

@@ -544,6 +544,39 @@ JSTypeHintLowering::LoweringResult JSTypeHintLowering::ReduceBinaryOperation(
   return LoweringResult::NoChange();
 }
 
+JSTypeHintLowering::LoweringResult
+JSTypeHintLowering::ReduceBinaryOperationWithEmbeddedHint(
+    const Operator* op, Node* left, Node* right, Node* effect, Node* control,
+    const CompareOperationHint hint) const {
+  auto BuildDeoptIfFeedbackValueIsNone = [&]() -> Node* {
+    if (!(flags() & kBailoutOnUninitialized)) return nullptr;
+
+    if (hint != CompareOperationHint::kNone) return nullptr;
+
+    Node* deoptimize = jsgraph()->graph()->NewNode(
+        jsgraph()->common()->Deoptimize(
+            DeoptimizeReason::kInsufficientTypeFeedbackForCompareOperation,
+            FeedbackSource()),
+        jsgraph()->Dead(), effect, control);
+    Node* frame_state =
+        NodeProperties::FindFrameStateBefore(deoptimize, jsgraph()->Dead());
+    deoptimize->ReplaceInput(0, frame_state);
+    return deoptimize;
+  };
+
+  switch (op->opcode()) {
+    case IrOpcode::kJSStrictEqual: {
+      if (Node* node = BuildDeoptIfFeedbackValueIsNone()) {
+        return LoweringResult::Exit(node);
+      }
+      break;
+    }
+    default:
+      UNREACHABLE();
+  }
+  return LoweringResult::NoChange();
+}
+
 JSTypeHintLowering::LoweringResult JSTypeHintLowering::ReduceForInNextOperation(
     Node* receiver, Node* cache_array, Node* cache_type, Node* index,
     Node* effect, Node* control, FeedbackSlot slot) const {
