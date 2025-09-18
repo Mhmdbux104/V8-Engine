@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8cf97795_36192376",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 2346,
+      "author": {
+        "id": 4197404
+      },
+      "writtenOn": "2025-09-18T12:05:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "88830416_134b522c",
+      "range": {
+        "startLine": 2346,
+        "startChar": 5,
+        "endLine": 2346,
+        "endChar": 51
+      },
+      "revId": "f308588a23d4680812b7887977c9b07d35e5e4ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d3dbfdc3_ec1da5ec",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-09-18T10:42:09Z",
       "side": 1,
       "message": "maybe do this after all the other checks, so that you don\u0027t unnecessarily expand (and potentially malloc) the unordered_set when the other checks will anyway fail.",
+      "range": {
+        "startLine": 2350,
+        "startChar": 13,
+        "endLine": 2350,
+        "endChar": 19
+      },
+      "revId": "f308588a23d4680812b7887977c9b07d35e5e4ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42e56129_9b90455f",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 2350,
+      "author": {
+        "id": 4197404
+      },
+      "writtenOn": "2025-09-18T12:05:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d3dbfdc3_ec1da5ec",
       "range": {
         "startLine": 2350,
         "startChar": 13,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "25cd1938_fed43890",
+        "filename": "src/runtime/runtime-literals.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 598,
+      "author": {
+        "id": 4197404
+      },
+      "writtenOn": "2025-09-18T12:05:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7c2eb5e6_b07d16f4",
+      "range": {
+        "startLine": 598,
+        "startChar": 48,
+        "endLine": 598,
+        "endChar": 53
+      },
+      "revId": "f308588a23d4680812b7887977c9b07d35e5e4ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a1a20afc_5b7a34c0",
@@ -83,6 +155,30 @@
       "writtenOn": "2025-09-18T10:42:09Z",
       "side": 1,
       "message": "PleaseCapitaliseHelperFunctionNames",
+      "range": {
+        "startLine": 637,
+        "startChar": 12,
+        "endLine": 637,
+        "endChar": 41
+      },
+      "revId": "f308588a23d4680812b7887977c9b07d35e5e4ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5fff532_9b42f429",
+        "filename": "src/runtime/runtime-literals.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 637,
+      "author": {
+        "id": 4197404
+      },
+      "writtenOn": "2025-09-18T12:05:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a1a20afc_5b7a34c0",
       "range": {
         "startLine": 637,
         "startChar": 12,
@@ -116,6 +212,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d71aa00_3cc2071c",
+        "filename": "src/runtime/runtime-literals.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 640,
+      "author": {
+        "id": 4197404
+      },
+      "writtenOn": "2025-09-18T12:05:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "42a2608b_9c3c01e0",
+      "range": {
+        "startLine": 640,
+        "startChar": 5,
+        "endLine": 640,
+        "endChar": 69
+      },
+      "revId": "f308588a23d4680812b7887977c9b07d35e5e4ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e045d6a8_2453dba2",
@@ -139,6 +259,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a2e2977_71bf23db",
+        "filename": "src/runtime/runtime-literals.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 649,
+      "author": {
+        "id": 4197404
+      },
+      "writtenOn": "2025-09-18T12:05:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e045d6a8_2453dba2",
+      "range": {
+        "startLine": 649,
+        "startChar": 4,
+        "endLine": 649,
+        "endChar": 17
+      },
+      "revId": "f308588a23d4680812b7887977c9b07d35e5e4ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bc431387_de49ddca",
@@ -152,6 +296,30 @@
       "writtenOn": "2025-09-18T10:42:09Z",
       "side": 1,
       "message": "nit: prefer writing the faster path first (unless the slow path is a simple bailout), like the ones above.",
+      "range": {
+        "startLine": 706,
+        "startChar": 2,
+        "endLine": 706,
+        "endChar": 4
+      },
+      "revId": "f308588a23d4680812b7887977c9b07d35e5e4ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58c43fb0_855997f1",
+        "filename": "src/runtime/runtime-literals.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 706,
+      "author": {
+        "id": 4197404
+      },
+      "writtenOn": "2025-09-18T12:05:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc431387_de49ddca",
       "range": {
         "startLine": 706,
         "startChar": 2,
