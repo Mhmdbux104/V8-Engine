@@ -86,6 +86,24 @@
       "message": "These are the copies of the GlobalObjectName* tests above but for the new interface.",
       "revId": "033a5e9869897a0c9f88feb69ac9eaa903634a1d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f74517af_819b28d9",
+        "filename": "test/cctest/test-heap-profiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2298,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-09-18T08:24:00Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "d26436da_6bc5e8c5",
+      "revId": "033a5e9869897a0c9f88feb69ac9eaa903634a1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
