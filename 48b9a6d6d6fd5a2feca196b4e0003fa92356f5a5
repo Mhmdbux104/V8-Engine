@@ -142,6 +142,30 @@
       },
       "revId": "48b9a6d6d6fd5a2feca196b4e0003fa92356f5a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5200e29_951f0231",
+        "filename": "src/base/cpu.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-09-18T11:15:51Z",
+      "side": 1,
+      "message": "I\u0027m not sure how well #defines work with target_clones -- how about a more simple:\n\n```\nstatic unsigned vlen_intrinsic() {\n  UNREACHABLE();\n}\n__attribute__((target(\"arch\u003d+v\"))) static unsigned vlen_intrinsic() {\n  return static_cast\u003cunsigned\u003e(__riscv_vlenb() * 8);\n}\n```",
+      "parentUuid": "90247213_fd68de37",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 35
+      },
+      "revId": "48b9a6d6d6fd5a2feca196b4e0003fa92356f5a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
