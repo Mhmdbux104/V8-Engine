@@ -88,10 +88,7 @@ class MaglevInliner {
                                    BasicBlock* new_pred);
   void RemovePredecessorFollowing(ControlNode* control, BasicBlock* call_block);
 
-  void RemoveUnreachableBlocks() {
-    graph_->set_may_have_unreachable_blocks();
-    graph_->RemoveUnreachableBlocks();
-  }
+  void RecursivelyMarkVOsFromInlineCall(ValueNode* node);
 };
 
 }  // namespace v8::internal::maglev
