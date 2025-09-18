@@ -20,6 +20,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "257860b5_f60ebe59",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-09-18T12:23:28Z",
+      "side": 1,
+      "message": "LGTM, thanks for also adding the comments and simplifying the legacy path.",
+      "revId": "14af931f3ae0cff500374f349005161e17a396d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "b1e720f7_67f6d4e4",
         "filename": "test/unittests/wasm/simd-cross-compiler-determinism-fuzztest.cc",
         "patchSetId": 3
