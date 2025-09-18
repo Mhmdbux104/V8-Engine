@@ -33,6 +33,24 @@
       "message": "Also add something like `if (!v8_flags.enable_slow_asserts) return;`",
       "revId": "7fa5cdb97b48595886e6a318d0ded0f07f1d71fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd006cb6_994fd592",
+        "filename": "src/maglev/maglev-inlining.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-09-18T07:42:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c3721e42_205407c7",
+      "revId": "7fa5cdb97b48595886e6a318d0ded0f07f1d71fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
