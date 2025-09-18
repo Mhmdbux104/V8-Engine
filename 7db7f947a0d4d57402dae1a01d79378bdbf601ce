@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c00121b9_c192dfc3",
+        "filename": "src/maglev/maglev-deopt-frame-visitor.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-09-18T07:54:43Z",
+      "side": 0,
+      "message": "I never liked this hack! nice!",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 78
+      },
+      "revId": "7db7f947a0d4d57402dae1a01d79378bdbf601ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

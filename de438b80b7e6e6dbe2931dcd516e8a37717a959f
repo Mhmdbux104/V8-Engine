@@ -33,6 +33,46 @@
       "message": "cc rezvan, this is the maglev deopt issue.",
       "revId": "de438b80b7e6e6dbe2931dcd516e8a37717a959f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "12c331ca_bfdff0cb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-09-18T07:54:43Z",
+      "side": 1,
+      "message": "LGTM % comment.",
+      "revId": "de438b80b7e6e6dbe2931dcd516e8a37717a959f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0114ea6_4501642d",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1593,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-09-18T07:54:43Z",
+      "side": 1,
+      "message": "Is this enough? What happens to the return location of an inlined function inside a try block?\n\nIsInsideTryBlock \u003d only consider the current optimizing function, it will return false if we\u0027re inlining a function called inside a try block. See AttachExceptionHandlerInfo.\n\nI guess non-eager inlining should be safe. Since we will emit the Call node, but I am not sure about eager inlining.",
+      "range": {
+        "startLine": 1593,
+        "startChar": 23,
+        "endLine": 1593,
+        "endChar": 39
+      },
+      "revId": "de438b80b7e6e6dbe2931dcd516e8a37717a959f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
