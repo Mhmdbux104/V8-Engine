@@ -382,6 +382,9 @@ DEFINE_EXPERIMENTAL_FEATURE(
 DEFINE_BOOL(icu_timezone_data, true, "get information about timezones from ICU")
 DEFINE_STRING(icu_datetime_compat_lang, "*",
               "limits ICU date time compat changes to the given language")
+DEFINE_BOOL(icu_default_italian_number_grouping_always, false,
+            "override the default useGrouping rule for Italian to \"always\" "
+            "to match behavior of ICU <76")
 #endif
 
 #ifdef V8_ENABLE_DOUBLE_CONST_STORE_CHECK
@@ -1917,13 +1920,6 @@ FOREACH_WASM_SHIPPED_FEATURE_FLAG(DECL_WASM_FLAG)
 #undef DECL_WASM_FLAG
 #undef DECL_EXPERIMENTAL_WASM_FLAG
 
-DEFINE_IMPLICATION(experimental_wasm_stack_switching, experimental_wasm_jspi)
-
-DEFINE_IMPLICATION(experimental_wasm_growable_stacks, experimental_wasm_jspi)
-
-DEFINE_IMPLICATION(experimental_wasm_imported_strings_utf8,
-                   experimental_wasm_imported_strings)
-
 // Unsafe additions to the GC proposal for performance experiments.
 DEFINE_EXPERIMENTAL_FEATURE(
     experimental_wasm_assume_ref_cast_succeeds,
@@ -1937,12 +1933,6 @@ DEFINE_EXPERIMENTAL_FEATURE(experimental_wasm_skip_bounds_checks,
                             "skip array bounds checks (unsafe)")
 
 // Experimental variants of the Custom Descriptors prototype implementation.
-DEFINE_BOOL(wasm_explicit_prototypes, true,
-            "enable support for JS Prototypes as first field on Descriptor "
-            "structs (only with --experimental-wasm-custom-descriptors)")
-DEFINE_BOOL(wasm_implicit_prototypes, true,
-            "enable support for engine-created 'invisible' JS Prototypes "
-            "(only with --experimental-wasm-custom-descriptors)")
 DEFINE_EXPERIMENTAL_FEATURE(
     experimental_wasm_js_interop,
     "enable JS Interop part of Custom Descriptors proposal")
@@ -2395,15 +2385,13 @@ DEFINE_BOOL_READONLY(verify_heap, false,
                      "verify heap pointers before and after GC")
 #endif
 #if V8_VERIFY_WRITE_BARRIERS
-#ifdef ENABLE_SLOW_DCHECKS
-DEFINE_BOOL(verify_write_barriers, true, "verify skipped write barriers")
+#define V8_VERIFY_WRITE_BARRIERS_BOOL true
 #else
-DEFINE_BOOL(verify_write_barriers, false, "verify skipped write barriers")
-#endif  // ENABLE_SLOW_DCHECKS
-#else   // V8_VERIFY_WRITE_BARRIERS
-DEFINE_BOOL_READONLY(verify_write_barriers, false,
+#define V8_VERIFY_WRITE_BARRIERS_BOOL false
+#endif  // // V8_VERIFY_WRITE_BARRIERS
+DEFINE_BOOL_READONLY(verify_write_barriers, V8_VERIFY_WRITE_BARRIERS_BOOL,
                      "verify skipped write barriers")
-#endif  // V8_VERIFY_WRITE_BARRIERS
+#undef V8_VERIFY_WRITE_BARRIERS_BOOL
 #if V8_OS_DARWIN
 DEFINE_BOOL(safepoint_bump_qos_class, true,
             "Bump QOS class for running threads to reach safepoint")
@@ -3340,6 +3328,11 @@ DEFINE_UINT(minor_ms_concurrent_marking_trigger, 90,
 DEFINE_SIZE_T(minor_ms_min_lab_size_kb, 0,
               "override for the minimum lab size in KB to be used for new "
               "space allocations with minor ms. ")
+
+DEFINE_EXPERIMENTAL_FEATURE(
+    handle_weak_ref_weakly_in_minor_gc,
+    "Enables weak handling of WeakRef and FinalizationRegistry in minor GCs.")
+DEFINE_NEG_IMPLICATION(minor_ms, handle_weak_ref_weakly_in_minor_gc)
 
 //
 // Dev shell flags

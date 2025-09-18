@@ -434,6 +434,7 @@
       {'name': 'v8testing', 'variant': 'stress_maglev_non_eager_inlining', 'shards': 2},
       {'name': 'v8testing', 'variant': 'stress_maglev_future', 'shards': 2},
       {'name': 'v8testing', 'variant': 'turbolev', 'shards': 2},
+      {'name': 'v8testing', 'variant': 'stress_turbolev_future', 'shards': 2},
       # Code serializer.
       {'name': 'benchmarks', 'variant': 'code_serializer', 'shards': 1},
       {'name': 'd8testing', 'variant': 'code_serializer', 'shards': 2},
@@ -496,6 +497,7 @@
       # TODO(437003349) change to maglev_no_turbofan once the regexp project
       # is complete.
       {'name': 'v8testing', 'variant': 'maglev_no_turbofan_regexp_from_bc'},
+      {'name': 'mjsunit', 'variant': 'stress_maglev_tracing'},
     ],
   },
   'v8_linux64_gc_stress_custom_snapshot_dbg': {
@@ -624,6 +626,7 @@
       {'name': 'v8testing', 'variant': 'stress_maglev_non_eager_inlining'},
       {'name': 'v8testing', 'variant': 'stress_maglev_future'},
       {'name': 'v8testing', 'variant': 'turbolev'},
+      {'name': 'v8testing', 'variant': 'stress_turbolev_future'},
       {'name': 'v8testing', 'variant': 'minor_ms'},
       {'name': 'v8testing', 'variant': 'conservative_stack_scanning'},
       {'name': 'v8testing', 'variant': 'precise_pinning'},
@@ -752,6 +755,7 @@
       {'name': 'v8testing', 'variant': 'stress_maglev_non_eager_inlining'},
       {'name': 'v8testing', 'variant': 'stress_maglev_future'},
       {'name': 'v8testing', 'variant': 'turbolev'},
+      {'name': 'v8testing', 'variant': 'stress_turbolev_future'},
       # Code serializer.
       {'name': 'benchmarks', 'variant': 'code_serializer', 'shards': 1},
       {'name': 'd8testing', 'variant': 'code_serializer', 'shards': 1},
@@ -1131,6 +1135,7 @@
       {'name': 'v8testing', 'variant': 'stress_maglev_non_eager_inlining'},
       {'name': 'v8testing', 'variant': 'stress_maglev_future'},
       {'name': 'v8testing', 'variant': 'turbolev'},
+      {'name': 'v8testing', 'variant': 'stress_turbolev_future'},
       {'name': 'v8testing', 'variant': 'minor_ms'},
       {'name': 'v8testing', 'variant': 'conservative_stack_scanning'},
       {'name': 'v8testing', 'variant': 'precise_pinning'},
@@ -1152,6 +1157,7 @@
       {'name': 'v8testing', 'variant': 'stress_maglev_non_eager_inlining'},
       {'name': 'v8testing', 'variant': 'stress_maglev_future'},
       {'name': 'v8testing', 'variant': 'turbolev'},
+      {'name': 'v8testing', 'variant': 'stress_turbolev_future'},
       {'name': 'v8testing', 'variant': 'minor_ms'},
       {'name': 'v8testing', 'variant': 'conservative_stack_scanning'},
       {'name': 'v8testing', 'variant': 'precise_pinning'},
@@ -1173,6 +1179,7 @@
       {'name': 'v8testing', 'variant': 'stress_maglev_non_eager_inlining'},
       {'name': 'v8testing', 'variant': 'stress_maglev_future'},
       {'name': 'v8testing', 'variant': 'turbolev'},
+      {'name': 'v8testing', 'variant': 'stress_turbolev_future'},
       {'name': 'v8testing', 'variant': 'minor_ms'},
       {'name': 'v8testing', 'variant': 'conservative_stack_scanning'},
       {'name': 'v8testing', 'variant': 'precise_pinning'},
@@ -1480,6 +1487,7 @@
       {'name': 'v8testing', 'variant': 'stress_maglev_non_eager_inlining'},
       {'name': 'v8testing', 'variant': 'stress_maglev_future'},
       {'name': 'v8testing', 'variant': 'turbolev'},
+      {'name': 'v8testing', 'variant': 'stress_turbolev_future'},
       # Noavx.
       {
         'name': 'mozilla',
@@ -1591,6 +1599,7 @@
       {'name': 'v8testing', 'variant': 'stress_maglev_non_eager_inlining'},
       {'name': 'v8testing', 'variant': 'stress_maglev_future'},
       {'name': 'v8testing', 'variant': 'turbolev'},
+      {'name': 'v8testing', 'variant': 'stress_turbolev_future'},
       # Noavx.
       {
         'name': 'mozilla',
@@ -1661,6 +1670,7 @@
       # TODO(437003349) change to maglev_no_turbofan once the regexp project
       # is complete.
       {'name': 'v8testing', 'variant': 'maglev_no_turbofan_regexp_from_bc'},
+      {'name': 'mjsunit', 'variant': 'stress_maglev_tracing'},
     ],
   },
   'V8 Linux64 - cppgc-non-default - debug': {
@@ -1719,6 +1729,7 @@
       # TODO(437003349) change to maglev_no_turbofan once the regexp project
       # is complete.
       {'name': 'v8testing', 'variant': 'maglev_no_turbofan_regexp_from_bc'},
+      {'name': 'mjsunit', 'variant': 'stress_maglev_tracing'},
     ],
   },
   'V8 Linux64 - PKU': {
@@ -2105,6 +2116,7 @@
       {'name': 'v8testing', 'variant': 'stress_maglev_non_eager_inlining'},
       {'name': 'v8testing', 'variant': 'stress_maglev_future'},
       {'name': 'v8testing', 'variant': 'turbolev'},
+      {'name': 'v8testing', 'variant': 'stress_turbolev_future'},
       {'name': 'v8testing', 'variant': 'minor_ms'},
       {'name': 'v8testing', 'variant': 'conservative_stack_scanning'},
       {'name': 'v8testing', 'variant': 'precise_pinning'},
@@ -2127,6 +2139,7 @@
       {'name': 'v8testing', 'variant': 'stress_maglev_non_eager_inlining'},
       {'name': 'v8testing', 'variant': 'stress_maglev_future'},
       {'name': 'v8testing', 'variant': 'turbolev'},
+      {'name': 'v8testing', 'variant': 'stress_turbolev_future'},
       {'name': 'v8testing', 'variant': 'minor_ms'},
       {'name': 'v8testing', 'variant': 'conservative_stack_scanning'},
       {'name': 'v8testing', 'variant': 'precise_pinning'},
@@ -2149,6 +2162,7 @@
       {'name': 'v8testing', 'variant': 'stress_maglev_non_eager_inlining'},
       {'name': 'v8testing', 'variant': 'stress_maglev_future'},
       {'name': 'v8testing', 'variant': 'turbolev'},
+      {'name': 'v8testing', 'variant': 'stress_turbolev_future'},
       {'name': 'v8testing', 'variant': 'minor_ms'},
       {'name': 'v8testing', 'variant': 'conservative_stack_scanning'},
       {'name': 'v8testing', 'variant': 'precise_pinning'},

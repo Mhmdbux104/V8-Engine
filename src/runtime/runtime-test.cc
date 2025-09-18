@@ -2314,12 +2314,12 @@ RUNTIME_FUNCTION(Runtime_IsEfficiencyModeEnabled) {
   return ReadOnlyRoots(isolate).false_value();
 }
 
-RUNTIME_FUNCTION(Runtime_IsExperimentalUndefinedDoubleEnabled) {
-#ifdef V8_ENABLE_EXPERIMENTAL_UNDEFINED_DOUBLE
+RUNTIME_FUNCTION(Runtime_IsUndefinedDoubleEnabled) {
+#ifdef V8_ENABLE_UNDEFINED_DOUBLE
   return ReadOnlyRoots(isolate).true_value();
 #else
   return ReadOnlyRoots(isolate).false_value();
-#endif  // V8_ENABLE_EXPERIMENTAL_UNDEFINED_DOUBLE
+#endif  // V8_ENABLE_UNDEFINED_DOUBLE
 }
 
 RUNTIME_FUNCTION(Runtime_SetBatterySaverMode) {
@@ -2415,25 +2415,6 @@ RUNTIME_FUNCTION(Runtime_GetFeedback) {
   return ReadOnlyRoots(isolate).undefined_value();
 #endif  // OBJECT_PRINT
 #endif  // not V8_JITLESS
-}
-
-RUNTIME_FUNCTION(Runtime_CheckNoWriteBarrierNeeded) {
-#if V8_VERIFY_WRITE_BARRIERS
-  DisallowGarbageCollection no_gc;
-  if (args.length() != 2) {
-    return CrashUnlessFuzzing(isolate);
-  }
-  Tagged<Object> object = args[0];
-  if (!object.IsHeapObject()) {
-    return CrashUnlessFuzzing(isolate);
-  }
-  auto heap_object = Cast<HeapObject>(object);
-  Tagged<Object> value = args[1];
-  CHECK(!WriteBarrier::IsRequired(heap_object, value));
-  return args[0];
-#else
-  UNREACHABLE();
-#endif
 }
 
 RUNTIME_FUNCTION(Runtime_ArrayBufferDetachForceWasm) {

@@ -741,6 +741,9 @@ class MaglevCodeGeneratingNodeProcessor {
       __ Prologue(graph);
     }
 
+    // Maglev always sets up a frame.
+    __ set_has_frame(true);
+
     // "Deferred" computation has to be done before block removal, because
     // block removal doesn't propagate deferredness of removed blocks.
     int deferred_count = ComputeDeferred(graph);
@@ -1578,9 +1581,6 @@ class MaglevFrameTranslationBuilder {
       case VirtualObject::kDefault:
         translation_array_builder_->BeginCapturedObject(object->field_count());
         DCHECK(object->has_static_map());
-        static_assert(maglev::VirtualHeapObjectShape::kMapSlotIsOmitted);
-        translation_array_builder_->StoreLiteral(
-            GetDeoptLiteral(*object->map().object()));
         object->ForEachSlot([&](ValueNode* node, const vobj::Field& desc) {
           BuildNestedValue(node, input_location, virtual_objects);
         });

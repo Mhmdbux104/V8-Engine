@@ -105,11 +105,13 @@
 #include "src/logging/runtime-call-stats-scope.h"
 #include "src/numbers/conversions.h"
 #include "src/objects/allocation-site.h"
+#include "src/objects/casting-inl.h"
 #include "src/objects/data-handler.h"
 #include "src/objects/free-space-inl.h"
 #include "src/objects/hash-table-inl.h"
 #include "src/objects/hash-table.h"
 #include "src/objects/instance-type.h"
+#include "src/objects/js-weak-refs.h"
 #include "src/objects/maybe-object.h"
 #include "src/objects/objects.h"
 #include "src/objects/slots-atomic-inl.h"
@@ -1482,13 +1484,26 @@ size_t GlobalMemorySizeFromV8Size(size_t v8_size) {
                   static_cast<uint64_t>(v8_size) * kGlobalMemoryToV8Ratio);
 }
 
+size_t MaximumGlobalMemorySizeFromV8Size(size_t v8_limit,
+                                         size_t physical_memory) {
+  const size_t kGlobalMemoryToV8Ratio = 8;
+  return std::min(static_cast<uint64_t>(
+                      physical_memory > 0 ? physical_memory
+                                          : std::numeric_limits<size_t>::max()),
+                  static_cast<uint64_t>(v8_limit) * kGlobalMemoryToV8Ratio);
+}
+
 }  // anonymous namespace
 
-void Heap::SetOldGenerationAndGlobalMaximumSize(
-    size_t max_old_generation_size) {
+void Heap::SetOldGenerationAndGlobalMaximumSize(size_t max_old_generation_size,
+                                                size_t physical_memory) {
   max_old_generation_size_.store(max_old_generation_size,
                                  std::memory_order_relaxed);
-  max_global_memory_size_ = GlobalMemorySizeFromV8Size(max_old_generation_size);
+  max_global_memory_size_ =
+      v8_flags.external_memory_accounted_in_global_limit
+          ? MaximumGlobalMemorySizeFromV8Size(max_old_generation_size,
+                                              physical_memory)
+          : GlobalMemorySizeFromV8Size(max_old_generation_size);
 }
 
 void Heap::SetOldGenerationAndGlobalAllocationLimit(
@@ -1678,7 +1693,8 @@ void Heap::CollectGarbage(AllocationSpace space,
       if (initial_max_old_generation_size_ < max_old_generation_size() &&
           OldGenerationSizeOfObjects() <
               initial_max_old_generation_size_threshold_) {
-        SetOldGenerationAndGlobalMaximumSize(initial_max_old_generation_size_);
+        SetOldGenerationAndGlobalMaximumSize(initial_max_old_generation_size_,
+                                             physical_memory());
       }
     }
 
@@ -2581,7 +2597,7 @@ void Heap::RecomputeLimits(GarbageCollector collector, base::TimeTicks time) {
     }
 
     CheckIneffectiveMarkCompact(
-        OldGenerationConsumedBytes(), GlobalConsumedBytes(),
+        OldGenerationConsumedBytes(),
         tracer()->AverageMarkCompactMutatorUtilization());
   } else {
     DCHECK(HasLowYoungGenerationAllocationRate());
@@ -2593,8 +2609,6 @@ void Heap::RecomputeLimits(GarbageCollector collector, base::TimeTicks time) {
         new_old_generation_allocation_limit, new_global_allocation_limit);
   }
 
-  CHECK_EQ(max_global_memory_size_,
-           GlobalMemorySizeFromV8Size(max_old_generation_size_));
   CHECK_GE(global_allocation_limit(), old_generation_allocation_limit_);
 }
 
@@ -2641,8 +2655,6 @@ void Heap::RecomputeLimitsAfterLoadingIfNeeded() {
   SetOldGenerationAndGlobalAllocationLimit(new_old_generation_allocation_limit,
                                            new_global_allocation_limit);
 
-  CHECK_EQ(max_global_memory_size_,
-           GlobalMemorySizeFromV8Size(max_old_generation_size_));
   CHECK_GE(global_allocation_limit(), old_generation_allocation_limit_);
 }
 
@@ -3795,17 +3807,12 @@ bool Heap::HasLowAllocationRate() {
 }
 
 bool Heap::IsIneffectiveMarkCompact(size_t old_generation_size,
-                                    size_t global_size,
                                     double mutator_utilization) {
   const double kHighHeapPercentage = 0.8;
   const double kLowMutatorUtilization = 0.4;
-  bool high_heap_ratio =
-      (old_generation_size >= kHighHeapPercentage * max_old_generation_size());
-  if (v8_flags.external_memory_accounted_in_global_limit) {
-    high_heap_ratio |=
-        (global_size >= kHighHeapPercentage * max_global_memory_size_);
-  }
-  return high_heap_ratio && mutator_utilization < kLowMutatorUtilization;
+  return old_generation_size >=
+             kHighHeapPercentage * max_old_generation_size() &&
+         mutator_utilization < kLowMutatorUtilization;
 }
 
 namespace {
@@ -3813,11 +3820,9 @@ static constexpr int kMaxConsecutiveIneffectiveMarkCompacts = 4;
 }
 
 void Heap::CheckIneffectiveMarkCompact(size_t old_generation_size,
-                                       size_t global_size,
                                        double mutator_utilization) {
   if (!v8_flags.detect_ineffective_gcs_near_heap_limit) return;
-  if (!IsIneffectiveMarkCompact(old_generation_size, global_size,
-                                mutator_utilization)) {
+  if (!IsIneffectiveMarkCompact(old_generation_size, mutator_utilization)) {
     consecutive_ineffective_mark_compacts_ = 0;
     return;
   }
@@ -4370,8 +4375,10 @@ bool Heap::InvokeNearHeapLimitCallback() {
     size_t heap_limit = callback(data, max_old_generation_size(),
                                  initial_max_old_generation_size_);
     if (heap_limit > max_old_generation_size()) {
-      SetOldGenerationAndGlobalMaximumSize(std::min(
-          heap_limit, AllocatorLimitOnMaxOldGenerationSize(physical_memory())));
+      SetOldGenerationAndGlobalMaximumSize(
+          std::min(heap_limit,
+                   AllocatorLimitOnMaxOldGenerationSize(physical_memory())),
+          physical_memory());
       return true;
     }
   }
@@ -5187,7 +5194,8 @@ void Heap::ConfigureHeap(const v8::ResourceConstraints& constraints,
     max_old_generation_size =
         RoundDown<PageMetadata::kPageSize>(max_old_generation_size);
 
-    SetOldGenerationAndGlobalMaximumSize(max_old_generation_size);
+    SetOldGenerationAndGlobalMaximumSize(
+        max_old_generation_size, constraints.physical_memory_size_in_bytes());
   }
 
   CHECK_IMPLIES(
@@ -7147,8 +7155,9 @@ void Heap::EnqueueDirtyJSFinalizationRegistry(
                        Tagged<Object> target)>
         gc_notify_updated_slot) {
   // Add a FinalizationRegistry to the tail of the dirty list.
-  DCHECK(!HasDirtyJSFinalizationRegistries() ||
-         IsJSFinalizationRegistry(dirty_js_finalization_registries_list()));
+  DCHECK_IMPLIES(HasDirtyJSFinalizationRegistries(),
+                 GCAwareObjectTypeCheck<JSFinalizationRegistry>(
+                     dirty_js_finalization_registries_list(), this));
   DCHECK(IsUndefined(finalization_registry->next_dirty(), isolate()));
   DCHECK(!finalization_registry->scheduled_for_cleanup());
   finalization_registry->set_scheduled_for_cleanup(true);
@@ -7158,8 +7167,8 @@ void Heap::EnqueueDirtyJSFinalizationRegistry(
     // dirty_js_finalization_registries_list_ is rescanned by
     // ProcessWeakListRoots.
   } else {
-    Tagged<JSFinalizationRegistry> tail = Cast<JSFinalizationRegistry>(
-        dirty_js_finalization_registries_list_tail());
+    Tagged<JSFinalizationRegistry> tail = GCSafeCast<JSFinalizationRegistry>(
+        dirty_js_finalization_registries_list_tail(), this);
     tail->set_next_dirty(finalization_registry);
     gc_notify_updated_slot(
         tail, tail->RawField(JSFinalizationRegistry::kNextDirtyOffset),

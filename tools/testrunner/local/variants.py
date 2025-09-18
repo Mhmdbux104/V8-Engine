@@ -45,6 +45,22 @@ ALL_VARIANT_FLAGS = {
         "--maglev", "--stress-maglev",
         "--optimize-on-next-call-optimizes-to-maglev"
     ]],
+    "stress_maglev_tracing": [[
+        "--maglev",
+        "--stress-maglev",
+        "--optimize-on-next-call-optimizes-to-maglev",
+        "--trace-maglev-graph-building",
+        "--trace-maglev-loop-speeling",
+        "--trace-maglev-inlining",
+        "--trace-maglev-phi-untagging",
+        "--trace-maglev-regalloc",
+        "--trace-maglev-escape-analysis",
+        "--trace-maglev-object-tracking",
+        "--print-maglev-code",
+        "--print-maglev-deopt-verbose",
+        "--print-maglev-graph",
+        "--print-maglev-graphs",
+    ]],
     "stress_maglev_future": [[
         "--maglev", "--maglev-future", "--stress-maglev",
         "--optimize-on-next-call-optimizes-to-maglev"
@@ -55,6 +71,7 @@ ALL_VARIANT_FLAGS = {
     ]],
     "stress_maglev_non_eager_inlining": [[
         "--maglev", "--stress-maglev", "--maglev-non-eager-inlining",
+        "--max-maglev-inlined-bytecode-size-small=0",
         "--optimize-on-next-call-optimizes-to-maglev"
     ]],
     "conservative_stack_scanning": [[
@@ -68,6 +85,13 @@ ALL_VARIANT_FLAGS = {
     # Turboshaft with Maglev as a frontend
     "turbolev": [[
         "--turbolev",
+    ]],
+    "turbolev_future": [[
+        "--turbolev-future",
+    ]],
+    "stress_turbolev_future": [[
+        "--turbolev-future",
+        "--max-inlined-bytecode-size-small=0",
     ]],
     "concurrent_sparkplug": [["--concurrent-sparkplug", "--sparkplug"]],
     "always_sparkplug": [["--always-sparkplug", "--sparkplug"]],
@@ -200,6 +224,7 @@ INCOMPATIBLE_FLAGS_PER_VARIANT = {
         "--regexp-interpret-all",
     ],
     "stress_maglev": ["--jitless"],
+    "stress_maglev_tracing": ["--jitless"],
     "stress_maglev_non_eager_inlining": ["--jitless"],
     "stress_maglev_future": ["--jitless", "--no-maglev", "--no-maglev-future"],
     "stress_maglev_no_turbofan": [
@@ -209,6 +234,8 @@ INCOMPATIBLE_FLAGS_PER_VARIANT = {
         "--stress-concurrent-inlining",
     ],
     "stress_maglev_tests_with_turbofan": ["--jitless"],
+    "turbolev_future": ["--no-turbolev",],
+    "stress_turbolev_future": ["--no-turbolev",],
     "always_sparkplug": ["--jitless", "--no-sparkplug"],
     "always_sparkplug_and_stress_regexp_jit": ["--jitless", "--no-sparkplug"],
     "code_serializer": [

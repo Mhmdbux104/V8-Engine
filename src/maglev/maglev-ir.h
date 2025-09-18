@@ -52,13 +52,13 @@
 #include "src/utils/utils.h"
 #include "src/zone/zone.h"
 
-#ifdef V8_ENABLE_EXPERIMENTAL_UNDEFINED_DOUBLE
+#ifdef V8_ENABLE_UNDEFINED_DOUBLE
 #define IF_UD(Macro, ...) Macro(__VA_ARGS__)
 #define IF_NOT_UD(Macro, ...)
 #else
 #define IF_UD(Macro, ...)
 #define IF_NOT_UD(Macro, ...) Macro(__VA_ARGS__)
-#endif  // V8_ENABLE_EXPERIMENTAL_UNDEFINED_DOUBLE
+#endif  // V8_ENABLE_UNDEFINED_DOUBLE
 
 namespace v8 {
 namespace internal {
@@ -109,29 +109,32 @@ class ExceptionHandlerInfo;
   V(GenericGreaterThan)                 \
   V(GenericGreaterThanOrEqual)
 
-#define INT32_OPERATIONS_NODE_LIST(V) \
-  V(Int32AbsWithOverflow)             \
-  V(Int32Add)                         \
-  V(Int32Subtract)                    \
-  V(Int32Multiply)                    \
-  V(Int32MultiplyOverflownBits)       \
-  V(Int32Divide)                      \
-  V(Int32AddWithOverflow)             \
-  V(Int32SubtractWithOverflow)        \
-  V(Int32MultiplyWithOverflow)        \
-  V(Int32DivideWithOverflow)          \
-  V(Int32ModulusWithOverflow)         \
-  V(Int32BitwiseAnd)                  \
-  V(Int32BitwiseOr)                   \
-  V(Int32BitwiseXor)                  \
-  V(Int32ShiftLeft)                   \
-  V(Int32ShiftRight)                  \
-  V(Int32ShiftRightLogical)           \
-  V(Int32BitwiseNot)                  \
-  V(Int32NegateWithOverflow)          \
-  V(Int32IncrementWithOverflow)       \
-  V(Int32DecrementWithOverflow)       \
-  V(Int32Compare)                     \
+#define INT32_BITWISE_BINARY_OPERATIONS_NODE_LIST(V) \
+  V(Int32BitwiseAnd)                                 \
+  V(Int32BitwiseOr)                                  \
+  V(Int32BitwiseXor)                                 \
+  V(Int32ShiftLeft)                                  \
+  V(Int32ShiftRight)                                 \
+  V(Int32ShiftRightLogical)
+
+#define INT32_OPERATIONS_NODE_LIST(V)          \
+  INT32_BITWISE_BINARY_OPERATIONS_NODE_LIST(V) \
+  V(Int32AbsWithOverflow)                      \
+  V(Int32Add)                                  \
+  V(Int32Subtract)                             \
+  V(Int32Multiply)                             \
+  V(Int32MultiplyOverflownBits)                \
+  V(Int32Divide)                               \
+  V(Int32AddWithOverflow)                      \
+  V(Int32SubtractWithOverflow)                 \
+  V(Int32MultiplyWithOverflow)                 \
+  V(Int32DivideWithOverflow)                   \
+  V(Int32ModulusWithOverflow)                  \
+  V(Int32BitwiseNot)                           \
+  V(Int32NegateWithOverflow)                   \
+  V(Int32IncrementWithOverflow)                \
+  V(Int32DecrementWithOverflow)                \
+  V(Int32Compare)                              \
   V(Int32ToBoolean)
 
 #define FLOAT64_OPERATIONS_NODE_LIST(V) \
@@ -579,6 +582,18 @@ constexpr bool IsTerminalControlNode(Opcode opcode) {
   return kFirstTerminalControlNodeOpcode <= opcode &&
          opcode <= kLastTerminalControlNodeOpcode;
 }
+
+constexpr bool IsInt32BitwiseBinaryOperationNode(Opcode opcode) {
+  switch (opcode) {
+#define CASE(op) case Opcode::k##op:
+    INT32_BITWISE_BINARY_OPERATIONS_NODE_LIST(CASE)
+#undef CASE
+    return true;
+    default:
+      return false;
+  }
+}
+
 // Simple field stores are stores which do nothing but change a field value
 // (i.e. no map transitions or calls into user code).
 constexpr bool IsSimpleFieldStore(Opcode opcode) {
@@ -601,6 +616,7 @@ constexpr bool IsTypedArrayStore(Opcode opcode) {
 }
 
 constexpr bool CanTriggerTruncationPass(Opcode opcode) {
+  if (IsInt32BitwiseBinaryOperationNode(opcode)) return true;
   switch (opcode) {
     case Opcode::kTruncateHoleyFloat64ToInt32:
     case Opcode::kCheckedHoleyFloat64ToInt32:
@@ -673,10 +689,22 @@ constexpr bool HasRangeType(Opcode opcode) {
   V(Exponentiate, Float64Exponentiate)
 
 template <Operation kOperation>
-static constexpr std::optional<int> Int32Identity() {
+static constexpr std::optional<int32_t> Int32Identity() {
   switch (kOperation) {
 #define CASE(op, _, identity) \
   case Operation::k##op:      \
+    return identity;
+    MAP_BINARY_OPERATION_TO_INT32_NODE(CASE)
+#undef CASE
+    default:
+      UNREACHABLE();
+  }
+}
+
+static constexpr std::optional<int32_t> Int32Identity(Opcode opcode) {
+  switch (opcode) {
+#define CASE(_, op, identity) \
+  case Opcode::k##op:         \
     return identity;
     MAP_BINARY_OPERATION_TO_INT32_NODE(CASE)
 #undef CASE
@@ -2774,7 +2802,7 @@ void CheckValueInputIs(const NodeBase* node, int i,
                        ValueRepresentation expected);
 
 // The Node class hierarchy contains all non-control nodes.
-class Node : public NodeBase {
+class alignas(8) Node : public NodeBase {
  public:
   inline ValueLocation& result();
 
@@ -2795,7 +2823,7 @@ class Node : public NodeBase {
 };
 
 // All non-control nodes with a result.
-class alignas(8) ValueNode : public Node {
+class ValueNode : public Node {
  private:
   using TaggedResultNeedsDecompressField =
       NodeBase::LastNodeBaseField::Next<bool, 1>;
@@ -5008,7 +5036,7 @@ class HoleyFloat64ToMaybeNanFloat64
   void PrintParams(std::ostream&) const {}
 };
 
-#ifdef V8_ENABLE_EXPERIMENTAL_UNDEFINED_DOUBLE
+#ifdef V8_ENABLE_UNDEFINED_DOUBLE
 class Float64ToHoleyFloat64
     : public FixedInputValueNodeT<1, Float64ToHoleyFloat64> {
   using Base = FixedInputValueNodeT<1, Float64ToHoleyFloat64>;
@@ -5082,7 +5110,7 @@ class HoleyFloat64IsHole : public FixedInputValueNodeT<1, HoleyFloat64IsHole> {
   void PrintParams(std::ostream&) const {}
 };
 
-#endif  // V8_ENABLE_EXPERIMENTAL_UNDEFINED_DOUBLE
+#endif  // V8_ENABLE_UNDEFINED_DOUBLE
 
 class TruncateUnsafeNumberOrOddballToInt32
     : public FixedInputValueNodeT<1, TruncateUnsafeNumberOrOddballToInt32> {
@@ -6222,11 +6250,8 @@ constexpr auto MakeOffsetToSlotMap(const std::array<Field, N>& fields) {
       BASE::kFields FIELD_LIST(DEF_SHAPE_FIELD_LIST));                      \
   FIELD_LIST(DEF_SHAPE_STATIC_ASSERTS)                                      \
   static_assert(kFields.size() == header_slot_count);                       \
-  static_assert(kMapSlotIsOmitted);                                         \
   static constexpr int kHeaderSize =                                        \
-      kFields.empty()                                                       \
-          ? HeapObject::kHeaderSize                                         \
-          : kFields.back().offset + FieldSizeOf(kFields.back().type);       \
+      kFields.back().offset + FieldSizeOf(kFields.back().type);             \
   static constexpr auto kOffsetToSlotMap =                                  \
       vobj::detail::MakeOffsetToSlotMap<kHeaderSize>(kFields);              \
   static constexpr vobj::ObjectLayout kObjectLayout {                       \
@@ -6246,17 +6271,10 @@ struct VirtualHeapObjectShapeBase {
 
 struct VirtualHeapObjectShape {
   using Base = vobj::VirtualHeapObjectShapeBase;
-
-  // TODO(jgruber): Add a map slot. For backwards compat, it is currently
-  // omitted.
-  static constexpr bool kMapSlotIsOmitted = true;
-  static constexpr int kOmittedMapSlotCount = 1;
-
+  // Default values, override in subclasses if needed.
   static constexpr bool kInstancesHaveStaticSize = true;
   static constexpr vobj::FieldType kBodyFieldType = vobj::FieldType::kNone;
-
-#define FIELD_LIST(V)
-
+#define FIELD_LIST(V) V(map, HeapObject::kMapOffset, vobj::FieldType::kTagged)
   DEF_SHAPE(Base, FIELD_LIST);
 #undef FIELD_LIST
 };
@@ -6374,6 +6392,10 @@ class VirtualObject : public FixedInputValueNodeT<0, VirtualObject> {
     DCHECK(has_static_map());
     return *map_;
   }
+  // TODO(jgruber): Remove this, and always fetch the map from the slot
+  // constant, once HeapNumber and FixedDoubleArray are gone.
+  compiler::MapRef map_from_slot(compiler::JSHeapBroker* broker) const;
+
   Type type() const { return type_; }
   uint32_t id() const { return id_; }
 
@@ -6385,7 +6407,7 @@ class VirtualObject : public FixedInputValueNodeT<0, VirtualObject> {
     }
     switch (type_) {
       case kDefault:
-        return (slot_count() + 1) * kTaggedSize;
+        return slot_count() * kTaggedSize;
       case kConsString:
         return sizeof(ConsString);
       case kHeapNumber:
@@ -6411,20 +6433,15 @@ class VirtualObject : public FixedInputValueNodeT<0, VirtualObject> {
   }
 
   ValueNode* get(uint32_t offset) const {
-    static_assert(VirtualHeapObjectShape::kMapSlotIsOmitted);
-    DCHECK_NE(offset, 0);  // Don't try to get the map through this getter.
     DCHECK_EQ(type_, kDefault);
     if (is_new_style_vobj()) {
       return slots_.data[object_layout_->SlotAtOffset(offset)];
     }
-    offset -= kTaggedSize;
     SBXCHECK_LT(offset / kTaggedSize, slot_count());
     return slots_.data[offset / kTaggedSize];
   }
 
   void set(uint32_t offset, ValueNode* value) {
-    static_assert(VirtualHeapObjectShape::kMapSlotIsOmitted);
-    DCHECK_NE(offset, 0);  // Don't try to set the map through this setter.
     DCHECK_EQ(type_, kDefault);
     DCHECK(!IsSnapshot());
     // Values set here can leak to the interpreter frame state. Conversions
@@ -6434,7 +6451,6 @@ class VirtualObject : public FixedInputValueNodeT<0, VirtualObject> {
       slots_.data[object_layout_->SlotAtOffset(offset)] = value;
       return;
     }
-    offset -= kTaggedSize;
     SBXCHECK_LT(offset / kTaggedSize, slot_count());
     slots_.data[offset / kTaggedSize] = value;
   }
@@ -6449,10 +6465,12 @@ class VirtualObject : public FixedInputValueNodeT<0, VirtualObject> {
     return cons_string_;
   }
 
-  void ClearSlots(int last_init_slot, ValueNode* clear_value) {
+  void ClearSlotsAfter(int last_init_offset, ValueNode* clear_value) {
     DCHECK_EQ(type_, kDefault);
-    int last_init_index = last_init_slot / kTaggedSize;
-    for (int i = last_init_index; i < slot_count(); i++) {
+    int last_init_slot = is_new_style_vobj()
+                             ? object_layout_->SlotAtOffset(last_init_offset)
+                             : last_init_offset / kTaggedSize;
+    for (int i = last_init_slot + 1; i < slot_count(); i++) {
       slots_.data[i] = clear_value;
     }
   }
@@ -6497,8 +6515,8 @@ class VirtualObject : public FixedInputValueNodeT<0, VirtualObject> {
       switch (type_) {
         case kDefault:
           for (int i = 0; i < slot_count(); i++) {
-            callback(slots_.data[i], vobj::Field{(i + 1) * kTaggedSize,
-                                                 vobj::FieldType::kTagged});
+            callback(slots_.data[i],
+                     vobj::Field{i * kTaggedSize, vobj::FieldType::kTagged});
           }
           break;
         case kConsString:
@@ -6527,8 +6545,8 @@ class VirtualObject : public FixedInputValueNodeT<0, VirtualObject> {
       switch (type_) {
         case kDefault:
           for (int i = 0; i < slot_count(); i++) {
-            callback(slots_.data[i], vobj::Field{(i + 1) * kTaggedSize,
-                                                 vobj::FieldType::kTagged});
+            callback(slots_.data[i],
+                     vobj::Field{i * kTaggedSize, vobj::FieldType::kTagged});
           }
           break;
         case kConsString:
@@ -6623,7 +6641,6 @@ class VirtualObject : public FixedInputValueNodeT<0, VirtualObject> {
 
   int header_slot_count() const {
     DCHECK_EQ(type_, kDefault);
-    static_assert(VirtualHeapObjectShape::kMapSlotIsOmitted);
     return static_cast<int>(object_layout_->header_fields.size());
   }
 
@@ -6646,8 +6663,7 @@ class VirtualObject : public FixedInputValueNodeT<0, VirtualObject> {
   int field_count() const {
     switch (type_) {
       case kDefault:
-        static_assert(VirtualHeapObjectShape::kMapSlotIsOmitted);
-        return slot_count() + VirtualHeapObjectShape::kOmittedMapSlotCount;
+        return slot_count();
       case kConsString:
         // map, length, first, second.
         return 4;
@@ -9237,7 +9253,7 @@ class LoadHoleyFixedDoubleArrayElementCheckedNotHole
   void PrintParams(std::ostream&) const {}
 };
 
-#ifdef V8_ENABLE_EXPERIMENTAL_UNDEFINED_DOUBLE
+#ifdef V8_ENABLE_UNDEFINED_DOUBLE
 class LoadHoleyFixedDoubleArrayElementCheckedNotUndefinedOrHole
     : public FixedInputValueNodeT<
           2, LoadHoleyFixedDoubleArrayElementCheckedNotUndefinedOrHole> {
@@ -9264,7 +9280,7 @@ class LoadHoleyFixedDoubleArrayElementCheckedNotUndefinedOrHole
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
   void PrintParams(std::ostream&) const {}
 };
-#endif  // V8_ENABLE_EXPERIMENTAL_UNDEFINED_DOUBLE
+#endif  // V8_ENABLE_UNDEFINED_DOUBLE
 
 class StoreFixedDoubleArrayElement
     : public FixedInputNodeT<3, StoreFixedDoubleArrayElement> {
@@ -12366,7 +12382,7 @@ class BranchIfFloat64ToBooleanTrue
   void PrintParams(std::ostream&) const {}
 };
 
-#ifdef V8_ENABLE_EXPERIMENTAL_UNDEFINED_DOUBLE
+#ifdef V8_ENABLE_UNDEFINED_DOUBLE
 class BranchIfFloat64IsUndefinedOrHole
     : public BranchControlNodeT<1, BranchIfFloat64IsUndefinedOrHole> {
   using Base = BranchControlNodeT<1, BranchIfFloat64IsUndefinedOrHole>;
@@ -12386,7 +12402,7 @@ class BranchIfFloat64IsUndefinedOrHole
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
   void PrintParams(std::ostream&) const {}
 };
-#endif  // V8_ENABLE_EXPERIMENTAL_UNDEFINED_DOUBLE
+#endif  // V8_ENABLE_UNDEFINED_DOUBLE
 
 class BranchIfFloat64IsHole
     : public BranchControlNodeT<1, BranchIfFloat64IsHole> {

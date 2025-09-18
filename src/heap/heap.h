@@ -21,6 +21,7 @@
 #include "include/v8-isolate.h"
 #include "src/base/atomic-utils.h"
 #include "src/base/enum-set.h"
+#include "src/base/macros.h"
 #include "src/base/platform/condition-variable.h"
 #include "src/base/platform/mutex.h"
 #include "src/base/platform/platform.h"
@@ -588,7 +589,7 @@ class Heap final {
   bool IsGCWithMainThreadStack() const;
 
   // This method is only safe to use in a safepoint.
-  bool IsGCWithStack() const;
+  V8_EXPORT_PRIVATE bool IsGCWithStack() const;
 
   bool CanShortcutStringsDuringGC(GarbageCollector collector) const;
 
@@ -711,7 +712,8 @@ class Heap final {
     // Do not set the limit lower than the live size + some slack.
     size_t min_limit = SizeOfObjects() + SizeOfObjects() / 4;
     SetOldGenerationAndGlobalMaximumSize(
-        std::min(max_old_generation_size(), std::max(heap_limit, min_limit)));
+        std::min(max_old_generation_size(), std::max(heap_limit, min_limit)),
+        physical_memory());
   }
 
   // ===========================================================================
@@ -1965,10 +1967,9 @@ class Heap final {
 
   void UpdateTotalGCTime(base::TimeDelta duration);
 
-  bool IsIneffectiveMarkCompact(size_t old_generation_size, size_t global_size,
+  bool IsIneffectiveMarkCompact(size_t old_generation_size,
                                 double mutator_utilization);
   void CheckIneffectiveMarkCompact(size_t old_generation_size,
-                                   size_t global_size,
                                    double mutator_utilization);
 
   inline void IncrementExternalBackingStoreBytes(ExternalBackingStoreType type,
@@ -2020,7 +2021,8 @@ class Heap final {
 
   // Sets max_old_generation_size_ and computes the new global heap limit from
   // it.
-  void SetOldGenerationAndGlobalMaximumSize(size_t max_old_generation_size);
+  void SetOldGenerationAndGlobalMaximumSize(size_t max_old_generation_size,
+                                            size_t physical_memory);
 
   // Sets allocation limits for both old generation and the global heap.
   void SetOldGenerationAndGlobalAllocationLimit(

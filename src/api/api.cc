@@ -195,14 +195,6 @@ i::ExternalPointerTag ToExternalPointerTag(v8::EmbedderDataTypeTag api_tag) {
   return static_cast<i::ExternalPointerTag>(tag_value);
 }
 
-v8::EmbedderDataTypeTag ToApiEmbedderDataTypeTag(i::ExternalPointerTag tag) {
-  DCHECK_GE(tag, i::kFirstEmbedderDataTag);
-  DCHECK_LE(tag, i::kLastEmbedderDataTag);
-  uint16_t tag_value = static_cast<uint16_t>(tag) -
-                       static_cast<uint16_t>(i::kFirstEmbedderDataTag);
-  return static_cast<v8::EmbedderDataTypeTag>(tag_value);
-}
-
 }  // namespace
 
 static OOMErrorCallback g_oom_error_callback = nullptr;
@@ -859,6 +851,10 @@ bool Data::IsFunctionTemplate() const {
   return i::IsFunctionTemplateInfo(*Utils::OpenDirectHandle(this));
 }
 
+bool Data::IsDictionaryTemplate() const {
+  return i::IsDictionaryTemplateInfo(*Utils::OpenDirectHandle(this));
+}
+
 bool Data::IsContext() const {
   return i::IsContext(*Utils::OpenDirectHandle(this));
 }
@@ -988,11 +984,6 @@ void* Context::SlowGetAlignedPointerFromEmbedderData(int index) {
                       .DeprecatedToAlignedPointer(i_isolate, &result),
                   location, "Pointer is not aligned");
   return result;
-}
-
-void Context::SetAlignedPointerInEmbedderData(int index, void* value) {
-  SetAlignedPointerInEmbedderData(
-      index, value, ToApiEmbedderDataTypeTag(i::kEmbedderDataSlotPayloadTag));
 }
 
 void Context::SetAlignedPointerInEmbedderData(int index, void* value,
@@ -6280,11 +6271,6 @@ void* v8::Object::SlowGetAlignedPointerFromInternalField(int index) {
   return result;
 }
 
-void v8::Object::SetAlignedPointerInInternalField(int index, void* value) {
-  SetAlignedPointerInInternalField(
-      index, value, ToApiEmbedderDataTypeTag(i::kEmbedderDataSlotPayloadTag));
-}
-
 void v8::Object::SetAlignedPointerInInternalField(int index, void* value,
                                                   EmbedderDataTypeTag tag) {
   auto obj = Utils::OpenDirectHandle(this);
@@ -6301,8 +6287,7 @@ void v8::Object::SetAlignedPointerInInternalField(int index, void* value,
 
 void v8::Object::SetAlignedPointerInInternalFields(int argc, int indices[],
                                                    void* values[]) {
-  EmbedderDataTypeTag tag =
-      ToApiEmbedderDataTypeTag(i::kEmbedderDataSlotPayloadTag);
+  EmbedderDataTypeTag tag = kEmbedderDataTypeTagDefault;
 
   auto obj = Utils::OpenDirectHandle(this);
   if (!IsJSObject(*obj)) return;
@@ -8310,10 +8295,10 @@ FastIterateResult FastIterateArray(DirectHandle<JSArray> array,
         DirectHandle<Object> value;
         if (elements->is_the_hole(i)) {
           value = Handle<Object>(isolate->factory()->undefined_value());
-#ifdef V8_ENABLE_EXPERIMENTAL_UNDEFINED_DOUBLE
+#ifdef V8_ENABLE_UNDEFINED_DOUBLE
         } else if (elements->is_undefined(i)) {
           value = Handle<Object>(isolate->factory()->undefined_value());
-#endif  // V8_ENABLE_EXPERIMENTAL_UNDEFINED_DOUBLE
+#endif  // V8_ENABLE_UNDEFINED_DOUBLE
         } else {
           value = isolate->factory()->NewNumber(elements->get_scalar(i));
         }
@@ -10874,16 +10859,9 @@ CALLBACK_SETTER(WasmAsyncResolvePromiseCallback,
 CALLBACK_SETTER(WasmLoadSourceMapCallback, WasmLoadSourceMapCallback,
                 wasm_load_source_map_callback)
 
-CALLBACK_SETTER(WasmImportedStringsEnabledCallback,
-                WasmImportedStringsEnabledCallback,
-                wasm_imported_strings_enabled_callback)
-
 CALLBACK_SETTER(WasmCustomDescriptorsEnabledCallback,
                 WasmCustomDescriptorsEnabledCallback,
                 wasm_custom_descriptors_enabled_callback)
-
-CALLBACK_SETTER(WasmJSPIEnabledCallback, WasmJSPIEnabledCallback,
-                wasm_jspi_enabled_callback)
 
 CALLBACK_SETTER(SharedArrayBufferConstructorEnabledCallback,
                 SharedArrayBufferConstructorEnabledCallback,

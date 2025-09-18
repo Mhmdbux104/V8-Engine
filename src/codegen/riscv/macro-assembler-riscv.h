@@ -443,6 +443,9 @@ class V8_EXPORT_PRIVATE MacroAssembler : public MacroAssemblerBase {
       Register object, Register slot_address, SaveFPRegsMode fp_mode,
       StubCallMode mode = StubCallMode::kCallBuiltinPointer);
 
+  void PreCheckSkippedWriteBarrier(Register object, Register value,
+                                   Register scratch, Label* ok);
+
   void CallVerifySkippedWriteBarrierStubSaveRegisters(Register object,
                                                       Register value,
                                                       SaveFPRegsMode fp_mode);
@@ -1508,7 +1511,8 @@ class V8_EXPORT_PRIVATE MacroAssembler : public MacroAssemblerBase {
   // Wasm into RVV
   void WasmRvvExtractLane(Register dst, VRegister src, int8_t idx, VSew sew,
                           Vlmul lmul) {
-    VU.set(kScratchReg, sew, lmul);
+    DCHECK_EQ(m1, lmul);
+    VU.SetSimd128(sew);
     VRegister Vsrc = idx != 0 ? kSimd128ScratchReg : src;
     if (idx != 0) {
       vslidedown_vi(kSimd128ScratchReg, src, idx);
