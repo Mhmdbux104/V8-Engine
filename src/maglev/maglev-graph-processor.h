@@ -56,6 +56,8 @@ enum class ProcessResult {
                // called on the node.
   kRemove,     // Remove the current node from the graph (and do not call the
                // following processors).
+  kRevisit,    // Process this node again. Note that the node is allowed to have
+               // changed.
   kHoist,      // Hoist the current instruction to the parent basic block
                // and reset the current instruction to the beginning of the
                // block. Parent block must be dominating.
@@ -118,6 +120,8 @@ class GraphProcessor {
           [[likely]] case ProcessResult::kContinue:
             ++it;
             break;
+          case ProcessResult::kRevisit:
+            continue;
           case ProcessResult::kRemove:
             it = map.erase(it);
             break;
@@ -140,6 +144,7 @@ class GraphProcessor {
     process_constants(graph->trusted_constants());
 
     for (block_it_ = graph->begin(); block_it_ != graph->end(); ++block_it_) {
+      bool process_control_block = true;
       BasicBlock* block = *block_it_;
       if (V8_UNLIKELY(block->is_dead())) continue;
 
@@ -162,6 +167,8 @@ class GraphProcessor {
             [[likely]] case ProcessResult::kContinue:
               ++it;
               break;
+            case ProcessResult::kRevisit:
+              continue;
             case ProcessResult::kRemove:
               it = phis.RemoveAt(it);
               break;
@@ -186,6 +193,8 @@ class GraphProcessor {
         switch (result) {
           [[likely]] case ProcessResult::kContinue:
             break;
+          case ProcessResult::kRevisit:
+            continue;
           case ProcessResult::kRemove:
             *node_it_ = nullptr;
             break;
@@ -208,11 +217,16 @@ class GraphProcessor {
         }
       }
 
-      {
+      while (process_control_block) {
         ProcessResult control_result =
             ProcessNodeBase(block->control_node(), GetCurrentState());
+        process_control_block = false;
         switch (control_result) {
           [[likely]] case ProcessResult::kContinue:
+            break;
+          case ProcessResult::kRevisit:
+            process_control_block = true;
+            break;
           case ProcessResult::kSkipBlock:
             break;
           case ProcessResult::kAbort:
@@ -271,10 +285,15 @@ class GraphBackwardProcessor {
     node_processor_.PreProcessGraph(graph);
 
     for (BasicBlock* block : base::Reversed(graph->blocks())) {
-      {
+      bool process_control_block = true;
+      while (process_control_block) {
         ProcessResult control_result = ProcessNodeBase(block->control_node());
+        process_control_block = false;
         switch (control_result) {
           [[likely]] case ProcessResult::kContinue:
+            break;
+          case ProcessResult::kRevisit:
+            process_control_block = true;
             break;
           case ProcessResult::kAbort:
             return;
@@ -291,6 +310,8 @@ class GraphBackwardProcessor {
         switch (result) {
           [[likely]] case ProcessResult::kContinue:
             break;
+          case ProcessResult::kRevisit:
+            continue;
           case ProcessResult::kAbort:
             return;
           case ProcessResult::kRemove:
@@ -309,6 +330,8 @@ class GraphBackwardProcessor {
             [[likely]] case ProcessResult::kContinue:
               ++it;
               break;
+            case ProcessResult::kRevisit:
+              continue;
             case ProcessResult::kRemove:
               it = phis.RemoveAt(it);
               break;
@@ -331,6 +354,8 @@ class GraphBackwardProcessor {
           [[likely]] case ProcessResult::kContinue:
             ++it;
             break;
+          case ProcessResult::kRevisit:
+            continue;
           case ProcessResult::kRemove:
             it = map.erase(it);
             break;
@@ -410,6 +435,7 @@ class NodeMultiProcessor<Processor, Processors...>
     switch (res) {
       [[likely]] case ProcessResult::kContinue:
         return Base::Process(node, state);
+      case ProcessResult::kRevisit:
       case ProcessResult::kAbort:
       case ProcessResult::kRemove:
         return res;
