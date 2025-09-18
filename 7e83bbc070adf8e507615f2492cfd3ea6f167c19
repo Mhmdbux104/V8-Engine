@@ -16,6 +16,29 @@
       "message": "ptal - this is slightly verbose; but I don\u0027t want to make AddNewNodeNoAbort to do this inside, so that i can keep track of which places need to be still migrated and which actually won\u0027t abort ever",
       "revId": "7e83bbc070adf8e507615f2492cfd3ea6f167c19",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe217ed7_e41ca747",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3184,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-09-18T08:55:47Z",
+      "side": 1,
+      "message": "Is this because we can never failed?\nWhy not Use AddNewNodeNoConv?",
+      "range": {
+        "startLine": 3180,
+        "startChar": 0,
+        "endLine": 3184,
+        "endChar": 19
+      },
+      "revId": "7e83bbc070adf8e507615f2492cfd3ea6f167c19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
