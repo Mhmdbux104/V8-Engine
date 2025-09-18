@@ -1470,6 +1470,7 @@ class MaglevGraphBuilder {
   VirtualObject* CreateVirtualObject(compiler::MapRef map,
                                      uint32_t slot_count_including_map);
   VirtualObject* CreateHeapNumber(Float64 value);
+  VirtualObject* CreateFixedArray(base::Vector<ValueNode* const> values);
   VirtualObject* CreateFixedDoubleArray(uint32_t elements_length,
                                         compiler::FixedDoubleArrayRef elements);
   VirtualObject* CreateJSObject(compiler::MapRef map);
@@ -1481,7 +1482,6 @@ class MaglevGraphBuilder {
                                        ValueNode* iterated_object,
                                        IterationKind kind);
   VirtualObject* CreateJSConstructor(compiler::JSFunctionRef constructor);
-  VirtualObject* CreateFixedArray(compiler::MapRef map, int length);
   VirtualObject* CreateContext(compiler::MapRef map, int length,
                                compiler::ScopeInfoRef scope_info,
                                ValueNode* previous_context,
