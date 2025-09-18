@@ -94,6 +94,30 @@
       },
       "revId": "48b9a6d6d6fd5a2feca196b4e0003fa92356f5a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b16c65c_2739895a",
+        "filename": "src/base/cpu.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-09-18T09:04:07Z",
+      "side": 1,
+      "message": "I see -- then at least let\u0027s make a non-attributed overload which is `UNREACHABLE()`. LGTM otherwise.",
+      "parentUuid": "85493f46_80c650c1",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 35
+      },
+      "revId": "48b9a6d6d6fd5a2feca196b4e0003fa92356f5a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
