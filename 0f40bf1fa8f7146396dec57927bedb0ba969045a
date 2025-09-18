@@ -16,6 +16,23 @@
       "message": "Decided to remove the code. PTALA!",
       "revId": "0f40bf1fa8f7146396dec57927bedb0ba969045a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b769e18_69cfedee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-18T11:53:13Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "0f40bf1fa8f7146396dec57927bedb0ba969045a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
