@@ -16,6 +16,184 @@
       "message": "PTAL!",
       "revId": "774780292ee605447dc3aff2c459745a4c674858",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7469bcce_8ef19f70",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-18T09:57:07Z",
+      "side": 1,
+      "message": "LGTM % comments",
+      "revId": "774780292ee605447dc3aff2c459745a4c674858",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77e2de86_4f0d0126",
+        "filename": "src/maglev/maglev-graph-processor.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-18T09:57:07Z",
+      "side": 1,
+      "message": "Any reason for using `continue` rather than `break`? The former would be more consistent. But maybe you\u0027re afraid that we might eventually add stuff after the switch and that this shouldn\u0027t be executed when we returned kRevisit?",
+      "range": {
+        "startLine": 124,
+        "startChar": 12,
+        "endLine": 124,
+        "endChar": 20
+      },
+      "revId": "774780292ee605447dc3aff2c459745a4c674858",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34c0e659_97e230c7",
+        "filename": "src/maglev/maglev-graph-processor.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-18T09:57:07Z",
+      "side": 1,
+      "message": "define this later (right before the while loop that uses it)",
+      "range": {
+        "startLine": 147,
+        "startChar": 6,
+        "endLine": 147,
+        "endChar": 40
+      },
+      "revId": "774780292ee605447dc3aff2c459745a4c674858",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d8ae353_9a76d5af",
+        "filename": "src/maglev/maglev-graph-processor.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-18T09:57:07Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 171,
+        "startChar": 14,
+        "endLine": 171,
+        "endChar": 22
+      },
+      "revId": "774780292ee605447dc3aff2c459745a4c674858",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3cb69c7_81748307",
+        "filename": "src/maglev/maglev-graph-processor.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-18T09:57:07Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 197,
+        "startChar": 12,
+        "endLine": 197,
+        "endChar": 20
+      },
+      "revId": "774780292ee605447dc3aff2c459745a4c674858",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d40e5d50_4f758a02",
+        "filename": "src/maglev/maglev-graph-processor.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-18T09:57:07Z",
+      "side": 1,
+      "message": "This seems wrong\n\n(feel free to make this UNREACHABLE if it\u0027s currently not needed, so that you don\u0027t need to switch the for loop to one with a manual iterator)",
+      "range": {
+        "startLine": 314,
+        "startChar": 12,
+        "endLine": 314,
+        "endChar": 21
+      },
+      "revId": "774780292ee605447dc3aff2c459745a4c674858",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80a3de64_21f988ab",
+        "filename": "src/maglev/maglev-graph-processor.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-18T09:57:07Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 334,
+        "startChar": 14,
+        "endLine": 334,
+        "endChar": 22
+      },
+      "revId": "774780292ee605447dc3aff2c459745a4c674858",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76b13b97_cae05b15",
+        "filename": "src/maglev/maglev-graph-processor.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-18T09:57:07Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 358,
+        "startChar": 12,
+        "endLine": 358,
+        "endChar": 20
+      },
+      "revId": "774780292ee605447dc3aff2c459745a4c674858",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
