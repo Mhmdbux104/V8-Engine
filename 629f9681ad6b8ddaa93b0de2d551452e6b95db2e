@@ -16,6 +16,115 @@
       "message": "PTAL!",
       "revId": "629f9681ad6b8ddaa93b0de2d551452e6b95db2e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00d0e13c_afe78e54",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-18T12:34:50Z",
+      "side": 1,
+      "message": "LGTM, cool! :)",
+      "revId": "629f9681ad6b8ddaa93b0de2d551452e6b95db2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45cb0360_23132774",
+        "filename": "src/maglev/maglev-graph-optimizer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-18T12:34:50Z",
+      "side": 1,
+      "message": "Is it even possible that a conditional control node jumps to a block with multiple predecessors? I\u0027d expect split edge to prevent this.",
+      "range": {
+        "startLine": 243,
+        "startChar": 4,
+        "endLine": 247,
+        "endChar": 5
+      },
+      "revId": "629f9681ad6b8ddaa93b0de2d551452e6b95db2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20ec2098_8bf7abe1",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-18T12:34:50Z",
+      "side": 1,
+      "message": "Why? (please expand the comment)",
+      "range": {
+        "startLine": 100,
+        "startChar": 7,
+        "endLine": 100,
+        "endChar": 25
+      },
+      "revId": "629f9681ad6b8ddaa93b0de2d551452e6b95db2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37fca90b_4a52b680",
+        "filename": "src/maglev/maglev-kna-processor.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-18T12:34:50Z",
+      "side": 1,
+      "message": "Can\u0027t it be a catch handler? Or is predecessor_count non-zero for reachable catch handlers?",
+      "range": {
+        "startLine": 61,
+        "startChar": 11,
+        "endLine": 61,
+        "endChar": 35
+      },
+      "revId": "629f9681ad6b8ddaa93b0de2d551452e6b95db2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31aa8715_16e18dab",
+        "filename": "src/maglev/maglev-reducer-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1312,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-18T12:34:50Z",
+      "side": 1,
+      "message": "Just return `bool`",
+      "range": {
+        "startLine": 1312,
+        "startChar": 0,
+        "endLine": 1312,
+        "endChar": 19
+      },
+      "revId": "629f9681ad6b8ddaa93b0de2d551452e6b95db2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
