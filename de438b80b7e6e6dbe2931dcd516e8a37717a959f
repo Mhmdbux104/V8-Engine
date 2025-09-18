@@ -97,6 +97,30 @@
       },
       "revId": "de438b80b7e6e6dbe2931dcd516e8a37717a959f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da352c19_5993f9b5",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1593,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-09-18T08:29:58Z",
+      "side": 1,
+      "message": "Makes sense. Still LGTM.",
+      "parentUuid": "ae711968_c6b379b3",
+      "range": {
+        "startLine": 1593,
+        "startChar": 23,
+        "endLine": 1593,
+        "endChar": 39
+      },
+      "revId": "de438b80b7e6e6dbe2931dcd516e8a37717a959f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
