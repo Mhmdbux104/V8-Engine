@@ -22,6 +22,30 @@
       },
       "revId": "6e2c3f66424f644b6ac10a00996fbe248923f195",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02d3c5a7_6f3b785e",
+        "filename": "test/unittests/heap/heap-controller-unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-09-18T09:03:55Z",
+      "side": 0,
+      "message": "I don\u0027t know why we used Heap::kPointerMultiplier here in particular. But we need the \"-1\" part to be just below the max heap size. This ensures that we don\u0027t return the kHighFactor, see [0] and the CHECK on the next line (which doesn\u0027t use -1 and expects 4 as result). I believe the -1 keeps the intention of the code, just the use of kPointerMultiplier here was quite confusing.\n\nBut MaxGrowingFactor should have not used kPointerMultiplier internally - only the HeapLimitMultiplier().\n\n0: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/heap/heap-controller.cc;l\u003d55-57?q\u003dMaxGrowingFact\u0026ss\u003dchromium",
+      "parentUuid": "70372413_5780b54d",
+      "range": {
+        "startLine": 66,
+        "startChar": 46,
+        "endLine": 66,
+        "endChar": 73
+      },
+      "revId": "6e2c3f66424f644b6ac10a00996fbe248923f195",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
