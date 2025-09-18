@@ -210,7 +210,33 @@ class VariableReducer : public RequiredOptimizationReducer<AfterNext> {
   }
   Variable NewVariable(MaybeRegisterRepresentation rep) {
     DCHECK(!is_temporary_);
+    // This function shouldn't be called when the current block is a loop
+    // header, because without initial value, we can't initialize the
+    // corresponding PendingLoopPhi. Use the overload of NewVariable that takes
+    // an `OpIndex initial_value` as input instead. Alternatively, if this
+    // Variable doesn't need loop phis, then use NewLoopInvariantVariable
+    // instead.
+    DCHECK(!IsInLoopHeader());
+
     return table_.NewKey(VariableData{rep, false}, OpIndex::Invalid());
+  }
+
+  Variable NewVariable(MaybeRegisterRepresentation rep, OpIndex initial_value) {
+    DCHECK(!is_temporary_);
+    Variable var = table_.NewKey(VariableData{rep, false}, OpIndex::Invalid());
+
+    if (IsInLoopHeader()) {
+      // We need to create a pending phi for this variable.
+      V<Any> pending_loop_phi =
+          __ PendingLoopPhi(initial_value, RegisterRepresentation(rep));
+      SetVariable(var, pending_loop_phi);
+      loop_pending_phis_.at(current_block_->index())
+          ->push_back({var, pending_loop_phi});
+    } else {
+      SetVariable(var, initial_value);
+    }
+
+    return var;
   }
 
   // SealAndSaveVariableSnapshot seals the current snapshot, and stores it in
@@ -306,6 +332,10 @@ class VariableReducer : public RequiredOptimizationReducer<AfterNext> {
 
     return __ FrameState(base::VectorOf(new_inputs), first_frame->inlined,
                          first_frame->data);
+  }
+
+  bool IsInLoopHeader() const {
+    return current_block_ && current_block_->IsLoop();
   }
 
   VariableTable table_{__ phase_zone()};
