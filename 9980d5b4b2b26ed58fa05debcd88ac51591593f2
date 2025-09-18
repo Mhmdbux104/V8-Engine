@@ -16,6 +16,23 @@
       "message": "i was confused; ptal again",
       "revId": "9980d5b4b2b26ed58fa05debcd88ac51591593f2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72b920f3_28b52727",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-09-18T11:38:46Z",
+      "side": 1,
+      "message": "LGTM!",
+      "revId": "9980d5b4b2b26ed58fa05debcd88ac51591593f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
