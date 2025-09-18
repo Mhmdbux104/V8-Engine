@@ -39,6 +39,30 @@
       },
       "revId": "7e83bbc070adf8e507615f2492cfd3ea6f167c19",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e35bfd9e_f49b886d",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3184,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-09-18T11:31:53Z",
+      "side": 1,
+      "message": "Ah, you\u0027re right, these can be NoInputConversion. Added a couple of other places which trivially can be too (e.g., there are no inputs).",
+      "parentUuid": "fe217ed7_e41ca747",
+      "range": {
+        "startLine": 3180,
+        "startChar": 0,
+        "endLine": 3184,
+        "endChar": 19
+      },
+      "revId": "7e83bbc070adf8e507615f2492cfd3ea6f167c19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
