@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01b62d24_5b95e8dd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-09-18T07:57:25Z",
+      "side": 1,
+      "message": "I like it! Nice work!",
+      "revId": "b825d04d8819045e9d8636601c6ece3649f27659",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1e9c4f7_10b46692",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 6206,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-09-18T07:57:25Z",
+      "side": 1,
+      "message": "I guess we will remove this eventually?",
+      "range": {
+        "startLine": 6206,
+        "startChar": 0,
+        "endLine": 6206,
+        "endChar": 49
+      },
+      "revId": "b825d04d8819045e9d8636601c6ece3649f27659",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
