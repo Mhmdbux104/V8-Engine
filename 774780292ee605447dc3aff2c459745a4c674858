@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dfb38d3e_4a6eebf1",
+        "filename": "src/maglev/maglev-graph-processor.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-09-18T11:20:39Z",
+      "side": 1,
+      "message": "No reason. Change to break now.",
+      "parentUuid": "77e2de86_4f0d0126",
+      "range": {
+        "startLine": 124,
+        "startChar": 12,
+        "endLine": 124,
+        "endChar": 20
+      },
+      "revId": "774780292ee605447dc3aff2c459745a4c674858",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "34c0e659_97e230c7",
@@ -71,6 +95,30 @@
       "writtenOn": "2025-09-18T09:57:07Z",
       "side": 1,
       "message": "define this later (right before the while loop that uses it)",
+      "range": {
+        "startLine": 147,
+        "startChar": 6,
+        "endLine": 147,
+        "endChar": 40
+      },
+      "revId": "774780292ee605447dc3aff2c459745a4c674858",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1b50c6e_1ec4103a",
+        "filename": "src/maglev/maglev-graph-processor.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-09-18T11:20:39Z",
+      "side": 1,
+      "message": "No can\u0027t do. We have a goto, and this need to be before its first use... Otherwise the declaration doesn\u0027t dominate the jump. I can put in the middle of the for loop, but it is a bit lost there. Or here! I preferred here.\n\nI would like to remove the goto, but it is currently used by a non-enabled pass made by Oli.",
+      "parentUuid": "34c0e659_97e230c7",
       "range": {
         "startLine": 147,
         "startChar": 6,
@@ -104,6 +152,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "96ccf7c1_88fcb326",
+        "filename": "src/maglev/maglev-graph-processor.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-09-18T11:20:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6d8ae353_9a76d5af",
+      "range": {
+        "startLine": 171,
+        "startChar": 14,
+        "endLine": 171,
+        "endChar": 22
+      },
+      "revId": "774780292ee605447dc3aff2c459745a4c674858",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f3cb69c7_81748307",
@@ -117,6 +189,30 @@
       "writtenOn": "2025-09-18T09:57:07Z",
       "side": 1,
       "message": "same",
+      "range": {
+        "startLine": 197,
+        "startChar": 12,
+        "endLine": 197,
+        "endChar": 20
+      },
+      "revId": "774780292ee605447dc3aff2c459745a4c674858",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e92bb81_ccfc7ac1",
+        "filename": "src/maglev/maglev-graph-processor.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-09-18T11:20:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f3cb69c7_81748307",
       "range": {
         "startLine": 197,
         "startChar": 12,
@@ -150,6 +246,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d729c820_fef2c48a",
+        "filename": "src/maglev/maglev-graph-processor.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-09-18T11:20:39Z",
+      "side": 1,
+      "message": "Oh you\u0027re right! Thanks. I\u0027ll just make it UNREACHABLE for backward pass for now.",
+      "parentUuid": "d40e5d50_4f758a02",
+      "range": {
+        "startLine": 314,
+        "startChar": 12,
+        "endLine": 314,
+        "endChar": 21
+      },
+      "revId": "774780292ee605447dc3aff2c459745a4c674858",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "80a3de64_21f988ab",
@@ -173,6 +293,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b399c814_70ec8b53",
+        "filename": "src/maglev/maglev-graph-processor.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-09-18T11:20:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "80a3de64_21f988ab",
+      "range": {
+        "startLine": 334,
+        "startChar": 14,
+        "endLine": 334,
+        "endChar": 22
+      },
+      "revId": "774780292ee605447dc3aff2c459745a4c674858",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "76b13b97_cae05b15",
@@ -186,6 +330,30 @@
       "writtenOn": "2025-09-18T09:57:07Z",
       "side": 1,
       "message": "same",
+      "range": {
+        "startLine": 358,
+        "startChar": 12,
+        "endLine": 358,
+        "endChar": 20
+      },
+      "revId": "774780292ee605447dc3aff2c459745a4c674858",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c396edb6_af61e47a",
+        "filename": "src/maglev/maglev-graph-processor.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-09-18T11:20:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "76b13b97_cae05b15",
       "range": {
         "startLine": 358,
         "startChar": 12,
