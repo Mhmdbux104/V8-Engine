@@ -16,6 +16,23 @@
       "message": "The failures on `v8_linux64_riscv64_pointer_compression_rel` are due to commit 95035b318b87b770df320c444d7247952dd72f3d. I will address those separately.",
       "revId": "d915b17493bbd465a22b6f63bf1f1b02210008b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ddc1788d_ce231296",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4161775
+      },
+      "writtenOn": "2025-09-18T07:01:55Z",
+      "side": 1,
+      "message": "LGTM.",
+      "revId": "d915b17493bbd465a22b6f63bf1f1b02210008b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
