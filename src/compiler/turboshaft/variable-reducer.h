@@ -210,6 +210,14 @@ class VariableReducer : public RequiredOptimizationReducer<AfterNext> {
   }
   Variable NewVariable(MaybeRegisterRepresentation rep) {
     DCHECK(!is_temporary_);
+    // This function shouldn't be called when the current block is a loop
+    // header because the corresponding PendingLoopPhi won't be created. Use
+    // NewLoopInvariantVariable instead. Or, if this is really what you wanted
+    // or you are really trying to introduce in a loop header a variable that
+    // needs to introduce loop phis only in inner headers, then remove the
+    // following DCHECK.
+    DCHECK(!IsInLoopHeader());
+
     return table_.NewKey(VariableData{rep, false}, OpIndex::Invalid());
   }
 
@@ -306,6 +314,10 @@ class VariableReducer : public RequiredOptimizationReducer<AfterNext> {
 
     return __ FrameState(base::VectorOf(new_inputs), first_frame->inlined,
                          first_frame->data);
+  }
+
+  bool IsInLoopHeader() const {
+    return current_block_ && current_block_->IsLoop();
   }
 
   VariableTable table_{__ phase_zone()};
