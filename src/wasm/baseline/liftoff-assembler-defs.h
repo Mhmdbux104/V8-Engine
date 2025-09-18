@@ -120,15 +120,13 @@ constexpr DoubleRegList kLiftoffAssemblerFpCacheRegs = {
 constexpr Register kLiftoffFrameSetupFunctionReg = r15;
 
 #elif V8_TARGET_ARCH_RISCV32 || V8_TARGET_ARCH_RISCV64
-// Any change of kLiftoffAssemblerGpCacheRegs also need to update
-// kPushedGpRegs in frame-constants-riscv.h
+// Any changes to kLiftoffAssemblerGpCacheRegs also need to update
+// kPushedGpRegs in frame-constants-riscv.h.
 constexpr RegList kLiftoffAssemblerGpCacheRegs = {a0, a1, a2, a3, a4, a5,
                                                   a6, a7, s2, t1, t2, s7};
 
-// Any change of kLiftoffAssemblerGpCacheRegs also need to update
-// kPushedFpRegs in frame-constants-riscv.h
-// ft0 don't be putted int kLiftoffAssemblerFpCacheRegs because v0 is a special
-// simd register and code of ft0 and v0 is same.
+// The ft0 register can't be included in kLiftoffAssemblerFpCacheRegs, because
+// ft0 and v0 have the same code and v0 is a special vector register.
 constexpr DoubleRegList kLiftoffAssemblerFpCacheRegs = {
     ft1, ft2, ft3, ft4, ft5, ft6, ft7, fa0,  fa1, fa2,
     fa3, fa4, fa5, fa6, fa7, ft8, ft9, ft10, ft11};
