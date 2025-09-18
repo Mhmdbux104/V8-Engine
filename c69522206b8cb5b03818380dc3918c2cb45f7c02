@@ -68,6 +68,24 @@
       "parentUuid": "6d527607_e02abafb",
       "revId": "c69522206b8cb5b03818380dc3918c2cb45f7c02",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf972d9f_cf9032ed",
+        "filename": "src/heap/scavenger.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-09-18T00:26:21Z",
+      "side": 1,
+      "message": "resolving",
+      "parentUuid": "3e8f312d_2116a68a",
+      "revId": "c69522206b8cb5b03818380dc3918c2cb45f7c02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
