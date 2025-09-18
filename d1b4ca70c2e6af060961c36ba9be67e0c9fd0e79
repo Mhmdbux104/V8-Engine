@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "252c8ade_c42cfd15",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1526357
+      },
+      "writtenOn": "2025-09-18T20:00:52Z",
+      "side": 1,
+      "message": "Can be reviewed, should not be submitted until the upstream PR is sure to merge.",
+      "revId": "d1b4ca70c2e6af060961c36ba9be67e0c9fd0e79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
