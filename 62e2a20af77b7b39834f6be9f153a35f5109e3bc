@@ -37,6 +37,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "d04c30da_9daad5c8",
+        "filename": "src/regexp/riscv/regexp-macro-assembler-riscv.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 513,
+      "author": {
+        "id": 4161775
+      },
+      "writtenOn": "2025-09-18T13:34:56Z",
+      "side": 1,
+      "message": "That was to make it more similar with the other platforms.\nI moved it back now.",
+      "parentUuid": "f8d42233_0b65d573",
+      "revId": "62e2a20af77b7b39834f6be9f153a35f5109e3bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "4a016254_2e10c4f8",
         "filename": "src/regexp/riscv/regexp-macro-assembler-riscv.cc",
         "patchSetId": 1
@@ -54,6 +72,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "c7905e70_2c0674e6",
+        "filename": "src/regexp/riscv/regexp-macro-assembler-riscv.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 549,
+      "author": {
+        "id": 4161775
+      },
+      "writtenOn": "2025-09-18T13:34:56Z",
+      "side": 1,
+      "message": "Switched to `WasmRvvS128const\u0027.",
+      "parentUuid": "4a016254_2e10c4f8",
+      "revId": "62e2a20af77b7b39834f6be9f153a35f5109e3bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "a6bff8ff_9a02c17f",
         "filename": "src/regexp/riscv/regexp-macro-assembler-riscv.cc",
         "patchSetId": 1
@@ -65,6 +101,24 @@
       "writtenOn": "2025-09-18T13:00:22Z",
       "side": 1,
       "message": "Can\u0027t we store the mask bits here?",
+      "revId": "62e2a20af77b7b39834f6be9f153a35f5109e3bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "efc1525e_181e6fd0",
+        "filename": "src/regexp/riscv/regexp-macro-assembler-riscv.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 603,
+      "author": {
+        "id": 4161775
+      },
+      "writtenOn": "2025-09-18T13:34:56Z",
+      "side": 1,
+      "message": "switched to \u0027WasmRvvS128const\u0027, so the bits aren\u0027t needed anymore.",
+      "parentUuid": "a6bff8ff_9a02c17f",
       "revId": "62e2a20af77b7b39834f6be9f153a35f5109e3bc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
