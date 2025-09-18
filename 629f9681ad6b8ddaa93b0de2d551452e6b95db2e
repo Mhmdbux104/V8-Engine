@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "74b59dcf_a2dd9f88",
+        "filename": "src/maglev/maglev-graph-optimizer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-09-18T13:45:53Z",
+      "side": 1,
+      "message": "I wasn\u0027t sure. I\u0027ll let it like this, since it should work regardless.",
+      "parentUuid": "45cb0360_23132774",
+      "range": {
+        "startLine": 243,
+        "startChar": 4,
+        "endLine": 247,
+        "endChar": 5
+      },
+      "revId": "629f9681ad6b8ddaa93b0de2d551452e6b95db2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "20ec2098_8bf7abe1",
@@ -71,6 +95,30 @@
       "writtenOn": "2025-09-18T12:34:50Z",
       "side": 1,
       "message": "Why? (please expand the comment)",
+      "range": {
+        "startLine": 100,
+        "startChar": 7,
+        "endLine": 100,
+        "endChar": 25
+      },
+      "revId": "629f9681ad6b8ddaa93b0de2d551452e6b95db2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "90190b8b_7870ab98",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-09-18T13:45:53Z",
+      "side": 1,
+      "message": "DeoptInfo location depends on the input count. We can, if we move the deopt info, but for now I didn\u0027t want to do that.",
+      "parentUuid": "20ec2098_8bf7abe1",
       "range": {
         "startLine": 100,
         "startChar": 7,
@@ -104,6 +152,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e653521f_fecaae36",
+        "filename": "src/maglev/maglev-kna-processor.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-09-18T13:45:53Z",
+      "side": 1,
+      "message": "You\u0027re right, not that it matters too much, since we\u0027re also allocating an empty KNA for the exception block. But I\u0027ll add it to the check.",
+      "parentUuid": "37fca90b_4a52b680",
+      "range": {
+        "startLine": 61,
+        "startChar": 11,
+        "endLine": 61,
+        "endChar": 35
+      },
+      "revId": "629f9681ad6b8ddaa93b0de2d551452e6b95db2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "31aa8715_16e18dab",
@@ -117,6 +189,30 @@
       "writtenOn": "2025-09-18T12:34:50Z",
       "side": 1,
       "message": "Just return `bool`",
+      "range": {
+        "startLine": 1312,
+        "startChar": 0,
+        "endLine": 1312,
+        "endChar": 19
+      },
+      "revId": "629f9681ad6b8ddaa93b0de2d551452e6b95db2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d905885f_ecdc61ca",
+        "filename": "src/maglev/maglev-reducer-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1312,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-09-18T13:45:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "31aa8715_16e18dab",
       "range": {
         "startLine": 1312,
         "startChar": 0,
