@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2cb71a2d_921be84b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-09-18T06:12:44Z",
+      "side": 1,
+      "message": "The failures on `v8_linux64_riscv64_pointer_compression_rel` are due to commit 95035b318b87b770df320c444d7247952dd72f3d. I will address those separately.",
+      "revId": "d915b17493bbd465a22b6f63bf1f1b02210008b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
