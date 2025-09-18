@@ -15,6 +15,7 @@
 #include "src/objects/js-objects.h"
 #include "src/objects/templates.h"
 #include "src/sandbox/sandbox.h"
+#include "src/sandbox/testing-sanitizer-support.h"
 
 #ifdef V8_OS_LINUX
 #include <signal.h>
@@ -22,21 +23,6 @@
 #include <sys/ucontext.h>
 #include <unistd.h>
 #endif  // V8_OS_LINUX
-
-#ifdef V8_USE_ADDRESS_SANITIZER
-#include <sanitizer/asan_interface.h>
-#endif  // V8_USE_ADDRESS_SANITIZER
-#ifdef V8_USE_MEMORY_SANITIZER
-#include <sanitizer/msan_interface.h>
-#endif  // V8_USE_MEMORY_SANITIZER
-#ifdef V8_USE_UNDEFINED_BEHAVIOR_SANITIZER
-#include <sanitizer/ubsan_interface.h>
-#endif  // V8_USE_UNDEFINED_BEHAVIOR_SANITIZER
-
-#if defined(V8_USE_ADDRESS_SANITIZER) || defined(V8_USE_MEMORY_SANITIZER) || \
-    defined(V8_USE_UNDEFINED_BEHAVIOR_SANITIZER)
-#define V8_USE_ANY_SANITIZER 1
-#endif
 
 namespace v8 {
 namespace internal {
@@ -644,9 +630,7 @@ void UninstallCrashFilter() {
   // We should also uninstall the sanitizer death callback as our crash filter
   // may hand a crash over to sanitizers, which should then not enter our crash
   // filtering logic a second time.
-#ifdef V8_USE_ANY_SANITIZER
-  __sanitizer_set_death_callback(nullptr);
-#endif  // V8_USE_ANY_SANITIZER
+  SetSanitizerDeathCallback(nullptr);
 }
 
 void CrashFilter(int signal, siginfo_t* info, void* context) {
@@ -796,7 +780,6 @@ void CrashFilter(int signal, siginfo_t* info, void* context) {
 #endif  // V8_HOST_ARCH_X64
 }
 
-#ifdef V8_USE_ANY_SANITIZER
 void SanitizerFaultHandler() {
 #ifdef V8_USE_ADDRESS_SANITIZER
   if (__asan_report_present()) {
@@ -824,7 +807,6 @@ void SanitizerFaultHandler() {
   // violation that needs to be investigated.
   PrintToStderr("\n## V8 sandbox violation detected!\n\n");
 }
-#endif  // V8_USE_ANY_SANITIZER
 
 void InstallCrashFilter() {
   // Register an alternate stack for signal delivery so that signal handlers
@@ -848,14 +830,12 @@ void InstallCrashFilter() {
   success &= (sigaction(SIGSEGV, &action, &g_old_sigsegv_handler) == 0);
   CHECK(success);
 
-#ifdef V8_USE_ANY_SANITIZER
   // We install sanitizer specific crash handlers. These can only check for
   // in-sandbox crashes on certain configurations.
   //
   // The crash handler also resets the signal handler as sanitizer may use
   // `abort()` via `abort_on_error=1` option to signal problems.
-  __sanitizer_set_death_callback(&SanitizerFaultHandler);
-#endif  // V8_USE_ANY_SANITIZER
+  SetSanitizerDeathCallback(&SanitizerFaultHandler);
 }
 
 #endif  // V8_OS_LINUX

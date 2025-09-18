@@ -2507,6 +2507,8 @@ filegroup(
         "src/sandbox/sandboxed-pointer.h",
         "src/sandbox/sandboxed-pointer-inl.h",
         "src/sandbox/tagged-payload.h",
+        "src/sandbox/testing-sanitizer-support-stubs.cc",
+        "src/sandbox/testing-sanitizer-support.h",
         "src/sandbox/testing.cc",
         "src/sandbox/testing.h",
         "src/snapshot/builtins-effects-dummy.cc",
