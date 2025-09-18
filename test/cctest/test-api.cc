@@ -3405,7 +3405,8 @@ static void CheckAlignedPointerInEmbedderData(LocalContext* env,
   CHECK_EQ(0, static_cast<int>(reinterpret_cast<uintptr_t>(value) & 0x1));
   (*env)->SetAlignedPointerInEmbedderData(index, value, kTestTypeTagA);
   i::heap::InvokeMajorGC(CcTest::heap());
-  CHECK_EQ(value, (*env)->GetAlignedPointerFromEmbedderData(index));
+  CHECK_EQ(value,
+           (*env)->GetAlignedPointerFromEmbedderData(index, kTestTypeTagA));
   CHECK_EQ(value,
            some_obj->GetAlignedPointerFromEmbedderDataInCreationContext(index));
   CHECK_EQ(value, some_obj->GetAlignedPointerFromEmbedderDataInCreationContext(
@@ -3450,7 +3451,8 @@ THREADED_TEST(EmbedderDataAlignedPointers) {
   i::heap::InvokeMajorGC(CcTest::heap());
   for (int i = 0; i < 100; i++) {
     v8::SealHandleScope no_handle_leak(env.isolate());
-    CHECK_EQ(AlignedTestPointer(i), env->GetAlignedPointerFromEmbedderData(i));
+    CHECK_EQ(AlignedTestPointer(i), env->GetAlignedPointerFromEmbedderData(
+                                        i, i % V8_EMBEDDER_DATA_TAG_COUNT));
   }
 }
 

@@ -35,6 +35,9 @@ using EmbedderDataTypeTag = uint16_t;
 
 constexpr EmbedderDataTypeTag kEmbedderDataTypeTagDefault = 0;
 
+internal::ExternalPointerTag ToExternalPointerTag(
+    v8::EmbedderDataTypeTag api_tag);
+
 /**
  * A private symbol
  *

@@ -162,7 +162,8 @@ class BindingsBenchmarkBase : public v8::benchmarking::BenchmarkWithIsolate {
     auto* isolate = info.GetIsolate();
     auto ctx = isolate->GetCurrentContext();
     auto* data = reinterpret_cast<PerContextData*>(
-        ctx->GetAlignedPointerFromEmbedderData(v8::benchmarking::kEmbedderId));
+        ctx->GetAlignedPointerFromEmbedderData(v8::benchmarking::kEmbedderId,
+                                             kPerContextDataTag));
 
     // Unwrap: Get the C++ instance pointer.
     typename ConcreteBindings::GlobalWrappable* receiver =
@@ -236,7 +237,7 @@ class BindingsBenchmarkBase : public v8::benchmarking::BenchmarkWithIsolate {
     auto context = context_.Get(isolate);
     delete reinterpret_cast<PerContextData*>(
         context->GetAlignedPointerFromEmbedderData(
-            v8::benchmarking::kEmbedderId));
+            v8::benchmarking::kEmbedderId, kPerContextDataTag));
     context->Exit();
     context_.Reset();
   }

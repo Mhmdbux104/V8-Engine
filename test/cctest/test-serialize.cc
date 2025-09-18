@@ -4269,7 +4269,7 @@ v8::StartupData SerializeContextData(v8::Local<v8::Context> context, int index,
                                      void* data) {
   CHECK_EQ(data, &serialize_context_data_data);
   InternalFieldData* field = static_cast<InternalFieldData*>(
-      context->GetAlignedPointerFromEmbedderData(index));
+      context->GetAlignedPointerFromEmbedderData(index, kInternalFieldDataTag));
   if (index == 0) {
     CHECK_NULL(field);
     return {nullptr, 0};
@@ -4367,7 +4367,7 @@ UNINITIALIZED_TEST(SerializeContextData) {
             isolate, nullptr, {}, {}, deserialize_internal_fields, nullptr,
             deserialize_context_data);
         InternalFieldData* data = static_cast<InternalFieldData*>(
-            context->GetAlignedPointerFromEmbedderData(1));
+            context->GetAlignedPointerFromEmbedderData(1, kRawDataTag));
         CHECK_EQ(context_data_test::context_data.data, data->data);
         context->SetAlignedPointerInEmbedderData(1, nullptr, kRawDataTag);
         delete data;
@@ -4438,7 +4438,7 @@ UNINITIALIZED_TEST(SerializeContextData) {
                                       nullptr, deserialize_context_data)
                 .ToLocalChecked();
         InternalFieldData* data = static_cast<InternalFieldData*>(
-            context->GetAlignedPointerFromEmbedderData(1));
+            context->GetAlignedPointerFromEmbedderData(1, kRawDataTag));
         CHECK_EQ(context_data_test::context_data.data, data->data);
         context->SetAlignedPointerInEmbedderData(1, nullptr, kRawDataTag);
         delete data;
@@ -4503,16 +4503,16 @@ UNINITIALIZED_TEST(SerializeContextData) {
         v8::HandleScope handle_scope(isolate);
         v8::Local<v8::Context> context =
             v8::Context::FromSnapshot(isolate, 0).ToLocalChecked();
-        CHECK_NULL(context->GetAlignedPointerFromEmbedderData(0));
+        CHECK_NULL(context->GetAlignedPointerFromEmbedderData(0, kRawDataTag));
         // It would be more consistent if the API would always null out pointers
         // stored in embedder slots (if no custom serializer/deserializer is
         // provided), but in the wide pointer case we don't actually know
         // whether it's a pointer or a Smi, so we just let these values pass
         // through.
         if (V8_ENABLE_SANDBOX_BOOL)
-          CHECK_NULL(context->GetAlignedPointerFromEmbedderData(1));
+          CHECK_NULL(context->GetAlignedPointerFromEmbedderData(1, kRawDataTag));
         else
-          CHECK_EQ(raw_data, context->GetAlignedPointerFromEmbedderData(1));
+          CHECK_EQ(raw_data, context->GetAlignedPointerFromEmbedderData(1, kRawDataTag));
       }
       isolate->Dispose();
     }
