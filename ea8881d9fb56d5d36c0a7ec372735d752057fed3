@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4192a9b0_5a646ea6",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 6191,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-09-18T10:26:04Z",
+      "side": 1,
+      "message": "Note this bugfix.",
+      "range": {
+        "startLine": 6191,
+        "startChar": 22,
+        "endLine": 6191,
+        "endChar": 49
+      },
+      "revId": "ea8881d9fb56d5d36c0a7ec372735d752057fed3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
