@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2438b417_4800542e",
+        "filename": "src/codegen/arm/macro-assembler-arm.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3024,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-09-18T08:29:28Z",
+      "side": 1,
+      "message": "Great catch, thanks!",
+      "parentUuid": "2be34c87_3205198b",
+      "range": {
+        "startLine": 3024,
+        "startChar": 17,
+        "endLine": 3024,
+        "endChar": 29
+      },
+      "revId": "8a55f90fdbdbf17753cc643a45b99b167cbefc5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "98a156cf_ff523e12",
@@ -71,6 +95,30 @@
       "writtenOn": "2025-09-18T08:21:21Z",
       "side": 1,
       "message": "kUnsignedGreaterThan, no?",
+      "range": {
+        "startLine": 3935,
+        "startChar": 17,
+        "endLine": 3935,
+        "endChar": 29
+      },
+      "revId": "8a55f90fdbdbf17753cc643a45b99b167cbefc5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c859cdf1_853bdd7c",
+        "filename": "src/codegen/arm64/macro-assembler-arm64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3935,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-09-18T08:29:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "98a156cf_ff523e12",
       "range": {
         "startLine": 3935,
         "startChar": 17,
