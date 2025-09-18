@@ -16,6 +16,23 @@
       "message": "Accept Gerrit-suggested reviewers -\u003e Leszek to review, please.",
       "revId": "8731d64946e36136b930a624b03e84a0b5f93ea6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "afdea35a_a490fb9c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-09-18T11:17:24Z",
+      "side": 1,
+      "message": "I believe mlippautz had some concerns about not being able to rely on the UBSan macros, this probably falls into the same bucket",
+      "revId": "8731d64946e36136b930a624b03e84a0b5f93ea6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
