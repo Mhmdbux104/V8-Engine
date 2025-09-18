@@ -40,7 +40,6 @@ enum class AbortReason : uint8_t;
 // trying to update gp register for position-independent-code. Whenever
 // RISC-V generated code calls C code, it must be via t6 register.
 
-
 // Flags used for the li macro-assembler function.
 enum LiFlags {
   // If the constant value can be represented in just 16 bits, then
@@ -941,16 +940,16 @@ class V8_EXPORT_PRIVATE MacroAssembler : public MacroAssemblerBase {
 
   using Trapper = std::function<void(int)>;
 
-  void Lb(Register rd, const MemOperand& rs, Trapper&& trapper = [](int){});
-  void Lbu(Register rd, const MemOperand& rs, Trapper&& trapper = [](int){});
-  void Sb(Register rd, const MemOperand& rs, Trapper&& trapper = [](int){});
+  void Lb(Register rd, const MemOperand& rs, Trapper&& trapper = [](int) {});
+  void Lbu(Register rd, const MemOperand& rs, Trapper&& trapper = [](int) {});
+  void Sb(Register rd, const MemOperand& rs, Trapper&& trapper = [](int) {});
 
-  void Lh(Register rd, const MemOperand& rs, Trapper&& trapper = [](int){});
-  void Lhu(Register rd, const MemOperand& rs, Trapper&& trapper = [](int){});
-  void Sh(Register rd, const MemOperand& rs, Trapper&& trapper = [](int){});
+  void Lh(Register rd, const MemOperand& rs, Trapper&& trapper = [](int) {});
+  void Lhu(Register rd, const MemOperand& rs, Trapper&& trapper = [](int) {});
+  void Sh(Register rd, const MemOperand& rs, Trapper&& trapper = [](int) {});
 
-  void Lw(Register rd, const MemOperand& rs, Trapper&& trapper = [](int){});
-  void Sw(Register rd, const MemOperand& rs, Trapper&& trapper = [](int){});
+  void Lw(Register rd, const MemOperand& rs, Trapper&& trapper = [](int) {});
+  void Sw(Register rd, const MemOperand& rs, Trapper&& trapper = [](int) {});
 
 #if V8_TARGET_ARCH_RISCV64
   void Ulwu(Register rd, const MemOperand& rs);
@@ -974,30 +973,30 @@ class V8_EXPORT_PRIVATE MacroAssembler : public MacroAssemblerBase {
   }
 #elif V8_TARGET_ARCH_RISCV32
   inline void Load32U(
-      Register rd, const MemOperand& rs, Trapper&& trapper = [](int){}) {
+      Register rd, const MemOperand& rs, Trapper&& trapper = [](int) {}) {
     Lw(rd, rs, std::forward<Trapper>(trapper));
   }
   inline void LoadWord(
-      Register rd, const MemOperand& rs, Trapper&& trapper = [](int){}) {
+      Register rd, const MemOperand& rs, Trapper&& trapper = [](int) {}) {
     Lw(rd, rs, std::forward<Trapper>(trapper));
   }
   inline void StoreWord(
-      Register rd, const MemOperand& rs, Trapper&& trapper = [](int){}) {
+      Register rd, const MemOperand& rs, Trapper&& trapper = [](int) {}) {
     Sw(rd, rs, std::forward<Trapper>(trapper));
   }
 #endif
   void LoadFloat(
-      FPURegister fd, const MemOperand& src, Trapper&& trapper = [](int){});
+      FPURegister fd, const MemOperand& src, Trapper&& trapper = [](int) {});
   void StoreFloat(
-      FPURegister fs, const MemOperand& dst, Trapper&& trapper = [](int){});
+      FPURegister fs, const MemOperand& dst, Trapper&& trapper = [](int) {});
 
   void LoadDouble(
-      FPURegister fd, const MemOperand& src, Trapper&& trapper = [](int){});
+      FPURegister fd, const MemOperand& src, Trapper&& trapper = [](int) {});
   void StoreDouble(
-      FPURegister fs, const MemOperand& dst, Trapper&& trapper = [](int){});
+      FPURegister fs, const MemOperand& dst, Trapper&& trapper = [](int) {});
 
-  void Ll(Register rd, const MemOperand& rs, Trapper&& trapper = [](int){});
-  void Sc(Register rd, const MemOperand& rs, Trapper&& trapper = [](int){});
+  void Ll(Register rd, const MemOperand& rs, Trapper&& trapper = [](int) {});
+  void Sc(Register rd, const MemOperand& rs, Trapper&& trapper = [](int) {});
 
   void Float32Max(FPURegister dst, FPURegister src1, FPURegister src2);
   void Float32Min(FPURegister dst, FPURegister src1, FPURegister src2);
@@ -1218,24 +1217,14 @@ class V8_EXPORT_PRIVATE MacroAssembler : public MacroAssemblerBase {
   void Floor_s_s(FPURegister fd, FPURegister fs, FPURegister fpu_scratch);
   void Ceil_s_s(FPURegister fd, FPURegister fs, FPURegister fpu_scratch);
 
-  void Ceil_f(VRegister dst, VRegister src, Register scratch,
-              VRegister v_scratch);
-
-  void Ceil_d(VRegister dst, VRegister src, Register scratch,
-              VRegister v_scratch);
-
-  void Floor_f(VRegister dst, VRegister src, Register scratch,
-               VRegister v_scratch);
-  void Floor_d(VRegister dst, VRegister src, Register scratch,
-               VRegister v_scratch);
-  void Trunc_f(VRegister dst, VRegister src, Register scratch,
-               VRegister v_scratch);
-  void Trunc_d(VRegister dst, VRegister src, Register scratch,
-               VRegister v_scratch);
-  void Round_f(VRegister dst, VRegister src, Register scratch,
-               VRegister v_scratch);
-  void Round_d(VRegister dst, VRegister src, Register scratch,
-               VRegister v_scratch);
+  void Ceil(VRegister dst, VRegister src, Register scratch,
+            VRegister v_scratch);
+  void Floor(VRegister dst, VRegister src, Register scratch,
+             VRegister v_scratch);
+  void Trunc(VRegister dst, VRegister src, Register scratch,
+             VRegister v_scratch);
+  void Round(VRegister dst, VRegister src, Register scratch,
+             VRegister v_scratch);
 
   void FaddS(FPURegister dst, FPURegister lhs, FPURegister rhs);
   // -------------------------------------------------------------------------
@@ -1460,9 +1449,9 @@ class V8_EXPORT_PRIVATE MacroAssembler : public MacroAssemblerBase {
   // Pointer compression Support
   // rv32 don't support Pointer compression. Defines these functions for
   // simplify builtins.
-  inline void LoadTaggedField(const Register& destination,
-                              const MemOperand& field_operand,
-                              Trapper&& trapper = [](int){}) {
+  inline void LoadTaggedField(
+      const Register& destination, const MemOperand& field_operand,
+      Trapper&& trapper = [](int) {}) {
     Lw(destination, field_operand, std::forward<Trapper>(trapper));
   }
 
@@ -1478,7 +1467,7 @@ class V8_EXPORT_PRIVATE MacroAssembler : public MacroAssemblerBase {
   // Compresses and stores tagged value to given on-heap location.
   void StoreTaggedField(
       const Register& value, const MemOperand& dst_field_operand,
-      Trapper&& trapper = [](int){}) {
+      Trapper&& trapper = [](int) {}) {
     Sw(value, dst_field_operand, std::forward<Trapper>(trapper));
   }
 
@@ -1520,18 +1509,12 @@ class V8_EXPORT_PRIVATE MacroAssembler : public MacroAssemblerBase {
     vmv_xs(dst, Vsrc);
   }
 
-  void WasmRvvEq(VRegister dst, VRegister lhs, VRegister rhs, VSew sew,
-                 Vlmul lmul);
-  void WasmRvvNe(VRegister dst, VRegister lhs, VRegister rhs, VSew sew,
-                 Vlmul lmul);
-  void WasmRvvGeS(VRegister dst, VRegister lhs, VRegister rhs, VSew sew,
-                  Vlmul lmul);
-  void WasmRvvGeU(VRegister dst, VRegister lhs, VRegister rhs, VSew sew,
-                  Vlmul lmul);
-  void WasmRvvGtS(VRegister dst, VRegister lhs, VRegister rhs, VSew sew,
-                  Vlmul lmul);
-  void WasmRvvGtU(VRegister dst, VRegister lhs, VRegister rhs, VSew sew,
-                  Vlmul lmul);
+  void WasmRvvEq(VRegister dst, VRegister lhs, VRegister rhs);
+  void WasmRvvNe(VRegister dst, VRegister lhs, VRegister rhs);
+  void WasmRvvGeS(VRegister dst, VRegister lhs, VRegister rhs);
+  void WasmRvvGeU(VRegister dst, VRegister lhs, VRegister rhs);
+  void WasmRvvGtS(VRegister dst, VRegister lhs, VRegister rhs);
+  void WasmRvvGtU(VRegister dst, VRegister lhs, VRegister rhs);
 
   void WasmRvvS128const(VRegister dst, const uint8_t imms[16]);
 
@@ -1976,7 +1959,6 @@ class V8_EXPORT_PRIVATE MacroAssembler : public MacroAssemblerBase {
   void RoundFloat(FPURegister dst, FPURegister src, FPURegister fpu_scratch,
                   FPURoundingMode mode);
 #endif
-  template <typename F>
   void RoundHelper(VRegister dst, VRegister src, Register scratch,
                    VRegister v_scratch, FPURoundingMode frm,
                    bool keep_nan_same = true);
