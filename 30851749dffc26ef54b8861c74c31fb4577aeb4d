@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd03833f_cb0ca9a5",
+        "filename": "PRESUBMIT.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 619,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-09-18T12:21:12Z",
+      "side": 1,
+      "message": "As discussed offline, I added a comment that the `files_to_skip` logic might need adaptation when more patterns are added. I kept it generic for now, so it\u0027s easier to add stuff in the future.",
+      "parentUuid": "fef64cbd_b5a99a15",
+      "range": {
+        "startLine": 619,
+        "startChar": 2,
+        "endLine": 619,
+        "endChar": 13
+      },
+      "revId": "30851749dffc26ef54b8861c74c31fb4577aeb4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "16b19246_bcdd3147",
@@ -81,6 +105,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5acbf555_d7ca3dc8",
+        "filename": "PRESUBMIT.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 637,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-09-18T12:21:12Z",
+      "side": 1,
+      "message": "I checked that the whole code base is clean after this CL.\nAs the `v8_presubmit.py` file is much less organized, I\u0027d prefer to keep this in `PRESUBMIT.py`.",
+      "parentUuid": "16b19246_bcdd3147",
+      "range": {
+        "startLine": 637,
+        "startChar": 6,
+        "endLine": 637,
+        "endChar": 54
+      },
+      "revId": "30851749dffc26ef54b8861c74c31fb4577aeb4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "488e336e_e7a59443",
@@ -94,6 +142,30 @@
       "writtenOn": "2025-09-18T06:51:52Z",
       "side": 1,
       "message": "no action needed: The check is potentially still too strict in regards to multi-line comments and pattern in a string literal. But I guess that will probably not play a role in practice, or we fix it when we ever find an outlier.",
+      "range": {
+        "startLine": 642,
+        "startChar": 8,
+        "endLine": 644,
+        "endChar": 18
+      },
+      "revId": "30851749dffc26ef54b8861c74c31fb4577aeb4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f7ec2f1_21ba6afe",
+        "filename": "PRESUBMIT.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 644,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-09-18T12:21:12Z",
+      "side": 1,
+      "message": "Ack; this shouldn\u0027t matter in practice.",
+      "parentUuid": "488e336e_e7a59443",
       "range": {
         "startLine": 642,
         "startChar": 8,
