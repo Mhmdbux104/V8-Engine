@@ -16,6 +16,23 @@
       "message": "Adding one more reviewer because we need two votes",
       "revId": "0d0a783da402fd31dca17a90196defb754f28b0b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b2be253_3deecfbe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-09-18T08:38:23Z",
+      "side": 1,
+      "message": "Adam has left the team.",
+      "revId": "0d0a783da402fd31dca17a90196defb754f28b0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
