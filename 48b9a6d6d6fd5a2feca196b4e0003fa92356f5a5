@@ -118,6 +118,30 @@
       },
       "revId": "48b9a6d6d6fd5a2feca196b4e0003fa92356f5a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90247213_fd68de37",
+        "filename": "src/base/cpu.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 4161775
+      },
+      "writtenOn": "2025-09-18T10:59:38Z",
+      "side": 1,
+      "message": "I tried, but can\u0027t get that to work.\n\nThe following crashes on hardware with RVV.\n```\n__attribute__((target_clones(\"arch\u003d+v\", \"default\"))) static unsigned\nvlen_intrinsic() {\n#if defined(__riscv_v)\n  return static_cast\u003cunsigned\u003e(__riscv_vlenb() * 8);\n#else\n  UNREACHABLE();\n#endif\n}\n```\n\nSo far I have been unable to get an UNREACHABLE function.\nAny suggestions?",
+      "parentUuid": "6b16c65c_2739895a",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 35
+      },
+      "revId": "48b9a6d6d6fd5a2feca196b4e0003fa92356f5a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
