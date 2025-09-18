@@ -20,6 +20,92 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "9422c3a8_e0e87426",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-09-18T06:51:52Z",
+      "side": 1,
+      "message": "Nice!",
+      "revId": "30851749dffc26ef54b8861c74c31fb4577aeb4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fef64cbd_b5a99a15",
+        "filename": "PRESUBMIT.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 619,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-09-18T06:51:52Z",
+      "side": 1,
+      "message": "nit: This list here attempts to be generic, i.e. we could just add other things in the future. But the file_filter below is bit-case specific and might not fit to further patterns in this list and would then need a restructure.\n\nOne option would be to make this less generic for now. Just inline the pattern and call this the \"CheckBannedBitCast\" or something. When someone ever needs another pattern, they could extend this properly.",
+      "range": {
+        "startLine": 619,
+        "startChar": 2,
+        "endLine": 619,
+        "endChar": 13
+      },
+      "revId": "30851749dffc26ef54b8861c74c31fb4577aeb4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16b19246_bcdd3147",
+        "filename": "PRESUBMIT.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 637,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-09-18T06:51:52Z",
+      "side": 1,
+      "message": "optional: Did you run this somehow on the whole sources already? I.e. is the code-base in a clean state now?\n\nIf not, there\u0027s also the option to implement this via the SourceFileProcessor in our shared presubmit file:\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/tools/v8_presubmit.py;l\u003d241\n\nThere we have the option to RunOnPath or RunOnFiles. Our full_presubmit_bot always runs some checks (https://source.chromium.org/chromium/chromium/src/+/main:v8/tools/v8_presubmit.py;l\u003d888) on the entire code base. It\u0027s somewhat slow, but guarantees a clean state.\n\nA limitation is that the RunOnFiles option, through which the faster PRESUBMIT.py versions go, don\u0027t implement yet the changed lines. They always process entire files.\n\nA plus might be that this implementation comes with built-in multi-processing over the files.",
+      "range": {
+        "startLine": 637,
+        "startChar": 6,
+        "endLine": 637,
+        "endChar": 54
+      },
+      "revId": "30851749dffc26ef54b8861c74c31fb4577aeb4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "488e336e_e7a59443",
+        "filename": "PRESUBMIT.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 644,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-09-18T06:51:52Z",
+      "side": 1,
+      "message": "no action needed: The check is potentially still too strict in regards to multi-line comments and pattern in a string literal. But I guess that will probably not play a role in practice, or we fix it when we ever find an outlier.",
+      "range": {
+        "startLine": 642,
+        "startChar": 8,
+        "endLine": 644,
+        "endChar": 18
+      },
+      "revId": "30851749dffc26ef54b8861c74c31fb4577aeb4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "732dc410_5e16583c",
         "filename": "src/builtins/builtins-typed-array.cc",
         "patchSetId": 1
