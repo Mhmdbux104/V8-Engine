@@ -46,6 +46,30 @@
       },
       "revId": "48b9a6d6d6fd5a2feca196b4e0003fa92356f5a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84074c1e_04e2c7bb",
+        "filename": "src/base/cpu.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-09-18T08:40:01Z",
+      "side": 1,
+      "message": "sorry, I meant some macro where we could wrap this in an `ifdef` rather than a function attribute, since the function_attribute is more for runtime feature detection (like in the AVX2 example). Something like `__AVX2__` or `__ARM_NEON__`.",
+      "parentUuid": "817a527e_58e2fba2",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 35
+      },
+      "revId": "48b9a6d6d6fd5a2feca196b4e0003fa92356f5a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
