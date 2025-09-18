@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae85c2ed_e5551f57",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-09-18T08:03:37Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "b825d04d8819045e9d8636601c6ece3649f27659",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a1e9c4f7_10b46692",
@@ -31,6 +48,30 @@
       "writtenOn": "2025-09-18T07:57:25Z",
       "side": 1,
       "message": "I guess we will remove this eventually?",
+      "range": {
+        "startLine": 6206,
+        "startChar": 0,
+        "endLine": 6206,
+        "endChar": 49
+      },
+      "revId": "b825d04d8819045e9d8636601c6ece3649f27659",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "800aaef3_2967f47d",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 6206,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-09-18T08:03:37Z",
+      "side": 1,
+      "message": "Yes, maps will turn into constants stored in a plain slot.",
+      "parentUuid": "a1e9c4f7_10b46692",
       "range": {
         "startLine": 6206,
         "startChar": 0,
