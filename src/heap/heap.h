@@ -382,6 +382,10 @@ class Heap final {
   // by pointer size.
   static inline void CopyBlock(Address dst, Address src, size_t byte_size);
 
+#if defined(V8_USE_PERFETTO)
+  perfetto::NamedTrack tracing_track() const { return tracing_track_; }
+#endif
+
   enum class StackScanMode { kNone, kFull, kSelective };
   StackScanMode ConservativeStackScanningModeForMinorGC() const {
     if (v8_flags.scavenger_conservative_object_pinning) {
@@ -2155,6 +2159,10 @@ class Heap final {
   Isolate* isolate_ = nullptr;
 
   HeapAllocator* heap_allocator_ = nullptr;
+
+#if defined(V8_USE_PERFETTO)
+  perfetto::NamedTrack tracing_track_;
+#endif
 
   // These limits are initialized in Heap::ConfigureHeap based on the resource
   // constraints and flags.
