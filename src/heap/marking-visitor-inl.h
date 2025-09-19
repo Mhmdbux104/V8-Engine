@@ -406,9 +406,37 @@ size_t MarkingVisitorBase<ConcreteVisitor>::VisitJSFunction(
   // TODO(mythria): Consider updating the check for ShouldFlushBaselineCode to
   // also include cases where there is old bytecode even when there is no
   // baseline code and remove this check here.
-  if (IsByteCodeFlushingEnabled(code_flush_mode_) &&
-      js_function->NeedsResetDueToFlushedBytecode(heap_->isolate())) {
-    local_weak_objects_->flushed_js_functions_local.Push(js_function);
+  if (IsByteCodeFlushingEnabled(code_flush_mode_)) {
+    // Do a raw read for shared and code fields here since this function may be
+    // called on a concurrent thread. JSFunction itself should be fully
+    // initialized here but the SharedFunctionInfo, Code objects may not be
+    // initialized. We read using acquire loads to defend against that.
+    Tagged<Object> maybe_shared =
+        ACQUIRE_READ_FIELD(*js_function, JSFunction::kSharedFunctionInfoOffset);
+#ifdef THREAD_SANITIZER
+    // This is needed because TSAN does not process the memory fence
+    // emitted after page initialization.
+    MemoryChunk::FromAddress(maybe_sfi.ptr())->SynchronizedLoad();
+#endif
+    Tagged<SharedFunctionInfo> shared;
+    if (!TryCast(maybe_shared, &shared)) {
+      return false;
+    }
+    Tagged<Object> maybe_code =
+        js_function->raw_code(heap_->isolate(), kAcquireLoad);
+#ifdef THREAD_SANITIZER
+    // This is needed because TSAN does not process the memory fence
+    // emitted after page initialization.
+    MemoryChunk::FromAddress(maybe_code.ptr())->SynchronizedLoad();
+#endif
+    Tagged<Code> code;
+    if (!TryCast(maybe_code, &code)) {
+      return false;
+    }
+    if (js_function->NeedsResetDueToFlushedBytecode(heap_->isolate(), shared,
+                                                    code)) {
+      local_weak_objects_->flushed_js_functions_local.Push(js_function);
+    }
   }
 
   return Base::VisitJSFunction(map, js_function, maybe_object_size);
