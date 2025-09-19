@@ -16,6 +16,24 @@
       "message": "This CHECK is now de-duplicated in UpdateAllocationLimits itself.",
       "revId": "5671f5f43818674112b5125f52eab2484a50eeb3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b38b1b04_d9674960",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2658,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-09-19T12:21:54Z",
+      "side": 0,
+      "message": "Acknowledged",
+      "parentUuid": "bf6f2480_6b7af274",
+      "revId": "5671f5f43818674112b5125f52eab2484a50eeb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

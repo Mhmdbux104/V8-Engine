@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e76d34c_1b281c55",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2596,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-09-19T12:21:54Z",
+      "side": 1,
+      "message": "spurious new line",
+      "revId": "9ae296758aa6157b74b04425a0c07b27bf2d8564",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0dbce78b_439d4a16",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2607,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-09-19T12:21:54Z",
+      "side": 1,
+      "message": "This now adds quite a bite more to --trace-gc. For historic reasons I think this should stay as is.\n\nHow about adding all of this behind --trace-gc-verbose?",
+      "range": {
+        "startLine": 2607,
+        "startChar": 15,
+        "endLine": 2607,
+        "endChar": 33
+      },
+      "revId": "9ae296758aa6157b74b04425a0c07b27bf2d8564",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f444edd_71261c01",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 1950,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-09-19T12:21:54Z",
+      "side": 1,
+      "message": "Why do we need a uint64_t here? There should be no overflow as you can never allocate more than size_t memory together.",
+      "range": {
+        "startLine": 1950,
+        "startChar": 4,
+        "endLine": 1950,
+        "endChar": 12
+      },
+      "revId": "9ae296758aa6157b74b04425a0c07b27bf2d8564",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
