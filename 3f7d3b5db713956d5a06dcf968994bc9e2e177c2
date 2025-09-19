@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5b8b66a_79b2b4b1",
+        "filename": "src/runtime/runtime-literals.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 759,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-09-19T08:51:44Z",
+      "side": 1,
+      "message": "nit: drop the else since the above bailout returns",
+      "range": {
+        "startLine": 759,
+        "startChar": 7,
+        "endLine": 759,
+        "endChar": 14
+      },
+      "revId": "3f7d3b5db713956d5a06dcf968994bc9e2e177c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
