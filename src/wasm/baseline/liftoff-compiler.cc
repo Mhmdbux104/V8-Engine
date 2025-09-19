@@ -9770,7 +9770,8 @@ class LiftoffCompiler {
 
     // One slot would be enough for call_direct, but would make index
     // computations much more complicated.
-    size_t vector_slot = encountered_call_instructions_.size() * 2;
+    // The first slot is reserved for total invocation count.
+    size_t vector_slot = encountered_call_instructions_.size() * 2 + 1;
     if (v8_flags.wasm_inlining) {
       encountered_call_instructions_.push_back(imm.index);
     }
@@ -10131,8 +10132,10 @@ class LiftoffCompiler {
         // function body size.
         static_assert(kV8MaxWasmFunctionSize <
                       std::numeric_limits<uint32_t>::max() / 2);
+        // The first slot is reserved for total invocation count.
         uint32_t vector_slot =
-            static_cast<uint32_t>(encountered_call_instructions_.size()) * 2;
+            static_cast<uint32_t>(encountered_call_instructions_.size()) * 2 +
+            1;
         encountered_call_instructions_.push_back(
             FunctionTypeFeedback::kCallIndirect);
         VarState index_var(kI32, vector_slot, 0);
@@ -10276,8 +10279,9 @@ class LiftoffCompiler {
       // function body size.
       static_assert(kV8MaxWasmFunctionSize <
                     std::numeric_limits<uint32_t>::max() / 2);
+      // The first slot is reserved for total invocation count.
       uint32_t vector_slot =
-          static_cast<uint32_t>(encountered_call_instructions_.size()) * 2;
+          static_cast<uint32_t>(encountered_call_instructions_.size()) * 2 + 1;
       encountered_call_instructions_.push_back(FunctionTypeFeedback::kCallRef);
       VarState index_var(kI32, vector_slot, 0);
 
