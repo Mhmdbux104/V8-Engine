@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b67c828c_3b67494d",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2025-09-19T11:22:09Z",
+      "side": 1,
+      "message": "\u003e could we have it use the name of the thread as well\n\nNot really (at least in this CL): the thread name comes from an enum translated within perfetto - dynamic strings are filtered out in field traces.\nDoing this would involve changing perfetto to display the parent thread name.",
+      "parentUuid": "29c0cacd_c95664f0",
+      "range": {
+        "startLine": 194,
+        "startChar": 43,
+        "endLine": 194,
+        "endChar": 76
+      },
+      "revId": "53dbec5f5ad8cd38a777977e806f93ae6c0b0600",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "98ffecad_8ace57be",
@@ -71,6 +95,30 @@
       "writtenOn": "2025-09-19T08:59:42Z",
       "side": 1,
       "message": "I think the allocation limits could also be part of a new \"v8.memory\" category. I assume these and the consumed bytes counters should always be used together.",
+      "range": {
+        "startLine": 1531,
+        "startChar": 32,
+        "endLine": 1531,
+        "endChar": 39
+      },
+      "revId": "53dbec5f5ad8cd38a777977e806f93ae6c0b0600",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "161e7985_1dec81fc",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1531,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2025-09-19T11:22:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "98ffecad_8ace57be",
       "range": {
         "startLine": 1531,
         "startChar": 32,
