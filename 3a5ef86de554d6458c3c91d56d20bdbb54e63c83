@@ -50,6 +50,24 @@
       "message": "We *could* make these all-tagged object shapes more generic: `struct VirtualJSArrayShape : VirtualHeapObjectWithTaggedSlots\u003cN_TAGGED_SLOTS\u003e {}`\n\nThat\u0027d save a couple of lines, but OTOH be less explicit and more error prone. Also, we\u0027d lose information about field names - we don\u0027t use these currently, but maybe we will sometime?\n\nSlight preference to keeping this slightly more verbose style for now but open to other opinions.",
       "revId": "3a5ef86de554d6458c3c91d56d20bdbb54e63c83",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2cfc8f2d_a24e29c6",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 6755,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-09-19T12:19:37Z",
+      "side": 1,
+      "message": "I like how it is.",
+      "parentUuid": "638ca133_0dccc535",
+      "revId": "3a5ef86de554d6458c3c91d56d20bdbb54e63c83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

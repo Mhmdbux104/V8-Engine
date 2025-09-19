@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2604d1e3_bb19495b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-09-19T12:19:37Z",
+      "side": 1,
+      "message": "LGTM!",
+      "revId": "fe707fab5aacbf77c5b44c1f4ab5edccd165e017",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b52071eb_665b40dd",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 8663,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-09-19T12:19:37Z",
+      "side": 1,
+      "message": "Add a comment about the invariant we are checking here.",
+      "range": {
+        "startLine": 8663,
+        "startChar": 0,
+        "endLine": 8663,
+        "endChar": 12
+      },
+      "revId": "fe707fab5aacbf77c5b44c1f4ab5edccd165e017",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b70389c_a8e13293",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 8683,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-09-19T12:19:37Z",
+      "side": 1,
+      "message": "Is this because we don\u0027t support Int32 and Float64 yet?",
+      "range": {
+        "startLine": 8677,
+        "startChar": 0,
+        "endLine": 8683,
+        "endChar": 55
+      },
+      "revId": "fe707fab5aacbf77c5b44c1f4ab5edccd165e017",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
