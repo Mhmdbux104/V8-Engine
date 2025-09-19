@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "87edfec1_06673ccb",
+        "filename": "src/compiler/backend/riscv/instruction-selector-riscv64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1884,
+      "author": {
+        "id": 1464828
+      },
+      "writtenOn": "2025-09-19T11:49:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5ba9291b_cff65cff",
+      "revId": "e35914280c6c4a39c1a0158a4429dd561195217c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f075f5e3_0628e300",
@@ -65,6 +83,24 @@
       "writtenOn": "2025-09-19T11:13:43Z",
       "side": 1,
       "message": "```suggestion\n  vwmul_vv(intermediate, lhs.fp().toV(), rhs.fp().toV());  // i16*16\n```",
+      "revId": "e35914280c6c4a39c1a0158a4429dd561195217c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "935aa2c4_ddb44ee5",
+        "filename": "src/wasm/baseline/riscv/liftoff-assembler-riscv-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1572,
+      "author": {
+        "id": 1464828
+      },
+      "writtenOn": "2025-09-19T11:49:24Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "f075f5e3_0628e300",
       "revId": "e35914280c6c4a39c1a0158a4429dd561195217c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
