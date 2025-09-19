@@ -16,6 +16,57 @@
       "message": "LGTM (rubber-stamp)",
       "revId": "e35914280c6c4a39c1a0158a4429dd561195217c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e14fbb69_0adb28da",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4161775
+      },
+      "writtenOn": "2025-09-19T11:13:43Z",
+      "side": 1,
+      "message": "LGTM.\n\nI think I have a better way of doing things (and I believe I recently introduced another bug in this area), but for now this fixes the test.",
+      "revId": "e35914280c6c4a39c1a0158a4429dd561195217c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ba9291b_cff65cff",
+        "filename": "src/compiler/backend/riscv/instruction-selector-riscv64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1884,
+      "author": {
+        "id": 4161775
+      },
+      "writtenOn": "2025-09-19T11:13:43Z",
+      "side": 1,
+      "message": "This is an unrelated change. I would prefer if it were in a separate CL.",
+      "revId": "e35914280c6c4a39c1a0158a4429dd561195217c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f075f5e3_0628e300",
+        "filename": "src/wasm/baseline/riscv/liftoff-assembler-riscv-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1572,
+      "author": {
+        "id": 4161775
+      },
+      "writtenOn": "2025-09-19T11:13:43Z",
+      "side": 1,
+      "message": "```suggestion\n  vwmul_vv(intermediate, lhs.fp().toV(), rhs.fp().toV());  // i16*16\n```",
+      "revId": "e35914280c6c4a39c1a0158a4429dd561195217c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
