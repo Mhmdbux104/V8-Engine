@@ -22,6 +22,30 @@
       },
       "revId": "9a86049f1c04ae341d94d5771df884cfcc5a29a4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4132cfca_9c4be0c4",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 2342,
+      "author": {
+        "id": 4197404
+      },
+      "writtenOn": "2025-09-19T12:21:30Z",
+      "side": 1,
+      "message": "Ah yes, TransitionAndWriteDataProperty would fail on duplicates...",
+      "parentUuid": "8ffa196a_2c3197ee",
+      "range": {
+        "startLine": 2342,
+        "startChar": 42,
+        "endLine": 2342,
+        "endChar": 54
+      },
+      "revId": "9a86049f1c04ae341d94d5771df884cfcc5a29a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
