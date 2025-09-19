@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "949a0323_12120641",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 11997,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-09-19T09:24:28Z",
+      "side": 0,
+      "message": "This is done inside the vobj ctor.",
+      "revId": "1d31b8f6e9496e7fff8bb510bf6fe31452d537bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

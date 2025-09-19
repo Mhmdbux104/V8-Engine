@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f084858_b3771a30",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-09-19T09:24:28Z",
+      "side": 1,
+      "message": "ptal! Next up: all the special types with untagged fields.",
+      "revId": "3a5ef86de554d6458c3c91d56d20bdbb54e63c83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "840cc568_5f3e6e69",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 13588,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-09-19T09:24:28Z",
+      "side": 1,
+      "message": "I think this was a bug: the field contains kTrustedPointer but we treated it as having kTaggedSize. Which is fine, unless kTaggedSize \u003d\u003d 8.",
+      "revId": "3a5ef86de554d6458c3c91d56d20bdbb54e63c83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "638ca133_0dccc535",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 6755,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-09-19T09:24:28Z",
+      "side": 1,
+      "message": "We *could* make these all-tagged object shapes more generic: `struct VirtualJSArrayShape : VirtualHeapObjectWithTaggedSlots\u003cN_TAGGED_SLOTS\u003e {}`\n\nThat\u0027d save a couple of lines, but OTOH be less explicit and more error prone. Also, we\u0027d lose information about field names - we don\u0027t use these currently, but maybe we will sometime?\n\nSlight preference to keeping this slightly more verbose style for now but open to other opinions.",
+      "revId": "3a5ef86de554d6458c3c91d56d20bdbb54e63c83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
