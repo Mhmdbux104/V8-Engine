@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db8fba9e_4744e952",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323140
+      },
+      "writtenOn": "2025-09-19T06:34:33Z",
+      "side": 1,
+      "message": "Patchset 3 actually moves all the real work into a prequel CL implementing Michael\u0027s suggestion. This CL becomes trivial (and optional).",
+      "revId": "d4de672726c742755cc31e82ce0ea78f63bc9d31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

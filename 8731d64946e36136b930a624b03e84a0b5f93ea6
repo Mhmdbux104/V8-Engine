@@ -50,6 +50,42 @@
       "message": "This CL really just fixes a callsite while the general problem is that the feature detection macro is off, see e.g. here: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/base/macros.h;l\u003d225\n\nTo avoid confusion going forward: Can we turn all the `V8_USE_XYZ_SANITIZER` into `-D` gn defines depending on the corresponding GN feature? This would make the handling uniform again and avoid confusion around macro/GN having a different idea of what mode we are running in.",
       "revId": "8731d64946e36136b930a624b03e84a0b5f93ea6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "549279a9_66217c30",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323140
+      },
+      "writtenOn": "2025-09-19T06:34:33Z",
+      "side": 1,
+      "message": "Thanks - makes sense. Uploaded crrev.com/c/6966641",
+      "parentUuid": "9f59d6b9_e6549449",
+      "revId": "8731d64946e36136b930a624b03e84a0b5f93ea6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13c7069e_9a2fbfde",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323140
+      },
+      "writtenOn": "2025-09-19T06:34:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "afdea35a_a490fb9c",
+      "revId": "8731d64946e36136b930a624b03e84a0b5f93ea6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
