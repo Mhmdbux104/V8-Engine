@@ -8661,6 +8661,20 @@ VirtualObject::VirtualObject(uint64_t bitfield, uint32_t id,
   // with nullptr.
   std::fill_n(slots_.data, slots_.count,
               builder->GetRootConstant(RootIndex::kOnePointerFillerMap));
+
+  SBXCHECK_GE(slot_count, object_layout->header_fields.length());
+#ifdef DEBUG
+  DCHECK_NOT_NULL(object_layout);
+  auto l = object_layout;
+  int body_slot_count = slot_count - l->header_fields.length();
+  if (body_slot_count > 0) {
+    DCHECK_NE(l->body_field_type, vobj::FieldType::kNone);
+    DCHECK_EQ(map.instance_size() % FieldSizeOf(l->body_field_type), 0);
+  }
+  if (map.instance_size() != 0) {
+    DCHECK_GE(map.instance_size(), l->header_size);
+  }
+#endif  // DEBUG
 }
 
 compiler::MapRef VirtualObject::map_from_slot(
