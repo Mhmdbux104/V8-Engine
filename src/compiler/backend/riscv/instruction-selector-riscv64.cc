@@ -1881,6 +1881,8 @@ void VisitWord32Compare(InstructionSelector* selector, OpIndex node,
   } else if (!CanUseOptimizedWord32Compare(selector, node)) {
 #else
   if (!CanUseOptimizedWord32Compare(selector, node)) {
+    // When Word32 is not unsigned, we need to sign-extend both inputs to Word64
+    // before comparison.
 #endif
     VisitFullWord32Compare(selector, node, kRiscvCmp, cont);
   } else {
