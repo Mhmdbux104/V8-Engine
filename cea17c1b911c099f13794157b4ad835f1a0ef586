@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d11ed6b0_34a45692",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-09-19T11:51:37Z",
+      "side": 1,
+      "message": "lgtm for the race fix (assuming it\u0027s unrelated to the bot failures).\nAs for the brittleness, I\u0027m not sure either.",
+      "revId": "cea17c1b911c099f13794157b4ad835f1a0ef586",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
