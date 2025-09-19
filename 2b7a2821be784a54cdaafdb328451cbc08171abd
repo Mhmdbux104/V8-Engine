@@ -33,6 +33,23 @@
       "message": "lgtm!",
       "revId": "2b7a2821be784a54cdaafdb328451cbc08171abd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a997202_06fb9c0e",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1801,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-09-19T12:42:26Z",
+      "side": 1,
+      "message": "Nit: this could be just a `CSA_DCHECK(this, IsBlah());`.",
+      "revId": "2b7a2821be784a54cdaafdb328451cbc08171abd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
