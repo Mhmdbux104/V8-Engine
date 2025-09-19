@@ -1361,24 +1361,25 @@ bool Heap::CreateReadOnlyObjects() {
 
   {
     // Finally, allocate the wasm-null object.
-    Tagged<HeapObject> wasm_null_obj;
     // Massive hack: the WasmNull with two payloads is too large for a regular,
     // non-LO-space object. This doesn't actually really matter in RO space, so
     // do two allocations side-by-side and write the WasmNull over both of them.
-    CHECK(AllocateRaw(WasmNull::kSize - WasmNull::kSecondPayloadSize,
-                      AllocationType::kReadOnly)
-              .To(&wasm_null_obj));
-    AllocationResult second_payload_allocation =
+    AllocationResult first_allocation =
+        AllocateRaw(WasmNull::kSize - WasmNull::kSecondPayloadSize,
+                    AllocationType::kReadOnly);
+    AllocationResult second_allocation =
         AllocateRaw(WasmNull::kSecondPayloadSize, AllocationType::kReadOnly);
-    CHECK(!second_payload_allocation.IsFailure());
+    CHECK(!first_allocation.IsFailure());
+    CHECK(!second_allocation.IsFailure());
+    Tagged<HeapObject> wasm_null_obj;
+    CHECK(first_allocation.To(&wasm_null_obj));
     wasm_null_obj->set_map_after_allocation(isolate(), roots.wasm_null_map(),
                                             SKIP_WRITE_BARRIER);
     // No need to initialize the payload since it's either empty or unmapped.
 
     Tagged<WasmNull> wasm_null = Cast<WasmNull>(wasm_null_obj);
 
-    CHECK_EQ(wasm_null->second_payload(),
-             second_payload_allocation.ToAddress());
+    CHECK_EQ(wasm_null->second_payload(), second_allocation.ToAddress());
 
     CHECK_EQ(read_only_space_->top() % kLargestPossibleOSPageSize, 0);
     CHECK_EQ(wasm_null->first_payload() % kLargestPossibleOSPageSize, 0);

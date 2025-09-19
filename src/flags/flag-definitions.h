@@ -938,6 +938,9 @@ DEFINE_EXPERIMENTAL_FEATURE(assert_hole_checked_by_value,
                             "assert that we always check for holes by value, "
                             "never dereferencing their map.")
 
+DEFINE_IMPLICATION(experimental_fuzzing, unmap_holes)
+DEFINE_IMPLICATION(experimental_fuzzing, assert_hole_checked_by_value)
+
 #ifdef V8_ALLOCATION_SITE_TRACKING
 #define V8_ALLOCATION_SITE_TRACKING_BOOL true
 #else
