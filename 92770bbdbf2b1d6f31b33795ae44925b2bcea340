@@ -16,6 +16,40 @@
       "message": "Adding Michael for continuity...\n\nI\u0027m not sure how important this particular bit is --- it\u0027d be the V8 counterpart to https://crrev.com/c/6966042. Just for your consideration.",
       "revId": "92770bbdbf2b1d6f31b33795ae44925b2bcea340",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6285344_7d313726",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-09-19T06:59:21Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "92770bbdbf2b1d6f31b33795ae44925b2bcea340",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46250572_0fc0aa3d",
+        "filename": "tools/ubsan/array_bounds_ignorelist.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-09-19T06:59:21Z",
+      "side": 1,
+      "message": "Can you specify a format here so that we always require folks to file a bug for exceptions?\n\nE.g.,\n```\n# All entries must follow the following format:\n# # https://crbug.com/XXXX\n# type:signature:to:grant:exception\n\n```",
+      "revId": "92770bbdbf2b1d6f31b33795ae44925b2bcea340",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
