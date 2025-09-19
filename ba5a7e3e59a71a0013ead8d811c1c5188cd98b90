@@ -16,6 +16,115 @@
       "message": "PTAL!",
       "revId": "ba5a7e3e59a71a0013ead8d811c1c5188cd98b90",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31da3a6d_1629d08f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-19T07:00:05Z",
+      "side": 1,
+      "message": "lgtm, cool :)",
+      "revId": "ba5a7e3e59a71a0013ead8d811c1c5188cd98b90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51e629e4_06237052",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5111,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-19T07:00:05Z",
+      "side": 1,
+      "message": "This is loading a HeapNumber, no?",
+      "range": {
+        "startLine": 5111,
+        "startChar": 50,
+        "endLine": 5111,
+        "endChar": 58
+      },
+      "revId": "ba5a7e3e59a71a0013ead8d811c1c5188cd98b90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d498c713_d5013e01",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5148,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-19T07:00:05Z",
+      "side": 1,
+      "message": "This could be a LoadType (well, you\u0027d need to add a kNumber LoadType), which you\u0027d pass to the BuildLoadTaggedField below.",
+      "range": {
+        "startLine": 5148,
+        "startChar": 56,
+        "endLine": 5148,
+        "endChar": 76
+      },
+      "revId": "ba5a7e3e59a71a0013ead8d811c1c5188cd98b90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "345623b0_5abe6615",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5299,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-19T07:00:05Z",
+      "side": 1,
+      "message": "Same here, maybe kHeapNumber",
+      "range": {
+        "startLine": 5299,
+        "startChar": 52,
+        "endLine": 5299,
+        "endChar": 60
+      },
+      "revId": "ba5a7e3e59a71a0013ead8d811c1c5188cd98b90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6296acc_4bf552c6",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 9065,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-19T07:00:05Z",
+      "side": 1,
+      "message": "Why is this one private and the `load_type`s public? Maybe make them all private?",
+      "range": {
+        "startLine": 9065,
+        "startChar": 2,
+        "endLine": 9065,
+        "endChar": 74
+      },
+      "revId": "ba5a7e3e59a71a0013ead8d811c1c5188cd98b90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
