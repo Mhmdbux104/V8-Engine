@@ -264,16 +264,23 @@ bool CodeRange::InitReservation(v8::PageAllocator* page_allocator,
     // To keep it simple and avoid computing various cases, we just loop over
     // with a window of kPtrComprCageBaseAlignment-aligned possible starts and
     // commit those that are contained in the code range.
+    // We add excluded_allocatable_area_size as that area is generally already
+    // reserved at the beginning of the code range.
+    CHECK_EQ(0, excluded_allocatable_area_size % allocate_page_size);
+    const Address allocatable_begin =
+        page_allocator_->begin() + excluded_allocatable_area_size;
+    const Address allocatable_end =
+        page_allocator_->begin() + page_allocator_->size();
     const Address window_begin =
-        RoundDown<kPtrComprCageBaseAlignment>(region().begin());
+        RoundDown<kPtrComprCageBaseAlignment>(allocatable_begin);
     const Address window_end =
-        RoundUp<kPtrComprCageBaseAlignment>(region().end());
+        RoundUp<kPtrComprCageBaseAlignment>(allocatable_end);
     int number_of_red_zones = 0;
     for (Address current = window_begin; current <= window_end;
          current += kPtrComprCageBaseAlignment) {
-      const Address red_zone_start = std::max(current, region().begin());
+      const Address red_zone_start = std::max(current, allocatable_begin);
       const Address red_zone_end = std::min(
-          current + kContiguousReadOnlyReservationSize, region().end());
+          current + kContiguousReadOnlyReservationSize, allocatable_end);
       if (red_zone_start < red_zone_end) {
         number_of_red_zones++;
         const size_t red_zone_size = red_zone_end - red_zone_start;
@@ -285,6 +292,9 @@ bool CodeRange::InitReservation(v8::PageAllocator* page_allocator,
         // see overlaps of this size.
         CHECK_EQ(0, kContiguousReadOnlyReservationSize % allocate_page_size);
         CHECK_EQ(0, red_zone_size % allocate_page_size);
+        // Record the red zone in case we have to later undo it for remapping
+        // builtins.
+        red_zones_.emplace_back(red_zone_start, red_zone_size);
         // TODO(429538831): Once better understood, turn this into a regular
         // OOM.
         CHECK(page_allocator_->AllocatePagesAt(red_zone_start, red_zone_size,
@@ -444,6 +454,25 @@ uint8_t* CodeRange::RemapEmbeddedBuiltins(Isolate* isolate,
       allocate_code_size;
   void* hint = reinterpret_cast<void*>(code_region.begin() + hint_offset);
 
+  const auto return_red_zone_to_allocator = [this](Address start, size_t size) {
+    const Address needle_begin = start;
+    const Address needle_end = needle_begin + size;
+    for (const auto& region : red_zones_) {
+      if (region.begin() < needle_end && region.end() < needle_begin) {
+        // Overlap. We need to return the part of the red zone that overlaps
+        // with the range that we were given.
+        const Address overlap_begin = std::max(region.begin(), needle_begin);
+        const Address overlap_end = std::min(region.end(), needle_end);
+        const size_t overlap_size = overlap_end - overlap_begin;
+        page_allocator()->FreePages(reinterpret_cast<void*>(overlap_begin),
+                                    overlap_size);
+      }
+    }
+  };
+
+  return_red_zone_to_allocator(reinterpret_cast<Address>(hint),
+                               allocate_code_size);
+
   embedded_blob_code_copy =
       reinterpret_cast<uint8_t*>(page_allocator()->AllocatePages(
           hint, allocate_code_size, kAllocatePageSize,
@@ -466,12 +495,18 @@ uint8_t* CodeRange::RemapEmbeddedBuiltins(Isolate* isolate,
     if (code_region.contains(unreachable_start)) {
       size_t unreachable_size = code_region.end() - unreachable_start;
 
+      return_red_zone_to_allocator(unreachable_start, unreachable_size);
+
       void* result = page_allocator()->AllocatePages(
           reinterpret_cast<void*>(unreachable_start), unreachable_size,
           kAllocatePageSize, PageAllocator::kNoAccess);
       CHECK_EQ(reinterpret_cast<Address>(result), unreachable_start);
     }
   }
+
+  // The previous two ranges were disjoint and we didn't have to keep red_zones_
+  // updates wrt to the red zones. Clear them here to make them unusable.
+  red_zones_.clear();
 
   size_t code_size = RoundUp(embedded_blob_code_size, kCommitPageSize);
   if constexpr (base::OS::IsRemapPageSupported()) {
