@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2acc7c7_13ce6e18",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-09-19T17:52:21Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "e5a8cd822808f7e156a35f6438d09fe0aa574ba6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3b0d2e3_9814324b",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 10134,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-09-19T17:52:21Z",
+      "side": 1,
+      "message": "This guard is outdated now. It\u0027s also doing the wrong thing: it should use a signed `int`\u0027s max, not `uint32`. And for `CallDirect` it\u0027s missing entirely, instead there\u0027s an unguarded `static_cast\u003cint\u003e` on line 9825. Lastly, this computation is getting sufficiently non-trivial to replace its three copies with a single helper function. Since that\u0027s all a bit  much, I suggest a follow-up cleanup CL that introduces:\n- named constants on `FeedbackVector`: `kHeaderSlots \u003d 1` and `kSlotsPerInstruction \u003d 2`\n- a helper `int NextFeedbackVectorSlot()` here in the `LiftoffCompiler`, with the correct static overflow guard for a signed `int`\n\nand uses them where appropriate. (Of course you can also do that in this CL if you prefer.)",
+      "range": {
+        "startLine": 10133,
+        "startChar": 8,
+        "endLine": 10134,
+        "endChar": 64
+      },
+      "revId": "e5a8cd822808f7e156a35f6438d09fe0aa574ba6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
