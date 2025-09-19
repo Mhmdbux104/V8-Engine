@@ -16,6 +16,29 @@
       "message": "thanks!",
       "revId": "d71390daae88fec58a7c1162b26f47f07eeca4d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dabf1a81_e39df1f6",
+        "filename": "src/objects/elements.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3452,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-09-19T12:28:10Z",
+      "side": 1,
+      "message": "if it\u0027s really slow we don\u0027t have to do it, we don\u0027t for other accesses and we already have sandbox bots that will catch oob reads",
+      "range": {
+        "startLine": 3452,
+        "startChar": 4,
+        "endLine": 3452,
+        "endChar": 15
+      },
+      "revId": "d71390daae88fec58a7c1162b26f47f07eeca4d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
