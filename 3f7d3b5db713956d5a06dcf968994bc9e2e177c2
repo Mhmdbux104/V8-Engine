@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6b99ab3_522797b8",
+        "filename": "src/runtime/runtime-literals.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 629,
+      "author": {
+        "id": 4197404
+      },
+      "writtenOn": "2025-09-19T11:08:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ef069a28_4f5f5ab1",
+      "range": {
+        "startLine": 629,
+        "startChar": 12,
+        "endLine": 629,
+        "endChar": 31
+      },
+      "revId": "3f7d3b5db713956d5a06dcf968994bc9e2e177c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c01267ab_be6c6ea0",
@@ -58,6 +82,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "04fac912_b919adf9",
+        "filename": "src/runtime/runtime-literals.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 644,
+      "author": {
+        "id": 4197404
+      },
+      "writtenOn": "2025-09-19T11:08:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c01267ab_be6c6ea0",
+      "revId": "3f7d3b5db713956d5a06dcf968994bc9e2e177c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ac5f7915_92e0fc58",
@@ -71,6 +113,30 @@
       "writtenOn": "2025-09-19T09:48:08Z",
       "side": 1,
       "message": "Nit: now the comment above explains it all, so we can probably omit this.\nOr it should be something like:\n\n```\n  // Default function.protoype objects have exactly one \"constructor\" property.\n```\n\nAnd please add . and the end of comments.",
+      "range": {
+        "startLine": 652,
+        "startChar": 56,
+        "endLine": 652,
+        "endChar": 62
+      },
+      "revId": "3f7d3b5db713956d5a06dcf968994bc9e2e177c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1da085b5_839812f9",
+        "filename": "src/runtime/runtime-literals.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 652,
+      "author": {
+        "id": 4197404
+      },
+      "writtenOn": "2025-09-19T11:08:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ac5f7915_92e0fc58",
       "range": {
         "startLine": 652,
         "startChar": 56,
@@ -166,6 +232,24 @@
       "side": 1,
       "message": "I asked because we have a similar situation with store IC where the result of the miss function runtime call is completely ignored and the result of expression (obj.foo \u003d 42) is handled at bytecode level.",
       "parentUuid": "0844cf17_e919fe1e",
+      "revId": "3f7d3b5db713956d5a06dcf968994bc9e2e177c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "011275c4_c87345a6",
+        "filename": "src/runtime/runtime-literals.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 736,
+      "author": {
+        "id": 4197404
+      },
+      "writtenOn": "2025-09-19T11:08:57Z",
+      "side": 1,
+      "message": "I need to return something from the Runtime_XXX function, even if an invalid MaybeHandle. and the result of the last assignment is I believe somehow the least incorrect thing I can return. \n\nWhat I return is probably not observable anyway.\n\nIIRC, we were checking the `src/execution/isolate.h` file with @leszeks@chromium.org last time already and we somehow decided to just keep returning this value...",
+      "parentUuid": "c4dd820c_941d6732",
       "revId": "3f7d3b5db713956d5a06dcf968994bc9e2e177c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
