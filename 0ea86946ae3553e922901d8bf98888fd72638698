@@ -33,6 +33,23 @@
       "message": "lgtm, thanks\n\nPlease wait for machenbach@ as well on this one as it seems that it can have pretty global effects if it goes wrong.",
       "revId": "0ea86946ae3553e922901d8bf98888fd72638698",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "080fc4da_382f1cca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323140
+      },
+      "writtenOn": "2025-09-19T07:58:05Z",
+      "side": 1,
+      "message": "Voting CQ+2, but I note that there\u0027s no real relation with the downstream CL, so it should be easy to revert if it causes problems.",
+      "revId": "0ea86946ae3553e922901d8bf98888fd72638698",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
