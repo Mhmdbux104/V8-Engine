@@ -39,6 +39,30 @@
       },
       "revId": "4c8f4153956791f568a3709a7efb8c4fa92959aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b868472_c7c7a0a3",
+        "filename": "src/heap/marking-visitor-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 410,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-09-19T09:18:11Z",
+      "side": 1,
+      "message": "\u003e I am not sure that\u0027s guaranteed given that casts here may fail.\n\nI suppose if the casts fail then there\u0027s nothing to flush, no? And if the main thread concurrently set the SFI or code pointers, then write barriers would anyway keep it alive and prevent flushing?",
+      "parentUuid": "3bb4478f_96e33cce",
+      "range": {
+        "startLine": 410,
+        "startChar": 5,
+        "endLine": 410,
+        "endChar": 6
+      },
+      "revId": "4c8f4153956791f568a3709a7efb8c4fa92959aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
