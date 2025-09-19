@@ -63,6 +63,30 @@
       },
       "revId": "4c8f4153956791f568a3709a7efb8c4fa92959aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e96faccb_1d5769a5",
+        "filename": "src/heap/marking-visitor-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 410,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-09-19T09:25:31Z",
+      "side": 1,
+      "message": "\u003e \u003e I am not sure that\u0027s guaranteed given that casts here may fail.\n\u003e \n\u003e I suppose if the casts fail then there\u0027s nothing to flush, no? \n\nThis is exactly the problem: I don\u0027t see how this would work. The logic in SFI just assumes that it can flush independent of the casts failing here, so I think \n- this is either all outdated \n- or the two lists can get out of sync in weird corner casees",
+      "parentUuid": "6b868472_c7c7a0a3",
+      "range": {
+        "startLine": 410,
+        "startChar": 5,
+        "endLine": 410,
+        "endChar": 6
+      },
+      "revId": "4c8f4153956791f568a3709a7efb8c4fa92959aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
