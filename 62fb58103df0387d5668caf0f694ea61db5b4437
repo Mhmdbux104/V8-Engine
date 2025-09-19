@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "162e8d77_9982c959",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-19T07:05:38Z",
+      "side": 1,
+      "message": "Thanks :)",
+      "revId": "62fb58103df0387d5668caf0f694ea61db5b4437",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f803fe54_ce27985a",
@@ -55,6 +72,30 @@
       "side": 1,
       "message": "Yeah, we usually only need one to be publishing here.",
       "parentUuid": "f803fe54_ce27985a",
+      "range": {
+        "startLine": 208,
+        "startChar": 41,
+        "endLine": 208,
+        "endChar": 61
+      },
+      "revId": "62fb58103df0387d5668caf0f694ea61db5b4437",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48b0e0d3_f43fc6da",
+        "filename": "src/sandbox/js-dispatch-table-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-19T07:05:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1aad5aa7_13f689a3",
       "range": {
         "startLine": 208,
         "startChar": 41,
