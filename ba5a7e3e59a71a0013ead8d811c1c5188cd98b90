@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "275e363c_f88ebd0e",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5111,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-09-19T07:48:31Z",
+      "side": 1,
+      "message": "I thought about that as well, but didn\u0027t want to change the code behaviour for now... But you know what, it should be safe here!",
+      "parentUuid": "51e629e4_06237052",
+      "range": {
+        "startLine": 5111,
+        "startChar": 50,
+        "endLine": 5111,
+        "endChar": 58
+      },
+      "revId": "ba5a7e3e59a71a0013ead8d811c1c5188cd98b90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d498c713_d5013e01",
@@ -71,6 +95,30 @@
       "writtenOn": "2025-09-19T07:00:05Z",
       "side": 1,
       "message": "This could be a LoadType (well, you\u0027d need to add a kNumber LoadType), which you\u0027d pass to the BuildLoadTaggedField below.",
+      "range": {
+        "startLine": 5148,
+        "startChar": 56,
+        "endLine": 5148,
+        "endChar": 76
+      },
+      "revId": "ba5a7e3e59a71a0013ead8d811c1c5188cd98b90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ee08424_4ff8ae3a",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5148,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-09-19T07:48:31Z",
+      "side": 1,
+      "message": "Same. I thought about it, but I was too conservative. Let me do it anyways. Simple enough.",
+      "parentUuid": "d498c713_d5013e01",
       "range": {
         "startLine": 5148,
         "startChar": 56,
@@ -104,6 +152,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6cf7b017_a143848b",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5299,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-09-19T07:48:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "345623b0_5abe6615",
+      "range": {
+        "startLine": 5299,
+        "startChar": 52,
+        "endLine": 5299,
+        "endChar": 60
+      },
+      "revId": "ba5a7e3e59a71a0013ead8d811c1c5188cd98b90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b6296acc_4bf552c6",
@@ -117,6 +189,30 @@
       "writtenOn": "2025-09-19T07:00:05Z",
       "side": 1,
       "message": "Why is this one private and the `load_type`s public? Maybe make them all private?",
+      "range": {
+        "startLine": 9065,
+        "startChar": 2,
+        "endLine": 9065,
+        "endChar": 74
+      },
+      "revId": "ba5a7e3e59a71a0013ead8d811c1c5188cd98b90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8716d520_2ad4a6c3",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 9065,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-09-19T07:48:31Z",
+      "side": 1,
+      "message": "They can all be public! The first one is in an abstract class, it needs to be at least protected. But I am putting all them to be public.",
+      "parentUuid": "b6296acc_4bf552c6",
       "range": {
         "startLine": 9065,
         "startChar": 2,
