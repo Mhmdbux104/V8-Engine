@@ -98,6 +98,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "20c914f1_76884b00",
+        "filename": "src/runtime/runtime-literals.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 736,
+      "author": {
+        "id": 4197404
+      },
+      "writtenOn": "2025-09-19T09:59:02Z",
+      "side": 1,
+      "message": "IIRC, it is needed because of this kind of case:\n\nhttps://chromium-review.googlesource.com/c/v8/v8/+/6965117/5/test/mjsunit/opt-proto-seq/test_eval_return_last_set_property.js",
+      "parentUuid": "7e9307c4_cd8b7979",
+      "revId": "3f7d3b5db713956d5a06dcf968994bc9e2e177c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f5b8b66a_79b2b4b1",
