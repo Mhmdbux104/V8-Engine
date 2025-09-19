@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dee4bed5_997fde63",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-09-19T16:43:51Z",
+      "side": 1,
+      "message": "lgtm with suggestions",
+      "revId": "7b5da64fa4577f3d466526a2e45e11b71f5ec338",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "59089a52_82aad6c9",
@@ -37,6 +54,63 @@
         "endLine": 2554,
         "endChar": 63
       },
+      "revId": "7b5da64fa4577f3d466526a2e45e11b71f5ec338",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eadd384b_dafdab6e",
+        "filename": "src/heap/code-range.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 457,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-09-19T16:43:51Z",
+      "side": 1,
+      "message": "Nit: this could just be a `AddressRegion needle` and you could have used helper methods for computing overlap (`range.GetOverlap(needle)`).",
+      "range": {
+        "startLine": 457,
+        "startChar": 51,
+        "endLine": 457,
+        "endChar": 77
+      },
+      "revId": "7b5da64fa4577f3d466526a2e45e11b71f5ec338",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eaf457e6_9f471631",
+        "filename": "src/heap/code-range.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 477,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-09-19T16:43:51Z",
+      "side": 1,
+      "message": "While you are here: we should simply use `AllocatePagesAt` here. I think the current logic is from the times when `page_allocator()` returned `v8::PageAllocator` instead of BPA.",
+      "revId": "7b5da64fa4577f3d466526a2e45e11b71f5ec338",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4fa03b3_d4c4abdf",
+        "filename": "src/heap/code-range.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 500,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-09-19T16:43:51Z",
+      "side": 1,
+      "message": "Same here: `AllocatePagesAt`.",
       "revId": "7b5da64fa4577f3d466526a2e45e11b71f5ec338",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
