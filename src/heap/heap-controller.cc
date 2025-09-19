@@ -32,9 +32,10 @@ double MemoryController<Trait>::GrowingFactor(
   if (v8_flags.heap_growing_percent > 0) {
     factor = 1.0 + v8_flags.heap_growing_percent / 100.0;
   }
-  if (V8_UNLIKELY(v8_flags.trace_gc_verbose)) {
+  if (V8_UNLIKELY(v8_flags.trace_gc)) {
     Isolate::FromHeap(heap)->PrintWithTimestamp(
-        "[%s] factor %.1f based on mu=%.3f, speed_ratio=%.f "
+        "ComputeGrowingFactor[%s]: factor %.1f based on mu=%.3f, "
+        "speed_ratio=%.f "
         "(gc=%.f, mutator=%.f)\n",
         Trait::kName, factor, Trait::kTargetMutatorUtilization,
         gc_speed.value_or(0) / mutator_speed, gc_speed.value_or(0),
