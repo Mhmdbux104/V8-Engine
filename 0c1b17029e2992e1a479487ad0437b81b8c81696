@@ -33,6 +33,23 @@
       "message": "lgtm",
       "revId": "0c1b17029e2992e1a479487ad0437b81b8c81696",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a855a604_4d874354",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2025-09-19T11:56:35Z",
+      "side": 1,
+      "message": "+cbruni@ for src/tracing/trace-categories.h",
+      "revId": "0c1b17029e2992e1a479487ad0437b81b8c81696",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
