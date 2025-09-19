@@ -118,6 +118,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ec106991_82058490",
+        "filename": "src/runtime/runtime-literals.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 736,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-09-19T10:17:38Z",
+      "side": 1,
+      "message": "I think we ended up deciding that your optimisation wouldn\u0027t fire on the last line there, since it would be an assignment to `.result`",
+      "parentUuid": "20c914f1_76884b00",
+      "revId": "3f7d3b5db713956d5a06dcf968994bc9e2e177c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f5b8b66a_79b2b4b1",
         "filename": "src/runtime/runtime-literals.cc",
         "patchSetId": 16
