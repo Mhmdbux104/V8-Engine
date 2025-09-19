@@ -20,6 +20,98 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f4cdc4de_3104fb54",
+        "filename": "src/runtime/runtime-test-wasm.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 522,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-09-19T11:51:43Z",
+      "side": 1,
+      "message": "Replace this with the new `HandleScope`. There\u0027s no reason to have both; `SealHandleScope`\u0027s purpose is to indicate that we intentionally don\u0027t want to create handles here.",
+      "range": {
+        "startLine": 522,
+        "startChar": 2,
+        "endLine": 522,
+        "endChar": 17
+      },
+      "revId": "7b65ab8107bf065019f37e2413e34cfccbdd5661",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b89794a1_133b5c73",
+        "filename": "src/runtime/runtime-test-wasm.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 564,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-09-19T11:51:43Z",
+      "side": 1,
+      "message": "I don\u0027t think this makes much sense. Perhaps you meant `-\u003eptr()`?",
+      "range": {
+        "startLine": 564,
+        "startChar": 18,
+        "endLine": 564,
+        "endChar": 28
+      },
+      "revId": "7b65ab8107bf065019f37e2413e34cfccbdd5661",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bab08fb4_09ba7078",
+        "filename": "test/fuzzer/wasm/fuzzer-common.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-09-19T11:51:43Z",
+      "side": 1,
+      "message": "I\u0027d say this should either always be the first or always the last bit of output, but at line 313 it gets printed at the end and here it gets printed at the beginning.",
+      "range": {
+        "startLine": 331,
+        "startChar": 4,
+        "endLine": 331,
+        "endChar": 71
+      },
+      "revId": "7b65ab8107bf065019f37e2413e34cfccbdd5661",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de9160f9_7320b25b",
+        "filename": "test/fuzzer/wasm/fuzzer-common.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-09-19T11:51:43Z",
+      "side": 1,
+      "message": "This comment is not only trivial (making it useless) but also a lie (which is worse): the implementation of this function (and the next) prints more than just differences. Just drop it; a function named `PrintFoo` doesn\u0027t need a comment saying `Prints a foo`.",
+      "range": {
+        "startLine": 117,
+        "startChar": 3,
+        "endLine": 117,
+        "endChar": 71
+      },
+      "revId": "7b65ab8107bf065019f37e2413e34cfccbdd5661",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "44293bdd_edf2f9f1",
         "filename": "test/unittests/wasm/wasm-tracing-unittest.cc",
         "patchSetId": 8
