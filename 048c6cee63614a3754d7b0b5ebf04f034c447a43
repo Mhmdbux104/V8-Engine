@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0dd1278_c5ae9edf",
+        "filename": "src/objects/elements.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3452,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-09-19T11:56:42Z",
+      "side": 0,
+      "message": "could keep this as a DCHECK I guess",
+      "range": {
+        "startLine": 3452,
+        "startChar": 4,
+        "endLine": 3452,
+        "endChar": 65
+      },
+      "revId": "048c6cee63614a3754d7b0b5ebf04f034c447a43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
