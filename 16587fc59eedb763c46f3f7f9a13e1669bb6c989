@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bafbed20_70350fa3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-09-19T15:34:21Z",
+      "side": 1,
+      "message": "@gyuyoung@igalia.com Please if you fix the code under src/wasm/interpreter add me or Emmanuel.Romero@microsoft.com for a review, because the Google team does not maintain the interpreter and just rubber-stamps these CLs.",
+      "revId": "16587fc59eedb763c46f3f7f9a13e1669bb6c989",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
