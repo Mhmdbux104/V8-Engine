@@ -16,6 +16,69 @@
       "message": "PTAnL?",
       "revId": "53dbec5f5ad8cd38a777977e806f93ae6c0b0600",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "996b641a_caa80482",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-09-19T08:59:42Z",
+      "side": 1,
+      "message": "Looks good. Just a few more questions. Thanks.",
+      "revId": "53dbec5f5ad8cd38a777977e806f93ae6c0b0600",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29c0cacd_c95664f0",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-09-19T08:59:42Z",
+      "side": 1,
+      "message": "nit: Instead of the named track showing up as \"v8::Heap (xxx)\", could we have it use the name of the thread as well? So for the main thread for example we\u0027d get \"v8::Heap (CrRendererMain xxx)\" and for worker threads \"v8::Heap (ServiceWorker thread xxx)\"?\nI think that would slightly better. Wdyt?",
+      "range": {
+        "startLine": 194,
+        "startChar": 43,
+        "endLine": 194,
+        "endChar": 76
+      },
+      "revId": "53dbec5f5ad8cd38a777977e806f93ae6c0b0600",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98ffecad_8ace57be",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1531,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-09-19T08:59:42Z",
+      "side": 1,
+      "message": "I think the allocation limits could also be part of a new \"v8.memory\" category. I assume these and the consumed bytes counters should always be used together.",
+      "range": {
+        "startLine": 1531,
+        "startChar": 32,
+        "endLine": 1531,
+        "endChar": 39
+      },
+      "revId": "53dbec5f5ad8cd38a777977e806f93ae6c0b0600",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

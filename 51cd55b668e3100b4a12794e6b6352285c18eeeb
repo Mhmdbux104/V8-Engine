@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5a9cc25_88cc6d4a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-09-19T08:59:42Z",
+      "side": 1,
+      "message": "Thanks. looks cool!",
+      "parentUuid": "4fa7a2b2_f1f6b9ea",
+      "range": {
+        "startLine": 10,
+        "startChar": 2,
+        "endLine": 10,
+        "endChar": 59
+      },
+      "revId": "51cd55b668e3100b4a12794e6b6352285c18eeeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dd7302a3_953bc1e4",
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "I want to distinguish these counters, that are generally useful to measure memory footprint, from the other counters that are meant to debug GC heuristics, and are in a disabled-by-default category.",
       "parentUuid": "dd7302a3_953bc1e4",
+      "range": {
+        "startLine": 1411,
+        "startChar": 6,
+        "endLine": 1411,
+        "endChar": 10
+      },
+      "revId": "51cd55b668e3100b4a12794e6b6352285c18eeeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85917b74_fea57a47",
+        "filename": "src/heap/gc-tracer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1411,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-09-19T08:59:42Z",
+      "side": 1,
+      "message": "I suspect disabled-by-default is appropriate for these counters as well, since most use cases won\u0027t need it, by I get the want to distinguish them from other more GC-specific counters. We usually use the \"v8\" category for top level V8 events. How about adding a new (disabled-by-default) \"v8.memory\" category for these counters? I think that would be preferable.",
+      "parentUuid": "df011262_688a5af3",
       "range": {
         "startLine": 1411,
         "startChar": 6,
