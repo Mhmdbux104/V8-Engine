@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "921125de_403118b2",
+        "filename": "src/objects/elements.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3695,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-09-19T12:11:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f5e1e135_cd5a39e0",
+      "range": {
+        "startLine": 3695,
+        "startChar": 36,
+        "endLine": 3695,
+        "endChar": 47
+      },
+      "revId": "7441299a7c16c7ce3bd0c57259335ffac1a0c3af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a639c3cb_0a0e80a5",
@@ -54,6 +78,30 @@
       "writtenOn": "2025-09-19T11:56:42Z",
       "side": 1,
       "message": "ElementsKindToByteSize?",
+      "range": {
+        "startLine": 4277,
+        "startChar": 13,
+        "endLine": 4277,
+        "endChar": 19
+      },
+      "revId": "7441299a7c16c7ce3bd0c57259335ffac1a0c3af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2802e627_dfcbb3b2",
+        "filename": "src/objects/elements.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4277,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-09-19T12:11:21Z",
+      "side": 1,
+      "message": "oops, thanks for catching this!",
+      "parentUuid": "a639c3cb_0a0e80a5",
       "range": {
         "startLine": 4277,
         "startChar": 13,

@@ -22,6 +22,30 @@
       },
       "revId": "048c6cee63614a3754d7b0b5ebf04f034c447a43",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f24f36e6_31546339",
+        "filename": "src/objects/elements.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3452,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-09-19T12:11:21Z",
+      "side": 0,
+      "message": "Made it a SLOW_DCHECK since it really is slow...",
+      "parentUuid": "a0dd1278_c5ae9edf",
+      "range": {
+        "startLine": 3452,
+        "startChar": 4,
+        "endLine": 3452,
+        "endChar": 65
+      },
+      "revId": "048c6cee63614a3754d7b0b5ebf04f034c447a43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
