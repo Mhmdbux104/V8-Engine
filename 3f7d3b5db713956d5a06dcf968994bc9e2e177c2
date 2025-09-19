@@ -1,6 +1,103 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "feb1e289_7a8f49e6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-09-19T09:48:08Z",
+      "side": 1,
+      "message": "lgtm with nits",
+      "revId": "3f7d3b5db713956d5a06dcf968994bc9e2e177c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef069a28_4f5f5ab1",
+        "filename": "src/runtime/runtime-literals.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 629,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-09-19T09:48:08Z",
+      "side": 1,
+      "message": "Nit: something like `InstantiateSharedFunctionInfo` or `InstantiateIfSharedFunctionInfo` or `CreateJSFunctionIfNecessary` might be a better name.",
+      "range": {
+        "startLine": 629,
+        "startChar": 12,
+        "endLine": 629,
+        "endChar": 31
+      },
+      "revId": "3f7d3b5db713956d5a06dcf968994bc9e2e177c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c01267ab_be6c6ea0",
+        "filename": "src/runtime/runtime-literals.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 644,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-09-19T09:48:08Z",
+      "side": 1,
+      "message": "Suggestion:\n```\nCheck that given function.prototype object has a default initial state:\n - it\u0027s extensible,\n - it\u0027s in dictionary mode and have exactly one \"constructor\" property installed,\n - its prototype is the original and unmodified Object.prototype object. ```",
+      "revId": "3f7d3b5db713956d5a06dcf968994bc9e2e177c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac5f7915_92e0fc58",
+        "filename": "src/runtime/runtime-literals.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 652,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-09-19T09:48:08Z",
+      "side": 1,
+      "message": "Nit: now the comment above explains it all, so we can probably omit this.\nOr it should be something like:\n\n```\n  // Default function.protoype objects have exactly one \"constructor\" property.\n```\n\nAnd please add . and the end of comments.",
+      "range": {
+        "startLine": 652,
+        "startChar": 56,
+        "endLine": 652,
+        "endChar": 62
+      },
+      "revId": "3f7d3b5db713956d5a06dcf968994bc9e2e177c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e9307c4_cd8b7979",
+        "filename": "src/runtime/runtime-literals.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 736,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-09-19T09:48:08Z",
+      "side": 1,
+      "message": "Do we really need to return anything from this function? Anyway, returning the last value looks asymmetric and confusing.",
+      "revId": "3f7d3b5db713956d5a06dcf968994bc9e2e177c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f5b8b66a_79b2b4b1",
