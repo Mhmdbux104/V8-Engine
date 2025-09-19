@@ -1345,6 +1345,10 @@ void Heap::CollectAllAvailableGarbage(GarbageCollectionReason gc_reason) {
   if (gc_reason == GarbageCollectionReason::kLastResort) {
     gc_flags |= GCFlag::kLastResort;
   }
+  if (consecutive_ineffective_mark_compacts_ > 0 &&
+      v8_flags.ineffective_gcs_forces_last_resort) {
+    gc_flags |= GCFlag::kLastResort;
+  }
 
   if (gc_reason == GarbageCollectionReason::kLowMemoryNotification) {
     gc_flags |= GCFlag::kForced;
@@ -1928,6 +1932,10 @@ void Heap::StartIncrementalMarking(GCFlags gc_flags,
   tracer()->StartCycle(collector, gc_reason, nullptr,
                        GCTracer::MarkingType::kIncremental);
 
+  if (consecutive_ineffective_mark_compacts_ > 0 &&
+      v8_flags.ineffective_gcs_forces_last_resort) {
+    gc_flags |= GCFlag::kReduceMemoryFootprint | GCFlag::kLastResort;
+  }
   current_gc_flags_ = gc_flags;
   current_gc_callback_flags_ = gc_callback_flags;
 
