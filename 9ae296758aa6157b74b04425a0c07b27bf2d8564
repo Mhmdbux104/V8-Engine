@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "29a6a383_60b8fd18",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2596,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-09-19T12:44:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8e76d34c_1b281c55",
+      "revId": "9ae296758aa6157b74b04425a0c07b27bf2d8564",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0dbce78b_439d4a16",
@@ -41,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2afc5e0_adc37f57",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2607,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-09-19T12:44:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0dbce78b_439d4a16",
+      "range": {
+        "startLine": 2607,
+        "startChar": 15,
+        "endLine": 2607,
+        "endChar": 33
+      },
+      "revId": "9ae296758aa6157b74b04425a0c07b27bf2d8564",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5f444edd_71261c01",
@@ -54,6 +96,30 @@
       "writtenOn": "2025-09-19T12:21:54Z",
       "side": 1,
       "message": "Why do we need a uint64_t here? There should be no overflow as you can never allocate more than size_t memory together.",
+      "range": {
+        "startLine": 1950,
+        "startChar": 4,
+        "endLine": 1950,
+        "endChar": 12
+      },
+      "revId": "9ae296758aa6157b74b04425a0c07b27bf2d8564",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74017177_569ccc9c",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 1950,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-09-19T12:44:17Z",
+      "side": 1,
+      "message": "I kept this as-is to not change behavior. I suppose this might have been because of 32-bits where I can remember that counters involving external memory could actually overflow. IIRC this could happen if a large object dies and was immediately reallocated before sweeping could decrement. Not sure this could still happen but I want to avoid touching this in this CL here.",
+      "parentUuid": "5f444edd_71261c01",
       "range": {
         "startLine": 1950,
         "startChar": 4,
