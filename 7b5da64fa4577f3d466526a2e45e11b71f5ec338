@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "476fa7c1_2a4ec07d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-09-19T15:58:58Z",
+      "side": 1,
+      "message": "ptal Igor, thanks for all the help here",
+      "revId": "7b5da64fa4577f3d466526a2e45e11b71f5ec338",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59089a52_82aad6c9",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 2554,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-09-19T15:58:58Z",
+      "side": 1,
+      "message": "I will disable the flag before landing this CL and flip it in its own CL.",
+      "range": {
+        "startLine": 2554,
+        "startChar": 59,
+        "endLine": 2554,
+        "endChar": 63
+      },
+      "revId": "7b5da64fa4577f3d466526a2e45e11b71f5ec338",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
