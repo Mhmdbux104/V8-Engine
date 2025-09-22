@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "794bd126_a495c9c7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002897
+      },
+      "writtenOn": "2025-09-22T14:12:22Z",
+      "side": 1,
+      "message": "LGTM (I don\u0027t have permission to CR+1)",
+      "revId": "805a6bf3ec5c7184fdce5b348a0c939058c5f4b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
