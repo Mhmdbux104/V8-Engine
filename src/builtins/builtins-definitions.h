@@ -769,6 +769,23 @@ namespace internal {
   TFH(LoadIC_Noninlined, LoadWithVector)                                       \
   TFH(LoadICTrampoline, Load)                                                  \
   TFH(LoadICBaseline, LoadBaseline)                                            \
+  TFH(LoadICGenericBaseline, LoadBaseline)                                     \
+  TFH(LoadICInObjectNonDoubleFieldBaseline, LoadBaseline)                      \
+  TFH(LoadICInObjectNonDoubleField0Baseline, LoadBaseline)                     \
+  TFH(LoadICInObjectNonDoubleField1Baseline, LoadBaseline)                     \
+  TFH(LoadICInObjectNonDoubleField2Baseline, LoadBaseline)                     \
+  TFH(LoadICInObjectNonDoubleField3Baseline, LoadBaseline)                     \
+  TFH(LoadICInObjectNonDoubleField4Baseline, LoadBaseline)                     \
+  TFH(LoadICInObjectNonDoubleField5Baseline, LoadBaseline)                     \
+  TFH(LoadICInObjectNonDoubleField6Baseline, LoadBaseline)                     \
+  TFH(LoadICInObjectNonDoubleField7Baseline, LoadBaseline)                     \
+  TFH(LoadICOutOfObjectNonDoubleFieldBaseline, LoadBaseline)                   \
+  TFH(LoadICOutOfObjectNonDoubleField0Baseline, LoadBaseline)                  \
+  TFH(LoadICOutOfObjectNonDoubleField1Baseline, LoadBaseline)                  \
+  TFH(LoadICOutOfObjectNonDoubleField2Baseline, LoadBaseline)                  \
+  TFH(LoadICOutOfObjectNonDoubleField3Baseline, LoadBaseline)                  \
+  TFH(LoadICDoubleFieldBaseline, LoadBaseline)                                 \
+  TFH(LoadICConstantFromPrototypeBaseline, LoadBaseline)                       \
   TFH(LoadICTrampoline_Megamorphic, Load)                                      \
   TFH(LoadSuperIC, LoadWithReceiverAndVector)                                  \
   TFH(LoadSuperICBaseline, LoadWithReceiverBaseline)                           \
