@@ -50,6 +50,46 @@
       "message": "+cbruni@ for src/tracing/trace-categories.h",
       "revId": "0c1b17029e2992e1a479487ad0437b81b8c81696",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b3e744e_57c66e59",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2025-09-22T08:38:53Z",
+      "side": 1,
+      "message": "nice! LGTM",
+      "revId": "0c1b17029e2992e1a479487ad0437b81b8c81696",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9430bec8_9391df53",
+        "filename": "src/heap/gc-tracer.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1411,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2025-09-22T08:38:53Z",
+      "side": 1,
+      "message": "we probably need to go around and update all (debug) scripts / tooling to include this new category:\n- crossbench\n- telemetry\n- tools/perf helper scripts\n- [perfetto UI](https://source.chromium.org/chromium/chromium/src/+/main:third_party/perfetto/ui/src/plugins/dev.perfetto.RecordTraceV2/pages/chrome.ts;l\u003d324)",
+      "range": {
+        "startLine": 1411,
+        "startChar": 0,
+        "endLine": 1411,
+        "endChar": 18
+      },
+      "revId": "0c1b17029e2992e1a479487ad0437b81b8c81696",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
