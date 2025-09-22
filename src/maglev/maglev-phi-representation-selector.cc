@@ -728,7 +728,8 @@ ValueNode* MaglevPhiRepresentationSelector::GetReplacementForPhiInputConversion(
                   << ": Replacing old conversion with a "
                   << OpcodeToString(NodeBase::opcode_of<NodeT>));
   return AddNewNodeNoInputConversionAtBlockEnd<NodeT>(
-      phi->predecessor_at(input_index), {input->input(0).node()});
+      phi->predecessor_at(input_index),
+      {input->input(0).node()->UnwrapIdentities()});
 }
 
 ProcessResult MaglevPhiRepresentationSelector::UpdateUntaggingOfPhi(
