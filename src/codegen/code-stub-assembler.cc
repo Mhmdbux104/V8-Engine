@@ -13281,6 +13281,25 @@ void CodeStubAssembler::ReportFeedbackUpdate(
 #endif  // V8_TRACE_FEEDBACK_UPDATES
 }
 
+void CodeStubAssembler::UpdateEmbeddedFeedback(
+    TNode<Smi> feedback, TNode<BytecodeArray> bytecode_array,
+    TNode<IntPtrT> hint_offset) {
+  Label end(this);
+
+  TNode<Smi> previous_feedback =
+      SmiFromInt32(Load<Uint16T>(bytecode_array, hint_offset));
+  TNode<Smi> combined_feedback = SmiOr(previous_feedback, feedback);
+
+  GotoIf(SmiEqual(previous_feedback, combined_feedback), &end);
+  {
+    StoreNoWriteBarrier(MachineRepresentation::kWord16, bytecode_array,
+                        hint_offset, SmiToInt32(combined_feedback));
+    Goto(&end);
+  }
+
+  BIND(&end);
+}
+
 void CodeStubAssembler::OverwriteFeedback(TVariable<Smi>* existing_feedback,
                                           int new_feedback) {
   if (existing_feedback == nullptr) return;
