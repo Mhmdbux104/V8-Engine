@@ -145,6 +145,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9d638569_c2e1f78b",
+        "filename": "src/compiler/backend/riscv/instruction-selector-riscv64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1788,
+      "author": {
+        "id": 4043735
+      },
+      "writtenOn": "2025-09-22T12:24:52Z",
+      "side": 1,
+      "message": "Yahan might know the purpose of this function. Can you please help explain this? @yahan@iscas.ac.cn",
+      "parentUuid": "2d331d51_903d630f",
+      "revId": "de3952e672e6ed0bead22c018084a03553463214",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9bd211c5_a1cfbc8f",
         "filename": "src/compiler/backend/riscv/instruction-selector-riscv64.cc",
         "patchSetId": 2
