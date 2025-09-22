@@ -1506,11 +1506,15 @@ void TransitiveTypeFeedbackProcessor::ProcessFunction(int func_index) {
   // Since this is combining untrusted data ({feedback} vector on the JS heap)
   // with trusted data ({call_targets}), make sure to avoid an OOB access.
   int checked_feedback_length = feedback->length();
-  SBXCHECK_EQ(checked_feedback_length, call_targets.size() * 2);
+  // The first slot is reserved for total invocation count.
+  SBXCHECK_EQ(checked_feedback_length, call_targets.size() * 2 + 1);
   FeedbackMaker fm(isolate_, instance_data_, func_index,
                    checked_feedback_length / 2);
-  for (int i = 0; i < checked_feedback_length; i += 2) {
-    uint32_t sentinel_or_target = call_targets[i / 2];
+  for (int i = FeedbackConstants::kHeaderSlots; i < checked_feedback_length;
+       i += FeedbackConstants::kSlotsPerInstruction) {
+    uint32_t sentinel_or_target =
+        call_targets[(i - FeedbackConstants::kHeaderSlots) /
+                     FeedbackConstants::kSlotsPerInstruction];
     Tagged<Object> first_slot = feedback->get(i);
     Tagged<Object> second_slot = feedback->get(i + 1);
 
@@ -1607,6 +1611,8 @@ void TransitiveTypeFeedbackProcessor::ProcessFunction(int func_index) {
   DCHECK_EQ(result.size(),
             feedback_for_function_[func_index].call_targets.size());
   feedback_for_function_[func_index].feedback_vector = std::move(result);
+  feedback_for_function_[func_index].num_invocations =
+      Cast<Smi>(feedback->get(0)).value();
 }
 
 void TriggerTierUp(Isolate* isolate,
