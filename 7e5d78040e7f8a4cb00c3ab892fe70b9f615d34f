@@ -16,6 +16,23 @@
       "message": "Thanks, landing",
       "revId": "7e5d78040e7f8a4cb00c3ab892fe70b9f615d34f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "837da011_f47ef20f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-09-22T16:02:52Z",
+      "side": 1,
+      "message": "I still forget about this 2 reviewer requirement for external contributions.\nJakob, PTAL",
+      "revId": "7e5d78040e7f8a4cb00c3ab892fe70b9f615d34f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
