@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6047e34e_a3e55dc6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2025-09-22T08:59:10Z",
+      "side": 1,
+      "message": "Your approval was removed due to nontrivial changes. PTAL.",
+      "revId": "5110b887a95088d488f2302ce0f4739e20c6b832",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
