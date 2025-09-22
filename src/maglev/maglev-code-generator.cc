@@ -1499,10 +1499,12 @@ class MaglevFrameTranslationBuilder {
   void BuildConsString(const VirtualObject* object,
                        const InputLocation*& input_location,
                        const VirtualObjectList& virtual_objects) {
-    auto cons_string = object->cons_string();
+    DCHECK_EQ(object->object_type(), vobj::ObjectType::kConsString);
     translation_array_builder_->StringConcat();
-    BuildNestedValue(cons_string.first(), input_location, virtual_objects);
-    BuildNestedValue(cons_string.second(), input_location, virtual_objects);
+    BuildNestedValue(object->get(ConsString::kFirstOffset), input_location,
+                     virtual_objects);
+    BuildNestedValue(object->get(ConsString::kSecondOffset), input_location,
+                     virtual_objects);
   }
 
   void BuildFixedDoubleArray(uint32_t length,
@@ -1561,6 +1563,9 @@ class MaglevFrameTranslationBuilder {
     if (object->type() == VirtualObject::kHeapNumber) {
       return BuildHeapNumber(object->number());
     }
+    if (object->object_type() == vobj::ObjectType::kConsString) {
+      return BuildConsString(object, input_location, virtual_objects);
+    }
     int dup_id =
         GetDuplicatedId(reinterpret_cast<intptr_t>(object->allocation()));
     if (dup_id != kNotDuplicated) {
@@ -1571,10 +1576,9 @@ class MaglevFrameTranslationBuilder {
     }
     switch (object->type()) {
       case VirtualObject::kHeapNumber:
+      case VirtualObject::kConsString:
         // Handled above.
         UNREACHABLE();
-      case VirtualObject::kConsString:
-        return BuildConsString(object, input_location, virtual_objects);
       case VirtualObject::kFixedDoubleArray:
         return BuildFixedDoubleArray(object->double_elements_length(),
                                      object->double_elements());
@@ -1640,6 +1644,8 @@ class MaglevFrameTranslationBuilder {
               translation_array_builder_->StoreOptimizedOut();
               input_location++;
             } else {
+              printf("%d ", i);
+              value->Print();
               BuildDeoptFrameSingleValue(value, input_location,
                                          virtual_objects);
             }

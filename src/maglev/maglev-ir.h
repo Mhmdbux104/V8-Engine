@@ -2852,7 +2852,10 @@ class ValueNode : public Node {
   // Used by the register allocator. Only available at the backend.
   void SetHint(compiler::InstructionOperand hint);
 
-  /* For constants only. */
+  // Only returns a value for constants.
+  std::optional<DirectHandle<Object>> TryReify(LocalIsolate* isolate) const;
+
+  // For constants only.
   void LoadToRegister(MaglevAssembler*, Register) const;
   void LoadToRegister(MaglevAssembler*, DoubleRegister) const;
   void DoLoadToRegister(MaglevAssembler*, Register) const;
@@ -6098,12 +6101,23 @@ class CreateShallowObjectLiteral
 
 namespace vobj {
 
+// The type of a VirtualObject. Most objects are simply kDefault; but some, such
+// as ConsString, require special handling.
+enum class ObjectType {
+  kDefault,
+  kConsString,
+};
+
 // The type of a VirtualObject field. Extend as needed.
 enum class FieldType {
   kNone,
   kTagged,
   kTrustedPointer,
   kInt32,
+  // TODO(jgruber): Do we want to distinguish between signed/unsigned here?
+  // For now, do so to keep our options open, but consider merging this with
+  // kInt32.
+  kUint32,
   kFloat64,
 };
 
@@ -6114,6 +6128,7 @@ constexpr int FieldSizeOf(FieldType type) {
     case FieldType::kTrustedPointer:
       return kTrustedPointerSize;
     case FieldType::kInt32:
+    case FieldType::kUint32:
       return kInt32Size;
     case FieldType::kFloat64:
       return kDoubleSize;
@@ -6142,14 +6157,18 @@ struct Field {
 class ObjectLayout {
  public:
   explicit constexpr ObjectLayout(
-      int header_size, base::Vector<const Field> header_fields,
+      int header_size, ObjectType object_type,
+      base::Vector<const Field> header_fields,
       base::Vector<const int32_t> offset_to_slot_map, FieldType body_field_type)
       : header_size(header_size),
+        object_type(object_type),
         header_fields(header_fields),
         body_field_type(body_field_type),
         offset_to_slot_map(offset_to_slot_map) {}
 
   int header_size;
+
+  ObjectType object_type;
 
   // Describes all fields that are part of the static object header.
   base::Vector<const Field> header_fields;
@@ -6236,24 +6255,24 @@ constexpr auto MakeOffsetToSlotMap(const std::array<Field, N>& fields) {
 
 // Note this helper picks up a few things which are assumed to have been
 // previously defined, such as kBodyFieldType.
-#define DEF_SHAPE(BASE, FIELD_LIST)                                         \
-  enum HeaderSlots {                                                        \
-    last_base_header_slot = BASE::last_header_slot,                         \
-    FIELD_LIST(DEF_SHAPE_FIELD_ENUM) header_slot_count,                     \
-    last_header_slot = header_slot_count - 1,                               \
-  };                                                                        \
-  FIELD_LIST(DEF_SHAPE_FIELD_DESC)                                          \
-  static constexpr auto kFields = vobj::detail::ExtendFieldArray(           \
-      BASE::kFields FIELD_LIST(DEF_SHAPE_FIELD_LIST));                      \
-  FIELD_LIST(DEF_SHAPE_STATIC_ASSERTS)                                      \
-  static_assert(kFields.size() == header_slot_count);                       \
-  static constexpr int kHeaderSize =                                        \
-      kFields.back().offset + FieldSizeOf(kFields.back().type);             \
-  static constexpr auto kOffsetToSlotMap =                                  \
-      vobj::detail::MakeOffsetToSlotMap<kHeaderSize>(kFields);              \
-  static constexpr vobj::ObjectLayout kObjectLayout {                       \
-    kHeaderSize, base::VectorOf(kFields), base::VectorOf(kOffsetToSlotMap), \
-        kBodyFieldType                                                      \
+#define DEF_SHAPE(BASE, FIELD_LIST)                               \
+  enum HeaderSlots {                                              \
+    last_base_header_slot = BASE::last_header_slot,               \
+    FIELD_LIST(DEF_SHAPE_FIELD_ENUM) header_slot_count,           \
+    last_header_slot = header_slot_count - 1,                     \
+  };                                                              \
+  FIELD_LIST(DEF_SHAPE_FIELD_DESC)                                \
+  static constexpr auto kFields = vobj::detail::ExtendFieldArray( \
+      BASE::kFields FIELD_LIST(DEF_SHAPE_FIELD_LIST));            \
+  FIELD_LIST(DEF_SHAPE_STATIC_ASSERTS)                            \
+  static_assert(kFields.size() == header_slot_count);             \
+  static constexpr int kHeaderSize =                              \
+      kFields.back().offset + FieldSizeOf(kFields.back().type);   \
+  static constexpr auto kOffsetToSlotMap =                        \
+      vobj::detail::MakeOffsetToSlotMap<kHeaderSize>(kFields);    \
+  static constexpr vobj::ObjectLayout kObjectLayout {             \
+    kHeaderSize, kObjectType, base::VectorOf(kFields),            \
+        base::VectorOf(kOffsetToSlotMap), kBodyFieldType          \
   }
 
 // This helps DEF_SHAPE handle the initial object hierarchy root.
@@ -6273,6 +6292,7 @@ struct VirtualHeapObjectShape {
   // * FixedArray elements.
   // * In-object properties.
   static constexpr bool kInstancesHaveStaticSize = true;
+  static constexpr vobj::ObjectType kObjectType = vobj::ObjectType::kDefault;
   static constexpr vobj::FieldType kBodyFieldType = vobj::FieldType::kNone;
 #define FIELD_LIST(V) V(map, HeapObject::kMapOffset, vobj::FieldType::kTagged)
   DEF_SHAPE(Base, FIELD_LIST);
@@ -6312,22 +6332,6 @@ class VirtualObject : public FixedInputValueNodeT<0, VirtualObject> {
     return out;
   }
 
-  struct VirtualConsString {
-    ValueNode* first() const { return data[0]; }
-    ValueNode* second() const { return data[1]; }
-    // Length and map are stored for constant folding but not actually part of
-    // the virtual object as they are not needed to materialize the cons string.
-    ValueNode* map;
-    ValueNode* length;
-    std::array<ValueNode*, 2> data;
-  };
-
-  explicit VirtualObject(uint64_t bitfield, int id,
-                         const VirtualConsString& cons_string)
-      : Base(bitfield), id_(id), type_(kConsString), cons_string_(cons_string) {
-    DCHECK(!has_static_map());
-  }
-
   explicit VirtualObject(uint64_t bitfield, compiler::MapRef map, int id,
                          uint32_t slot_count, ValueNode** slots)
       : VirtualObject(bitfield, map, id, vobj::kNoObjectLayout, slot_count,
@@ -6357,27 +6361,30 @@ class VirtualObject : public FixedInputValueNodeT<0, VirtualObject> {
   explicit VirtualObject(uint64_t bitfield, uint32_t id,
                          MaglevGraphBuilder* builder,
                          const vobj::ObjectLayout* object_layout,
-                         compiler::MapRef map, uint32_t slot_count);
+                         compiler::OptionalMapRef map, uint32_t slot_count);
 
   // Should ideally be private since it's only used by this class; but that's
   // not possible because allocation goes through NodeBase::New.
-  explicit VirtualObject(uint64_t bitfield, compiler::MapRef map, int id,
-                         const vobj::ObjectLayout* object_layout,
+  explicit VirtualObject(uint64_t bitfield, compiler::OptionalMapRef map,
+                         int id, const vobj::ObjectLayout* object_layout,
                          uint32_t slot_count, ValueNode** slots)
       : Base(bitfield),
         map_(map),
         id_(id),
         type_(kDefault),
         slots_({slot_count, slots}),
-        object_layout_(object_layout) {
-    DCHECK(has_static_map());
-  }
+        object_layout_(object_layout) {}
 
   void SetValueLocationConstraints() { UNREACHABLE(); }
   void GenerateCode(MaglevAssembler*, const ProcessingState&) { UNREACHABLE(); }
   void PrintParams(std::ostream&) const;
 
+  // TODO(jgruber): Consider removing this once all objects satisfy
+  // is_new_style_vobj.
   constexpr bool has_static_map() const {
+    if (is_new_style_vobj()) {
+      return object_type() != vobj::ObjectType::kConsString;
+    }
     switch (type_) {
       case kDefault:
       case kHeapNumber:
@@ -6395,6 +6402,8 @@ class VirtualObject : public FixedInputValueNodeT<0, VirtualObject> {
   // TODO(jgruber): Remove this, and always fetch the map from the slot
   // constant, once HeapNumber and FixedDoubleArray are gone.
   compiler::MapRef map_from_slot(compiler::JSHeapBroker* broker) const;
+  compiler::OptionalMapRef TryGetMapFromSlot(
+      compiler::JSHeapBroker* broker) const;
 
   Type type() const { return type_; }
   uint32_t id() const { return id_; }
@@ -6455,16 +6464,6 @@ class VirtualObject : public FixedInputValueNodeT<0, VirtualObject> {
     slots_.data[offset / kTaggedSize] = value;
   }
 
-  ValueNode* string_length() const {
-    DCHECK_EQ(type_, kConsString);
-    return cons_string_.length;
-  }
-
-  const VirtualConsString& cons_string() const {
-    DCHECK_EQ(type_, kConsString);
-    return cons_string_;
-  }
-
   void ClearSlotsAfter(int last_init_offset, ValueNode* clear_value) {
     DCHECK_EQ(type_, kDefault);
     int last_init_slot = is_new_style_vobj()
@@ -6520,13 +6519,7 @@ class VirtualObject : public FixedInputValueNodeT<0, VirtualObject> {
           }
           break;
         case kConsString:
-          callback(cons_string_.data[0],
-                   vobj::Field{offsetof(ConsString, first_),
-                               vobj::FieldType::kTagged});
-          callback(cons_string_.data[1],
-                   vobj::Field{offsetof(ConsString, second_),
-                               vobj::FieldType::kTagged});
-          break;
+          UNREACHABLE();
         case kHeapNumber:
         case kFixedDoubleArray:
           break;
@@ -6550,13 +6543,7 @@ class VirtualObject : public FixedInputValueNodeT<0, VirtualObject> {
           }
           break;
         case kConsString:
-          callback(cons_string_.data[0],
-                   vobj::Field{offsetof(ConsString, first_),
-                               vobj::FieldType::kTagged});
-          callback(cons_string_.data[1],
-                   vobj::Field{offsetof(ConsString, second_),
-                               vobj::FieldType::kTagged});
-          break;
+          UNREACHABLE();
         case kHeapNumber:
         case kFixedDoubleArray:
           break;
@@ -6639,6 +6626,11 @@ class VirtualObject : public FixedInputValueNodeT<0, VirtualObject> {
     return slots_.count;
   }
 
+  vobj::ObjectType object_type() const {
+    if (!is_new_style_vobj()) return vobj::ObjectType::kDefault;
+    return object_layout_->object_type;
+  }
+
   int header_slot_count() const {
     DCHECK_EQ(type_, kDefault);
     return static_cast<int>(object_layout_->header_fields.size());
@@ -6705,6 +6697,9 @@ class VirtualObject : public FixedInputValueNodeT<0, VirtualObject> {
     return vobj::Field{i, offset, object_layout_->body_field_type};
   }
 
+  static ValueNode* InitialFieldValue(MaglevGraphBuilder* builder,
+                                      vobj::FieldType type);
+
   struct DoubleArray {
     uint32_t length;
     compiler::FixedDoubleArrayRef values;
@@ -6724,7 +6719,6 @@ class VirtualObject : public FixedInputValueNodeT<0, VirtualObject> {
     Float64 number_;
     DoubleArray double_array_;
     ObjectFields slots_;
-    VirtualConsString cons_string_;
   };
   const vobj::ObjectLayout* object_layout_ = nullptr;
   mutable InlinedAllocation* allocation_ = nullptr;
@@ -6860,6 +6854,38 @@ struct VirtualSloppyArgumentsElementsShape : VirtualFixedArrayShape {
 #define FIELD_LIST(V)                                         \
   V(context, offsetof(T, context_), vobj::FieldType::kTagged) \
   V(arguments, offsetof(T, arguments_), vobj::FieldType::kTagged)
+  DEF_SHAPE(Base, FIELD_LIST);
+#undef FIELD_LIST
+};
+
+struct VirtualPrimitiveHeapObjectShape : VirtualHeapObjectShape {};
+
+struct VirtualNameShape : VirtualPrimitiveHeapObjectShape {
+  using Base = VirtualPrimitiveHeapObjectShape;
+  using T = Name;
+#define FIELD_LIST(V) \
+  V(raw_hash_field, offsetof(T, raw_hash_field_), vobj::FieldType::kUint32)
+  DEF_SHAPE(Base, FIELD_LIST);
+#undef FIELD_LIST
+};
+
+struct VirtualStringShape : VirtualNameShape {
+  using Base = VirtualNameShape;
+  using T = String;
+#define FIELD_LIST(V) V(length, offsetof(T, length_), vobj::FieldType::kInt32)
+  DEF_SHAPE(Base, FIELD_LIST);
+#undef FIELD_LIST
+};
+
+struct VirtualConsStringShape : VirtualNameShape {
+  using Base = VirtualStringShape;
+  using T = ConsString;
+  // Special handling needed; the map may be non-constant, and deopt
+  // materialization uses a special path.
+  static constexpr vobj::ObjectType kObjectType = vobj::ObjectType::kConsString;
+#define FIELD_LIST(V)                                     \
+  V(first, offsetof(T, first_), vobj::FieldType::kTagged) \
+  V(second, offsetof(T, second_), vobj::FieldType::kTagged)
   DEF_SHAPE(Base, FIELD_LIST);
 #undef FIELD_LIST
 };
