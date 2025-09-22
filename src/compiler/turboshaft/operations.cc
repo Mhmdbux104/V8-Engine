@@ -890,6 +890,18 @@ void CallOp::Validate(const Graph& graph) const {
   // "ifndef GOOGLE3" check), which requires linking the dynamically generated
   // builtins-effects.cc in the final v8 binary.
 #ifndef GOOGLE3
+  if (const ConstantOp* target_ptr_cst =
+          graph.Get(callee()).TryCast<Opmask::kWasmStubCallConstant>()) {
+    uint64_t target_val = target_ptr_cst->integral();
+    DCHECK_LE(target_val, Builtins::kBuiltinCount);
+    if (!callee_effects.can_allocate &&
+        BuiltinCanAllocate(static_cast<Builtin>(target_val))) {
+      PrintF("Wasm builtin call lacks 'can_allocate' annotation: %s\n",
+             Builtins::name(static_cast<Builtin>(target_val)));
+    }
+    CHECK_IMPLIES(!callee_effects.can_allocate,
+                  !BuiltinCanAllocate(static_cast<Builtin>(target_val)));
+  }
   if (!graph.has_broker()) return;
   if (const ConstantOp* target =
           graph.Get(callee()).TryCast<Opmask::kHeapConstant>()) {
