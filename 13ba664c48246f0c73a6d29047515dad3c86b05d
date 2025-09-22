@@ -3,6 +3,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "b4e327ef_4c094568",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-09-22T07:22:54Z",
+      "side": 1,
+      "message": "LGTM!",
+      "revId": "13ba664c48246f0c73a6d29047515dad3c86b05d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "d0cd4134_e0054df4",
         "filename": "src/maglev/maglev-ir.h",
         "patchSetId": 2
@@ -14,6 +31,24 @@
       "writtenOn": "2025-09-22T06:51:26Z",
       "side": 1,
       "message": "We could also do another pass after the current CL chain and make all size/index types unsigned.",
+      "revId": "13ba664c48246f0c73a6d29047515dad3c86b05d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d967607_d15cd4f6",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 6159,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-09-22T07:22:54Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "d0cd4134_e0054df4",
       "revId": "13ba664c48246f0c73a6d29047515dad3c86b05d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
