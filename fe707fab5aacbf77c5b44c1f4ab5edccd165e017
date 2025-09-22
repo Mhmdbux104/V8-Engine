@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "98886fc1_8f72e6ff",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 8663,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-09-22T06:20:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b52071eb_665b40dd",
+      "range": {
+        "startLine": 8663,
+        "startChar": 0,
+        "endLine": 8663,
+        "endChar": 12
+      },
+      "revId": "fe707fab5aacbf77c5b44c1f4ab5edccd165e017",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5b70389c_a8e13293",
@@ -54,6 +78,30 @@
       "writtenOn": "2025-09-19T12:19:37Z",
       "side": 1,
       "message": "Is this because we don\u0027t support Int32 and Float64 yet?",
+      "range": {
+        "startLine": 8677,
+        "startChar": 0,
+        "endLine": 8683,
+        "endChar": 55
+      },
+      "revId": "fe707fab5aacbf77c5b44c1f4ab5edccd165e017",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc63fb50_118f68b3",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 8683,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-09-22T06:20:42Z",
+      "side": 1,
+      "message": "Yes, this will be relaxed in upcoming work.",
+      "parentUuid": "5b70389c_a8e13293",
       "range": {
         "startLine": 8677,
         "startChar": 0,
