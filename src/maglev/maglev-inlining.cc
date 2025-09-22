@@ -13,6 +13,7 @@
 #include "src/maglev/maglev-graph-processor.h"
 #include "src/maglev/maglev-ir.h"
 #include "src/maglev/maglev-post-hoc-optimizations-processors.h"
+#include "src/maglev/maglev-range-analysis.h"
 #include "src/maglev/maglev-reducer-inl.h"
 
 namespace v8::internal::maglev {
@@ -136,6 +137,8 @@ bool MaglevInliner::InlineCallSites() {
 }
 
 void MaglevInliner::RunOptimizer() {
+  NodeRanges ranges(graph_);
+  USE(ranges);
   RecomputeKnownNodeAspectsProcessor kna_processor(graph_);
   MaglevGraphOptimizer optimizer(graph_, kna_processor);
   GraphMultiProcessor<MaglevGraphOptimizer&,
