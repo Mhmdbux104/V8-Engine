@@ -2676,6 +2676,15 @@ void MacroAssembler::ResolveWasmCodePointer(Register target,
   Register scratch = temps.AcquireX();
   Mov(scratch, global_jump_table);
 #ifdef V8_ENABLE_SANDBOX
+  // Mask `target` to be within [0, WasmCodePointerTable::kMaxWasmCodePointers).
+  static_assert(wasm::WasmCodePointerTable::kMaxWasmCodePointers <
+                (kMaxUInt32 << 4));
+  static_assert(base::bits::IsPowerOfTwo(
+      wasm::WasmCodePointerTable::kMaxWasmCodePointers));
+  And(target.W(), target.W(),
+      wasm::WasmCodePointerTable::kMaxWasmCodePointers - 1);
+
+  // Shift to multiply by `sizeof(WasmCodePointerTableEntry)`.
   static_assert(sizeof(wasm::WasmCodePointerTableEntry) == 16);
   Add(target, scratch, Operand(target, LSL, 4));
   Ldr(scratch,
@@ -2716,9 +2725,19 @@ void MacroAssembler::CallWasmCodePointerNoSignatureCheck(Register target) {
   UseScratchRegisterScope temps(this);
   Register scratch = temps.AcquireX();
   Mov(scratch, global_jump_table);
-  constexpr unsigned int kEntrySizeLog2 =
-      std::bit_width(sizeof(wasm::WasmCodePointerTableEntry)) - 1;
-  Add(target, scratch, Operand(target, LSL, kEntrySizeLog2));
+
+  // Mask `target` to be within [0, WasmCodePointerTable::kMaxWasmCodePointers).
+  static_assert(wasm::WasmCodePointerTable::kMaxWasmCodePointers <
+                (kMaxUInt32 << 4));
+  static_assert(base::bits::IsPowerOfTwo(
+      wasm::WasmCodePointerTable::kMaxWasmCodePointers));
+  And(target.W(), target.W(),
+      wasm::WasmCodePointerTable::kMaxWasmCodePointers - 1);
+
+  // Shift to multiply by `sizeof(WasmCodePointerTableEntry)`.
+  static_assert(sizeof(wasm::WasmCodePointerTableEntry) == 16);
+  Add(target, scratch, Operand(target, LSL, 4));
+
   Ldr(target, MemOperand(target));
 
   Call(target);
