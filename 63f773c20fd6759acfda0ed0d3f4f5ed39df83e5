@@ -16,6 +16,132 @@
       "message": "PTAL.",
       "revId": "63f773c20fd6759acfda0ed0d3f4f5ed39df83e5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2de30410_750360f7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-22T10:15:07Z",
+      "side": 1,
+      "message": "LGTMBDNLGTTB: Looks Good To Me But Does Not Look Good To The Bots...",
+      "revId": "63f773c20fd6759acfda0ed0d3f4f5ed39df83e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e0c6727_bee55360",
+        "filename": "src/compiler/turboshaft/builtin-call-descriptors.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 759,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-22T10:15:07Z",
+      "side": 1,
+      "message": "😭",
+      "range": {
+        "startLine": 759,
+        "startChar": 7,
+        "endLine": 759,
+        "endChar": 23
+      },
+      "revId": "63f773c20fd6759acfda0ed0d3f4f5ed39df83e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae958bc9_51daa044",
+        "filename": "src/compiler/turboshaft/builtin-call-descriptors.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 876,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-22T10:15:07Z",
+      "side": 1,
+      "message": "For builtins that flatten strings, an explicit CanAllocate would make sense imo (rather than just relying on CanThrowOrTrap setting CanAllocate). Wdyt?",
+      "revId": "63f773c20fd6759acfda0ed0d3f4f5ed39df83e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fcf1ad12_280c7a2e",
+        "filename": "src/compiler/turboshaft/growable-stacks-reducer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-22T10:15:07Z",
+      "side": 1,
+      "message": "Same thing: should distinguish loops \u0026 function entry",
+      "range": {
+        "startLine": 69,
+        "startChar": 59,
+        "endLine": 69,
+        "endChar": 73
+      },
+      "revId": "63f773c20fd6759acfda0ed0d3f4f5ed39df83e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "210592c8_678a27e8",
+        "filename": "src/compiler/turboshaft/operations.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 899,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-22T10:15:07Z",
+      "side": 1,
+      "message": "I\u0027m guessing that this should be behind a `#ifdef WASM` of some kind",
+      "range": {
+        "startLine": 893,
+        "startChar": 0,
+        "endLine": 899,
+        "endChar": 3
+      },
+      "revId": "63f773c20fd6759acfda0ed0d3f4f5ed39df83e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e096de9d_6db830be",
+        "filename": "src/compiler/turboshaft/stack-check-lowering-reducer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-22T10:15:07Z",
+      "side": 1,
+      "message": "As discussed offline, this looks wrong for loops. Function entry stack checks have more or less any side effects, but loop stack checks shouldn\u0027t allocate.",
+      "range": {
+        "startLine": 119,
+        "startChar": 42,
+        "endLine": 119,
+        "endChar": 58
+      },
+      "revId": "63f773c20fd6759acfda0ed0d3f4f5ed39df83e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
