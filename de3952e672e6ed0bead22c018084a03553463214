@@ -217,6 +217,30 @@
       },
       "revId": "de3952e672e6ed0bead22c018084a03553463214",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aea9bca7_d1b8c12a",
+        "filename": "src/compiler/backend/riscv/instruction-selector-riscv64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1916,
+      "author": {
+        "id": 4043735
+      },
+      "writtenOn": "2025-09-22T11:45:22Z",
+      "side": 1,
+      "message": "typo: lbu a8, 6(a0)",
+      "parentUuid": "cf31449b_898228fb",
+      "range": {
+        "startLine": 1911,
+        "startChar": 2,
+        "endLine": 1916,
+        "endChar": 3
+      },
+      "revId": "de3952e672e6ed0bead22c018084a03553463214",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
