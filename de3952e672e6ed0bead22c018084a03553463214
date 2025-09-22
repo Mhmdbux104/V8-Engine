@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5778dcf8_91637ea8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4043735
+      },
+      "writtenOn": "2025-09-22T11:44:02Z",
+      "side": 1,
+      "message": "I will remove the useless argument in other patch.",
+      "parentUuid": "6212932b_5eca444c",
+      "revId": "de3952e672e6ed0bead22c018084a03553463214",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "54582e8c_4ec7862e",
@@ -91,6 +109,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ce33a261_1c258f05",
+        "filename": "src/compiler/backend/riscv/instruction-selector-riscv64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1788,
+      "author": {
+        "id": 4043735
+      },
+      "writtenOn": "2025-09-22T11:44:02Z",
+      "side": 1,
+      "message": "I think the IsNodeUnsigned function is to check whether the value of 2 inputs are within the range of 0~0x7FFFFFFF. This means that after a 32-bit left shift, its sign bit will not change.",
+      "parentUuid": "9029d877_630e7f11",
+      "revId": "de3952e672e6ed0bead22c018084a03553463214",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9bd211c5_a1cfbc8f",
         "filename": "src/compiler/backend/riscv/instruction-selector-riscv64.cc",
         "patchSetId": 2
@@ -114,6 +150,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a43de841_f2ba218c",
+        "filename": "src/compiler/backend/riscv/instruction-selector-riscv64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1861,
+      "author": {
+        "id": 4043735
+      },
+      "writtenOn": "2025-09-22T11:44:02Z",
+      "side": 1,
+      "message": "This is a comparison of 32-bit data, but it is running on a 64-bit platform. The left shift by 32 bits here is intended to preserve its sign bit unchanged when extending its 32-bit data to 64-bit. Or rather, it is another variant of the sign extension operation.",
+      "parentUuid": "9bd211c5_a1cfbc8f",
+      "range": {
+        "startLine": 1858,
+        "startChar": 0,
+        "endLine": 1861,
+        "endChar": 38
+      },
+      "revId": "de3952e672e6ed0bead22c018084a03553463214",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bccfd95e_ea564e1e",
         "filename": "src/compiler/backend/riscv/instruction-selector-riscv64.cc",
         "patchSetId": 2
@@ -125,6 +185,30 @@
       "writtenOn": "2025-09-18T08:36:59Z",
       "side": 1,
       "message": "I think that this needs some comments. What is CanUseOptimizedWord32Compare checking, really? What does it allow VisitOptimizedWord32Compare to do that VisitFullWord32Compare isn\u0027t allowed to do?",
+      "range": {
+        "startLine": 1911,
+        "startChar": 2,
+        "endLine": 1916,
+        "endChar": 3
+      },
+      "revId": "de3952e672e6ed0bead22c018084a03553463214",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf31449b_898228fb",
+        "filename": "src/compiler/backend/riscv/instruction-selector-riscv64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1916,
+      "author": {
+        "id": 4043735
+      },
+      "writtenOn": "2025-09-22T11:44:02Z",
+      "side": 1,
+      "message": "If both values are within the range of 0 to 0x7FFFFFFF, then even after a 32-bit left shift operation, their sign bits will not change—meaning the left shift operation is effectively meaningless for them. So we can remove these slli instrutions here.\n```\nlbu  a8, 4(a0)\nlbu  a9, 6(a0)\nslli a8, a8, 32\nslli a9, a9, 32\nbeq  a8, a9, 8\n```\nto\n```\nlbu  a8, 4(a0)\nlbu  a9, 8(a0)\nbeq  a8, a9, 8\n```",
+      "parentUuid": "bccfd95e_ea564e1e",
       "range": {
         "startLine": 1911,
         "startChar": 2,
