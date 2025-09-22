@@ -16,6 +16,23 @@
       "message": "Turned the flag off again as I will flip it in a separate CL.\n\nAlso added some tests for AddressRegion",
       "revId": "e6bb2a897b7fe3dc0089f269d0e39784d61efa39",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c2bf2a9_f34a8ca5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-09-22T12:43:15Z",
+      "side": 1,
+      "message": "lgtm, nice!",
+      "revId": "e6bb2a897b7fe3dc0089f269d0e39784d61efa39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
