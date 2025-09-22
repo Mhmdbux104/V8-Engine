@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "44af0937_fcbc6794",
+        "filename": "test/mjsunit/regexp-444637793.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1592783
+      },
+      "writtenOn": "2025-09-22T15:47:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6735bafc_e13cd4d0",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "a66d672d5fed19f73112e8b4326cf873428e3cc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "284c4f6a_55ac9586",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4819f910_cf4562b2",
+        "filename": "test/mjsunit/regexp-444637793.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1592783
+      },
+      "writtenOn": "2025-09-22T15:47:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "284c4f6a_55ac9586",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 72
+      },
+      "revId": "a66d672d5fed19f73112e8b4326cf873428e3cc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "786b3a60_03b34fea",
@@ -77,6 +125,30 @@
       "writtenOn": "2025-09-22T10:13:40Z",
       "side": 1,
       "message": "This needs formatting. Please run `git cl format --js`.",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 120
+      },
+      "revId": "a66d672d5fed19f73112e8b4326cf873428e3cc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad2ea00c_2d5a56cb",
+        "filename": "test/mjsunit/regexp-444637793.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1592783
+      },
+      "writtenOn": "2025-09-22T15:47:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "786b3a60_03b34fea",
       "range": {
         "startLine": 10,
         "startChar": 0,
