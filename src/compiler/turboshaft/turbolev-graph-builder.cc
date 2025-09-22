@@ -56,6 +56,7 @@
 #include "src/maglev/maglev-ir.h"
 #include "src/maglev/maglev-phi-representation-selector.h"
 #include "src/maglev/maglev-post-hoc-optimizations-processors.h"
+#include "src/maglev/maglev-range-analysis.h"
 #include "src/maglev/maglev-truncation.h"
 #include "src/objects/contexts.h"
 #include "src/objects/elements-kind.h"
@@ -6537,6 +6538,15 @@ bool RunMaglevOptimizations(PipelineData* data,
 
   if (V8_UNLIKELY(ShouldPrintMaglevGraph(data))) {
     PrintMaglevGraph(*data, maglev_graph, "After phi untagging");
+  }
+
+  if (v8_flags.maglev_range_analysis) {
+    maglev::NodeRanges node_ranges(maglev_graph);
+    node_ranges.ProcessGraph();
+    if (V8_UNLIKELY(v8_flags.trace_maglev_range_analysis)) {
+      node_ranges.Print();
+    }
+    // TODO(victorgomes): Run MaglevOptimizer with NodeRanges.
   }
 
   // Escape analysis.
