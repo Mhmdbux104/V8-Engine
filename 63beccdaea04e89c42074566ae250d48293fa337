@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17691ceb_ddd8b04b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-09-22T13:05:09Z",
+      "side": 1,
+      "message": "As discussed offline, this is the first part of the fix. https://crrev.com/c/6972023 will be the second part.",
+      "revId": "63beccdaea04e89c42074566ae250d48293fa337",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
