@@ -33,6 +33,24 @@
       "message": "I think this case also can optimized by jal if offset is int12.",
       "revId": "2cb0fcf1998302e443759f53921230ffa34b6948",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4fbd90a2_f935836e",
+        "filename": "src/codegen/riscv/assembler-riscv.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 609,
+      "author": {
+        "id": 4043735
+      },
+      "writtenOn": "2025-09-23T02:29:57Z",
+      "side": 1,
+      "message": "This was also optimized before, but it was reverted due to safepoint concerns. I think we should change it from \"auipc + jal\" to \"nop + jal\", so that the position of the jump instruction remains unchanged, thus avoiding any impact on safepoints and similar mechanisms. Meanwhile, I suggest resubmitting this change in a separate patch.",
+      "parentUuid": "b92a7161_424dfbbf",
+      "revId": "2cb0fcf1998302e443759f53921230ffa34b6948",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
