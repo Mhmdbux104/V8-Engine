@@ -720,6 +720,269 @@ void RegExpMacroAssemblerX64::SkipUntilBitInTable(
   __ jmp(&scalar_repeat);
 }
 
+namespace {
+void Pcmpeq(MacroAssembler* masm, XMMRegister dest, XMMRegister src1,
+            XMMRegister src2, int width) {
+  switch (width) {
+    case 1:
+      masm->Pcmpeqb(dest, src1, src2);
+      break;
+    case 2:
+      masm->Pcmpeqw(dest, src1, src2);
+      break;
+    case 4:
+      masm->Pcmpeqd(dest, src1, src2);
+      break;
+    default:
+      UNREACHABLE();
+  }
+}
+}  // namespace
+
+void RegExpMacroAssemblerX64::SkipUntilOneOfMasked(
+    int cp_offset, int advance_by, unsigned both_chars, unsigned both_mask,
+    int max_offset, unsigned chars1, unsigned mask1, unsigned chars2,
+    unsigned mask2, Label* on_match1, Label* on_match2, Label* on_failure) {
+  Label scalar_repeat;
+  const bool use_simd = SkipUntilOneOfMaskedUseSimd(advance_by);
+  const int character_count =
+      4 - base::bits::CountLeadingZeros32(both_chars) / CHAR_BIT;
+  DCHECK_EQ(character_count,
+            4 - base::bits::CountLeadingZeros32(both_mask) / CHAR_BIT);
+  DCHECK_EQ(character_count, 4);  // TODO(pthier): Support other variants.
+  DCHECK_EQ(mode_, LATIN1);       // TODO(pthier): Support 2-byte.
+  if (use_simd) {
+    // We load the 16 characters from the subject into 4 different vector
+    // registers, each offset by 1. This is required as we want to check 4
+    // contiguous characters.
+    // E.g. "This is a sample subject" will be loaded as:
+    // input_vec1 = "This is a sample"
+    // input_vec2 = "his is a sample "
+    // input_vec3 = "is is a sample s"
+    // input_vec4 = "s is a sample su"
+    // We then check each of these vectors against both_mask and both_chars
+    // (each containing 4 characters). Whenever we find a match, we simply
+    // delegate the task of finding the exact match index to the scalar version
+    // (getting the correct index from vector registers is complicated and
+    // slower).
+    Label simd_repeat, scalar, scalar_after_simd, found;
+    static constexpr int kVectorSize = 16;
+    const int kCharsPerVector = kVectorSize / char_size();
+
+    // Fallback to scalar version if there are less than kCharsPerVector +
+    // character_count - 1 chars left in the subject. We subtract 1 from
+    // kCharsPerVector because CheckPosition assumes we are reading 1 character
+    // plus max_offset. So the -1 is the the character that is assumed to be
+    // read by default.
+    const int max_stride_offset =
+        max_offset + kCharsPerVector - 1 + character_count - 1;
+    CheckPosition(max_stride_offset, &scalar);
+
+    // Spill callee-saved XMM registers.
+    // TODO(pthier): Consider spilling callee-saved XXM registers in the
+    // prologue if more optimizations need them.
+    __ subq(rsp, Immediate(6 * kVectorSize));
+    __ movupd(Operand(rsp, 0), xmm6);
+    __ movupd(Operand(rsp, 1 * kVectorSize), xmm7);
+    __ movupd(Operand(rsp, 2 * kVectorSize), xmm8);
+    __ movupd(Operand(rsp, 3 * kVectorSize), xmm9);
+    __ movupd(Operand(rsp, 4 * kVectorSize), xmm10);
+    __ movupd(Operand(rsp, 5 * kVectorSize), xmm11);
+
+    // Load constants.
+    Register scratch = r11;
+    XMMRegister scratch_vec = xmm6;
+    // Mask to splat 32-bit values across all lanes of a 128-bit vector.
+    /*
+    __ Move(scratch, 0x302010003020100);
+    __ movq(scratch_vec, scratch);
+    __ Movddup(scratch_vec, scratch_vec);
+    */
+    XMMRegister both_mask_vec = xmm0;
+    /*
+    __ Move(scratch, Immediate(both_mask));
+    __ movd(both_mask_vec, scratch);
+    __ Pshufb(both_mask_vec, both_mask_vec, scratch_vec);
+    */
+    __ Move(scratch, static_cast<uint64_t>(both_mask) << 32 | both_mask);
+    __ movq(both_mask_vec, scratch);
+    __ Movddup(both_mask_vec, both_mask_vec);
+    XMMRegister both_chars_vec = xmm1;
+    /*
+    __ Move(scratch, Immediate(both_chars));
+    __ movd(both_chars_vec, scratch);
+    __ Pshufb(both_chars_vec, both_chars_vec, scratch_vec);
+    */
+    __ Move(scratch, static_cast<uint64_t>(both_chars) << 32 | both_chars);
+    __ movq(both_chars_vec, scratch);
+    __ Movddup(both_chars_vec, both_chars_vec);
+    XMMRegister mask1_vec = xmm2;
+    /*
+    __ Move(scratch, Immediate(mask1));
+    __ movd(mask1_vec, scratch);
+    __ Pshufb(mask1_vec, mask1_vec, scratch_vec);
+    */
+    __ Move(scratch, static_cast<uint64_t>(mask1) << 32 | mask1);
+    __ movq(mask1_vec, scratch);
+    __ Movddup(mask1_vec, mask1_vec);
+    XMMRegister chars1_vec = xmm3;
+    /*
+    __ Move(scratch, Immediate(chars1));
+    __ movd(chars1_vec, scratch);
+    __ Pshufb(chars1_vec, chars1_vec, scratch_vec);
+    */
+    __ Move(scratch, static_cast<uint64_t>(chars1) << 32 | chars1);
+    __ movq(chars1_vec, scratch);
+    __ Movddup(chars1_vec, chars1_vec);
+    XMMRegister mask2_vec = xmm4;
+    /*
+    __ Move(scratch, Immediate(mask2));
+    __ movd(mask2_vec, scratch);
+    __ Pshufb(mask2_vec, mask2_vec, scratch_vec);
+    */
+    __ Move(scratch, static_cast<uint64_t>(mask2) << 32 | mask2);
+    __ movq(mask2_vec, scratch);
+    __ Movddup(mask2_vec, mask2_vec);
+    XMMRegister chars2_vec = xmm5;
+    /*
+    __ Move(scratch, Immediate(chars2));
+    __ movd(chars2_vec, scratch);
+    __ Pshufb(chars2_vec, chars2_vec, scratch_vec);
+    */
+    __ Move(scratch, static_cast<uint64_t>(chars2) << 32 | chars2);
+    __ movq(chars2_vec, scratch);
+    __ Movddup(chars2_vec, chars2_vec);
+
+    Bind(&simd_repeat);
+
+    // Load next characters into vectors.
+    XMMRegister input_vec = ReassignRegister(scratch_vec);
+    XMMRegister input_vec2 = xmm7;
+    XMMRegister input_vec3 = xmm8;
+    XMMRegister input_vec4 = xmm9;
+
+    __ Movdqu(input_vec, Operand(rsi, rdi, times_1, cp_offset));
+    __ Movdqu(input_vec2, Operand(rsi, rdi, times_1, cp_offset + 1));
+    __ Movdqu(input_vec3, Operand(rsi, rdi, times_1, cp_offset + 2));
+    __ Movdqu(input_vec4, Operand(rsi, rdi, times_1, cp_offset + 3));
+
+    // Helper to check if any of 4 input vectors matches. I.e. computes (input &
+    // mask) == characters for each input. If any input matched, |result| is set
+    // to a value != 0. We don't try to compute the exact match index, as this
+    // is rather expensive. Instead we use the scalar version to find the exact
+    // match index within a block.
+    XMMRegister result = xmm10;
+    XMMRegister tmp = xmm11;
+    auto AndCheck4CharsSimd = [&](XMMRegister res, XMMRegister characters,
+                                  XMMRegister mask) {
+      if (CpuFeatures::IsSupported(AVX)) {
+        CpuFeatureScope avx_scope(masm(), AVX);
+        __ Andps(tmp, mask, input_vec);
+        Pcmpeq(masm(), res, tmp, characters, character_count);
+        __ Andps(tmp, mask, input_vec2);
+        Pcmpeq(masm(), tmp, tmp, characters, character_count);
+        __ Orps(res, res, tmp);
+        __ Andps(tmp, mask, input_vec3);
+        Pcmpeq(masm(), tmp, tmp, characters, character_count);
+        __ Orps(res, res, tmp);
+        __ Andps(tmp, mask, input_vec4);
+        Pcmpeq(masm(), tmp, tmp, characters, character_count);
+        __ Orps(res, res, tmp);
+      } else {
+        __ Movdqa(tmp, mask);
+        __ Andps(tmp, tmp, input_vec);
+        Pcmpeq(masm(), res, tmp, characters, character_count);
+        __ Movdqa(tmp, mask);
+        __ Andps(tmp, tmp, input_vec2);
+        Pcmpeq(masm(), tmp, tmp, characters, character_count);
+        __ Orps(res, res, tmp);
+        __ Movdqa(tmp, mask);
+        __ Andps(tmp, tmp, input_vec3);
+        Pcmpeq(masm(), tmp, tmp, characters, character_count);
+        __ Orps(res, res, tmp);
+        __ Movdqa(tmp, mask);
+        __ Andps(tmp, tmp, input_vec4);
+        Pcmpeq(masm(), tmp, tmp, characters, character_count);
+        __ Orps(res, res, tmp);
+      }
+    };
+
+    // Check both_chars with both_mask.
+    AndCheck4CharsSimd(result, both_chars_vec, both_mask_vec);
+    __ Ptest(result, result);
+    __ j(not_zero, &found);
+    __ jmp(&found);
+
+    AdvanceCurrentPosition(kCharsPerVector);
+    CheckPosition(max_stride_offset, &scalar_after_simd);
+    __ jmp(&simd_repeat);
+
+    Bind(&found);
+    // Check chars1 with mask1.
+    AndCheck4CharsSimd(result, chars1_vec, mask1_vec);
+    __ Ptest(result, result);
+    __ j(not_zero, &scalar_after_simd);
+    // Check chars2 with mask2.
+    AndCheck4CharsSimd(result, chars2_vec, mask2_vec);
+    __ Ptest(result, result);
+    __ j(not_zero, &scalar_after_simd);
+    AdvanceCurrentPosition(kCharsPerVector);
+    CheckPosition(max_stride_offset, &scalar_after_simd);
+    __ jmp(&simd_repeat);
+
+    Bind(&scalar_after_simd);
+    // Restore spilled XMM registers.
+    __ movupd(xmm11, Operand(rsp, 5 * kVectorSize));
+    __ movupd(xmm10, Operand(rsp, 4 * kVectorSize));
+    __ movupd(xmm9, Operand(rsp, 3 * kVectorSize));
+    __ movupd(xmm8, Operand(rsp, 2 * kVectorSize));
+    __ movupd(xmm7, Operand(rsp, 1 * kVectorSize));
+    __ movupd(xmm6, Operand(rsp, 0));
+    __ addq(rsp, Immediate(6 * kVectorSize));
+
+    Bind(&scalar);
+  }
+
+  // Scalar version.
+  {
+    Label found;
+    Bind(&scalar_repeat);
+    CheckPosition(max_offset, on_failure);
+    LoadCurrentCharacterUnchecked(cp_offset, character_count);
+
+    if (both_chars == 0) {
+      __ testl(current_character(), Immediate(both_mask));
+    } else {
+      __ Move(rax, both_mask);
+      __ andq(rax, current_character());
+      __ cmpl(rax, Immediate(both_chars));
+    }
+
+    __ j(equal, &found);
+    AdvanceCurrentPosition(advance_by);
+    __ jmp(&scalar_repeat);
+
+    Bind(&found);
+    __ Move(rax, mask1);
+    __ andq(rax, current_character());
+    __ cmpl(rax, Immediate(chars1));
+    __ j(equal, on_match1);
+
+    __ Move(rax, mask2);
+    __ andq(rax, current_character());
+    __ cmpl(rax, Immediate(chars2));
+    __ j(equal, on_match2);
+    AdvanceCurrentPosition(advance_by);
+    __ jmp(&scalar_repeat);
+  }
+}
+
+bool RegExpMacroAssemblerX64::SkipUntilOneOfMaskedUseSimd(int advance_by) {
+  // We only use SIMD instead of the scalar version if we advance by 1 byte
+  // in each iteration. For higher values the scalar version performs better.
+  return v8_flags.regexp_simd && advance_by * char_size() == 1;
+}
+
 bool RegExpMacroAssemblerX64::SkipUntilBitInTableUseSimd(int advance_by) {
   // To use the SIMD variant we require SSSE3 as there is no shuffle equivalent
   // in older extensions.
