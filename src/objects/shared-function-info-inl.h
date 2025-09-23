@@ -814,13 +814,19 @@ Tagged<BytecodeArray> SharedFunctionInfo::GetBytecodeArray(
 }
 
 Tagged<BytecodeArray> SharedFunctionInfo::GetActiveBytecodeArray(
-    IsolateForSandbox isolate) const {
+    Isolate* isolate) const {
   Tagged<Object> data = GetTrustedData(isolate);
   if (Tagged<Code> baseline_code; TryCast(data, &baseline_code)) {
     data = baseline_code->bytecode_or_interpreter_data();
   }
   if (Tagged<BytecodeArray> bytecode_array; TryCast(data, &bytecode_array)) {
     return bytecode_array;
+  }
+  if (!Is<InterpreterData>(data)) {
+    // See issue 442277757.
+    isolate->PushStackTraceAndDie(
+        reinterpret_cast<void*>(data.ptr()),
+        reinterpret_cast<void*>(GetTrustedData(isolate).ptr()));
   }
   return SbxCast<InterpreterData>(data)->bytecode_array();
 }
