@@ -5169,6 +5169,17 @@ void Heap::ConfigureHeap(const v8::ResourceConstraints& constraints,
     }
     max_semi_space_size_ =
         std::max(max_semi_space_size_, DefaultMinSemiSpaceSize());
+    size_t max_possible_heap_size =
+#ifdef V8_COMPRESS_POINTERS
+        kPtrComprCageReservationSize;
+#else   // !V8_COMPRESS_POINTERS
+        std::numeric_limits<Tagged_t>::max();
+#endif  // !V8_COMPRESS_POINTERS
+    // Cap the semi space size to the max possible size of the heap. In
+    // Scavenger, 2 semi space are needed so cap to half the max heap size.
+    max_semi_space_size_ =
+        std::min(max_semi_space_size_,
+                 max_possible_heap_size / (v8_flags.minor_ms ? 1 : 2));
     max_semi_space_size_ =
         RoundDown<PageMetadata::kPageSize>(max_semi_space_size_);
   }
