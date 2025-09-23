@@ -33,6 +33,24 @@
       "message": "Need to add `#include \"src/codegen/label.h\"` to define `Label` for ppc.",
       "revId": "b7581c255fee466d1182ca8fda278900f5ff7b29",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31f4b773_d9d057ed",
+        "filename": "src/codegen/ppc/constant-pool-ppc.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-09-23T12:45:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a32f4a2a_4b687866",
+      "revId": "b7581c255fee466d1182ca8fda278900f5ff7b29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
