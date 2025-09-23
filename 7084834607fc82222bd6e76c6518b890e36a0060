@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41e9cf2d_38a76d31",
+        "filename": "src/heap/cppgc/caged-heap.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-09-23T15:54:31Z",
+      "side": 1,
+      "message": "There\u0027s some text missing :)",
+      "range": {
+        "startLine": 68,
+        "startChar": 50,
+        "endLine": 68,
+        "endChar": 51
+      },
+      "revId": "7084834607fc82222bd6e76c6518b890e36a0060",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
