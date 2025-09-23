@@ -16,6 +16,46 @@
       "message": "ptal",
       "revId": "686f08deebbc64dcf06f5bec79bf68843ef1c635",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df616d2b_02ad9f74",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-09-23T10:37:38Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "686f08deebbc64dcf06f5bec79bf68843ef1c635",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "311b6051_6dfcb9d2",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 10799,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-09-23T10:37:38Z",
+      "side": 1,
+      "message": "I guess we would still adapt this later? Is it not the case the GetTaggedValue could return abort?",
+      "range": {
+        "startLine": 10799,
+        "startChar": 22,
+        "endLine": 10799,
+        "endChar": 36
+      },
+      "revId": "686f08deebbc64dcf06f5bec79bf68843ef1c635",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
