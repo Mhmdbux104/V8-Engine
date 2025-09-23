@@ -90,6 +90,30 @@
       },
       "revId": "0c1b17029e2992e1a479487ad0437b81b8c81696",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "56f3216a_9d67c4f0",
+        "filename": "src/heap/gc-tracer.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1411,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2025-09-23T14:50:16Z",
+      "side": 1,
+      "message": "I\u0027ll add the category to slow reports (field tracing).\nNo need to add categories to perfetto UI anymore (it fetches automatically)\nFor the telemetry/crossbench: this is (somewhat) new events that no benchmark relies on; so we can add if helpful, but it won\u0027t break anything otherwise.",
+      "parentUuid": "9430bec8_9391df53",
+      "range": {
+        "startLine": 1411,
+        "startChar": 0,
+        "endLine": 1411,
+        "endChar": 18
+      },
+      "revId": "0c1b17029e2992e1a479487ad0437b81b8c81696",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
