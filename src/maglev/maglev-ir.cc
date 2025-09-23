@@ -1659,8 +1659,25 @@ constexpr Builtin BuiltinFor(Operation operation) {
 #define CASE(name)         \
   case Operation::k##name: \
     return Builtin::k##name##_WithFeedback;
-    OPERATION_LIST(CASE)
+    ARITHMETIC_OPERATION_LIST(CASE)
+    UNARY_OPERATION_LIST(CASE)
+    CASE(Equal)
+    CASE(LessThan)
+    CASE(LessThanOrEqual)
+    CASE(GreaterThan)
+    CASE(GreaterThanOrEqual)
 #undef CASE
+    default:
+      UNREACHABLE();
+  }
+}
+
+constexpr Builtin BuiltinForOpWithEmbeddedFeedback(Operation operation) {
+  switch (operation) {
+    case Operation::kStrictEqual:
+      return Builtin::kStrictEqual_WithEmbeddedFeedback;
+    default:
+      UNREACHABLE();
   }
 }
 
@@ -1703,6 +1720,28 @@ void BinaryWithFeedbackNode<Derived, kOperation>::GenerateCode(
       right_input(),                    // right
       feedback().index(),               // feedback slot
       feedback().vector                 // feedback vector
+  );
+  masm->DefineExceptionHandlerAndLazyDeoptPoint(this);
+}
+
+template <class Derived, Operation kOperation>
+void BinaryWithEmbeddedFeedbackNode<Derived,
+                                    kOperation>::SetValueLocationConstraints() {
+  using D = BinaryOp_WithFeedbackDescriptor;
+  UseFixed(left_input(), D::GetRegisterParameter(D::kLeft));
+  UseFixed(right_input(), D::GetRegisterParameter(D::kRight));
+  DefineAsFixed(this, kReturnRegister0);
+}
+
+template <class Derived, Operation kOperation>
+void BinaryWithEmbeddedFeedbackNode<Derived, kOperation>::GenerateCode(
+    MaglevAssembler* masm, const ProcessingState& state) {
+  __ CallBuiltin<BuiltinForOpWithEmbeddedFeedback(kOperation)>(
+      masm->native_context().object(),  // context
+      left_input(),                     // left
+      right_input(),                    // right
+      feedback().offset,                // feedback offset
+      feedback().bytecode_array         // bytecode array
   );
   masm->DefineExceptionHandlerAndLazyDeoptPoint(this);
 }
