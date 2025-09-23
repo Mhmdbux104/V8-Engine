@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c079ef9e_83107acc",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2025-09-23T09:25:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a85b4bc7_9932ef85",
+      "revId": "f34bc6ecc4cf8cea47d011c05e0f9cb9dda280fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b3812006_ee86a704",
@@ -48,6 +66,24 @@
       "writtenOn": "2025-09-17T09:04:23Z",
       "side": 1,
       "message": "All of this prologue code is always the same; and I guess so is the epilogue. Can you create some helpers to share code.",
+      "revId": "f34bc6ecc4cf8cea47d011c05e0f9cb9dda280fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa1b2826_52489d69",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 4672,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2025-09-23T09:25:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b3812006_ee86a704",
       "revId": "f34bc6ecc4cf8cea47d011c05e0f9cb9dda280fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -83,6 +119,24 @@
       "side": 1,
       "message": "I did that mainly to avoid decoding the handler, I will try your solution and see if it does have performance impact. Thanks!",
       "parentUuid": "aef9ff22_f039f0e1",
+      "revId": "f34bc6ecc4cf8cea47d011c05e0f9cb9dda280fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7aa6d582_da50c5d4",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 993,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2025-09-23T09:25:51Z",
+      "side": 1,
+      "message": "I\u0027ve tried to decode the hint from handlers rather than passing it as parameter. I‘m not sure whether there is regression or just variance. WDYT?\n\nhttps://chromium-review.googlesource.com/c/v8/v8/+/6627216/20..21\nhttps://pinpoint-dot-chromeperf.appspot.com/job/1659c99a510000",
+      "parentUuid": "c5eab27e_613ede18",
       "revId": "f34bc6ecc4cf8cea47d011c05e0f9cb9dda280fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
