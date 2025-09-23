@@ -412,7 +412,8 @@ NodeProperties::InferMapsResult NodeProperties::InferMapsUnsafe(
     if (ref.IsTheHole()) {
       // Holes should never make it past hole checks, so they will never
       // provide helpful map inference.
-      return kNoMaps;
+      *maps_out = {};
+      return kReliableMaps;
     }
     // We don't use ICs for the Array.prototype and the Object.prototype
     // because the runtime has to be able to intercept them properly, so

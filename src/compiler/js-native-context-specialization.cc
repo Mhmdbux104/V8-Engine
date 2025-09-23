@@ -4348,7 +4348,9 @@ bool JSNativeContextSpecialization::InferMaps(Node* object, Effect effect,
 OptionalMapRef JSNativeContextSpecialization::InferRootMap(Node* object) const {
   HeapObjectMatcher m(object);
   if (m.HasResolvedValue()) {
-    MapRef map = m.Ref(broker()).map(broker());
+    HeapObjectRef ref = m.Ref(broker());
+    if (ref.IsTheHole()) return {};
+    MapRef map = ref.map(broker());
     return map.FindRootMap(broker());
   } else if (m.IsJSCreate()) {
     OptionalMapRef initial_map =
