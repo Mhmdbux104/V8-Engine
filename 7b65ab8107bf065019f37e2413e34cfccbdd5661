@@ -138,6 +138,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d1e769f3_faecd75e",
+        "filename": "src/runtime/runtime-test-wasm.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 564,
+      "author": {
+        "id": 4208972
+      },
+      "writtenOn": "2025-09-23T10:43:14Z",
+      "side": 1,
+      "message": "Okay, thank you for the explanation! `ref_handle-\u003e` returns an `IndirectHandle`, which doesn\u0027t have a `ptr()` method, `*ref_handle` returns the `Tagged\u003cObject\u003e`, so I hope this is correct now?",
+      "parentUuid": "d91de71a_c0d04f18",
+      "range": {
+        "startLine": 564,
+        "startChar": 18,
+        "endLine": 564,
+        "endChar": 28
+      },
+      "revId": "7b65ab8107bf065019f37e2413e34cfccbdd5661",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bab08fb4_09ba7078",
         "filename": "test/fuzzer/wasm/fuzzer-common.cc",
         "patchSetId": 8
