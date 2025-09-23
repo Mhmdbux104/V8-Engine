@@ -60,10 +60,9 @@ void PrintMemoryTraceString(const wasm::MemoryTraceEntry& trace_entry,
 
   outs << std::left << std::setw(8) << ExecutionTierToString(trace_entry.tier)
        << std::right << " func " << std::setw(5) << trace_entry.function_index
-       << ":0x" << std::hex << std::left << std::setw(4)
-       << trace_entry.frame_position << std::dec << " mem "
-       << trace_entry.mem_index << " " << std::setw(12)
-       << wasm::WasmOpcodes::OpcodeName(opcode) << " "
+       << ":" << std::dec << std::left << std::setw(5)
+       << trace_entry.frame_position << " mem " << trace_entry.mem_index << " "
+       << std::setw(12) << wasm::WasmOpcodes::OpcodeName(opcode) << " "
        << (trace_entry.is_store ? "to  " : "from") << " " << std::hex
        << std::right << std::setw(16) << std::setfill('0') << trace_entry.offset
        << std::dec << std::setfill(' ') << " val: ";
@@ -128,11 +127,10 @@ void PrintGlobalTraceString(const wasm::GlobalTraceEntry& trace_entry,
 
   outs << std::left << std::setw(8) << ExecutionTierToString(trace_entry.tier)
        << std::right << " func " << std::setw(5) << trace_entry.function_index
-       << ":0x" << std::hex << std::left << std::setw(4)
-       << trace_entry.frame_position << std::dec << " "
+       << ":" << std::dec << std::left << std::setw(5)
+       << trace_entry.frame_position << " "
        << wasm::WasmOpcodes::OpcodeName(opcode) << " "
        << trace_entry.global_index << " val: " << type.name() << ":";
-
   if (type.is_numeric()) {
     wasm::WasmValue value = wasm::WasmValue(trace_entry.value_bytes, type);
     outs << value.to_string();
@@ -142,5 +140,4 @@ void PrintGlobalTraceString(const wasm::GlobalTraceEntry& trace_entry,
     outs << "0x" << std::hex << addr << std::dec;
   }
 }
-
 }  // namespace v8::internal::wasm

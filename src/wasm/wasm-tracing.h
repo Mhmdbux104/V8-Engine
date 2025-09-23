@@ -108,7 +108,6 @@ V8_EXPORT_PRIVATE void PrintMemoryTraceString(
 V8_EXPORT_PRIVATE void PrintGlobalTraceString(
     const wasm::GlobalTraceEntry& trace_entry,
     wasm::NativeModule* native_module, std::ostream& outs);
-
 }  // namespace v8::internal::wasm
 
 #endif  // V8_WASM_WASM_TRACING_H_
