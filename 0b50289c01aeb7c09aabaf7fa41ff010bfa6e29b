@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a8013fe_ac40f9ff",
+        "filename": "src/maglev/maglev-code-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1559,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-09-23T06:42:16Z",
+      "side": 1,
+      "message": "I\u0027m curious about this one. We already manually build inline allocs to handle mutable HN fields in the graph builder, but haven\u0027t checked yet how all the pieces fit together here.",
+      "revId": "0b50289c01aeb7c09aabaf7fa41ff010bfa6e29b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
