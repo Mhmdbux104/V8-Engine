@@ -32,6 +32,23 @@ class V8_EXPORT_PRIVATE AccessorAssembler : public CodeStubAssembler {
   void GenerateLoadGlobalIC_NoFeedback();
   void GenerateLoadICTrampoline();
   void GenerateLoadICBaseline();
+  void GenerateLoadICInObjectNonDoubleFieldBaseline();
+  void GenerateLoadICInObjectNonDoubleField0Baseline();
+  void GenerateLoadICInObjectNonDoubleField1Baseline();
+  void GenerateLoadICInObjectNonDoubleField2Baseline();
+  void GenerateLoadICInObjectNonDoubleField3Baseline();
+  void GenerateLoadICInObjectNonDoubleField4Baseline();
+  void GenerateLoadICInObjectNonDoubleField5Baseline();
+  void GenerateLoadICInObjectNonDoubleField6Baseline();
+  void GenerateLoadICInObjectNonDoubleField7Baseline();
+  void GenerateLoadICOutOfObjectNonDoubleFieldBaseline();
+  void GenerateLoadICOutOfObjectNonDoubleField0Baseline();
+  void GenerateLoadICOutOfObjectNonDoubleField1Baseline();
+  void GenerateLoadICOutOfObjectNonDoubleField2Baseline();
+  void GenerateLoadICOutOfObjectNonDoubleField3Baseline();
+  void GenerateLoadICDoubleFieldBaseline();
+  void GenerateLoadICConstantFromPrototypeBaseline();
+  void GenerateLoadICGenericBaseline();
   void GenerateLoadICTrampoline_Megamorphic();
   void GenerateLoadSuperIC();
   void GenerateLoadSuperICBaseline();
@@ -290,6 +307,9 @@ class V8_EXPORT_PRIVATE AccessorAssembler : public CodeStubAssembler {
   enum class LoadAccessMode { kLoad, kHas };
   enum class ICMode { kNonGlobalIC, kGlobalIC };
   enum ElementSupport { kOnlyProperties, kSupportElements };
+  enum class FieldLocation { kInObject, kOutOfObject, kNotSpecified };
+  enum class FieldKind { kDouble, kNonDouble };
+  const int kNotSpecifiedFieldIndex = -1;
   void HandleStoreICHandlerCase(
       const StoreICParameters* p, TNode<MaybeObject> handler, Label* miss,
       ICMode ic_mode, ElementSupport support_elements = kOnlyProperties);
@@ -351,6 +371,9 @@ class V8_EXPORT_PRIVATE AccessorAssembler : public CodeStubAssembler {
                          Label* miss, ExitPoint* exit_point);
 
   void LoadSuperIC(const LoadICParameters* p);
+
+  void LoadIC_Field(const LazyLoadICParameters* p, FieldLocation field_location,
+                    FieldKind field_kind, int field_index);
 
   TNode<Object> LoadDescriptorValue(TNode<Map> map,
                                     TNode<IntPtrT> descriptor_entry);
