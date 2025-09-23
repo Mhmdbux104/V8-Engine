@@ -181,6 +181,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8f72230a_80d9f0e3",
+        "filename": "src/compiler/backend/riscv/instruction-selector-riscv64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1788,
+      "author": {
+        "id": 4161775
+      },
+      "writtenOn": "2025-09-23T07:05:37Z",
+      "side": 1,
+      "message": "That\u0027s how I understood your patch. I just think that `IsNodeUnsigned` becomes a really bad name for the function.\nI wonder if a function like `ResultBitSize` would be easier to understand.\n```\nint bit_size0 \u003d ResultBitSize(op.input(0));\nint bit_size1 \u003d ResultBitSize(op.input(1));\nif (bit_size0 \u003c 32 \u0026\u0026 bit_size1 \u003c 32) {\n  // Neither needs sign-extension.\n  return true;  // Optimized.\n}\nif (bit_size0 \u003c\u003d 32 \u0026\u0026 bit_size1 \u003c\u003d 32 \u0026\u0026 isUnsignedComp) {\n  // Unsigned doesn\u0027t need sign-extension.\n}\nreturn false;  // At least one of the two needs sign extension.\n```",
+      "parentUuid": "8937b754_1ebad832",
+      "revId": "de3952e672e6ed0bead22c018084a03553463214",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9bd211c5_a1cfbc8f",
         "filename": "src/compiler/backend/riscv/instruction-selector-riscv64.cc",
         "patchSetId": 2
