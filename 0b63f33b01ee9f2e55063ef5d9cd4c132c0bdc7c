@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbb4e6b7_0adb65d4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 12
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-09-23T12:58:49Z",
+      "side": 1,
+      "message": "nit: `computes`\n\n(Also consider fixing line lengths in the commit message.)",
+      "range": {
+        "startLine": 17,
+        "startChar": 50,
+        "endLine": 17,
+        "endChar": 57
+      },
+      "revId": "0b63f33b01ee9f2e55063ef5d9cd4c132c0bdc7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "22d14ec3_456a97bc",
@@ -14,6 +37,253 @@
       "writtenOn": "2025-09-23T11:37:28Z",
       "side": 1,
       "message": "PTAL! :)",
+      "revId": "0b63f33b01ee9f2e55063ef5d9cd4c132c0bdc7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23a17b5f_3317fcbc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-09-23T12:58:49Z",
+      "side": 1,
+      "message": "Thank you very much! LGTM with nits.",
+      "revId": "0b63f33b01ee9f2e55063ef5d9cd4c132c0bdc7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f654e9f4_5d582138",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 3207,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-09-23T12:58:49Z",
+      "side": 1,
+      "message": "nit: `the`",
+      "range": {
+        "startLine": 3207,
+        "startChar": 68,
+        "endLine": 3207,
+        "endChar": 70
+      },
+      "revId": "0b63f33b01ee9f2e55063ef5d9cd4c132c0bdc7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b28cad98_7a333aec",
+        "filename": "src/compiler/turboshaft/phase.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-09-23T12:58:49Z",
+      "side": 1,
+      "message": "Does this serve a purpose? I don\u0027t see any references to it.",
+      "range": {
+        "startLine": 141,
+        "startChar": 0,
+        "endLine": 141,
+        "endChar": 44
+      },
+      "revId": "0b63f33b01ee9f2e55063ef5d9cd4c132c0bdc7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87bbdb43_e2f8cb3a",
+        "filename": "src/compiler/turboshaft/phase.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 470,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-09-23T12:58:49Z",
+      "side": 1,
+      "message": "nit: `run`",
+      "range": {
+        "startLine": 470,
+        "startChar": 55,
+        "endLine": 470,
+        "endChar": 58
+      },
+      "revId": "0b63f33b01ee9f2e55063ef5d9cd4c132c0bdc7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1bf5c044_e6ad13ca",
+        "filename": "src/compiler/turboshaft/wasm-lowering-reducer.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-09-23T12:58:49Z",
+      "side": 1,
+      "message": "nit: leftover",
+      "range": {
+        "startLine": 190,
+        "startChar": 46,
+        "endLine": 190,
+        "endChar": 72
+      },
+      "revId": "0b63f33b01ee9f2e55063ef5d9cd4c132c0bdc7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7143b6f_8e4eaa47",
+        "filename": "src/compiler/turboshaft/wasm-lowering-reducer.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 1000,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-09-23T12:58:49Z",
+      "side": 1,
+      "message": "Yes. For casts it generally makes sense to be optimistic, see old line 944 for another example. So I think you can drop the comment; in the unlikely event that we encounter evidence that makes us reconsider this choice we\u0027ll find this place even without the comment.",
+      "range": {
+        "startLine": 1000,
+        "startChar": 39,
+        "endLine": 1000,
+        "endChar": 74
+      },
+      "revId": "0b63f33b01ee9f2e55063ef5d9cd4c132c0bdc7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d84f11c_96092755",
+        "filename": "src/compiler/turboshaft/wasm-lowering-reducer.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 1005,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-09-23T12:58:49Z",
+      "side": 1,
+      "message": "nit: `var_value`",
+      "range": {
+        "startLine": 1005,
+        "startChar": 38,
+        "endLine": 1005,
+        "endChar": 59
+      },
+      "revId": "0b63f33b01ee9f2e55063ef5d9cd4c132c0bdc7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57d027a4_d0a5ec80",
+        "filename": "src/compiler/turboshaft/wasm-type-cast-rtt-optimization-helpers.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-09-23T12:58:49Z",
+      "side": 1,
+      "message": "Same here: this check isn\u0027t strictly necessary.",
+      "range": {
+        "startLine": 32,
+        "startChar": 10,
+        "endLine": 32,
+        "endChar": 38
+      },
+      "revId": "0b63f33b01ee9f2e55063ef5d9cd4c132c0bdc7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70389628_bc990e66",
+        "filename": "src/compiler/turboshaft/wasm-type-cast-rtt-optimization-helpers.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-09-23T12:58:49Z",
+      "side": 1,
+      "message": "Wouldn\u0027t it be slightly more efficient to replace the `contains`+`at` pair with a single `find`? Not enough to care?\n\nSame below (lines 58/60).",
+      "range": {
+        "startLine": 47,
+        "startChar": 34,
+        "endLine": 47,
+        "endChar": 42
+      },
+      "revId": "0b63f33b01ee9f2e55063ef5d9cd4c132c0bdc7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f799c04_2b41263e",
+        "filename": "src/compiler/turboshaft/wasm-type-cast-rtt-optimization-helpers.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-09-23T12:58:49Z",
+      "side": 1,
+      "message": "nit: superfluous word (or replace with `instructions`?)",
+      "range": {
+        "startLine": 21,
+        "startChar": 35,
+        "endLine": 21,
+        "endChar": 41
+      },
+      "revId": "0b63f33b01ee9f2e55063ef5d9cd4c132c0bdc7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5569fee0_bd8bf411",
+        "filename": "src/compiler/turboshaft/wasm-type-cast-rtt-optimization-helpers.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-09-23T12:58:49Z",
+      "side": 1,
+      "message": "It would be safe to `DCHECK` this (`rtt` is optional to support casts to abstract types, in which case `exactness` is always `kAnySubtype`, never `kExact...`); but it probably also doesn\u0027t hurt to keep the dynamic check for robustness towards future changes.",
+      "range": {
+        "startLine": 53,
+        "startChar": 8,
+        "endLine": 53,
+        "endChar": 23
+      },
       "revId": "0b63f33b01ee9f2e55063ef5d9cd4c132c0bdc7c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
