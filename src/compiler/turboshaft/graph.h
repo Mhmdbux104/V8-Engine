@@ -1078,9 +1078,13 @@ class Graph {
     DCHECK_EQ(generation_ + 1, companion.generation_);
     generation_ = companion.generation_++;
 #endif  // DEBUG
+
     // Reseting phase-specific fields.
     loop_unrolling_analyzer_ = nullptr;
     stack_checks_to_remove_.clear();
+#if V8_ENABLE_WEBASSEMBLY
+    has_type_cast_rtt_in_loops_ = false;
+#endif
   }
 
 #ifdef DEBUG
@@ -1118,6 +1122,13 @@ class Graph {
   const ZoneAbslFlatHashSet<uint32_t>& stack_checks_to_remove() const {
     return stack_checks_to_remove_;
   }
+
+#if V8_ENABLE_WEBASSEMBLY
+  bool has_type_cast_rtt_in_loops() const {
+    return has_type_cast_rtt_in_loops_;
+  }
+  void set_has_type_cast_rtt_in_loops() { has_type_cast_rtt_in_loops_ = true; }
+#endif
 
 #ifdef DEBUG
   void set_broker(JSHeapBroker* broker) { broker_ = broker; }
@@ -1234,6 +1245,10 @@ class Graph {
   // {stack_checks_to_remove_} should never contain more than a handful of
   // items, and thus shouldn't waste too much memory.
   ZoneAbslFlatHashSet<uint32_t> stack_checks_to_remove_;
+
+#if V8_ENABLE_WEBASSEMBLY
+  bool has_type_cast_rtt_in_loops_ = false;
+#endif
 };
 
 V8_INLINE OperationStorageSlot* AllocateOpStorage(Graph* graph,
