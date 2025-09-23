@@ -146,6 +146,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f01c6dc7_c4a32dfb",
+        "filename": "src/wasm/inlining-tree.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2025-09-23T11:04:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "863e5b8d_48fe6758",
+      "revId": "5110b887a95088d488f2302ce0f4739e20c6b832",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "823417b9_a95c7649",
@@ -169,6 +187,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa66d7a3_ab55b0cb",
+        "filename": "src/wasm/inlining-tree.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2025-09-23T11:04:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "823417b9_a95c7649",
+      "range": {
+        "startLine": 235,
+        "startChar": 16,
+        "endLine": 236,
+        "endChar": 44
+      },
+      "revId": "5110b887a95088d488f2302ce0f4739e20c6b832",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7b033739_9407c7ff",
@@ -182,6 +224,30 @@
       "writtenOn": "2025-09-22T10:28:34Z",
       "side": 1,
       "message": "This was removed below, correct? If yes, we should adapt the comment.\nI thought the old logic also helped in not considering large functions so that we don\u0027t end up wasting all our budget on it or causing unneeded large inlinings.\nHave you measured generated code size before and after e.g. for sheets and some large linear memory application (like pspdfkit)?\nDoes it not regress?",
+      "range": {
+        "startLine": 294,
+        "startChar": 54,
+        "endLine": 294,
+        "endChar": 74
+      },
+      "revId": "5110b887a95088d488f2302ce0f4739e20c6b832",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "016e7dca_5b0f68dc",
+        "filename": "src/wasm/inlining-tree.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2025-09-23T11:04:47Z",
+      "side": 1,
+      "message": "It was not removed, we still do not inline calls with a very small score (which is a function of hotness and size).\nFor benchmarking see CL description.",
+      "parentUuid": "7b033739_9407c7ff",
       "range": {
         "startLine": 294,
         "startChar": 54,

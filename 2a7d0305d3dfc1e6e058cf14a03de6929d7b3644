@@ -22,6 +22,30 @@
       },
       "revId": "2a7d0305d3dfc1e6e058cf14a03de6929d7b3644",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4476dde3_b09b0204",
+        "filename": "src/wasm/inlining-tree.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2025-09-23T11:04:47Z",
+      "side": 0,
+      "message": "Notice we now use a division with the `wire_byte_size_`, therefore the factors do not make sense anymore.",
+      "parentUuid": "f19e6623_9352853e",
+      "range": {
+        "startLine": 77,
+        "startChar": 0,
+        "endLine": 78,
+        "endChar": 34
+      },
+      "revId": "2a7d0305d3dfc1e6e058cf14a03de6929d7b3644",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
