@@ -186,6 +186,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3c0390af_ed38161c",
+        "filename": "src/runtime/runtime-test-wasm.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 564,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-09-23T11:51:16Z",
+      "side": 1,
+      "message": "@jkummerow@chromium.org: Shouldn\u0027t `*.` and `-\u003e` do the same? Was that a conscious design decision for `Handle`s that they apparently don\u0027t follow that convention?",
+      "parentUuid": "d1e769f3_faecd75e",
+      "range": {
+        "startLine": 564,
+        "startChar": 18,
+        "endLine": 564,
+        "endChar": 28
+      },
+      "revId": "7b65ab8107bf065019f37e2413e34cfccbdd5661",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bab08fb4_09ba7078",
         "filename": "test/fuzzer/wasm/fuzzer-common.cc",
         "patchSetId": 8

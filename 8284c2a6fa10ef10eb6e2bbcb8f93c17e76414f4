@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "598308e0_8122d4a5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-09-23T11:51:16Z",
+      "side": 1,
+      "message": "LGTM once the `Handle-\u003eptr()` thing is resolved. 😊",
+      "revId": "8284c2a6fa10ef10eb6e2bbcb8f93c17e76414f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
