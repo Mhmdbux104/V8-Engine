@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3eefa9b3_bde2e566",
+        "filename": "src/maglev/maglev-code-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1558,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-09-23T10:55:38Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "a54ab641_0d5e92c1",
+      "range": {
+        "startLine": 1558,
+        "startChar": 8,
+        "endLine": 1558,
+        "endChar": 64
+      },
+      "revId": "0b50289c01aeb7c09aabaf7fa41ff010bfa6e29b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5a8013fe_ac40f9ff",
@@ -97,6 +121,24 @@
       "side": 1,
       "message": "Got it. The question remains if we can use the standard path, and it looks like \"probably yes\" if we tweak Float64Constant reification. But I\u0027d like to look at that separately after FDA and HN have landed.",
       "parentUuid": "2ac3672b_889a4d74",
+      "revId": "0b50289c01aeb7c09aabaf7fa41ff010bfa6e29b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ad0eee3_dec85e38",
+        "filename": "src/maglev/maglev-code-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1559,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-09-23T10:55:38Z",
+      "side": 1,
+      "message": "Ack.",
+      "parentUuid": "b6f6601b_b5e9fee3",
       "revId": "0b50289c01aeb7c09aabaf7fa41ff010bfa6e29b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
