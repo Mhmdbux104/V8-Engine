@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "049b2fbb_7a6fcbc9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-09-23T17:33:24Z",
+      "side": 1,
+      "message": "ptal",
+      "revId": "7977931c3dd83cc2320a9359587bde169adc0f78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9530f6d4_4da911da",
+        "filename": "src/codegen/x64/macro-assembler-x64.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 977,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-09-23T17:33:24Z",
+      "side": 1,
+      "message": "I can also rename this if you like but \"maybe jumping if this is RO or Smi\" felt like a match to what it\u0027s doing.",
+      "range": {
+        "startLine": 977,
+        "startChar": 7,
+        "endLine": 977,
+        "endChar": 36
+      },
+      "revId": "7977931c3dd83cc2320a9359587bde169adc0f78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
