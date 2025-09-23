@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "93d00db9_7c37e655",
+        "filename": "src/maglev/maglev-code-generator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1585,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-09-23T09:24:32Z",
+      "side": 1,
+      "message": "I think the mode is useful because it connects related logic. Otherwise we\u0027d have to duplicate specialized iteration code in all three spots.\n\nAlso, the other special types will use the mode too.",
+      "parentUuid": "cf6958ac_ac7c575d",
+      "range": {
+        "startLine": 1575,
+        "startChar": 0,
+        "endLine": 1585,
+        "endChar": 64
+      },
+      "revId": "b0877c7e63c1aeaedb4db14b85412bcc39ac50c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "41c0a349_c709a50b",
         "filename": "src/maglev/maglev-graph-builder.cc",
         "patchSetId": 5
@@ -54,6 +78,30 @@
       "writtenOn": "2025-09-23T07:10:03Z",
       "side": 1,
       "message": "This will deopt if Uint32 values bigger than INT32_MAX, is that what we want?",
+      "range": {
+        "startLine": 4608,
+        "startChar": 2,
+        "endLine": 4608,
+        "endChar": 66
+      },
+      "revId": "b0877c7e63c1aeaedb4db14b85412bcc39ac50c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c81cdb96_9c064dcd",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 4608,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-09-23T09:24:32Z",
+      "side": 1,
+      "message": "Not sure I understand, there are no range checks here: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/maglev/maglev-ir.cc;l\u003d5420;drc\u003d89f6321d4c72ccc4b16de1d3e700e66b878e624b. Are they added elsewhere? StoreInt32 doesn\u0027t seem to care about signed-ness at all.",
+      "parentUuid": "41c0a349_c709a50b",
       "range": {
         "startLine": 4608,
         "startChar": 2,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c64b773f_597f5f7f",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 13800,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-09-23T09:24:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "75985434_bb9544b3",
+      "range": {
+        "startLine": 13800,
+        "startChar": 1,
+        "endLine": 13800,
+        "endChar": 56
+      },
+      "revId": "b0877c7e63c1aeaedb4db14b85412bcc39ac50c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "60a0a4bf_e902a9c8",
@@ -110,6 +182,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7453120c_207b85d0",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 6107,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-09-23T09:24:32Z",
+      "side": 1,
+      "message": "Yes, this is on the static part of the object description so we get it for free. Unfortunately there are still custom paths for which we need this. Note also that ConsStrings may have non-constant maps.",
+      "parentUuid": "60a0a4bf_e902a9c8",
+      "range": {
+        "startLine": 6100,
+        "startChar": 0,
+        "endLine": 6107,
+        "endChar": 0
+      },
+      "revId": "b0877c7e63c1aeaedb4db14b85412bcc39ac50c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ed1d8f93_6516cec6",
@@ -123,6 +219,30 @@
       "writtenOn": "2025-09-23T07:10:03Z",
       "side": 1,
       "message": "It depends, if the object can have a uint32 value that is larger than INT32_MAX, we must. Otherwise I\u0027d use Int32, since Maglev will always add an uncessary check in the Uint32-\u003eInt32 conversion.",
+      "range": {
+        "startLine": 6115,
+        "startChar": 0,
+        "endLine": 6118,
+        "endChar": 10
+      },
+      "revId": "b0877c7e63c1aeaedb4db14b85412bcc39ac50c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11b89a2e_034de626",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 6118,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-09-23T09:24:32Z",
+      "side": 1,
+      "message": "Currently only Name::raw_hash_field is kUint32, and we only ever set it to the value Name::kEmptyHashField.",
+      "parentUuid": "ed1d8f93_6516cec6",
       "range": {
         "startLine": 6115,
         "startChar": 0,
