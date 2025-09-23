@@ -163,6 +163,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8937b754_1ebad832",
+        "filename": "src/compiler/backend/riscv/instruction-selector-riscv64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1788,
+      "author": {
+        "id": 4043735
+      },
+      "writtenOn": "2025-09-23T02:12:09Z",
+      "side": 1,
+      "message": "The reason I added the `cont` parameter to the `IsNodeUnsigned` function is to determine whether the sign bit of a 32-bit value affects the comparison result by obtaining the condition type of the comparison. \na) If the condition is an unsigned comparison, then a 32-bit value within the range 0–0xFFFFFFFF will not affect the comparison result.\nb) If the condition is a signed comparison, then a 32-bit value within the range 0–0x7FFFFFFF will not affect the comparison result.",
+      "parentUuid": "9d638569_c2e1f78b",
+      "revId": "de3952e672e6ed0bead22c018084a03553463214",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9bd211c5_a1cfbc8f",
         "filename": "src/compiler/backend/riscv/instruction-selector-riscv64.cc",
         "patchSetId": 2
