@@ -4407,6 +4407,10 @@ class TurboshaftGraphBuildingInterface
       result->op = entry;
     }
     result->op = AnnotateResultIfReference(result->op, imm.table->type);
+
+    if (V8_UNLIKELY(v8_flags.trace_wasm_tables)) {
+      TraceTableOperation(decoder, false, imm.index, index_wordptr);
+    }
   }
 
   void TableSet(FullDecoder* decoder, const Value& index, const Value& value,
@@ -4426,6 +4430,10 @@ class TurboshaftGraphBuildingInterface
           decoder, {__ IntPtrConstant(imm.index),
                     __ Word32Constant(extract_shared_data ? 1 : 0),
                     index_wordptr, value.op});
+    }
+
+    if (V8_UNLIKELY(v8_flags.trace_wasm_tables)) {
+      TraceTableOperation(decoder, true, imm.index, index_wordptr);
     }
   }
 
@@ -7703,6 +7711,31 @@ class TurboshaftGraphBuildingInterface
              MemoryRepresentation::Uint8(), compiler::kNoWriteBarrier,
              offsetof(MemoryTracingInfo, mem_rep));
     __ WasmCallRuntime(decoder->zone(), Runtime::kWasmTraceMemory, {info},
+                       __ NoContextConstant());
+  }
+
+  void TraceTableOperation(FullDecoder* decoder, bool is_store,
+                           uint32_t table_index, V<WordPtr> entry_index) {
+    constexpr int kAlign = alignof(MemoryTracingInfo);
+    // A side benefit of the alignment is that the last bit is 0, so when we
+    // pass {info} to the runtime function in a stack slot, it looks like a
+    // tagged value (Smi), as runtime function parameters need to.
+    static_assert(kAlign >= 2 && ((kAlign & 1) == 0));
+
+    // TODO(nikolaskaipel): reuse stack slot so it doesn't grow lineraly with
+    // number of memory operations
+    V<WordPtr> info = __ StackSlot(sizeof(TableTracingInfo), kAlign);
+    __ Store(info, __ Word32Constant(table_index), StoreOp::Kind::RawAligned(),
+             MemoryRepresentation::Uint32(), compiler::kNoWriteBarrier,
+             offsetof(TableTracingInfo, table_index));
+    __ Store(info, __ TruncateWordPtrToWord32(entry_index),
+             StoreOp::Kind::RawAligned(), MemoryRepresentation::Uint32(),
+             compiler::kNoWriteBarrier,
+             offsetof(TableTracingInfo, entry_index));
+    __ Store(info, __ Word32Constant(is_store ? 1 : 0),
+             StoreOp::Kind::RawAligned(), MemoryRepresentation::Uint8(),
+             compiler::kNoWriteBarrier, offsetof(TableTracingInfo, is_store));
+    __ WasmCallRuntime(decoder->zone(), Runtime::kWasmTraceTable, {info},
                        __ NoContextConstant());
   }
 

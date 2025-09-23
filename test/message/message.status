@@ -48,6 +48,7 @@
   'wasm-trace-memory64-liftoff': [SKIP],
   'wasm-trace-liftoff': [SKIP],
   'wasm-trace-globals-liftoff': [SKIP],
+  'wasm-trace-tables-liftoff': [SKIP],
 }], # arch != x64 and arch != ia32 and arch != arm64 and arch != arm and arch != s390x
 
 ['variant == code_serializer', {

@@ -111,6 +111,10 @@ bool MemoriesMatch(Isolate* isolate, const WasmModule* module,
                    Tagged<WasmTrustedInstanceData> instance_data,
                    Tagged<WasmTrustedInstanceData> ref_instance_data,
                    bool print_difference);
+bool TablesMatch(Isolate* isolate, const WasmModule* module,
+                 Tagged<WasmTrustedInstanceData> instance_data,
+                 Tagged<WasmTrustedInstanceData> ref_instance_data,
+                 bool print_difference);
 bool ValuesEquivalent(const WasmValue& init_lhs, const WasmValue& init_rhs,
                       Isolate* isolate);
 void PrintValue(std::ostream& os, const WasmValue& value);
@@ -122,6 +126,10 @@ void CompareAndPrintGlobalTraces(GlobalTrace& global_trace,
                                  GlobalTrace& ref_global_trace,
                                  NativeModule* native_module,
                                  std::ostream& outs);
+void CompareAndPrintTableTraces(TableTrace& table_trace,
+                                TableTrace& ref_table_trace,
+                                NativeModule* native_module,
+                                std::ostream& outs);
 
 int SyncCompileAndExecuteAgainstReference(
     v8::Isolate* isolate, base::Vector<const uint8_t> wire_bytes,

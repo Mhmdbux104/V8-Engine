@@ -1,0 +1,4 @@
+turbofan func     2:146   table 0 table.set    0 val: funcref:0x*
+turbofan func     3:153   table 0 table.get    0 val: funcref:0x*
+turbofan func     4:163   table 1 table.set    1 val: externref:0x*
+turbofan func     5:170   table 1 table.get    1 val: externref:0x*
