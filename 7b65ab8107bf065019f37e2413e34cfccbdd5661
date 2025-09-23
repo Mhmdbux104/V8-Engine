@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5d4896e_f5669d76",
+        "filename": "src/runtime/runtime-test-wasm.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 522,
+      "author": {
+        "id": 4208972
+      },
+      "writtenOn": "2025-09-23T08:50:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f4cdc4de_3104fb54",
+      "range": {
+        "startLine": 522,
+        "startChar": 2,
+        "endLine": 522,
+        "endChar": 17
+      },
+      "revId": "7b65ab8107bf065019f37e2413e34cfccbdd5661",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b89794a1_133b5c73",
@@ -54,6 +78,30 @@
       "writtenOn": "2025-09-19T11:51:43Z",
       "side": 1,
       "message": "I don\u0027t think this makes much sense. Perhaps you meant `-\u003eptr()`?",
+      "range": {
+        "startLine": 564,
+        "startChar": 18,
+        "endLine": 564,
+        "endChar": 28
+      },
+      "revId": "7b65ab8107bf065019f37e2413e34cfccbdd5661",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8dbccd7a_93608e3a",
+        "filename": "src/runtime/runtime-test-wasm.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 564,
+      "author": {
+        "id": 4208972
+      },
+      "writtenOn": "2025-09-23T08:50:52Z",
+      "side": 1,
+      "message": "Isn\u0027t `.address()` just the pointer for the reference?",
+      "parentUuid": "b89794a1_133b5c73",
       "range": {
         "startLine": 564,
         "startChar": 18,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca0c296f_b82c51c5",
+        "filename": "test/fuzzer/wasm/fuzzer-common.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 4208972
+      },
+      "writtenOn": "2025-09-23T08:50:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bab08fb4_09ba7078",
+      "range": {
+        "startLine": 331,
+        "startChar": 4,
+        "endLine": 331,
+        "endChar": 71
+      },
+      "revId": "7b65ab8107bf065019f37e2413e34cfccbdd5661",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "de9160f9_7320b25b",
@@ -100,6 +172,30 @@
       "writtenOn": "2025-09-19T11:51:43Z",
       "side": 1,
       "message": "This comment is not only trivial (making it useless) but also a lie (which is worse): the implementation of this function (and the next) prints more than just differences. Just drop it; a function named `PrintFoo` doesn\u0027t need a comment saying `Prints a foo`.",
+      "range": {
+        "startLine": 117,
+        "startChar": 3,
+        "endLine": 117,
+        "endChar": 71
+      },
+      "revId": "7b65ab8107bf065019f37e2413e34cfccbdd5661",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d0e2832_d01ac2fd",
+        "filename": "test/fuzzer/wasm/fuzzer-common.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 4208972
+      },
+      "writtenOn": "2025-09-23T08:50:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "de9160f9_7320b25b",
       "range": {
         "startLine": 117,
         "startChar": 3,
