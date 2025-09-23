@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "758799a0_18bdbbca",
+        "filename": "src/maglev/maglev-code-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1558,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-09-23T07:16:41Z",
+      "side": 1,
+      "message": "Can we check the map for HN and ConsString here instead of the type?",
+      "range": {
+        "startLine": 1558,
+        "startChar": 8,
+        "endLine": 1558,
+        "endChar": 64
+      },
+      "revId": "0b50289c01aeb7c09aabaf7fa41ff010bfa6e29b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5a8013fe_ac40f9ff",
         "filename": "src/maglev/maglev-code-generator.cc",
         "patchSetId": 1
@@ -14,6 +37,47 @@
       "writtenOn": "2025-09-23T06:42:16Z",
       "side": 1,
       "message": "I\u0027m curious about this one. We already manually build inline allocs to handle mutable HN fields in the graph builder, but haven\u0027t checked yet how all the pieces fit together here.",
+      "revId": "0b50289c01aeb7c09aabaf7fa41ff010bfa6e29b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ac3672b_889a4d74",
+        "filename": "src/maglev/maglev-code-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1559,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-09-23T07:16:41Z",
+      "side": 1,
+      "message": "These are 2 different things. It depends if the object was elided or escaped. If we did emit the first one (and did not remove it, since we remove it later), the object is escaped, this will never be called.\nOtherwise if the object was elided and we deopt, we need to re-materialize the object, this will ensure that.",
+      "parentUuid": "5a8013fe_ac40f9ff",
+      "revId": "0b50289c01aeb7c09aabaf7fa41ff010bfa6e29b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6dd78b6d_cef44ecb",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 6106,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-09-23T07:16:41Z",
+      "side": 1,
+      "message": "I thought we would be able to get rid of these... :/",
+      "range": {
+        "startLine": 6106,
+        "startChar": 0,
+        "endLine": 6106,
+        "endChar": 14
+      },
       "revId": "0b50289c01aeb7c09aabaf7fa41ff010bfa6e29b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
