@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "00a745ad5938ea47e85ffb43c75052555d97408a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30c16c91_1ec3dd71",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-09-23T10:49:04Z",
+      "side": 1,
+      "message": "Thanks, LGTM assuming we don\u0027t change ToT here.",
+      "revId": "00a745ad5938ea47e85ffb43c75052555d97408a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
