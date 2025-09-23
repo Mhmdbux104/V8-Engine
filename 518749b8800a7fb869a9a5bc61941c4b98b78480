@@ -16,6 +16,46 @@
       "message": "PTAL",
       "revId": "518749b8800a7fb869a9a5bc61941c4b98b78480",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cdd0ee68_86f71f89",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-23T13:38:55Z",
+      "side": 1,
+      "message": "LGTM % comment",
+      "revId": "518749b8800a7fb869a9a5bc61941c4b98b78480",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f78b673f_72973342",
+        "filename": "src/compiler/node-properties.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 415,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-23T13:38:55Z",
+      "side": 1,
+      "message": "I\u0027m surprised that this makes a difference since as far as I can see, `maps_out` is always empty at the start, but I\u0027m guessing that a fuzzer found this and that I missed a case.",
+      "range": {
+        "startLine": 415,
+        "startChar": 6,
+        "endLine": 415,
+        "endChar": 21
+      },
+      "revId": "518749b8800a7fb869a9a5bc61941c4b98b78480",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

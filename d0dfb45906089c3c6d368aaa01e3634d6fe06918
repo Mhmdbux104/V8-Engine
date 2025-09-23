@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73d811a2_70e66ac2",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4351,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-23T13:38:55Z",
+      "side": 0,
+      "message": "Might be worth going over all occurrences of `.map(broker` in src/compiler to make sure that they are all safe. At a quick glance, it doesn\u0027t seem to always be the case. Here are the questionable ones that I found:\n * JSCallReducer::ReduceJSConstruct: `target_ref.map(broker())`\n * NodeProperties::CanBeNullOrUndefined: `value.map(broker)` \n * PropertyAccessBuilder::BuildCheckMaps: `m.Ref(broker()).map(broker())`\n * GetStableMapFromObjectType\n \nAnd Maglev might have similar issues.",
+      "range": {
+        "startLine": 4351,
+        "startChar": 32,
+        "endLine": 4351,
+        "endChar": 43
+      },
+      "revId": "d0dfb45906089c3c6d368aaa01e3634d6fe06918",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
