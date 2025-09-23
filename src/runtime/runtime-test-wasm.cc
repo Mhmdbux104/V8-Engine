@@ -3,6 +3,7 @@
 // found in the LICENSE file.
 
 #include <cinttypes>
+#include <cstring>
 #include <type_traits>
 
 #include "include/v8-wasm.h"
@@ -11,6 +12,7 @@
 #include "src/builtins/builtins-inl.h"
 #include "src/execution/arguments-inl.h"
 #include "src/execution/frames-inl.h"
+#include "src/handles/handles.h"
 #include "src/heap/heap-inl.h"
 #include "src/objects/property-descriptor.h"
 #include "src/objects/smi.h"
@@ -539,6 +541,7 @@ RUNTIME_FUNCTION(Runtime_WasmTraceGlobal) {
 
   wasm::ExecutionTier tier = frame->wasm_code()->tier();
 
+  HandleScope handle_scope(isolate);
   wasm::WasmValue value =
       instance->trusted_data(isolate)->GetGlobalValue(isolate, global);
 
@@ -551,7 +554,15 @@ RUNTIME_FUNCTION(Runtime_WasmTraceGlobal) {
       .is_store = static_cast<bool>(info->is_store),
       .value_bytes = {}};
   CHECK_GE(sizeof(trace_entry.value_bytes), value.type().value_kind_size());
-  value.CopyTo(trace_entry.value_bytes);
+
+  if (value.type().is_numeric()) {
+    value.CopyTo(trace_entry.value_bytes);
+  } else {
+    DirectHandle<Object> ref_handle = value.to_ref();
+    base::WriteUnalignedValue<Address>(
+        reinterpret_cast<Address>(trace_entry.value_bytes),
+        ref_handle.address());
+  }
 
   wasm::WasmTracesForTesting& traces = wasm::GetWasmTracesForTesting();
   if (traces.should_store_trace) {
@@ -563,6 +574,60 @@ RUNTIME_FUNCTION(Runtime_WasmTraceGlobal) {
     PrintF("%s", ss.str().c_str());
   }
 
+  return ReadOnlyRoots(isolate).undefined_value();
+}
+
+RUNTIME_FUNCTION(Runtime_WasmTraceTable) {
+  CHECK(v8_flags.trace_wasm_tables);
+  SealHandleScope scope(isolate);
+  if (args.length() != 1 || !IsSmi(args[0])) {
+    return CrashUnlessFuzzing(isolate);
+  }
+  DisallowGarbageCollection no_gc;
+  auto info_addr = Cast<Smi>(args[0]);
+
+  wasm::TableTracingInfo* info =
+      reinterpret_cast<wasm::TableTracingInfo*>(info_addr.ptr());
+
+  wasm::WasmCodeRefScope wasm_code_ref_scope;
+  DebuggableStackFrameIterator it(isolate);
+  DCHECK(!it.done());
+  DCHECK(it.is_wasm());
+#if V8_ENABLE_DRUMBRAKE
+  DCHECK(!it.is_wasm_interpreter_entry());
+#endif  // V8_ENABLE_DRUMBRAKE
+  WasmFrame* frame = WasmFrame::cast(it.frame());
+
+  wasm::ExecutionTier tier = frame->wasm_code()->tier();
+
+  wasm::TableTraceEntry trace_entry = {
+      .function_index = frame->function_index(),
+      .table_index = info->table_index,
+      .entry_index = info->entry_index,
+      .frame_position = frame->position(),
+      .tier = tier,
+      .is_store = static_cast<bool>(info->is_store),
+      .value_bytes = {}};
+
+  Tagged<WasmInstanceObject> instance = frame->wasm_instance();
+  auto table = direct_handle(
+      Cast<WasmTableObject>(
+          instance->trusted_data(isolate)->tables()->get(info->table_index)),
+      isolate);
+  auto entry = WasmTableObject::Get(isolate, table, info->entry_index);
+
+  base::WriteUnalignedValue<Address>(
+      reinterpret_cast<Address>(trace_entry.value_bytes), entry.address());
+
+  wasm::WasmTracesForTesting traces = wasm::GetWasmTracesForTesting();
+  if (traces.should_store_trace) {
+    traces.table_trace.push_back(trace_entry);
+  } else {
+    std::ostringstream ss;
+    PrintTableTraceString(trace_entry, frame->native_module(), ss);
+    ss << "\n";
+    PrintF("%s", ss.str().c_str());
+  }
   return ReadOnlyRoots(isolate).undefined_value();
 }
 
