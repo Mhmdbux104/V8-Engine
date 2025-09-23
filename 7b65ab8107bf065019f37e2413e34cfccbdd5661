@@ -114,6 +114,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d91de71a_c0d04f18",
+        "filename": "src/runtime/runtime-test-wasm.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 564,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-09-23T10:08:47Z",
+      "side": 1,
+      "message": "It\u0027s the address of the slot in the HandleScopeImplementer backing store, so it\u0027s _extremely_ short-lived: it\u0027s only valid until the `HandleScope` that owns it goes out of scope. If you inspect it (using GDB or `printf`), you\u0027ll see that it\u0027s always an aligned address (no heap object tag).\n\nThe tagged on-heap address of the referenced object is what\u0027s stored at that location. You can get it with `*ref_handle.location()`, which should be the same as `ref_handle-\u003eptr()`.",
+      "parentUuid": "8dbccd7a_93608e3a",
+      "range": {
+        "startLine": 564,
+        "startChar": 18,
+        "endLine": 564,
+        "endChar": 28
+      },
+      "revId": "7b65ab8107bf065019f37e2413e34cfccbdd5661",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bab08fb4_09ba7078",
         "filename": "test/fuzzer/wasm/fuzzer-common.cc",
         "patchSetId": 8
