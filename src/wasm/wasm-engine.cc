@@ -1560,7 +1560,7 @@ std::shared_ptr<NativeModule> WasmEngine::NewNativeModule(
 
   if (!v8_flags.wasm_jitless) {
     // Initialize the import wrapper cache if that hasn't happened yet.
-    GetWasmImportWrapperCache()->LazyInitialize(isolate);
+    GetWasmImportWrapperCache()->LazyInitialize(nullptr /* isolate */);
   }
 
   std::shared_ptr<NativeModule> native_module =

@@ -652,9 +652,13 @@ void WasmCodeAllocator::Init(VirtualMemory code_space) {
   if (code_space.IsReserved()) {
     free_code_space_.Merge(code_space.region());
     owned_code_space_.emplace_back(std::move(code_space));
-    async_counters_->wasm_module_num_code_spaces()->AddSample(1);
+    if (async_counters_) {
+      async_counters_->wasm_module_num_code_spaces()->AddSample(1);
+    }
   } else {
-    async_counters_->wasm_module_num_code_spaces()->AddSample(0);
+    if (async_counters_) {
+      async_counters_->wasm_module_num_code_spaces()->AddSample(0);
+    }
   }
 }
 
@@ -882,8 +886,10 @@ base::Vector<uint8_t> WasmCodeAllocator::AllocateForCodeInRegion(
       code_manager->AssignRange(new_region, native_module);
       native_module->AddCodeSpaceLocked(new_region);
 
-      async_counters_->wasm_module_num_code_spaces()->AddSample(
-          static_cast<int>(owned_code_space_.size()));
+      if (async_counters_) {
+        async_counters_->wasm_module_num_code_spaces()->AddSample(
+            static_cast<int>(owned_code_space_.size()));
+      }
     }
 
     code_space = free_code_space_.Allocate(size);

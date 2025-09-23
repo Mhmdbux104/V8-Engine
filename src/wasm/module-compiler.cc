@@ -2680,11 +2680,9 @@ void AsyncCompileJob::CreateNativeModule(
       std::any_of(module->memories.begin(), module->memories.end(),
                   [](auto& memory) { return memory.is_shared; });
   if (has_shared_memory) {
+    // TODO(clemensb): Remove.
     isolate_->CountUsage(v8::Isolate::UseCounterFeature::kWasmSharedMemory);
   }
-
-  // Create the module object and populate with compiled functions and
-  // information needed at instantiation time.
 
   native_module_ = GetWasmEngine()->NewNativeModule(
       isolate_, enabled_features_, detected_features_,
@@ -2977,12 +2975,8 @@ void AsyncCompileJob::StartForegroundTask() {
   foreground_task_runner_->PostTask(std::move(new_task));
 }
 
-void AsyncCompileJob::ExecuteForegroundTaskImmediately() {
-  DCHECK_NULL(pending_foreground_task_);
-
-  auto new_task = std::make_unique<CompileTask>(this, true);
-  pending_foreground_task_ = new_task.get();
-  new_task->Run();
+void AsyncCompileJob::ExecuteBackgroundTaskImmediately() {
+  CompileTask{this, false}.Run();
 }
 
 void AsyncCompileJob::CancelPendingForegroundTask() {
@@ -3016,7 +3010,7 @@ void AsyncCompileJob::DoSync(Args&&... args) {
 template <typename Step, typename... Args>
 void AsyncCompileJob::DoImmediately(Args&&... args) {
   NextStep<Step>(std::forward<Args>(args)...);
-  ExecuteForegroundTaskImmediately();
+  ExecuteBackgroundTaskImmediately();
 }
 
 template <typename Step, typename... Args>
@@ -3080,7 +3074,7 @@ class AsyncCompileJob::DecodeModule : public AsyncCompileJob::CompileStep {
       std::shared_ptr<WasmModule> module = std::move(result).value();
       size_t code_size_estimate =
           wasm::WasmCodeManager::EstimateNativeModuleCodeSize(module.get());
-      job->DoSync<PrepareAndStartCompile>(
+      job->DoAsync<PrepareAndStartCompile>(
           std::move(module), true /* start_compilation */,
           true /* lazy_functions_are_validated */, code_size_estimate);
     }
@@ -3092,7 +3086,7 @@ class AsyncCompileJob::DecodeModule : public AsyncCompileJob::CompileStep {
 };
 
 //==========================================================================
-// Step 2 (sync): Create heap-allocated data and start compilation.
+// Step 2 (async): Create heap-allocated data and start compilation.
 //==========================================================================
 class AsyncCompileJob::PrepareAndStartCompile : public CompileStep {
  public:
@@ -3106,7 +3100,7 @@ class AsyncCompileJob::PrepareAndStartCompile : public CompileStep {
         code_size_estimate_(code_size_estimate) {}
 
  private:
-  void RunInForeground(AsyncCompileJob* job) override {
+  void RunInBackground(AsyncCompileJob* job) override {
     TRACE_COMPILE("(2) Prepare and start compile...\n");
 
     const bool streaming = job->wire_bytes_.length() == 0;
@@ -3116,7 +3110,7 @@ class AsyncCompileJob::PrepareAndStartCompile : public CompileStep {
     } else if (job->GetOrCreateNativeModule(std::move(module_),
                                             code_size_estimate_)) {
       // Finish compilation, invalidating the {AsyncCompileJob}.
-      std::move(*job).FinishCompile(true);
+      job->DoSync<FinishCompilation>(nullptr);
       return;
     } else if (!lazy_functions_are_validated_) {
       // If we are not streaming and did not get a cache hit, we might have hit
@@ -3132,14 +3126,10 @@ class AsyncCompileJob::PrepareAndStartCompile : public CompileStep {
           ValidateFunctions(*job->native_module_, kOnlyLazyFunctions)
               .has_error()) {
         // Fail compilation, invalidating the {AsyncCompileJob}.
-        std::move(*job).Failed();
+        job->DoSync<Fail>();
         return;
       }
     }
-
-    // Make sure all compilation tasks stopped running. Decoding (async step)
-    // is done.
-    job->background_task_manager_.CancelAndWait();
 
     CompilationStateImpl* compilation_state =
         Impl(job->native_module_->compilation_state());
@@ -3461,7 +3451,7 @@ void AsyncStreamingProcessor::OnFinishedStream(
     // {PrepareAndStartCompile} will get the native module from the cache.
     size_t code_size_estimate =
         wasm::WasmCodeManager::EstimateNativeModuleCodeSize(module.get());
-    job_->DoSync<AsyncCompileJob::PrepareAndStartCompile>(
+    job_->DoAsync<AsyncCompileJob::PrepareAndStartCompile>(
         std::move(module), true /* start_compilation */,
         false /* lazy_functions_are_validated_ */, code_size_estimate);
     return;

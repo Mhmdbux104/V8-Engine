@@ -77,8 +77,13 @@ void WasmImportWrapperCache::LazyInitialize(Isolate* triggering_isolate) {
     triggering_isolate->heap()->MemoryPressureNotification(
         MemoryPressureLevel::kCritical, true);
   }
-  code_allocator_.reset(
-      new WasmCodeAllocator(triggering_isolate->async_counters()));
+  std::shared_ptr<Counters> async_counters;
+  // TODO(clemensb): Refactor this; store counter updates until we have access
+  // to an isolate the next time.
+  if (triggering_isolate) {
+    async_counters = triggering_isolate->async_counters();
+  }
+  code_allocator_.reset(new WasmCodeAllocator(std::move(async_counters)));
   base::AddressRegion initial_region = code_space.region();
   code_allocator_->Init(std::move(code_space));
   code_allocator_->InitializeCodeRange(nullptr, initial_region);
