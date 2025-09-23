@@ -16,6 +16,23 @@
       "message": "I understand it\u0027s just a refactoring but let me swap the owner here to a compiler owner.",
       "revId": "b7581c255fee466d1182ca8fda278900f5ff7b29",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a32f4a2a_4b687866",
+        "filename": "src/codegen/ppc/constant-pool-ppc.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2025-09-23T12:41:58Z",
+      "side": 1,
+      "message": "Need to add `#include \"src/codegen/label.h\"` to define `Label` for ppc.",
+      "revId": "b7581c255fee466d1182ca8fda278900f5ff7b29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
