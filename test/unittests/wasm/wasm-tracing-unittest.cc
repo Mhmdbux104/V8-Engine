@@ -28,6 +28,7 @@ using ::testing::HasSubstr;
 struct WasmTracingTestResult {
   std::string memory_trace;
   std::string global_trace;
+  std::string table_trace;
   bool rerun_with_tracing;
 };
 
@@ -60,7 +61,11 @@ class WasmTracingTest : public TestWithContextAndZone {
         fuzzing::MemoriesMatch(v8_isolate, instance_a->module(),
                                instance_data_a, instance_data_b, false);
 
-    if (globals_match && memories_match) {
+    bool tables_match =
+        fuzzing::TablesMatch(v8_isolate, instance_a->module(), instance_data_a,
+                             instance_data_b, false);
+
+    if (globals_match && memories_match && tables_match) {
       return result;
     }
 
@@ -68,10 +73,13 @@ class WasmTracingTest : public TestWithContextAndZone {
 
     bool should_trace_globals = !globals_match;
     bool should_trace_memory = !memories_match;
+    bool should_trace_tables = !tables_match;
     FlagScope<bool> enable_tracing_globals(&v8_flags.trace_wasm_globals,
                                            should_trace_globals);
     FlagScope<bool> enable_tracing_memories(&v8_flags.trace_wasm_memory,
                                             should_trace_memory);
+    FlagScope<bool> enable_tracing_tables(&v8_flags.trace_wasm_tables,
+                                          should_trace_tables);
 
     WasmTracesForTesting& traces = GetWasmTracesForTesting();
     traces.should_store_trace = true;
@@ -81,15 +89,19 @@ class WasmTracingTest : public TestWithContextAndZone {
 
     MemoryTrace memory_trace_a = std::move(traces.memory_trace);
     GlobalTrace global_trace_a = std::move(traces.global_trace);
+    TableTrace table_trace_a = std::move(traces.table_trace);
     traces.memory_trace.clear();
     traces.global_trace.clear();
+    traces.table_trace.clear();
 
     CompileAndRun(sigs_.v_v(), code_b, nullptr);
 
     MemoryTrace memory_trace_b = std::move(traces.memory_trace);
     GlobalTrace global_trace_b = std::move(traces.global_trace);
+    TableTrace table_trace_b = std::move(traces.table_trace);
     traces.memory_trace.clear();
     traces.global_trace.clear();
+    traces.table_trace.clear();
 
     if (should_trace_memory) {
       std::ostringstream memory_ss;
@@ -102,6 +114,12 @@ class WasmTracingTest : public TestWithContextAndZone {
       fuzzing::CompareAndPrintGlobalTraces(global_trace_a, global_trace_b,
                                            native_module, global_ss);
       result.global_trace = global_ss.str();
+    }
+    if (should_trace_tables) {
+      std::ostringstream table_ss;
+      fuzzing::CompareAndPrintTableTraces(table_trace_a, table_trace_b,
+                                          native_module, table_ss);
+      result.table_trace = table_ss.str();
     }
 
     traces.should_store_trace = false;
@@ -128,6 +146,9 @@ class WasmTracingTest : public TestWithContextAndZone {
         ValueType::Ref(struct_type_index, false, RefTypeKind::kStruct);
     builder.AddGlobal(struct_ref, true,
                       WasmInitExpr::StructNewDefault(struct_type_index));
+
+    WasmFunctionBuilder* g = builder.AddFunction(sigs_.v_v());
+    g->EmitCode({WASM_END});
 
     WasmFunctionBuilder* f = builder.AddFunction(sig);
 
