@@ -138,6 +138,8 @@ struct GraphComponent : public ComponentWithZone<kGraphZoneName> {
   bool graph_has_lowered_fast_api_calls = false;
 };
 
+struct WasmTypeCastRttOptimizerComponent {};
+
 struct CodegenComponent : public ComponentWithZone<kCodegenZoneName> {
   using ComponentWithZone::ComponentWithZone;
 
@@ -462,6 +464,25 @@ class V8_EXPORT_PRIVATE PipelineData {
   }
 
   void clear_wasm_shuffle_analyzer() { wasm_shuffle_analyzer_ = nullptr; }
+
+  bool has_wasm_type_cast_rtt_in_loop() const {
+    // If this DCHECK fails, then you may need to check that the
+    // WasmLoopTypeCastRttPreFinder reducer has indeed ran, and that nothing
+    // cleared has_wasm_type_cast_rtt_in_loop_ since then.
+    DCHECK(has_wasm_type_cast_rtt_in_loop_.has_value());
+    return has_wasm_type_cast_rtt_in_loop_.value();
+  }
+  void set_has_wasm_type_cast_rtt_in_loop() {
+    DCHECK(has_wasm_type_cast_rtt_in_loop_.has_value());
+    has_wasm_type_cast_rtt_in_loop_ = true;
+  }
+  void initialize_has_wasm_type_cast_rtt_in_loop() {
+    DCHECK(!has_wasm_type_cast_rtt_in_loop_.has_value());
+    has_wasm_type_cast_rtt_in_loop_ = false;
+  }
+  void reset_has_wasm_type_cast_rtt_in_loop() {
+    has_wasm_type_cast_rtt_in_loop_.reset();
+  }
 #endif  // V8_ENABLE_WEBASSEMBLY
 
   bool is_wasm() const {
@@ -539,6 +560,7 @@ class V8_EXPORT_PRIVATE PipelineData {
   const wasm::WasmModule* wasm_module_ = nullptr;
   bool wasm_shared_ = false;
   WasmShuffleAnalyzer* wasm_shuffle_analyzer_ = nullptr;
+  std::optional<bool> has_wasm_type_cast_rtt_in_loop_ = std::nullopt;
 #ifdef V8_ENABLE_WASM_SIMD256_REVEC
 
   WasmRevecAnalyzer* wasm_revec_analyzer_ = nullptr;
