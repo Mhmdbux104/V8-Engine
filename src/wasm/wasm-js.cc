@@ -1892,6 +1892,10 @@ void WebAssemblyGlobalImpl(const v8::FunctionCallbackInfo<v8::Value>& info) {
       }
       [[fallthrough]];
     case i::wasm::kRefNull: {
+      if (type.AsNonShared() == internal::wasm::kWasmExnRef) [[unlikely]] {
+        thrower.TypeError(
+            "A global of type 'exnref' cannot be created in JavaScript");
+      }
       // We need the wasm default value {null} over {undefined}.
       i::DirectHandle<i::Object> value_handle;
       if (info.Length() < 2) {

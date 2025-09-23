@@ -59,4 +59,6 @@ let kSig_e_v = makeSig([], [kWasmExnRef]);
   let instance = builder.instantiate();
   assertThrows(() => new WebAssembly.Global({value: "exnref", mutable: true}, null), TypeError);
   assertThrows(() => { instance.exports.g.value; }, TypeError);
+  assertThrows(() => new WebAssembly.Global({value: "exnref"}), TypeError,
+    /A global of type 'exnref' cannot be created in JavaScript/);
 })();
