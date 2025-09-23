@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6cc6b845_e8d2b8ab",
+        "filename": "src/compiler/turboshaft/turbolev-graph-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5503,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-09-23T11:07:37Z",
+      "side": 1,
+      "message": "Again, this is just different enough so we can\u0027t trivially fold it into the default path :|\n\nHere: the hole_nan to the_hole_value conversion, which doesn\u0027t happen in AddVirtualObjectNestedValue.",
+      "revId": "d33c37581cd081027d1fdefaea021d6ab3eb2161",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68d9a5e6_a51cf3e9",
+        "filename": "src/maglev/maglev-code-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1527,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-09-23T11:07:37Z",
+      "side": 1,
+      "message": "Here: again the hole conversion, and NewHeapNumberFromBits, whereas BuildNestedValue just does NewNumber (including smi canonicalization and I suppose without preserving the bit pattern).\n\nMaybe we could pull these things into AddVirtualObjectNestedValue/BuildNestedValue and just take the normal paths instead..",
+      "revId": "d33c37581cd081027d1fdefaea021d6ab3eb2161",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
