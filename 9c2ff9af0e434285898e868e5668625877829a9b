@@ -33,6 +33,24 @@
       "message": "ReadExternalPointerField existed already, but the tag range was passed as a template parameter. This new copy now receives the parameter as a normal parameter.\n\nIn principle the old version could call the new version, but I don\u0027t know if the old version was performance critical, and if that\u0027s the reason why the template parameter was chosen in the first place. I think it\u0027s best to have two copies for now, and do the performance analysis later.",
       "revId": "9c2ff9af0e434285898e868e5668625877829a9b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f7f92d1_5897a224",
+        "filename": "include/v8-internal.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 1386,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-09-23T11:23:37Z",
+      "side": 1,
+      "message": "Ack. The template version is nicer as we don\u0027t need to think about where the value came from (possibly corrupted) and it may be slightly faster.",
+      "parentUuid": "f57ee6df_262eb78b",
+      "revId": "9c2ff9af0e434285898e868e5668625877829a9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
