@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0965861_54396980",
+        "filename": "src/compiler/turboshaft/assembler.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 4729,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-09-23T15:11:25Z",
+      "side": 0,
+      "message": "This `DebugPrint` overload has been removed. And now we only have versions that require `string` support which isn\u0027t usable for wasm, so I think we killed all wasm debugprint support with this change.",
+      "range": {
+        "startLine": 4725,
+        "startChar": 0,
+        "endLine": 4729,
+        "endChar": 3
+      },
+      "revId": "8677f698b4ffd2d35e8cb8ebf44db1fdbc012fa9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
