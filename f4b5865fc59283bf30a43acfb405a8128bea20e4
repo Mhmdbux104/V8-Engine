@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "81706a9b_bcd996ca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-09-23T13:41:12Z",
+      "side": 1,
+      "message": "Thanks for the review! Comments addressed; landing.",
+      "revId": "f4b5865fc59283bf30a43acfb405a8128bea20e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4ff89d0b_09feed80",
@@ -52,6 +69,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ae12658_afc4f21c",
+        "filename": "src/wasm/constant-expression-interface.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-09-23T13:41:12Z",
+      "side": 1,
+      "message": "Done. (Already had a similar comment in the function body decoder as the \"canonical\" implementation of instruction behavior, but didn\u0027t duplicate it here.)",
+      "parentUuid": "4ff89d0b_09feed80",
+      "revId": "f4b5865fc59283bf30a43acfb405a8128bea20e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eeea7e32_ba66e37d",
@@ -65,6 +100,30 @@
       "writtenOn": "2025-09-23T12:47:44Z",
       "side": 1,
       "message": "This is more restrictive than the comment. I guess it is guaranteed that a descriptor always describes some type? So there isn\u0027t such thing as a descriptor that is just in the descriptor hierarchy?\nE.g.\n```\nstruct A;\nstruct C: A;\n\ndescriptor A describes A;\ndescriptor B: A; // no describes\ndescriptor C: B describes C;\n```",
+      "range": {
+        "startLine": 59,
+        "startChar": 8,
+        "endLine": 59,
+        "endChar": 67
+      },
+      "revId": "f4b5865fc59283bf30a43acfb405a8128bea20e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "67791736_20c6e008",
+        "filename": "src/wasm/wasm-subtyping.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-09-23T13:41:12Z",
+      "side": 1,
+      "message": "Yes, having a `describes` clause is what makes a type a descriptor, so there can\u0027t be a descriptor that doesn\u0027t have one.\n\nI don\u0027t see where this code is more restrictive than the comment, aside from the fact that \"*a* declared supertype\" means in practice \"*the* declared supertype\" because every type has at most one supertype. This potential-future-plural is the language that the spec uses though.\n\nThe idea is precisely to enforce \"ladder-like\" matched inheritance chains. Having a supertype is optional and having a descriptor is optional, but once a type has a descriptor, all its subtypes must also have descriptors, and they must line up with the hierarchy they are describing. Example, where `↑` means \"inherits from\" and `←→` means \"describes / is described by\":\n```\nA\n↑\nB ←→ Bdesc\n↑      ↑\nC ←→ Cdesc\n↑      ↑\nD ←→ Ddesc ←→ Ddescdesc\n↑      ↑          ↑\nE ←→ Edesc ←→ Edescdesc\n```\nIf `A` had a descriptor `Adesc`, then `Adesc` would need to be `Bdesc`\u0027s declared supertype, and couldn\u0027t have a supertype of its own (unless `A` also gets one).",
+      "parentUuid": "eeea7e32_ba66e37d",
       "range": {
         "startLine": 59,
         "startChar": 8,
