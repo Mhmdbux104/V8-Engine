@@ -22,6 +22,30 @@
       },
       "revId": "d0dfb45906089c3c6d368aaa01e3634d6fe06918",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9bdbd9b3_95c6d656",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4351,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-09-23T13:51:28Z",
+      "side": 0,
+      "message": "Hmmm, maybe I should instead adjust the matcher to reject holes?",
+      "parentUuid": "73d811a2_70e66ac2",
+      "range": {
+        "startLine": 4351,
+        "startChar": 32,
+        "endLine": 4351,
+        "endChar": 43
+      },
+      "revId": "d0dfb45906089c3c6d368aaa01e3634d6fe06918",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
