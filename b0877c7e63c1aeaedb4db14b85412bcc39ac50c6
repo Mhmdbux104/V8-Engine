@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71096382_f7173363",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-09-23T07:10:03Z",
+      "side": 1,
+      "message": "Sorry for the late review! Thanks! LGTM % ForEachSlotIterationMode, I think we should not have it...",
+      "revId": "b0877c7e63c1aeaedb4db14b85412bcc39ac50c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf6958ac_ac7c575d",
+        "filename": "src/maglev/maglev-code-generator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1585,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-09-23T07:10:03Z",
+      "side": 1,
+      "message": "Since we do need to check here the object type anyways, should we remove the `ForEachSlotIterationMode` and just have BuildConsString where we read the 2 offsets directly here? Wdyt?",
+      "range": {
+        "startLine": 1575,
+        "startChar": 0,
+        "endLine": 1585,
+        "endChar": 64
+      },
+      "revId": "b0877c7e63c1aeaedb4db14b85412bcc39ac50c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41c0a349_c709a50b",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 4608,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-09-23T07:10:03Z",
+      "side": 1,
+      "message": "This will deopt if Uint32 values bigger than INT32_MAX, is that what we want?",
+      "range": {
+        "startLine": 4608,
+        "startChar": 2,
+        "endLine": 4608,
+        "endChar": 66
+      },
+      "revId": "b0877c7e63c1aeaedb4db14b85412bcc39ac50c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75985434_bb9544b3",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 13800,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-09-23T07:10:03Z",
+      "side": 1,
+      "message": "I guess here we should use the normal iteration mode, no?",
+      "range": {
+        "startLine": 13800,
+        "startChar": 1,
+        "endLine": 13800,
+        "endChar": 56
+      },
+      "revId": "b0877c7e63c1aeaedb4db14b85412bcc39ac50c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60a0a4bf_e902a9c8",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 6107,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-09-23T07:10:03Z",
+      "side": 1,
+      "message": "I though the VirtualObjectShape would allow us to avoid ObjectType?\nEdit: I see this is still only added to the object shape...",
+      "range": {
+        "startLine": 6100,
+        "startChar": 0,
+        "endLine": 6107,
+        "endChar": 0
+      },
+      "revId": "b0877c7e63c1aeaedb4db14b85412bcc39ac50c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed1d8f93_6516cec6",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 6118,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-09-23T07:10:03Z",
+      "side": 1,
+      "message": "It depends, if the object can have a uint32 value that is larger than INT32_MAX, we must. Otherwise I\u0027d use Int32, since Maglev will always add an uncessary check in the Uint32-\u003eInt32 conversion.",
+      "range": {
+        "startLine": 6115,
+        "startChar": 0,
+        "endLine": 6118,
+        "endChar": 10
+      },
+      "revId": "b0877c7e63c1aeaedb4db14b85412bcc39ac50c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
