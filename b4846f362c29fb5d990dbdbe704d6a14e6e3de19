@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99b5ff98_e6b81277",
+        "filename": "src/wasm/wasm-tracing.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 4208972
+      },
+      "writtenOn": "2025-09-23T15:28:29Z",
+      "side": 1,
+      "message": "This changes the formatting of `frame_position` to decimal to match the offset in Wami, which I think makes sense?",
+      "revId": "b4846f362c29fb5d990dbdbe704d6a14e6e3de19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
