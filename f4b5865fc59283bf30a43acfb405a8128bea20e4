@@ -16,6 +16,63 @@
       "message": "PTAL.",
       "revId": "f4b5865fc59283bf30a43acfb405a8128bea20e4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a94b7cd_ba9c43a6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-09-23T12:47:44Z",
+      "side": 1,
+      "message": "LGTM with comments",
+      "revId": "f4b5865fc59283bf30a43acfb405a8128bea20e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ff89d0b_09feed80",
+        "filename": "src/wasm/constant-expression-interface.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-09-23T12:47:44Z",
+      "side": 1,
+      "message": "```suggestion\n  // Imported functions can be subtypes of their static import type.\n  if (decoder-\u003eenabled_.has_custom_descriptors() \u0026\u0026\n```\nor something similar? This isn\u0027t so obvious. Even `function_index \u003e\u003d module_-\u003enum_imported_functions` is a somewhat cryptic condition for \"is not an imported function\".",
+      "revId": "f4b5865fc59283bf30a43acfb405a8128bea20e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eeea7e32_ba66e37d",
+        "filename": "src/wasm/wasm-subtyping.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-09-23T12:47:44Z",
+      "side": 1,
+      "message": "This is more restrictive than the comment. I guess it is guaranteed that a descriptor always describes some type? So there isn\u0027t such thing as a descriptor that is just in the descriptor hierarchy?\nE.g.\n```\nstruct A;\nstruct C: A;\n\ndescriptor A describes A;\ndescriptor B: A; // no describes\ndescriptor C: B describes C;\n```",
+      "range": {
+        "startLine": 59,
+        "startChar": 8,
+        "endLine": 59,
+        "endChar": 67
+      },
+      "revId": "f4b5865fc59283bf30a43acfb405a8128bea20e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
