@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a54ab641_0d5e92c1",
+        "filename": "src/maglev/maglev-code-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1558,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-09-23T08:52:53Z",
+      "side": 1,
+      "message": "ConsString: no, the map may be non-constant. For HN, yes but IMO there is little benefit as long as we still take custom paths for materialization.",
+      "parentUuid": "758799a0_18bdbbca",
+      "range": {
+        "startLine": 1558,
+        "startChar": 8,
+        "endLine": 1558,
+        "endChar": 64
+      },
+      "revId": "0b50289c01aeb7c09aabaf7fa41ff010bfa6e29b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5a8013fe_ac40f9ff",
         "filename": "src/maglev/maglev-code-generator.cc",
         "patchSetId": 1
@@ -59,6 +83,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6f6601b_b5e9fee3",
+        "filename": "src/maglev/maglev-code-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1559,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-09-23T08:52:53Z",
+      "side": 1,
+      "message": "Got it. The question remains if we can use the standard path, and it looks like \"probably yes\" if we tweak Float64Constant reification. But I\u0027d like to look at that separately after FDA and HN have landed.",
+      "parentUuid": "2ac3672b_889a4d74",
+      "revId": "0b50289c01aeb7c09aabaf7fa41ff010bfa6e29b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6dd78b6d_cef44ecb",
@@ -72,6 +114,30 @@
       "writtenOn": "2025-09-23T07:16:41Z",
       "side": 1,
       "message": "I thought we would be able to get rid of these... :/",
+      "range": {
+        "startLine": 6106,
+        "startChar": 0,
+        "endLine": 6106,
+        "endChar": 14
+      },
+      "revId": "0b50289c01aeb7c09aabaf7fa41ff010bfa6e29b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3260c0bb_571563e1",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 6106,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-09-23T08:52:53Z",
+      "side": 1,
+      "message": "Yeah it\u0027s unfortunate. With some effort we can unify a bit more, but as long as some types have special deopt handling we\u0027ll always have to distinguish between them.\n\nOn the upside, it\u0027s now clear where behavior diverges, instead of HN/CS/FDA being completely custom.",
+      "parentUuid": "6dd78b6d_cef44ecb",
       "range": {
         "startLine": 6106,
         "startChar": 0,
