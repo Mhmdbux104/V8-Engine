@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d821acf_6e78a7fc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-23T08:45:01Z",
+      "side": 1,
+      "message": "PTAL! :)\n\n(I noticed a while ago that this was dead code, but then forgot about it, but then saw it again on your coverage data, Dominik :) )",
+      "revId": "8215a62781be1813c675abe09bec4c3bb2537691",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "874c104b_875b52c3",
+        "filename": "src/compiler/turboshaft/turbolev-graph-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 630,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-23T08:45:01Z",
+      "side": 1,
+      "message": "Exception handlers are processed here.",
+      "range": {
+        "startLine": 627,
+        "startChar": 4,
+        "endLine": 630,
+        "endChar": 5
+      },
+      "revId": "8215a62781be1813c675abe09bec4c3bb2537691",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
