@@ -281,6 +281,24 @@
       "parentUuid": "08c2dfba_46d5e295",
       "revId": "7b65ab8107bf065019f37e2413e34cfccbdd5661",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b6a5cbe_f1bb3dee",
+        "filename": "test/unittests/wasm/wasm-tracing-unittest.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 4208972
+      },
+      "writtenOn": "2025-09-23T10:11:07Z",
+      "side": 1,
+      "message": "I don\u0027t think that it\u0027s really helpful and it adds a lot more output to stdout. So I kept it like it was.",
+      "parentUuid": "043169ae_28d90395",
+      "revId": "7b65ab8107bf065019f37e2413e34cfccbdd5661",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
