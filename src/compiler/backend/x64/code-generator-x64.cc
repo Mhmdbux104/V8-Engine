@@ -1925,6 +1925,7 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
             MachineRepresentation::kTagged, instr);
       }
       if (mode > RecordWriteMode::kValueIsPointer) {
+        __ MaybeJumpIfReadOnlyOrSmallSmi(value, ool->exit());
         __ JumpIfSmi(value, ool->exit());
       }
 #if V8_ENABLE_STICKY_MARK_BITS_BOOL

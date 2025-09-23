@@ -402,6 +402,10 @@ class V8_EXPORT_PRIVATE MacroAssembler
     JumpIf(below, a, b, dest);
   }
 
+  // Performs a fast check for RO objects and some Smi. Only enabled in some
+  // configurations.
+  void MaybeJumpIfReadOnlyOrSmallSmi(Register a, Label* dest);
+
   // Caution: if {reg} is a 32-bit negative int, it should be sign-extended to
   // 64-bit before calling this function.
   void Switch(Register scrach, Register reg, int case_base_value,
