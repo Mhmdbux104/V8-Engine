@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cdd64d9c_d4cdd364",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-09-23T18:36:03Z",
+      "side": 1,
+      "message": "PTAL; this just fixed an output I found a bit confusing when reading it for the first time.",
+      "revId": "ffe44785cf1053282e9d904292e586b8a4421777",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
