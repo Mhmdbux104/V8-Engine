@@ -4,6 +4,7 @@
 
 #include "include/cppgc/internal/caged-heap.h"
 
+#include <bit>
 #include <map>
 
 #include "src/heap/cppgc/platform.h"
@@ -40,42 +41,82 @@ namespace {
 VirtualMemory ReserveCagedHeap(PageAllocator& platform_allocator) {
   DCHECK_EQ(0u, api_constants::kCagedHeapMaxReservationSize %
                     platform_allocator.AllocatePageSize());
-
   static constexpr size_t kAllocationTries = 4;
-  for (size_t i = 0; i < kAllocationTries; ++i) {
-#if defined(CPPGC_POINTER_COMPRESSION)
-    // We want compressed pointers to have the most significant bit set to 1.
-    // That way, on decompression the bit will be sign-extended. This saves us a
-    // branch and 'or' operation during compression.
-    //
-    // We achieve this by over-reserving the cage and selecting a sub-region
-    // from the upper half of the reservation that has the bit pattern we need.
-    // Examples:
-    // - For a 4GB cage with 1 bit of pointer compression shift, reserve 8GB and
-    // use the upper 4GB.
-    // - For an 8GB cage with 3 bits of pointer compression shift, reserve 32GB
-    // and use the first 8GB of the upper 16 GB.
-    //
-    // TODO(chromium:1325007): Provide API in PageAllocator to left trim
-    // allocations and return unused portions of the reservation back to the OS.
-    static constexpr size_t kTryReserveSize =
-        2 * api_constants::kCagedHeapMaxReservationSize;
-    static constexpr size_t kTryReserveAlignment =
-        2 * api_constants::kCagedHeapReservationAlignment;
-#else   // !defined(CPPGC_POINTER_COMPRESSION)
-    static constexpr size_t kTryReserveSize =
-        api_constants::kCagedHeapMaxReservationSize;
-    static constexpr size_t kTryReserveAlignment =
-        api_constants::kCagedHeapReservationAlignment;
-#endif  // !defined(CPPGC_POINTER_COMPRESSION)
-    void* hint = reinterpret_cast<void*>(RoundDown(
-        reinterpret_cast<uintptr_t>(platform_allocator.GetRandomMmapAddr()),
-        kTryReserveAlignment));
 
+#if defined(CPPGC_POINTER_COMPRESSION)
+  // We want compressed pointers to have the most significant bit set to 1.
+  // That way, on decompression the bit will be sign-extended. This saves us a
+  // branch and 'or' operation during compression.
+  //
+  // We achieve this by over-reserving the cage and selecting a sub-region
+  // that has the bit battern we need.
+  //
+  // TODO(chromium:1325007): Provide API in PageAllocator to left trim
+  // allocations and return unused portions of the reservation back to the OS.
+  static constexpr size_t kUsefulReservationSize =
+      api_constants::kCagedHeapMaxReservationSize;
+  static constexpr size_t kTryReserveSize = 2 * kUsefulReservationSize;
+  static constexpr size_t kReservationAlignment =
+      api_constants::kCagedHeapReservationAlignment;
+  static constexpr size_t kMaskedOutLSB =
+      1 << std::countl_zero(kUsefulReservationSize);
+
+  DCHECK_EQ(kReservationAlignment % platform_allocator.AllocatePageSize(), 0);
+
+  // First, try to reserve 32GB blob and pick the half in which the LSB of the
+  // masked out part is 1. This will internally try to reserve 48GB -
+  // SystemPageSize, which may fail on system with .
+  void* start = platform_allocator.AllocatePages(nullptr, kTryReserveSize,
+                                                 kReservationAlignment,
+                                                 PageAllocator::kNoAccess);
+  if (V8_LIKELY(start)) {
+    const uintptr_t lower_half = reinterpret_cast<uintptr_t>(start);
+    const uintptr_t upper_half =
+        reinterpret_cast<uintptr_t>(start) + kUsefulReservationSize;
+    if (lower_half & kMaskedOutLSB) {
+      platform_allocator.FreePages(reinterpret_cast<void*>(upper_half),
+                                   kUsefulReservationSize);
+      return VirtualMemory(&platform_allocator,
+                           reinterpret_cast<void*>(lower_half),
+                           kUsefulReservationSize);
+    }
+    DCHECK((upper_half + api_constants::kCagedHeapMaxReservationSize) &
+           kMaskedOutLSB);
+    platform_allocator.FreePages(reinterpret_cast<void*>(lower_half),
+                                 kUsefulReservationSize);
+    return VirtualMemory(&platform_allocator,
+                         reinterpret_cast<void*>(upper_half),
+                         kUsefulReservationSize);
+  }
+
+  // Otherwise, try to reserve kUsefulReservationSize and hope the LSB of the
+  // masked out part is 1.
+  for (size_t i = 0; i < kAllocationTries; ++i) {
+    VirtualMemory memory(&platform_allocator, kUsefulReservationSize,
+                         kReservationAlignment, nullptr);
+    if (!memory.IsReserved()) {
+      continue;
+    }
+    if (reinterpret_cast<uintptr_t>(memory.address()) & kMaskedOutLSB) {
+      return memory;
+    }
+  }
+#else   // !defined(CPPGC_POINTER_COMPRESSION)
+  static constexpr size_t kTryReserveSize =
+      api_constants::kCagedHeapMaxReservationSize;
+  static constexpr size_t kTryReserveAlignment =
+      api_constants::kCagedHeapReservationAlignment;
+
+  void* hint = reinterpret_cast<void*>(RoundDown(
+      reinterpret_cast<uintptr_t>(platform_allocator.GetRandomMmapAddr()),
+      kTryReserveAlignment));
+
+  for (size_t i = 0; i < kAllocationTries; ++i) {
     VirtualMemory memory(&platform_allocator, kTryReserveSize,
                          kTryReserveAlignment, hint);
     if (memory.IsReserved()) return memory;
   }
+#endif  // !defined(CPPGC_POINTER_COMPRESSION)
 
   GetGlobalOOMHandler()("Oilpan: CagedHeap reservation.");
 }
@@ -100,17 +141,7 @@ CagedHeap::CagedHeap(PageAllocator& platform_allocator,
     : reserved_area_(ReserveCagedHeap(platform_allocator)) {
   using CagedAddress = CagedHeap::AllocatorType::Address;
 
-#if defined(CPPGC_POINTER_COMPRESSION)
-  // Pick a base offset according to pointer compression shift. See comment in
-  // ReserveCagedHeap().
-  static constexpr size_t kBaseOffset =
-      api_constants::kCagedHeapMaxReservationSize;
-#else   // !defined(CPPGC_POINTER_COMPRESSION)
-  static constexpr size_t kBaseOffset = 0;
-#endif  //! defined(CPPGC_POINTER_COMPRESSION)
-
-  void* const cage_start =
-      static_cast<uint8_t*>(reserved_area_.address()) + kBaseOffset;
+  void* const cage_start = static_cast<uint8_t*>(reserved_area_.address());
 
   CagedHeapBase::g_heap_base_ = reinterpret_cast<uintptr_t>(cage_start);
 
