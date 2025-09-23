@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62ed5c8d_dceb20b2",
+        "filename": "src/codegen/riscv/macro-assembler-riscv.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5439,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-09-23T13:17:07Z",
+      "side": 1,
+      "message": "Does this have to be `t0`? Maybe use `t6` which is already clobbered - or `kScratchReg`?",
+      "revId": "48b48352a31456710016afb33c88767ea0d0d89e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
