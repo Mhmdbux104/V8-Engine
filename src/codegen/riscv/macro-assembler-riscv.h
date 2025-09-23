@@ -1597,6 +1597,10 @@ class V8_EXPORT_PRIVATE MacroAssembler : public MacroAssemblerBase {
   // ---------------------------------------------------------------------------
   // GC Support
 
+  // Performs a fast check for RO objects and some Smi. Only enabled in some
+  // configurations.
+  void MaybeJumpIfReadOnlyOrSmallSmi(Register a, Label* dest);
+
   // Notify the garbage collector that we wrote a pointer into an object.
   // |object| is the object being stored into, |value| is the object being
   // stored.  value and scratch registers are clobbered by the operation.
