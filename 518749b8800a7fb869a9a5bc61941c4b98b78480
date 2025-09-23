@@ -80,6 +80,30 @@
       },
       "revId": "518749b8800a7fb869a9a5bc61941c4b98b78480",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c67587e_a8ca648c",
+        "filename": "src/compiler/node-properties.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 415,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-23T13:54:15Z",
+      "side": 1,
+      "message": "Ah right. Seems that we have DCHECKs that don\u0027t like maps_out being empty when this functions returns kReliableMaps though :/",
+      "parentUuid": "26d4078b_d685a94b",
+      "range": {
+        "startLine": 415,
+        "startChar": 6,
+        "endLine": 415,
+        "endChar": 21
+      },
+      "revId": "518749b8800a7fb869a9a5bc61941c4b98b78480",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

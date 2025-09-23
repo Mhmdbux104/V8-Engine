@@ -46,6 +46,30 @@
       },
       "revId": "d0dfb45906089c3c6d368aaa01e3634d6fe06918",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "075cbcd8_3a304653",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4351,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-23T13:54:15Z",
+      "side": 0,
+      "message": "Yea I was thinking about this as well, rejecting holes from HeapObjectMatcher might make sense.\nI\u0027m wondering if there is every a good reason for HeapObjectMatcher to match holes though... Maybe in case of constant folding a read from a Holey array?\n\nMaybe split HeapObjectMatcher into HeapObjectMatcher and HeapObjectMatcherNoHoles?",
+      "parentUuid": "9bdbd9b3_95c6d656",
+      "range": {
+        "startLine": 4351,
+        "startChar": 32,
+        "endLine": 4351,
+        "endChar": 43
+      },
+      "revId": "d0dfb45906089c3c6d368aaa01e3634d6fe06918",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
