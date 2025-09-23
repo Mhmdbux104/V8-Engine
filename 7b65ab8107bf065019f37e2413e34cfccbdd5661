@@ -160,6 +160,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3be6f71d_9ba04d5d",
+        "filename": "src/runtime/runtime-test-wasm.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 564,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-09-23T11:51:11Z",
+      "side": 1,
+      "message": "Ah, the issue is that the handle\u0027s type is `Object`, for which `operator-\u003e` isn\u0027t defined as it is for `HeapObject`. What you have now is fine.",
+      "parentUuid": "d1e769f3_faecd75e",
+      "range": {
+        "startLine": 564,
+        "startChar": 18,
+        "endLine": 564,
+        "endChar": 28
+      },
+      "revId": "7b65ab8107bf065019f37e2413e34cfccbdd5661",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bab08fb4_09ba7078",
