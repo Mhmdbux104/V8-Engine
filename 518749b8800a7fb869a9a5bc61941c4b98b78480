@@ -56,6 +56,30 @@
       },
       "revId": "518749b8800a7fb869a9a5bc61941c4b98b78480",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26d4078b_d685a94b",
+        "filename": "src/compiler/node-properties.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 415,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-09-23T13:51:01Z",
+      "side": 1,
+      "message": "the difference is in returning kReliableMaps, the maps_out is just for documentation.",
+      "parentUuid": "f78b673f_72973342",
+      "range": {
+        "startLine": 415,
+        "startChar": 6,
+        "endLine": 415,
+        "endChar": 21
+      },
+      "revId": "518749b8800a7fb869a9a5bc61941c4b98b78480",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
