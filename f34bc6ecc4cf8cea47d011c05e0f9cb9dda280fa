@@ -139,6 +139,24 @@
       "parentUuid": "c5eab27e_613ede18",
       "revId": "f34bc6ecc4cf8cea47d011c05e0f9cb9dda280fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "337889c0_d538d03f",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 993,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2025-09-23T13:55:48Z",
+      "side": 1,
+      "message": "Not sure? I wouldn\u0027t expect this to have a lot of impact. Passing around more data across the other functions isn\u0027t free either; translating the data instead doesn\u0027t seem much more expensive.",
+      "parentUuid": "7aa6d582_da50c5d4",
+      "revId": "f34bc6ecc4cf8cea47d011c05e0f9cb9dda280fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
