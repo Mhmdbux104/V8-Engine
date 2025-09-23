@@ -20,6 +20,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "a4b0f5db_807f4889",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-09-23T09:14:12Z",
+      "side": 1,
+      "message": "LGTM!",
+      "revId": "8215a62781be1813c675abe09bec4c3bb2537691",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "874c104b_875b52c3",
         "filename": "src/compiler/turboshaft/turbolev-graph-builder.cc",
         "patchSetId": 1
