@@ -16,6 +16,57 @@
       "message": "ptal",
       "revId": "0d7731c404162e5ed8808112be7b4bf2546ff03d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6e6bb05_dd2edf60",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-09-23T13:55:12Z",
+      "side": 1,
+      "message": "Thanks, LGTM",
+      "revId": "0d7731c404162e5ed8808112be7b4bf2546ff03d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20a00cec_b8d89d44",
+        "filename": "src/objects/shared-function-info-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 826,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-09-23T13:55:12Z",
+      "side": 1,
+      "message": "Nit: https://crbug.com/442277757 makes it a bit easier to get to that issue.",
+      "revId": "0d7731c404162e5ed8808112be7b4bf2546ff03d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ab02be3_a67d0548",
+        "filename": "src/objects/shared-function-info-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 828,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-09-23T13:55:12Z",
+      "side": 1,
+      "message": "Can we also push e.g. the instance_type() here of that object?",
+      "revId": "0d7731c404162e5ed8808112be7b4bf2546ff03d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
