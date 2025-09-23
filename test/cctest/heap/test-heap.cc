@@ -1519,7 +1519,7 @@ TEST(TestUseOfIncrementalBarrierOnCompileLazy) {
       "%PrepareFunctionForOptimization(f); f();"
       "var g = make_closure(5);");
 
-  // Check f is compiled.
+  // Check f and g is compiled.
   DirectHandle<String> f_name = factory->InternalizeUtf8String("f");
   DirectHandle<Object> f_value =
       Object::GetProperty(isolate, isolate->global_object(), f_name)
@@ -1527,22 +1527,19 @@ TEST(TestUseOfIncrementalBarrierOnCompileLazy) {
   DirectHandle<JSFunction> f_function = Cast<JSFunction>(f_value);
   CHECK(f_function->is_compiled(isolate));
 
-  // Check g is not compiled.
   DirectHandle<String> g_name = factory->InternalizeUtf8String("g");
   DirectHandle<Object> g_value =
       Object::GetProperty(isolate, isolate->global_object(), g_name)
           .ToHandleChecked();
   DirectHandle<JSFunction> g_function = Cast<JSFunction>(g_value);
-  CHECK(!g_function->is_compiled(isolate));
+  CHECK(g_function->is_compiled(isolate));
 
   heap::SimulateIncrementalMarking(heap);
   CompileRun("%OptimizeFunctionOnNextCall(f); f();");
 
-  // g should now have available an optimized function, unmarked by gc. The
-  // CompileLazy built-in will discover it and install it in the closure, and
-  // the incremental write barrier should be used.
-  CompileRun("g();");
-  CHECK(g_function->is_compiled(isolate));
+  // g should now have available an optimized function since f and g share a
+  // dispatch entry.
+  CHECK(g_function->code(isolate)->is_optimized_code());
 }
 
 void CompilationCacheCachingBehavior(bool retain_script) {
