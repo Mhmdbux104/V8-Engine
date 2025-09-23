@@ -474,7 +474,9 @@ Tagged<Object> HeapObject::SeqCst_CompareAndSwapField(
 }
 
 constexpr bool FastInReadOnlySpaceOrSmallSmi(Tagged_t obj) {
-#if V8_STATIC_ROOTS_BOOL
+#if CONTIGUOUS_COMPRESSED_READ_ONLY_SPACE_BOOL
+  return obj < kContiguousReadOnlyReservationSize;
+#elif V8_STATIC_ROOTS_BOOL
   // The following assert ensures that the page size check covers all our static
   // roots. This is not strictly necessary and can be relaxed in future as the
   // most prominent static roots are anyways allocated at the beginning of the

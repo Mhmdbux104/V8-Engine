@@ -1220,8 +1220,11 @@ void MacroAssembler::CallTSANRelaxedLoadStub(Register address,
 
 void MacroAssembler::MaybeJumpIfReadOnlyOrSmallSmi(Register value,
                                                    Label* dest) {
-#if V8_STATIC_ROOTS_BOOL
-  // Quick check for Read-only and small Smi values.
+#if CONTIGUOUS_COMPRESSED_READ_ONLY_SPACE_BOOL
+  // This check is precise and will cover all RO values and small Smi values.
+  JumpIfUnsignedLessThan(value, kContiguousReadOnlyReservationSize, dest);
+#elif V8_STATIC_ROOTS_BOOL
+  // Quick check for static read-only roots and small Smi values.
   static_assert(StaticReadOnlyRoot::kLastAllocatedRoot < kRegularPageSize);
   JumpIfUnsignedLessThan(value, kRegularPageSize, dest);
 #endif  // V8_STATIC_ROOTS_BOOL
@@ -1290,8 +1293,16 @@ void MacroAssembler::RecordWrite(Register object, Register slot_address,
     movq(kScratchDoubleReg, slot_address);
     Register scratch0 = slot_address;
     CheckMarkBit(object, kScratchRegister, scratch0, carry, &done);
+#if CONTIGUOUS_COMPRESSED_READ_ONLY_SPACE_BOOL
+    // If we didn't do a precise RO space check already (see above) we need to
+    // do it here.
+    if (ro_check != ReadOnlyCheck::kInline) {
+      JumpIfUnsignedLessThan(value, kContiguousReadOnlyReservationSize, &done);
+    }
+#else   // !CONTIGUOUS_COMPRESSED_READ_ONLY_SPACE_BOOL
     CheckPageFlag(value, kScratchRegister, MemoryChunk::kIsInReadOnlyHeapMask,
                   not_zero, &done, Label::kFar);
+#endif  // !CONTIGUOUS_COMPRESSED_READ_ONLY_SPACE_BOOL
     CheckMarkBit(value, kScratchRegister, scratch0, carry, &done);
     movq(slot_address, kScratchDoubleReg);
     bind(&stub_call);
