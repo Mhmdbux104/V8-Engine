@@ -16,6 +16,23 @@
       "message": "mlippautz: ptal",
       "revId": "5ba5b1c2d915bf411fd4714d780b6734fc730482",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c533bec_3c26991a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378025
+      },
+      "writtenOn": "2025-09-23T06:20:29Z",
+      "side": 1,
+      "message": "// want a second vote, i\u0027m not a v8 committer",
+      "revId": "5ba5b1c2d915bf411fd4714d780b6734fc730482",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
