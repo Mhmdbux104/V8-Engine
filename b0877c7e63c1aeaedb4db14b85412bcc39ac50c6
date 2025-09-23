@@ -91,6 +91,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "79cc1972_932a04e6",
+        "filename": "src/maglev/maglev-code-generator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1585,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-09-23T10:52:37Z",
+      "side": 1,
+      "message": "Two, sorry:\n\nsrc/maglev/maglev-deopt-frame-visitor.h\nsrc/maglev/maglev-code-generator.cc\n\nI thought I also used turbolev-graph-builder.cc but nope.",
+      "parentUuid": "eb5b0bad_6ea761c1",
+      "range": {
+        "startLine": 1575,
+        "startChar": 0,
+        "endLine": 1585,
+        "endChar": 64
+      },
+      "revId": "b0877c7e63c1aeaedb4db14b85412bcc39ac50c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "41c0a349_c709a50b",
         "filename": "src/maglev/maglev-graph-builder.cc",
         "patchSetId": 5
@@ -150,6 +174,30 @@
       "side": 1,
       "message": "AddNewNodeNoAbort will convert inputs automatically. Since StoreInt32 expects Int32, we will call MaglevReducer::GetInt32 for the Uint32 input.",
       "parentUuid": "c81cdb96_9c064dcd",
+      "range": {
+        "startLine": 4608,
+        "startChar": 2,
+        "endLine": 4608,
+        "endChar": 66
+      },
+      "revId": "b0877c7e63c1aeaedb4db14b85412bcc39ac50c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f02f1b6_96447e3f",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 4608,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-09-23T10:52:37Z",
+      "side": 1,
+      "message": "I see, here this wasn\u0027t an issue because the actual ValueNode is always an Int32Constant. I\u0027ve removed kUint32 for now.",
+      "parentUuid": "a737eb72_bb97237c",
       "range": {
         "startLine": 4608,
         "startChar": 2,
@@ -315,6 +363,30 @@
       "side": 1,
       "message": "So I guess it could be int32 if we want...",
       "parentUuid": "11b89a2e_034de626",
+      "range": {
+        "startLine": 6115,
+        "startChar": 0,
+        "endLine": 6118,
+        "endChar": 10
+      },
+      "revId": "b0877c7e63c1aeaedb4db14b85412bcc39ac50c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e8092a8_4b26f37b",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 6118,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-09-23T10:52:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c05fc345_a97f2071",
       "range": {
         "startLine": 6115,
         "startChar": 0,
