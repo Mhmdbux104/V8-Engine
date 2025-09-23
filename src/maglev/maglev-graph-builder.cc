@@ -13757,10 +13757,10 @@ InlinedAllocation* MaglevGraphBuilder::BuildInlinedAllocationForConsString(
   AddNonEscapingUses(allocation, 5);
   BuildInitializeStore(allocation, vobject->cons_string().map,
                        HeapObject::kMapOffset);
-  AddNewNodeNoAbort<StoreInt32>(
+  AddNewNodeNoInputConversion<StoreInt32>(
       {allocation, GetInt32Constant(Name::kEmptyHashField)},
       static_cast<int>(offsetof(ConsString, raw_hash_field_)));
-  AddNewNodeNoAbort<StoreInt32>(
+  AddNewNodeNoInputConversion<StoreInt32>(
       {allocation, vobject->cons_string().length},
       static_cast<int>(offsetof(ConsString, length_)));
   BuildInitializeStore(allocation, vobject->cons_string().first(),
@@ -13782,7 +13782,7 @@ InlinedAllocation* MaglevGraphBuilder::BuildInlinedAllocationForHeapNumber(
   ReduceResult result = BuildStoreMap(allocation, broker()->heap_number_map(),
                                       StoreMap::Kind::kInlinedAllocation);
   CHECK(!result.IsDoneWithAbort());
-  AddNewNodeNoAbort<StoreFloat64>(
+  AddNewNodeNoInputConversion<StoreFloat64>(
       {allocation, GetFloat64Constant(vobject->number())},
       static_cast<int>(offsetof(HeapNumber, value_)));
   return allocation;
@@ -13800,12 +13800,12 @@ MaglevGraphBuilder::BuildInlinedAllocationForDoubleFixedArray(
       BuildStoreMap(allocation, broker()->fixed_double_array_map(),
                     StoreMap::Kind::kInlinedAllocation);
   CHECK(!result.IsDoneWithAbort());
-  AddNewNodeNoAbort<StoreTaggedFieldNoWriteBarrier>(
+  AddNewNodeNoInputConversion<StoreTaggedFieldNoWriteBarrier>(
       {allocation, GetSmiConstant(length)},
       static_cast<int>(offsetof(FixedDoubleArray, length_)),
       StoreTaggedMode::kDefault);
   for (int i = 0; i < length; ++i) {
-    AddNewNodeNoAbort<StoreFloat64>(
+    AddNewNodeNoInputConversion<StoreFloat64>(
         {allocation,
          GetFloat64Constant(
              vobject->double_elements().GetFromImmutableFixedDoubleArray(i))},
