@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24243a21_0bde8379",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-09-23T12:06:01Z",
+      "side": 1,
+      "message": "I understand it\u0027s just a refactoring but let me swap the owner here to a compiler owner.",
+      "revId": "b7581c255fee466d1182ca8fda278900f5ff7b29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
