@@ -36,6 +36,7 @@ extern runtime WasmStackGuard(Context, Smi): JSAny;
 extern runtime ThrowWasmStackOverflow(Context): JSAny;
 extern runtime WasmTraceGlobal(NoContext, Smi): JSAny;
 extern runtime WasmTraceMemory(NoContext, Smi): JSAny;
+extern runtime WasmTraceTable(NoContext, Smi): JSAny;
 extern runtime WasmTraceEnter(Context): JSAny;
 extern runtime WasmTraceExit(Context, Smi): JSAny;
 extern runtime WasmI32AtomicWait(
@@ -498,6 +499,10 @@ builtin WasmTraceGlobal(info: Smi): JSAny {
 
 builtin WasmTraceMemory(info: Smi): JSAny {
   tail runtime::WasmTraceMemory(kNoContext, info);
+}
+
+builtin WasmTraceTable(info: Smi): JSAny {
+  tail runtime::WasmTraceTable(kNoContext, info);
 }
 
 builtin WasmTraceEnter(): JSAny {
