@@ -219,7 +219,7 @@ void WasmWrapperTSGraphBuilder<Assembler>::BuildCallWasmFromWrapper(
 
 template <typename Assembler>
 auto WasmWrapperTSGraphBuilder<Assembler>::BuildCallAndReturn(
-    V<Context> js_context, V<HeapObject> function_data,
+    Isolate* isolate, V<Context> js_context, V<HeapObject> function_data,
     base::Vector<OpIndex> args, bool do_conversion,
     OptionalV<FrameState> frame_state) -> OpIndex {
   const int rets_count = static_cast<int>(sig_->return_count());
@@ -237,7 +237,7 @@ auto WasmWrapperTSGraphBuilder<Assembler>::BuildCallAndReturn(
 
   V<Object> jsval;
   if (sig_->return_count() == 0) {
-    jsval = LOAD_ROOT(UndefinedValue);
+    jsval = __ HeapConstant(isolate->factory()->undefined_value());
   } else if (sig_->return_count() == 1) {
     jsval =
         do_conversion ? ToJS(rets[0], sig_->GetReturn(), js_context) : rets[0];
@@ -262,7 +262,7 @@ auto WasmWrapperTSGraphBuilder<Assembler>::BuildCallAndReturn(
 
 template <typename Assembler>
 auto WasmWrapperTSGraphBuilder<Assembler>::InlineWasmFunctionInsideWrapper(
-    V<Context> js_context, V<WasmFunctionData> function_data,
+    Isolate* isolate, V<Context> js_context, V<WasmFunctionData> function_data,
     base::Vector<OpIndex> inlined_args, bool do_conversion,
     OptionalV<FrameState> frame_state) -> V<Object> {
   if constexpr (requires(const Assembler& assembler) {
@@ -277,7 +277,7 @@ auto WasmWrapperTSGraphBuilder<Assembler>::InlineWasmFunctionInsideWrapper(
       if (wasmval.has_value()) {
         DCHECK_LE(sig_->return_count(), 1);
         if (sig_->return_count() == 0) {
-          return LOAD_ROOT(UndefinedValue);
+          return __ HeapConstant(isolate->factory()->undefined_value());
         } else {  // sig_->return_count() == 1.
           return ToJS(wasmval.value(), sig_->GetReturn(), js_context);
         }
@@ -286,13 +286,13 @@ auto WasmWrapperTSGraphBuilder<Assembler>::InlineWasmFunctionInsideWrapper(
   }
 
   // If the wasm function was not inlined, we need to call it.
-  return BuildCallAndReturn(js_context, function_data, inlined_args,
+  return BuildCallAndReturn(isolate, js_context, function_data, inlined_args,
                             do_conversion, frame_state);
 }
 
 template <typename Assembler>
 auto WasmWrapperTSGraphBuilder<Assembler>::BuildJSToWasmWrapperImpl(
-    bool receiver_is_first_param, V<JSFunction> js_closure,
+    Isolate* isolate, bool receiver_is_first_param, V<JSFunction> js_closure,
     V<Context> js_context, base::Vector<const OpIndex> arguments,
     OptionalV<FrameState> frame_state) -> V<Any> {
   const bool do_conversion = true;
@@ -379,8 +379,9 @@ auto WasmWrapperTSGraphBuilder<Assembler>::BuildJSToWasmWrapperImpl(
     }
 
     // Inline the wasm function, if possible.
-    jsval = InlineWasmFunctionInsideWrapper(
-        js_context, function_data, VectorOf(args), do_conversion, frame_state);
+    jsval = InlineWasmFunctionInsideWrapper(isolate, js_context, function_data,
+                                            VectorOf(args), do_conversion,
+                                            frame_state);
 
     GOTO(done, jsval);
     __ Bind(slow_path);
@@ -409,8 +410,9 @@ auto WasmWrapperTSGraphBuilder<Assembler>::BuildJSToWasmWrapperImpl(
   }
 
   // Inline the wasm function, if possible.
-  jsval = InlineWasmFunctionInsideWrapper(
-      js_context, function_data, VectorOf(args), do_conversion, frame_state);
+  jsval = InlineWasmFunctionInsideWrapper(isolate, js_context, function_data,
+                                          VectorOf(args), do_conversion,
+                                          frame_state);
 
   // If both the default and a fast transformation paths are present,
   // get the return value based on the path used.
@@ -425,9 +427,10 @@ auto WasmWrapperTSGraphBuilder<Assembler>::BuildJSToWasmWrapperImpl(
 
 template <typename Assembler>
 void WasmWrapperTSGraphBuilder<Assembler>::BuildJSToWasmWrapper(
-    bool receiver_is_first_param) {
-  V<Any> result = BuildJSToWasmWrapperImpl(
-      receiver_is_first_param, OpIndex::Invalid(), OpIndex::Invalid(), {}, {});
+    Isolate* isolate, bool receiver_is_first_param) {
+  V<Any> result =
+      BuildJSToWasmWrapperImpl(isolate, receiver_is_first_param,
+                               OpIndex::Invalid(), OpIndex::Invalid(), {}, {});
   if (result != OpIndex::Invalid()) {  // Invalid signature.
     __ Return(result);
   }

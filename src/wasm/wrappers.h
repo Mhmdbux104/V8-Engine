@@ -153,17 +153,19 @@ class WasmWrapperTSGraphBuilder : public WasmGraphBuilderBase<Assembler> {
                                 base::Vector<OpIndex> returns,
                                 OptionalV<FrameState> frame_state);
 
-  OpIndex BuildCallAndReturn(V<Context> js_context, V<HeapObject> function_data,
+  OpIndex BuildCallAndReturn(Isolate* isolate, V<Context> js_context,
+                             V<HeapObject> function_data,
                              base::Vector<OpIndex> args, bool do_conversion,
                              OptionalV<FrameState> frame_state);
 
-  V<Any> BuildJSToWasmWrapperImpl(bool receiver_is_first_param,
+  V<Any> BuildJSToWasmWrapperImpl(Isolate* isolate,
+                                  bool receiver_is_first_param,
                                   V<JSFunction> js_closure,
                                   V<Context> js_context,
                                   base::Vector<const OpIndex> arguments,
                                   OptionalV<FrameState> frame_state);
 
-  void BuildJSToWasmWrapper(bool receiver_is_first_param);
+  void BuildJSToWasmWrapper(Isolate* isolate, bool receiver_is_first_param);
 
   void BuildWasmToJSWrapper(ImportCallKind kind, int expected_arity,
                             Suspend suspend);
@@ -674,7 +676,8 @@ class WasmWrapperTSGraphBuilder : public WasmGraphBuilderBase<Assembler> {
   }
 
  private:
-  V<Object> InlineWasmFunctionInsideWrapper(V<Context> js_context,
+  V<Object> InlineWasmFunctionInsideWrapper(Isolate* isolate,
+                                            V<Context> js_context,
                                             V<WasmFunctionData> function_data,
                                             base::Vector<OpIndex> inlined_args,
                                             bool do_conversion,
