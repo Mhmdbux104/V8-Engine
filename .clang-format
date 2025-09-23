@@ -3,6 +3,10 @@
 BasedOnStyle: Google
 DerivePointerAlignment: false
 MaxEmptyLinesToKeep: 1
+
+InsertBraces: true
+InsertNewlineAtEOF: true
+
 IfMacros:
   - IF
   - IF_NOT
