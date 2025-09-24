@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e3d1f3d_b0d10561",
+        "filename": "src/maglev/maglev-reducer-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-09-24T08:44:47Z",
+      "side": 1,
+      "message": "Is this supposed to be here? Leftovers?",
+      "range": {
+        "startLine": 348,
+        "startChar": 0,
+        "endLine": 352,
+        "endChar": 7
+      },
+      "revId": "5876a1db75650e51d4d9620900b03d2f350a46b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
