@@ -16,6 +16,46 @@
       "message": "ptal",
       "revId": "4b2c22a2c5ab5dbc3785ec8dc55d45db0cc4d73a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "acbb6e3d_544a64b9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-09-24T07:00:43Z",
+      "side": 1,
+      "message": "LGTM!",
+      "revId": "4b2c22a2c5ab5dbc3785ec8dc55d45db0cc4d73a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff1adb24_466bb6e9",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2316,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-09-24T07:00:43Z",
+      "side": 1,
+      "message": "Nit: I\u0027d write here and below like so:\n```\n  ValueNode* left_map \u003d left_info.result_map;\n  if (!left_map) {\n    GET_VALUE_OR_ABORT(left_map,\n                       BuildLoadTaggedField(left, HeapObject::kMapOffset));\n  }\n ```",
+      "range": {
+        "startLine": 2311,
+        "startChar": 0,
+        "endLine": 2316,
+        "endChar": 3
+      },
+      "revId": "4b2c22a2c5ab5dbc3785ec8dc55d45db0cc4d73a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
