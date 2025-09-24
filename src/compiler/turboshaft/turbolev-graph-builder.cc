@@ -803,10 +803,7 @@ class GraphBuildingNodeProcessor {
                   maglev::Float64ToTagged::ConversionMode::kCanonicalizeSmi));
           break;
         case maglev::ValueRepresentation::kHoleyFloat64:
-          __ SetVariable(
-              var, HoleyFloat64ToTagged(V<Float64>::Cast(ts_idx),
-                                        maglev::HoleyFloat64ToTagged::
-                                            ConversionMode::kCanonicalizeSmi));
+          __ SetVariable(var, HoleyFloat64ToTagged(V<Float64>::Cast(ts_idx)));
           break;
         case maglev::ValueRepresentation::kIntPtr:
           __ SetVariable(var,
@@ -4485,8 +4482,7 @@ class GraphBuildingNodeProcessor {
   }
   maglev::ProcessResult Process(maglev::HoleyFloat64ToTagged* node,
                                 const maglev::ProcessingState& state) {
-    SetMap(node,
-           HoleyFloat64ToTagged(Map(node->input()), node->conversion_mode()));
+    SetMap(node, HoleyFloat64ToTagged(Map(node->input())));
     return maglev::ProcessResult::kContinue;
   }
   maglev::ProcessResult Process(maglev::Float64ToHeapNumberForField* node,
@@ -5933,24 +5929,19 @@ class GraphBuildingNodeProcessor {
         CheckForMinusZeroMode::kCheckForMinusZero));
   }
 
-  V<NumberOrUndefined> HoleyFloat64ToTagged(
-      V<Float64> input,
-      maglev::HoleyFloat64ToTagged::ConversionMode conversion_mode) {
+  V<NumberOrUndefined> HoleyFloat64ToTagged(V<Float64> input) {
     Label<NumberOrUndefined> done(this);
-    if (conversion_mode ==
-        maglev::HoleyFloat64ToTagged::ConversionMode::kCanonicalizeSmi) {
-      // ConvertUntaggedToJSPrimitive cannot at the same time canonicalize smis
-      // and handle holes. We thus manually insert a smi check when the
-      // conversion_mode is CanonicalizeSmi.
-      IF (__ Float64IsSmi(input)) {
-        V<Word32> as_int32 = __ TruncateFloat64ToInt32OverflowUndefined(input);
-        V<Smi> as_smi = V<Smi>::Cast(__ ConvertUntaggedToJSPrimitive(
-            as_int32, ConvertUntaggedToJSPrimitiveOp::JSPrimitiveKind::kSmi,
-            RegisterRepresentation::Word32(),
-            ConvertUntaggedToJSPrimitiveOp::InputInterpretation::kSigned,
-            CheckForMinusZeroMode::kDontCheckForMinusZero));
-        GOTO(done, as_smi);
-      }
+    // ConvertUntaggedToJSPrimitive cannot at the same time canonicalize smis
+    // and handle holes. We thus manually insert a smi check when the
+    // conversion_mode is CanonicalizeSmi.
+    IF (__ Float64IsSmi(input)) {
+      V<Word32> as_int32 = __ TruncateFloat64ToInt32OverflowUndefined(input);
+      V<Smi> as_smi = V<Smi>::Cast(__ ConvertUntaggedToJSPrimitive(
+          as_int32, ConvertUntaggedToJSPrimitiveOp::JSPrimitiveKind::kSmi,
+          RegisterRepresentation::Word32(),
+          ConvertUntaggedToJSPrimitiveOp::InputInterpretation::kSigned,
+          CheckForMinusZeroMode::kDontCheckForMinusZero));
+      GOTO(done, as_smi);
     }
     V<NumberOrUndefined> as_obj =
         V<NumberOrUndefined>::Cast(__ ConvertUntaggedToJSPrimitive(

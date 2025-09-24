@@ -669,9 +669,7 @@ ValueNode* FromHoleyFloat64ToTagged(const MaglevGraphBuilder* builder,
   DCHECK(!value->properties().is_conversion());
 
   // Create a tagged version, and insert it at the end of the predecessor.
-  ValueNode* tagged = Node::New<HoleyFloat64ToTagged>(
-      builder->zone(), {value},
-      HoleyFloat64ToTagged::ConversionMode::kCanonicalizeSmi);
+  ValueNode* tagged = Node::New<HoleyFloat64ToTagged>(builder->zone(), {value});
 
   predecessor->nodes().push_back(tagged);
   builder->compilation_unit()->RegisterNodeInGraphLabeller(tagged);
