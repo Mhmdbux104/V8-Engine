@@ -680,7 +680,13 @@ void Assembler::bind_to(Label* L, int pos) {
     next(L, is_internal);  // Call next before overwriting link with target
                            // at fixup_pos.
     Instr instr = instr_at(fixup_pos);
-    DEBUG_PRINTF("\tfixup: %d to %d\n", fixup_pos, dist);
+    // if(v8_flags.liftoff_only) printf("\tfixup: %d to %d\n", fixup_pos, dist);
+    // disasm::NameConverter converter;
+    // disasm::Disassembler disasm(converter);
+    // base::EmbeddedVector<char, 128> disasm_buffer;
+
+    // disasm.InstructionDecode(disasm_buffer, buffer_start_ + fixup_pos);
+    // if(v8_flags.liftoff_only) printf("%s\n", disasm_buffer.begin());
     if (is_internal) {
       target_at_put(fixup_pos, pos, is_internal);
     } else {
@@ -690,7 +696,8 @@ void Assembler::bind_to(Label* L, int pos) {
             trampoline_pos = get_trampoline_entry(fixup_pos);
             CHECK_NE(trampoline_pos, kInvalidSlotPos);
           }
-          DEBUG_PRINTF("\t\ttrampolining: %d\n", trampoline_pos);
+          // if(v8_flags.liftoff_only) printf("\t\ttrampolining: %d\n",
+          // trampoline_pos);
           CHECK((trampoline_pos - fixup_pos) <= kMaxBranchOffset);
           target_at_put(fixup_pos, trampoline_pos, false);
           fixup_pos = trampoline_pos;
