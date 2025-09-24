@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "212215c7_dba6c8ae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-09-24T22:03:16Z",
+      "side": 1,
+      "message": "LGTM with comments",
+      "revId": "edaa0a54c9dc3e3e6ab7c666a1d979f3084e75a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15eefbf8_690e13f4",
+        "filename": "test/fuzzer/wasm/fuzzer-common.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 791,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-09-24T22:03:16Z",
+      "side": 1,
+      "message": "```suggestion\n  Tagged\u003cFixedArray\u003e ref_tables \u003d ref_instance_data-\u003etables();\n```\nOtherwise it can\u0027t find a difference. 😊",
+      "range": {
+        "startLine": 791,
+        "startChar": 34,
+        "endLine": 791,
+        "endChar": 47
+      },
+      "revId": "edaa0a54c9dc3e3e6ab7c666a1d979f3084e75a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16030b86_15cb8d88",
+        "filename": "test/fuzzer/wasm/fuzzer-common.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 942,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-09-24T22:03:16Z",
+      "side": 1,
+      "message": "```suggestion\n      \"\\nMismatch detected in global variables, memories or tables - rerunning \"\n```\n?",
+      "range": {
+        "startLine": 942,
+        "startChar": 48,
+        "endLine": 942,
+        "endChar": 54
+      },
+      "revId": "edaa0a54c9dc3e3e6ab7c666a1d979f3084e75a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
