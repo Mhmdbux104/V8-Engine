@@ -3,6 +3,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "b83a77e3_a63c5974",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4161775
+      },
+      "writtenOn": "2025-09-24T13:25:54Z",
+      "side": 1,
+      "message": "LGTM.",
+      "revId": "79799d35668194dcf2a60d4064bff1a7565419ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "d5e04642_c345eee4",
         "filename": "src/codegen/riscv/assembler-riscv.cc",
         "patchSetId": 1
