@@ -172,7 +172,6 @@ else:
   else:
     OUTDIR = Path(V8_DIR / OUTDIR_BASENAME)
 
-BUILD_DISTRIBUTION_RE = re.compile(r"\nuse_(remoteexec|goma) = (false|true)")
 GOMA_DIR_LINE = re.compile(r"\ngoma_dir = \"[^\"]+\"")
 DEPRECATED_RBE_CFG_RE = re.compile(r"\nrbe_cfg_dir = \"[^\"]+\"")
 RECLIENT_CFG_RE = re.compile(r"\nreclient_cfg_dir = \"[^\"]+\"")
@@ -264,6 +263,8 @@ v8_enable_disassembler = true
 v8_enable_object_print = true
 v8_enable_verify_heap = true
 dcheck_always_on = false
+use_remoteexec = true
+use_siso = true
 """
 
 DEBUG_ARGS_TEMPLATE = f"""\
@@ -275,6 +276,8 @@ v8_enable_backtrace = true
 v8_enable_fast_mksnapshot = true
 v8_enable_slow_dchecks = true
 v8_optimized_debug = false
+use_remoteexec = true
+use_siso = true
 """
 
 OPTDEBUG_ARGS_TEMPLATE = f"""\
@@ -286,6 +289,8 @@ v8_enable_backtrace = true
 v8_enable_fast_mksnapshot = true
 v8_enable_verify_heap = true
 v8_optimized_debug = true
+use_remoteexec = true
+use_siso = true
 """
 
 ARGS_TEMPLATES = {
@@ -438,8 +443,7 @@ class RawConfig:
     # the config line below if needed).
     new_gn_args = DEPRECATED_RBE_CFG_RE.sub("", gn_args)
     new_gn_args = RECLIENT_CFG_RE.sub("", new_gn_args)
-    new_gn_args = BUILD_DISTRIBUTION_RE.sub(BUILD_DISTRIBUTION_LINE,
-                                            new_gn_args)
+
     # Remove stale goma_dir to silence GN warnings about unused options.
     new_gn_args = GOMA_DIR_LINE.sub("", new_gn_args)
     if gn_args != new_gn_args:
