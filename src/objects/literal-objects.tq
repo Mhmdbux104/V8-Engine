@@ -2,12 +2,30 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#include 'src/objects/js-objects.h'
+
 @cppObjectLayoutDefinition
 extern class ObjectBoilerplateDescription extends HeapObject {
   const length: Smi;
   backing_store_size: Smi;
   flags: Smi;
   raw_entries[length]: Object;
+}
+
+@export
+transitioning macro SetPropertiesFromBoilerplate(
+    context: NativeContext, object: JSObject,
+    boilerplate: ObjectBoilerplateDescription): void {
+  let current: Smi = 0;
+  while (current < boilerplate.length) {
+    const key: String = UnsafeCast<String>(boilerplate.raw_entries[current]);
+    ++current;
+    const value: JSAny = UnsafeCast<JSAny>(boilerplate.raw_entries[current]);
+    // InstantiateIfSharedFunctionInfo
+    SetOwnPropertyIgnoreAttributes(
+        object, key, value, SmiConstant(PropertyAttributes::DONT_ENUM));
+    ++current;
+  }
 }
 
 extern class ArrayBoilerplateDescription extends Struct {

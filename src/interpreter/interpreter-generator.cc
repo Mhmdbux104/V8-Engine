@@ -2728,9 +2728,12 @@ IGNITION_HANDLER(SetPrototypeProperties, InterpreterLoadGlobalAssembler) {
   TNode<ObjectBoilerplateDescription> proto_boilerplate_description =
       CAST(LoadConstantPoolEntryAtOperandIndex(0));
 
-  TNode<Object> result = CallRuntime(Runtime::kSetPrototypeProperties, context,
-                                     object, proto_boilerplate_description);
-
+  // TNode<Object> result = CallRuntime(Runtime::kSetPrototypeProperties,
+  // context,
+  //                                    object, proto_boilerplate_description);
+  TNode<Object> result =
+      CallBuiltin(Builtin::kSetPrototypeProperties, LoadNativeContext(context),
+                  object, proto_boilerplate_description);
   ClobberAccumulator(result);
 
   Dispatch();

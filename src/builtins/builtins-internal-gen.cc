@@ -980,6 +980,18 @@ TF_BUILTIN(DeleteProperty, DeletePropertyBaseAssembler) {
 
 namespace {
 
+// class SetOrCopyDataPropertiesFromBoilerplateAssembler
+//     : public CodeStubAssembler {
+//  public:
+//   explicit SetOrCopyDataPropertiesFromBoilerplateAssembler(
+//       compiler::CodeAssemblerState* state)
+//       : CodeStubAssembler(state) {}
+//   TNode<Object> SetOrCopyDataPropertiesFromBoilerplate(
+//       TNode<Context> context, TNode<JSReceiver> target,
+//       TNode<ObjectBoilerplateDescription> boilerplate, Label* if_runtime,
+//       bool use_set = true) {}
+// };
+
 class SetOrCopyDataPropertiesAssembler : public CodeStubAssembler {
  public:
   explicit SetOrCopyDataPropertiesAssembler(compiler::CodeAssemblerState* state)
@@ -1170,6 +1182,25 @@ TF_BUILTIN(SetDataProperties, SetOrCopyDataPropertiesAssembler) {
 
   BIND(&if_runtime);
   TailCallRuntime(Runtime::kSetDataProperties, context, target, source);
+}
+
+TF_BUILTIN(SetPrototypeProperties, CodeStubAssembler) {
+  auto object = Parameter<JSReceiver>(Descriptor::kObject);
+  auto boilerplate = Parameter<ObjectBoilerplateDescription>(
+      Descriptor::kBoilerplateDescriptor);
+  auto context = Parameter<NativeContext>(Descriptor::kContext);
+
+  Label if_fail(this, Label::kDeferred);
+  TNode<JSFunction> function =
+      HeapObjectToJSFunctionWithPrototypeSlot(object, &if_fail);
+  TNode<HeapObject> proto = LoadJSFunctionPrototype(function, &if_fail);
+
+  SetPropertiesFromBoilerplate(context, CAST(proto), boilerplate);
+  Return(UndefinedConstant());
+
+  BIND(&if_fail);
+  TailCallRuntime(Runtime::kSetPrototypeProperties, context, object,
+                  boilerplate);
 }
 
 TF_BUILTIN(ForInEnumerate, CodeStubAssembler) {

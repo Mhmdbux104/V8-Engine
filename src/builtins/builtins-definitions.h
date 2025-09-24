@@ -424,6 +424,8 @@ constexpr int kGearboxGenericBuiltinIdOffset = -2;
   /* ES #sec-copydataproperties */                                             \
   TFS(CopyDataProperties, NeedsContext::kYes, kTarget, kSource)                \
   TFS(SetDataProperties, NeedsContext::kYes, kTarget, kSource)                 \
+  TFS(SetPrototypeProperties, NeedsContext::kYes, kObject,                     \
+      kBoilerplateDescriptor)                                                  \
   TFC(CopyDataPropertiesWithExcludedPropertiesOnStack,                         \
       CopyDataPropertiesWithExcludedPropertiesOnStack)                         \
   TFC(CopyDataPropertiesWithExcludedProperties,                                \

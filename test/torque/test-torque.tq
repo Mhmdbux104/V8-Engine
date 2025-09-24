@@ -1374,3 +1374,8 @@ builtin TestCallNever(implicit context: Context)(a: Smi): Smi {
 builtin TestIncrementArraySpeciesModified(implicit context: Context)(): Smi {
   return 0;
 }
+
+@export
+macro PrintHelloWorld(): void {
+  Print('Hello world!');
+}

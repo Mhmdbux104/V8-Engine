@@ -1051,6 +1051,18 @@ TEST(TestIncrementUseCounterInBuiltin) {
   CHECK_EQ(1, use_counts[v8::Isolate::kArraySpeciesModified]);
 }
 
+TEST(HelloWorld) {
+  Isolate* isolate(CcTest::InitIsolateOnce());
+  CodeAssemblerTester asm_tester(isolate, JSParameterCount(0));
+  TestTorqueAssembler m(asm_tester.state());
+  {
+    m.PrintHelloWorld();
+    m.Return(m.UndefinedConstant());
+  }
+  FunctionTester ft(asm_tester.GenerateCode(), 0);
+  ft.Call();
+}
+
 #include "src/codegen/undef-code-stub-assembler-macros.inc"
 
 }  // namespace compiler
