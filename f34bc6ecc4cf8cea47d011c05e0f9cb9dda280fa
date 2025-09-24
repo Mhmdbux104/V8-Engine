@@ -157,6 +157,24 @@
       "parentUuid": "7aa6d582_da50c5d4",
       "revId": "f34bc6ecc4cf8cea47d011c05e0f9cb9dda280fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a460df6_8f4dc4b2",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 993,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2025-09-24T10:07:58Z",
+      "side": 1,
+      "message": "It seems that the performance of `Runtime_LoadIC_Miss` is critical to Speedometer3\u0027s score, and decoding the field_index/is_inobject/is_double bits from the handler needs a couple of branches. Maybe we can keep the change and try some performance tuning in a follow-up CL?",
+      "parentUuid": "337889c0_d538d03f",
+      "revId": "f34bc6ecc4cf8cea47d011c05e0f9cb9dda280fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

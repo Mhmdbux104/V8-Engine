@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6526da2_4230cf4e",
+        "filename": "src/builtins/builtins-ic-gen.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2025-09-24T10:07:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0083de67_ed98f676",
+      "revId": "e1c79063353c4bcb8716cdc51f2ae708a1a9d155",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "20b7c586_6f158026",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-09-23T13:55:48Z",
       "side": 1,
       "message": "What about directly returning the builtin instead of doing these translations? I\u0027d mostly like to get rid of all those static blabla0 blabla1 blabla2 as much as possible.",
+      "revId": "e1c79063353c4bcb8716cdc51f2ae708a1a9d155",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc56ab00_cf308ffe",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 2994,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2025-09-24T10:07:58Z",
+      "side": 1,
+      "message": "I\u0027ve removed `InlineCacheHint` in the current CL. The hint was introduced for writing to bytecode array (so we can share the feedback across contexts). We can consider bringing it back in our follow-up CLs.",
+      "parentUuid": "20b7c586_6f158026",
       "revId": "e1c79063353c4bcb8716cdc51f2ae708a1a9d155",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
