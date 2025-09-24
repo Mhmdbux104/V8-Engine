@@ -273,6 +273,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8e8669d6_42f72746",
+        "filename": "tools/clusterfuzz/js_fuzzer/mutators/string_unicode_mutator.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-09-24T16:00:12Z",
+      "side": 1,
+      "message": "I think excluding the identifiers with __ is required though. We replace the %-builtins in the beginning and restore them in the end when generating the code. See https://source.chromium.org/chromium/chromium/src/+/main:v8/tools/clusterfuzz/js_fuzzer/source_helpers.js;l\u003d229 - I\u0027m afraid these regexp might not match anymore if characters got escaped.\n\nHowever, I think no identifier should start with %, but it also doesn\u0027t matter if this stays.",
+      "range": {
+        "startLine": 50,
+        "startChar": 12,
+        "endLine": 50,
+        "endChar": 33
+      },
+      "revId": "dc2c75150d9f987c684efbd0213db52125425f99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "afda111f_75040449",
         "filename": "tools/clusterfuzz/js_fuzzer/script_mutator.js",
         "patchSetId": 2
@@ -308,6 +331,30 @@
       "side": 1,
       "message": "Changed to 0.05. Having this script is not a problem at all I think. What might require some more work is to teach Clusterfuzz to use it, but should be doable too. Let me know if you think we should do this too now.",
       "parentUuid": "afda111f_75040449",
+      "range": {
+        "startLine": 55,
+        "startChar": 35,
+        "endLine": 55,
+        "endChar": 38
+      },
+      "revId": "dc2c75150d9f987c684efbd0213db52125425f99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42d5cfb9_5fcc92b3",
+        "filename": "tools/clusterfuzz/js_fuzzer/script_mutator.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-09-24T16:00:12Z",
+      "side": 1,
+      "message": "Let\u0027s run this for a bit and see if there comes any feedback or if we see any test case with these chars checked in. We can also manually replace them later...",
+      "parentUuid": "82067f87_d161c311",
       "range": {
         "startLine": 55,
         "startChar": 35,

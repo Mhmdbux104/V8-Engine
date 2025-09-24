@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cee007ef_fa2a2092",
+        "filename": "tools/clusterfuzz/js_fuzzer/script_mutator.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-09-24T16:00:12Z",
+      "side": 1,
+      "message": "Add this back? I assume it\u0027s dropped for testing. The JS-tests won\u0027t pass without it I think.",
+      "range": {
+        "startLine": 103,
+        "startChar": 6,
+        "endLine": 103,
+        "endChar": 24
+      },
+      "revId": "79b27bfa5329d6e8256572c7771a2c783bb805d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
