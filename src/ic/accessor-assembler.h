@@ -32,6 +32,9 @@ class V8_EXPORT_PRIVATE AccessorAssembler : public CodeStubAssembler {
   void GenerateLoadGlobalIC_NoFeedback();
   void GenerateLoadICTrampoline();
   void GenerateLoadICBaseline();
+#define GENERATE_LOAD_IC_HANDLER(Name) void Generate##Name();
+  BUILTIN_LOAD_IC_HANDLER_LIST(GENERATE_LOAD_IC_HANDLER)
+#undef GENERATE_LOAD_IC_HANDLER
   void GenerateLoadICTrampoline_Megamorphic();
   void GenerateLoadSuperIC();
   void GenerateLoadSuperICBaseline();
@@ -290,6 +293,9 @@ class V8_EXPORT_PRIVATE AccessorAssembler : public CodeStubAssembler {
   enum class LoadAccessMode { kLoad, kHas };
   enum class ICMode { kNonGlobalIC, kGlobalIC };
   enum ElementSupport { kOnlyProperties, kSupportElements };
+  enum class FieldLocation { kInObject, kOutOfObject, kNotSpecified };
+  enum class FieldKind { kDouble, kNonDouble };
+  const int kNotSpecifiedFieldIndex = -1;
   void HandleStoreICHandlerCase(
       const StoreICParameters* p, TNode<MaybeObject> handler, Label* miss,
       ICMode ic_mode, ElementSupport support_elements = kOnlyProperties);
@@ -351,6 +357,9 @@ class V8_EXPORT_PRIVATE AccessorAssembler : public CodeStubAssembler {
                          Label* miss, ExitPoint* exit_point);
 
   void LoadSuperIC(const LoadICParameters* p);
+
+  void LoadIC_Field(const LazyLoadICParameters* p, FieldLocation field_location,
+                    FieldKind field_kind, int field_index);
 
   TNode<Object> LoadDescriptorValue(TNode<Map> map,
                                     TNode<IntPtrT> descriptor_entry);
