@@ -3322,6 +3322,10 @@ MaybeReduceResult MaglevGraphBuilder::TrySpecializeStoreContextSlot(
           value, *constant, DeoptimizeReason::kStoreToConstant);
     }
     case ContextCell::kSmi:
+      // HoleyFloat64ToTagged does not canonicalize Smis by default, since it
+      // can be expensive. GetSmiValue sets the canonicalize_smi() field on
+      // HoleyFloat64ToTagged.
+      RETURN_IF_ABORT(GetSmiValue(value));
       RETURN_IF_ABORT(BuildCheckSmi(value));
       broker()->dependencies()->DependOnContextCell(slot_ref, state);
       return BuildStoreTaggedFieldNoWriteBarrier(
