@@ -1720,6 +1720,25 @@ MaybeDirectHandle<String> FormatDateTime(
     result = Replace202F(result);
   }
 
+  if (v8_flags.icu_british_remove_full_weekday_comma) {
+    // Remove comma after a full weekday for en-AU, en-GB, and en-IN.
+    int32_t found = result.indexOf(',');
+    if (found != -1) {
+      const icu::Locale& locale = date_format.getSmpFmtLocale();
+      // Check for en-AU, en-GB, and en-IN.
+      if (strcmp(locale.getLanguage(), "en") == 0 &&
+          (strcmp(locale.getCountry(), "AU") == 0 ||
+           strcmp(locale.getCountry(), "GB") == 0 ||
+           strcmp(locale.getCountry(), "IN") == 0) &&
+          (result.startsWith("Monday,") || result.startsWith("Tuesday,") ||
+           result.startsWith("Wednesday,") || result.startsWith("Thursday,") ||
+           result.startsWith("Friday,") || result.startsWith("Saturday,") ||
+           result.startsWith("Sunday,"))) {
+        result = result.remove(found, 1);
+      }
+    }
+  }
+
   return Intl::ToString(isolate, result);
 }
 
