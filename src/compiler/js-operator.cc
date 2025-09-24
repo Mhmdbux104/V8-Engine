@@ -1472,14 +1472,14 @@ const Operator* JSOperatorBuilder::CreateLiteralObject(
 }
 
 const Operator* JSOperatorBuilder::SetPrototypeProperties(
-    ObjectBoilerplateDescriptionRef constant_properties) {
-  SetPrototypePropertiesParameters parameters(constant_properties);
+    ObjectBoilerplateDescriptionRef constant_properties, int slot) {
+  SetPrototypePropertiesParameters parameters(constant_properties, slot);
   return zone()->New<Operator1<SetPrototypePropertiesParameters>>(  // --
       IrOpcode::kJSSetPrototypeProperties,                          // opcode
-      Operator::kNoProperties,  // properties
-      "JSCreateLiteralObject",  // name
-      1, 1, 1, 0, 1, 2,         // counts
-      parameters);              // parameter
+      Operator::kNoProperties,     // properties
+      "JSSetPrototypeProperties",  // name
+      2, 1, 1, 0, 1, 2,            // counts
+      parameters);                 // parameter
 }
 
 const Operator* JSOperatorBuilder::GetTemplateObject(

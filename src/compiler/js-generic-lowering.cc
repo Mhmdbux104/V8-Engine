@@ -774,9 +774,12 @@ void JSGenericLowering::LowerJSCreateArrayFromIterable(Node* node) {
 }
 
 void JSGenericLowering::LowerJSSetPrototypeProperties(Node* node) {
-  Node* boilerplate_desc = jsgraph()->HeapConstantNoHole(
-      SetPrototypePropertiesParametersOf(node->op()).constant.object());
+  SetPrototypePropertiesParameters const& p =
+      SetPrototypePropertiesParametersOf(node->op());
+  Node* boilerplate_desc = jsgraph()->HeapConstantNoHole(p.constant.object());
+  Node* slot = jsgraph()->SmiConstant(p.slot);
   node->InsertInput(zone(), 1, boilerplate_desc);
+  node->InsertInput(zone(), 2, slot);
   ReplaceWithRuntimeCall(node, Runtime::kSetPrototypeProperties);
 }
 

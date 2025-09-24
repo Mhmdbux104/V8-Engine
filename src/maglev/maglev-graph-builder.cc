@@ -7598,9 +7598,9 @@ ReduceResult MaglevGraphBuilder::VisitSetPrototypeProperties() {
   ValueNode* acc = GetAccumulator();
   ValueNode* index =
       GetConstant(GetRefOperand<ObjectBoilerplateDescription>(0));
-
+  ValueNode* slot = GetSmiConstant(GetSlotOperand(1).ToInt());
   return BuildCallRuntime(Runtime::kSetPrototypeProperties,
-                          {GetTaggedValue(acc), index});
+                          {GetTaggedValue(acc), index, slot});
 }
 
 ReduceResult MaglevGraphBuilder::VisitDefineNamedOwnProperty() {
