@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8faa01f_7173b3d1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4199722
+      },
+      "writtenOn": "2025-09-24T14:59:46Z",
+      "side": 1,
+      "message": "Thanks, let me know if you think I should do some more actions to test this.",
+      "parentUuid": "3e59dfef_b78efdda",
+      "revId": "dc2c75150d9f987c684efbd0213db52125425f99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ba259059_e6dad1b4",
@@ -31,6 +49,30 @@
       "writtenOn": "2025-09-24T14:09:24Z",
       "side": 1,
       "message": "```suggestion\n// Copyright 2025 the V8 project authors. All rights reserved.\n```",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "dc2c75150d9f987c684efbd0213db52125425f99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74223e51_43418a9c",
+        "filename": "tools/clusterfuzz/js_fuzzer/mutators/string_unicode_mutator.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 4199722
+      },
+      "writtenOn": "2025-09-24T14:59:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ba259059_e6dad1b4",
       "range": {
         "startLine": 1,
         "startChar": 13,
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5f15899_d47070ab",
+        "filename": "tools/clusterfuzz/js_fuzzer/mutators/string_unicode_mutator.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 4199722
+      },
+      "writtenOn": "2025-09-24T14:59:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad6c993d_881f0e5d",
+      "range": {
+        "startLine": 7,
+        "startChar": 48,
+        "endLine": 7,
+        "endChar": 63
+      },
+      "revId": "dc2c75150d9f987c684efbd0213db52125425f99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e607b38d_984f61bc",
@@ -77,6 +143,30 @@
       "writtenOn": "2025-09-24T14:09:24Z",
       "side": 1,
       "message": "nit: Remove? Is this from debugging?\n\nInstead of logging, you could also annotate in the program when this mutator is active. E.g. like this mutator:\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/tools/clusterfuzz/js_fuzzer/mutators/try_catch.js;l\u003d188",
+      "range": {
+        "startLine": 28,
+        "startChar": 17,
+        "endLine": 30,
+        "endChar": 61
+      },
+      "revId": "dc2c75150d9f987c684efbd0213db52125425f99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45f28eb3_b57b05b9",
+        "filename": "tools/clusterfuzz/js_fuzzer/mutators/string_unicode_mutator.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 4199722
+      },
+      "writtenOn": "2025-09-24T14:59:46Z",
+      "side": 1,
+      "message": "Yes, I forgot to remove this, sorry. I\u0027d prefer to avoid annotations here because even if mutator is enabled, there\u0027s no guarantee that it will change something. Otoh, it is pretty much impossible for this mutator to be skipped, so realistically there is no need in this log.",
+      "parentUuid": "e607b38d_984f61bc",
       "range": {
         "startLine": 28,
         "startChar": 17,
@@ -110,6 +200,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1a9379c_5e0ac024",
+        "filename": "tools/clusterfuzz/js_fuzzer/mutators/string_unicode_mutator.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 4199722
+      },
+      "writtenOn": "2025-09-24T14:59:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "acf31f70_fd601405",
+      "range": {
+        "startLine": 34,
+        "startChar": 4,
+        "endLine": 34,
+        "endChar": 48
+      },
+      "revId": "dc2c75150d9f987c684efbd0213db52125425f99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "05c3d5a3_4c29089c",
@@ -123,6 +237,30 @@
       "writtenOn": "2025-09-24T14:09:24Z",
       "side": 1,
       "message": "Does JS not execute anymore when member properties are changed like this?",
+      "range": {
+        "startLine": 42,
+        "startChar": 12,
+        "endLine": 42,
+        "endChar": 87
+      },
+      "revId": "dc2c75150d9f987c684efbd0213db52125425f99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8cd5a174_18e81272",
+        "filename": "tools/clusterfuzz/js_fuzzer/mutators/string_unicode_mutator.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 4199722
+      },
+      "writtenOn": "2025-09-24T14:59:46Z",
+      "side": 1,
+      "message": "There is no good reason for this early return nor for the next one. I only tried to be conservative. I\u0027ll remove both of them and also decrease the probability of replacement individual characters further to 0.01.",
+      "parentUuid": "05c3d5a3_4c29089c",
       "range": {
         "startLine": 42,
         "startChar": 12,
@@ -156,6 +294,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "82067f87_d161c311",
+        "filename": "tools/clusterfuzz/js_fuzzer/script_mutator.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 4199722
+      },
+      "writtenOn": "2025-09-24T14:59:46Z",
+      "side": 1,
+      "message": "Changed to 0.05. Having this script is not a problem at all I think. What might require some more work is to teach Clusterfuzz to use it, but should be doable too. Let me know if you think we should do this too now.",
+      "parentUuid": "afda111f_75040449",
+      "range": {
+        "startLine": 55,
+        "startChar": 35,
+        "endLine": 55,
+        "endChar": 38
+      },
+      "revId": "dc2c75150d9f987c684efbd0213db52125425f99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "90484540_7236ab9c",
@@ -169,6 +331,30 @@
       "writtenOn": "2025-09-24T14:09:24Z",
       "side": 1,
       "message": "```suggestion\n// Copyright 2025 the V8 project authors. All rights reserved.\n```",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "dc2c75150d9f987c684efbd0213db52125425f99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4327b6a_cc534fb1",
+        "filename": "tools/clusterfuzz/js_fuzzer/test_data/mutate_string.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 4199722
+      },
+      "writtenOn": "2025-09-24T14:59:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "90484540_7236ab9c",
       "range": {
         "startLine": 1,
         "startChar": 13,
@@ -202,6 +388,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8f9adf0_2abeb0d1",
+        "filename": "tools/clusterfuzz/js_fuzzer/test_data/mutate_string_expected.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 4199722
+      },
+      "writtenOn": "2025-09-24T14:59:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8bec4da3_280aae60",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "dc2c75150d9f987c684efbd0213db52125425f99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a455be64_640d942f",
@@ -215,6 +425,30 @@
       "writtenOn": "2025-09-24T14:10:25Z",
       "side": 1,
       "message": "```suggestion\n// Copyright 2025 the V8 project authors. All rights reserved.\n```",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "dc2c75150d9f987c684efbd0213db52125425f99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a9a93b7_bccc4a15",
+        "filename": "tools/clusterfuzz/js_fuzzer/test_data/mutate_string_no_change_expected.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 4199722
+      },
+      "writtenOn": "2025-09-24T14:59:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a455be64_640d942f",
       "range": {
         "startLine": 1,
         "startChar": 13,
