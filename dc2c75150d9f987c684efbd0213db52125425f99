@@ -1,0 +1,182 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e59dfef_b78efdda",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-09-24T14:09:24Z",
+      "side": 1,
+      "message": "Nice implementation! A few suggestions below.",
+      "revId": "dc2c75150d9f987c684efbd0213db52125425f99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba259059_e6dad1b4",
+        "filename": "tools/clusterfuzz/js_fuzzer/mutators/string_unicode_mutator.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-09-24T14:09:24Z",
+      "side": 1,
+      "message": "```suggestion\n// Copyright 2025 the V8 project authors. All rights reserved.\n```",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "dc2c75150d9f987c684efbd0213db52125425f99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad6c993d_881f0e5d",
+        "filename": "tools/clusterfuzz/js_fuzzer/mutators/string_unicode_mutator.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-09-24T14:09:24Z",
+      "side": 1,
+      "message": "Identifiers?",
+      "range": {
+        "startLine": 7,
+        "startChar": 48,
+        "endLine": 7,
+        "endChar": 63
+      },
+      "revId": "dc2c75150d9f987c684efbd0213db52125425f99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e607b38d_984f61bc",
+        "filename": "tools/clusterfuzz/js_fuzzer/mutators/string_unicode_mutator.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-09-24T14:09:24Z",
+      "side": 1,
+      "message": "nit: Remove? Is this from debugging?\n\nInstead of logging, you could also annotate in the program when this mutator is active. E.g. like this mutator:\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/tools/clusterfuzz/js_fuzzer/mutators/try_catch.js;l\u003d188",
+      "range": {
+        "startLine": 28,
+        "startChar": 17,
+        "endLine": 30,
+        "endChar": 61
+      },
+      "revId": "dc2c75150d9f987c684efbd0213db52125425f99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "acf31f70_fd601405",
+        "filename": "tools/clusterfuzz/js_fuzzer/mutators/string_unicode_mutator.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-09-24T14:09:24Z",
+      "side": 1,
+      "message": "nit: Also remove, to make the fuzzer less chatty.",
+      "range": {
+        "startLine": 34,
+        "startChar": 4,
+        "endLine": 34,
+        "endChar": 48
+      },
+      "revId": "dc2c75150d9f987c684efbd0213db52125425f99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05c3d5a3_4c29089c",
+        "filename": "tools/clusterfuzz/js_fuzzer/mutators/string_unicode_mutator.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-09-24T14:09:24Z",
+      "side": 1,
+      "message": "Does JS not execute anymore when member properties are changed like this?",
+      "range": {
+        "startLine": 42,
+        "startChar": 12,
+        "endLine": 42,
+        "endChar": 87
+      },
+      "revId": "dc2c75150d9f987c684efbd0213db52125425f99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "afda111f_75040449",
+        "filename": "tools/clusterfuzz/js_fuzzer/script_mutator.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-09-24T14:09:24Z",
+      "side": 1,
+      "message": "Let\u0027s use a much lower number for a start. How about also 0.05 for now. That\u0027s still in 50 of 1000 test cases.\n\nI\u0027d first like to see what the impact of this is. E.g. we haven\u0027t discussed a potential negative impact for developers and for our test environment.\n\nThe unicode-escaped characters will now also appear in many other test cases, without being relevant. Yet they might make code harder to read and later developers might even check in reproducers with such escapes.\n\nIt\u0027d be interesting if we also had a script that can easily remove all those characters again (when they are not relevant). It\u0027d also be interesting if the Clusterfuzz minimizer could do that. E.g. reverse all this and check if cases still reproduce.",
+      "range": {
+        "startLine": 55,
+        "startChar": 35,
+        "endLine": 55,
+        "endChar": 38
+      },
+      "revId": "dc2c75150d9f987c684efbd0213db52125425f99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90484540_7236ab9c",
+        "filename": "tools/clusterfuzz/js_fuzzer/test_data/mutate_string.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-09-24T14:09:24Z",
+      "side": 1,
+      "message": "```suggestion\n// Copyright 2025 the V8 project authors. All rights reserved.\n```",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "dc2c75150d9f987c684efbd0213db52125425f99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
