@@ -36,6 +36,10 @@ class V8_EXPORT_PRIVATE BytecodeDecoder final {
                                         OperandType operand_type,
                                         OperandScale operand_scale);
 
+  // Atomically decodes an embedded feedback in a byte array.
+  static uint32_t DecodeEmbeddedFeedbackAtomic(Address operand_start,
+                                               OperandSize operand_size);
+
   // Decode a single bytecode and operands to |os|.
   static std::ostream& Decode(std::ostream& os, const uint8_t* bytecode_start,
                               bool with_hex = true);

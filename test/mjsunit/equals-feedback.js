@@ -12,12 +12,23 @@ function testOneWay(a, b, eq, expectedEquals, expectedFeedback) {
   ++counter;
   %PrepareFunctionForOptimization(equalsFunction);
   assertEquals(expectedEquals, equalsFunction(a, b));
-  const feedback = %GetFeedback(equalsFunction);
-  if (feedback === undefined) {
-    // Feedback -> string conversion not enabled in this build.
-    return;
+  var feedback_str;
+  if (eq === "===") {
+    const embedded_feedback = %GetEmbeddedFeedback(equalsFunction);
+    if (embedded_feedback === undefined) {
+      // Feedback -> string conversion not enabled in this build.
+      return;
+    }
+    feedback_str = embedded_feedback[0];
+  } else {
+    const feedback = %GetFeedback(equalsFunction);
+    if (feedback === undefined) {
+      // Feedback -> string conversion not enabled in this build.
+      return;
+    }
+    feedback_str = feedback[0][1];
   }
-  assertMatches(new RegExp('CompareOp:' + expectedFeedback), feedback[0][1]);
+  assertMatches(new RegExp('CompareOp:' + expectedFeedback), feedback_str);
 }
 
 function testOneWayWithMultipleValues(valuesAndExpected, eq, expectedFeedback) {
@@ -31,12 +42,23 @@ function testOneWayWithMultipleValues(valuesAndExpected, eq, expectedFeedback) {
     assertEquals(expectedEquals, equalsFunction(a, b));
   }
 
-  const feedback = %GetFeedback(equalsFunction);
-  if (feedback === undefined) {
-    // Feedback -> string conversion not enabled in this build.
-    return;
+  var feedback_str;
+  if (eq === "===") {
+    const embedded_feedback = %GetEmbeddedFeedback(equalsFunction);
+    if (embedded_feedback === undefined) {
+      // Feedback -> string conversion not enabled in this build.
+      return;
+    }
+    feedback_str = embedded_feedback[0];
+  } else {
+    const feedback = %GetFeedback(equalsFunction);
+    if (feedback === undefined) {
+      // Feedback -> string conversion not enabled in this build.
+      return;
+    }
+    feedback_str = feedback[0][1];
   }
-  assertMatches(new RegExp('CompareOp:' + expectedFeedback), feedback[0][1]);
+  assertMatches(new RegExp('CompareOp:' + expectedFeedback), feedback_str);
 }
 
 function testLoose(a, b, expectedEquals, expectedFeedback) {
