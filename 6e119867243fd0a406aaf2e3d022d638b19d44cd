@@ -18,6 +18,69 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "32170aa0_4985f735",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-09-24T22:43:44Z",
+      "side": 1,
+      "message": "LGTM with comments.",
+      "revId": "6e119867243fd0a406aaf2e3d022d638b19d44cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "282efe17_191f0106",
+        "filename": "tools/clusterfuzz/js_fuzzer/mutators/string_unicode_mutator.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-09-24T22:43:44Z",
+      "side": 1,
+      "message": "```suggestion\nfunction toUnicodeEscape(char) {\n  const hex \u003d char.charCodeAt(0).toString(16);\n  return \u0027\\\\u\u0027 + hex.padStart(4, \u00270\u0027);\n}\n```",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 1
+      },
+      "revId": "6e119867243fd0a406aaf2e3d022d638b19d44cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24a30b88_c0d6a1ab",
+        "filename": "tools/clusterfuzz/js_fuzzer/mutators/string_unicode_mutator.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-09-24T22:43:44Z",
+      "side": 1,
+      "message": "This is very much a misnomer with the current implementation.\nIt is the probability of running the mutation code but the mutation code itself has no guarantee of doing a mutation.\n\nCould we do something like this?\n```suggestion\n        if (random.choose(settings.MUTATE_IDENTIFIER_PROB)) {\n          let charIndicesToReplace \u003d /*some random helper of the fuzzer, at least 1 index!*/;\n          node.name \u003d name.split(\u0027\u0027).map((c, i) \u003d\u003e charIndicesToReplace.includes(i) ? toUnicodeEscape(c) : c).join();\n          path.skip();\n        }\n```\n(Untested and I don\u0027t write JS regularly, so to be verified if this makes sense. 😊)\n\nImo we should do something that performs at least one mutation if the `MUTATE_IDENTIFIER_PROB` based random condition is true, otherwise this isn\u0027t really the probability.",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 9
+      },
+      "revId": "6e119867243fd0a406aaf2e3d022d638b19d44cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "867e62a0_90f01648",
@@ -36,6 +99,75 @@
         "startChar": 0,
         "endLine": 36,
         "endChar": 45
+      },
+      "revId": "6e119867243fd0a406aaf2e3d022d638b19d44cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5696aff4_b4c6ae45",
+        "filename": "tools/clusterfuzz/js_fuzzer/test/test_mutate_unicode.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-09-24T22:43:44Z",
+      "side": 1,
+      "message": "Nit: It is a bit weird to use computed properties in these cases, is this by design vs.\n```suggestion\n    settings.ENABLE_UNICODE_ESCAPE_MUTATOR \u003d 1.0;\n```",
+      "range": {
+        "startLine": 37,
+        "startChar": 4,
+        "endLine": 37,
+        "endChar": 52
+      },
+      "revId": "6e119867243fd0a406aaf2e3d022d638b19d44cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05523f46_50b11080",
+        "filename": "tools/clusterfuzz/js_fuzzer/test/test_mutate_unicode.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-09-24T22:43:44Z",
+      "side": 1,
+      "message": "If this is set to `1.0`, the test should still pass, correct? I think that would be the better test case to test the `MUTATE_IDENTIFIER_PROB` setting.",
+      "range": {
+        "startLine": 53,
+        "startChar": 45,
+        "endLine": 53,
+        "endChar": 49
+      },
+      "revId": "6e119867243fd0a406aaf2e3d022d638b19d44cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2450c7e_4300f11c",
+        "filename": "tools/clusterfuzz/js_fuzzer/test_data/mutate_string_expected.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-09-24T22:43:44Z",
+      "side": 1,
+      "message": "Do we plan to do similar mutations for string-likes like property names?",
+      "range": {
+        "startLine": 15,
+        "startChar": 19,
+        "endLine": 15,
+        "endChar": 27
       },
       "revId": "6e119867243fd0a406aaf2e3d022d638b19d44cd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
