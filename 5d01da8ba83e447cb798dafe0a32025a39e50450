@@ -16,6 +16,24 @@
       "message": "Yes, this is fairly \"ick\" but there are two reasons. First, it wasn\u0027t easy at this point in the code to get access to the input dateStyle to check if it\u0027s \"full\". Second, doing it this way is the most conservative and doesn\u0027t risk changing anything other than a comma following a full weekday.",
       "revId": "5d01da8ba83e447cb798dafe0a32025a39e50450",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ce50cdd_83b2fcb8",
+        "filename": "src/objects/js-date-time-format.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1733,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-09-24T16:25:37Z",
+      "side": 1,
+      "message": "I\u0027m not too familiar with ICU, but glancing over the API, would something like `date_format.toPattern().startsWith(\"EEEE,\")` work? Or is it bad because of allocation? Either way, probably your review comment here should be a code comment.",
+      "parentUuid": "f17a1e1e_12b193ba",
+      "revId": "5d01da8ba83e447cb798dafe0a32025a39e50450",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
