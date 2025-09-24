@@ -769,6 +769,23 @@ namespace internal {
   TFH(LoadIC_Noninlined, LoadWithVector)                                       \
   TFH(LoadICTrampoline, Load)                                                  \
   TFH(LoadICBaseline, LoadBaseline)                                            \
+  TFH(LoadICGenericBaseline, LoadBaseline)                                     \
+  TFH(LoadICInObjectNonDoubleFieldBaseline, LoadBaseline)                      \
+  TFH(LoadICInObjectNonDoubleField0Baseline, LoadBaseline)                     \
+  TFH(LoadICInObjectNonDoubleField1Baseline, LoadBaseline)                     \
+  TFH(LoadICInObjectNonDoubleField2Baseline, LoadBaseline)                     \
+  TFH(LoadICInObjectNonDoubleField3Baseline, LoadBaseline)                     \
+  TFH(LoadICInObjectNonDoubleField4Baseline, LoadBaseline)                     \
+  TFH(LoadICInObjectNonDoubleField5Baseline, LoadBaseline)                     \
+  TFH(LoadICInObjectNonDoubleField6Baseline, LoadBaseline)                     \
+  TFH(LoadICInObjectNonDoubleField7Baseline, LoadBaseline)                     \
+  TFH(LoadICOutOfObjectNonDoubleFieldBaseline, LoadBaseline)                   \
+  TFH(LoadICOutOfObjectNonDoubleField0Baseline, LoadBaseline)                  \
+  TFH(LoadICOutOfObjectNonDoubleField1Baseline, LoadBaseline)                  \
+  TFH(LoadICOutOfObjectNonDoubleField2Baseline, LoadBaseline)                  \
+  TFH(LoadICOutOfObjectNonDoubleField3Baseline, LoadBaseline)                  \
+  TFH(LoadICDoubleFieldBaseline, LoadBaseline)                                 \
+  TFH(LoadICConstantFromPrototypeBaseline, LoadBaseline)                       \
   TFH(LoadICTrampoline_Megamorphic, Load)                                      \
   TFH(LoadSuperIC, LoadWithReceiverAndVector)                                  \
   TFH(LoadSuperICBaseline, LoadWithReceiverBaseline)                           \
@@ -2287,6 +2304,25 @@ namespace internal {
   V(PromiseTry)                                      \
   V(ResolvePromise)                                  \
   V(AsyncDisposeFromSyncDispose)
+
+#define BUILTIN_LOAD_IC_HANDLER_LIST(V)       \
+  V(LoadICGenericBaseline)                    \
+  V(LoadICInObjectNonDoubleFieldBaseline)     \
+  V(LoadICInObjectNonDoubleField0Baseline)    \
+  V(LoadICInObjectNonDoubleField1Baseline)    \
+  V(LoadICInObjectNonDoubleField2Baseline)    \
+  V(LoadICInObjectNonDoubleField3Baseline)    \
+  V(LoadICInObjectNonDoubleField4Baseline)    \
+  V(LoadICInObjectNonDoubleField5Baseline)    \
+  V(LoadICInObjectNonDoubleField6Baseline)    \
+  V(LoadICInObjectNonDoubleField7Baseline)    \
+  V(LoadICOutOfObjectNonDoubleFieldBaseline)  \
+  V(LoadICOutOfObjectNonDoubleField0Baseline) \
+  V(LoadICOutOfObjectNonDoubleField1Baseline) \
+  V(LoadICOutOfObjectNonDoubleField2Baseline) \
+  V(LoadICOutOfObjectNonDoubleField3Baseline) \
+  V(LoadICDoubleFieldBaseline)                \
+  V(LoadICConstantFromPrototypeBaseline)
 
 #define IGNORE_BUILTIN(...)
 
