@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c2d899d_61f64715",
+        "filename": "src/compiler/turboshaft/wasm-in-js-inlining-reducer-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1290,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-09-24T17:48:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4f6d4126_7c9e7895",
+      "range": {
+        "startLine": 1290,
+        "startChar": 42,
+        "endLine": 1290,
+        "endChar": 63
+      },
+      "revId": "957cc5e1cbe3851e9b93663ee27b028919939aa5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c1968c2f_50fefa38",
@@ -37,6 +61,24 @@
       "writtenOn": "2025-09-24T08:22:39Z",
       "side": 1,
       "message": "Here and in the other places you\u0027ll need something like:\n```suggestion\n    jsval \u003d isolate ? __ HeapConstant(isolate-\u003efactory()-\u003eundefined_value()) : LOAD_ROOT(UndefinedValue);\n```",
+      "revId": "957cc5e1cbe3851e9b93663ee27b028919939aa5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbb6491e_3480090f",
+        "filename": "src/wasm/wrappers-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-09-24T17:48:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c1968c2f_50fefa38",
       "revId": "957cc5e1cbe3851e9b93663ee27b028919939aa5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
