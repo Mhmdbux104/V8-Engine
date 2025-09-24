@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49a50155_1498f623",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323140
+      },
+      "writtenOn": "2025-09-24T04:48:57Z",
+      "side": 1,
+      "message": "Lost Code-Review vote in patchset 2 --- also adding Leszek to satisfy two-reviewer requirement.",
+      "revId": "0fc61fd68cce64bbf809c1f41f6a392f7c79462b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -50,6 +50,24 @@
       "message": "Can you specify a format here so that we always require folks to file a bug for exceptions?\n\nE.g.,\n```\n# All entries must follow the following format:\n# # https://crbug.com/XXXX\n# type:signature:to:grant:exception\n\n```",
       "revId": "92770bbdbf2b1d6f31b33795ae44925b2bcea340",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ffdc0c6_3aa29763",
+        "filename": "tools/ubsan/array_bounds_ignorelist.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1323140
+      },
+      "writtenOn": "2025-09-24T04:48:57Z",
+      "side": 1,
+      "message": "Fixed in patchset 2 and [mirrored over in Chromium](https://canary-chromium-review.googlesource.com/c/chromium/src/+/6966042/3/tools/ubsan/array_bounds_ignorelist.txt).",
+      "parentUuid": "46250572_0fc0aa3d",
+      "revId": "92770bbdbf2b1d6f31b33795ae44925b2bcea340",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
