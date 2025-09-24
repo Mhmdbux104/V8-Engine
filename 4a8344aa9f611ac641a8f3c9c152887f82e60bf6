@@ -51,6 +51,24 @@
       "parentUuid": "a06f988c_de9d0ddb",
       "revId": "4a8344aa9f611ac641a8f3c9c152887f82e60bf6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45df977d_e91e8af9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4197404
+      },
+      "writtenOn": "2025-09-24T11:39:55Z",
+      "side": 1,
+      "message": "Still Offline even with the modified .gclient",
+      "parentUuid": "67cda427_cd6c60b7",
+      "revId": "4a8344aa9f611ac641a8f3c9c152887f82e60bf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
