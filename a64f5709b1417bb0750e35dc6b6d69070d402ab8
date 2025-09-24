@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd327d9a_825782f7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-09-24T09:59:08Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "a64f5709b1417bb0750e35dc6b6d69070d402ab8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4f2951cb_30c19136",
@@ -48,6 +65,30 @@
       "writtenOn": "2025-09-24T09:54:11Z",
       "side": 1,
       "message": "Out of curiosity: in why cases would a split edge block not have a KNA? And more general: in which cases would any block not have a KNA?",
+      "range": {
+        "startLine": 102,
+        "startChar": 4,
+        "endLine": 102,
+        "endChar": 49
+      },
+      "revId": "a64f5709b1417bb0750e35dc6b6d69070d402ab8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28ad36bb_c76b5959",
+        "filename": "src/maglev/maglev-kna-processor.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-09-24T09:59:08Z",
+      "side": 1,
+      "message": "We propagate the KNA while walking the graph. Edge split blocks don\u0027t have state to save the KNA. So we skip them.\n\nIf the edge split block is located just after a loop, known_node_aspects will be null and we won\u0027t have save any KNA into this block. The next block that we jump into it must have a state with a correct KNA. We cannot set an empty KNA to the edge split block, because that will be false, we would then merge with the next block nuking everything. So here we just ignore it...",
+      "parentUuid": "4f2951cb_30c19136",
       "range": {
         "startLine": 102,
         "startChar": 4,
