@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab5c1f5a_09b75cdf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-09-24T22:57:09Z",
+      "side": 1,
+      "message": "LGTM with comments.",
+      "revId": "7efc7409967eefed492b81d78a2e8e29976a40de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57c45a6b_eb93491b",
+        "filename": "src/wasm/wrappers-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-09-24T22:57:09Z",
+      "side": 1,
+      "message": "This comment is weird, let\u0027s remove it?",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 61
+      },
+      "revId": "7efc7409967eefed492b81d78a2e8e29976a40de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b10383ce_2d6af326",
+        "filename": "src/wasm/wrappers.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 685,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-09-24T22:57:09Z",
+      "side": 1,
+      "message": "Maybe add a comment `// Only available when inlining the wrapper into JS.`",
+      "revId": "7efc7409967eefed492b81d78a2e8e29976a40de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
