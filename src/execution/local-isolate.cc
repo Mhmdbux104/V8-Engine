@@ -33,7 +33,7 @@ LocalIsolate::LocalIsolate(Isolate* isolate, ThreadKind kind)
   // state.
   DCHECK_EQ(base::FPU::GetFlushDenormals(), isolate->flush_denormals());
 #ifdef V8_RUNTIME_CALL_STATS
-  if (kind == ThreadKind::kMain) {
+  if (thread_id_ == isolate->thread_id()) {
     runtime_call_stats_ = isolate->counters()->runtime_call_stats();
   } else {
     rcs_scope_.emplace(isolate->counters()->worker_thread_runtime_call_stats());
