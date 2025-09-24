@@ -33,6 +33,109 @@
       "message": "Hi Camillo, Victor, would you mind taking a look at this CL? Thank you very much!",
       "revId": "7a48a2698d2bd22f5732fe4cec3625ac7e5e25d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c82d0fda_acd541a8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2025-09-24T07:52:29Z",
+      "side": 1,
+      "message": "sorry for the delay",
+      "revId": "7a48a2698d2bd22f5732fe4cec3625ac7e5e25d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a1469f4_fd8c68c3",
+        "filename": "src/objects/module.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 516,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2025-09-24T07:52:29Z",
+      "side": 1,
+      "message": "Let\u0027s also add a `DCHECK`[1] at the start of the function (like in the api-exposed `Module::IsGraphAsync()` method)\n\n[1] https://source.chromium.org/chromium/chromium/src/+/main:v8/src/objects/module.cc;l\u003d226;drc\u003dce651b75de646270fc28ce175bcc951842095309;bpv\u003d1;bpt\u003d1",
+      "range": {
+        "startLine": 513,
+        "startChar": 3,
+        "endLine": 516,
+        "endChar": 7
+      },
+      "revId": "7a48a2698d2bd22f5732fe4cec3625ac7e5e25d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "412d5e40_97068ac9",
+        "filename": "src/objects/module.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 518,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2025-09-24T07:52:29Z",
+      "side": 1,
+      "message": "I presume this tripped on the `Cast\u003cModuleRequest\u003e`, we could also rely on undefined as default value.\n```suggestion\n      Tagged\u003cObject\u003e raw_descendant  \u003d requested_modules-\u003eget(i));\n      if (IsSourceTextModule(raw_descendant)) {\n        Tagged\u003cModule\u003e descendant \u003d Cast\u003cModule\u003e(raw_descendant)\n        \n      }\n```",
+      "range": {
+        "startLine": 517,
+        "startChar": 0,
+        "endLine": 518,
+        "endChar": 43
+      },
+      "revId": "7a48a2698d2bd22f5732fe4cec3625ac7e5e25d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13a65e7b_15d50b56",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 27081,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2025-09-24T07:52:29Z",
+      "side": 1,
+      "message": "nit: I think this could go to `test/unittests/objects/modules-unittest.cc`",
+      "range": {
+        "startLine": 27081,
+        "startChar": 0,
+        "endLine": 27081,
+        "endChar": 45
+      },
+      "revId": "7a48a2698d2bd22f5732fe4cec3625ac7e5e25d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c5d9105_79cdd470",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 27116,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2025-09-24T07:52:29Z",
+      "side": 1,
+      "message": "```suggestion\n  CHECK(!resolve_source_return_object_invoked);\n  CHECK(module\n```",
+      "revId": "7a48a2698d2bd22f5732fe4cec3625ac7e5e25d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
