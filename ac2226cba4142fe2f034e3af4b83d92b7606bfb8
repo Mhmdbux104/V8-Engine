@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4de4f468_2ed5eb08",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-24T07:03:57Z",
+      "side": 1,
+      "message": "Still LGTM % small comment ;)",
+      "revId": "ac2226cba4142fe2f034e3af4b83d92b7606bfb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35498436_6a5ace18",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2401,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-24T07:03:57Z",
+      "side": 1,
+      "message": "You don\u0027t need this: the `RuntimeCallProperty::kCannotTriggerGC` annotation in runtime.h already automatically insert a DisallowGarbageCollection scope around the function (cf the RUNTIME_FUNCTION_RETURNS_TYPE macro in src/execution/arguments.h).\n\nThat being said, if you think that this no_gc scope here is good for documentation purposes, feel free to keep it ;-)",
+      "range": {
+        "startLine": 2401,
+        "startChar": 2,
+        "endLine": 2401,
+        "endChar": 34
+      },
+      "revId": "ac2226cba4142fe2f034e3af4b83d92b7606bfb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
