@@ -16,6 +16,46 @@
       "message": "PTAL!",
       "revId": "a64f5709b1417bb0750e35dc6b6d69070d402ab8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9399526e_71121f18",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-24T09:54:11Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "a64f5709b1417bb0750e35dc6b6d69070d402ab8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f2951cb_30c19136",
+        "filename": "src/maglev/maglev-kna-processor.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-24T09:54:11Z",
+      "side": 1,
+      "message": "Out of curiosity: in why cases would a split edge block not have a KNA? And more general: in which cases would any block not have a KNA?",
+      "range": {
+        "startLine": 102,
+        "startChar": 4,
+        "endLine": 102,
+        "endChar": 49
+      },
+      "revId": "a64f5709b1417bb0750e35dc6b6d69070d402ab8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
