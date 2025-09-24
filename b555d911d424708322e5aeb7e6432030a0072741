@@ -16,6 +16,46 @@
       "message": "LGTM but not an owner. 😊",
       "revId": "b555d911d424708322e5aeb7e6432030a0072741",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77bb3504_e511258c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-09-24T15:08:05Z",
+      "side": 1,
+      "message": "LGTM with a comment.",
+      "revId": "b555d911d424708322e5aeb7e6432030a0072741",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5383fc1_e88895b8",
+        "filename": "src/json/json-stringifier.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3380,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-09-24T15:08:05Z",
+      "side": 1,
+      "message": "From another CL today that tried to do this, I believe this is what\u0027s currently making the Node bot red. You may want to skip it for now.",
+      "range": {
+        "startLine": 3380,
+        "startChar": 9,
+        "endLine": 3380,
+        "endChar": 28
+      },
+      "revId": "b555d911d424708322e5aeb7e6432030a0072741",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
