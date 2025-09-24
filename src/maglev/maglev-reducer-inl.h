@@ -10,6 +10,7 @@
 
 #include "src/base/bits.h"
 #include "src/base/division-by-constant.h"
+#include "src/common/operation.h"
 #include "src/common/scoped-modification.h"
 #include "src/maglev/maglev-ir-inl.h"
 #include "src/numbers/conversions.h"
@@ -1116,6 +1117,14 @@ template <typename BaseT>
 template <Operation kOperation>
 MaybeReduceResult MaglevReducer<BaseT>::TryFoldInt32BinaryOperation(
     ValueNode* left, ValueNode* right) {
+  if constexpr (IsCommutative<kOperation>()) {
+    auto cst_left = TryGetInt32Constant(left);
+    if (cst_left.has_value()) {
+      MaybeReduceResult result =
+          TryFoldInt32BinaryOperation<kOperation>(right, cst_left.value());
+      RETURN_IF_DONE(result);
+    }
+  }
   auto cst_right = TryGetInt32Constant(right);
   if (!cst_right.has_value()) return {};
   return TryFoldInt32BinaryOperation<kOperation>(left, cst_right.value());

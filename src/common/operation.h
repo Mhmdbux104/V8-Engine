@@ -77,6 +77,20 @@ constexpr inline bool IsBinaryOperation(Operation op) {
   return !IsUnaryOperation(op);
 }
 
+template <Operation kOperation>
+constexpr inline bool IsCommutative() {
+  switch (kOperation) {
+    case Operation::kBitwiseAnd:
+    case Operation::kBitwiseOr:
+    case Operation::kBitwiseXor:
+    case Operation::kAdd:
+    case Operation::kMultiply:
+      return true;
+    default:
+      return false;
+  }
+}
+
 inline std::ostream& operator<<(std::ostream& os, const Operation& operation) {
   switch (operation) {
 #define CASE(name)         \
