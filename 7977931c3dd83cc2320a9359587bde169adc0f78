@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2a88235_cb0c3a70",
+        "filename": "src/codegen/arm64/macro-assembler-arm64.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 2377,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-09-24T11:55:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0215703d_251e67dc",
+      "range": {
+        "startLine": 2377,
+        "startChar": 31,
+        "endLine": 2377,
+        "endChar": 44
+      },
+      "revId": "7977931c3dd83cc2320a9359587bde169adc0f78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9530f6d4_4da911da",
