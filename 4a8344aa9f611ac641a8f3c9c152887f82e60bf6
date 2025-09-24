@@ -16,6 +16,41 @@
       "message": "I don\u0027t really understand this, `use_siso` is I think true by default I BUILD_DISTRIBUTION_LINE should already set `use_remoteexec`?",
       "revId": "4a8344aa9f611ac641a8f3c9c152887f82e60bf6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "67cda427_cd6c60b7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-09-24T10:37:14Z",
+      "side": 1,
+      "message": "are you",
+      "revId": "4a8344aa9f611ac641a8f3c9c152887f82e60bf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f47c396_5f62bb5a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-09-24T10:37:14Z",
+      "side": 1,
+      "message": "is the issue maybe that you\u0027re missing `\"download_remoteexec_cfg\": True, configure_siso\": True` in your `.gclient`, and `gm.py` doesn\u0027t do enough to detect this and warn about it?",
+      "parentUuid": "a06f988c_de9d0ddb",
+      "revId": "4a8344aa9f611ac641a8f3c9c152887f82e60bf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
