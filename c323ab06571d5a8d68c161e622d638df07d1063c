@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e49e9d89_c03a844e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-09-24T08:36:07Z",
+      "side": 1,
+      "message": "RSLGTM. Not triggering CQ+2 because you might want to want for an actual review for the riscv changes.",
+      "revId": "c323ab06571d5a8d68c161e622d638df07d1063c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
