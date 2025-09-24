@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "529a65a7_f4737c08",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3339,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-09-24T14:19:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d58e9716_5d0e15dc",
+      "range": {
+        "startLine": 3325,
+        "startChar": 0,
+        "endLine": 3339,
+        "endChar": 7
+      },
+      "revId": "feaf37270d84ec8d3ddfe1215d1d21c1b8d5937f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dc1603e7_adb506d7",
@@ -54,6 +78,30 @@
       "writtenOn": "2025-09-24T11:14:45Z",
       "side": 1,
       "message": "Just call `GetSmiValue(value)` here.",
+      "range": {
+        "startLine": 3343,
+        "startChar": 33,
+        "endLine": 3343,
+        "endChar": 38
+      },
+      "revId": "feaf37270d84ec8d3ddfe1215d1d21c1b8d5937f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8631fc06_0a16a6c3",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3343,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-09-24T14:19:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc1603e7_adb506d7",
       "range": {
         "startLine": 3343,
         "startChar": 33,
