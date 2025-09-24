@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5e04642_c345eee4",
+        "filename": "src/codegen/riscv/assembler-riscv.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1455,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-09-24T13:23:08Z",
+      "side": 1,
+      "message": "Only the indentation changed in this section when I removed the superfluous `{}` scope.",
+      "revId": "79799d35668194dcf2a60d4064bff1a7565419ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b58d266_1aa9fa14",
+        "filename": "src/codegen/riscv/assembler-riscv.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 848,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-09-24T13:23:08Z",
+      "side": 1,
+      "message": "We no longer have to adjust for the extra instruction :)",
+      "revId": "79799d35668194dcf2a60d4064bff1a7565419ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

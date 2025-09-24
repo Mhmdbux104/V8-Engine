@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c982cc99_fb18dc26",
+        "filename": "src/codegen/riscv/assembler-riscv.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 717,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-09-24T13:23:08Z",
+      "side": 0,
+      "message": "Dead code.",
+      "revId": "c2e87472351dbf18c286b8f807de911ef776ce10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8ffbf02_65b29c15",
+        "filename": "src/codegen/riscv/assembler-riscv.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 904,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-09-24T13:23:08Z",
+      "side": 0,
+      "message": "Dead code.",
+      "revId": "c2e87472351dbf18c286b8f807de911ef776ce10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25d8e443_9d9dc3b4",
+        "filename": "src/codegen/riscv/assembler-riscv.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-09-24T13:23:08Z",
+      "side": 0,
+      "message": "Dead code.",
+      "revId": "c2e87472351dbf18c286b8f807de911ef776ce10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9300c56_792242ed",
+        "filename": "src/codegen/riscv/assembler-riscv.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 917,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-09-24T13:23:08Z",
+      "side": 0,
+      "message": "Dead code.",
+      "revId": "c2e87472351dbf18c286b8f807de911ef776ce10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
