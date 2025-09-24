@@ -418,6 +418,64 @@ void CodeRange::Free() {
   }
 }
 
+namespace {
+
+// Goes through `red_zones` and excludes `needle` by making it available in the
+// `page_allocator`. After this method, the range of `needle` is not part of
+// `red_zones`. Partial overlaps are added to `red_zones` (again) and maintained
+// as allocated in the `page_allocator`.
+void RemoveFromRedZones(std::vector<base::AddressRegion>& red_zones,
+                        const base::AddressRegion needle,
+                        base::BoundedPageAllocator* page_allocator) {
+  const size_t allocate_page_size = page_allocator->AllocatePageSize();
+
+  std::vector<base::AddressRegion> new_red_zones;
+  for (auto it = red_zones.begin(); it != red_zones.end();) {
+    const base::AddressRegion red_zone_region = *it;
+    const base::AddressRegion overlap = red_zone_region.GetOverlap(needle);
+    if (overlap.size() == 0) {
+      ++it;
+      continue;
+    }
+    // We have an overlap. We cannot partially free the red zone here but
+    // have to return all of it and then conditonally re-add ranges
+    // manually. This is necessary as we still want the non-removed parts to
+    // be unavailable for allocation.
+    CHECK_EQ(0, overlap.size() % allocate_page_size);
+    page_allocator->FreePages(reinterpret_cast<void*>(red_zone_region.begin()),
+                              red_zone_region.size());
+    it = red_zones.erase(it);
+    // If the overlap was the whole region, we just need to remove the entry and
+    // we are done.
+    if (overlap.size() == red_zone_region.size()) {
+      continue;
+    }
+    if (red_zone_region.begin() != overlap.begin()) {
+      CHECK_GT(overlap.begin(), red_zone_region.begin());
+      const Address new_red_zone_begin = red_zone_region.begin();
+      const size_t new_red_zone_size =
+          overlap.begin() - red_zone_region.begin();
+      CHECK_EQ(0, new_red_zone_size % allocate_page_size);
+      page_allocator->AllocatePagesAt(new_red_zone_begin, new_red_zone_size,
+                                      PageAllocator::kNoAccess);
+      new_red_zones.emplace_back(new_red_zone_begin, new_red_zone_size);
+    }
+    if (red_zone_region.end() != overlap.end()) {
+      CHECK_LT(overlap.end(), red_zone_region.end());
+      const Address new_red_zone_begin = overlap.end();
+      const size_t new_red_zone_size = red_zone_region.end() - overlap.end();
+      CHECK_EQ(0, new_red_zone_size % allocate_page_size);
+      page_allocator->AllocatePagesAt(new_red_zone_begin, new_red_zone_size,
+                                      PageAllocator::kNoAccess);
+      new_red_zones.emplace_back(new_red_zone_begin, new_red_zone_size);
+    }
+  }
+  // Add the new red zones.
+  red_zones.insert(red_zones.end(), new_red_zones.begin(), new_red_zones.end());
+}
+
+}  // namespace
+
 uint8_t* CodeRange::RemapEmbeddedBuiltins(Isolate* isolate,
                                           const uint8_t* embedded_blob_code,
                                           size_t embedded_blob_code_size) {
@@ -452,25 +510,9 @@ uint8_t* CodeRange::RemapEmbeddedBuiltins(Isolate* isolate,
       allocate_code_size;
   const Address blob_begin = code_region.begin() + blob_offset;
 
-  // Helper to return overlap of an interesting `needle` with red zones back to
-  // the allocator. The method does not update the red zone regions and assumes
-  // that it's never called with the same needle twice.
-  const auto return_red_zone_to_allocator = [this, allocate_page_size](
-                                                base::AddressRegion needle) {
-    for (const auto& red_zone_region : red_zones_) {
-      const base::AddressRegion overlap = red_zone_region.GetOverlap(needle);
-      if (overlap.size() > 0) {
-        // Overlap. We need to return the part of the red zone that overlaps
-        // with the range that we were given.
-        CHECK_EQ(0, overlap.size() % allocate_page_size);
-        page_allocator()->FreePages(reinterpret_cast<void*>(overlap.begin()),
-                                    overlap.size());
-      }
-    }
-  };
-
-  return_red_zone_to_allocator(
-      base::AddressRegion(blob_begin, allocate_code_size));
+  RemoveFromRedZones(red_zones_,
+                     base::AddressRegion(blob_begin, allocate_code_size),
+                     page_allocator());
   // TODO(429538831): This should be using AllocatePagesAt() which lacks support
   // for kRecommitOnly though.
   embedded_blob_code_copy =
@@ -492,8 +534,9 @@ uint8_t* CodeRange::RemapEmbeddedBuiltins(Isolate* isolate,
         max_pc_relative_code_range;
     if (code_region.contains(unreachable_start)) {
       const size_t unreachable_size = code_region.end() - unreachable_start;
-      return_red_zone_to_allocator(
-          base::AddressRegion(unreachable_start, unreachable_size));
+      RemoveFromRedZones(
+          red_zones_, base::AddressRegion(unreachable_start, unreachable_size),
+          page_allocator());
       // TODO(429538831): This should be using AllocatePagesAt() which lacks
       // support for kRecommitOnly though.
       void* result = page_allocator()->AllocatePages(
