@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75d3ef13_da35b49b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-09-24T16:49:26Z",
+      "side": 1,
+      "message": "lgtm with nits",
+      "revId": "5abd1d876a4d2b978acbc98306d74c10a2715aa3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0232a206_205a2835",
+        "filename": "src/heap/code-range.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-09-24T16:49:26Z",
+      "side": 1,
+      "message": "I think we are interested in `CHECK`ing the result of `AllocatePagesAt`.",
+      "range": {
+        "startLine": 98,
+        "startChar": 18,
+        "endLine": 98,
+        "endChar": 33
+      },
+      "revId": "5abd1d876a4d2b978acbc98306d74c10a2715aa3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87677a19_c051f704",
+        "filename": "src/heap/code-range.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-09-24T16:49:26Z",
+      "side": 1,
+      "message": "Ditto.",
+      "range": {
+        "startLine": 107,
+        "startChar": 18,
+        "endLine": 107,
+        "endChar": 33
+      },
+      "revId": "5abd1d876a4d2b978acbc98306d74c10a2715aa3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6922b95e_e164ffdf",
+        "filename": "src/heap/code-range.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 565,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-09-24T16:49:26Z",
+      "side": 1,
+      "message": "Typo: unusable.",
+      "range": {
+        "startLine": 565,
+        "startChar": 38,
+        "endLine": 565,
+        "endChar": 47
+      },
+      "revId": "5abd1d876a4d2b978acbc98306d74c10a2715aa3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
