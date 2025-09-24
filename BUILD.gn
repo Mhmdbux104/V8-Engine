@@ -3745,6 +3745,9 @@ v8_header_set("v8_internal_headers") {
     "src/compiler/turboshaft/utils.h",
     "src/compiler/turboshaft/value-numbering-reducer.h",
     "src/compiler/turboshaft/variable-reducer.h",
+    "src/compiler/turboshaft/wasm-bounds-check-elimination-analyzer.h",
+    "src/compiler/turboshaft/wasm-bounds-check-elimination-phase.h",
+    "src/compiler/turboshaft/wasm-bounds-check-elimination-reducer.h",
     "src/compiler/turboshaft/wasm-code-coverage-reducer.h",
     "src/compiler/turboshaft/wasm-dead-code-elimination-phase.h",
     "src/compiler/turboshaft/zone-with-name.h",
@@ -5375,6 +5378,8 @@ if (v8_enable_webassembly) {
   v8_compiler_sources += [
     "src/compiler/int64-lowering.cc",
     "src/compiler/turboshaft/int64-lowering-phase.cc",
+    "src/compiler/turboshaft/wasm-bounds-check-elimination-analyzer.cc",
+    "src/compiler/turboshaft/wasm-bounds-check-elimination-phase.cc",
     "src/compiler/turboshaft/wasm-dead-code-elimination-phase.cc",
     "src/compiler/turboshaft/wasm-debug-memory-lowering-phase.cc",
     "src/compiler/turboshaft/wasm-gc-optimize-phase.cc",

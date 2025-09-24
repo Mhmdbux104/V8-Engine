@@ -173,6 +173,7 @@ struct produces_printable_graph
 enum class TurboshaftPipelineKind { kJS, kWasm, kCSA, kTSABuiltin, kJSToWasm };
 
 class LoopUnrollingAnalyzer;
+class WasmBoundsCheckAnalyzer;
 class WasmRevecAnalyzer;
 class WasmShuffleAnalyzer;
 
@@ -462,6 +463,17 @@ class V8_EXPORT_PRIVATE PipelineData {
   }
 
   void clear_wasm_shuffle_analyzer() { wasm_shuffle_analyzer_ = nullptr; }
+
+  WasmBoundsCheckAnalyzer* wasm_bounds_check_analyzer() const {
+    DCHECK_NOT_NULL(wasm_bounds_check_analyzer_);
+    return wasm_bounds_check_analyzer_;
+  }
+
+  void set_wasm_bounds_check_analyzer(
+      WasmBoundsCheckAnalyzer* wasm_bounds_check_analyzer) {
+    DCHECK_NULL(wasm_bounds_check_analyzer_);
+    wasm_bounds_check_analyzer_ = wasm_bounds_check_analyzer;
+  }
 #endif  // V8_ENABLE_WEBASSEMBLY
 
   bool is_wasm() const {
@@ -539,6 +551,7 @@ class V8_EXPORT_PRIVATE PipelineData {
   const wasm::WasmModule* wasm_module_ = nullptr;
   bool wasm_shared_ = false;
   WasmShuffleAnalyzer* wasm_shuffle_analyzer_ = nullptr;
+  WasmBoundsCheckAnalyzer* wasm_bounds_check_analyzer_ = nullptr;
 #ifdef V8_ENABLE_WASM_SIMD256_REVEC
 
   WasmRevecAnalyzer* wasm_revec_analyzer_ = nullptr;

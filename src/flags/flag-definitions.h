@@ -2093,6 +2093,10 @@ DEFINE_BOOL_READONLY(wasm_memory64_trap_handling, false,
                      "supported for this architecture)")
 #endif  // V8_TARGET_ARCH_ARM64 || V8_TARGET_ARCH_X64
 
+DEFINE_BOOL(wasm_bounds_checks_elimination, false, "bounds check elimination")
+DEFINE_BOOL(trace_wasm_bounds_checks_elimination, false,
+            "trace wasm bounds check elimination")
+
 #ifdef V8_ENABLE_DRUMBRAKE
 // DrumBrake flags.
 DEFINE_EXPERIMENTAL_FEATURE(wasm_jitless,

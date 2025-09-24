@@ -114,6 +114,7 @@
 #if V8_ENABLE_WEBASSEMBLY
 #include "src/compiler/int64-lowering.h"
 #include "src/compiler/turboshaft/int64-lowering-phase.h"
+#include "src/compiler/turboshaft/wasm-bounds-check-elimination-phase.h"
 #include "src/compiler/turboshaft/wasm-dead-code-elimination-phase.h"
 #include "src/compiler/turboshaft/wasm-debug-memory-lowering-phase.h"
 #include "src/compiler/turboshaft/wasm-gc-optimize-phase.h"
@@ -3188,6 +3189,14 @@ wasm::WasmCompilationResult Pipeline::GenerateWasmCode(
       detected->has_imported_strings_utf8();
   if (v8_flags.wasm_loop_peeling && uses_wasm_gc_features) {
     CHECK(turboshaft_pipeline.Run<turboshaft::LoopPeelingPhase>());
+  }
+
+  // Run bounds check elimination for 64-bit WebAssembly memories.
+  // TODO(paolosev.microsoft.com): Only do this pass if the function uses 64-bit
+  // memories.
+  if (v8_flags.wasm_opt && v8_flags.wasm_bounds_checks_elimination) {
+    CHECK(
+        turboshaft_pipeline.Run<turboshaft::WasmBoundsCheckEliminationPhase>());
   }
 
   if (v8_flags.wasm_loop_unrolling) {
