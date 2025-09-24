@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a06f988c_de9d0ddb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-09-24T10:35:52Z",
+      "side": 1,
+      "message": "I don\u0027t really understand this, `use_siso` is I think true by default I BUILD_DISTRIBUTION_LINE should already set `use_remoteexec`?",
+      "revId": "4a8344aa9f611ac641a8f3c9c152887f82e60bf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
