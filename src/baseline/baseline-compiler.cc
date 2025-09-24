@@ -1015,8 +1015,12 @@ void BaselineCompiler::VisitStaModuleVariable() {
 }
 
 void BaselineCompiler::VisitSetPrototypeProperties() {
+  BaselineAssembler::ScratchRegisterScope scratch_scope(&basm_);
+  Register feedback_array = scratch_scope.AcquireScratch();
+  LoadClosureFeedbackArray(feedback_array);
   CallRuntime(Runtime::kSetPrototypeProperties, kInterpreterAccumulatorRegister,
-              Constant<ObjectBoilerplateDescription>(0));
+              Constant<ObjectBoilerplateDescription>(0), feedback_array,
+              IndexAsTagged(1));
 }
 
 void BaselineCompiler::VisitSetNamedProperty() {
