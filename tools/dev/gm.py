@@ -264,6 +264,8 @@ v8_enable_disassembler = true
 v8_enable_object_print = true
 v8_enable_verify_heap = true
 dcheck_always_on = false
+use_remoteexec=true
+use_siso=true
 """
 
 DEBUG_ARGS_TEMPLATE = f"""\
@@ -275,6 +277,8 @@ v8_enable_backtrace = true
 v8_enable_fast_mksnapshot = true
 v8_enable_slow_dchecks = true
 v8_optimized_debug = false
+use_remoteexec=true
+use_siso=true
 """
 
 OPTDEBUG_ARGS_TEMPLATE = f"""\
@@ -286,6 +290,8 @@ v8_enable_backtrace = true
 v8_enable_fast_mksnapshot = true
 v8_enable_verify_heap = true
 v8_optimized_debug = true
+use_remoteexec=true
+use_siso=true
 """
 
 ARGS_TEMPLATES = {
