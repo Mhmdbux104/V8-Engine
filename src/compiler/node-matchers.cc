@@ -4,6 +4,8 @@
 
 #include "src/compiler/node-matchers.h"
 
+#include "src/objects/heap-object-inl.h"
+
 namespace v8 {
 namespace internal {
 namespace compiler {
@@ -12,6 +14,9 @@ bool NodeMatcher::IsComparison() const {
   return IrOpcode::IsComparisonOpcode(opcode());
 }
 
+bool HeapObjectMatcherValueIsAnyHole(IndirectHandle<HeapObject> handle) {
+  return i::SafeIsAnyHole(*handle);
+}
 
 BranchMatcher::BranchMatcher(Node* branch)
     : NodeMatcher(branch), if_true_(nullptr), if_false_(nullptr) {

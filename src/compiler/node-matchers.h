@@ -89,6 +89,9 @@ struct ValueMatcher : public NodeMatcher {
     return resolved_value_;
   }
 
+ protected:
+  void UnresolveValue() { has_resolved_value_ = false; }
+
  private:
   T resolved_value_;
   bool has_resolved_value_;
@@ -268,9 +271,9 @@ using Float64Matcher = BoxedFloatMatcher<Float64, IrOpcode::kFloat64Constant>;
 
 // A pattern matcher for heap object constants.
 template <IrOpcode::Value kHeapConstantOpcode>
-struct HeapObjectMatcherImpl final
+struct HeapObjectMatcherMaybeHoleImpl
     : public ValueMatcher<IndirectHandle<HeapObject>, kHeapConstantOpcode> {
-  explicit HeapObjectMatcherImpl(Node* node)
+  explicit HeapObjectMatcherMaybeHoleImpl(Node* node)
       : ValueMatcher<IndirectHandle<HeapObject>, kHeapConstantOpcode>(node) {}
 
   bool Is(IndirectHandle<HeapObject> const& value) const {
@@ -290,9 +293,25 @@ struct HeapObjectMatcherImpl final
   }
 };
 
-using HeapObjectMatcher = HeapObjectMatcherImpl<IrOpcode::kHeapConstant>;
+bool HeapObjectMatcherValueIsAnyHole(IndirectHandle<HeapObject> handle);
+
+// A pattern matcher for heap object constants that forbids hole values.
+template <IrOpcode::Value kHeapConstantOpcode>
+struct HeapObjectMatcherNoHoleImpl final
+    : public HeapObjectMatcherMaybeHoleImpl<kHeapConstantOpcode> {
+  explicit HeapObjectMatcherNoHoleImpl(Node* node)
+      : HeapObjectMatcherMaybeHoleImpl<kHeapConstantOpcode>(node) {
+    if (this->HasResolvedValue()) {
+      if (HeapObjectMatcherValueIsAnyHole(this->ResolvedValue())) {
+        this->UnresolveValue();
+      }
+    }
+  }
+};
+
+using HeapObjectMatcher = HeapObjectMatcherNoHoleImpl<IrOpcode::kHeapConstant>;
 using CompressedHeapObjectMatcher =
-    HeapObjectMatcherImpl<IrOpcode::kCompressedHeapConstant>;
+    HeapObjectMatcherNoHoleImpl<IrOpcode::kCompressedHeapConstant>;
 
 // A pattern matcher for external reference constants.
 struct ExternalReferenceMatcher final
