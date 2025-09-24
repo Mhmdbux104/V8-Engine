@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9e50e8c_367aa137",
+        "filename": "src/heap/code-range.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-09-24T17:41:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0232a206_205a2835",
+      "range": {
+        "startLine": 98,
+        "startChar": 18,
+        "endLine": 98,
+        "endChar": 33
+      },
+      "revId": "5abd1d876a4d2b978acbc98306d74c10a2715aa3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "87677a19_c051f704",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b703537_5ac0d667",
+        "filename": "src/heap/code-range.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-09-24T17:41:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "87677a19_c051f704",
+      "range": {
+        "startLine": 107,
+        "startChar": 18,
+        "endLine": 107,
+        "endChar": 33
+      },
+      "revId": "5abd1d876a4d2b978acbc98306d74c10a2715aa3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6922b95e_e164ffdf",
@@ -77,6 +125,30 @@
       "writtenOn": "2025-09-24T16:49:26Z",
       "side": 1,
       "message": "Typo: unusable.",
+      "range": {
+        "startLine": 565,
+        "startChar": 38,
+        "endLine": 565,
+        "endChar": 47
+      },
+      "revId": "5abd1d876a4d2b978acbc98306d74c10a2715aa3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21e9c2d3_1aae4a60",
+        "filename": "src/heap/code-range.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 565,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-09-24T17:41:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6922b95e_e164ffdf",
       "range": {
         "startLine": 565,
         "startChar": 38,
