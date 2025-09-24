@@ -582,8 +582,7 @@ ValueNode* MaglevReducer<BaseT>::GetTaggedValue(
             AddNewNodeNoInputConversion<CheckedSmiTagFloat64>({value}));
       }
       return alternative.set_tagged(
-          AddNewNodeNoInputConversion<HoleyFloat64ToTagged>(
-              {value}, HoleyFloat64ToTagged::ConversionMode::kForceHeapNumber));
+          AddNewNodeNoInputConversion<HoleyFloat64ToTagged>({value}));
     }
 
     case ValueRepresentation::kIntPtr:

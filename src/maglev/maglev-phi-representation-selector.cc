@@ -1024,11 +1024,8 @@ ValueNode* MaglevPhiRepresentationSelector::EnsurePhiTagged(
           block, pos, {phi}, Float64ToTagged::ConversionMode::kCanonicalizeSmi);
       break;
     case ValueRepresentation::kHoleyFloat64:
-      // It's important to use kCanonicalizeSmi for HoleyFloat64ToTagged, as
-      // otherwise, we could end up storing HeapNumbers in Smi fields.
-      tagged = AddNewNodeNoInputConversion<HoleyFloat64ToTagged>(
-          block, pos, {phi},
-          HoleyFloat64ToTagged::ConversionMode::kCanonicalizeSmi);
+      tagged =
+          AddNewNodeNoInputConversion<HoleyFloat64ToTagged>(block, pos, {phi});
       break;
     case ValueRepresentation::kInt32:
       tagged = AddNewNodeNoInputConversion<Int32ToNumber>(block, pos, {phi});
