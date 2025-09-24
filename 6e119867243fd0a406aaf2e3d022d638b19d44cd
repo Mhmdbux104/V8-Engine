@@ -16,6 +16,29 @@
       "message": "Requires another comitter +1.",
       "revId": "6e119867243fd0a406aaf2e3d022d638b19d44cd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "867e62a0_90f01648",
+        "filename": "tools/clusterfuzz/js_fuzzer/test/test_mutate_unicode.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-09-24T20:15:12Z",
+      "side": 1,
+      "message": "It might also be interesting to add another test, with these 2 values a bit lower (maybe not as low as the default) and then pseudo-random behavior (using `helpers.deterministicRandom(sandbox);`). To see the mix of some mutations.",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 45
+      },
+      "revId": "6e119867243fd0a406aaf2e3d022d638b19d44cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
