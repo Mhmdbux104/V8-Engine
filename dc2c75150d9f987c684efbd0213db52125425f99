@@ -177,6 +177,52 @@
       },
       "revId": "dc2c75150d9f987c684efbd0213db52125425f99",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8bec4da3_280aae60",
+        "filename": "tools/clusterfuzz/js_fuzzer/test_data/mutate_string_expected.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-09-24T14:10:25Z",
+      "side": 1,
+      "message": "```suggestion\n// Copyright 2025 the V8 project authors. All rights reserved.\n```",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "dc2c75150d9f987c684efbd0213db52125425f99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a455be64_640d942f",
+        "filename": "tools/clusterfuzz/js_fuzzer/test_data/mutate_string_no_change_expected.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-09-24T14:10:25Z",
+      "side": 1,
+      "message": "```suggestion\n// Copyright 2025 the V8 project authors. All rights reserved.\n```",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "dc2c75150d9f987c684efbd0213db52125425f99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
