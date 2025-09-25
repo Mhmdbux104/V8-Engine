@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4dd072e_b0a45bb0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-09-25T13:24:44Z",
+      "side": 1,
+      "message": "LGTM!",
+      "revId": "d48e8ea33ea42729746a52101e4914fe6566ba5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4d1833b_011cc0af",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 6498,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-09-25T13:24:44Z",
+      "side": 1,
+      "message": "I wonder if all iterations should be kForDeopt iterations.",
+      "range": {
+        "startLine": 6498,
+        "startChar": 64,
+        "endLine": 6498,
+        "endChar": 72
+      },
+      "revId": "d48e8ea33ea42729746a52101e4914fe6566ba5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
