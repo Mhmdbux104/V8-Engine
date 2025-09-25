@@ -131,6 +131,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "32add24f_f62fc718",
+        "filename": "tools/clusterfuzz/js_fuzzer/mutators/string_unicode_mutator.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-09-25T09:45:35Z",
+      "side": 1,
+      "message": "The MUTATE_UNICODE_ESCAPE_PROB did serve as an optimization though. Now we need do random() calls for every char of every identifier and also do the string building. Probably a micro-optimization, but still.\n\nIf you think it has no measurable effect, then just ignore this though.",
+      "parentUuid": "66bfc985_fe9103ac",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 9
+      },
+      "revId": "6e119867243fd0a406aaf2e3d022d638b19d44cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "867e62a0_90f01648",
         "filename": "tools/clusterfuzz/js_fuzzer/test/test_mutate_unicode.js",
         "patchSetId": 6

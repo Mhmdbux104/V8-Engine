@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0c308a9_7bec101b",
+        "filename": "tools/clusterfuzz/js_fuzzer/test/test_mutate_unicode.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-09-25T09:45:35Z",
+      "side": 1,
+      "message": "nit: Though this is even more deterministic, I think just using `helpers.deterministicRandom(sandbox);` would have done the trick here. Up to you... just trying to reduce code.",
+      "range": {
+        "startLine": 55,
+        "startChar": 4,
+        "endLine": 61,
+        "endChar": 7
+      },
+      "revId": "b67617d9c149217b3184863b76ab6bb25c0d2652",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
