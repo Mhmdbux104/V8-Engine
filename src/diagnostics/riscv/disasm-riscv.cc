@@ -3387,8 +3387,12 @@ int Disassembler::InstructionDecode(v8::base::Vector<char> buffer,
 }
 
 int Disassembler::ConstantPoolSizeAt(uint8_t* instruction) {
+#ifdef V8_TARGET_ARCH_RISCV64
   return v8::internal::Assembler::ConstantPoolSizeAt(
       reinterpret_cast<v8::internal::Instruction*>(instruction));
+#else
+  return -1;
+#endif
 }
 
 void Disassembler::Disassemble(FILE* f, uint8_t* begin, uint8_t* end,
