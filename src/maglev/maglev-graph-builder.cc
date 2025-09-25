@@ -4153,6 +4153,7 @@ ReduceResult MaglevGraphBuilder::BuildCheckSmi(ValueNode* object,
     case maglev::ValueRepresentation::kNone:
       UNREACHABLE();
   }
+
   return object;
 }
 

@@ -59,6 +59,13 @@ class RecomputeKnownNodeAspectsProcessor {
     } else if (block->has_state()) {
       known_node_aspects_ = block->state()->TakeKnownNodeAspects();
     }
+    if (block->is_edge_split_block()) {
+      BasicBlock* next_block = block;
+      while (next_block->is_edge_split_block()) {
+        next_block = next_block->control_node()->Cast<Jump>()->target();
+      }
+      known_node_aspects_ = next_block->state()->CloneKnownNodeAspects(zone());
+    }
     DCHECK_IMPLIES(known_node_aspects_ == nullptr,
                    block->is_edge_split_block());
     return BlockProcessResult::kContinue;
