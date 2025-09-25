@@ -177,6 +177,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac8cf4d7_8c2991c4",
+        "filename": "tools/clusterfuzz/js_fuzzer/mutators/string_unicode_mutator.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-09-25T10:20:43Z",
+      "side": 1,
+      "message": "SGTM! The probs are maybe a bit too low now, but let\u0027s keep them low and roll this out and maybe increase them slightly after a week or so.",
+      "parentUuid": "b362b496_b86a36e7",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 9
+      },
+      "revId": "6e119867243fd0a406aaf2e3d022d638b19d44cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "867e62a0_90f01648",
