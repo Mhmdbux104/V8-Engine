@@ -83,6 +83,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "92bcff6f_e2f80c51",
+        "filename": "src/compiler/turboshaft/graph.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 1086,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2025-09-25T08:38:59Z",
+      "side": 1,
+      "message": "Do we actually use that? It looks like all the stuff uses the field on the pipeline data.",
+      "range": {
+        "startLine": 1086,
+        "startChar": 4,
+        "endLine": 1086,
+        "endChar": 40
+      },
+      "revId": "0b63f33b01ee9f2e55063ef5d9cd4c132c0bdc7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b28cad98_7a333aec",
         "filename": "src/compiler/turboshaft/phase.h",
         "patchSetId": 12
@@ -129,6 +152,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3f2a5ee1_2a39f27b",
+        "filename": "src/compiler/turboshaft/wasm-lowering-reducer.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2025-09-25T08:38:59Z",
+      "side": 1,
+      "message": "nit: Move this to the private member variables section\n\nDo we actually need this variable? Couldn\u0027t we check something else instead? E.g. `new_block`\u0027s id or `__ output_graph().block_count() \u003d\u003d 0` or something?",
+      "range": {
+        "startLine": 41,
+        "startChar": 2,
+        "endLine": 41,
+        "endChar": 38
+      },
+      "revId": "0b63f33b01ee9f2e55063ef5d9cd4c132c0bdc7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "907ea16b_14ccaf9f",
+        "filename": "src/compiler/turboshaft/wasm-lowering-reducer.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2025-09-25T08:38:59Z",
+      "side": 1,
+      "message": "The naming of this function is mega confusing, because it looks like a typical `REDUCE(...)` method which would be wrong (only on a second glance I realized that this isn\u0027t the function defined right above).\n\nI strongly recommend that we avoid using `Reduce...` for naming helper functions here (e.g. use `EmitWasmTypeCastRtt` or something like that).",
+      "range": {
+        "startLine": 189,
+        "startChar": 13,
+        "endLine": 189,
+        "endChar": 34
+      },
+      "revId": "0b63f33b01ee9f2e55063ef5d9cd4c132c0bdc7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1bf5c044_e6ad13ca",
         "filename": "src/compiler/turboshaft/wasm-lowering-reducer.h",
         "patchSetId": 12
@@ -145,6 +214,29 @@
         "startChar": 46,
         "endLine": 190,
         "endChar": 72
+      },
+      "revId": "0b63f33b01ee9f2e55063ef5d9cd4c132c0bdc7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eee9f4a5_f383159e",
+        "filename": "src/compiler/turboshaft/wasm-lowering-reducer.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2025-09-25T08:38:59Z",
+      "side": 1,
+      "message": "Same here",
+      "range": {
+        "startLine": 192,
+        "startChar": 13,
+        "endLine": 192,
+        "endChar": 39
       },
       "revId": "0b63f33b01ee9f2e55063ef5d9cd4c132c0bdc7c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
@@ -244,6 +336,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "72dbc219_7c317c22",
+        "filename": "src/compiler/turboshaft/wasm-type-cast-rtt-optimization-helpers.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2025-09-25T08:38:59Z",
+      "side": 1,
+      "message": "I don\u0027t think we need the entire branch. Using `try_emplace` should allow to either add a new or get the already existing entry.",
+      "parentUuid": "70389628_bc990e66",
+      "range": {
+        "startLine": 47,
+        "startChar": 34,
+        "endLine": 47,
+        "endChar": 42
+      },
+      "revId": "0b63f33b01ee9f2e55063ef5d9cd4c132c0bdc7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8f799c04_2b41263e",
         "filename": "src/compiler/turboshaft/wasm-type-cast-rtt-optimization-helpers.h",
         "patchSetId": 12
@@ -267,6 +383,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c76251b6_8d40a650",
+        "filename": "src/compiler/turboshaft/wasm-type-cast-rtt-optimization-helpers.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2025-09-25T08:38:59Z",
+      "side": 1,
+      "message": "We do assume here that we do see all blocks of the loop before we see the exit block, right?",
+      "range": {
+        "startLine": 47,
+        "startChar": 4,
+        "endLine": 47,
+        "endChar": 35
+      },
+      "revId": "0b63f33b01ee9f2e55063ef5d9cd4c132c0bdc7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5569fee0_bd8bf411",
         "filename": "src/compiler/turboshaft/wasm-type-cast-rtt-optimization-helpers.h",
         "patchSetId": 12
@@ -283,6 +422,29 @@
         "startChar": 8,
         "endLine": 53,
         "endChar": 23
+      },
+      "revId": "0b63f33b01ee9f2e55063ef5d9cd4c132c0bdc7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1cfa46e_61ef18eb",
+        "filename": "src/compiler/turboshaft/wasm-type-cast-rtt-optimization-helpers.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2025-09-25T08:38:59Z",
+      "side": 1,
+      "message": "Shouldn\u0027t we use `loop_depth_` here somewhere? Otherwise how do we know that this is in a loop?",
+      "range": {
+        "startLine": 53,
+        "startChar": 4,
+        "endLine": 53,
+        "endChar": 6
       },
       "revId": "0b63f33b01ee9f2e55063ef5d9cd4c132c0bdc7c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
