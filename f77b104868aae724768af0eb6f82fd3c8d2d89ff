@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "396d9b7e_98a4e995",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-09-25T14:38:54Z",
+      "side": 1,
+      "message": "Nice! LGTM with two nits.",
+      "revId": "f77b104868aae724768af0eb6f82fd3c8d2d89ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1837ea9b_7ac6b246",
+        "filename": "test/common/wasm/fuzzer-common.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 928,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-09-25T14:38:54Z",
+      "side": 1,
+      "message": "Nit: These don\u0027t even need an initializer here. Removing it has the benefit that the compiler warns if you accidentally don\u0027t assign it before usage.",
+      "range": {
+        "startLine": 924,
+        "startChar": 0,
+        "endLine": 928,
+        "endChar": 35
+      },
+      "revId": "f77b104868aae724768af0eb6f82fd3c8d2d89ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad55b04f_e60985cd",
+        "filename": "test/common/wasm/fuzzer-common.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 960,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-09-25T14:38:54Z",
+      "side": 1,
+      "message": "Those two could just be defined and set after the scope (two lines later).",
+      "range": {
+        "startLine": 959,
+        "startChar": 0,
+        "endLine": 960,
+        "endChar": 42
+      },
+      "revId": "f77b104868aae724768af0eb6f82fd3c8d2d89ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
