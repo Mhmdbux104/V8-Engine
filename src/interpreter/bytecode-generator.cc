@@ -2401,10 +2401,25 @@ void BytecodeGenerator::VisitConsecutivePrototypeAssignments(
   proto_assign_seq_.push_back(std::make_pair(
       zone()->New<ProtoAssignmentSeqBuilder>(properties), entry));
 
+  int first_idx = -1;
+  for (auto& p : properties) {
+    auto func = p.second->AsFunctionLiteral();
+    if (func) {
+      int idx = GetCachedCreateClosureSlot(func);
+      if (first_idx == -1) {
+        first_idx = idx;
+      }
+    }
+  }
+
+  // We need it to be valid, even if unused
+  if (first_idx == -1) {
+    first_idx = 0;
+  }
   // Load the variable whose prototype is to be set into the Accumulator
   BuildVariableLoad(var, HoleCheckMode::kElided);
   // Merge in-place proto-def boilerplate object into Accumulator
-  builder()->SetPrototypeProperties(entry);
+  builder()->SetPrototypeProperties(entry, first_idx);
 }
 
 void BytecodeGenerator::VisitStatements(
