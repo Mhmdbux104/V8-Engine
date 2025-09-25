@@ -33,6 +33,24 @@
       "message": "What\u0027s this Pand for?",
       "revId": "64e7bc6d85b5660093c8a89468811d061d756f4e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7337d0cc_93da95ef",
+        "filename": "src/regexp/x64/regexp-macro-assembler-x64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 895,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-09-25T07:44:05Z",
+      "side": 1,
+      "message": "`Ptest` basically does a `pand` and sets ZF based on the result. But thinking of it after your comment, in the current case we always have 32-bit set or not set, so we can actually get rid of the `pand` here as we won\u0027t use any useful information when extracting just the lower byte with `pmovmskb`.\nRemoved it.",
+      "parentUuid": "af930bee_698fc488",
+      "revId": "64e7bc6d85b5660093c8a89468811d061d756f4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
