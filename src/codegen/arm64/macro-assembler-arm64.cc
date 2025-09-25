@@ -3976,8 +3976,11 @@ void MacroAssembler::PreCheckSkippedWriteBarrier(Register object,
 
 void MacroAssembler::MaybeJumpIfReadOnlyOrSmallSmi(Register value,
                                                    Label* dest) {
-#if V8_STATIC_ROOTS_BOOL
-  // Quick check for Read-only and small Smi values.
+#if CONTIGUOUS_COMPRESSED_READ_ONLY_SPACE_BOOL
+  // This check is precise and will cover all RO values and small Smi values.
+  JumpIfUnsignedLessThan(value, kContiguousReadOnlyReservationSize, dest);
+#elif V8_STATIC_ROOTS_BOOL
+  // Quick check for static read-only roots and small Smi values.
   static_assert(StaticReadOnlyRoot::kLastAllocatedRoot < kRegularPageSize);
   JumpIfUnsignedLessThan(value, kRegularPageSize, dest);
 #endif  // V8_STATIC_ROOTS_BOOL
