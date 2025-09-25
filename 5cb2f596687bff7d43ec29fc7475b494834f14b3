@@ -16,6 +16,69 @@
       "message": "Is this ready for review or should we wait for review on the design doc?\n\nDaniel is currently OOO, and I think this should mostly be reviewed by Turboshaft experts. Adding Darius.",
       "revId": "5cb2f596687bff7d43ec29fc7475b494834f14b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "554ac158_2540f83a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-25T07:45:52Z",
+      "side": 1,
+      "message": "I don\u0027t have time right now to do through the whole analysis; I\u0027ll try to get to it next week ;)\n\n(and I\u0027ve left 2 very minor comments while passing by :) )",
+      "revId": "5cb2f596687bff7d43ec29fc7475b494834f14b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72114ef1_2b06a011",
+        "filename": "src/compiler/turboshaft/wasm-bounds-check-elimination-reducer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-25T07:45:52Z",
+      "side": 1,
+      "message": "Use a `REDUCE_INPUT_GRAPH` so that you don\u0027t need to call `__ current_operation_origin`",
+      "range": {
+        "startLine": 29,
+        "startChar": 10,
+        "endLine": 29,
+        "endChar": 24
+      },
+      "revId": "5cb2f596687bff7d43ec29fc7475b494834f14b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86a4b933_3bd88de1",
+        "filename": "src/compiler/turboshaft/wasm-bounds-check-elimination-reducer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-25T07:45:52Z",
+      "side": 1,
+      "message": "I don\u0027t see a good reason for the analyzer to be on the pipeline data rather than a member here.\n\nIf it\u0027s about being able to run the analyzer before reduction start, then all you need to do is implement a `void Analyze()` method, cf LateLoadEliminationReducer for instance. So you\u0027d do something like:\n```\n  void Analyze() {\n    analyzer_.Run();\n    Next::Analyze();\n  }\n```",
+      "range": {
+        "startLine": 48,
+        "startChar": 6,
+        "endLine": 48,
+        "endChar": 48
+      },
+      "revId": "5cb2f596687bff7d43ec29fc7475b494834f14b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
