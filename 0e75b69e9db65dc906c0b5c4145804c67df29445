@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5843cb7c_0730ded8",
+        "filename": "src/codegen/riscv/assembler-riscv.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-09-25T12:29:13Z",
+      "side": 1,
+      "message": "Maybe drop this forward declaration too? It is also in base-assembler-riscv.h.",
+      "revId": "0e75b69e9db65dc906c0b5c4145804c67df29445",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7fdf9516_39121fda",
+        "filename": "src/codegen/riscv/base-assembler-riscv.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-09-25T12:29:13Z",
+      "side": 1,
+      "message": "```suggestion\n  if (v8_flags.riscv_debug) [[unlikely]] {                                     \\\n```",
+      "revId": "0e75b69e9db65dc906c0b5c4145804c67df29445",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
