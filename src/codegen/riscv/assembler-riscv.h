@@ -41,7 +41,6 @@
 #include <set>
 
 #include "src/codegen/assembler.h"
-#include "src/codegen/constant-pool.h"
 #include "src/codegen/constants-arch.h"
 #include "src/codegen/external-reference.h"
 #include "src/codegen/flush-instruction-cache.h"
@@ -65,20 +64,18 @@
 #include "src/objects/contexts.h"
 #include "src/objects/smi.h"
 
+#ifdef V8_TARGET_ARCH_RISCV64
+#include "src/codegen/constant-pool.h"
+#endif
+
 namespace v8 {
 namespace internal {
-
-#define DEBUG_PRINTF(...)     \
-  if (v8_flags.riscv_debug) { \
-    printf(__VA_ARGS__);      \
-  }
-
-class SafepointTableBuilder;
 
 // -----------------------------------------------------------------------------
 // Machine instruction Operands.
 constexpr int kSmiShift = kSmiTagSize + kSmiShiftSize;
 constexpr uintptr_t kSmiShiftMask = (1UL << kSmiShift) - 1;
+
 // Class Operand represents a shifter operand in data processing instructions.
 class Operand {
  public:
@@ -234,10 +231,6 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase,
   // Unused on this architecture.
   void MaybeEmitOutOfLineConstantPool() {}
 
-  // Clear any internal state to avoid check failures if we drop
-  // the assembly code.
-  void ClearInternalState() { constpool_.Clear(); }
-
   // Label operations & relative jumps (PPUM Appendix D).
   //
   // Takes a branch opcode (cc) and a label (L) and generates
@@ -305,19 +298,20 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase,
 
   inline Handle<HeapObject> embedded_object_handle_at(Address pc);
 
-#ifdef V8_TARGET_ARCH_RISCV64
-  inline void set_embedded_object_index_referenced_from(
-      Address p, EmbeddedObjectIndex index);
+#if defined(V8_TARGET_ARCH_RISCV64)
+  // Clear any internal state to avoid check failures if we drop
+  // the assembly code.
+  void ClearInternalState() { constpool_.Clear(); }
+  void FinishCode() { ForceConstantPoolEmissionWithoutJump(); }
+#elif defined(V8_TARGET_ARCH_RISCV32)
+  void ClearInternalState() {}
+  void FinishCode() {}
 #endif
 
-  static bool IsConstantPoolAt(Instruction* instr);
-  static int ConstantPoolSizeAt(Instruction* instr);
-  // See Assembler::CheckConstPool for more info.
-  void EmitPoolGuard();
-
-  void FinishCode() { ForceConstantPoolEmissionWithoutJump(); }
-
 #if defined(V8_TARGET_ARCH_RISCV64)
+  inline void set_embedded_object_index_referenced_from(
+      Address p, EmbeddedObjectIndex index);
+
   static void set_target_value_at(
       Address pc, uint64_t target,
       WritableJitAllocation* jit_allocation = nullptr,
@@ -480,9 +474,9 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase,
     return SizeOfCodeGeneratedSince(label) / kInstrSize;
   }
 
-  using BlockConstPoolScope = ConstantPool::BlockScope;
-
   // Class for scoping postponing the trampoline pool generation.
+  // TODO(kasperl@rivosinc.com): Rename this to reflect that it also blocks
+  // constant pool emission.
   class V8_NODISCARD BlockTrampolinePoolScope {
    public:
     // We leave space for a number of trampoline pool slots, so we do not
@@ -493,10 +487,24 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase,
         : assem_(assem), margin_(margin) {
       if (margin > 0) {
         assem->CheckTrampolinePoolQuick(margin);
+#ifdef V8_TARGET_ARCH_RISCV64
+        assem->EmitConstPoolWithJumpIfNeeded(margin);
+#endif
       }
       assem->StartBlockTrampolinePool();
       start_offset_ = assem->pc_offset();
     }
+
+#ifdef V8_TARGET_ARCH_RISCV64
+    BlockTrampolinePoolScope(Assembler* assem, PoolEmissionCheck check,
+                             int margin)
+        : assem_(assem), margin_(margin) {
+      DCHECK_EQ(PoolEmissionCheck::kSkip, check);
+      if (margin > 0) assem->CheckTrampolinePoolQuick(margin);
+      assem->StartBlockTrampolinePool();
+      start_offset_ = assem->pc_offset();
+    }
+#endif
 
     ~BlockTrampolinePoolScope() {
       int generated = assem_->pc_offset() - start_offset_;
@@ -513,26 +521,6 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase,
     const int margin_;
     int start_offset_;
     DISALLOW_IMPLICIT_CONSTRUCTORS(BlockTrampolinePoolScope);
-  };
-
-  class V8_NODISCARD BlockPoolsScope {
-   public:
-    // Block Trampoline Pool and Constant Pool. Emits pools if necessary to
-    // ensure that {margin} more bytes can be emitted without triggering pool
-    // emission.
-    explicit BlockPoolsScope(Assembler* assem, int margin = 0)
-        : block_const_pool_(assem, margin),
-          block_trampoline_pool_(assem, margin) {}
-
-    BlockPoolsScope(Assembler* assem, PoolEmissionCheck check, int margin = 0)
-        : block_const_pool_(assem, check),
-          block_trampoline_pool_(assem, margin) {}
-    ~BlockPoolsScope() {}
-
-   private:
-    BlockConstPoolScope block_const_pool_;
-    BlockTrampolinePoolScope block_trampoline_pool_;
-    DISALLOW_IMPLICIT_CONSTRUCTORS(BlockPoolsScope);
   };
 
   // Class for postponing the assembly buffer growth. Typically used for
@@ -619,7 +607,11 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase,
 
   inline int UnboundLabelsCount() { return unbound_labels_count_; }
 
+#ifdef V8_TARGET_ARCH_RISCV64
+  static int ConstantPoolSizeAt(Instruction* instr);
+
   void RecordConstPool(int size);
+  void EmitPoolGuard();
 
   void ForceConstantPoolEmissionWithoutJump() {
     constpool_.Check(Emission::kForced, Jump::kOmitted);
@@ -640,13 +632,10 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase,
     constpool_.Check(Emission::kIfNeeded, Jump::kOmitted, margin);
   }
 
-  RelocInfoStatus RecordEntry(uint32_t data, RelocInfo::Mode rmode) {
-    return constpool_.RecordEntry(data, rmode);
-  }
-
   RelocInfoStatus RecordEntry(uint64_t data, RelocInfo::Mode rmode) {
     return constpool_.RecordEntry(data, rmode);
   }
+#endif
 
   void CheckTrampolinePoolQuick(int margin = 0) {
     DEBUG_PRINTF("\tCheckTrampolinePoolQuick pc_offset:%d %d\n", pc_offset(),
@@ -881,10 +870,6 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase,
 
   bool is_buffer_growth_blocked() const { return block_buffer_growth_; }
 
-  inline int ConstpoolComputesize() {
-    return constpool_.ComputeSize(Jump::kOmitted, Alignment::kOmitted);
-  }
-
  private:
   // Avoid overflows for displacements etc.
   static const int kMaximalBufferSize = 512 * MB;
@@ -914,7 +899,7 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase,
   int trampoline_pool_blocked_nesting_;  // Block emission if this is not zero.
 
   // Automatic growth of the assembly buffer may be blocked for some sequences.
-  bool block_buffer_growth_;  // Block growth when true.
+  bool block_buffer_growth_ = false;  // Block growth when true.
 
   // Relocation information generation.
   // Each relocation is encoded as a variable size value.
@@ -992,7 +977,7 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase,
   };
 
   int32_t get_trampoline_entry(int32_t pos);
-  int unbound_labels_count_;
+  int unbound_labels_count_ = 0;
   // After trampoline is emitted, long branches are used in generated code for
   // the forward branches whose target offsets could be beyond reach of branch
   // instruction. We use this information to trigger different mode of
@@ -1010,13 +995,13 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase,
   }
 
   Trampoline trampoline_;
-  bool internal_trampoline_exception_;
+  bool internal_trampoline_exception_ = false;
+#ifdef V8_TARGET_ARCH_RISCV64
+  ConstantPool constpool_;
+#endif
 
   RegList scratch_register_list_;
   DoubleRegList scratch_double_register_list_;
-
- private:
-  ConstantPool constpool_;
 
   void PatchInHeapNumberRequest(Address pc, Handle<HeapNumber> object) override;
 
