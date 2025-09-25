@@ -5,6 +5,14 @@
 #ifndef V8_CODEGEN_RISCV_CONSTANT_POOL_RISCV_H_
 #define V8_CODEGEN_RISCV_CONSTANT_POOL_RISCV_H_
 
+#ifndef V8_CODEGEN_CONSTANT_POOL_H_
+#error "This header must be included via src/codegen/constant-pool.h"
+#endif
+
+#ifndef V8_TARGET_ARCH_RISCV64
+#error "Constant pools are only supported for riscv64 targets."
+#endif
+
 #include <map>
 
 #include "src/base/numbers/double.h"
@@ -194,7 +202,6 @@ class ConstantPool {
   size_t entry32_count_ = 0;
   size_t entry64_count_ = 0;
   int next_check_ = 0;
-  int old_next_check_ = 0;
   int blocked_nesting_ = 0;
 };
 

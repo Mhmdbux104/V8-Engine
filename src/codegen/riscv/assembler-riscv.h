@@ -234,10 +234,6 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase,
   // Unused on this architecture.
   void MaybeEmitOutOfLineConstantPool() {}
 
-  // Clear any internal state to avoid check failures if we drop
-  // the assembly code.
-  void ClearInternalState() { constpool_.Clear(); }
-
   // Label operations & relative jumps (PPUM Appendix D).
   //
   // Takes a branch opcode (cc) and a label (L) and generates
@@ -305,19 +301,20 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase,
 
   inline Handle<HeapObject> embedded_object_handle_at(Address pc);
 
-#ifdef V8_TARGET_ARCH_RISCV64
-  inline void set_embedded_object_index_referenced_from(
-      Address p, EmbeddedObjectIndex index);
+#if defined(V8_TARGET_ARCH_RISCV64)
+  void FinishCode() { ForceConstantPoolEmissionWithoutJump(); }
+  // Clear any internal state to avoid check failures if we drop
+  // the assembly code.
+  void ClearInternalState() { constpool_.Clear(); }
+#elif defined(V8_TARGET_ARCH_RISCV32)
+  void FinishCode() {}
+  void ClearInternalState() {}
 #endif
 
-  static bool IsConstantPoolAt(Instruction* instr);
-  static int ConstantPoolSizeAt(Instruction* instr);
-  // See Assembler::CheckConstPool for more info.
-  void EmitPoolGuard();
-
-  void FinishCode() { ForceConstantPoolEmissionWithoutJump(); }
-
 #if defined(V8_TARGET_ARCH_RISCV64)
+  inline void set_embedded_object_index_referenced_from(
+      Address p, EmbeddedObjectIndex index);
+
   static void set_target_value_at(
       Address pc, uint64_t target,
       WritableJitAllocation* jit_allocation = nullptr,
@@ -619,7 +616,11 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase,
 
   inline int UnboundLabelsCount() { return unbound_labels_count_; }
 
+#ifdef V8_TARGET_ARCH_RISCV64
+  static int ConstantPoolSizeAt(Instruction* instr);
+
   void RecordConstPool(int size);
+  void EmitPoolGuard();
 
   void ForceConstantPoolEmissionWithoutJump() {
     constpool_.Check(Emission::kForced, Jump::kOmitted);
@@ -640,13 +641,10 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase,
     constpool_.Check(Emission::kIfNeeded, Jump::kOmitted, margin);
   }
 
-  RelocInfoStatus RecordEntry(uint32_t data, RelocInfo::Mode rmode) {
-    return constpool_.RecordEntry(data, rmode);
-  }
-
   RelocInfoStatus RecordEntry(uint64_t data, RelocInfo::Mode rmode) {
     return constpool_.RecordEntry(data, rmode);
   }
+#endif
 
   void CheckTrampolinePoolQuick(int margin = 0) {
     DEBUG_PRINTF("\tCheckTrampolinePoolQuick pc_offset:%d %d\n", pc_offset(),
@@ -881,10 +879,6 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase,
 
   bool is_buffer_growth_blocked() const { return block_buffer_growth_; }
 
-  inline int ConstpoolComputesize() {
-    return constpool_.ComputeSize(Jump::kOmitted, Alignment::kOmitted);
-  }
-
  private:
   // Avoid overflows for displacements etc.
   static const int kMaximalBufferSize = 512 * MB;
@@ -1016,7 +1010,9 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase,
   DoubleRegList scratch_double_register_list_;
 
  private:
+#ifdef V8_TARGET_ARCH_RISCV64
   ConstantPool constpool_;
+#endif
 
   void PatchInHeapNumberRequest(Address pc, Handle<HeapNumber> object) override;
 

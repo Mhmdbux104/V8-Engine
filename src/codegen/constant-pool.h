@@ -9,7 +9,7 @@
 #include "src/codegen/arm64/constant-pool-arm64.h"
 #elif V8_TARGET_ARCH_PPC64
 #include "src/codegen/ppc/constant-pool-ppc.h"
-#elif V8_TARGET_ARCH_RISCV32 || V8_TARGET_ARCH_RISCV64
+#elif V8_TARGET_ARCH_RISCV64
 #include "src/codegen/riscv/constant-pool-riscv.h"
 #endif
 

@@ -2797,28 +2797,26 @@ void MacroAssembler::li(Register rd, Operand j, LiFlags mode) {
   DCHECK(!j.is_reg());
   BlockTrampolinePoolScope block_trampoline_pool(this);
   if (!MustUseReg(j.rmode()) && mode == OPTIMIZE_SIZE) {
+#ifdef V8_TARGET_ARCH_RISCV64
     UseScratchRegisterScope temps(this);
     int count = RV_li_count(j.immediate(), temps.CanAcquire());
     int reverse_count = RV_li_count(~j.immediate(), temps.CanAcquire());
     if (v8_flags.riscv_constant_pool && count >= 4 && reverse_count >= 4) {
-      // Ld/Lw an Address from a constant pool.
-#if V8_TARGET_ARCH_RISCV32
-      RecordEntry(static_cast<uint32_t>(j.immediate()), j.rmode());
-#elif V8_TARGET_ARCH_RISCV64
+      // Load a 64-bit value from a constant pool.
       RecordEntry(static_cast<uint64_t>(j.immediate()), j.rmode());
-#endif
       auipc(rd, 0);
       // Record a value into constant pool, passing 1 as the offset makes the
       // promise that LoadWord() generates full 32-bit instruction to be
       // patched with real value in the future
       LoadWord(rd, MemOperand(rd, 1));
+      return;
+    }
+#endif
+    if ((count - reverse_count) > 1) {
+      Li(rd, ~j.immediate());
+      not_(rd, rd);
     } else {
-      if ((count - reverse_count) > 1) {
-        Li(rd, ~j.immediate());
-        not_(rd, rd);
-      } else {
-        Li(rd, j.immediate());
-      }
+      Li(rd, j.immediate());
     }
   } else if (MustUseReg(j.rmode())) {
     int64_t immediate;
@@ -4710,7 +4708,9 @@ void MacroAssembler::BranchShortHelper(int32_t offset, Label* L) {
     offset = GetOffset(offset, L, OffsetSize::kOffset21);
     j(offset);
   }
+#ifdef V8_TARGET_ARCH_RISCV64
   EmitConstPoolWithoutJumpIfNeeded();
+#endif
 }
 
 void MacroAssembler::BranchShort(int32_t offset) {
@@ -4761,7 +4761,6 @@ bool MacroAssembler::BranchShortHelper(int32_t offset, Label* L, Condition cond,
                                        Register rs, const Operand& rt) {
   DCHECK(L == nullptr || offset == 0);
   UseScratchRegisterScope temps(this);
-  BlockTrampolinePoolScope block_trampoline_pool(this);
   Register scratch = no_reg;
   if (!rt.is_reg()) {
     if (rt.immediate() == 0) {
@@ -4774,129 +4773,141 @@ bool MacroAssembler::BranchShortHelper(int32_t offset, Label* L, Condition cond,
     scratch = rt.rm();
   }
 
-  switch (cond) {
-    case cc_always:
-      if (!CalculateOffset(L, &offset, OffsetSize::kOffset21)) return false;
-      j(offset);
-      // TODO(kasperl@rivosinc.com): This probably has no effect, because the
-      // trampoline pool is blocked and that effectively blocks the constant
-      // pool too.
-      EmitConstPoolWithoutJumpIfNeeded();
-      break;
-    case eq:
-      // rs == rt
-      if (rt.is_reg() && rs == rt.rm()) {
+  bool unconditional = false;
+  {
+    BlockTrampolinePoolScope block_trampoline_pool(this);
+    switch (cond) {
+      case cc_always:
         if (!CalculateOffset(L, &offset, OffsetSize::kOffset21)) return false;
         j(offset);
-      } else {
-        if (!CalculateOffset(L, &offset, OffsetSize::kOffset13)) return false;
-        beq(rs, scratch, offset);
-      }
-      break;
-    case ne:
-      // rs != rt
-      if (rt.is_reg() && rs == rt.rm()) {
-        break;  // No code needs to be emitted
-      } else {
-        if (!CalculateOffset(L, &offset, OffsetSize::kOffset13)) return false;
-        bne(rs, scratch, offset);
-      }
-      break;
+        unconditional = true;
+        // TODO(kasperl@rivosinc.com): This probably has no effect, because the
+        // trampoline pool is blocked and that effectively blocks the constant
+        // pool too.
 
-    // Signed comparison.
-    case greater:
-      // rs > rt
-      if (rt.is_reg() && rs == rt.rm()) {
-        break;  // No code needs to be emitted.
-      } else {
-        if (!CalculateOffset(L, &offset, OffsetSize::kOffset13)) return false;
-        bgt(rs, scratch, offset);
-      }
-      break;
-    case greater_equal:
-      // rs >= rt
-      if (rt.is_reg() && rs == rt.rm()) {
-        if (!CalculateOffset(L, &offset, OffsetSize::kOffset21)) return false;
-        j(offset);
-      } else {
-        if (!CalculateOffset(L, &offset, OffsetSize::kOffset13)) return false;
-        bge(rs, scratch, offset);
-      }
-      break;
-    case less:
-      // rs < rt
-      if (rt.is_reg() && rs == rt.rm()) {
-        break;  // No code needs to be emitted.
-      } else {
-        if (!CalculateOffset(L, &offset, OffsetSize::kOffset13)) return false;
-        blt(rs, scratch, offset);
-      }
-      break;
-    case less_equal:
-      // rs <= rt
-      if (rt.is_reg() && rs == rt.rm()) {
-        if (!CalculateOffset(L, &offset, OffsetSize::kOffset21)) return false;
-        j(offset);
-      } else {
-        if (!CalculateOffset(L, &offset, OffsetSize::kOffset13)) return false;
-        ble(rs, scratch, offset);
-      }
-      break;
+        break;
+      case eq:
+        // rs == rt
+        if (rt.is_reg() && rs == rt.rm()) {
+          if (!CalculateOffset(L, &offset, OffsetSize::kOffset21)) return false;
+          j(offset);
+          unconditional = true;
+        } else {
+          if (!CalculateOffset(L, &offset, OffsetSize::kOffset13)) return false;
+          beq(rs, scratch, offset);
+        }
+        break;
+      case ne:
+        // rs != rt
+        if (rt.is_reg() && rs == rt.rm()) {
+          break;  // No code needs to be emitted
+        } else {
+          if (!CalculateOffset(L, &offset, OffsetSize::kOffset13)) return false;
+          bne(rs, scratch, offset);
+        }
+        break;
 
-    // Unsigned comparison.
-    case Ugreater:
-      // rs > rt
-      if (rt.is_reg() && rs == rt.rm()) {
-        break;  // No code needs to be emitted.
-      } else {
+      // Signed comparison.
+      case greater:
+        // rs > rt
+        if (rt.is_reg() && rs == rt.rm()) {
+          break;  // No code needs to be emitted.
+        } else {
+          if (!CalculateOffset(L, &offset, OffsetSize::kOffset13)) return false;
+          bgt(rs, scratch, offset);
+        }
+        break;
+      case greater_equal:
+        // rs >= rt
+        if (rt.is_reg() && rs == rt.rm()) {
+          if (!CalculateOffset(L, &offset, OffsetSize::kOffset21)) return false;
+          j(offset);
+          unconditional = true;
+        } else {
+          if (!CalculateOffset(L, &offset, OffsetSize::kOffset13)) return false;
+          bge(rs, scratch, offset);
+        }
+        break;
+      case less:
+        // rs < rt
+        if (rt.is_reg() && rs == rt.rm()) {
+          break;  // No code needs to be emitted.
+        } else {
+          if (!CalculateOffset(L, &offset, OffsetSize::kOffset13)) return false;
+          blt(rs, scratch, offset);
+        }
+        break;
+      case less_equal:
+        // rs <= rt
+        if (rt.is_reg() && rs == rt.rm()) {
+          if (!CalculateOffset(L, &offset, OffsetSize::kOffset21)) return false;
+          j(offset);
+          unconditional = true;
+        } else {
+          if (!CalculateOffset(L, &offset, OffsetSize::kOffset13)) return false;
+          ble(rs, scratch, offset);
+        }
+        break;
+
+      // Unsigned comparison.
+      case Ugreater:
+        // rs > rt
+        if (rt.is_reg() && rs == rt.rm()) {
+          break;  // No code needs to be emitted.
+        } else {
+          if (!CalculateOffset(L, &offset, OffsetSize::kOffset13)) return false;
+          bgtu(rs, scratch, offset);
+        }
+        break;
+      case Ugreater_equal:
+        // rs >= rt
+        if (rt.is_reg() && rs == rt.rm()) {
+          if (!CalculateOffset(L, &offset, OffsetSize::kOffset21)) return false;
+          j(offset);
+          unconditional = true;
+        } else {
+          if (!CalculateOffset(L, &offset, OffsetSize::kOffset13)) return false;
+          bgeu(rs, scratch, offset);
+        }
+        break;
+      case Uless:
+        // rs < rt
+        if (rt.is_reg() && rs == rt.rm()) {
+          break;  // No code needs to be emitted.
+        } else {
+          if (!CalculateOffset(L, &offset, OffsetSize::kOffset13)) return false;
+          bltu(rs, scratch, offset);
+        }
+        break;
+      case Uless_equal:
+        // rs <= rt
+        if (rt.is_reg() && rs == rt.rm()) {
+          if (!CalculateOffset(L, &offset, OffsetSize::kOffset21)) return false;
+          j(offset);
+          unconditional = true;
+        } else {
+          if (!CalculateOffset(L, &offset, OffsetSize::kOffset13)) return false;
+          bleu(rs, scratch, offset);
+        }
+        break;
+      case Condition::overflow:
         if (!CalculateOffset(L, &offset, OffsetSize::kOffset13)) return false;
-        bgtu(rs, scratch, offset);
-      }
-      break;
-    case Ugreater_equal:
-      // rs >= rt
-      if (rt.is_reg() && rs == rt.rm()) {
-        if (!CalculateOffset(L, &offset, OffsetSize::kOffset21)) return false;
-        j(offset);
-      } else {
+        bnez(rs, offset);
+        break;
+      case Condition::no_overflow:
         if (!CalculateOffset(L, &offset, OffsetSize::kOffset13)) return false;
-        bgeu(rs, scratch, offset);
-      }
-      break;
-    case Uless:
-      // rs < rt
-      if (rt.is_reg() && rs == rt.rm()) {
-        break;  // No code needs to be emitted.
-      } else {
-        if (!CalculateOffset(L, &offset, OffsetSize::kOffset13)) return false;
-        bltu(rs, scratch, offset);
-      }
-      break;
-    case Uless_equal:
-      // rs <= rt
-      if (rt.is_reg() && rs == rt.rm()) {
-        if (!CalculateOffset(L, &offset, OffsetSize::kOffset21)) return false;
-        j(offset);
-      } else {
-        if (!CalculateOffset(L, &offset, OffsetSize::kOffset13)) return false;
-        bleu(rs, scratch, offset);
-      }
-      break;
-    case Condition::overflow:
-      if (!CalculateOffset(L, &offset, OffsetSize::kOffset13)) return false;
-      bnez(rs, offset);
-      break;
-    case Condition::no_overflow:
-      if (!CalculateOffset(L, &offset, OffsetSize::kOffset13)) return false;
-      beqz(rs, offset);
-      break;
-    default:
-      UNREACHABLE();
+        beqz(rs, offset);
+        break;
+      default:
+        UNREACHABLE();
+    }
   }
 
-  // TODO(kasperl@rivosinc.com): We're always blocking the trampoline pool
-  // here so is it really necessary to check?
-  CheckTrampolinePoolQuick(1 * kInstrSize);
+  if (unconditional) {
+#ifdef V8_TARGET_ARCH_RISCV64
+    EmitConstPoolWithoutJumpIfNeeded();
+#endif
+  }
   return true;
 }
 
@@ -5097,7 +5108,9 @@ void MacroAssembler::Jump(Register target, Condition cond, Register rs,
                   "don't use x5 as target for jumps to avoid RAS pollution");
   if (cond == cc_always) {
     jr(target);
+#ifdef V8_TARGET_ARCH_RISCV64
     EmitConstPoolWithoutJumpIfNeeded();
+#endif
   } else {
     BlockTrampolinePoolScope block_trampoline_pool(this);
     BRANCH_ARGS_CHECK(cond, rs, rt);
@@ -5116,7 +5129,9 @@ void MacroAssembler::Jump(intptr_t target, RelocInfo::Mode rmode,
     BlockTrampolinePoolScope block_trampoline_pool(this);
     li(t6, Operand(target, rmode));
     Jump(t6, al, zero_reg, Operand(zero_reg));
+#ifdef V8_TARGET_ARCH_RISCV64
     EmitConstPoolWithoutJumpIfNeeded();
+#endif
     bind(&skip);
   }
 }
@@ -5529,7 +5544,9 @@ void MacroAssembler::BranchLong(Label* L) {
       GenPCRelativeJump(t6, imm);
     }
   }
+#ifdef V8_TARGET_ARCH_RISCV64
   EmitConstPoolWithoutJumpIfNeeded();
+#endif
 }
 
 void MacroAssembler::BranchAndLinkLong(Label* L) {
