@@ -199,6 +199,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a7de001a_34404577",
+        "filename": "src/compiler/backend/riscv/instruction-selector-riscv64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1788,
+      "author": {
+        "id": 4043735
+      },
+      "writtenOn": "2025-09-25T09:26:40Z",
+      "side": 1,
+      "message": "Got it.",
+      "parentUuid": "8f72230a_80d9f0e3",
+      "revId": "de3952e672e6ed0bead22c018084a03553463214",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9bd211c5_a1cfbc8f",
         "filename": "src/compiler/backend/riscv/instruction-selector-riscv64.cc",
         "patchSetId": 2
