@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "936410fd_c2b0cf87",
+        "filename": "src/wasm/wasm-tracing.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 4208972
+      },
+      "writtenOn": "2025-09-25T12:24:54Z",
+      "side": 1,
+      "message": "1. I ported it to absl::StreamFormat so I can still use the stream. I think this is better/more readable than before.\n2. Okay, I changed it back to hex.",
+      "parentUuid": "f7cf1783_5e966c99",
+      "revId": "4037b1a449f030c13f9da0520bec9defe721c71e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f5262633_0d339008",
@@ -48,6 +66,24 @@
       "writtenOn": "2025-09-25T10:16:20Z",
       "side": 1,
       "message": "The rest of this method is not handlified, so no need to create handles here (and in the next line).",
+      "revId": "4037b1a449f030c13f9da0520bec9defe721c71e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59c56c32_9736bbbb",
+        "filename": "test/common/wasm/fuzzer-common.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 797,
+      "author": {
+        "id": 4208972
+      },
+      "writtenOn": "2025-09-25T12:24:54Z",
+      "side": 1,
+      "message": "The `WasmTableObject::Get` function wants a `DirectHandle\u003cWasmTableObject\u003e` as an argument. Is there any way to get the entry without creating handles here?",
+      "parentUuid": "f5262633_0d339008",
       "revId": "4037b1a449f030c13f9da0520bec9defe721c71e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
