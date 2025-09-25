@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "619642d6_abe79b5d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-09-25T16:30:19Z",
+      "side": 1,
+      "message": "Adding @mlippautz@chromium.org for the change to sandbox/js-dispatch-table-inl.h.",
+      "revId": "7386aadb220aabd731a1b04b309fa481189e117c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
