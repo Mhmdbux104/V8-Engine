@@ -1015,8 +1015,26 @@ void BaselineCompiler::VisitStaModuleVariable() {
 }
 
 void BaselineCompiler::VisitSetPrototypeProperties() {
-  CallRuntime(Runtime::kSetPrototypeProperties, kInterpreterAccumulatorRegister,
-              Constant<ObjectBoilerplateDescription>(0));
+  BaselineAssembler::ScratchRegisterScope scratch_scope(&basm_);
+  Register feedback_array = scratch_scope.AcquireScratch();
+  LoadClosureFeedbackArray(feedback_array);
+
+  // if "obj" is a function object (with a prototype slot) in accumulator
+  // and if "boiler" were an instantiation of the ObjectBoilerplateDescription
+  // this call would be equivalent to "Object.assign(obj.prototype, boiler);"
+  // Note: ObjectBoilerplateDescription is never actually instantiated
+  CallRuntime(Runtime::kSetPrototypeProperties,
+              // The object upon whose prototype boilerplate shall be applied
+              kInterpreterAccumulatorRegister,
+              // ObjectBoilerplateDescription whose properties will be merged in
+              // to the above object
+              Constant<ObjectBoilerplateDescription>(0),
+              // Array of feedback cells. Needed to instantiate
+              // ShareFunctionInfo(s) from the boilerplate
+              feedback_array,
+              // Index of the feedback cell of the first ShareFunctionInfo. We
+              // may assume all other SFI to be tightly packed.
+              IndexAsSmi(1));
 }
 
 void BaselineCompiler::VisitSetNamedProperty() {

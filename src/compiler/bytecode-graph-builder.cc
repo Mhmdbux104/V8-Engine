@@ -2205,9 +2205,14 @@ void BytecodeGraphBuilder::VisitSetPrototypeProperties() {
   Node* acc = environment()->LookupAccumulator();
   ObjectBoilerplateDescriptionRef constant_properties =
       MakeRefForConstantForIndexOperand<ObjectBoilerplateDescription>(0);
+  int slot = bytecode_iterator().GetIndexOperand(1);
   const Operator* op =
-      javascript()->SetPrototypeProperties(constant_properties);
-  Node* node = NewNode(op, acc);
+      javascript()->SetPrototypeProperties(constant_properties, slot);
+  Node* node =
+      NewNode(op, acc,
+              jsgraph()->ConstantNoHole(
+                  feedback_vector().GetClosureFeedbackCellArrayRef(broker()),
+                  broker()));
   environment()->RecordAfterState(node, Environment::kAttachFrameState);
 }
 
