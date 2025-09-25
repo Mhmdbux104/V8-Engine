@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa3b484a_2520ebe2",
+        "filename": "src/codegen/riscv/assembler-riscv.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1828,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-09-25T13:07:45Z",
+      "side": 0,
+      "message": "Moved to constant-pool-riscv.cc.",
+      "revId": "5204a70e860aa7814896e9eaeac8264429a7267e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "836f83ea_6d5ff64e",
+        "filename": "src/regexp/riscv/regexp-macro-assembler-riscv.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 792,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-09-25T13:07:45Z",
+      "side": 0,
+      "message": "This could never happen, so I\u0027ve just removed this change and fix the indentation accordingly.",
+      "revId": "5204a70e860aa7814896e9eaeac8264429a7267e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
