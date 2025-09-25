@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74e1bbcc_3d007053",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-09-25T12:55:19Z",
+      "side": 1,
+      "message": "PTAL. This is just a rebased version of https://chromium-review.googlesource.com/c/v8/v8/+/6975984.",
+      "revId": "dd70413c4d51efa18007e20c79a91584ed0a5edb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
