@@ -19,7 +19,7 @@ snippet: "
 "
 frame size: 1
 parameter count: 1
-bytecode array length: 9
+bytecode array length: 11
 bytecodes: [
   /*   10 E> */ B(CreateClosure), U8(0), U8(0), U8(2),
                 B(Star0),
@@ -50,7 +50,7 @@ snippet: "
 "
 frame size: 0
 parameter count: 1
-bytecode array length: 6
+bytecode array length: 8
 bytecodes: [
                 B(LdaImmutableCurrentContextSlot), U8(2),
   /*  109 E> */ B(SetPrototypeProperties), U8(0),
@@ -74,7 +74,7 @@ snippet: "
 "
 frame size: 0
 parameter count: 2
-bytecode array length: 6
+bytecode array length: 8
 bytecodes: [
                 B(Ldar), R(arg0),
   /*   46 E> */ B(SetPrototypeProperties), U8(0),
