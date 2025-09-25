@@ -261,8 +261,8 @@ class ObjectPostProcessor final {
         slot.GetContentAsIndexAfterDeserialization(no_gc));
     Address slot_value =
         GetAnyExternalReferenceAt(encoded.index, encoded.is_api_reference);
-    DCHECK(slot.ExactTagIsKnown());
-    slot.init(isolate_, host, slot_value, slot.exact_tag());
+    ExternalPointerTag tag = static_cast<ExternalPointerTag>(encoded.tag);
+    slot.init(isolate_, host, slot_value, tag);
 #ifdef V8_ENABLE_SANDBOX
     // Register these slots during deserialization s.t. later isolates (which
     // share the RO space we are currently deserializing) can properly
@@ -283,11 +283,11 @@ class ObjectPostProcessor final {
         slot.GetContentAsIndexAfterDeserialization(no_gc));
     Address slot_value =
         GetAnyExternalReferenceAt(encoded.index, encoded.is_api_reference);
-    DCHECK(slot.ExactTagIsKnown());
     if (slot_value == kNullAddress) {
       slot.init_lazily_initialized();
     } else {
-      slot.init(isolate_, host, slot_value, slot.exact_tag());
+      ExternalPointerTag tag = static_cast<ExternalPointerTag>(encoded.tag);
+      slot.init(isolate_, host, slot_value, tag);
 #ifdef V8_ENABLE_SANDBOX
       // Register these slots during deserialization s.t. later isolates (which
       // share the RO space we are currently deserializing) can properly
@@ -322,8 +322,9 @@ class ObjectPostProcessor final {
   }
   void PostProcessJSExternalObject(Tagged<JSExternalObject> o) {
     DecodeExternalPointerSlot(
-        o, o->RawExternalPointerField(JSExternalObject::kValueOffset,
-                                      kExternalObjectValueTag));
+        o, o->RawExternalPointerField(
+               JSExternalObject::kValueOffset,
+               {kFirstExternalPointerTag, kLastExternalPointerTag}));
   }
   void PostProcessFunctionTemplateInfo(Tagged<FunctionTemplateInfo> o) {
     DecodeExternalPointerSlot(
