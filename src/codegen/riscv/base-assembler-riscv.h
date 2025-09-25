@@ -41,7 +41,6 @@
 #include <set>
 
 #include "src/codegen/assembler.h"
-#include "src/codegen/constant-pool.h"
 #include "src/codegen/external-reference.h"
 #include "src/codegen/label.h"
 #include "src/codegen/machine-type.h"

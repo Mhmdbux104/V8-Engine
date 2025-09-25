@@ -5,6 +5,14 @@
 #ifndef V8_CODEGEN_RISCV_CONSTANT_POOL_RISCV_H_
 #define V8_CODEGEN_RISCV_CONSTANT_POOL_RISCV_H_
 
+#ifndef V8_CODEGEN_CONSTANT_POOL_H_
+#error "This header must be included via src/codegen/constant-pool.h"
+#endif
+
+#ifndef V8_TARGET_ARCH_RISCV64
+#error "Constant pools are only supported for riscv64 targets."
+#endif
+
 #include <map>
 
 #include "src/base/numbers/double.h"
@@ -103,7 +111,6 @@ enum class PoolEmissionCheck { kSkip };
 class ConstantPool {
  public:
   explicit ConstantPool(Assembler* assm);
-  ~ConstantPool();
 
   // Returns true when we need to write RelocInfo and false when we do not.
   RelocInfoStatus RecordEntry(uint32_t data, RelocInfo::Mode rmode);
@@ -127,27 +134,9 @@ class ConstantPool {
   V8_EXPORT_PRIVATE void MaybeCheck();
   void Clear();
 
-  // Constant pool emission can be blocked temporarily.
-  bool IsBlocked() const;
-
   // Repeated checking whether the constant pool should be emitted is expensive;
   // only check once a number of instructions have been generated.
   void SetNextCheckIn(size_t instructions);
-
-  // Class for scoping postponing the constant pool generation.
-  class V8_EXPORT_PRIVATE V8_NODISCARD BlockScope {
-   public:
-    // BlockScope immediatelly emits the pool if necessary to ensure that
-    // during the block scope at least {margin} bytes can be emitted without
-    // pool emission becomming necessary.
-    explicit BlockScope(Assembler* pool, size_t margin = 0);
-    BlockScope(Assembler* pool, PoolEmissionCheck);
-    ~BlockScope();
-
-   private:
-    ConstantPool* pool_;
-    DISALLOW_IMPLICIT_CONSTRUCTORS(BlockScope);
-  };
 
   // Hard limit to the const pool which must not be exceeded.
   static const size_t kMaxDistToPool32;
@@ -165,9 +154,6 @@ class ConstantPool {
   static const size_t kApproxMaxEntryCount;
 
  private:
-  void StartBlock();
-  void EndBlock();
-
   void EmitEntries();
   void EmitPrologue(Alignment require_alignment);
   int PrologueSize(Jump require_jump) const;
@@ -194,8 +180,6 @@ class ConstantPool {
   size_t entry32_count_ = 0;
   size_t entry64_count_ = 0;
   int next_check_ = 0;
-  int old_next_check_ = 0;
-  int blocked_nesting_ = 0;
 };
 
 }  // namespace internal
