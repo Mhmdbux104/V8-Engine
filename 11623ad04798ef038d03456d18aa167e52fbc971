@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "195e77c5_a5877133",
+        "filename": "src/codegen/riscv/base-constants-riscv.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-09-25T13:57:47Z",
+      "side": 1,
+      "message": "```suggestion\nstatic_assert(kSimulatorRvvVLEN \u003c\u003d kMaxRvvVLEN, \"RvvVLEN size is unimplemented\");\n```",
+      "revId": "11623ad04798ef038d03456d18aa167e52fbc971",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "334e4044_c68d4a31",
+        "filename": "src/execution/riscv/simulator-riscv.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1860,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-09-25T13:57:47Z",
+      "side": 1,
+      "message": "No underscores in this one?",
+      "revId": "11623ad04798ef038d03456d18aa167e52fbc971",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
