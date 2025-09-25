@@ -34,6 +34,24 @@
       "parentUuid": "f17a1e1e_12b193ba",
       "revId": "5d01da8ba83e447cb798dafe0a32025a39e50450",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4958830b_f67881fe",
+        "filename": "src/objects/js-date-time-format.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1733,
+      "author": {
+        "id": 1157920
+      },
+      "writtenOn": "2025-09-25T16:06:50Z",
+      "side": 1,
+      "message": "Great suggestion, I didn\u0027t know I could get the pattern out here, but it works.\n\nI also went looking for a place where the pattern is first chosen to see if I could change it there, but it turns out CreateICUDateFormat isn\u0027t called as part of the test I wrote. I stepped around in a debugger and couldn\u0027t find a place where we have the pattern, so I think it\u0027s created inside of ICU and isn\u0027t extracted elsewhere in all situations.\n\nI put the toPattern() bit last and explained why. The hope is that this code is never enabled, it\u0027s only for an emergency and would then be short lived.",
+      "parentUuid": "2ce50cdd_83b2fcb8",
+      "revId": "5d01da8ba83e447cb798dafe0a32025a39e50450",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
