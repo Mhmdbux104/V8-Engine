@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7653b6ce_17438199",
+        "filename": "test/fuzzer/wasm/fuzzer-common.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 791,
+      "author": {
+        "id": 4208972
+      },
+      "writtenOn": "2025-09-25T09:40:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "15eefbf8_690e13f4",
+      "range": {
+        "startLine": 791,
+        "startChar": 34,
+        "endLine": 791,
+        "endChar": 47
+      },
+      "revId": "edaa0a54c9dc3e3e6ab7c666a1d979f3084e75a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "16030b86_15cb8d88",
@@ -54,6 +78,30 @@
       "writtenOn": "2025-09-24T22:03:16Z",
       "side": 1,
       "message": "```suggestion\n      \"\\nMismatch detected in global variables, memories or tables - rerunning \"\n```\n?",
+      "range": {
+        "startLine": 942,
+        "startChar": 48,
+        "endLine": 942,
+        "endChar": 54
+      },
+      "revId": "edaa0a54c9dc3e3e6ab7c666a1d979f3084e75a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e91d8332_a1ba6728",
+        "filename": "test/fuzzer/wasm/fuzzer-common.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 942,
+      "author": {
+        "id": 4208972
+      },
+      "writtenOn": "2025-09-25T09:40:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "16030b86_15cb8d88",
       "range": {
         "startLine": 942,
         "startChar": 48,
