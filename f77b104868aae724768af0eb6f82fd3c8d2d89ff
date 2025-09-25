@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b590cb82_8c551292",
+        "filename": "test/common/wasm/fuzzer-common.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 928,
+      "author": {
+        "id": 4208972
+      },
+      "writtenOn": "2025-09-25T14:43:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1837ea9b_7ac6b246",
+      "range": {
+        "startLine": 924,
+        "startChar": 0,
+        "endLine": 928,
+        "endChar": 35
+      },
+      "revId": "f77b104868aae724768af0eb6f82fd3c8d2d89ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ad55b04f_e60985cd",
@@ -54,6 +78,30 @@
       "writtenOn": "2025-09-25T14:38:54Z",
       "side": 1,
       "message": "Those two could just be defined and set after the scope (two lines later).",
+      "range": {
+        "startLine": 959,
+        "startChar": 0,
+        "endLine": 960,
+        "endChar": 42
+      },
+      "revId": "f77b104868aae724768af0eb6f82fd3c8d2d89ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23611141_e0c1c496",
+        "filename": "test/common/wasm/fuzzer-common.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 960,
+      "author": {
+        "id": 4208972
+      },
+      "writtenOn": "2025-09-25T14:43:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad55b04f_e60985cd",
       "range": {
         "startLine": 959,
         "startChar": 0,
