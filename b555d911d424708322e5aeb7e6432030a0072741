@@ -107,6 +107,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "356bd3b2_ba7fbe83",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-09-25T08:42:43Z",
+      "side": 1,
+      "message": "Oh I just realized that operator overloads are currently unsupported on RVV.\nSo this change is fine, but please add a TODO to change the comparisons back to operators once they are supported for RVV.\n\nMy original comment was focused more on the introduction of `HWY_LANES_CONSTEXPR`. We can\u0027t use that until we have the library updated to 1.3.0 everywhere. So please just remove this change from this CL, then this should work on all bots.",
+      "parentUuid": "c8e322a9_361a07d7",
+      "revId": "b555d911d424708322e5aeb7e6432030a0072741",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f5383fc1_e88895b8",
         "filename": "src/json/json-stringifier.cc",
         "patchSetId": 1
