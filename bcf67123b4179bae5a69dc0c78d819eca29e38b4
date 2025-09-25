@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d353beff_897e574f",
+        "filename": "src/codegen/riscv/assembler-riscv.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 909,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-09-25T13:41:18Z",
+      "side": 1,
+      "message": "I noticed the same thing. I\u0027ll fix this in the next CL.",
+      "parentUuid": "b07bfd34_ff8e6be1",
+      "revId": "bcf67123b4179bae5a69dc0c78d819eca29e38b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "912b9ae5_7f8a8ac5",
@@ -48,6 +66,24 @@
       "writtenOn": "2025-09-25T13:37:06Z",
       "side": 1,
       "message": "I know this is just copied, but the function above states that it\u0027s `auipc x0, \u003cpool-size\u003e`.",
+      "revId": "bcf67123b4179bae5a69dc0c78d819eca29e38b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2c37009_1f8ac067",
+        "filename": "src/codegen/riscv/constant-pool-riscv.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-09-25T13:41:18Z",
+      "side": 1,
+      "message": "I\u0027ll fix this in the next CL.",
+      "parentUuid": "912b9ae5_7f8a8ac5",
       "revId": "bcf67123b4179bae5a69dc0c78d819eca29e38b4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
