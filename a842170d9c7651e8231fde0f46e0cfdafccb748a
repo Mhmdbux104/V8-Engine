@@ -176,6 +176,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5cee6362_6cb29803",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-09-25T09:59:02Z",
+      "side": 1,
+      "message": "Implemented this sparately and rebased on top.",
+      "parentUuid": "d6988eab_b0e99da5",
+      "range": {
+        "startLine": 408,
+        "startChar": 4,
+        "endLine": 408,
+        "endChar": 35
+      },
+      "revId": "a842170d9c7651e8231fde0f46e0cfdafccb748a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fc75e5bd_a08ebed7",
