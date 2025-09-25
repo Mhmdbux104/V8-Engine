@@ -16,6 +16,40 @@
       "message": "PTAL.",
       "revId": "4037b1a449f030c13f9da0520bec9defe721c71e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7cf1783_5e966c99",
+        "filename": "src/wasm/wasm-tracing.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-09-25T10:16:20Z",
+      "side": 1,
+      "message": "Two comments:\n1) Not necessary to do now, but we should try to use `absl::StrFormat()` for this and see how much nicer it gets (https://abseil.io/docs/cpp/guides/format).\n2) When generating stack traces in V8, we print byte offsets in hex notation (e.g. `main (wasm://wasm/16d24f76:wasm-function[1]:0x72)`); we also use hex when printing disassembly (machine code). So I\u0027d prefer to stay consistent here.",
+      "revId": "4037b1a449f030c13f9da0520bec9defe721c71e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5262633_0d339008",
+        "filename": "test/common/wasm/fuzzer-common.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 797,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-09-25T10:16:20Z",
+      "side": 1,
+      "message": "The rest of this method is not handlified, so no need to create handles here (and in the next line).",
+      "revId": "4037b1a449f030c13f9da0520bec9defe721c71e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
