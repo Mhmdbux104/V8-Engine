@@ -69,6 +69,42 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "daf58c56_93ed6e64",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4161775
+      },
+      "writtenOn": "2025-09-25T08:28:19Z",
+      "side": 1,
+      "message": "Realized that too late. Thanks, though :)",
+      "parentUuid": "df8ac905_32ed069f",
+      "revId": "b555d911d424708322e5aeb7e6432030a0072741",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8e322a9_361a07d7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4161775
+      },
+      "writtenOn": "2025-09-25T08:28:19Z",
+      "side": 1,
+      "message": "When compiling with vector support, they are necessary:\n```\n../../src/json/json-stringifier.cc:3392:33: error: invalid operands to binary expression (\u0027const VFromD\u003cSimd\u003cunsigned char, 16, 0\u003e\u003e\u0027 (aka \u0027const __rvv_uint8m1_t\u0027) and \u0027const vuint8m1_t\u0027 (aka \u0027const __rvv_uint8m1_t\u0027))\n 3392 |     const auto has_0x22 \u003d input \u003d\u003d mask_0x22;\n      |                           ~~~~~ ^  ~~~~~~~~~\n../../src/json/json-stringifier.cc:3393:33: error: invalid operands to binary expression (\u0027const VFromD\u003cSimd\u003cunsigned char, 16, 0\u003e\u003e\u0027 (aka \u0027const __rvv_uint8m1_t\u0027) and \u0027const vuint8m1_t\u0027 (aka \u0027const __rvv_uint8m1_t\u0027))\n 3393 |     const auto has_0x5c \u003d input \u003d\u003d mask_0x5c;\n      |                           ~~~~~ ^  ~~~~~~~~~\n```\n\nTo get these errors, the riscv cross-compilation target must be changed to one that has vector support. I plan to change the default target in a future CL.\n\nWhat I could do: fix the errors independently of enabling highway for riscv, and split the CL in two. I\u0027m mostly worried that reverting it (for example because the highway CL is reverted) would then become more annoying.",
+      "parentUuid": "8a615586_6681205d",
+      "revId": "b555d911d424708322e5aeb7e6432030a0072741",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f5383fc1_e88895b8",
