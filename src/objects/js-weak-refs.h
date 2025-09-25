@@ -80,6 +80,11 @@ class JSFinalizationRegistry
   inline void set_next_dirty_unchecked(
       Tagged<JSFinalizationRegistry> value,
       WriteBarrierMode mode = UPDATE_WRITE_BARRIER);
+  inline void set_active_cells_unchecked(
+      Tagged<Union<Undefined, WeakCell>> value,
+      WriteBarrierMode mode = UPDATE_WRITE_BARRIER);
+  inline void set_cleared_cells_unchecked(
+      Tagged<WeakCell> value, WriteBarrierMode mode = UPDATE_WRITE_BARRIER);
 
   // Bitfields in flags.
   DEFINE_TORQUE_GENERATED_FINALIZATION_REGISTRY_FLAGS()
