@@ -33,6 +33,24 @@
       "message": "Interesting. This seems to have been unused for many years. LGTM.",
       "revId": "c2aed0d6c862b7b344e3f42e4ffb35c8bd244303",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89b7d11e_95f45985",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-09-25T10:18:40Z",
+      "side": 1,
+      "message": "Indeed, I didn\u0027t find *any* use of `Counters:Id` via `git log -p`. I wonder if it was ever used...",
+      "parentUuid": "cdc92fa0_d207d181",
+      "revId": "c2aed0d6c862b7b344e3f42e4ffb35c8bd244303",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
