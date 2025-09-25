@@ -16,6 +16,23 @@
       "message": "*.tq files lgtm",
       "revId": "27f6d563c1624dbb0db45562f1a16a4012c4ac72",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a721d0ea_6f30baa2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-09-25T17:55:06Z",
+      "side": 1,
+      "message": "lgtm, thanks Leszek for digging into the problem and fixing it!",
+      "revId": "27f6d563c1624dbb0db45562f1a16a4012c4ac72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
