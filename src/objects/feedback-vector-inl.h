@@ -37,6 +37,11 @@ INT32_ACCESSORS(FeedbackMetadata, slot_count, kSlotCountOffset)
 INT32_ACCESSORS(FeedbackMetadata, create_closure_slot_count,
                 kCreateClosureSlotCountOffset)
 
+#define ASSERT_BUILTIN_ID_CONSECUTIVE_N(Name, Index)                    \
+  static_assert(static_cast<intptr_t>(Builtin::k##Name##Baseline) + 1 + \
+                    Index ==                                            \
+                static_cast<intptr_t>(Builtin::k##Name##Index##Baseline));
+
 int32_t FeedbackMetadata::slot_count(AcquireLoadTag) const {
   return ACQUIRE_READ_INT32_FIELD(*this, kSlotCountOffset);
 }
@@ -623,6 +628,62 @@ void FeedbackNexus::IterateMapsWithUnclearedHandler(F function) const {
     }
   }
 }
+
+Builtin FeedbackNexus::GetLoadICHandlerForFieldIndex(int field_index,
+                                                     bool is_inobject,
+                                                     bool is_double) {
+  if (!is_double) {
+    if (is_inobject) {
+      int in_object_index = field_index - JSObject::kHeaderSize / kTaggedSize;
+      DCHECK_GE(in_object_index, 0);
+      // Currently we have eight handlers that support loading in-object field
+      // with fixed index 0~7.
+      int kMaxIndex = 8;
+      if (in_object_index < kMaxIndex) {
+        ASSERT_BUILTIN_ID_CONSECUTIVE_N(LoadICInObjectNonDoubleField, 0)
+        ASSERT_BUILTIN_ID_CONSECUTIVE_N(LoadICInObjectNonDoubleField, 1)
+        ASSERT_BUILTIN_ID_CONSECUTIVE_N(LoadICInObjectNonDoubleField, 2)
+        ASSERT_BUILTIN_ID_CONSECUTIVE_N(LoadICInObjectNonDoubleField, 3)
+        ASSERT_BUILTIN_ID_CONSECUTIVE_N(LoadICInObjectNonDoubleField, 4)
+        ASSERT_BUILTIN_ID_CONSECUTIVE_N(LoadICInObjectNonDoubleField, 5)
+        ASSERT_BUILTIN_ID_CONSECUTIVE_N(LoadICInObjectNonDoubleField, 6)
+        ASSERT_BUILTIN_ID_CONSECUTIVE_N(LoadICInObjectNonDoubleField, 7)
+        int32_t builtin_id =
+            static_cast<int32_t>(
+                Builtin::kLoadICInObjectNonDoubleFieldBaseline) +
+            in_object_index + 1;
+
+        return static_cast<Builtin>(builtin_id);
+      } else {
+        return Builtin::kLoadICInObjectNonDoubleFieldBaseline;
+      }
+    } else {
+      int out_of_object_index =
+          field_index - OFFSET_OF_DATA_START(FixedArray) / kTaggedSize;
+      DCHECK_GE(out_of_object_index, 0);
+      // Currently we have four handlers that support loading out-of-object
+      // field with fixed index 0~3.
+      int kMaxIndex = 4;
+      if (out_of_object_index < kMaxIndex) {
+        ASSERT_BUILTIN_ID_CONSECUTIVE_N(LoadICOutOfObjectNonDoubleField, 0)
+        ASSERT_BUILTIN_ID_CONSECUTIVE_N(LoadICOutOfObjectNonDoubleField, 1)
+        ASSERT_BUILTIN_ID_CONSECUTIVE_N(LoadICOutOfObjectNonDoubleField, 2)
+        ASSERT_BUILTIN_ID_CONSECUTIVE_N(LoadICOutOfObjectNonDoubleField, 3)
+        int32_t builtin_id =
+            static_cast<int32_t>(
+                Builtin::kLoadICOutOfObjectNonDoubleFieldBaseline) +
+            out_of_object_index + 1;
+        return static_cast<Builtin>(builtin_id);
+      } else {
+        return Builtin::kLoadICOutOfObjectNonDoubleFieldBaseline;
+      }
+    }
+  } else {
+    return Builtin::kLoadICDoubleFieldBaseline;
+  }
+}
+
+#undef ASSERT_BUILTIN_ID_CONSECUTIVE_N
 
 }  // namespace v8::internal
 
