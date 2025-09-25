@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf076839_11da4edb",
+        "filename": "tools/clusterfuzz/js_fuzzer/mutators/string_unicode_mutator.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 4199722
+      },
+      "writtenOn": "2025-09-25T09:28:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "282efe17_191f0106",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 1
+      },
+      "revId": "6e119867243fd0a406aaf2e3d022d638b19d44cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "24a30b88_c0d6a1ab",
@@ -81,6 +105,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "66bfc985_fe9103ac",
+        "filename": "tools/clusterfuzz/js_fuzzer/mutators/string_unicode_mutator.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 4199722
+      },
+      "writtenOn": "2025-09-25T09:28:48Z",
+      "side": 1,
+      "message": "Thinking about this more, MUTATE_IDENTIFIER_PROB is redundant and just complicates the code IMO, so I will just remove it and further lower MUTATE_UNICODE_ESCAPE_PROB.",
+      "parentUuid": "24a30b88_c0d6a1ab",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 9
+      },
+      "revId": "6e119867243fd0a406aaf2e3d022d638b19d44cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "867e62a0_90f01648",
@@ -94,6 +142,30 @@
       "writtenOn": "2025-09-24T20:15:12Z",
       "side": 1,
       "message": "It might also be interesting to add another test, with these 2 values a bit lower (maybe not as low as the default) and then pseudo-random behavior (using `helpers.deterministicRandom(sandbox);`). To see the mix of some mutations.",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 45
+      },
+      "revId": "6e119867243fd0a406aaf2e3d022d638b19d44cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e2ff09d_25dd68f0",
+        "filename": "tools/clusterfuzz/js_fuzzer/test/test_mutate_unicode.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 4199722
+      },
+      "writtenOn": "2025-09-25T09:28:48Z",
+      "side": 1,
+      "message": "Added a test that mutates every second character.",
+      "parentUuid": "867e62a0_90f01648",
       "range": {
         "startLine": 35,
         "startChar": 0,
@@ -151,6 +223,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "39054b8c_a73992ca",
+        "filename": "tools/clusterfuzz/js_fuzzer/test/test_mutate_unicode.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 4199722
+      },
+      "writtenOn": "2025-09-25T09:28:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7dc45364_87310b56",
+      "range": {
+        "startLine": 37,
+        "startChar": 4,
+        "endLine": 37,
+        "endChar": 52
+      },
+      "revId": "6e119867243fd0a406aaf2e3d022d638b19d44cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "05523f46_50b11080",
@@ -174,6 +270,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "952964d7_740e5bfd",
+        "filename": "tools/clusterfuzz/js_fuzzer/test/test_mutate_unicode.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 4199722
+      },
+      "writtenOn": "2025-09-25T09:28:48Z",
+      "side": 1,
+      "message": "Removed MUTATE_IDENTIFIER_PROB setting as now I consider it redundant.",
+      "parentUuid": "05523f46_50b11080",
+      "range": {
+        "startLine": 53,
+        "startChar": 45,
+        "endLine": 53,
+        "endChar": 49
+      },
+      "revId": "6e119867243fd0a406aaf2e3d022d638b19d44cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e2450c7e_4300f11c",
@@ -187,6 +307,30 @@
       "writtenOn": "2025-09-24T22:43:44Z",
       "side": 1,
       "message": "Do we plan to do similar mutations for string-likes like property names?",
+      "range": {
+        "startLine": 15,
+        "startChar": 19,
+        "endLine": 15,
+        "endChar": 27
+      },
+      "revId": "6e119867243fd0a406aaf2e3d022d638b19d44cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8a73b16_8ef25fef",
+        "filename": "tools/clusterfuzz/js_fuzzer/test_data/mutate_string_expected.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 4199722
+      },
+      "writtenOn": "2025-09-25T09:28:48Z",
+      "side": 1,
+      "message": "Yes, I didn\u0027t update the test, but CI caught this too.",
+      "parentUuid": "e2450c7e_4300f11c",
       "range": {
         "startLine": 15,
         "startChar": 19,
