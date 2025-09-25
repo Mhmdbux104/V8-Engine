@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4e1e868_95808b75",
+        "filename": "src/wasm/wasm-tracing.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-09-25T12:32:09Z",
+      "side": 1,
+      "message": "Yay, the `StreamFormat` code is so much more readable! Thanks for changing that.",
+      "parentUuid": "936410fd_c2b0cf87",
+      "revId": "4037b1a449f030c13f9da0520bec9defe721c71e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f5262633_0d339008",
@@ -84,6 +102,24 @@
       "side": 1,
       "message": "The `WasmTableObject::Get` function wants a `DirectHandle\u003cWasmTableObject\u003e` as an argument. Is there any way to get the entry without creating handles here?",
       "parentUuid": "f5262633_0d339008",
+      "revId": "4037b1a449f030c13f9da0520bec9defe721c71e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0a2c7a6_7a6e2062",
+        "filename": "test/common/wasm/fuzzer-common.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 797,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-09-25T12:32:09Z",
+      "side": 1,
+      "message": "Uh uh, `WasmTableObject::Get` actually does a `GetOrCreateFuncRef`, so that could allocate. So all this code needs to be handlified, including the arguments and probably also code in the caller...",
+      "parentUuid": "59c56c32_9736bbbb",
       "revId": "4037b1a449f030c13f9da0520bec9defe721c71e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
