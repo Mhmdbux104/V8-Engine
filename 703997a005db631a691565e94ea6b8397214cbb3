@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d83784c3_8ca96a5a",
+        "filename": "test/common/wasm/fuzzer-common.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 796,
+      "author": {
+        "id": 4208972
+      },
+      "writtenOn": "2025-09-25T13:55:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b16b2be7_036b0f66",
+      "range": {
+        "startLine": 796,
+        "startChar": 4,
+        "endLine": 796,
+        "endChar": 8
+      },
+      "revId": "703997a005db631a691565e94ea6b8397214cbb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1833c5e8_70df3fe0",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "58be3615_26941c19",
+        "filename": "test/common/wasm/fuzzer-common.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 814,
+      "author": {
+        "id": 4208972
+      },
+      "writtenOn": "2025-09-25T13:55:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1833c5e8_70df3fe0",
+      "range": {
+        "startLine": 814,
+        "startChar": 4,
+        "endLine": 814,
+        "endChar": 8
+      },
+      "revId": "703997a005db631a691565e94ea6b8397214cbb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ef0f9fa0_49771452",
@@ -60,6 +108,30 @@
       "writtenOn": "2025-09-25T13:17:25Z",
       "side": 1,
       "message": "It would make sense to guard these with a `DisallowHeapAllocation no_gc;` scope. That probably means you\u0027ll have to put lines 921-947 into a `{}`-block, and pre-declare the two `should_trace_*` variables before that block.",
+      "range": {
+        "startLine": 921,
+        "startChar": 2,
+        "endLine": 921,
+        "endChar": 8
+      },
+      "revId": "703997a005db631a691565e94ea6b8397214cbb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7b10e7f_8bd173c8",
+        "filename": "test/common/wasm/fuzzer-common.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 921,
+      "author": {
+        "id": 4208972
+      },
+      "writtenOn": "2025-09-25T13:55:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ef0f9fa0_49771452",
       "range": {
         "startLine": 921,
         "startChar": 2,
