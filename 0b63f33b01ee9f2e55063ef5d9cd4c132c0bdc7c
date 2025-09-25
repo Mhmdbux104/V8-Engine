@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "70b0585d_246b916f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 12
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-25T14:20:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fbb4e6b7_0adb65d4",
+      "range": {
+        "startLine": 17,
+        "startChar": 50,
+        "endLine": 17,
+        "endChar": 57
+      },
+      "revId": "0b63f33b01ee9f2e55063ef5d9cd4c132c0bdc7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "22d14ec3_456a97bc",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 12
@@ -81,6 +105,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "452c9f3f_00e460a6",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 3207,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-25T14:20:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f654e9f4_5d582138",
+      "range": {
+        "startLine": 3207,
+        "startChar": 68,
+        "endLine": 3207,
+        "endChar": 70
+      },
+      "revId": "0b63f33b01ee9f2e55063ef5d9cd4c132c0bdc7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "92bcff6f_e2f80c51",
@@ -94,6 +142,30 @@
       "writtenOn": "2025-09-25T08:38:59Z",
       "side": 1,
       "message": "Do we actually use that? It looks like all the stuff uses the field on the pipeline data.",
+      "range": {
+        "startLine": 1086,
+        "startChar": 4,
+        "endLine": 1086,
+        "endChar": 40
+      },
+      "revId": "0b63f33b01ee9f2e55063ef5d9cd4c132c0bdc7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab4e4162_deead6a1",
+        "filename": "src/compiler/turboshaft/graph.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 1086,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-25T14:20:09Z",
+      "side": 1,
+      "message": "Indeed, that\u0027s leftover from a previous version.",
+      "parentUuid": "92bcff6f_e2f80c51",
       "range": {
         "startLine": 1086,
         "startChar": 4,
@@ -127,6 +199,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "93a51523_d4d69fc6",
+        "filename": "src/compiler/turboshaft/phase.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-25T14:20:09Z",
+      "side": 1,
+      "message": "Whups, left over. Removed.",
+      "parentUuid": "b28cad98_7a333aec",
+      "range": {
+        "startLine": 141,
+        "startChar": 0,
+        "endLine": 141,
+        "endChar": 44
+      },
+      "revId": "0b63f33b01ee9f2e55063ef5d9cd4c132c0bdc7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "87bbdb43_e2f8cb3a",
@@ -140,6 +236,30 @@
       "writtenOn": "2025-09-23T12:58:49Z",
       "side": 1,
       "message": "nit: `run`",
+      "range": {
+        "startLine": 470,
+        "startChar": 55,
+        "endLine": 470,
+        "endChar": 58
+      },
+      "revId": "0b63f33b01ee9f2e55063ef5d9cd4c132c0bdc7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe678dbb_a4cf5755",
+        "filename": "src/compiler/turboshaft/phase.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 470,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-25T14:20:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "87bbdb43_e2f8cb3a",
       "range": {
         "startLine": 470,
         "startChar": 55,
@@ -173,6 +293,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "12c858e5_510c3d8b",
+        "filename": "src/compiler/turboshaft/wasm-lowering-reducer.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-25T14:20:09Z",
+      "side": 1,
+      "message": "I put this here on purpose, since it has a single use, and I thought that it would be cleaner to have it rather than move it at the end, despite this going against our usual conventions...\n\nBut I\u0027ll check block_count instead to not need this variable.",
+      "parentUuid": "3f2a5ee1_2a39f27b",
+      "range": {
+        "startLine": 41,
+        "startChar": 2,
+        "endLine": 41,
+        "endChar": 38
+      },
+      "revId": "0b63f33b01ee9f2e55063ef5d9cd4c132c0bdc7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "907ea16b_14ccaf9f",
@@ -186,6 +330,30 @@
       "writtenOn": "2025-09-25T08:38:59Z",
       "side": 1,
       "message": "The naming of this function is mega confusing, because it looks like a typical `REDUCE(...)` method which would be wrong (only on a second glance I realized that this isn\u0027t the function defined right above).\n\nI strongly recommend that we avoid using `Reduce...` for naming helper functions here (e.g. use `EmitWasmTypeCastRtt` or something like that).",
+      "range": {
+        "startLine": 189,
+        "startChar": 13,
+        "endLine": 189,
+        "endChar": 34
+      },
+      "revId": "0b63f33b01ee9f2e55063ef5d9cd4c132c0bdc7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "395262b5_0f8f64a3",
+        "filename": "src/compiler/turboshaft/wasm-lowering-reducer.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-25T14:20:09Z",
+      "side": 1,
+      "message": "You\u0027re right. I renamed to Lower instead of Reduce :)",
+      "parentUuid": "907ea16b_14ccaf9f",
       "range": {
         "startLine": 189,
         "startChar": 13,
@@ -219,6 +387,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a550f393_75cbb5b0",
+        "filename": "src/compiler/turboshaft/wasm-lowering-reducer.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-25T14:20:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1bf5c044_e6ad13ca",
+      "range": {
+        "startLine": 190,
+        "startChar": 46,
+        "endLine": 190,
+        "endChar": 72
+      },
+      "revId": "0b63f33b01ee9f2e55063ef5d9cd4c132c0bdc7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eee9f4a5_f383159e",
@@ -232,6 +424,30 @@
       "writtenOn": "2025-09-25T08:38:59Z",
       "side": 1,
       "message": "Same here",
+      "range": {
+        "startLine": 192,
+        "startChar": 13,
+        "endLine": 192,
+        "endChar": 39
+      },
+      "revId": "0b63f33b01ee9f2e55063ef5d9cd4c132c0bdc7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf9a97d2_b7e8ee33",
+        "filename": "src/compiler/turboshaft/wasm-lowering-reducer.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-25T14:20:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eee9f4a5_f383159e",
       "range": {
         "startLine": 192,
         "startChar": 13,
@@ -265,6 +481,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5d07972_5b8c6a84",
+        "filename": "src/compiler/turboshaft/wasm-lowering-reducer.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 1000,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-25T14:20:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a7143b6f_8e4eaa47",
+      "range": {
+        "startLine": 1000,
+        "startChar": 39,
+        "endLine": 1000,
+        "endChar": 74
+      },
+      "revId": "0b63f33b01ee9f2e55063ef5d9cd4c132c0bdc7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3d84f11c_96092755",
@@ -288,6 +528,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "111495e3_e09613f4",
+        "filename": "src/compiler/turboshaft/wasm-lowering-reducer.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 1005,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-25T14:20:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3d84f11c_96092755",
+      "range": {
+        "startLine": 1005,
+        "startChar": 38,
+        "endLine": 1005,
+        "endChar": 59
+      },
+      "revId": "0b63f33b01ee9f2e55063ef5d9cd4c132c0bdc7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "57d027a4_d0a5ec80",
@@ -301,6 +565,30 @@
       "writtenOn": "2025-09-23T12:58:49Z",
       "side": 1,
       "message": "Same here: this check isn\u0027t strictly necessary.",
+      "range": {
+        "startLine": 32,
+        "startChar": 10,
+        "endLine": 32,
+        "endChar": 38
+      },
+      "revId": "0b63f33b01ee9f2e55063ef5d9cd4c132c0bdc7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "061eac60_d19cb242",
+        "filename": "src/compiler/turboshaft/wasm-type-cast-rtt-optimization-helpers.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-25T14:20:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "57d027a4_d0a5ec80",
       "range": {
         "startLine": 32,
         "startChar": 10,
@@ -358,6 +646,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bce66d35_cae3ac89",
+        "filename": "src/compiler/turboshaft/wasm-type-cast-rtt-optimization-helpers.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-25T14:20:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "72dbc219_7c317c22",
+      "range": {
+        "startLine": 47,
+        "startChar": 34,
+        "endLine": 47,
+        "endChar": 42
+      },
+      "revId": "0b63f33b01ee9f2e55063ef5d9cd4c132c0bdc7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8f799c04_2b41263e",
@@ -381,6 +693,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a87e23bb_d4cfdc00",
+        "filename": "src/compiler/turboshaft/wasm-type-cast-rtt-optimization-helpers.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-25T14:20:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8f799c04_2b41263e",
+      "range": {
+        "startLine": 21,
+        "startChar": 35,
+        "endLine": 21,
+        "endChar": 41
+      },
+      "revId": "0b63f33b01ee9f2e55063ef5d9cd4c132c0bdc7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c76251b6_8d40a650",
@@ -394,6 +730,30 @@
       "writtenOn": "2025-09-25T08:38:59Z",
       "side": 1,
       "message": "We do assume here that we do see all blocks of the loop before we see the exit block, right?",
+      "range": {
+        "startLine": 47,
+        "startChar": 4,
+        "endLine": 47,
+        "endChar": 35
+      },
+      "revId": "0b63f33b01ee9f2e55063ef5d9cd4c132c0bdc7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2719c56e_abb82651",
+        "filename": "src/compiler/turboshaft/wasm-type-cast-rtt-optimization-helpers.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-25T14:20:09Z",
+      "side": 1,
+      "message": "It has to be the case: blocks that are in the loop must be predecessors of the backedge, and thus should always be visited before the backedge itself.",
+      "parentUuid": "c76251b6_8d40a650",
       "range": {
         "startLine": 47,
         "startChar": 4,
@@ -440,6 +800,54 @@
       "writtenOn": "2025-09-25T08:38:59Z",
       "side": 1,
       "message": "Shouldn\u0027t we use `loop_depth_` here somewhere? Otherwise how do we know that this is in a loop?",
+      "range": {
+        "startLine": 53,
+        "startChar": 4,
+        "endLine": 53,
+        "endChar": 6
+      },
+      "revId": "0b63f33b01ee9f2e55063ef5d9cd4c132c0bdc7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "475c96bb_72fe8e2f",
+        "filename": "src/compiler/turboshaft/wasm-type-cast-rtt-optimization-helpers.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-25T14:20:09Z",
+      "side": 1,
+      "message": "Added a DCHECK.",
+      "parentUuid": "5569fee0_bd8bf411",
+      "range": {
+        "startLine": 53,
+        "startChar": 8,
+        "endLine": 53,
+        "endChar": 23
+      },
+      "revId": "0b63f33b01ee9f2e55063ef5d9cd4c132c0bdc7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "618ead80_402c7bb6",
+        "filename": "src/compiler/turboshaft/wasm-type-cast-rtt-optimization-helpers.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-25T14:20:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f1cfa46e_61ef18eb",
       "range": {
         "startLine": 53,
         "startChar": 4,
