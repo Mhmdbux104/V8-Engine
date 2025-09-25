@@ -129,6 +129,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7dc45364_87310b56",
+        "filename": "tools/clusterfuzz/js_fuzzer/test/test_mutate_unicode.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-09-25T05:56:32Z",
+      "side": 1,
+      "message": "Note we inherited most of this code. Most is old. We could change it at will...",
+      "parentUuid": "5696aff4_b4c6ae45",
+      "range": {
+        "startLine": 37,
+        "startChar": 4,
+        "endLine": 37,
+        "endChar": 52
+      },
+      "revId": "6e119867243fd0a406aaf2e3d022d638b19d44cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "05523f46_50b11080",
         "filename": "tools/clusterfuzz/js_fuzzer/test/test_mutate_unicode.js",
         "patchSetId": 6
