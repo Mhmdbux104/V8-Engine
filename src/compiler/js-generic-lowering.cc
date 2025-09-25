@@ -774,9 +774,20 @@ void JSGenericLowering::LowerJSCreateArrayFromIterable(Node* node) {
 }
 
 void JSGenericLowering::LowerJSSetPrototypeProperties(Node* node) {
-  Node* boilerplate_desc = jsgraph()->HeapConstantNoHole(
-      SetPrototypePropertiesParametersOf(node->op()).constant.object());
+  SetPrototypePropertiesParameters const& p =
+      SetPrototypePropertiesParametersOf(node->op());
+  Node* boilerplate_desc = jsgraph()->HeapConstantNoHole(p.constant.object());
+  Node* slot = jsgraph()->SmiConstant(p.source.index());
+
+  Node* feedbackArray =
+      jsgraph()->HeapConstantNoHole(broker()->CanonicalPersistentHandle(
+          p.source.vector->closure_feedback_cell_array()));
+  // Shuffling inputs.
+  // Before (from BytecodeGraphBuilder): {acc}
   node->InsertInput(zone(), 1, boilerplate_desc);
+  node->InsertInput(zone(), 3, feedbackArray);
+  node->InsertInput(zone(), 3, slot);
+  // After: {acc, boileplate, feedback_array, slot_idx}
   ReplaceWithRuntimeCall(node, Runtime::kSetPrototypeProperties);
 }
 
