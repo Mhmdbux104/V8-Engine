@@ -130,9 +130,9 @@ vars = {
 
 deps = {
   'build':
-    Var('chromium_url') + '/chromium/src/build.git' + '@' + '96929ea3158df5226ae638fd65231d76f54c5be9',
+    Var('chromium_url') + '/chromium/src/build.git' + '@' + 'f164cb6c00fa689d677c56b3c9d42ed5c8ad0f14',
   'buildtools':
-    Var('chromium_url') + '/chromium/src/buildtools.git' + '@' + '6f5246ca99b01caae2fd74dca0afeef76d5dac74',
+    Var('chromium_url') + '/chromium/src/buildtools.git' + '@' + '67fa426b01bd5ed73463919e5de1914fb8dce674',
   'buildtools/linux64': {
     'packages': [
       {
@@ -246,7 +246,7 @@ deps = {
     'condition': 'checkout_android',
   },
   'third_party/depot_tools':
-    Var('chromium_url') + '/chromium/tools/depot_tools.git' + '@' + '838e4c6aa7b68d7a4de1c2f2cd516104d729eff3',
+    Var('chromium_url') + '/chromium/tools/depot_tools.git' + '@' + 'a3fa818db8da8bf1953d1d66d74a2dfba7c938dd',
   'third_party/dragonbox/src':
     Var('chromium_url') + '/external/github.com/jk-jeon/dragonbox.git' + '@' + '6c7c925b571d54486b9ffae8d9d18a822801cbda',
   'third_party/fp16/src':
@@ -302,13 +302,13 @@ deps = {
   'third_party/jsoncpp/source':
     Var('chromium_url') + '/external/github.com/open-source-parsers/jsoncpp.git'+ '@' + '42e892d96e47b1f6e29844cc705e148ec4856448',
   'third_party/libc++/src':
-    Var('chromium_url') + '/external/github.com/llvm/llvm-project/libcxx.git' + '@' + 'c662aee7f0e36f1477e3fa6839e408d0f2748775',
+    Var('chromium_url') + '/external/github.com/llvm/llvm-project/libcxx.git' + '@' + 'e39a56726813663b378f05bd3096cbde2ec92ce7',
   'third_party/libc++abi/src':
     Var('chromium_url') + '/external/github.com/llvm/llvm-project/libcxxabi.git' + '@' + '864f61dc9253d56586ada34c388278565ef513f6',
   'third_party/libunwind/src':
     Var('chromium_url') + '/external/github.com/llvm/llvm-project/libunwind.git' + '@' + '4a68b52b891115f2354534333d65ca181e90e586',
   'third_party/llvm-libc/src':
-    Var('chromium_url') + '/external/github.com/llvm/llvm-project/libc.git' + '@' + '9f31af4aa9c60866dfc1f9f93dc994a278b2c1fa',
+    Var('chromium_url') + '/external/github.com/llvm/llvm-project/libc.git' + '@' + 'a1d9ff08450caebe4c81de1ff07682f1d0a8806a',
   'third_party/llvm-build/Release+Asserts': {
     'dep_type': 'gcs',
     'bucket': 'chromium-browser-clang',
@@ -502,7 +502,7 @@ deps = {
   'tools/win':
     Var('chromium_url') + '/chromium/src/tools/win' + '@' + '2cbfc8d2e5ef4a6afd9774e9a9eaebd921a9f248',
   'third_party/rust':
-    Var('chromium_url') + '/chromium/src/third_party/rust' + '@' + 'ed68b37900ca8d7a9406c5cb519d238faefb50bc',
+    Var('chromium_url') + '/chromium/src/third_party/rust' + '@' + '02f7ba02036c6a5dadccab8ef6e4d667638c2f76',
   'third_party/rust-toolchain': {
     'dep_type': 'gcs',
     'bucket': 'chromium-browser-clang',
