@@ -39,6 +39,30 @@
       },
       "revId": "4128295a05eab85a04b4a384cb27f267d5278121",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dcf82dbe_7ed89342",
+        "filename": "src/objects/js-weak-refs-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-09-25T09:52:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "16b214ba_8b6651f7",
+      "range": {
+        "startLine": 264,
+        "startChar": 15,
+        "endLine": 264,
+        "endChar": 22
+      },
+      "revId": "4128295a05eab85a04b4a384cb27f267d5278121",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
