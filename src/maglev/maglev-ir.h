@@ -6171,7 +6171,6 @@ class ObjectLayout {
   FieldType body_field_type = FieldType::kNone;
 
   int SlotAtOffset(int offset) const {
-    SBXCHECK_GE(offset, 0);
     DCHECK_EQ(offset % kInt32Size, 0);
     if (offset < header_size) {
       int32_t slot = offset_to_slot_map[offset / kInt32Size];
@@ -6446,6 +6445,10 @@ class VirtualObject : public FixedInputValueNodeT<0, VirtualObject> {
 
   void set(uint32_t offset, ValueNode* value) {
     DCHECK_EQ(type_, kDefault);
+    // Snapshotting behavior is currently not enforced or required, and the
+    // DCHECK below no longer holds.
+    // TODO(victorgomes): Re-enable if this is needed again, otherwise remove
+    // the DCHECK.
     DCHECK(!IsSnapshot());
     // Values set here can leak to the interpreter frame state. Conversions
     // should be stored in known_node_aspects/NodeInfo.
@@ -6458,7 +6461,7 @@ class VirtualObject : public FixedInputValueNodeT<0, VirtualObject> {
     slots_.data[offset / kTaggedSize] = value;
   }
 
-  void ClearSlotsAfter(uint32_t last_init_offset, ValueNode* clear_value) {
+  void ClearSlotsAfter(int last_init_offset, ValueNode* clear_value) {
     DCHECK_EQ(type_, kDefault);
     int last_init_slot = is_new_style_vobj()
                              ? object_layout_->SlotAtOffset(last_init_offset)
@@ -6717,7 +6720,6 @@ class VirtualObject : public FixedInputValueNodeT<0, VirtualObject> {
   }
 
   vobj::Field FieldForSlot(int i) const {
-    SBXCHECK_GE(i, 0);
     DCHECK_EQ(type_, kDefault);
     DCHECK_LT(i, slot_count());
     if (i < header_slot_count()) {
@@ -6750,6 +6752,8 @@ class VirtualObject : public FixedInputValueNodeT<0, VirtualObject> {
     DoubleArray double_array_;
     ObjectFields slots_;
   };
+
+ public:
   const vobj::ObjectLayout* object_layout_ = nullptr;
   mutable InlinedAllocation* allocation_ = nullptr;
 
