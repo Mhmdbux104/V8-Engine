@@ -122,6 +122,24 @@
       "parentUuid": "59c56c32_9736bbbb",
       "revId": "4037b1a449f030c13f9da0520bec9defe721c71e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99da174a_9ad1180f",
+        "filename": "test/common/wasm/fuzzer-common.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 797,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-09-25T12:37:01Z",
+      "side": 1,
+      "message": "But we only care about equality here, there shouldn\u0027t be a reason to allocate. So rather than handlifying everything here, I\u0027d reach into the `WasmTableObject` and fetch its `-\u003eentries()`, which is a `FixedArray` over which you can iterate without handlification (or allocations or GC).",
+      "parentUuid": "b0a2c7a6_7a6e2062",
+      "revId": "4037b1a449f030c13f9da0520bec9defe721c71e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
