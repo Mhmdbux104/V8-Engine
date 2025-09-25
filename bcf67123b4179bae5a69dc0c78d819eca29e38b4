@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38a7f784_eb40e744",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4161775
+      },
+      "writtenOn": "2025-09-25T13:37:06Z",
+      "side": 1,
+      "message": "LGTM.",
+      "revId": "bcf67123b4179bae5a69dc0c78d819eca29e38b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b07bfd34_ff8e6be1",
+        "filename": "src/codegen/riscv/assembler-riscv.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 909,
+      "author": {
+        "id": 4161775
+      },
+      "writtenOn": "2025-09-25T13:37:06Z",
+      "side": 1,
+      "message": "nit: I would move the comment to the line before.",
+      "revId": "bcf67123b4179bae5a69dc0c78d819eca29e38b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "912b9ae5_7f8a8ac5",
+        "filename": "src/codegen/riscv/constant-pool-riscv.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 4161775
+      },
+      "writtenOn": "2025-09-25T13:37:06Z",
+      "side": 1,
+      "message": "I know this is just copied, but the function above states that it\u0027s `auipc x0, \u003cpool-size\u003e`.",
+      "revId": "bcf67123b4179bae5a69dc0c78d819eca29e38b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
