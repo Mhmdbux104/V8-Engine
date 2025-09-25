@@ -2724,12 +2724,17 @@ IGNITION_HANDLER(CreateEmptyObjectLiteral, InterpreterAssembler) {
 IGNITION_HANDLER(SetPrototypeProperties, InterpreterLoadGlobalAssembler) {
   TNode<Object> object = GetAccumulator();
   TNode<Context> context = GetContext();
-
   TNode<ObjectBoilerplateDescription> proto_boilerplate_description =
       CAST(LoadConstantPoolEntryAtOperandIndex(0));
+  TNode<UintPtrT> start_slot = BytecodeOperandIdx(1);
 
-  TNode<Object> result = CallRuntime(Runtime::kSetPrototypeProperties, context,
-                                     object, proto_boilerplate_description);
+  TNode<ClosureFeedbackCellArray> feedback_cell_array =
+      LoadClosureFeedbackArray(LoadFunctionClosure());
+
+  TNode<Object> result =
+      CallRuntime(Runtime::kSetPrototypeProperties, context, object,
+                  proto_boilerplate_description, feedback_cell_array,
+                  SmiTag(Signed(start_slot)));
 
   ClobberAccumulator(result);
 
