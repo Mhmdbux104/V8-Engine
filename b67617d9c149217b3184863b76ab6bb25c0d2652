@@ -22,6 +22,30 @@
       },
       "revId": "b67617d9c149217b3184863b76ab6bb25c0d2652",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d64f9117_82e1028e",
+        "filename": "tools/clusterfuzz/js_fuzzer/test/test_mutate_unicode.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 4199722
+      },
+      "writtenOn": "2025-09-25T09:59:50Z",
+      "side": 1,
+      "message": "Ah, makes sense. Changed to helpers.deterministicRandom",
+      "parentUuid": "f0c308a9_7bec101b",
+      "range": {
+        "startLine": 55,
+        "startChar": 4,
+        "endLine": 61,
+        "endChar": 7
+      },
+      "revId": "b67617d9c149217b3184863b76ab6bb25c0d2652",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

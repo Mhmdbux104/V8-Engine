@@ -153,6 +153,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b362b496_b86a36e7",
+        "filename": "tools/clusterfuzz/js_fuzzer/mutators/string_unicode_mutator.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 4199722
+      },
+      "writtenOn": "2025-09-25T09:59:50Z",
+      "side": 1,
+      "message": "ENABLE_UNICODE_ESCAPE_MUTATOR also serves the same kind of optimization, so I think we are ok here. Anyway I further reduced the probability of ESCAPE_MUTATOR and increased the probability of ESCAPE symbols.",
+      "parentUuid": "32add24f_f62fc718",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 9
+      },
+      "revId": "6e119867243fd0a406aaf2e3d022d638b19d44cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "867e62a0_90f01648",
