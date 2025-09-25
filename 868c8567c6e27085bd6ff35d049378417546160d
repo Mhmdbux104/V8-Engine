@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62862f5b_f9095297",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-09-25T18:28:35Z",
+      "side": 1,
+      "message": "`flag-definitions.h` LGTM; didn\u0027t look at the riscv changes.",
+      "revId": "868c8567c6e27085bd6ff35d049378417546160d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
