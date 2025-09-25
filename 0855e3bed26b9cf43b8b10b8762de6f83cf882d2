@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "027f1a32_7191467b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-09-25T15:05:16Z",
+      "side": 1,
+      "message": "PTAL; I think I\u0027ll only land this next week after the branch, to avoid accidentally disturbing our histograms for a full milestone. I\u0027ll then check histograms on Canary to make sure we get roughly the same data as before.",
+      "revId": "0855e3bed26b9cf43b8b10b8762de6f83cf882d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
