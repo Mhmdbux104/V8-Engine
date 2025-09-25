@@ -16,6 +16,24 @@
       "message": "Rezvan, PTAL overall (this resolves the test failures, including the new test I added)\n\nNico, PTAL torque -- is there a better way to access stack slots than exposing this low-level store method?",
       "revId": "4b9312b6288edd443ab16a9dba42d194807976e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d48dc016_786bc36d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2025-09-25T15:30:50Z",
+      "side": 1,
+      "message": "Maybe take a look at what the LocationAllocator in js-to-wasm.tq is doing, but I\u0027m not sure that this is any better.",
+      "parentUuid": "e6b1b6a0_475370ba",
+      "revId": "4b9312b6288edd443ab16a9dba42d194807976e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
