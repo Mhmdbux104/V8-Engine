@@ -68,11 +68,9 @@ class UMemory;
 
 #if USE_SIMULATOR
 #include "src/execution/encoded-c-signature.h"
-namespace v8 {
-namespace internal {
+namespace v8::internal {
 class SimulatorData;
-}
-}  // namespace v8
+}  // namespace v8::internal
 #endif
 
 namespace v8_inspector {

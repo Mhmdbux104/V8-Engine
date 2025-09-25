@@ -109,7 +109,7 @@ class V8_EXPORT_PRIVATE StreamingDecoder {
   }
 
   static std::unique_ptr<StreamingDecoder> CreateAsyncStreamingDecoder(
-      std::unique_ptr<StreamingProcessor> processor);
+      std::unique_ptr<StreamingProcessor>);
 
   static std::unique_ptr<StreamingDecoder> CreateSyncStreamingDecoder(
       Isolate* isolate, WasmEnabledFeatures enabled,

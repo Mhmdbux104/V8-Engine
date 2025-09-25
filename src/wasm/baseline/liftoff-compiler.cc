@@ -10882,17 +10882,10 @@ WasmCompilationResult ExecuteLiftoffCompilation(
   LiftoffCompiler* compiler = &decoder.interface();
   if (decoder.failed()) compiler->OnFirstError(&decoder);
 
-  if (auto* counters = compiler_options.counters) {
-    // Check that the histogram for the bailout reasons has the correct size.
-    DCHECK_EQ(0, counters->liftoff_bailout_reasons()->min());
-    DCHECK_EQ(kNumBailoutReasons - 1,
-              counters->liftoff_bailout_reasons()->max());
-    DCHECK_EQ(kNumBailoutReasons,
-              counters->liftoff_bailout_reasons()->num_buckets());
-    // Register the bailout reason (can also be {kSuccess}).
-    counters->liftoff_bailout_reasons()->AddSample(
-        static_cast<int>(compiler->bailout_reason()));
-  }
+  // Register the bailout reason (can also be {kSuccess}).
+  compiler_options.counter_updates->AddSample(
+      &Counters::liftoff_bailout_reasons,
+      static_cast<int>(compiler->bailout_reason()));
 
   if (compiler->did_bailout()) return WasmCompilationResult{};
 
