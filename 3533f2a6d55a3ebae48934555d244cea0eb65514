@@ -16,6 +16,23 @@
       "message": "I lost the +1; PTAL again :)",
       "revId": "3533f2a6d55a3ebae48934555d244cea0eb65514",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9cd7283_3f584af8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2025-09-25T14:35:34Z",
+      "side": 1,
+      "message": "LGTM, thanks",
+      "revId": "3533f2a6d55a3ebae48934555d244cea0eb65514",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
