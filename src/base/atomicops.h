@@ -295,11 +295,11 @@ inline Atomic64 Relaxed_AtomicIncrement(volatile Atomic64* ptr,
                                                     std::memory_order_relaxed);
 }
 
-inline Atomic64 Acquire_CompareAndSwap(volatile Atomic64* ptr,
-                                       Atomic64 old_value, Atomic64 new_value) {
-  std::atomic_compare_exchange_strong_explicit(
-      helper::to_std_atomic(ptr), &old_value, new_value,
-      std::memory_order_acquire, std::memory_order_acquire);
+inline Atomic64 Acquire_CompareAndSwap(Atomic64* ptr, Atomic64 old_value,
+                                       Atomic64 new_value) {
+  std::atomic_ref<Atomic64>(*ptr).compare_exchange_weak(
+      old_value, new_value, std::memory_order_acquire,
+      std::memory_order_acquire);
   return old_value;
 }
 
