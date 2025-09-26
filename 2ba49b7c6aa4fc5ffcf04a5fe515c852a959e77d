@@ -16,6 +16,523 @@
       "message": "PTAL!",
       "revId": "2ba49b7c6aa4fc5ffcf04a5fe515c852a959e77d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d48e53f9_a4dc95b3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-26T08:56:56Z",
+      "side": 1,
+      "message": "Overall looks good; cool stuff! :)",
+      "revId": "2ba49b7c6aa4fc5ffcf04a5fe515c852a959e77d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "377a90a0_4366316a",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 631,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-26T08:56:56Z",
+      "side": 1,
+      "message": "Make experimental before landing.",
+      "range": {
+        "startLine": 631,
+        "startChar": 0,
+        "endLine": 631,
+        "endChar": 11
+      },
+      "revId": "2ba49b7c6aa4fc5ffcf04a5fe515c852a959e77d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51a1f4db_bbe60ddd",
+        "filename": "src/maglev/maglev-graph-optimizer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-26T08:56:56Z",
+      "side": 1,
+      "message": "Now that the Visit methods take the `node` as input, I think that you should remove those `GetInputAt` helpers and just use `node-\u003einput_node()` instead.\n(not in this CL though)",
+      "range": {
+        "startLine": 314,
+        "startChar": 23,
+        "endLine": 314,
+        "endChar": 36
+      },
+      "revId": "2ba49b7c6aa4fc5ffcf04a5fe515c852a959e77d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf13a983_007b91ff",
+        "filename": "src/maglev/maglev-graph-optimizer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-26T08:56:56Z",
+      "side": 1,
+      "message": "`r1-\u003eIsUint32()` would feel less awkward imo",
+      "range": {
+        "startLine": 316,
+        "startChar": 20,
+        "endLine": 316,
+        "endChar": 49
+      },
+      "revId": "2ba49b7c6aa4fc5ffcf04a5fe515c852a959e77d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "023d3296_4d723abb",
+        "filename": "src/maglev/maglev-graph-optimizer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1219,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-26T08:56:56Z",
+      "side": 1,
+      "message": "What about overwriting the node in place instead of creating a new node?",
+      "range": {
+        "startLine": 1217,
+        "startChar": 0,
+        "endLine": 1219,
+        "endChar": 32
+      },
+      "revId": "2ba49b7c6aa4fc5ffcf04a5fe515c852a959e77d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34193014_e274f605",
+        "filename": "src/maglev/maglev-kna-processor.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-26T08:56:56Z",
+      "side": 1,
+      "message": "```suggestion\n      while (block-\u003eis_edge_split_block()) {\n        block \u003d block-\u003econtrol_node()-\u003eCast\u003cJump\u003e()-\u003etarget();\n      }\n      known_node_aspects_ \u003d block-\u003estate()-\u003eCloneKnownNodeAspects(zone());\n```",
+      "range": {
+        "startLine": 62,
+        "startChar": 6,
+        "endLine": 66,
+        "endChar": 79
+      },
+      "revId": "2ba49b7c6aa4fc5ffcf04a5fe515c852a959e77d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73745a8f_7d5efb0a",
+        "filename": "src/maglev/maglev-kna-processor.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-26T08:56:56Z",
+      "side": 1,
+      "message": "Consider doing this in a separate CL.",
+      "range": {
+        "startLine": 61,
+        "startChar": 6,
+        "endLine": 68,
+        "endChar": 41
+      },
+      "revId": "2ba49b7c6aa4fc5ffcf04a5fe515c852a959e77d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1e15918_749e72e4",
+        "filename": "src/maglev/maglev-range-analysis.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-26T08:56:56Z",
+      "side": 1,
+      "message": "Add a comment stating which input will be updated by the intersection (lhs_map here).",
+      "range": {
+        "startLine": 30,
+        "startChar": 5,
+        "endLine": 30,
+        "endChar": 27
+      },
+      "revId": "2ba49b7c6aa4fc5ffcf04a5fe515c852a959e77d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ad13f0a_1f55576d",
+        "filename": "src/maglev/maglev-range-analysis.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-26T08:56:56Z",
+      "side": 1,
+      "message": "Is that possible?",
+      "range": {
+        "startLine": 117,
+        "startChar": 3,
+        "endLine": 118,
+        "endChar": 43
+      },
+      "revId": "2ba49b7c6aa4fc5ffcf04a5fe515c852a959e77d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7ce4ceb_ecbf55c3",
+        "filename": "src/maglev/maglev-range-analysis.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-26T08:56:56Z",
+      "side": 1,
+      "message": "Is that possible?",
+      "range": {
+        "startLine": 126,
+        "startChar": 0,
+        "endLine": 127,
+        "endChar": 43
+      },
+      "revId": "2ba49b7c6aa4fc5ffcf04a5fe515c852a959e77d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e86b8069_edb97a9f",
+        "filename": "src/maglev/maglev-range-analysis.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-26T08:56:56Z",
+      "side": 1,
+      "message": "`if (r1.is_constant() \u0026\u0026 !r2.is_constant()) { std::swap(r1, r2); }`",
+      "range": {
+        "startLine": 170,
+        "startChar": 2,
+        "endLine": 170,
+        "endChar": 4
+      },
+      "revId": "2ba49b7c6aa4fc5ffcf04a5fe515c852a959e77d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5abcffd0_a8bdfe87",
+        "filename": "src/maglev/maglev-range-analysis.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-26T08:56:56Z",
+      "side": 1,
+      "message": "This is wrong. A simple example for the maxes for instance: if r1.max_ is `2**31` and r2.max_ is `2**31-1`, then the bitwise and of the 2 will be `0` instead of `2**31-1`.\n\nCf OperationTyper::NumberBitwiseAnd in Turbofan for an implementation that should be more correct.",
+      "range": {
+        "startLine": 171,
+        "startChar": 0,
+        "endLine": 180,
+        "endChar": 29
+      },
+      "revId": "2ba49b7c6aa4fc5ffcf04a5fe515c852a959e77d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10bdaa12_9340d45c",
+        "filename": "src/maglev/maglev-range-analysis.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-26T08:56:56Z",
+      "side": 1,
+      "message": "Is that possible?",
+      "range": {
+        "startLine": 188,
+        "startChar": 4,
+        "endLine": 188,
+        "endChar": 51
+      },
+      "revId": "2ba49b7c6aa4fc5ffcf04a5fe515c852a959e77d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5c54f3a_942df6fb",
+        "filename": "src/maglev/maglev-range-analysis.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-26T08:56:56Z",
+      "side": 1,
+      "message": "Is that possible?",
+      "range": {
+        "startLine": 195,
+        "startChar": 4,
+        "endLine": 195,
+        "endChar": 51
+      },
+      "revId": "2ba49b7c6aa4fc5ffcf04a5fe515c852a959e77d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff1fdb87_b5d62d5a",
+        "filename": "src/maglev/maglev-range-analysis.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-26T08:56:56Z",
+      "side": 1,
+      "message": "`Union` would be a more descriptive name.",
+      "range": {
+        "startLine": 249,
+        "startChar": 7,
+        "endLine": 249,
+        "endChar": 13
+      },
+      "revId": "2ba49b7c6aa4fc5ffcf04a5fe515c852a959e77d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "989784ed_2cf48f2d",
+        "filename": "src/maglev/maglev-range-analysis.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-26T08:56:56Z",
+      "side": 1,
+      "message": "```suggestion\n      TRACE_RANGE(\"[range]: update: \"\n```",
+      "range": {
+        "startLine": 257,
+        "startChar": 28,
+        "endLine": 257,
+        "endChar": 41
+      },
+      "revId": "2ba49b7c6aa4fc5ffcf04a5fe515c852a959e77d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8bfb528a_889e6696",
+        "filename": "src/maglev/maglev-range-analysis.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-26T08:56:56Z",
+      "side": 1,
+      "message": "I would distinguish between Conditional and Unconditional control nodes to make things clearer. Thanks to edge splitting, you are guaranteed that Conditional control node go to blocks with a single predecessor. And only unconditional control nodes are allowed to go to Merges.",
+      "range": {
+        "startLine": 384,
+        "startChar": 6,
+        "endLine": 384,
+        "endChar": 12
+      },
+      "revId": "2ba49b7c6aa4fc5ffcf04a5fe515c852a959e77d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94fae453_204d07c8",
+        "filename": "src/maglev/maglev-range-analysis.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 437,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-26T08:56:56Z",
+      "side": 1,
+      "message": "This should depend on `node-\u003eoperation()`",
+      "range": {
+        "startLine": 430,
+        "startChar": 0,
+        "endLine": 437,
+        "endChar": 5
+      },
+      "revId": "2ba49b7c6aa4fc5ffcf04a5fe515c852a959e77d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7af6afb7_96c53c89",
+        "filename": "src/maglev/maglev-range-analysis.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 474,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-26T08:56:56Z",
+      "side": 1,
+      "message": "Why is this iterating backwards?",
+      "range": {
+        "startLine": 474,
+        "startChar": 0,
+        "endLine": 474,
+        "endChar": 63
+      },
+      "revId": "2ba49b7c6aa4fc5ffcf04a5fe515c852a959e77d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74537ba1_7ebd9556",
+        "filename": "src/maglev/maglev-range-analysis.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 476,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-26T08:56:56Z",
+      "side": 1,
+      "message": "Add a `break` after",
+      "revId": "2ba49b7c6aa4fc5ffcf04a5fe515c852a959e77d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba0b9854_7466c1c8",
+        "filename": "src/maglev/maglev-range-analysis.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 491,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-26T08:56:56Z",
+      "side": 1,
+      "message": "move up",
+      "range": {
+        "startLine": 491,
+        "startChar": 4,
+        "endLine": 491,
+        "endChar": 60
+      },
+      "revId": "2ba49b7c6aa4fc5ffcf04a5fe515c852a959e77d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c2da286_1746c4ec",
+        "filename": "src/maglev/maglev-range-analysis.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 496,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-26T08:56:56Z",
+      "side": 1,
+      "message": "```suggestion\n      Range range \u003d ranges_.Get(block, phi);\n      Range backedge \u003d ranges_.Get(backedge_pred, phi-\u003einput_node(backedge_id));\n      Range widened \u003d Range::Widen(range, backedge);\n```",
+      "range": {
+        "startLine": 494,
+        "startChar": 6,
+        "endLine": 496,
+        "endChar": 51
+      },
+      "revId": "2ba49b7c6aa4fc5ffcf04a5fe515c852a959e77d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a768930a_5204a80a",
+        "filename": "src/maglev/maglev-range-analysis.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 502,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-26T08:56:56Z",
+      "side": 1,
+      "message": "What\u0027s the idea of this check exactly? Can\u0027t this be true in some cases where the loop is unreachable?",
+      "range": {
+        "startLine": 502,
+        "startChar": 30,
+        "endLine": 502,
+        "endChar": 71
+      },
+      "revId": "2ba49b7c6aa4fc5ffcf04a5fe515c852a959e77d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
