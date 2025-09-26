@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47dcd298_17a3ab24",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4161775
+      },
+      "writtenOn": "2025-09-26T08:24:59Z",
+      "side": 1,
+      "message": "LGTM.\nNice.",
+      "revId": "58d6222fac700877062d8ffb872170a3e5398a5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "334245f8_e59526f1",
+        "filename": "src/codegen/riscv/constant-pool-riscv.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 4161775
+      },
+      "writtenOn": "2025-09-26T08:24:59Z",
+      "side": 1,
+      "message": "```suggestion\n  //   auipc x0, #words  ;; Pool marker, encodes size in words.\n```",
+      "revId": "58d6222fac700877062d8ffb872170a3e5398a5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
