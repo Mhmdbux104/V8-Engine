@@ -33,6 +33,24 @@
       "message": "lgtm\n\nThe bots may show a possible regression though; maybe we need to revert this. It\u0027s unclear to me where that would come frome given on the ABI this should be better or the same as before. The CAS loop also has a filtering bailout.",
       "revId": "6210f3d91a6c31e47b9871a2a3c49d2fd4af21ab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6ccac24_2e8a1c81",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2025-09-26T12:48:50Z",
+      "side": 1,
+      "message": "Are the bots tested with PGO? I\u0027m not sure if there will be less functions inlined if we made a change like this. It seems to be less likely that an actual data race will happen during the CAS, so I\u0027m not sure whether the filtering bailout works many times.\n\nFor x64, the assembly behind FetchOr should be a single atomic bitwise or instruction with a LOCK prefix. I\u0027m not a arm expert but it seems that they have a similar `LDSET` instruction as well. Maybe we can consider making this architecture dependent if it does incur regression on arm? (seems that win-11 bots have some improvement)",
+      "parentUuid": "e975b5a5_e17c299e",
+      "revId": "6210f3d91a6c31e47b9871a2a3c49d2fd4af21ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
