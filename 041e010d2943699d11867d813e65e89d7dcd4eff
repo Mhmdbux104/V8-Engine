@@ -16,6 +16,24 @@
       "message": "The underlying i::String::WriteToFlat() used for both old and new Api does support this case.",
       "revId": "041e010d2943699d11867d813e65e89d7dcd4eff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b31fdb8b_21d5e1cc",
+        "filename": "src/api/api.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5941,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-09-26T10:25:40Z",
+      "side": 0,
+      "message": "Acknowledged",
+      "parentUuid": "7a9429f6_de0f7cc7",
+      "revId": "041e010d2943699d11867d813e65e89d7dcd4eff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
