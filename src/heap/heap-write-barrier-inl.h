@@ -173,10 +173,11 @@ void WriteBarrier::VerifySkipWriteBarrier(Tagged<HeapObject> host,
   if (v8_flags.verify_write_barriers) {
     if (mode == SKIP_WRITE_BARRIER) {
       CHECK(!WriteBarrier::IsRequired(host, value));
-    } else {
-      CHECK_EQ(mode, SKIP_WRITE_BARRIER_SCOPE);
+    } else if (mode == SKIP_WRITE_BARRIER_SCOPE) {
       CHECK_EQ(LocalHeap::Current()->CurrentObjectForWriteBarrierMode(),
                host.address());
+    } else {
+      CHECK_EQ(mode, UNSAFE_SKIP_WRITE_BARRIER);
     }
   }
 }

@@ -14,15 +14,6 @@
 namespace v8 {
 namespace internal {
 
-// We don't record weak slots during marking or scavenges. Instead we do it
-// once when we complete mark-compact cycle.  Note that write barrier has no
-// effect if we are already in the middle of compacting mark-sweep cycle and we
-// have to record slots manually.
-static bool MustRecordSlots(Heap* heap) {
-  return heap->gc_state() == Heap::MARK_COMPACT &&
-         heap->mark_compact_collector()->is_compacting();
-}
-
 template <class T>
 struct WeakListVisitor;
 
@@ -32,7 +23,7 @@ Tagged<Object> VisitWeakList(Heap* heap, Tagged<Object> list,
   Tagged<HeapObject> undefined = ReadOnlyRoots(heap).undefined_value();
   Tagged<Object> head = undefined;
   Tagged<T> tail;
-  const bool record_slots = MustRecordSlots(heap);
+  const bool should_record_slots = retainer->ShouldRecordSlots();
 
   while (list != undefined) {
     // Check whether to keep the candidate in the list.
@@ -51,13 +42,12 @@ Tagged<Object> VisitWeakList(Heap* heap, Tagged<Object> list,
         // Subsequent elements in the list.
         DCHECK(!tail.is_null());
         WeakListVisitor<T>::SetWeakNext(heap, tail, Cast<HeapObject>(retained));
-        if (record_slots) {
+        if (should_record_slots) {
           Tagged<HeapObject> slot_holder =
               WeakListVisitor<T>::WeakNextHolder(tail);
           int slot_offset = WeakListVisitor<T>::WeakNextOffset();
           ObjectSlot slot = slot_holder->RawField(slot_offset);
-          MarkCompactCollector::RecordSlot(slot_holder, slot,
-                                           Cast<HeapObject>(retained));
+          retainer->RecordSlot(slot_holder, slot, Cast<HeapObject>(retained));
         }
       }
       // Retained object is new tail.
@@ -89,7 +79,10 @@ template <>
 struct WeakListVisitor<Context> {
   static void SetWeakNext(Heap* heap, Tagged<Context> context,
                           Tagged<HeapObject> next) {
-    context->SetNoCell(Context::NEXT_CONTEXT_LINK, next, UPDATE_WRITE_BARRIER);
+    // Any needed write barriers are handled by
+    // `WeakObjectRetainer::RecordSlot`.
+    context->SetNoCell(Context::NEXT_CONTEXT_LINK, next,
+                       UNSAFE_SKIP_WRITE_BARRIER);
   }
 
   static Tagged<Object> WeakNext(Tagged<Context> context) {
@@ -105,32 +98,12 @@ struct WeakListVisitor<Context> {
   }
 
   static void VisitLiveObject(Heap* heap, Tagged<Context> context) {
-    if (heap->gc_state() == Heap::MARK_COMPACT) {
-      // Record the slots of the weak entries in the native context.
-      for (int idx = Context::FIRST_WEAK_SLOT;
-           idx < Context::NATIVE_CONTEXT_SLOTS; ++idx) {
-        ObjectSlot slot = context->RawField(Context::OffsetOfElementAt(idx));
-        MarkCompactCollector::RecordSlot(context, slot,
-                                         Cast<HeapObject>(*slot));
-      }
-    }
-  }
-
-  template <class T>
-  static void DoWeakList(Heap* heap, Tagged<Context> context,
-                         WeakObjectRetainer* retainer, int index) {
-    // Visit the weak list, removing dead intermediate elements.
-    Tagged<Object> list_head =
-        VisitWeakList<T>(heap, context->GetNoCell(index), retainer);
-
-    // Update the list head.
-    context->SetNoCell(index, list_head, UPDATE_WRITE_BARRIER);
-
-    if (MustRecordSlots(heap)) {
-      // Record the updated slot if necessary.
-      ObjectSlot head_slot = context->RawField(FixedArray::SizeFor(index));
-      heap->mark_compact_collector()->RecordSlot(context, head_slot,
-                                                 Cast<HeapObject>(list_head));
+    DCHECK_EQ(Heap::MARK_COMPACT, heap->gc_state());
+    // Record the slots of the weak entries in the native context.
+    for (int idx = Context::FIRST_WEAK_SLOT;
+         idx < Context::NATIVE_CONTEXT_SLOTS; ++idx) {
+      ObjectSlot slot = context->RawField(Context::OffsetOfElementAt(idx));
+      MarkCompactCollector::RecordSlot(context, slot, Cast<HeapObject>(*slot));
     }
   }
 };
@@ -139,9 +112,11 @@ template <>
 struct WeakListVisitor<AllocationSiteWithWeakNext> {
   static void SetWeakNext(Heap* heap, Tagged<AllocationSiteWithWeakNext> obj,
                           Tagged<HeapObject> next) {
+    // Any needed write barriers are handled by
+    // `WeakObjectRetainer::RecordSlot`.
     obj->set_weak_next(
         Cast<UnionOf<Undefined, AllocationSiteWithWeakNext>>(next),
-        UPDATE_WRITE_BARRIER);
+        UNSAFE_SKIP_WRITE_BARRIER);
   }
 
   static Tagged<Object> WeakNext(Tagged<AllocationSiteWithWeakNext> obj) {
@@ -164,9 +139,11 @@ template <>
 struct WeakListVisitor<JSFinalizationRegistry> {
   static void SetWeakNext(Heap* heap, Tagged<JSFinalizationRegistry> obj,
                           Tagged<HeapObject> next) {
+    // Any needed write barriers are handled by
+    // `WeakObjectRetainer::RecordSlot`.
     obj->set_next_dirty(
         GCSafeCast<UnionOf<Undefined, JSFinalizationRegistry>>(next, heap),
-        UPDATE_WRITE_BARRIER);
+        UNSAFE_SKIP_WRITE_BARRIER);
   }
 
   static Tagged<Object> WeakNext(Tagged<JSFinalizationRegistry> obj) {
