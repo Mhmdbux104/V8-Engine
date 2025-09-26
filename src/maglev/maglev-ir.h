@@ -6475,7 +6475,7 @@ class VirtualObject : public FixedInputValueNodeT<0, VirtualObject> {
 
   int slot_count() const { return slots_.length(); }
 
-  vobj::ObjectType object_type() const {
+  constexpr vobj::ObjectType object_type() const {
     return object_layout_->object_type;
   }
 
@@ -6494,6 +6494,41 @@ class VirtualObject : public FixedInputValueNodeT<0, VirtualObject> {
   int body_field_size() const {
     DCHECK_NE(object_layout_->body_field_type, vobj::FieldType::kNone);
     return FieldSizeOf(object_layout_->body_field_type);
+  }
+
+  int field_count() const {
+    switch (type_) {
+      case kDefault:
+        return slot_count();
+      case kConsString:
+        // map, length, first, second.
+        return 4;
+      case kHeapNumber:
+        // map, value.
+        return 2;
+      case kFixedDoubleArray:
+        // map, length, elements...
+        return 2 + double_elements_length();
+    }
+  }
+
+ private:
+  // TODO(jgruber): remove this once all are ported.
+  constexpr bool is_new_style_vobj() const {
+    return object_layout_ != vobj::kNoObjectLayout;
+  }
+
+  ValueNode* get_by_index(uint32_t i) const {
+    DCHECK_EQ(type_, kDefault);
+    return slots_.data[i];
+  }
+
+  void set_by_index(uint32_t i, ValueNode* value) {
+    DCHECK_EQ(type_, kDefault);
+    // Values set here can leak to the interpreter. Conversions should be stored
+    // in known_node_aspects/NodeInfo.
+    DCHECK(!value->properties().is_conversion());
+    slots_.data[i] = value;
   }
 
   const vobj::Field FieldForOffset(int offset) const {
