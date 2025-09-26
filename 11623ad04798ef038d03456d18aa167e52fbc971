@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "4460690f_4a45e1af",
+        "filename": "src/codegen/riscv/base-constants-riscv.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 4161775
+      },
+      "writtenOn": "2025-09-26T08:35:25Z",
+      "side": 1,
+      "message": "done.",
+      "parentUuid": "195e77c5_a5877133",
+      "revId": "11623ad04798ef038d03456d18aa167e52fbc971",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "334e4044_c68d4a31",
         "filename": "src/execution/riscv/simulator-riscv.cc",
         "patchSetId": 1
@@ -31,6 +49,24 @@
       "writtenOn": "2025-09-25T13:57:47Z",
       "side": 1,
       "message": "No underscores in this one?",
+      "revId": "11623ad04798ef038d03456d18aa167e52fbc971",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2895b6ea_6e18bb75",
+        "filename": "src/execution/riscv/simulator-riscv.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1860,
+      "author": {
+        "id": 4161775
+      },
+      "writtenOn": "2025-09-26T08:35:25Z",
+      "side": 1,
+      "message": "done.",
+      "parentUuid": "334e4044_c68d4a31",
       "revId": "11623ad04798ef038d03456d18aa167e52fbc971",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
