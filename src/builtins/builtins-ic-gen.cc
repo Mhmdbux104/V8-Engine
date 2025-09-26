@@ -35,6 +35,15 @@ void Builtins::Generate_LoadICBaseline(compiler::CodeAssemblerState* state) {
   AccessorAssembler assembler(state);
   assembler.GenerateLoadICBaseline();
 }
+
+#define GENERATE_LOAD_IC_HANDLER(Name)                                  \
+  void Builtins::Generate_##Name(compiler::CodeAssemblerState* state) { \
+    AccessorAssembler assembler(state);                                 \
+    assembler.Generate##Name();                                         \
+  }
+BUILTIN_LOAD_IC_HANDLER_LIST(GENERATE_LOAD_IC_HANDLER)
+#undef GENERATE_LOAD_IC_HANDLER
+
 void Builtins::Generate_LoadICTrampoline_Megamorphic(
     compiler::CodeAssemblerState* state) {
   AccessorAssembler assembler(state);
