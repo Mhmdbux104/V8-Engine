@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d37eaa63_1a9f1a92",
+        "filename": "src/codegen/riscv/macro-assembler-riscv.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5146,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-09-26T11:37:21Z",
+      "side": 1,
+      "message": "This was missing and we may have gotten instructions emitted between recording the relocation information and emitting the \u0027auipc\u0027 instruction. This would make reloc info would bind to the wrong instruction and would make future patching of the code target impossible.",
+      "revId": "702f5014a7b3225b59f735ecf3cb66131871077c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7620c306_c8b2e32b",
+        "filename": "src/codegen/riscv/macro-assembler-riscv.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5339,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-09-26T11:37:21Z",
+      "side": 1,
+      "message": "This offset could have been wrong if the we had gotten instructions emitted between computing the offset and doing the call.",
+      "revId": "702f5014a7b3225b59f735ecf3cb66131871077c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
