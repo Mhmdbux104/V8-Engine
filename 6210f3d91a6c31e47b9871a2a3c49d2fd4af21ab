@@ -69,6 +69,24 @@
       "parentUuid": "d6ccac24_2e8a1c81",
       "revId": "6210f3d91a6c31e47b9871a2a3c49d2fd4af21ab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36ad022f_c2926726",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2025-09-26T13:33:39Z",
+      "side": 1,
+      "message": "Thanks, I will land this CL.\n\nI think in theory this should always be better or the same as well, I\u0027m just saying that making it architecture dependent can give us some time to investigate where the regression on arm comes from.",
+      "parentUuid": "48330c04_c46a7b1d",
+      "revId": "6210f3d91a6c31e47b9871a2a3c49d2fd4af21ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
