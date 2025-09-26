@@ -449,6 +449,20 @@ T HeapObject::Acquire_ReadField(size_t offset) const
       reinterpret_cast<AtomicT*>(field_address(offset))));
 }
 
+template <class T>
+void HeapObject::Release_WriteField(size_t offset, T value)
+  requires((std::is_arithmetic_v<T> || std::is_enum_v<T>) &&
+           !std::is_floating_point_v<T>)
+{
+  // Pointer compression causes types larger than kTaggedSize to be
+  // unaligned. Atomic stores must be aligned.
+  DCHECK_IMPLIES(COMPRESS_POINTERS_BOOL, sizeof(T) <= kTaggedSize);
+  using AtomicT = typename base::AtomicTypeFromByteWidth<sizeof(T)>::type;
+  base::AsAtomicImpl<AtomicT>::Release_Store(
+      reinterpret_cast<AtomicT*>(field_address(offset)),
+      static_cast<AtomicT>(value));
+}
+
 // static
 template <typename CompareAndSwapImpl>
 Tagged<Object> HeapObject::SeqCst_CompareAndSwapField(

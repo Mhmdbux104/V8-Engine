@@ -208,7 +208,7 @@ void JSFunction::clear_dispatch_handle() {
 }
 void JSFunction::set_dispatch_handle(JSDispatchHandle handle,
                                      WriteBarrierMode mode) {
-  Relaxed_WriteField<JSDispatchHandle::underlying_type>(kDispatchHandleOffset,
+  Release_WriteField<JSDispatchHandle::underlying_type>(kDispatchHandleOffset,
                                                         handle.value());
   CONDITIONAL_JS_DISPATCH_HANDLE_WRITE_BARRIER(*this, handle, mode);
 }
