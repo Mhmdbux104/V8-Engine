@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65c70ec8_5a68198c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-09-26T09:51:34Z",
+      "side": 1,
+      "message": "LGTM! Thanks!",
+      "revId": "41373b65202fdbc8607287872f855c26560b4238",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29840673_5a022d0d",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4547,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-09-26T09:51:34Z",
+      "side": 1,
+      "message": "Nit: Actually, it is guaranteed that we have emitted CheckHoleyFloat64IsSmi.\n\nSince this is a Float64Constant, we can actually do the check statically.\nIe in BuildCheckSmi, we can do a TryGetInt32Constant() (this checks if the float64 fits in int32 if it is a Float64Constant), check if it fits in a smi and not emit CheckHoleyFloat64IsSmi.\n\nThis could be done in a followup.",
+      "range": {
+        "startLine": 4547,
+        "startChar": 18,
+        "endLine": 4547,
+        "endChar": 31
+      },
+      "revId": "41373b65202fdbc8607287872f855c26560b4238",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
