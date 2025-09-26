@@ -16,6 +16,69 @@
       "message": "PTAL; I think I\u0027ll only land this next week after the branch, to avoid accidentally disturbing our histograms for a full milestone. I\u0027ll then check histograms on Canary to make sure we get roughly the same data as before.",
       "revId": "0855e3bed26b9cf43b8b10b8762de6f83cf882d2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4acf788b_c862e79b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-09-26T11:59:11Z",
+      "side": 1,
+      "message": "LGTM with a nit.",
+      "revId": "0855e3bed26b9cf43b8b10b8762de6f83cf882d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c11afd72_845e8c0b",
+        "filename": "src/wasm/wasm-code-manager.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 563,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-09-26T11:59:11Z",
+      "side": 1,
+      "message": "I don\u0027t think this is an improvement, but I don\u0027t want to spend time arguing about it.",
+      "range": {
+        "startLine": 563,
+        "startChar": 27,
+        "endLine": 563,
+        "endChar": 29
+      },
+      "revId": "0855e3bed26b9cf43b8b10b8762de6f83cf882d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4dd25a4_620a88a6",
+        "filename": "src/wasm/wasm-import-wrapper-cache.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-09-26T11:59:11Z",
+      "side": 1,
+      "message": "That seems outdated, given that we check for `!triggering_isolate` below.",
+      "range": {
+        "startLine": 57,
+        "startChar": 3,
+        "endLine": 57,
+        "endChar": 43
+      },
+      "revId": "0855e3bed26b9cf43b8b10b8762de6f83cf882d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
