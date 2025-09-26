@@ -104,6 +104,24 @@
       "parentUuid": "373f7f6c_4c1087b2",
       "revId": "42ba3fe25d5bf4c4640161bb8569af8902cfacac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc1da934_e58402d2",
+        "filename": "include/v8-profiler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 976,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-09-26T11:49:41Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "d96842d7_3d8d96d5",
+      "revId": "42ba3fe25d5bf4c4640161bb8569af8902cfacac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
