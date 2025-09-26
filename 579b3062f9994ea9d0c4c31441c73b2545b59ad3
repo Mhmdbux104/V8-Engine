@@ -97,6 +97,30 @@
       },
       "revId": "579b3062f9994ea9d0c4c31441c73b2545b59ad3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28a2d0d8_0db510be",
+        "filename": "src/maglev/maglev-kna-processor.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-26T09:17:50Z",
+      "side": 1,
+      "message": "Ok sounds good :)",
+      "parentUuid": "f969030c_4a380d9e",
+      "range": {
+        "startLine": 63,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 79
+      },
+      "revId": "579b3062f9994ea9d0c4c31441c73b2545b59ad3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
