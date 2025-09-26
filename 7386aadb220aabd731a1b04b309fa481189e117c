@@ -16,6 +16,29 @@
       "message": "Adding @mlippautz@chromium.org for the change to sandbox/js-dispatch-table-inl.h.",
       "revId": "7386aadb220aabd731a1b04b309fa481189e117c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3680ef96_fa2dbb37",
+        "filename": "src/sandbox/js-dispatch-table-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-09-26T07:21:59Z",
+      "side": 1,
+      "message": "This is already part of the switch below on L373. What makes this necessary here?",
+      "range": {
+        "startLine": 338,
+        "startChar": 1,
+        "endLine": 338,
+        "endChar": 6
+      },
+      "revId": "7386aadb220aabd731a1b04b309fa481189e117c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
