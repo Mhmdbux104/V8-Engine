@@ -2506,7 +2506,15 @@ HEAP_ACCESSOR_C(JSFunction, JSDispatchHandle, dispatch_handle)
 #undef JSFUNCTION_BIMODAL_ACCESSOR_WITH_DEP_C
 
 OptionalCodeRef JSFunctionRef::code(JSHeapBroker* broker) const {
-  return TryMakeRef(broker, object()->code(broker->isolate()));
+  Tagged<Object> maybe_code =
+      object()->raw_code(broker->isolate(), kAcquireLoad);
+  Tagged<Code> code;
+  if (!TryCast(maybe_code, &code)) {
+    DCHECK_EQ(maybe_code,
+              Tagged<Smi>(Smi::uninitialized_deserialization_value()));
+    return {};
+  }
+  return TryMakeRef(broker, code);
 }
 
 NativeContextRef JSFunctionRef::native_context(JSHeapBroker* broker) const {
