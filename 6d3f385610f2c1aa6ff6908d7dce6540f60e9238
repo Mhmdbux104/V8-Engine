@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e37f1118_09b16290",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-09-26T09:35:23Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "6d3f385610f2c1aa6ff6908d7dce6540f60e9238",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8855e00_b4685eac",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1781,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-09-26T09:35:23Z",
+      "side": 1,
+      "message": "```suggestion\n    PrintF(\"[Sparkplug] discarding all baseline code\\n\");\n```",
+      "range": {
+        "startLine": 1781,
+        "startChar": 52,
+        "endLine": 1781,
+        "endChar": 53
+      },
+      "revId": "6d3f385610f2c1aa6ff6908d7dce6540f60e9238",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
