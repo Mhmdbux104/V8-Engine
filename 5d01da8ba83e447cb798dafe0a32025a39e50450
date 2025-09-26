@@ -52,6 +52,24 @@
       "parentUuid": "2ce50cdd_83b2fcb8",
       "revId": "5d01da8ba83e447cb798dafe0a32025a39e50450",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "afeb697b_3713a1ba",
+        "filename": "src/objects/js-date-time-format.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1733,
+      "author": {
+        "id": 1157920
+      },
+      "writtenOn": "2025-09-26T07:57:52Z",
+      "side": 1,
+      "message": "Marked as resolved.",
+      "parentUuid": "4958830b_f67881fe",
+      "revId": "5d01da8ba83e447cb798dafe0a32025a39e50450",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
