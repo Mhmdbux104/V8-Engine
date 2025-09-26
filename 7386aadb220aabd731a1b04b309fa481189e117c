@@ -39,6 +39,30 @@
       },
       "revId": "7386aadb220aabd731a1b04b309fa481189e117c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71b269e8_606d9c0e",
+        "filename": "src/sandbox/js-dispatch-table-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-09-26T11:22:22Z",
+      "side": 1,
+      "message": "You are right, this change does not seem necessary anymore. There have been several changes to this file recently and at some point we saw a number of tests failing in jitless mode with this call stack:\n```\n#\n# Fatal error in , line 0\n# Check failed: IsCompatibleCode(new_code, parameter_count).\n#\n#\n#\n#FailureMessage Object: 0000009669BFD530\n\u003d\u003d\u003d\u003d C stack trace \u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\n\tv8::base::debug::StackTrace::StackTrace [0x0x7ff6abf9971b+27] (D:\\a\\_work\\e\\v8\\src\\base\\debug\\stack_trace_win.cc:173)\n\tv8::platform::`anonymous namespace\u0027::PrintStackTrace [0x0x7ff6abf093a7+39] (D:\\a\\_work\\e\\v8\\src\\libplatform\\default-platform.cc:28)\n\tV8_Fatal [0x0x7ff6abefe9a7+295] (D:\\a\\_work\\e\\v8\\src\\base\\logging.cc:214)\n\tv8::internal::JSDispatchTable::TryAllocateAndInitializeEntry [0x0x7ff6aac07313+499] (D:\\a\\_work\\e\\v8\\src\\sandbox\\js-dispatch-table-inl.h:171)\n\tv8::internal::FactoryBase\u003cv8::internal::Factory\u003e::NewJSDispatchHandle [0x0x7ff6aabffe09+137] (D:\\a\\_work\\e\\v8\\src\\heap\\factory-base.cc:1496)\n\tv8::internal::Factory::JSFunctionBuilder::BuildRaw [0x0x7ff6aac1efbc+1148] (D:\\a\\_work\\e\\v8\\src\\heap\\factory.cc:4970)\n\tv8::internal::Factory::JSFunctionBuilder::Build [0x0x7ff6aac1196a+138] (D:\\a\\_work\\e\\v8\\src\\heap\\factory.cc:4832)\n\tv8::internal::WasmExportedFunction::New [0x0x7ff6ab51b419+1177] (D:\\a\\_work\\e\\v8\\src\\wasm\\wasm-objects.cc:3037)\n\tv8::internal::WasmTrustedInstanceData::GetOrCreateFuncRef [0x0x7ff6ab5147bb+843] (D:\\a\\_work\\e\\v8\\src\\wasm\\wasm-objects.cc:2055)\n\tv8::internal::wasm::InstanceBuilder::ProcessExports [0x0x7ff6ab49bffd+1181] (D:\\a\\_work\\e\\v8\\src\\wasm\\module-instantiate.cc:2531)\n\tv8::internal::wasm::InstanceBuilder::Build_Phase1 [0x0x7ff6ab49a2d9+3961] (D:\\a\\_work\\e\\v8\\src\\wasm\\module-instantiate.cc:1413)\n\tv8::internal::wasm::InstanceBuilder::Build [0x0x7ff6ab498856+470] (D:\\a\\_work\\e\\v8\\src\\wasm\\module-instantiate.cc:1077)\n\tv8::internal::wasm::InstantiateToInstanceObject [0x0x7ff6ab4981e3+195] (D:\\a\\_work\\e\\v8\\src\\wasm\\module-instantiate.cc:1019)\n\tv8::internal::wasm::WasmEngine::SyncInstantiate [0x0x7ff6ab4ddbc9+409] (D:\\a\\_work\\e\\v8\\src\\wasm\\wasm-engine.cc:756)\n\tv8::internal::wasm::WebAssemblyInstance [0x0x7ff6ab4f5e06+582] (D:\\a\\_work\\e\\v8\\src\\wasm\\wasm-js.cc:3196)\n\tv8::internal::FunctionCallbackArguments::CallOrConstruct [0x0x7ff6aaa2b321+305] (D:\\a\\_work\\e\\v8\\src\\api\\api-arguments-inl.h:94)\n\tv8::internal::`anonymous namespace\u0027::HandleApiCallHelper\u003c1\u003e [0x0x7ff6aaa2a77b+379] (D:\\a\\_work\\e\\v8\\src\\builtins\\builtins-api.cc:106)\n\tv8::internal::Builtin_Impl_HandleApiConstruct [0x0x7ff6aaa29e79+201] (D:\\a\\_work\\e\\v8\\src\\builtins\\builtins-api.cc:135)\n\tv8::internal::Builtin_HandleApiConstruct [0x0x7ff6aaa29ad0+48] (D:\\a\\_work\\e\\v8\\src\\builtins\\builtins-api.cc:126)\n\tBuiltins_CEntry_Return1_ArgvOnStack_BuiltinExit [0x0x7ff6ac2c8b7a+58]\n\tBuiltins_InterpreterPushArgsThenFastConstructFunction [0x0x7ff6ac2be973+691]\n\tBuiltins_ConstructHandler [0x0x7ff6ac27a500+192]\n        [...]\n\nCommand: out\\Debug_x64\\d8.exe --test test\\mjsunit\\mjsunit.js test\\mjsunit\\wasm\\futex.js --random-seed\u003d-46250982 --nohard-abort --testing-d8-test-runner --jitless --wasm-jitless-if-available-for-testing --allow-natives-syntax\n--- FAILED ---\n```\nBut I see that the tests are not failing anymore.",
+      "parentUuid": "3680ef96_fa2dbb37",
+      "range": {
+        "startLine": 338,
+        "startChar": 1,
+        "endLine": 338,
+        "endChar": 6
+      },
+      "revId": "7386aadb220aabd731a1b04b309fa481189e117c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
