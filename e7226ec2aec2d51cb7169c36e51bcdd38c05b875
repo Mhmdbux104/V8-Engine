@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f275f03_0ec1bdea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-09-26T10:47:46Z",
+      "side": 1,
+      "message": "Thanks for the review!",
+      "revId": "e7226ec2aec2d51cb7169c36e51bcdd38c05b875",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "960943fe_84bbaf6f",
@@ -31,6 +48,30 @@
       "writtenOn": "2025-09-26T08:26:57Z",
       "side": 1,
       "message": "Do we ever create a VO without ObjectLayout?\nI guess this could also be a `const vobj::ObjectLayout\u0026` to avoid nullptr issues.\nIt could be a follow up...",
+      "range": {
+        "startLine": 6727,
+        "startChar": 0,
+        "endLine": 6727,
+        "endChar": 53
+      },
+      "revId": "e7226ec2aec2d51cb7169c36e51bcdd38c05b875",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80b6f6c0_d0b4d107",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 6727,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-09-26T10:47:46Z",
+      "side": 1,
+      "message": "It could, yes, but I don\u0027t see much difference vs. the current impl with a DCHECK_NOT_NULL. We never dynamically select an ObjectLayout.",
+      "parentUuid": "960943fe_84bbaf6f",
       "range": {
         "startLine": 6727,
         "startChar": 0,
