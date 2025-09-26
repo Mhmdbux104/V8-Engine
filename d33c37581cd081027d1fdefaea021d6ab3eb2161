@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1553a461_88222412",
+        "filename": "src/compiler/turboshaft/turbolev-graph-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5503,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-09-26T08:26:57Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "6cc6b845_e8d2b8ab",
+      "revId": "d33c37581cd081027d1fdefaea021d6ab3eb2161",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "68d9a5e6_a51cf3e9",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-09-23T11:07:37Z",
       "side": 1,
       "message": "Here: again the hole conversion, and NewHeapNumberFromBits, whereas BuildNestedValue just does NewNumber (including smi canonicalization and I suppose without preserving the bit pattern).\n\nMaybe we could pull these things into AddVirtualObjectNestedValue/BuildNestedValue and just take the normal paths instead..",
+      "revId": "d33c37581cd081027d1fdefaea021d6ab3eb2161",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da336a49_783963ed",
+        "filename": "src/maglev/maglev-code-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1527,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-09-26T08:26:57Z",
+      "side": 1,
+      "message": "I guess the advantage of using `GetDeoptLiteral(roots.the_hole_value()))` is a smaller `TranslationArray`. We could probably avoid creating the HN here as well... I don\u0027t know why we do it. My guess the deoptimizer unwraps the HN. Maybe we could send the raw values instead.\n\nBuildNestedValue probably doesn\u0027t care about holes, but I am not sure.\n\nMaking the code more consistent in all code paths sgtm.",
+      "parentUuid": "68d9a5e6_a51cf3e9",
       "revId": "d33c37581cd081027d1fdefaea021d6ab3eb2161",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
