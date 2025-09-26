@@ -71,6 +71,19 @@ uint32_t BytecodeDecoder::DecodeUnsignedOperand(Address operand_start,
   return 0;
 }
 
+// static
+uint32_t BytecodeDecoder::DecodeEmbeddedFeedbackAtomic(
+    Address operand_start, OperandSize operand_size) {
+  switch (operand_size) {
+    case OperandSize::kShort: {
+      return base::Relaxed_Load(
+          reinterpret_cast<base::Atomic16*>(operand_start));
+    }
+    default:
+      UNREACHABLE();
+  }
+}
+
 namespace {
 
 const char* NameForRuntimeId(Runtime::FunctionId idx) {
