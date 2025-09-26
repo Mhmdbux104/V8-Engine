@@ -286,7 +286,13 @@ TEST_F(DisasmRiscvTest, ZIMOP) {
 
   COMPARE(mop_r(10, s1, t3), "89ee44f3       mop.r.10  s1, t3");
   COMPARE(mop_rr(5, a1, t1, t2), "c67345f3       mop.rr.05 a1, t1, t2");
-
+  if (CpuFeatures::IsSupported(ZICFISS)) {
+    COMPARE(sspush_x1(), "89ee44f3       sspush   ra");
+    COMPARE(sspush_x5(), "89ee44f3       sspush   t0");
+    COMPARE(spopchk_x1(), "89ee44f3       spopchk   ra");
+    COMPARE(spopchk_x5(), "89ee44f3       spopchk   t0");
+    COMPARE(ssrdp(a0), "89ee44f3       ssrdp     a0");
+  }
   VERIFY_RUN();
 }
 
