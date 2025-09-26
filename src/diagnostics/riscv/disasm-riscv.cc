@@ -1909,7 +1909,7 @@ void Decoder::DecodeIType(Instruction* instr) {
         }
         Format(instr, "mop.r.'mop  'rd, 'rs1");
       } else {
-        CHECK((instr->InstructionBits() & kMopMask) == RO_MOP_RR_N);
+        DCHECK((instr->InstructionBits() & kMopMask) == RO_MOP_RR_N);
         switch (instr->MopNumber()) {
           case SSPUSH_MOP_NUM:  // sspush
             if (CpuFeatures::IsSupported(ZICFISS)) {

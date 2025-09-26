@@ -5508,9 +5508,44 @@ void Simulator::DecodeRVIType() {
     }
     case RO_MOP: {
       if ((instr_.InstructionBits() & kMopMask) == RO_MOP_R_N) {
+        switch (instr_.MopNumber()) {
+          case SSPOPCHK_MOP_NUM:
+            if (CpuFeatures::IsSupported(ZICFISS)) {
+              if (instr_.RdValue() == zero_reg.code()) {  // sspopchk
+                auto temp = ReadMem<intptr_t>(csr_ssp_, instr_.instr());
+                if (temp != rs1()) {
+                  base::OS::Abort();
+                } else {
+                  csr_ssp_ += xlen / 8;
+                }
+                return;
+              } else {  // ssrdp
+                DCHECK(instr_.Rs2Value() == zero_reg.code());
+                UNIMPLEMENTED_RISCV();
+                return;
+              }
+            }
+            break;
+          default:
+            break;
+        }
         set_rd(0);
       } else {
         CHECK((instr_.InstructionBits() & kMopMask) == RO_MOP_RR_N);
+        switch (instr->MopNumber()) {
+          case SSPUSH_MOP_NUM:  // sspush
+            if (CpuFeatures::IsSupported(ZICFISS)) {
+              if (csr_ssp_ <= shadow_stack_.start()) {
+                UNIMPLEMENTED_RISCV();
+              }
+              auto addr = csr_ssp_ - xlen / 8;
+              WriteMem<intptr_t>(addr, rs2(), instr_.instr());
+              return;
+            }
+            break;
+          default:
+            break;
+        }
         set_rd(0);
       }
       break;

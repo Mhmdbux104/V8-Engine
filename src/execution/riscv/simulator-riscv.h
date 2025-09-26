@@ -1170,6 +1170,9 @@ class Simulator : public SimulatorBase {
   // Floating-point control and status register.
   uint32_t FCSR_;
 
+  base::EmbeddedVector<intptr_t, 1024> shadow_stack_;
+  inptr_t csr_ssp_ = shadow_stack_.end();  // Shadow stack pointer
+
 #ifdef CAN_USE_RVV_INSTRUCTIONS
   // RVV registers
   __int128_t Vregister_[kNumVRegisters];
