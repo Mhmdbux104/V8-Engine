@@ -16,6 +16,40 @@
       "message": "ptal",
       "revId": "897c91538afe191d9a5fdd8e343f9c3846ee33a3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ac6914f_72773ac7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-09-26T12:08:33Z",
+      "side": 1,
+      "message": "Good catch! LGTM",
+      "revId": "897c91538afe191d9a5fdd8e343f9c3846ee33a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2601320d_865f557d",
+        "filename": "src/heap/scavenger.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1092,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-09-26T12:08:33Z",
+      "side": 1,
+      "message": "Nit: We could split this condition up a bit, now that we have this in its own function. Something like:\n\n```\nif (!InYoungGeneration(object)) return true;\n...\n```",
+      "revId": "897c91538afe191d9a5fdd8e343f9c3846ee33a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
