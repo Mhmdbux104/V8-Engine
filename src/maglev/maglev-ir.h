@@ -6699,7 +6699,7 @@ class VirtualObject : public FixedInputValueNodeT<0, VirtualObject> {
 
  private:
   // TODO(jgruber): remove this once all are ported.
-  bool is_new_style_vobj() const {
+  constexpr bool is_new_style_vobj() const {
     return object_layout_ != vobj::kNoObjectLayout;
   }
 
