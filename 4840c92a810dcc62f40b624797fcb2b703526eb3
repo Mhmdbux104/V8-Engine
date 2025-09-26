@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3454d6ba_7ee6d69a",
+        "filename": "src/compiler/turboshaft/builtin-call-descriptors.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2025-09-26T07:48:25Z",
+      "side": 1,
+      "message": "Using a base class to solve this caused some issues on our side that\u0027s why I went away from that. I would prefer if we could find a different solution.\n\nIf the problem is just from the nested struct, we can easily just change `struct builtin` to `namespace builtin`, which I was considering to do anyway. Can you please check if this would solve the issue?",
+      "range": {
+        "startLine": 69,
+        "startChar": 2,
+        "endLine": 69,
+        "endChar": 23
+      },
+      "revId": "4840c92a810dcc62f40b624797fcb2b703526eb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
