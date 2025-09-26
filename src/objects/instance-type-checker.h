@@ -97,7 +97,35 @@ static_assert(kNonJsReceiverMapLimit != 0 &&
 constexpr Tagged_t kNonJsReceiverMapLimit = 0x0;
 
 #endif  // V8_STATIC_ROOTS_BOOL
+
 }  // namespace InstanceTypeChecker
+
+#if 0
+template<typename T>
+inline constexpr std::pair<InstanceType, InstanceType> GetInstanceType();
+#define GET_SINGLE(cls, itype)                           \
+  class cls;                                             \
+  template <>                                            \
+  inline constexpr std::pair<InstanceType, InstanceType> \
+  GetInstanceType<cls>() {                               \
+    return {itype, itype};                               \
+  }
+INSTANCE_TYPE_CHECKERS_SINGLE(GET_SINGLE)
+#undef GET_SINGLE
+
+
+struct HashTable;
+struct SmallOrderedHashTable;
+
+#define GET_RANGE(cls, itype_first, itype_last)          \
+  template <>                                            \
+  inline constexpr std::pair<InstanceType, InstanceType> \
+  GetInstanceType<cls>() {                               \
+    return {itype_first, itype_last};                    \
+  }
+INSTANCE_TYPE_CHECKERS_RANGE(GET_RANGE)
+#undef GET_RANGE
+#endif
 
 }  // namespace internal
 }  // namespace v8

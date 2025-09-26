@@ -1311,12 +1311,12 @@ DEFINE_BOOL(
     "make OptimizeMaglevOnNextCall optimize to turbofan instead of maglev")
 
 DEFINE_STRING(turbo_filter, "*", "optimization filter for TurboFan compiler")
-DEFINE_BOOL(trace_turbo, false, "trace generated TurboFan IR")
+DEFINE_BOOL(trace_turbo, true, "trace generated TurboFan IR")
 DEFINE_NEG_IMPLICATION(trace_turbo, concurrent_builtin_generation)
 DEFINE_WEAK_IMPLICATION(trace_turbo, concurrent_turbo_tracing)
 DEFINE_STRING(trace_turbo_path, nullptr,
               "directory to dump generated TurboFan IR to")
-DEFINE_STRING(trace_turbo_filter, "*",
+DEFINE_STRING(trace_turbo_filter, "ToString",
               "filter for tracing turbofan compilation")
 DEFINE_BOOL(trace_turbo_graph, false, "trace generated TurboFan graphs")
 DEFINE_NEG_IMPLICATION(trace_turbo_graph, concurrent_builtin_generation)

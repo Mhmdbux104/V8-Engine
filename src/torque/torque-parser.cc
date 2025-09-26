@@ -49,6 +49,8 @@ class BuildFlags : public base::ContextualClass<BuildFlags> {
     build_flags_["V8_EXTERNAL_CODE_SPACE"] = V8_EXTERNAL_CODE_SPACE_BOOL;
     build_flags_["TAGGED_SIZE_8_BYTES"] = TargetArchitecture::TaggedSize() == 8;
     build_flags_["V8_ENABLE_UNDEFINED_DOUBLE"] = V8_UNDEFINED_DOUBLE_BOOL;
+    build_flags_["V8_ENABLE_EXPERIMENTAL_TSA_BUILTINS"] =
+        V8_ENABLE_EXPERIMENTAL_TSA_BUILTINS;
 #ifdef V8_INTL_SUPPORT
     build_flags_["V8_INTL_SUPPORT"] = true;
 #else
@@ -973,9 +975,9 @@ int GetAnnotationValue(const AnnotationSet& annotations, const char* name,
 
 std::optional<ParseResult> MakeTorqueBuiltinDeclaration(
     ParseResultIterator* child_results) {
-  AnnotationSet annotations(child_results,
-                            {ANNOTATION_CUSTOM_INTERFACE_DESCRIPTOR},
-                            {ANNOTATION_IF, ANNOTATION_INCREMENT_USE_COUNTER});
+  AnnotationSet annotations(
+      child_results, {ANNOTATION_CUSTOM_INTERFACE_DESCRIPTOR},
+      {ANNOTATION_IF, ANNOTATION_IFNOT, ANNOTATION_INCREMENT_USE_COUNTER});
   const bool has_custom_interface_descriptor =
       annotations.Contains(ANNOTATION_CUSTOM_INTERFACE_DESCRIPTOR);
   std::optional<std::string> use_counter_name =
@@ -1010,6 +1012,11 @@ std::optional<ParseResult> MakeTorqueBuiltinDeclaration(
   if (std::optional<std::string> condition =
           annotations.GetStringParam(ANNOTATION_IF)) {
     if (!BuildFlags::GetFlag(*condition, ANNOTATION_IF)) {
+      return ParseResult{std::move(results)};
+    }
+  } else if (std::optional<std::string> neg_condition =
+                 annotations.GetStringParam(ANNOTATION_IFNOT)) {
+    if (BuildFlags::GetFlag(*neg_condition, ANNOTATION_IFNOT)) {
       return ParseResult{std::move(results)};
     }
   }
@@ -1326,6 +1333,8 @@ std::optional<ParseResult> ProcessTorqueImportDeclaration(
 
 std::optional<ParseResult> MakeExternalBuiltin(
     ParseResultIterator* child_results) {
+  AnnotationSet annotations(child_results, {},
+                            {ANNOTATION_IF, ANNOTATION_IFNOT});
   auto transitioning = child_results->NextAs<bool>();
   auto js_linkage = child_results->NextAs<bool>();
   auto name = child_results->NextAs<Identifier*>();
@@ -1338,6 +1347,17 @@ std::optional<ParseResult> MakeExternalBuiltin(
       transitioning, js_linkage, name, args, return_type);
   if (!generic_parameters.empty()) {
     Error("External builtins cannot be generic.");
+  }
+  if (std::optional<std::string> condition =
+          annotations.GetStringParam(ANNOTATION_IF)) {
+    if (!BuildFlags::GetFlag(*condition, ANNOTATION_IF)) {
+      return {};
+    }
+  } else if (std::optional<std::string> neg_condition =
+                 annotations.GetStringParam(ANNOTATION_IFNOT)) {
+    if (BuildFlags::GetFlag(*neg_condition, ANNOTATION_IFNOT)) {
+      return {};
+    }
   }
   return ParseResult{result};
 }
@@ -2909,7 +2929,7 @@ struct TorqueGrammar : Grammar {
             TryOrDefault<GenericParameters>(&genericParameters),
             &typeListMaybeVarArgs, &returnType, optionalLabelList, Token(";")},
            MakeExternalMacro),
-      Rule({Token("extern"), CheckIf(Token("transitioning")),
+      Rule({annotations, Token("extern"), CheckIf(Token("transitioning")),
             CheckIf(Token("javascript")), Token("builtin"), &name,
             TryOrDefault<GenericParameters>(&genericParameters),
             &typeListMaybeVarArgs, &returnType, Token(";")},

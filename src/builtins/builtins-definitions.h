@@ -14,6 +14,8 @@
 namespace v8 {
 namespace internal {
 
+#define IGNORE_BUILTIN(...)
+
 #ifdef V8_ENABLE_EXPERIMENTAL_TSA_BUILTINS
 // EXPAND is needed to work around MSVC's broken __VA_ARGS__ expansion.
 #define IF_TSA(TSA_MACRO, CSA_MACRO, ...) EXPAND(TSA_MACRO(__VA_ARGS__))
@@ -1115,6 +1117,7 @@ constexpr int kGearboxGenericBuiltinIdOffset = -2;
   TFJ(StringPrototypeSplit, kDontAdaptArgumentsSentinel)                       \
   /* ES6 #sec-string.raw */                                                    \
   CPP(StringRaw, kDontAdaptArgumentsSentinel)                                  \
+  IF_TSA(TFC_TSA, IGNORE_BUILTIN, ToString, ToString)                          \
                                                                                \
   /* Symbol */                                                                 \
   /* ES #sec-symbol-constructor */                                             \
@@ -2299,8 +2302,6 @@ constexpr int kGearboxGenericBuiltinIdOffset = -2;
   V(PromiseTry)                                      \
   V(ResolvePromise)                                  \
   V(AsyncDisposeFromSyncDispose)
-
-#define IGNORE_BUILTIN(...)
 
 #define BUILTIN_LIST_C(V)                                                      \
   BUILTIN_LIST(V, IGNORE_BUILTIN, IGNORE_BUILTIN, IGNORE_BUILTIN,              \

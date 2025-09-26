@@ -8,7 +8,10 @@
 #include "src/compiler/globals.h"
 #include "src/compiler/turboshaft/representations.h"
 #include "src/compiler/turboshaft/string-view.h"
+#include "src/compiler/turboshaft/typeswitch.h"
 #include "src/compiler/write-barrier-kind.h"
+#include "src/objects/instance-type-inl.h"
+#include "src/objects/instance-type.h"
 #include "src/objects/string.h"
 #include "src/objects/tagged-field.h"
 
@@ -148,9 +151,34 @@ class StringBuiltinsAssemblerTS
                             Zone* phase_zone)
       : Base(data, graph, phase_zone) {}
   using Base::Asm;
+
+  V<String> ToStringImpl(V<Context> context, V<Object> o) {
+    TYPESWITCH(o) {
+      CASE(V<Number>, num) : { DebugPrint("CASE Number: ", num); }
+      CASE(V<String>, str) : { DebugPrint("CASE String: ", str); }
+      CASE(V<Oddball>, oddball) : { DebugPrint("CASE Oddball: ", oddball); }
+      CASE(V<JSReceiver>, receiver) : {
+        DebugPrint("CASE JSReceiver: ", receiver);
+      }
+      CASE(V<Symbol>, symbol) : { DebugPrint("CASE Symbol: ", symbol); }
+      CASE(V<Object>, obj) : { DebugPrint("CASE Object: ", obj); }
+    }
+
+    return StringFromSingleCodePoint(Word32Constant(static_cast<uint32_t>('A')),
+                                     UnicodeEncoding::UTF16);
+  }
 };
 
 #ifdef V8_ENABLE_EXPERIMENTAL_TSA_BUILTINS
+
+TS_BUILTIN(ToString, StringBuiltinsAssemblerTS) {
+  auto context = Parameter<Context>(Descriptor::kContext);
+  auto o = Parameter<Object>(Descriptor::kO);
+
+  // Return(StringFromSingleCodePoint(Word32Constant(static_cast<uint32_t>('A')),
+  // UnicodeEncoding::UTF16));
+  Return(ToStringImpl(context, o));
+}
 
 TS_BUILTIN(StringFromCodePointAt, StringBuiltinsAssemblerTS) {
   auto receiver = Parameter<String>(Descriptor::kReceiver);

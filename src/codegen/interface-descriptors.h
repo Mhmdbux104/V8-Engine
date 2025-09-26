@@ -21,6 +21,12 @@ namespace internal {
   BUILTIN_LIST_FROM_TORQUE(IGNORE_BUILTIN, IGNORE_BUILTIN, V, IGNORE_BUILTIN, \
                            IGNORE_BUILTIN, IGNORE_BUILTIN)
 
+#ifdef V8_ENABLE_EXPERIMENTAL_TSA_BUILTINS
+#define TSA_BUILTIN_LIST_TFC(V) V(ToString)
+#else
+#define TSA_BUILTIN_LIST_TFC(V)
+#endif  // V8_ENABLE_EXPERIMENTAL_TSA_BUILTINS
+
 #define INTERFACE_DESCRIPTOR_LIST(V)                 \
   V(Abort)                                           \
   V(AddStringConstantInternalizeWithVector)          \
@@ -163,7 +169,8 @@ namespace internal {
   IF_TSAN(V, TSANLoad)                               \
   IF_TSAN(V, TSANStore)                              \
   BUILTIN_LIST_TFS(V)                                \
-  TORQUE_BUILTIN_LIST_TFC(V)
+  TORQUE_BUILTIN_LIST_TFC(V)                         \
+  TSA_BUILTIN_LIST_TFC(V)
 
 enum class StackArgumentOrder {
   kDefault,  // Arguments in the stack are pushed in the default/stub order (the
@@ -2956,6 +2963,19 @@ DEFINE_DEBUG_PRINT_BUILTIN_DESCRIPTOR(Float64, MachineType::Float64)
   };
 BUILTIN_LIST_TFS(DEFINE_TFS_BUILTIN_DESCRIPTOR)
 #undef DEFINE_TFS_BUILTIN_DESCRIPTOR
+
+#ifdef V8_ENABLE_EXPERIMENTAL_TSA_BUILTINS
+class ToStringDescriptor
+    : public StaticCallInterfaceDescriptor<ToStringDescriptor> {
+ public:
+  INTERNAL_DESCRIPTOR()
+  SANDBOXING_MODE(kSandboxed)
+  DEFINE_RESULT_AND_PARAMETERS(1, kO)
+  DEFINE_RESULT_AND_PARAMETER_TYPES(MachineType::TaggedPointer(),
+                                    MachineType::AnyTagged())
+  DECLARE_DEFAULT_DESCRIPTOR(ToStringDescriptor)
+};
+#endif  // V8_ENABLE_EXPERIMENTAL_TSA_BUILTINS
 
 // This file contains interface descriptor class definitions for builtins
 // defined in Torque. It is included here because the class definitions need to
