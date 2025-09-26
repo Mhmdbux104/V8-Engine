@@ -305,7 +305,6 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase,
 
   static bool IsConstantPoolAt(Instruction* instr);
   static int ConstantPoolSizeAt(Instruction* instr);
-  // See Assembler::CheckConstPool for more info.
   void EmitPoolGuard();
 
   void FinishCode() { ForceConstantPoolEmissionWithoutJump(); }
@@ -473,23 +472,24 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase,
     return SizeOfCodeGeneratedSince(label) / kInstrSize;
   }
 
-  // Class for scoping postponing the trampoline pool generation.
-  class V8_NODISCARD BlockTrampolinePoolScope {
+  // Blocks the trampoline pool and constant pools emissions. Emits pools if
+  // necessary to ensure that {margin} more bytes can be emitted without
+  // triggering pool emission.
+  class V8_NODISCARD BlockPoolsScope {
    public:
     // We leave space for a number of trampoline pool slots, so we do not
     // have to pass in an explicit margin for all scopes.
     static constexpr int kGap = kTrampolineSlotsSize * 16;
 
-    explicit BlockTrampolinePoolScope(Assembler* assem, int margin = 0)
-        : assem_(assem), margin_(margin) {
-      if (margin > 0) {
-        assem->CheckTrampolinePoolQuick(margin);
-      }
-      assem->StartBlockTrampolinePool();
-      start_offset_ = assem->pc_offset();
+    explicit BlockPoolsScope(Assembler* assem, int margin = 0)
+        : BlockPoolsScope(assem, true, margin) {}
+
+    BlockPoolsScope(Assembler* assem, PoolEmissionCheck check, int margin = 0)
+        : BlockPoolsScope(assem, false, margin) {
+      DCHECK_EQ(PoolEmissionCheck::kSkip, check);
     }
 
-    ~BlockTrampolinePoolScope() {
+    ~BlockPoolsScope() {
       int generated = assem_->pc_offset() - start_offset_;
       USE(generated);  // Only used in DCHECK.
       int allowed = margin_;
@@ -503,26 +503,13 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase,
     Assembler* const assem_;
     const int margin_;
     int start_offset_;
-    DISALLOW_IMPLICIT_CONSTRUCTORS(BlockTrampolinePoolScope);
-  };
 
-  class V8_NODISCARD BlockPoolsScope {
-   public:
-    // Block Trampoline Pool and Constant Pool. Emits pools if necessary to
-    // ensure that {margin} more bytes can be emitted without triggering pool
-    // emission.
-    explicit BlockPoolsScope(Assembler* assem, int margin = 0)
-        : block_const_pool_(assem, margin),
-          block_trampoline_pool_(assem, margin) {}
+    BlockPoolsScope(Assembler* assem, bool check_constant_pool, int margin)
+        : assem_(assem), margin_(margin) {
+      assem->StartBlockTrampolinePool(check_constant_pool, margin);
+      start_offset_ = assem->pc_offset();
+    }
 
-    BlockPoolsScope(Assembler* assem, PoolEmissionCheck check, int margin = 0)
-        : block_const_pool_(assem, check),
-          block_trampoline_pool_(assem, margin) {}
-    ~BlockPoolsScope() {}
-
-   private:
-    ConstantPool::BlockScope block_const_pool_;
-    BlockTrampolinePoolScope block_trampoline_pool_;
     DISALLOW_IMPLICIT_CONSTRUCTORS(BlockPoolsScope);
   };
 
@@ -585,8 +572,6 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase,
     return reinterpret_cast<Address>(buffer_start_ + pos);
   }
 
-  void CheckTrampolinePool();
-
   // Get the code target object for a pc-relative call or jump.
   V8_INLINE Handle<Code> relative_code_target_object_handle_at(
       Address pc_) const;
@@ -625,6 +610,8 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase,
       CheckTrampolinePool();
     }
   }
+
+  void CheckTrampolinePool();
 
   int next_buffer_check() const { return next_buffer_check_; }
 
@@ -815,20 +802,8 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase,
     pc_offset_for_safepoint_ = pc_offset();
   }
 
-  void StartBlockTrampolinePool() {
-    DEBUG_PRINTF("\tStartBlockTrampolinePool %d\n", pc_offset());
-    trampoline_pool_blocked_nesting_++;
-  }
-
-  void EndBlockTrampolinePool() {
-    DEBUG_PRINTF("\tEndBlockTrampolinePool\n");
-    trampoline_pool_blocked_nesting_--;
-    DEBUG_PRINTF("\ttrampoline_pool_blocked_nesting:%d\n",
-                 trampoline_pool_blocked_nesting_);
-    if (trampoline_pool_blocked_nesting_ == 0) {
-      CheckTrampolinePoolQuick();
-    }
-  }
+  void StartBlockTrampolinePool(bool check_constant_pool, int margin);
+  void EndBlockTrampolinePool();
 
   bool is_trampoline_pool_blocked() const {
     return trampoline_pool_blocked_nesting_ > 0;
@@ -957,8 +932,6 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase,
 
   RegList scratch_register_list_;
   DoubleRegList scratch_double_register_list_;
-
- private:
   ConstantPool constpool_;
 
   void PatchInHeapNumberRequest(Address pc, Handle<HeapNumber> object) override;
@@ -967,7 +940,6 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase,
 
   friend class RegExpMacroAssemblerRISCV;
   friend class RelocInfo;
-  friend class BlockTrampolinePoolScope;
   friend class EnsureSpace;
   friend class ConstantPool;
 };

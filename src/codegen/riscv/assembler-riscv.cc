@@ -279,6 +279,27 @@ Assembler::Assembler(const AssemblerOptions& options,
   trampoline_emitted_ = v8_flags.force_long_branches;
 }
 
+void Assembler::StartBlockTrampolinePool(bool check_constant_pool, int margin) {
+  DEBUG_PRINTF("\tStartBlockTrampolinePool %d\n", pc_offset());
+  trampoline_pool_blocked_nesting_++;
+  if (trampoline_pool_blocked_nesting_ > 1) return;  // Already blocked.
+  if (check_constant_pool) EmitConstPoolWithJumpIfNeeded(margin);
+  if (margin > 0) CheckTrampolinePoolQuick(margin);
+  constpool_.DisableNextCheckIn();
+}
+
+void Assembler::EndBlockTrampolinePool() {
+  DEBUG_PRINTF("\tEndBlockTrampolinePool\n");
+  trampoline_pool_blocked_nesting_--;
+  DEBUG_PRINTF("\ttrampoline_pool_blocked_nesting:%d\n",
+               trampoline_pool_blocked_nesting_);
+  DCHECK_GE(trampoline_pool_blocked_nesting_, 0);
+  if (trampoline_pool_blocked_nesting_ > 0) return;  // Still blocked.
+  CheckTrampolinePoolQuick();
+  DCHECK(constpool_.IsInImmRangeIfEmittedAt(pc_offset()));
+  constpool_.SetNextCheckIn(0);
+}
+
 void Assembler::AbortedCodeGeneration() { constpool_.Clear(); }
 Assembler::~Assembler() { CHECK(constpool_.IsEmpty()); }
 
