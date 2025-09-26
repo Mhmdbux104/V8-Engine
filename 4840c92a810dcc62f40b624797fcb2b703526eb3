@@ -22,6 +22,30 @@
       },
       "revId": "4840c92a810dcc62f40b624797fcb2b703526eb3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "294dfa1a_422367dd",
+        "filename": "src/compiler/turboshaft/builtin-call-descriptors.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1593042
+      },
+      "writtenOn": "2025-09-26T15:35:11Z",
+      "side": 1,
+      "message": "Hello Nico, I\u0027m rab a build to see if changing builtin to a namespace resolves the issue:\n\n```diff\ndiff --git a/src/compiler/turboshaft/builtin-call-descriptors.h b/src/compiler/turboshaft/builtin-call-descriptors.h\nindex 1a6e66969cc..82c4eab43aa 100644\n--- a/src/compiler/turboshaft/builtin-call-descriptors.h\n+++ b/src/compiler/turboshaft/builtin-call-descriptors.h\n@@ -55,7 +55,7 @@ struct IndexTag\u003c0\u003e {\n // TODO(nicohartmann): Consider a different name, but currently everything that\n // is not lengthy is already used in so many other places that constant name\n // collisions are unavoidable.\n-struct builtin {\n+namespace builtin {\n   // TODO(nicohartmann@): Unfortunately, we cannot define builtins with\n   // void/never return types properly (e.g. in Torque), but they typically have\n   // a JSAny dummy return type. Use Void/Never sentinels to express that in\n\n```\n\nUnfortunately that also failed in the same way as before. \nGCC seems to think that the meaning of `index_counter` and `make_args_type_list_n` is being changed in the ARGS macro.\n\nIf its of use I can work on developing a simple example showing the issue in\ncompiler explorer.",
+      "parentUuid": "3454d6ba_7ee6d69a",
+      "range": {
+        "startLine": 69,
+        "startChar": 2,
+        "endLine": 69,
+        "endChar": 23
+      },
+      "revId": "4840c92a810dcc62f40b624797fcb2b703526eb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
