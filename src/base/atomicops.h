@@ -92,6 +92,15 @@ inline void SeqCst_MemoryFence() {
   std::atomic_thread_fence(std::memory_order_seq_cst);
 }
 
+template <typename T>
+concept AtomicTypeForTrivialOperations =
+    std::is_same_v<T, Atomic8> || std::is_same_v<T, Atomic16> ||
+    std::is_same_v<T, Atomic32>
+#if defined(V8_HOST_ARCH_64_BIT)
+    || std::is_same_v<T, Atomic64>
+#endif
+    ;
+
 // Atomically execute:
 //   result = *ptr;
 //   if (result == old_value)
@@ -186,19 +195,9 @@ inline Atomic32 SeqCst_CompareAndSwap(volatile Atomic32* ptr,
   return old_value;
 }
 
-inline void Relaxed_Store(volatile Atomic8* ptr, Atomic8 value) {
-  std::atomic_store_explicit(helper::to_std_atomic(ptr), value,
-                             std::memory_order_relaxed);
-}
-
-inline void Relaxed_Store(volatile Atomic16* ptr, Atomic16 value) {
-  std::atomic_store_explicit(helper::to_std_atomic(ptr), value,
-                             std::memory_order_relaxed);
-}
-
-inline void Relaxed_Store(volatile Atomic32* ptr, Atomic32 value) {
-  std::atomic_store_explicit(helper::to_std_atomic(ptr), value,
-                             std::memory_order_relaxed);
+template <AtomicTypeForTrivialOperations T, typename V = T>
+inline void Relaxed_Store(T* ptr, V value) {
+  std::atomic_ref<T>(*ptr).store(value, std::memory_order_relaxed);
 }
 
 inline void Release_Store(volatile Atomic8* ptr, Atomic8 value) {
@@ -328,11 +327,6 @@ inline Atomic64 SeqCst_CompareAndSwap(volatile Atomic64* ptr,
   return old_value;
 }
 
-inline void Relaxed_Store(volatile Atomic64* ptr, Atomic64 value) {
-  std::atomic_store_explicit(helper::to_std_atomic(ptr), value,
-                             std::memory_order_relaxed);
-}
-
 inline void Release_Store(volatile Atomic64* ptr, Atomic64 value) {
   std::atomic_store_explicit(helper::to_std_atomic(ptr), value,
                              std::memory_order_release);
@@ -360,8 +354,7 @@ inline Atomic64 SeqCst_Load(volatile const Atomic64* ptr) {
 
 #endif  // defined(V8_HOST_ARCH_64_BIT)
 
-inline void Relaxed_Memcpy(volatile Atomic8* dst, volatile const Atomic8* src,
-                           size_t bytes) {
+inline void Relaxed_Memcpy(Atomic8* dst, const Atomic8* src, size_t bytes) {
   constexpr size_t kAtomicWordSize = sizeof(AtomicWord);
   while (bytes > 0 &&
          !IsAligned(reinterpret_cast<uintptr_t>(dst), kAtomicWordSize)) {
@@ -371,9 +364,8 @@ inline void Relaxed_Memcpy(volatile Atomic8* dst, volatile const Atomic8* src,
   if (IsAligned(reinterpret_cast<uintptr_t>(src), kAtomicWordSize) &&
       IsAligned(reinterpret_cast<uintptr_t>(dst), kAtomicWordSize)) {
     while (bytes >= kAtomicWordSize) {
-      Relaxed_Store(
-          reinterpret_cast<volatile AtomicWord*>(dst),
-          Relaxed_Load(reinterpret_cast<const volatile AtomicWord*>(src)));
+      Relaxed_Store(reinterpret_cast<AtomicWord*>(dst),
+                    Relaxed_Load(reinterpret_cast<const AtomicWord*>(src)));
       dst += kAtomicWordSize;
       src += kAtomicWordSize;
       bytes -= kAtomicWordSize;
@@ -385,8 +377,7 @@ inline void Relaxed_Memcpy(volatile Atomic8* dst, volatile const Atomic8* src,
   }
 }
 
-inline void Relaxed_Memmove(volatile Atomic8* dst, volatile const Atomic8* src,
-                            size_t bytes) {
+inline void Relaxed_Memmove(Atomic8* dst, const Atomic8* src, size_t bytes) {
   // Use Relaxed_Memcpy if copying forwards is safe. This is the case if there
   // is no overlap, or {dst} lies before {src}.
   // This single check checks for both:
@@ -411,9 +402,8 @@ inline void Relaxed_Memmove(volatile Atomic8* dst, volatile const Atomic8* src,
       dst -= kAtomicWordSize;
       src -= kAtomicWordSize;
       bytes -= kAtomicWordSize;
-      Relaxed_Store(
-          reinterpret_cast<volatile AtomicWord*>(dst),
-          Relaxed_Load(reinterpret_cast<const volatile AtomicWord*>(src)));
+      Relaxed_Store(reinterpret_cast<AtomicWord*>(dst),
+                    Relaxed_Load(reinterpret_cast<const AtomicWord*>(src)));
     }
   }
   while (bytes > 0) {
