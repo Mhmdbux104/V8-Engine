@@ -16,6 +16,29 @@
       "message": "ptal",
       "revId": "abcac90b625b884921a23a4ca148eaa6a7ae5706",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf5cf795_cde872ff",
+        "filename": "src/objects/string-table.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-09-26T08:50:11Z",
+      "side": 1,
+      "message": "Unfortunately I don\u0027t think this is correct. We can have a `ThinString` here in world with shared strings.\nIf the string gets concurrently internalized between [1] and [2]. At [3] or [4] a GC can happen, which can transition the string into a `ThinString`. In the lookup at [2], we can then have a `ThinString` here.\n\n[1] https://crsrc.org/c/v8/src/objects/string-table.cc;drc\u003d1b94e215657f5c9b043a225449370e42f614fee0;l\u003d389\n[2] https://crsrc.org/c/v8/src/objects/string-table.cc;drc\u003d8a1988938d4298fbe8fb499b1a59fe4b04a21b15;l\u003d457\n[3] https://crsrc.org/c/v8/src/objects/string-table.cc;drc\u003d8a1988938d4298fbe8fb499b1a59fe4b04a21b15;l\u003d448\n[4] https://crsrc.org/c/v8/src/objects/string-table.cc;drc\u003d8a1988938d4298fbe8fb499b1a59fe4b04a21b15;l\u003d452",
+      "range": {
+        "startLine": 197,
+        "startChar": 20,
+        "endLine": 197,
+        "endChar": 47
+      },
+      "revId": "abcac90b625b884921a23a4ca148eaa6a7ae5706",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
