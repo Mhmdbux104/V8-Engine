@@ -201,7 +201,7 @@ void WasmWrapperTSGraphBuilder<Assembler>::BuildCallWasmFromWrapper(
       compiler::GetWasmCallDescriptor(
           __ graph_zone(), sig, compiler::WasmCallKind::kWasmIndirectFunction,
           needs_frame_state),
-      compiler::CanThrow::kYes, compiler::LazyDeoptOnThrow::kNo,
+      compiler::CanThrow::kYes, compiler::LazyDeoptOnThrow::kYes,
       __ graph_zone());
 
   OpIndex call = __ Call(callee, frame_state, base::VectorOf(args), descriptor,
