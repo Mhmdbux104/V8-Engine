@@ -5505,9 +5505,35 @@ void Simulator::DecodeRVIType() {
     }
     case RO_MOP: {
       if ((instr_.InstructionBits() & kMopMask) == RO_MOP_R_N) {
+        switch (instr_.MopNumber()) {
+          case SSPOPCHK_MOP_NUM:
+            if (CpuFeatures::IsSupported(ZICFISS)) {
+              if (instr_.RdValue() == 0) {  // sspopchk
+                PopShadowStack(rs1());
+                return;
+              } else {  // ssrdp
+                DCHECK(instr_.Rs2Value() == 0);
+                UNIMPLEMENTED_RISCV();
+                return;
+              }
+            }
+            break;
+          default:
+            break;
+        }
         set_rd(0);
       } else {
         CHECK((instr_.InstructionBits() & kMopMask) == RO_MOP_RR_N);
+        switch (instr_.MopNumber()) {
+          case SSPUSH_MOP_NUM:  // sspush
+            if (CpuFeatures::IsSupported(ZICFISS)) {
+              PushShadowStack(rs2());
+              return;
+            }
+            break;
+          default:
+            break;
+        }
         set_rd(0);
       }
       break;
@@ -8389,6 +8415,27 @@ void Simulator::CallInternal(Address entry) {
   set_register(s11, s11_val);
   set_register(gp, gp_val);
   set_register(sp, sp_val);
+}
+
+void Simulator::PushShadowStack(uintptr_t value) {
+  if (csr_ssp_ <= shadow_stack_.begin()) {
+    UNIMPLEMENTED_RISCV();
+  }
+  csr_ssp_ = csr_ssp_ - xlen / 8;
+  *csr_ssp_ = value;
+  SNPrintF(trace_buf_, "%016" REGIx_FORMAT "    (%" PRId64 ")", value, icount_);
+  return;
+}
+
+uintptr_t Simulator::PopShadowStack(uintptr_t value) {
+  auto temp = *csr_ssp_;
+  if (temp != value) {
+    base::OS::Abort();
+  } else {
+    csr_ssp_ += xlen / 8;
+  }
+  SNPrintF(trace_buf_, "%016" REGIx_FORMAT "    (%" PRId64 ")", value, icount_);
+  return temp;
 }
 
 #ifdef V8_TARGET_ARCH_RISCV64
