@@ -734,6 +734,16 @@ TEST(RISCVZicond) {
   }
 }
 
+TEST(RISCVZicfiss) {
+  // if (!CpuFeatures::IsSupported(ZICFISS)) return;
+  CcTest::InitializeVM();
+  auto fn = [](MacroAssembler& assm) {
+    __ sspush_x1();
+    __ sspopchk_x1();
+  };
+  GenAndRunTest(fn);
+}
+
 TEST(RISCVLi) {
   CcTest::InitializeVM();
 
