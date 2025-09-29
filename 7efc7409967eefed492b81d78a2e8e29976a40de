@@ -194,6 +194,24 @@
       "parentUuid": "012a6868_22f3bae5",
       "revId": "7efc7409967eefed492b81d78a2e8e29976a40de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61aaa3e5_54f35f3e",
+        "filename": "src/wasm/wrappers.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 685,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-09-29T13:32:40Z",
+      "side": 1,
+      "message": "Can we change these `isolate_ ?` conditions in a follow-up CL then? 😊",
+      "parentUuid": "81724a7e_8a3e29f8",
+      "revId": "7efc7409967eefed492b81d78a2e8e29976a40de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
