@@ -39,6 +39,30 @@
       },
       "revId": "52eca8ee5e41f35337003f239d39a99413efe5b0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "759ce94c_98d31901",
+        "filename": "src/maglev/maglev-interpreter-frame-state.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 615,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-29T11:32:14Z",
+      "side": 1,
+      "message": "Ah yea definitely, I didn\u0027t realize that we had a bitfield there :)",
+      "parentUuid": "56c1b2de_1dfca6f4",
+      "range": {
+        "startLine": 615,
+        "startChar": 7,
+        "endLine": 615,
+        "endChar": 17
+      },
+      "revId": "52eca8ee5e41f35337003f239d39a99413efe5b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
