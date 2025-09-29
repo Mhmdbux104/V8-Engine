@@ -56,6 +56,30 @@
       },
       "revId": "f99040dc6aeae7de9537c615f8e9cc06ea2f78ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f385dd7_02fa5dca",
+        "filename": "test/mjsunit/mjsunit.status",
+        "patchSetId": 2
+      },
+      "lineNbr": 2954,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-09-29T10:15:38Z",
+      "side": 1,
+      "message": "Yes. You might have noticed that I discussed this with Michael on Friday. Ideally we would list `--enable-wasm-serialization` as incompatible with the `jit_fuzzing` and `jit_fuzzing_maglev` variants (in `variants.py`), but the problem is that those variants pass `--fuzzing`, and `--fuzzing` disables the check for incompatible flags, so the test runner ignores all flags that follow `--fuzzing` on the command line when checking if a flag is incompatible in some variant. So this mechanism does not work for these two variants unfortunately.",
+      "parentUuid": "a506ad5f_54dbaabc",
+      "range": {
+        "startLine": 2954,
+        "startChar": 2,
+        "endLine": 2954,
+        "endChar": 78
+      },
+      "revId": "f99040dc6aeae7de9537c615f8e9cc06ea2f78ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
