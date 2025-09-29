@@ -34,6 +34,24 @@
       "parentUuid": "0f45a792_9c9abe48",
       "revId": "33f9ccc810ff0b4e7009a1e206fd28e95032d72a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "025f5a92_7ef93c75",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-29T07:27:38Z",
+      "side": 1,
+      "message": "I have no idea, I don\u0027t think I\u0027ve ever received such a bug report. But we definitely should check in repros for this kind of bugs imo.",
+      "parentUuid": "850f3285_c9a23a56",
+      "revId": "33f9ccc810ff0b4e7009a1e206fd28e95032d72a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
