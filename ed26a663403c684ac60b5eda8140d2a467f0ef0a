@@ -16,6 +16,24 @@
       "message": "Can we just put the `DCHECK` to the constructor if our assumption is that we always have an isolate available?",
       "revId": "ed26a663403c684ac60b5eda8140d2a467f0ef0a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4dfe0d8d_0f4f8acf",
+        "filename": "src/wasm/wrappers-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-09-29T15:28:58Z",
+      "side": 1,
+      "message": "Right, makes more sense.",
+      "parentUuid": "dbb5d1f2_05497133",
+      "revId": "ed26a663403c684ac60b5eda8140d2a467f0ef0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
