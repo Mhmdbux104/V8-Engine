@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a8de892_f4532bee",
+        "filename": "src/objects/script.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2025-09-29T15:07:54Z",
+      "side": 1,
+      "message": "Maybe I\u0027m missing something, but it seems like SetUnsignedInteger is already doing this?\n\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/src/tracing/traced-value.cc;drc\u003de7c21c2a4b1c1b81de83b6a4a12375c055ae6e8a;l\u003d95\n\n```\nvoid TracedValue::SetUnsignedInteger(const char* name, uint64_t value) {\n  DCHECK_CURRENT_CONTAINER_IS(kStackTypeDict);\n  WriteName(name);\n  data_ +\u003d std::to_string(value);\n}\n```",
+      "range": {
+        "startLine": 192,
+        "startChar": 0,
+        "endLine": 192,
+        "endChar": 77
+      },
+      "revId": "7ee861b5894b435771e90c739a46ec6397cd6a17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
