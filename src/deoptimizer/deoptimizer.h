@@ -56,11 +56,11 @@ class Deoptimizer : public Malloced {
   //    for (;;) {
   //    }  // OSR is triggered on this backedge.
   //  }  // This is the outermost loop containing the osr'd loop.
-  static bool DeoptExitIsInsideOsrLoop(Isolate* isolate,
-                                       Tagged<JSFunction> function,
-                                       BytecodeOffset deopt_exit_offset,
-                                       BytecodeOffset osr_offset,
-                                       CodeKind code_kind);
+  static bool DeoptExitIsInsideOsrLoop(
+      Isolate* isolate, Tagged<JSFunction> function,
+      BytecodeOffset deopt_exit_offset, BytecodeOffset osr_offset,
+      CodeKind code_kind, CodeKind* outer_loop_code_kind = nullptr,
+      BytecodeOffset* outer_loop_osr_offset = nullptr);
   static DeoptInfo GetDeoptInfo(Tagged<Code> code, Address from);
   DeoptInfo GetDeoptInfo() const {
     return Deoptimizer::GetDeoptInfo(compiled_code_, from_);

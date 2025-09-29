@@ -1720,6 +1720,28 @@ void Deoptimizer::DoComputeOutputFrames() {
     function_->feedback_vector()->set_was_once_deoptimized();
   }
 
+  // If there's a turbolevved inner OSR loop and a maglevved outer OSR loop,
+  // force the outer group to be turbolevved.
+  //
+  // Otherwise we're stuck in a state where the outer loop is maglevved and the
+  // inner loop is turbolevved, and we deopt the inner loop at every outer loop
+  // backedge.
+  CodeKind outer_loop_code_kind = CodeKind::INTERPRETED_FUNCTION;
+  BytecodeOffset outer_loop_osr_offset = BytecodeOffset::None();
+  if (v8_flags.turbolev && IsJSFunction(function_) && osr_early_exit &&
+      compiled_code_->kind() == CodeKind::TURBOFAN_JS &&
+      DeoptExitIsInsideOsrLoop(
+          isolate(), function_, bytecode_offset_in_outermost_frame_,
+          compiled_code_->osr_offset(), compiled_code_->kind(),
+          &outer_loop_code_kind, &outer_loop_osr_offset) &&
+      outer_loop_code_kind == CodeKind::MAGLEV) {
+    HandleScope scope(isolate());
+    auto result = Compiler::CompileOptimizedOSR(
+        isolate(), handle(function_, isolate()), outer_loop_osr_offset,
+        ConcurrencyMode::kConcurrent, CodeKind::TURBOFAN_JS);
+    USE(result);
+  }
+
   // Print some helpful diagnostic information.
   if (verbose_tracing_enabled()) {
     TraceDeoptEnd(timer.Elapsed().InMillisecondsF());
@@ -1740,15 +1762,16 @@ void Deoptimizer::DoComputeOutputFrames() {
 }
 
 // static
-bool Deoptimizer::DeoptExitIsInsideOsrLoop(Isolate* isolate,
-                                           Tagged<JSFunction> function,
-                                           BytecodeOffset deopt_exit_offset,
-                                           BytecodeOffset osr_offset,
-                                           CodeKind code_kind) {
+bool Deoptimizer::DeoptExitIsInsideOsrLoop(
+    Isolate* isolate, Tagged<JSFunction> function,
+    BytecodeOffset deopt_exit_offset, BytecodeOffset osr_offset,
+    CodeKind code_kind, CodeKind* outer_loop_code_kind,
+    BytecodeOffset* outer_loop_osr_offset) {
   DisallowGarbageCollection no_gc;
   HandleScope scope(isolate);
   DCHECK(!deopt_exit_offset.IsNone());
   DCHECK(!osr_offset.IsNone());
+  DCHECK_EQ(outer_loop_code_kind != nullptr, outer_loop_osr_offset != nullptr);
 
   Handle<BytecodeArray> bytecode_array(
       function->shared()->GetBytecodeArray(isolate), isolate);
@@ -1764,12 +1787,23 @@ bool Deoptimizer::DeoptExitIsInsideOsrLoop(Isolate* isolate,
     // If we've reached the deopt exit, it's contained in the current loop
     // (this is covered by IsInRange below, but this check lets us avoid
     // useless iteration).
-    if (current_offset == deopt_exit_offset.ToInt()) return true;
+    if (current_offset == deopt_exit_offset.ToInt() && !outer_loop_code_kind) {
+      return true;
+    }
     // We're only interested in loop ranges.
     if (it.current_bytecode() != interpreter::Bytecode::kJumpLoop) continue;
     // Is the deopt exit contained in the current loop?
     if (base::IsInRange(deopt_exit_offset.ToInt(), it.GetJumpTargetOffset(),
                         current_offset)) {
+      if (outer_loop_code_kind) {
+        std::optional<Tagged<Code>> maybe_code =
+            function->feedback_vector()->GetOptimizedOsrCode(
+                isolate, {}, it.GetSlotOperand(2));
+        if (maybe_code.has_value()) {
+          *outer_loop_code_kind = (*maybe_code)->kind();
+          *outer_loop_osr_offset = BytecodeOffset(current_offset);
+        }
+      }
       return true;
     }
     // We've reached nesting level 0, i.e. the current JumpLoop concludes a
