@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6971cf3_e1c1e77d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-09-29T16:45:42Z",
+      "side": 1,
+      "message": "I forgot to submit the previous one, so it got abandoned.",
+      "revId": "3ed3c215181820b0da46bbf03ad5dea1e89c35a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
