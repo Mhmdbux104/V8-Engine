@@ -22,6 +22,30 @@
       },
       "revId": "7ee861b5894b435771e90c739a46ec6397cd6a17",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e46ab24f_39967442",
+        "filename": "src/objects/script.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1378407
+      },
+      "writtenOn": "2025-09-29T15:09:37Z",
+      "side": 1,
+      "message": "data_ is the output stream, it is placing it as a number here, not a string.",
+      "parentUuid": "2a8de892_f4532bee",
+      "range": {
+        "startLine": 192,
+        "startChar": 0,
+        "endLine": 192,
+        "endChar": 77
+      },
+      "revId": "7ee861b5894b435771e90c739a46ec6397cd6a17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
