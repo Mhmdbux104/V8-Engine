@@ -1690,6 +1690,14 @@ void Deoptimizer::DoComputeOutputFrames() {
                         DeoptimizeReason::kOSREarlyExit;
   // TODO(saelo): We have to use full pointer comparisons here while not all
   // Code objects have been migrated into trusted space.
+
+  printf("is osr early exit %d\n", osr_early_exit);
+  printf("osr offset %d\n", compiled_code_->osr_offset().ToInt());
+  printf("bytecode offset in outermost frame %d\n", bytecode_offset_in_outermost_frame_.ToInt());
+  printf("is inside loop %d\n",  DeoptExitIsInsideOsrLoop(
+                  isolate(), function_, bytecode_offset_in_outermost_frame_,
+                  compiled_code_->osr_offset(), compiled_code_->kind()));
+
   static_assert(!kAllCodeObjectsLiveInTrustedSpace);
   if (IsJSFunction(function_) &&
       (compiled_code_->osr_offset().IsNone()
