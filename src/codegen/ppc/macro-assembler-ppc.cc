@@ -4761,16 +4761,16 @@ void MacroAssembler::PreCheckSkippedWriteBarrier(Register object,
                        IsolateData::new_allocation_info_start_offset()));
     LoadU64(scratch1, MemOperand(kRootRegister,
                                  IsolateData::last_young_allocation_offset()));
-    CmpU64(scratch, scratch1);
+    CmpS32(scratch, scratch1);
     b(to_condition(Condition::kUnsignedGreaterThan), &not_ok);
 
     // Check last_young_allocation_ < (object address+1).
     CmpU64(scratch1, object);
-    b(to_condition(Condition::kUnsignedGreaterThanEqual), &not_ok);
+    b(gt, &not_ok);
 
     // Check (object address+1) < LAB top.
-    LoadU64(scratch, MemOperand(kRootRegister,
-                                IsolateData::new_allocation_info_top_offset()));
+    LoadU64(scratch,
+            MemOperand(r0, IsolateData::new_allocation_info_top_offset()));
     CmpU64(object, scratch);
     b(to_condition(Condition::kUnsignedLessThan), ok);
   }
