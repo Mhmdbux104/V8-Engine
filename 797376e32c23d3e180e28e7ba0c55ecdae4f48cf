@@ -16,6 +16,23 @@
       "message": "+Matthias for src/deoptimizer",
       "revId": "797376e32c23d3e180e28e7ba0c55ecdae4f48cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0202fe3b_128a35e0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-09-29T08:50:46Z",
+      "side": 1,
+      "message": "LGTM for `src/deoptimizer`. I didn\u0027t look at anything else, let me know if that would be desired. 😊",
+      "revId": "797376e32c23d3e180e28e7ba0c55ecdae4f48cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
