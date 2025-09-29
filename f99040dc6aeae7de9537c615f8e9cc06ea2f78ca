@@ -16,6 +16,46 @@
       "message": "PTAL",
       "revId": "f99040dc6aeae7de9537c615f8e9cc06ea2f78ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d440e15_dc9b19f0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-09-29T09:57:29Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "f99040dc6aeae7de9537c615f8e9cc06ea2f78ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a506ad5f_54dbaabc",
+        "filename": "test/mjsunit/mjsunit.status",
+        "patchSetId": 2
+      },
+      "lineNbr": 2954,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-09-29T09:57:29Z",
+      "side": 1,
+      "message": "Having to enumerate all these tests here is unfortunate, but I don\u0027t have a better idea. Let\u0027s hope that the list doesn\u0027t grow very often.",
+      "range": {
+        "startLine": 2954,
+        "startChar": 2,
+        "endLine": 2954,
+        "endChar": 78
+      },
+      "revId": "f99040dc6aeae7de9537c615f8e9cc06ea2f78ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
