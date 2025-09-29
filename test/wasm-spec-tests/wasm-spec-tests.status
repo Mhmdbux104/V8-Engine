@@ -17,7 +17,8 @@
   'ref_null': [FAIL],
 
   # TODO(clemensb/evih): Resolve https://github.com/WebAssembly/memory64/pull/103#issuecomment-2548870034
-  'memory64': [FAIL],
+  'memory64/memory64': [FAIL],
+  'memory64/table64': [FAIL],
   'table': [FAIL],
 }],  # ALWAYS
 
@@ -114,12 +115,5 @@
   # As stress mode is unlikely to flush out bugs, skip the tests there.
   '*': [SKIP],
 }],  # variant == stress
-
-##############################################################################
-# Skip tests that require a large amount of virtual address space (inside the
-# sandbox if that is enabled) if tsan is enabled.
-['tsan == True', {
-  'memory_copy': [SKIP],
-}],  # tsan == True
 
 ]
