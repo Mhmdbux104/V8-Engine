@@ -1,0 +1,140 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b47d70f8_5953dfca",
+        "filename": "src/execution/riscv/simulator-riscv.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 5513,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-09-29T07:32:12Z",
+      "side": 1,
+      "message": "It\u0027s kinda weird to have returns in here. I\u0027d remove the three occurrences.",
+      "revId": "a985b30cf4f266eaf37efca07b982fe078ccedfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "426348c2_acdce8b4",
+        "filename": "src/execution/riscv/simulator-riscv.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 8422,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-09-29T07:32:12Z",
+      "side": 1,
+      "message": "Maybe add a comment here. What should this do once it is implemented?\n\nFor now, it might be nice to get a FATAL error here with a good error message.",
+      "revId": "a985b30cf4f266eaf37efca07b982fe078ccedfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38c91393_12da474e",
+        "filename": "src/execution/riscv/simulator-riscv.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 8424,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-09-29T07:32:12Z",
+      "side": 1,
+      "message": "This looks wrong. The pointer should be decremented by one, not 4 or 8. I suggest using an index instead.",
+      "revId": "a985b30cf4f266eaf37efca07b982fe078ccedfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "758df576_31d4055e",
+        "filename": "src/execution/riscv/simulator-riscv.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 8433,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-09-29T07:32:12Z",
+      "side": 1,
+      "message": "Use FATAL() with a good error message?",
+      "revId": "a985b30cf4f266eaf37efca07b982fe078ccedfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8b51124_d255d908",
+        "filename": "src/execution/riscv/simulator-riscv.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 8435,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-09-29T07:32:12Z",
+      "side": 1,
+      "message": "This looks wrong. The pointer should be incremented by one, not 4 or 8. I suggest using an index instead.",
+      "revId": "a985b30cf4f266eaf37efca07b982fe078ccedfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "038f09ee_e8631644",
+        "filename": "src/execution/riscv/simulator-riscv.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 1193,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-09-29T07:32:12Z",
+      "side": 1,
+      "message": "I think it would be cleaner to just use an index. The pointer arithmetic based on `xlen` is unnecessary complexity.",
+      "revId": "a985b30cf4f266eaf37efca07b982fe078ccedfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "599e1e63_31b09fc2",
+        "filename": "test/cctest/test-assembler-riscv64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 737,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-09-29T07:32:12Z",
+      "side": 1,
+      "message": "Check the overflow case somehow? Check the mismatching pop somehow?",
+      "revId": "a985b30cf4f266eaf37efca07b982fe078ccedfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37a49285_877989a5",
+        "filename": "test/cctest/test-assembler-riscv64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 738,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-09-29T07:32:12Z",
+      "side": 1,
+      "message": "Do you want this code in or out? It feels like it should be in, but I could be wrong about that. I prefer not committing commented out code.",
+      "revId": "a985b30cf4f266eaf37efca07b982fe078ccedfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
