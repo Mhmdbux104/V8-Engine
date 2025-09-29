@@ -158,6 +158,24 @@
       "parentUuid": "94a429a4_37251594",
       "revId": "7efc7409967eefed492b81d78a2e8e29976a40de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "012a6868_22f3bae5",
+        "filename": "src/wasm/wrappers.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 685,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-09-29T08:48:56Z",
+      "side": 1,
+      "message": "\u003e Is this true? We are passing an Isolate even when compiling the JS-\u003eWasm wrapper, it seems.\n\nWhat was the resolution here? I\u0027d assume that we don\u0027t compile wrappers to isolate-specific code objects but instead cache them in an isolate-independent way, so they shouldn\u0027t have access to an isolate at compile time?",
+      "parentUuid": "3aa0a06e_d0fe7635",
+      "revId": "7efc7409967eefed492b81d78a2e8e29976a40de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
