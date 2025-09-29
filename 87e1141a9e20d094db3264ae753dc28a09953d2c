@@ -33,6 +33,29 @@
       "message": "Please get a propery /wasm/ owner for your changes.\n\nJakob, can you have a look or triage?",
       "revId": "87e1141a9e20d094db3264ae753dc28a09953d2c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7351f02_27e990b1",
+        "filename": "src/wasm/wrappers-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-29T07:00:58Z",
+      "side": 1,
+      "message": "This won\u0027t work, cf my comment on the bug ;)",
+      "range": {
+        "startLine": 204,
+        "startChar": 32,
+        "endLine": 204,
+        "endChar": 64
+      },
+      "revId": "87e1141a9e20d094db3264ae753dc28a09953d2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
