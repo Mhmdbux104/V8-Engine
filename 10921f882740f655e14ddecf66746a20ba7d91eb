@@ -18,6 +18,41 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8fa3353b_eb94f5af",
+        "filename": "test/wasm-js/wasm-js.status",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-09-29T17:19:45Z",
+      "side": 0,
+      "message": "Yay!",
+      "parentUuid": "5fc00a96_8782b165",
+      "revId": "10921f882740f655e14ddecf66746a20ba7d91eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83dfde17_bb2a8a49",
+        "filename": "test/wasm-spec-tests/wasm-spec-tests.status",
+        "patchSetId": 1
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-09-29T17:19:45Z",
+      "side": 0,
+      "message": "What happened to this test? Was is maybe moved to some subdirectory?",
+      "revId": "10921f882740f655e14ddecf66746a20ba7d91eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ef1b4b40_1904f1cc",
@@ -31,6 +66,24 @@
       "writtenOn": "2025-09-29T16:50:03Z",
       "side": 0,
       "message": "As `wasm-3.0` was merged, we should go back to `main` as otherwise we\u0027ll be stuck on some outdated branch I guess?",
+      "revId": "10921f882740f655e14ddecf66746a20ba7d91eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3413568b_af78fa6b",
+        "filename": "tools/wasm/update-wasm-spec-tests.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-09-29T17:19:45Z",
+      "side": 0,
+      "message": "Ack. You can fully skip the `-b \u003cbranch\u003e` argument and we\u0027ll just use the default (which is `main`).",
+      "parentUuid": "ef1b4b40_1904f1cc",
       "revId": "10921f882740f655e14ddecf66746a20ba7d91eb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

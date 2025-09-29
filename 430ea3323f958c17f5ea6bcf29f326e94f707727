@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "d64cc2c1_4dbafcd4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-09-29T17:19:45Z",
+      "side": 1,
+      "message": "Please link this permanent tracking bug: https://crbug.com/384676197",
+      "revId": "430ea3323f958c17f5ea6bcf29f326e94f707727",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "e5fbf42b_7f4ad2b2",
@@ -14,6 +31,40 @@
       "writtenOn": "2025-09-29T16:50:03Z",
       "side": 1,
       "message": "PTAL.",
+      "revId": "430ea3323f958c17f5ea6bcf29f326e94f707727",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c820dddd_8e1f18e9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-09-29T17:19:45Z",
+      "side": 1,
+      "message": "Thanks for updating the spec tests again!",
+      "revId": "430ea3323f958c17f5ea6bcf29f326e94f707727",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1b87b89_03916978",
+        "filename": "tools/wasm/update-wasm-spec-tests.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-09-29T17:19:45Z",
+      "side": 1,
+      "message": "Some of these can be skipped now.",
       "revId": "430ea3323f958c17f5ea6bcf29f326e94f707727",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
