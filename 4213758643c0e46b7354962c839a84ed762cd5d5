@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e549a39c_1f7e2f16",
+        "filename": "src/builtins/builtins-definitions.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 772,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2025-09-29T10:44:19Z",
+      "side": 1,
+      "message": "Can\u0027t you use BUILTIN_LOAD_IC_HANDLER_LIST here? You could add LoadBaseline to that list; or create a seperate derived list that adds it...",
+      "revId": "4213758643c0e46b7354962c839a84ed762cd5d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5478c7f_41297289",
+        "filename": "src/builtins/builtins-definitions.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 2311,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2025-09-29T10:44:19Z",
+      "side": 1,
+      "message": "If you\u0027re going to reintroduce the \"hint\", it might be nice to separate the highlevel list of which specific fields you support from the LoadIC...Baseline bit. That way we can create all the conversions from a single macro that enumerates the supported versions.",
+      "revId": "4213758643c0e46b7354962c839a84ed762cd5d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99eb0242_77f6f7f8",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 3401,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2025-09-29T10:44:19Z",
+      "side": 1,
+      "message": "We normally use offset to indicate bytesize from start of object, so `+ field_index*kTaggedSize`",
+      "revId": "4213758643c0e46b7354962c839a84ed762cd5d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
