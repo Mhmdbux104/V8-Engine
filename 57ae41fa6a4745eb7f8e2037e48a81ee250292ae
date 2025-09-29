@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebd5c991_d58c1092",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-09-29T09:41:05Z",
+      "side": 1,
+      "message": "LGTM but I\u0027m not an infra OWNER.",
+      "revId": "57ae41fa6a4745eb7f8e2037e48a81ee250292ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
