@@ -16,6 +16,24 @@
       "message": "Please add a repro if possible. Otherwise LGTM :)",
       "revId": "33f9ccc810ff0b4e7009a1e206fd28e95032d72a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "850f3285_c9a23a56",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-09-29T07:20:22Z",
+      "side": 1,
+      "message": "The repros are sandbox fuzzers that corrupt heap objects. I don\u0027t think we do regression tests for these, do we?",
+      "parentUuid": "0f45a792_9c9abe48",
+      "revId": "33f9ccc810ff0b4e7009a1e206fd28e95032d72a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
