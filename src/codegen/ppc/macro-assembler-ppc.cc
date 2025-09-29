@@ -4730,50 +4730,49 @@ void MacroAssembler::PreCheckSkippedWriteBarrier(Register object,
 
   // The most common case: Static write barrier elimination is allowed on the
   // last young allocation.
-  {
     UseScratchRegisterScope temps(this);
     Register scratch1 = temps.Acquire();
     DCHECK(!AreAliased(scratch, scratch1));
     SubS64(scratch, object, Operand(kHeapObjectTag));
-    LoadU64(scratch1, MemOperand(kRootRegister,
-                                 IsolateData::last_young_allocation_offset()));
+    LoadU64(scratch1,
+            MemOperand(r0, IsolateData::last_young_allocation_offset()));
     CmpU64(scratch, scratch1);
-    b(to_condition(Condition::kEqual), ok);
-  }
+    b(Condition::kEqual, ok);
 
-  // Write barier can also be removed if value is in read-only space.
-  CheckPageFlag(value, scratch, MemoryChunk::kIsInReadOnlyHeapMask, ne, ok);
+    // Write barier can also be removed if value is in read-only space.
+    CheckPageFlag(value, scratch, MemoryChunk::kIsInReadOnlyHeapMask, ne, ok);
 
-  Label not_ok;
+    Label not_ok;
 
-  // Handle allocation folding, allow WB removal if:
-  //   LAB start <= last_young_allocation_ < (object address+1) < LAB top
-  // Note that object has tag bit set, so object == object address+1.
+    // Handle allocation folding, allow WB removal if:
+    //   LAB start <= last_young_allocation_ < (object address+1) < LAB top
+    // Note that object has tag bit set, so object == object address+1.
 
-  {
-    UseScratchRegisterScope temps(this);
-    Register scratch1 = temps.Acquire();
-    DCHECK(!AreAliased(scratch, scratch1));
+    {
+      UseScratchRegisterScope temps(this);
+      Register scratch1 = temps.Acquire();
+      DCHECK(!AreAliased(scratch, scratch1));
 
-    // Check LAB start <= last_young_allocation_.
-    LoadU64(scratch,
-            MemOperand(kRootRegister,
-                       IsolateData::new_allocation_info_start_offset()));
-    LoadU64(scratch1, MemOperand(kRootRegister,
-                                 IsolateData::last_young_allocation_offset()));
-    CmpU64(scratch, scratch1);
-    b(to_condition(Condition::kUnsignedGreaterThan), &not_ok);
+      // Check LAB start <= last_young_allocation_.
+      LoadU64(scratch,
+              MemOperand(r6, IsolateData::new_allocation_info_start_offset()));
+      LoadS16(scratch1,
+              MemOperand(kRootRegister,
+                         IsolateData::last_young_allocation_offset()));
+      CmpS32(object, value);
+      b(to_condition(Condition::kUnsignedGreaterThan), &not_ok);
 
-    // Check last_young_allocation_ < (object address+1).
-    CmpU64(scratch1, object);
-    b(to_condition(Condition::kUnsignedGreaterThanEqual), &not_ok);
+      // Check last_young_allocation_ < (object address+1).
+      CmpU64(scratch1, object);
+      b(Condition::kUnsignedGreaterThanEqual, &not_ok);
 
-    // Check (object address+1) < LAB top.
-    LoadU64(scratch, MemOperand(kRootRegister,
-                                IsolateData::new_allocation_info_top_offset()));
-    CmpU64(object, scratch);
-    b(to_condition(Condition::kUnsignedLessThan), ok);
-  }
+      // Check (object address+1) < LAB top.
+      LoadU64(scratch,
+              MemOperand(kRootRegister,
+                         IsolateData::new_allocation_info_top_offset()));
+      CmpU64(object, scratch);
+      b(Condition::kUnsignedLessThan, ok);
+    }
 
   // Slow path: Potentially check more cases in C++.
   bind(&not_ok);
