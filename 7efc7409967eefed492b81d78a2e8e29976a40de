@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "61e3bff4_ec066e2b",
+        "filename": "src/wasm/wrappers-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-09-29T08:14:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "98ca0f6f_608fe332",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 61
+      },
+      "revId": "7efc7409967eefed492b81d78a2e8e29976a40de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b10383ce_2d6af326",
@@ -114,6 +138,24 @@
       "side": 1,
       "message": "Is this true? We are passing an Isolate even when compiling the JS-\u003eWasm wrapper, it seems.",
       "parentUuid": "3ed968a1_76808fe7",
+      "revId": "7efc7409967eefed492b81d78a2e8e29976a40de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3aa0a06e_d0fe7635",
+        "filename": "src/wasm/wrappers.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 685,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-09-29T08:14:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "94a429a4_37251594",
       "revId": "7efc7409967eefed492b81d78a2e8e29976a40de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
