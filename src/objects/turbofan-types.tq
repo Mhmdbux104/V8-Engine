@@ -86,10 +86,6 @@ class TurbofanOtherNumberConstantType extends TurbofanType {
   constant: float64;
 }
 
-macro IsMinusZero(x: float64): bool {
-  return x == 0 && 1.0 / x < 0;
-}
-
 macro TestTurbofanBitsetType(
     value: Object, bitsetLow: TurbofanTypeLowBits,
     bitsetHigh: TurbofanTypeHighBits): bool {
