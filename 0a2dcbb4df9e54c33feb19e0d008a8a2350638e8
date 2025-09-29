@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc3d8c41_a130bc3b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-09-29T09:34:58Z",
+      "side": 1,
+      "message": "PTAL - this reverts to original behavior for --maglev-object-tracking. We should figure this out when someone works on OT again.",
+      "revId": "0a2dcbb4df9e54c33feb19e0d008a8a2350638e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
