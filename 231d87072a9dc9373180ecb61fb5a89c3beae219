@@ -16,6 +16,24 @@
       "message": "I\u0027m not sure if this is something that should be merged back. There\u0027s a bunch of work in this area, also a lot of back-and-forth because of various bugs, and I\u0027m not sure we should spend time on figuring a clean state to merge back. This is not a bugfix per se, just developing the sandbox to be better.",
       "revId": "231d87072a9dc9373180ecb61fb5a89c3beae219",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f358a4d3_e899a5c8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3562289
+      },
+      "writtenOn": "2025-09-29T02:07:21Z",
+      "side": 1,
+      "message": "Thank you for your comment. yes, merging back this CL might cause another side effect because this is a large CL. According to your concern, I will only merge back the other CLs to the LTS branch with a modification except for this CL.",
+      "parentUuid": "cbdbddb7_5285eeb2",
+      "revId": "231d87072a9dc9373180ecb61fb5a89c3beae219",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
