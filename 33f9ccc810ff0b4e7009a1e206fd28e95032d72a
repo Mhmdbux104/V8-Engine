@@ -70,6 +70,41 @@
       "parentUuid": "025f5a92_7ef93c75",
       "revId": "33f9ccc810ff0b4e7009a1e206fd28e95032d72a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "358a8762_2ed24862",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-09-29T07:58:52Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "33f9ccc810ff0b4e7009a1e206fd28e95032d72a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f3d0ad1_dc1b2176",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-09-29T07:58:52Z",
+      "side": 1,
+      "message": "As discussed offline: we don\u0027t have any --sandbox-fuzzer repros checked in. Note they require a build-time flag to run. If we decide to change that, I\u0027ll add repros in a followup.",
+      "parentUuid": "025f5a92_7ef93c75",
+      "revId": "33f9ccc810ff0b4e7009a1e206fd28e95032d72a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
