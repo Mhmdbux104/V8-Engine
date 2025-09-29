@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dbb5d1f2_05497133",
+        "filename": "src/wasm/wrappers-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-09-29T14:49:03Z",
+      "side": 1,
+      "message": "Can we just put the `DCHECK` to the constructor if our assumption is that we always have an isolate available?",
+      "revId": "ed26a663403c684ac60b5eda8140d2a467f0ef0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
