@@ -275,8 +275,35 @@ Assembler::Assembler(const AssemblerOptions& options,
 
   next_buffer_check_ = v8_flags.force_long_branches
                            ? kMaxInt
-                           : kMaxBranchOffset - BlockTrampolinePoolScope::kGap;
+                           : kMaxBranchOffset - BlockPoolsScope::kGap;
   trampoline_emitted_ = v8_flags.force_long_branches;
+}
+
+void Assembler::StartBlockPools(ConstantPoolEmission cpe, int margin) {
+  int current = pools_blocked_nesting_;
+  if (current == 0) {
+    if (cpe == ConstantPoolEmission::kCheck) {
+      EmitConstPoolWithJumpIfNeeded(margin);
+    }
+    if (margin > 0) {
+      CheckTrampolinePoolQuick(margin);
+    }
+    constpool_.DisableNextCheckIn();
+  }
+  pools_blocked_nesting_ = current + 1;
+  DEBUG_PRINTF("\tStartBlockPools @ %d (nesting=%d)\n", pc_offset(),
+               pools_blocked_nesting_);
+}
+
+void Assembler::EndBlockPools() {
+  pools_blocked_nesting_--;
+  DEBUG_PRINTF("\tEndBlockPools @ %d (nesting=%d)\n", pc_offset(),
+               pools_blocked_nesting_);
+  DCHECK_GE(pools_blocked_nesting_, 0);
+  if (pools_blocked_nesting_ > 0) return;  // Still blocked.
+  CheckTrampolinePoolQuick();
+  DCHECK(constpool_.IsInImmRangeIfEmittedAt(pc_offset()));
+  constpool_.SetNextCheckIn(0);
 }
 
 void Assembler::AbortedCodeGeneration() { constpool_.Clear(); }
@@ -1412,9 +1439,8 @@ void Assembler::CheckTrampolinePool() {
   // insertion of a trampoline pool; such sequences are protected by increasing
   // trampoline_pool_blocked_nesting_. This is also used to block recursive
   // calls to CheckTrampolinePool.
-  DEBUG_PRINTF("\ttrampoline_pool_blocked_nesting:%d\n",
-               trampoline_pool_blocked_nesting_);
-  if (is_trampoline_pool_blocked()) {
+  DEBUG_PRINTF("\tpools_blocked_nesting: %d\n", pools_blocked_nesting_);
+  if (pools_blocked()) {
     // Emission is currently blocked; we will check again when we leave the
     // blocking scope. We shouldn't move the next check position here, because
     // it would interfere with the adjustments we make when we produce new
@@ -1433,10 +1459,6 @@ void Assembler::CheckTrampolinePool() {
     int pc_offset_for_safepoint_before = pc_offset_for_safepoint();
     USE(pc_offset_for_safepoint_before);  // Only used in DCHECK below.
 
-    // Mark the trampoline pool as emitted eagerly to avoid recursive
-    // emissions occurring from the blocking scope.
-    trampoline_emitted_ = true;
-
     // By construction, we know that any branch or jump up until this point
     // can reach the last entry in the trampoline pool. Therefore, we can
     // safely jump around the pool as long as the last entry isn't too big
@@ -1444,7 +1466,7 @@ void Assembler::CheckTrampolinePool() {
     static_assert(kMaxBranchOffset <= kMaxJumpOffset - kTrampolineSlotsSize);
     int preamble_start = pc_offset();
     USE(preamble_start);  // Only used in DCHECK.
-    BlockPoolsScope block_pools(this, PoolEmissionCheck::kSkip, size);
+    BlockPoolsScope block_pools(this, ConstantPoolEmission::kSkip, size);
     j(size);
 
     int pool_start = pc_offset();
@@ -1472,8 +1494,7 @@ void Assembler::CheckTrampolinePool() {
   } else {
     // Number of branches to unbound label at this point is zero, so we can
     // move next buffer check to maximum.
-    next_buffer_check_ =
-        pc_offset() + kMaxBranchOffset - BlockTrampolinePoolScope::kGap;
+    next_buffer_check_ = pc_offset() + kMaxBranchOffset - BlockPoolsScope::kGap;
   }
 }
 
