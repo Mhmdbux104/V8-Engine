@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59ee2bc6_348fab5a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3562289
+      },
+      "writtenOn": "2025-09-29T04:02:07Z",
+      "side": 1,
+      "message": "The bug was approved to merge this CL to M138 LTS branch. PTAL.",
+      "revId": "c68f483fcb02682d0d55f477b78a9f6f66709134",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
