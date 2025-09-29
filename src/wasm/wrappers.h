@@ -69,7 +69,9 @@ class WasmWrapperTSGraphBuilder : public WasmGraphBuilderBase<Assembler> {
       : WasmGraphBuilderBase<Assembler>(zone, assembler),
         isolate_(isolate),
         sig_(sig),
-        inlined_function_data_(std::move(inlined_function_data)) {}
+        inlined_function_data_(std::move(inlined_function_data)) {
+    DCHECK_NOT_NULL(isolate);
+  }
 
   void AbortIfNot(V<Word32> condition, AbortReason abort_reason);
 

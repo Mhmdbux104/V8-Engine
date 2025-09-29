@@ -240,8 +240,7 @@ auto WasmWrapperTSGraphBuilder<Assembler>::BuildCallAndReturn(
 
   V<Object> jsval;
   if (sig_->return_count() == 0) {
-    jsval = isolate_ ? __ HeapConstant(isolate_->factory()->undefined_value())
-                     : LOAD_ROOT(UndefinedValue);
+    jsval = __ HeapConstant(isolate_->factory()->undefined_value());
   } else if (sig_->return_count() == 1) {
     jsval =
         do_conversion ? ToJS(rets[0], sig_->GetReturn(), js_context) : rets[0];
@@ -281,9 +280,7 @@ auto WasmWrapperTSGraphBuilder<Assembler>::InlineWasmFunctionInsideWrapper(
       if (wasmval.has_value()) {
         DCHECK_LE(sig_->return_count(), 1);
         if (sig_->return_count() == 0) {
-          return isolate_
-                     ? __ HeapConstant(isolate_->factory()->undefined_value())
-                     : LOAD_ROOT(UndefinedValue);
+          return __ HeapConstant(isolate_->factory()->undefined_value());
         } else {  // sig_->return_count() == 1.
           return ToJS(wasmval.value(), sig_->GetReturn(), js_context);
         }
