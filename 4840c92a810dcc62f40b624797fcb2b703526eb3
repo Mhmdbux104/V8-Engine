@@ -70,6 +70,30 @@
       },
       "revId": "4840c92a810dcc62f40b624797fcb2b703526eb3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1d97575_e95126a6",
+        "filename": "src/compiler/turboshaft/builtin-call-descriptors.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1591657
+      },
+      "writtenOn": "2025-09-29T15:51:44Z",
+      "side": 1,
+      "message": "We did look at this but unfortunately we\u0027re still using GCC 12 which requires passing `-fpermissive` globally to allow this. With GCC 13+ we could have pushed an ignore of `-Wchanges-meaning`, but not on GCC 12.\n\nWhat about augmenting the Arguments struct with macros which injects these two functions in to the structs?",
+      "parentUuid": "aab03e06_9856843a",
+      "range": {
+        "startLine": 69,
+        "startChar": 2,
+        "endLine": 69,
+        "endChar": 23
+      },
+      "revId": "4840c92a810dcc62f40b624797fcb2b703526eb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
