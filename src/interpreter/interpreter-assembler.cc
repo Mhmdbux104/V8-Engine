@@ -1433,7 +1433,7 @@ void InterpreterAssembler::OnStackReplacement(
     GotoIfNot(IsMarkedForDeoptimization(CAST(maybe_target_code.value())),
               &osr_to_opt);
     StoreFeedbackVectorSlot(feedback_vector, Unsigned(feedback_slot),
-                            ClearedValue(), UNSAFE_SKIP_WRITE_BARRIER);
+                            ClearedValue(), SKIP_WRITE_BARRIER);
     maybe_target_code = SmiConstant(0);
 
     Goto(&next);
