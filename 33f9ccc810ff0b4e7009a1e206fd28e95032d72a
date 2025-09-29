@@ -52,6 +52,24 @@
       "parentUuid": "850f3285_c9a23a56",
       "revId": "33f9ccc810ff0b4e7009a1e206fd28e95032d72a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02a6d07d_166bbc01",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-09-29T07:52:36Z",
+      "side": 1,
+      "message": "We do have some, e.g. https://source.chromium.org/chromium/chromium/src/+/main:v8/test/mjsunit/sandbox/regress/regress-348084786.js, which manually load object addresses and field offsets using helpers, and corrupt them.",
+      "parentUuid": "025f5a92_7ef93c75",
+      "revId": "33f9ccc810ff0b4e7009a1e206fd28e95032d72a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
