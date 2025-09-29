@@ -16,6 +16,29 @@
       "message": "PTAL :)",
       "revId": "52eca8ee5e41f35337003f239d39a99413efe5b0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56c1b2de_1dfca6f4",
+        "filename": "src/maglev/maglev-interpreter-frame-state.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 615,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-09-29T10:41:04Z",
+      "side": 1,
+      "message": "does this fit in the bitfield?",
+      "range": {
+        "startLine": 615,
+        "startChar": 7,
+        "endLine": 615,
+        "endChar": 17
+      },
+      "revId": "52eca8ee5e41f35337003f239d39a99413efe5b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
