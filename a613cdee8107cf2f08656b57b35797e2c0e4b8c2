@@ -33,6 +33,23 @@
       "message": "@bikineev@chromium.org I think the non-BUILD.gn changes have been reviewed and feedback has been addressed.",
       "revId": "a613cdee8107cf2f08656b57b35797e2c0e4b8c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba9bf829_1765a390",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2025-09-29T08:37:56Z",
+      "side": 1,
+      "message": "lgtm, thanks",
+      "revId": "a613cdee8107cf2f08656b57b35797e2c0e4b8c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
