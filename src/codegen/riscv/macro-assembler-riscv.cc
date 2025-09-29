@@ -8097,6 +8097,14 @@ void CallApiFunctionAndReturn(MacroAssembler* masm, bool with_profiling,
   __ StoreReturnAddressAndCall(function_address);
   __ bind(&done_api_call);
 
+  Label rounding_mode_done;
+  static_assert(RNE == 0);
+  // Reset the rounding mode to RNE if it was changed by the API function.
+  __ frrm(kScratchReg);
+  __ beqz(kScratchReg, &rounding_mode_done);  // Equal to RNE.
+  __ fsrm(zero_reg);                          // Set rounding mode to RNE.
+  __ bind(&rounding_mode_done);
+
   Label propagate_exception;
   Label delete_allocated_handles;
   Label leave_exit_frame;
