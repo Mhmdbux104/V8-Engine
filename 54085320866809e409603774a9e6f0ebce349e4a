@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c390b7a_a33cdc74",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-09-29T12:55:05Z",
+      "side": 1,
+      "message": "PTAL. This will be used by a fuzzing experiment only.",
+      "revId": "54085320866809e409603774a9e6f0ebce349e4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ee50e3a_6290f38d",
+        "filename": "gni/v8.gni",
+        "patchSetId": 3
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-09-29T12:55:05Z",
+      "side": 1,
+      "message": "Simplified this a bit, as this was added on both paths below.",
+      "range": {
+        "startLine": 338,
+        "startChar": 0,
+        "endLine": 338,
+        "endChar": 70
+      },
+      "revId": "54085320866809e409603774a9e6f0ebce349e4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c5ede95_8a20431a",
+        "filename": "gni/v8.gni",
+        "patchSetId": 3
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-09-29T12:55:05Z",
+      "side": 1,
+      "message": "I find one flattened condition simpler than the previous nested one...",
+      "range": {
+        "startLine": 346,
+        "startChar": 0,
+        "endLine": 346,
+        "endChar": 30
+      },
+      "revId": "54085320866809e409603774a9e6f0ebce349e4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "294b6f43_1d79484e",
+        "filename": "gni/v8.gni",
+        "patchSetId": 3
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-09-29T12:55:05Z",
+      "side": 1,
+      "message": "See: https://source.chromium.org/chromium/chromium/src/+/main:build/config/compiler/BUILD.gn;l\u003d2885;drc\u003d03ecd7d4ec31f8f07a659cbb19baf662012a1c8d\n\nThat\u0027s the path we enter. It really requires to double check this code, as the naming \"optimize_max\" is really confusing :(",
+      "range": {
+        "startLine": 349,
+        "startChar": 47,
+        "endLine": 349,
+        "endChar": 61
+      },
+      "revId": "54085320866809e409603774a9e6f0ebce349e4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
