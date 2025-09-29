@@ -20,6 +20,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "1fe7f0f9_def8344f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-09-29T13:03:15Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "54085320866809e409603774a9e6f0ebce349e4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "5ee50e3a_6290f38d",
         "filename": "gni/v8.gni",
         "patchSetId": 3
@@ -77,6 +94,30 @@
       "writtenOn": "2025-09-29T12:55:05Z",
       "side": 1,
       "message": "See: https://source.chromium.org/chromium/chromium/src/+/main:build/config/compiler/BUILD.gn;l\u003d2885;drc\u003d03ecd7d4ec31f8f07a659cbb19baf662012a1c8d\n\nThat\u0027s the path we enter. It really requires to double check this code, as the naming \"optimize_max\" is really confusing :(",
+      "range": {
+        "startLine": 349,
+        "startChar": 47,
+        "endLine": 349,
+        "endChar": 61
+      },
+      "revId": "54085320866809e409603774a9e6f0ebce349e4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07af3d26_c236b550",
+        "filename": "gni/v8.gni",
+        "patchSetId": 3
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-09-29T13:03:15Z",
+      "side": 1,
+      "message": "I also find `optimize_speed` confusing as it wasn\u0027t obvious to me that this is `optimize_for_runtime_performance`.",
+      "parentUuid": "294b6f43_1d79484e",
       "range": {
         "startLine": 349,
         "startChar": 47,
