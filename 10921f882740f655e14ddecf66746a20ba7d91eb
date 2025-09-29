@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5fc00a96_8782b165",
+        "filename": "test/wasm-js/wasm-js.status",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-09-29T16:50:03Z",
+      "side": 0,
+      "message": "These test caes stopped failing.",
+      "revId": "10921f882740f655e14ddecf66746a20ba7d91eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef1b4b40_1904f1cc",
+        "filename": "tools/wasm/update-wasm-spec-tests.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-09-29T16:50:03Z",
+      "side": 0,
+      "message": "As `wasm-3.0` was merged, we should go back to `main` as otherwise we\u0027ll be stuck on some outdated branch I guess?",
+      "revId": "10921f882740f655e14ddecf66746a20ba7d91eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
