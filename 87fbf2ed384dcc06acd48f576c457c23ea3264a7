@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f76e8ea_587042f1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-09-29T06:52:25Z",
+      "side": 1,
+      "message": "ptal.\n\nThis aligns with not having implicit barriers during the GC. On the other hand, there\u0027s no verification if we miss something, so I\u0027m concerned bugs will be harder to find. Wdyt?",
+      "revId": "87fbf2ed384dcc06acd48f576c457c23ea3264a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
