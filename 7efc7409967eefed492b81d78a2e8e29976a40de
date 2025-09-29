@@ -176,6 +176,24 @@
       "parentUuid": "3aa0a06e_d0fe7635",
       "revId": "7efc7409967eefed492b81d78a2e8e29976a40de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81724a7e_8a3e29f8",
+        "filename": "src/wasm/wrappers.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 685,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-09-29T13:28:00Z",
+      "side": 1,
+      "message": "We have access to an Isolate at compile time. \n\nJSToWasmWrapperCompilationUnit::CompileJSToWasmWrapper(Isolate* isolate, ...) and JSToWasmWrapperCompilationUnit is created passing an Isolate* ( \nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/src/wasm/function-compiler.h;drc\u003dc2fb4624e186311a1b5d4a3169a84ff2f2ac8d8e;l\u003d128)\n\nThere is a per-isolate cache of wrappers: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/wasm/wasm-objects.cc#:~:text\u003d//%20This%20should%20have,receiver_is_first_param))%3B\n\nSo wrappers seem to be per-Isolate (probably indeed because they contain pointers to some Heap objects?) This makes this change not completely correct, though: in the line\n```\n    jsval \u003d isolate_ ? __ HeapConstant(isolate_-\u003efactory()-\u003eundefined_value())\n                     : LOAD_ROOT(UndefinedValue);\n```\nthe conditional operator is useless, it should be replaced by a DCHECK.",
+      "parentUuid": "012a6868_22f3bae5",
+      "revId": "7efc7409967eefed492b81d78a2e8e29976a40de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
