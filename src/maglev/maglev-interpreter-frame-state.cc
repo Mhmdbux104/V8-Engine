@@ -151,6 +151,7 @@ MergePointInterpreterFrameState::MergePointInterpreterFrameState(
       bitfield_(kBasicBlockTypeBits::encode(type)),
       predecessors_(predecessors),
       frame_state_(info, liveness),
+      is_inline_(info.is_inline()),
       per_predecessor_alternatives_(
           type == BasicBlockType::kExceptionHandlerStart
               ? nullptr

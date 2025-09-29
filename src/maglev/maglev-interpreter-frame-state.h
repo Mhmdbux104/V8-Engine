@@ -465,6 +465,8 @@ class MergePointInterpreterFrameState {
            basic_block_type() == BasicBlockType::kUnusedExceptionHandlerStart;
   }
 
+  bool is_inline() const { return is_inline_; }
+
   bool is_unmerged_loop() const {
     // If this is a loop and not all predecessors are set, then the loop isn't
     // merged yet.
@@ -609,6 +611,8 @@ class MergePointInterpreterFrameState {
   CompactInterpreterFrameState frame_state_;
   MergePointRegisterState register_state_;
   KnownNodeAspects* known_node_aspects_ = nullptr;
+
+  bool is_inline_ = false;
 
   union {
     // {pre_predecessor_alternatives_} is used to keep track of the alternatives
