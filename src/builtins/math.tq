@@ -528,4 +528,103 @@ transitioning javascript builtin MathRandom(
       array.values[Convert<intptr>(newSmiIndex)].ValueUnsafeAssumeNotHole();
   return AllocateHeapNumberWithValue(random);
 }
+
+// https://tc39.es/proposal-math-sum/#sec-math.sumprecise
+transitioning javascript builtin MathSumPrecise(
+    js-implicit context: NativeContext)(items: JSAny): Number {
+  // 1. Perform ? RequireObjectCoercible(items).
+  RequireObjectCoercible(items, 'Math.SumPrecise');
+  const receiver = ToObject_Inline(context, items);
+
+  // 2. Let iteratorRecord be ? GetIterator(items, sync).
+  const iteratorRecord = iterator::GetIterator(receiver);
+
+  const fastIteratorResultMap = GetIteratorResultMap();
+
+  // 3. Let state be minus-zero.
+  const kStateMinusZero = 0;
+  const kStateFinite = 1;
+  const kStatePlusInfinity = 2;
+  const kStateMinusInfinity = 3;
+  const kStateNaN = 4;
+  let state: intptr = kStateMinusZero;
+
+  // 4. Let sum be 0.
+  let sum: float64 = 0.0;
+
+  // 5. Let count be 0.
+  let count: Smi = 0;
+
+  // 6. Let next be not-started.
+  // 7. Repeat, while next is not done,
+  while (true) {
+    let step: JSReceiver;
+    let next: JSAny;
+    try {
+      // a. Set next to ? IteratorStepValue(iteratorRecord).
+      step = iterator::IteratorStep(iteratorRecord, fastIteratorResultMap)
+          otherwise IsDone;
+      next = iterator::IteratorValue(step, fastIteratorResultMap);
+    } label IsDone {
+      break;
+    }
+    // b. If next is not done, then
+    // i. Set count to count + 1.
+    count = count + 1;
+
+    // ii. If count ≥ 2**53, then throw a RangeError.
+    // 1. Let error be ThrowCompletion(a newly created RangeError object).
+    // 2. Return ? IteratorClose(iteratorRecord, error).
+    // https://source.chromium.org/chromium/chromium/src/+/main:v8/src/builtins/array-from.tq;l=75
+    dcheck(count < kMaxSafeInteger);
+
+    // iv. If next is not a Number, then throw a TypeError.
+    // 1. Let error be ThrowCompletion(a newly created TypeError object).
+    // 2. Return ? IteratorClose(iteratorRecord, error).
+    const num = ToNumber_Inline(next);
+
+    // v. Let n be next.
+    const n: float64 = Convert<float64>(num);
+
+    // vi. If state is not not-a-number, then
+    if (state != kStateNaN) {
+      if (Float64IsNaN(n)) {
+        // 1. If n is NaN, then
+        // a. Set state to not-a-number.
+        state = kStateNaN;
+      } else if (n == V8_INFINITY) {
+        // 2. Else if n is +∞𝔽, then
+        // a. If state is minus-infinity, set state to not-a-number.
+        // b. Else, set state to plus-infinity.
+        if (state == kStateMinusInfinity) {
+          state = kStateNaN;
+        } else {
+          state = kStatePlusInfinity;
+        }
+      } else if (n == MINUS_V8_INFINITY) {
+        // 3. Else if n is -∞𝔽, then
+        // a. If state is plus-infinity, set state to not-a-number.
+        // b. Else, set state to minus-infinity.
+        if (state == kStatePlusInfinity) {
+          state = kStateNaN;
+        } else {
+          state = kStateMinusInfinity;
+        }
+      } else if (n != 0.0 || !IsMinusZero(n)) {
+        // 4. Else if n is not -0𝔽 and state is either minus-zero or finite,
+        // then a. Set state to finite. b. Set sum to sum + ℝ(n).
+        if (state == kStateMinusZero || state == kStateFinite) {
+          state = kStateFinite;
+          sum = sum + n;
+        }
+      }
+    }
+  }
+
+  if (state == kStateNaN) return kNaN;
+  if (state == kStatePlusInfinity) return V8_INFINITY;
+  if (state == kStateMinusInfinity) return MINUS_V8_INFINITY;
+  if (state == kStateMinusZero) return kZero;  // should be -0
+  return Convert<Number>(sum);
+}
 }
