@@ -33,6 +33,24 @@
       "message": "We add one padding byte to ensure that the feedback value can be stored at a 16-bit aligned address. This guarantees that atomic loads will always operate on an aligned address. We have a more detailed explanation of this in our design doc: https://docs.google.com/document/d/1QmkY6LEZ7B6kEu1xAr3Dzn4O5gFljmRwvqcA5eMmLsw/edit?disco\u003dAAABrMA17pE.\nDo you have any suggestions regarding this approach?",
       "revId": "5255935d476491d12229cdaf1806520eefe6313b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2a7eae6_e9a0e3cb",
+        "filename": "src/interpreter/bytecodes.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-09-29T08:27:54Z",
+      "side": 1,
+      "message": "Would it be possible to keep this as a racy read, and deal with the consequences in the optimizing compiler (e.g. swallow the risk of reading incorrect feedback then deopting, or validate the feedback on finalization)?",
+      "parentUuid": "720fcf02_6eab4e35",
+      "revId": "5255935d476491d12229cdaf1806520eefe6313b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
