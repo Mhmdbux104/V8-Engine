@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "3fac1fc4_5b3608df",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-09-30T15:41:20Z",
+      "side": 1,
+      "message": "See above.",
+      "parentUuid": "0098cfdf_dce2d791",
+      "revId": "864d2f4e8053107a7c5b86947ed37b1b1930a818",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "f51c3475_29ee996a",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -70,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "11d05e7e_37e063d2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-09-30T15:41:20Z",
+      "side": 1,
+      "message": "Yes, it\u0027s currently broken, see https://crbug.com/448353696. Such links used to work and are still documented to work. This should be fixed soon.",
+      "parentUuid": "1a1ddea4_2b3b6d8b",
+      "revId": "864d2f4e8053107a7c5b86947ed37b1b1930a818",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2f7d8d5a_05a7240c",
@@ -83,6 +119,24 @@
       "writtenOn": "2025-09-30T15:34:00Z",
       "side": 1,
       "message": "(Same for the write above): Instead of doing the `buffer.size() - kSizeOfKind` and `buffer.data() + kSizeOfKind`, shouldn\u0027t we simply do:\n\n```suggestion\n      static_cast\u003cDeoptimizationLiteralKind\u003e(buffer[0]);\n  buffer \u003d buffer + kSizeOfKind;\n```\nThat would also make sure that size and data pointer are consistent because the `base::Vector` takes care of that.",
+      "revId": "864d2f4e8053107a7c5b86947ed37b1b1930a818",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "814d6115_932b0c27",
+        "filename": "src/objects/deoptimization-data.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-09-30T15:41:20Z",
+      "side": 1,
+      "message": "I had that first, but then thought it\u0027s more confusing because less explicit. But if you prefer it, I\u0027ll switch to that.",
+      "parentUuid": "2f7d8d5a_05a7240c",
       "revId": "864d2f4e8053107a7c5b86947ed37b1b1930a818",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
