@@ -82,15 +82,19 @@ template <typename T>
 volatile std::atomic<T>* to_std_atomic(volatile T* ptr) {
   return reinterpret_cast<volatile std::atomic<T>*>(ptr);
 }
-template <typename T>
-volatile const std::atomic<T>* to_std_atomic_const(volatile const T* ptr) {
-  return reinterpret_cast<volatile const std::atomic<T>*>(ptr);
-}
 }  // namespace helper
 
 inline void SeqCst_MemoryFence() {
   std::atomic_thread_fence(std::memory_order_seq_cst);
 }
+
+template <typename T>
+concept AtomicTypeForTrivialOperations =
+#if defined(V8_HOST_ARCH_64_BIT)
+    std::is_same_v<T, Atomic64> ||
+#endif
+    std::is_same_v<T, Atomic8> || std::is_same_v<T, Atomic16> ||
+    std::is_same_v<T, Atomic32>;
 
 // Atomically execute:
 //   result = *ptr;
@@ -101,28 +105,27 @@ inline void SeqCst_MemoryFence() {
 // I.e. replace |*ptr| with |new_value| if |*ptr| used to be |old_value|.
 // Always return the value of |*ptr| before the operation.
 // Acquire, Relaxed, Release correspond to standard C++ memory orders.
-inline Atomic8 Relaxed_CompareAndSwap(volatile Atomic8* ptr, Atomic8 old_value,
-                                      Atomic8 new_value) {
-  std::atomic_compare_exchange_strong_explicit(
-      helper::to_std_atomic(ptr), &old_value, new_value,
-      std::memory_order_relaxed, std::memory_order_relaxed);
+template <AtomicTypeForTrivialOperations T>
+inline std::type_identity_t<T> Relaxed_CompareAndSwap(
+    T* ptr, std::type_identity_t<T> old_value,
+    std::type_identity_t<T> new_value) {
+  std::atomic_ref<T>(*ptr).compare_exchange_strong(old_value, new_value,
+                                                   std::memory_order_relaxed);
   return old_value;
 }
 
-inline Atomic16 Relaxed_CompareAndSwap(volatile Atomic16* ptr,
-                                       Atomic16 old_value, Atomic16 new_value) {
-  std::atomic_compare_exchange_strong_explicit(
-      helper::to_std_atomic(ptr), &old_value, new_value,
-      std::memory_order_relaxed, std::memory_order_relaxed);
-  return old_value;
+template <AtomicTypeForTrivialOperations T>
+inline std::type_identity_t<T> Relaxed_AtomicExchange(
+    T* ptr, std::type_identity_t<T> new_value) {
+  return std::atomic_ref<T>(*ptr).exchange(new_value,
+                                           std::memory_order_relaxed);
 }
 
-inline Atomic32 Relaxed_CompareAndSwap(volatile Atomic32* ptr,
-                                       Atomic32 old_value, Atomic32 new_value) {
-  std::atomic_compare_exchange_strong_explicit(
-      helper::to_std_atomic(ptr), &old_value, new_value,
-      std::memory_order_relaxed, std::memory_order_relaxed);
-  return old_value;
+template <AtomicTypeForTrivialOperations T>
+inline std::type_identity_t<T> SeqCst_AtomicExchange(
+    T* ptr, std::type_identity_t<T> new_value) {
+  return std::atomic_ref<T>(*ptr).exchange(new_value,
+                                           std::memory_order_seq_cst);
 }
 
 inline Atomic8 Relaxed_FetchOr(volatile Atomic8* ptr, Atomic8 bits) {
@@ -140,31 +143,12 @@ inline Atomic32 Relaxed_FetchOr(volatile Atomic32* ptr, Atomic32 bits) {
   return old->fetch_or(bits, std::memory_order_relaxed);
 }
 
-inline Atomic32 Relaxed_AtomicExchange(volatile Atomic32* ptr,
-                                       Atomic32 new_value) {
-  return std::atomic_exchange_explicit(helper::to_std_atomic(ptr), new_value,
-                                       std::memory_order_relaxed);
-}
-
-inline Atomic32 SeqCst_AtomicExchange(volatile Atomic32* ptr,
-                                      Atomic32 new_value) {
-  return std::atomic_exchange_explicit(helper::to_std_atomic(ptr), new_value,
-                                       std::memory_order_seq_cst);
-}
 
 inline Atomic32 Relaxed_AtomicIncrement(volatile Atomic32* ptr,
                                         Atomic32 increment) {
   return increment + std::atomic_fetch_add_explicit(helper::to_std_atomic(ptr),
                                                     increment,
                                                     std::memory_order_relaxed);
-}
-
-inline Atomic32 Acquire_CompareAndSwap(volatile Atomic32* ptr,
-                                       Atomic32 old_value, Atomic32 new_value) {
-  atomic_compare_exchange_strong_explicit(
-      helper::to_std_atomic(ptr), &old_value, new_value,
-      std::memory_order_acquire, std::memory_order_acquire);
-  return old_value;
 }
 
 inline Atomic8 Release_CompareAndSwap(volatile Atomic8* ptr, Atomic8 old_value,
@@ -201,111 +185,44 @@ inline Atomic32 SeqCst_CompareAndSwap(volatile Atomic32* ptr,
   return old_value;
 }
 
-inline void Relaxed_Store(volatile Atomic8* ptr, Atomic8 value) {
-  std::atomic_store_explicit(helper::to_std_atomic(ptr), value,
-                             std::memory_order_relaxed);
+template <AtomicTypeForTrivialOperations T>
+inline void Relaxed_Store(T* ptr, std::type_identity_t<T> value) {
+  std::atomic_ref<T>(*ptr).store(value, std::memory_order_relaxed);
 }
 
-inline void Relaxed_Store(volatile Atomic16* ptr, Atomic16 value) {
-  std::atomic_store_explicit(helper::to_std_atomic(ptr), value,
-                             std::memory_order_relaxed);
+template <AtomicTypeForTrivialOperations T>
+inline void Release_Store(T* ptr, std::type_identity_t<T> value) {
+  std::atomic_ref<T>(*ptr).store(value, std::memory_order_release);
 }
 
-inline void Relaxed_Store(volatile Atomic32* ptr, Atomic32 value) {
-  std::atomic_store_explicit(helper::to_std_atomic(ptr), value,
-                             std::memory_order_relaxed);
+template <AtomicTypeForTrivialOperations T>
+inline void SeqCst_Store(T* ptr, std::type_identity_t<T> value) {
+  std::atomic_ref<T>(*ptr).store(value, std::memory_order_seq_cst);
 }
 
-inline void Release_Store(volatile Atomic8* ptr, Atomic8 value) {
-  std::atomic_store_explicit(helper::to_std_atomic(ptr), value,
-                             std::memory_order_release);
+template <AtomicTypeForTrivialOperations T>
+inline T Relaxed_Load(const T* ptr) {
+  return std::atomic_ref<T>(*const_cast<T*>(ptr))
+      .load(std::memory_order_relaxed);
 }
 
-inline void Release_Store(volatile Atomic16* ptr, Atomic16 value) {
-  std::atomic_store_explicit(helper::to_std_atomic(ptr), value,
-                             std::memory_order_release);
+template <AtomicTypeForTrivialOperations T>
+inline T Acquire_Load(const T* ptr) {
+  return std::atomic_ref<T>(*const_cast<T*>(ptr))
+      .load(std::memory_order_acquire);
 }
 
-inline void Release_Store(volatile Atomic32* ptr, Atomic32 value) {
-  std::atomic_store_explicit(helper::to_std_atomic(ptr), value,
-                             std::memory_order_release);
-}
-
-inline void SeqCst_Store(volatile Atomic8* ptr, Atomic8 value) {
-  std::atomic_store_explicit(helper::to_std_atomic(ptr), value,
-                             std::memory_order_seq_cst);
-}
-
-inline void SeqCst_Store(volatile Atomic16* ptr, Atomic16 value) {
-  std::atomic_store_explicit(helper::to_std_atomic(ptr), value,
-                             std::memory_order_seq_cst);
-}
-
-inline void SeqCst_Store(volatile Atomic32* ptr, Atomic32 value) {
-  std::atomic_store_explicit(helper::to_std_atomic(ptr), value,
-                             std::memory_order_seq_cst);
-}
-
-inline Atomic8 Relaxed_Load(volatile const Atomic8* ptr) {
-  return std::atomic_load_explicit(helper::to_std_atomic_const(ptr),
-                                   std::memory_order_relaxed);
-}
-
-inline Atomic16 Relaxed_Load(volatile const Atomic16* ptr) {
-  return std::atomic_load_explicit(helper::to_std_atomic_const(ptr),
-                                   std::memory_order_relaxed);
-}
-
-inline Atomic32 Relaxed_Load(volatile const Atomic32* ptr) {
-  return std::atomic_load_explicit(helper::to_std_atomic_const(ptr),
-                                   std::memory_order_relaxed);
-}
-
-inline Atomic8 Acquire_Load(volatile const Atomic8* ptr) {
-  return std::atomic_load_explicit(helper::to_std_atomic_const(ptr),
-                                   std::memory_order_acquire);
-}
-
-inline Atomic32 Acquire_Load(volatile const Atomic32* ptr) {
-  return std::atomic_load_explicit(helper::to_std_atomic_const(ptr),
-                                   std::memory_order_acquire);
-}
-
-inline Atomic8 SeqCst_Load(volatile const Atomic8* ptr) {
-  return std::atomic_load_explicit(helper::to_std_atomic_const(ptr),
-                                   std::memory_order_seq_cst);
-}
-
-inline Atomic32 SeqCst_Load(volatile const Atomic32* ptr) {
-  return std::atomic_load_explicit(helper::to_std_atomic_const(ptr),
-                                   std::memory_order_seq_cst);
+template <AtomicTypeForTrivialOperations T>
+inline T SeqCst_Load(const T* ptr) {
+  return std::atomic_ref<T>(*const_cast<T*>(ptr))
+      .load(std::memory_order_seq_cst);
 }
 
 #if defined(V8_HOST_ARCH_64_BIT)
 
-inline Atomic64 Relaxed_CompareAndSwap(volatile Atomic64* ptr,
-                                       Atomic64 old_value, Atomic64 new_value) {
-  std::atomic_compare_exchange_strong_explicit(
-      helper::to_std_atomic(ptr), &old_value, new_value,
-      std::memory_order_relaxed, std::memory_order_relaxed);
-  return old_value;
-}
-
 inline Atomic64 Relaxed_FetchOr(volatile Atomic64* ptr, Atomic64 bits) {
   auto old = helper::to_std_atomic(ptr);
   return old->fetch_or(bits, std::memory_order_relaxed);
-}
-
-inline Atomic64 Relaxed_AtomicExchange(volatile Atomic64* ptr,
-                                       Atomic64 new_value) {
-  return std::atomic_exchange_explicit(helper::to_std_atomic(ptr), new_value,
-                                       std::memory_order_relaxed);
-}
-
-inline Atomic64 SeqCst_AtomicExchange(volatile Atomic64* ptr,
-                                      Atomic64 new_value) {
-  return std::atomic_exchange_explicit(helper::to_std_atomic(ptr), new_value,
-                                       std::memory_order_seq_cst);
 }
 
 inline Atomic64 Relaxed_AtomicIncrement(volatile Atomic64* ptr,
@@ -313,14 +230,6 @@ inline Atomic64 Relaxed_AtomicIncrement(volatile Atomic64* ptr,
   return increment + std::atomic_fetch_add_explicit(helper::to_std_atomic(ptr),
                                                     increment,
                                                     std::memory_order_relaxed);
-}
-
-inline Atomic64 Acquire_CompareAndSwap(volatile Atomic64* ptr,
-                                       Atomic64 old_value, Atomic64 new_value) {
-  std::atomic_compare_exchange_strong_explicit(
-      helper::to_std_atomic(ptr), &old_value, new_value,
-      std::memory_order_acquire, std::memory_order_acquire);
-  return old_value;
 }
 
 inline Atomic64 Release_CompareAndSwap(volatile Atomic64* ptr,
@@ -348,40 +257,9 @@ inline Atomic64 SeqCst_CompareAndSwap(volatile Atomic64* ptr,
   return old_value;
 }
 
-inline void Relaxed_Store(volatile Atomic64* ptr, Atomic64 value) {
-  std::atomic_store_explicit(helper::to_std_atomic(ptr), value,
-                             std::memory_order_relaxed);
-}
-
-inline void Release_Store(volatile Atomic64* ptr, Atomic64 value) {
-  std::atomic_store_explicit(helper::to_std_atomic(ptr), value,
-                             std::memory_order_release);
-}
-
-inline void SeqCst_Store(volatile Atomic64* ptr, Atomic64 value) {
-  std::atomic_store_explicit(helper::to_std_atomic(ptr), value,
-                             std::memory_order_seq_cst);
-}
-
-inline Atomic64 Relaxed_Load(volatile const Atomic64* ptr) {
-  return std::atomic_load_explicit(helper::to_std_atomic_const(ptr),
-                                   std::memory_order_relaxed);
-}
-
-inline Atomic64 Acquire_Load(volatile const Atomic64* ptr) {
-  return std::atomic_load_explicit(helper::to_std_atomic_const(ptr),
-                                   std::memory_order_acquire);
-}
-
-inline Atomic64 SeqCst_Load(volatile const Atomic64* ptr) {
-  return std::atomic_load_explicit(helper::to_std_atomic_const(ptr),
-                                   std::memory_order_seq_cst);
-}
-
 #endif  // defined(V8_HOST_ARCH_64_BIT)
 
-inline void Relaxed_Memcpy(volatile Atomic8* dst, volatile const Atomic8* src,
-                           size_t bytes) {
+inline void Relaxed_Memcpy(Atomic8* dst, const Atomic8* src, size_t bytes) {
   constexpr size_t kAtomicWordSize = sizeof(AtomicWord);
   while (bytes > 0 &&
          !IsAligned(reinterpret_cast<uintptr_t>(dst), kAtomicWordSize)) {
@@ -391,9 +269,8 @@ inline void Relaxed_Memcpy(volatile Atomic8* dst, volatile const Atomic8* src,
   if (IsAligned(reinterpret_cast<uintptr_t>(src), kAtomicWordSize) &&
       IsAligned(reinterpret_cast<uintptr_t>(dst), kAtomicWordSize)) {
     while (bytes >= kAtomicWordSize) {
-      Relaxed_Store(
-          reinterpret_cast<volatile AtomicWord*>(dst),
-          Relaxed_Load(reinterpret_cast<const volatile AtomicWord*>(src)));
+      Relaxed_Store(reinterpret_cast<AtomicWord*>(dst),
+                    Relaxed_Load(reinterpret_cast<const AtomicWord*>(src)));
       dst += kAtomicWordSize;
       src += kAtomicWordSize;
       bytes -= kAtomicWordSize;
@@ -405,8 +282,7 @@ inline void Relaxed_Memcpy(volatile Atomic8* dst, volatile const Atomic8* src,
   }
 }
 
-inline void Relaxed_Memmove(volatile Atomic8* dst, volatile const Atomic8* src,
-                            size_t bytes) {
+inline void Relaxed_Memmove(Atomic8* dst, const Atomic8* src, size_t bytes) {
   // Use Relaxed_Memcpy if copying forwards is safe. This is the case if there
   // is no overlap, or {dst} lies before {src}.
   // This single check checks for both:
@@ -431,9 +307,8 @@ inline void Relaxed_Memmove(volatile Atomic8* dst, volatile const Atomic8* src,
       dst -= kAtomicWordSize;
       src -= kAtomicWordSize;
       bytes -= kAtomicWordSize;
-      Relaxed_Store(
-          reinterpret_cast<volatile AtomicWord*>(dst),
-          Relaxed_Load(reinterpret_cast<const volatile AtomicWord*>(src)));
+      Relaxed_Store(reinterpret_cast<AtomicWord*>(dst),
+                    Relaxed_Load(reinterpret_cast<const AtomicWord*>(src)));
     }
   }
   while (bytes > 0) {
@@ -464,8 +339,7 @@ inline int MemcmpNotEqualFundamental(AtomicWord u1, AtomicWord u2) {
 }
 }  // namespace helper
 
-inline int Relaxed_Memcmp(volatile const Atomic8* s1,
-                          volatile const Atomic8* s2, size_t len) {
+inline int Relaxed_Memcmp(const Atomic8* s1, const Atomic8* s2, size_t len) {
   constexpr size_t kAtomicWordSize = sizeof(AtomicWord);
   while (len > 0 &&
          !(IsAligned(reinterpret_cast<uintptr_t>(s1), kAtomicWordSize) &&
@@ -479,10 +353,8 @@ inline int Relaxed_Memcmp(volatile const Atomic8* s1,
   if (IsAligned(reinterpret_cast<uintptr_t>(s1), kAtomicWordSize) &&
       IsAligned(reinterpret_cast<uintptr_t>(s2), kAtomicWordSize)) {
     while (len >= kAtomicWordSize) {
-      AtomicWord u1 =
-          Relaxed_Load(reinterpret_cast<const volatile AtomicWord*>(s1));
-      AtomicWord u2 =
-          Relaxed_Load(reinterpret_cast<const volatile AtomicWord*>(s2));
+      AtomicWord u1 = Relaxed_Load(reinterpret_cast<const AtomicWord*>(s1));
+      AtomicWord u2 = Relaxed_Load(reinterpret_cast<const AtomicWord*>(s2));
       if (u1 != u2) return helper::MemcmpNotEqualFundamental(u1, u2);
       s1 += kAtomicWordSize;
       s2 += kAtomicWordSize;
