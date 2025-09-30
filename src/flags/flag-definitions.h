@@ -3740,8 +3740,7 @@ DEFINE_BOOL(incremental_marking_for_gc_in_background, true,
             "Use parallel threads in the atomic pause for background GCs")
 
 #if V8_CAN_CREATE_SHARED_HEAP_BOOL
-DEFINE_EXPERIMENTAL_FEATURE(shared_heap,
-                            "Enables a shared heap between isolates.")
+DEFINE_BOOL(shared_heap, true, "Enables a shared heap between isolates.")
 #else
 DEFINE_BOOL_READONLY(shared_heap, false,
                      "Enables a shared heap between isolates.")
