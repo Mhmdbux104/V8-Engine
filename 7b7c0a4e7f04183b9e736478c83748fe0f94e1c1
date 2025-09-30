@@ -16,6 +16,92 @@
       "message": "Next one in the chain; PTAL.",
       "revId": "7b7c0a4e7f04183b9e736478c83748fe0f94e1c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23a962d6_cd2bdc02",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-09-30T13:26:23Z",
+      "side": 1,
+      "message": "LGTM with comments.",
+      "revId": "7b7c0a4e7f04183b9e736478c83748fe0f94e1c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3de84d83_36115b9b",
+        "filename": "src/wasm/wasm-engine.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1579,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-09-30T13:26:23Z",
+      "side": 1,
+      "message": "nit: `DCHECK(!native_module_.contains`",
+      "range": {
+        "startLine": 1579,
+        "startChar": 2,
+        "endLine": 1579,
+        "endChar": 36
+      },
+      "revId": "7b7c0a4e7f04183b9e736478c83748fe0f94e1c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "508adf99_77064bc3",
+        "filename": "src/wasm/wasm-engine.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1618,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-09-30T13:26:23Z",
+      "side": 1,
+      "message": "nit: `roughly`",
+      "range": {
+        "startLine": 1618,
+        "startChar": 44,
+        "endLine": 1618,
+        "endChar": 52
+      },
+      "revId": "7b7c0a4e7f04183b9e736478c83748fe0f94e1c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ed434dd_3691720c",
+        "filename": "src/wasm/wasm-engine.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1620,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-09-30T13:26:23Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be `native_module_info-\u003eisolates`?",
+      "range": {
+        "startLine": 1620,
+        "startChar": 10,
+        "endLine": 1620,
+        "endChar": 38
+      },
+      "revId": "7b7c0a4e7f04183b9e736478c83748fe0f94e1c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
