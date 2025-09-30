@@ -51,6 +51,24 @@
       "parentUuid": "720fcf02_6eab4e35",
       "revId": "5255935d476491d12229cdaf1806520eefe6313b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53e65db9_2dad8e08",
+        "filename": "src/interpreter/bytecodes.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1572942
+      },
+      "writtenOn": "2025-09-30T06:57:17Z",
+      "side": 1,
+      "message": "You\u0027re right, I think the optimizing compiler itself could likely tolerate a racy read for the feedback. We have an earlier version of this implementation which used a simple unaligned read for the 16-bit value (see https://chromium-review.googlesource.com/c/v8/v8/+/6855690/18/src/interpreter/bytecode-array-iterator.cc#371).\n\nThe specific problem we\u0027re running into is with ThreadSanitizer in trybot. When the `is_tsan` build flag is enabled, the Store operation in the CSA (src/codegen/code-stub-assembler.cc#13297 of this CL) is lowered to a tsan-aware store, and the unaligned access will be flagged as a data race.\n\nCurrent implementation uses a 16-bit atomic load to satisfy these tsan and ubsan checks. I think if we want to use unaligned read/write, we would need to bypass the tsan check (maybe we introduce an \"unsafe\" store in CSA which will ignore the tsan? I\u0027m not sure what the best practice would be here).",
+      "parentUuid": "a2a7eae6_e9a0e3cb",
+      "revId": "5255935d476491d12229cdaf1806520eefe6313b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
