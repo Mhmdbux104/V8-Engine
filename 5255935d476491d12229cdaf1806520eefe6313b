@@ -69,6 +69,24 @@
       "parentUuid": "a2a7eae6_e9a0e3cb",
       "revId": "5255935d476491d12229cdaf1806520eefe6313b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "915c106a_e8bab9f7",
+        "filename": "src/interpreter/bytecodes.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-09-30T10:59:26Z",
+      "side": 1,
+      "message": "We have precedent with RacyReadHeapNumberBits https://source.chromium.org/chromium/chromium/src/+/main:v8/src/compiler/heap-refs.cc;l\u003d309;drc\u003d77ce2c33f61b01daac3d9e4299b3d0805bee6461 which is suppressed in https://source.chromium.org/chromium/chromium/src/+/main:v8/tools/sanitizers/tsan_suppressions.txt;l\u003d15;drc\u003d96cf03108a535070d387bbaf88c899442d47d4d0",
+      "parentUuid": "53e65db9_2dad8e08",
+      "revId": "5255935d476491d12229cdaf1806520eefe6313b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
