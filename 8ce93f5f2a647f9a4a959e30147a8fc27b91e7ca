@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09422e92_b6041966",
+        "filename": "src/codegen/riscv/assembler-riscv.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-09-30T04:27:23Z",
+      "side": 1,
+      "message": "FYI: I\u0027ve been thinking about ways of making the assembler faster and I think this multiple-inheritance scheme with virtual calls for emitting instructions is costing us too much. Maybe we should discuss alternatives in the not too distant future?",
+      "revId": "8ce93f5f2a647f9a4a959e30147a8fc27b91e7ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "12d35d10_d475cbfa",
+        "filename": "src/execution/riscv/simulator-riscv.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 5517,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-09-30T04:27:23Z",
+      "side": 1,
+      "message": "I\u0027d still prefer to get rid of the `return` here. You\u0027ll probably have to move the `set_rd(0)` call to the default case, but I think that would make the control flow easier to reason about.",
+      "revId": "8ce93f5f2a647f9a4a959e30147a8fc27b91e7ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89b985b2_391cb423",
+        "filename": "src/execution/riscv/simulator-riscv.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 5530,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-09-30T04:27:23Z",
+      "side": 1,
+      "message": "I\u0027d remove `return` here and move `set_rd(0)` to the default case.",
+      "revId": "8ce93f5f2a647f9a4a959e30147a8fc27b91e7ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "353861c6_1b3d6a68",
+        "filename": "src/execution/riscv/simulator-riscv.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 8426,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-09-30T04:27:23Z",
+      "side": 1,
+      "message": "```suggestion\n```",
+      "revId": "8ce93f5f2a647f9a4a959e30147a8fc27b91e7ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2213fac8_c7f23c39",
+        "filename": "src/execution/riscv/simulator-riscv.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 1193,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-09-30T04:27:23Z",
+      "side": 1,
+      "message": "Maybe call this something with index?",
+      "revId": "8ce93f5f2a647f9a4a959e30147a8fc27b91e7ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
