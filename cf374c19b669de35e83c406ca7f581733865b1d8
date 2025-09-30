@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da315c9c_fc1d0e02",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5516,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-09-30T19:02:11Z",
+      "side": 1,
+      "message": "This might be too aggressive from the user point of view. Imagine scenario when a user has a loop where it adds one property and then deletes one. Thus the enumeration index will grow while the actual dictionary size will not. Ideally, we\u0027d need to try to \"compact\" indices first before throwing the error.",
+      "revId": "cf374c19b669de35e83c406ca7f581733865b1d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
