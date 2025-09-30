@@ -1740,15 +1740,16 @@ void Deoptimizer::DoComputeOutputFrames() {
 }
 
 // static
-bool Deoptimizer::DeoptExitIsInsideOsrLoop(Isolate* isolate,
-                                           Tagged<JSFunction> function,
-                                           BytecodeOffset deopt_exit_offset,
-                                           BytecodeOffset osr_offset,
-                                           CodeKind code_kind) {
+bool Deoptimizer::DeoptExitIsInsideOsrLoop(
+    Isolate* isolate, Tagged<JSFunction> function,
+    BytecodeOffset deopt_exit_offset, BytecodeOffset osr_offset,
+    CodeKind code_kind, CodeKind* outer_loop_code_kind,
+    BytecodeOffset* outer_loop_osr_offset) {
   DisallowGarbageCollection no_gc;
   HandleScope scope(isolate);
   DCHECK(!deopt_exit_offset.IsNone());
   DCHECK(!osr_offset.IsNone());
+  DCHECK_EQ(outer_loop_code_kind != nullptr, outer_loop_osr_offset != nullptr);
 
   Handle<BytecodeArray> bytecode_array(
       function->shared()->GetBytecodeArray(isolate), isolate);
@@ -1764,12 +1765,23 @@ bool Deoptimizer::DeoptExitIsInsideOsrLoop(Isolate* isolate,
     // If we've reached the deopt exit, it's contained in the current loop
     // (this is covered by IsInRange below, but this check lets us avoid
     // useless iteration).
-    if (current_offset == deopt_exit_offset.ToInt()) return true;
+    if (current_offset == deopt_exit_offset.ToInt() && !outer_loop_code_kind) {
+      return true;
+    }
     // We're only interested in loop ranges.
     if (it.current_bytecode() != interpreter::Bytecode::kJumpLoop) continue;
     // Is the deopt exit contained in the current loop?
     if (base::IsInRange(deopt_exit_offset.ToInt(), it.GetJumpTargetOffset(),
                         current_offset)) {
+      if (outer_loop_code_kind) {
+        std::optional<Tagged<Code>> maybe_code =
+            function->feedback_vector()->GetOptimizedOsrCode(
+                isolate, {}, it.GetSlotOperand(2));
+        if (maybe_code.has_value()) {
+          *outer_loop_code_kind = (*maybe_code)->kind();
+          *outer_loop_osr_offset = BytecodeOffset(current_offset);
+        }
+      }
       return true;
     }
     // We've reached nesting level 0, i.e. the current JumpLoop concludes a
