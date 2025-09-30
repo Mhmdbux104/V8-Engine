@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10c6818e_f6ef5307",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-09-30T08:46:36Z",
+      "side": 1,
+      "message": "Jakob, PTAL.\nMichael FYI since we discussed it this morning.",
+      "revId": "40f6fd6f4c3f0e922fa0ddd3f88e08aa7d2f8af0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
