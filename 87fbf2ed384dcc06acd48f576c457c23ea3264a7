@@ -16,6 +16,125 @@
       "message": "ptal.\n\nThis aligns with not having implicit barriers during the GC. On the other hand, there\u0027s no verification if we miss something, so I\u0027m concerned bugs will be harder to find. Wdyt?",
       "revId": "87fbf2ed384dcc06acd48f576c457c23ea3264a7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e77af784_5cf7d353",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-09-30T06:06:50Z",
+      "side": 1,
+      "message": "Thanks a lot for this refactoring! This method was indeed quite tricky.",
+      "revId": "87fbf2ed384dcc06acd48f576c457c23ea3264a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a714ed7_dfc3a01b",
+        "filename": "src/heap/heap-visitor.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-09-30T06:06:50Z",
+      "side": 1,
+      "message": "It looks like we could also get rid of `SkipWeakNext` here and use `slot_holder-\u003eRawField` here just like we already do for recording the slot below. That should simplify the interface and we probably also get rid of the new uses of UNSAFE_SKIP_WRITE_BARRIER.",
+      "revId": "87fbf2ed384dcc06acd48f576c457c23ea3264a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2167bdf_ca8172cb",
+        "filename": "src/heap/heap-visitor.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-09-30T06:06:50Z",
+      "side": 1,
+      "message": "It seems like we can also get rid of WeakNextHolder and directly case to `Tagged\u003cHeapObject\u003e`, right?",
+      "revId": "87fbf2ed384dcc06acd48f576c457c23ea3264a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf6593eb_b7a4bef0",
+        "filename": "src/heap/heap-write-barrier-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-09-30T06:06:50Z",
+      "side": 1,
+      "message": "(I understand that we only discussed this after you uploaded your CL): Here we could verify the new SKIP_WRITE_BARRIER_GC and assert that we are currently in the GC. We can do this in this CL or I can do it as a follow-up as well (whatever you prefer).",
+      "revId": "87fbf2ed384dcc06acd48f576c457c23ea3264a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10d65d6e_5f2bad29",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1284,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-09-30T06:06:50Z",
+      "side": 1,
+      "message": "I am not sure this condition is correct when we now also need to record OLD_TO_NEW slots. Because afaiu we need to add to OLD_TO_NEW even if compaction is disabled. At least this was the case with the ephemeron keys where I had to debug exactly this. `is_compacting()` is a bit confusing because it is only true if old space pages are evacuated but disregards pages in new space.",
+      "revId": "87fbf2ed384dcc06acd48f576c457c23ea3264a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6be595e3_b2b7a597",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1289,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-09-30T06:06:50Z",
+      "side": 1,
+      "message": "This is subtle and deserves a comment. We should probably mention here why we now need to record young slots as well - we don\u0027t seem to do this right now. It is actually not clear to me why this is necessary. IIUC we can iterate here Context, AllocationSiteWithNext and JSFinalizationRegistry. Can one of these types now show up in new space?\n\nMaybe we can add a DCHECK which asserts something like `DHECK_IMPLIES(InYoungGeneration(), object is of type X)`.\n\nWe should probably also mention this with a sentence in the commit message as it looks like a pure refactoring CL otherwise.",
+      "revId": "87fbf2ed384dcc06acd48f576c457c23ea3264a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "efb5ac96_9d44fe0a",
+        "filename": "src/heap/scavenger.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2010,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-09-30T06:06:50Z",
+      "side": 1,
+      "message": "I guess this is unlikely because dirty JSFinalizationRegistries already survived at least one GC (we haven\u0027t added the new ones from this GC yet), so they should all get promoted in this cycle, right? So they are all OLD and usually we shouldn\u0027t need to record a single OLD_TO_NEW here. I think it would be good to add a comment for this. Can we add a DCHECK to this method here that `DCHECK(host.IsFinalizationRegistry())` holds such that once we can observe other types here as well, we are also forced to rethink through this case again?\n\nThis is probably another non-refactoring change that we should mention in the commit message.",
+      "revId": "87fbf2ed384dcc06acd48f576c457c23ea3264a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
