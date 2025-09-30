@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfa360bc_c3053e03",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-09-30T15:22:49Z",
+      "side": 1,
+      "message": "after some offline discussion, ptal. I now pushed the checks into the instruction selection which simplifies the backend.\n\n+ michael for heap/*",
+      "revId": "927a568ded847a9460118f391884f19dbf305994",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
