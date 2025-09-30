@@ -1045,6 +1045,7 @@ class FastCApiObject {
     }
     return static_cast<void*>(self);
   }
+  static constexpr v8::ExternalPointerTypeTag kFastCallbackTag = 94;
 
   static void GetPointerSlowCallback(const FunctionCallbackInfo<Value>& info) {
     DCHECK(i::ValidateCallbackInfo(info));
@@ -1057,7 +1058,8 @@ class FastCApiObject {
       info.GetReturnValue().Set(v8::Null(isolate));
       return;
     }
-    info.GetReturnValue().Set(External::New(isolate, static_cast<void*>(self)));
+    info.GetReturnValue().Set(
+        External::New(isolate, static_cast<void*>(self), kFastCallbackTag));
   }
 
   static void* GetNullPointerFastCallback(Local<Object> receiver,
@@ -1147,7 +1149,7 @@ class FastCApiObject {
     if (value_a->IsNull()) {
       pointer_a = nullptr;
     } else if (value_a->IsExternal()) {
-      pointer_a = value_a.As<External>()->Value();
+      pointer_a = value_a.As<External>()->Value(kFastCallbackTag);
     } else {
       info.GetIsolate()->ThrowError(
           "Did not get an external as first parameter.");
@@ -1158,7 +1160,7 @@ class FastCApiObject {
     if (value_b->IsNull()) {
       pointer_b = nullptr;
     } else if (value_b->IsExternal()) {
-      pointer_b = value_b.As<External>()->Value();
+      pointer_b = value_b.As<External>()->Value(kFastCallbackTag);
     } else {
       info.GetIsolate()->ThrowError(
           "Did not get an external as second parameter.");
