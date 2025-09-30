@@ -212,6 +212,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e6daa631_d69ca2ac",
+        "filename": "test/cctest/test-assembler-riscv64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 737,
+      "author": {
+        "id": 1464828
+      },
+      "writtenOn": "2025-09-30T02:44:46Z",
+      "side": 1,
+      "message": "Yes, we need to test overflow and mismatching. I\u0027m currently working on finding a way to catch fatal throws.",
+      "parentUuid": "605c75d5_b90713b2",
+      "revId": "a985b30cf4f266eaf37efca07b982fe078ccedfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "37a49285_877989a5",
         "filename": "test/cctest/test-assembler-riscv64.cc",
         "patchSetId": 6
