@@ -16,6 +16,74 @@
       "message": "PTAL",
       "revId": "75582bd2f32e5d5aeb339232e6c46781e909881f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7ff1fd5_58ba7b8a",
+        "filename": "src/snapshot/read-only-deserializer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-09-30T05:46:33Z",
+      "side": 1,
+      "message": "Why create a copy here? Also above.",
+      "revId": "75582bd2f32e5d5aeb339232e6c46781e909881f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d542bb85_ef4cd4d4",
+        "filename": "src/snapshot/read-only-serializer-deserializer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-09-30T05:46:33Z",
+      "side": 1,
+      "message": "Please add dchecks that the tag and index fit inside the allocated bits.",
+      "revId": "75582bd2f32e5d5aeb339232e6c46781e909881f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47a5c2af_9959348c",
+        "filename": "src/snapshot/read-only-serializer-deserializer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-09-30T05:46:33Z",
+      "side": 1,
+      "message": "Accidental edit?",
+      "revId": "75582bd2f32e5d5aeb339232e6c46781e909881f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45b5010b_b8a01d37",
+        "filename": "src/snapshot/read-only-serializer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-09-30T05:46:33Z",
+      "side": 1,
+      "message": "Please add a EncodeExternalPointerSlot variant that handles the tag, and call it here.",
+      "revId": "75582bd2f32e5d5aeb339232e6c46781e909881f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
