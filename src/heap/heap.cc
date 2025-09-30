@@ -1340,7 +1340,8 @@ void Heap::CollectAllAvailableGarbage(GarbageCollectionReason gc_reason) {
 
   GCFlags gc_flags = GCFlag::kReduceMemoryFootprint;
 
-  if (gc_reason == GarbageCollectionReason::kLastResort) {
+  if (gc_reason == GarbageCollectionReason::kLastResort ||
+      gc_reason == GarbageCollectionReason::kExternalMemoryPressure) {
     gc_flags |= GCFlag::kLastResort;
   }
 
@@ -1372,6 +1373,12 @@ void Heap::CollectAllAvailableGarbage(GarbageCollectionReason gc_reason) {
   }
 
   CheckHeapLimitReached();
+  if (v8_flags.ineffective_gcs_forces_last_resort &&
+      v8_flags.late_heap_limit_check) {
+    CheckIneffectiveMarkCompact(
+        OldGenerationConsumedBytes(), GlobalConsumedBytes(),
+        tracer()->AverageMarkCompactMutatorUtilization());
+  }
 
   EagerlyFreeExternalMemoryAndWasmCode();
 
@@ -1756,11 +1763,21 @@ void Heap::CollectGarbage(AllocationSpace space,
   }
 
   if (collector == GarbageCollector::MARK_COMPACTOR) {
+    if (perform_heap_limit_check == PerformHeapLimitCheck::kYes ||
+        !v8_flags.ineffective_gcs_forces_last_resort) {
+      CheckIneffectiveMarkCompact(
+          OldGenerationConsumedBytes(), GlobalConsumedBytes(),
+          tracer()->AverageMarkCompactMutatorUtilization());
+    }
     current_gc_flags_ = GCFlag::kNoFlags;
   }
 }
 
 bool Heap::ReachedHeapLimit() { return !CanExpandOldGeneration(0); }
+
+bool Heap::HasConsecutiveIneffectiveMarkCompact() const {
+  return consecutive_ineffective_mark_compacts_ > 0;
+}
 
 void Heap::CheckHeapLimitReached() {
   if (ReachedHeapLimit()) {
@@ -2176,6 +2193,11 @@ void Heap::CollectGarbageWithRetry(AllocationSpace space, GCFlags gc_flags,
 
     if (!ReachedHeapLimit()) {
       return;
+    }
+
+    if (v8_flags.ineffective_gcs_forces_last_resort &&
+        consecutive_ineffective_mark_compacts_ > 0) {
+      break;
     }
   }
 
@@ -2595,10 +2617,6 @@ void Heap::RecomputeLimits(GarbageCollector collector, base::TimeTicks time) {
           new_limits.old_generation_allocation_limit,
           new_limits.global_allocation_limit);
     }
-
-    CheckIneffectiveMarkCompact(
-        OldGenerationConsumedBytes(), GlobalConsumedBytes(),
-        tracer()->AverageMarkCompactMutatorUtilization());
   } else {
     DCHECK(HasLowYoungGenerationAllocationRate());
     new_old_generation_allocation_limit = std::min(
@@ -3169,6 +3187,11 @@ void* Heap::AllocateExternalBackingStore(
                      GarbageCollectionReason::kExternalMemoryPressure);
       result = allocate(byte_length);
       if (result) return result;
+
+      if (v8_flags.ineffective_gcs_forces_last_resort &&
+          HasConsecutiveIneffectiveMarkCompact()) {
+        break;
+      }
     }
     CollectAllAvailableGarbage(
         GarbageCollectionReason::kExternalMemoryPressure);
