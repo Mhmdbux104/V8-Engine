@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "55f48c55_4dcfad49",
+        "filename": "src/snapshot/read-only-deserializer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2025-09-30T10:43:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b7ff1fd5_58ba7b8a",
+      "revId": "75582bd2f32e5d5aeb339232e6c46781e909881f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d542bb85_ef4cd4d4",
@@ -65,6 +83,24 @@
       "writtenOn": "2025-09-30T05:46:33Z",
       "side": 1,
       "message": "Please add dchecks that the tag and index fit inside the allocated bits.",
+      "revId": "75582bd2f32e5d5aeb339232e6c46781e909881f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "416e8ba5_2a9dbdd2",
+        "filename": "src/snapshot/read-only-serializer-deserializer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2025-09-30T10:43:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d542bb85_ef4cd4d4",
       "revId": "75582bd2f32e5d5aeb339232e6c46781e909881f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -86,6 +122,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5917ae7_c4ba31e9",
+        "filename": "src/snapshot/read-only-serializer-deserializer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2025-09-30T10:43:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "47a5c2af_9959348c",
+      "revId": "75582bd2f32e5d5aeb339232e6c46781e909881f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "45b5010b_b8a01d37",
@@ -99,6 +153,24 @@
       "writtenOn": "2025-09-30T05:46:33Z",
       "side": 1,
       "message": "Please add a EncodeExternalPointerSlot variant that handles the tag, and call it here.",
+      "revId": "75582bd2f32e5d5aeb339232e6c46781e909881f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c00db49_35269929",
+        "filename": "src/snapshot/read-only-serializer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2025-09-30T10:43:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "45b5010b_b8a01d37",
       "revId": "75582bd2f32e5d5aeb339232e6c46781e909881f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
