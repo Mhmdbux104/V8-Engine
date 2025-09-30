@@ -16,6 +16,23 @@
       "message": "The bug was approved to merge this CL to M138 LTS branch. PTAL.",
       "revId": "c68f483fcb02682d0d55f477b78a9f6f66709134",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f9f69f4_90d85dfc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1447768
+      },
+      "writtenOn": "2025-09-30T22:38:16Z",
+      "side": 1,
+      "message": "LGTM, but I cannot vote in V8 repo",
+      "revId": "c68f483fcb02682d0d55f477b78a9f6f66709134",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
