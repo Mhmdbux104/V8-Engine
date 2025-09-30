@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8157133b_5f508631",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-09-30T17:10:08Z",
+      "side": 1,
+      "message": "LGTM with a comment.",
+      "revId": "fd0659d97c34cdfe7016a388dcabf51ce9a74c92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25d19488_67fe35a7",
+        "filename": "src/compiler/turboshaft/wasm-in-js-inlining-reducer-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-09-30T17:10:08Z",
+      "side": 1,
+      "message": "I think `TODO` is a bit of a stretch here... 😂",
+      "range": {
+        "startLine": 73,
+        "startChar": 6,
+        "endLine": 74,
+        "endChar": 57
+      },
+      "revId": "fd0659d97c34cdfe7016a388dcabf51ce9a74c92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ad9cad3_352bce31",
+        "filename": "src/compiler/turboshaft/wasm-in-js-inlining-reducer-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-09-30T17:10:08Z",
+      "side": 1,
+      "message": "Mostly @dlehmann@chromium.org but note that even without `lazy_deopt_on_throw`, if we have a `__ current_catch_block()` we also can\u0027t just easily inline the wasm body either. Trap builtins in wasm rely in their implementation on the fact that there is no exception handler for the thrown trap inside the frame that calls the trap builtin. This is because wasm traps are uncatchable in Wasm. This is not true for JS.\n\nFor Turbofan the solution was to never inline into a try for now (as it was too cumbersome to figure out the sea-of-nodes exception handling for such a corner-case feature.)\nNow that we have turboshaft we should reconsider that (much more than the lazy deopt case I guess).\nFor now however, I assume we\u0027d want to extend the condition in line 72 to also skip body inlining if `__ current_catch_block()`.",
+      "range": {
+        "startLine": 79,
+        "startChar": 15,
+        "endLine": 79,
+        "endChar": 32
+      },
+      "revId": "fd0659d97c34cdfe7016a388dcabf51ce9a74c92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
