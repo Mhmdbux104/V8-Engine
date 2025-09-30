@@ -41,7 +41,11 @@ using MemMoveFunction = void (*)(void* dest, const void* src, size_t size);
 V8_INLINE void MemCopy(void* dest, const void* src, size_t size) {
   MemMove(dest, src, size);
 }
+
+constexpr size_t kBlockCopyLimitForWordsAndTagged = 16;
+
 #elif defined(V8_HOST_ARCH_ARM)
+
 using MemCopyUint8Function = void (*)(uint8_t* dest, const uint8_t* src,
                                       size_t size);
 V8_EXPORT_PRIVATE extern MemCopyUint8Function memcopy_uint8_function;
@@ -62,8 +66,11 @@ V8_EXPORT_PRIVATE V8_INLINE void MemMove(void* dest, const void* src,
 
 // For values < 12, the assembler function is slower than the inlined C code.
 const int kMinComplexConvertMemCopy = 12;
-#else
-#if defined(V8_OPTIMIZE_WITH_NEON)
+
+constexpr size_t kBlockCopyLimitForWordsAndTagged = 16;
+
+#else  // !defined(V8_TARGET_ARCH_IA32) && !defined(V8_HOST_ARCH_ARM)
+
 // We intentionally use misaligned read/writes for NEON intrinsics, disable
 // alignment sanitization explicitly.
 // Overlapping writes help to save instructions, e.g. doing 2 two-byte writes
@@ -77,6 +84,8 @@ V8_INLINE V8_CLANG_NO_SANITIZE("alignment") void OverlappingWrites(
       *reinterpret_cast<const IntType*>(static_cast<const uint8_t*>(src) +
                                         count - sizeof(IntType));
 }
+
+#if defined(V8_OPTIMIZE_WITH_NEON)
 
 V8_CLANG_NO_SANITIZE("alignment")
 inline void SimdMemCopy(void* dst, const void* src, size_t count) {
@@ -127,39 +136,43 @@ inline void MemCopy(void* dst, const void* src, size_t count) {
 }
 
 #else  // !defined(V8_OPTIMIZE_WITH_NEON)
-// Copy memory area to disjoint memory area.
-inline void MemCopy(void* dest, const void* src, size_t size) {
-  // Fast path for small sizes. The compiler will expand the {memcpy} for small
-  // fixed sizes to a sequence of move instructions. This avoids the overhead of
-  // the general {memcpy} function.
-  switch (size) {
-#define CASE(N)           \
-  case N:                 \
-    memcpy(dest, src, N); \
+
+V8_CLANG_NO_SANITIZE("alignment")
+inline void MemCopy(void* dst, const void* src, size_t count) {
+  auto* dst_u = static_cast<uint8_t*>(dst);
+  const auto* src_u = static_cast<const uint8_t*>(src);
+  // Common cases. Handle before doing clz.
+  if (count == 0) {
     return;
-    CASE(1)
-    CASE(2)
-    CASE(3)
-    CASE(4)
-    CASE(5)
-    CASE(6)
-    CASE(7)
-    CASE(8)
-    CASE(9)
-    CASE(10)
-    CASE(11)
-    CASE(12)
-    CASE(13)
-    CASE(14)
-    CASE(15)
-    CASE(16)
-#undef CASE
+  }
+  if (count == 1) {
+    *dst_u = *src_u;
+    return;
+  }
+  const size_t order =
+      sizeof(count) * CHAR_BIT - base::bits::CountLeadingZeros(count - 1);
+  switch (order) {
+    case 1:  // count: [2, 2]
+      *reinterpret_cast<uint16_t*>(dst_u) =
+          *reinterpret_cast<const uint16_t*>(src_u);
+      return;
+    case 2:  // count: [3, 4]
+      OverlappingWrites<uint16_t>(dst_u, src_u, count);
+      return;
+    case 3:  // count: [5, 8]
+      OverlappingWrites<uint32_t>(dst_u, src_u, count);
+      return;
+    case 4:  // count: [9, 16]
+      OverlappingWrites<uint64_t>(dst_u, src_u, count);
+      return;
     default:
-      memcpy(dest, src, size);
+      memcpy(dst, src, count);
       return;
   }
 }
+
 #endif  // !defined(V8_OPTIMIZE_WITH_NEON)
+
 #if V8_TARGET_BIG_ENDIAN
 inline void MemCopyAndSwitchEndianness(void* dst, void* src,
                                        size_t num_elements,
@@ -225,7 +238,11 @@ V8_EXPORT_PRIVATE inline void MemMove(void* dest, const void* src,
       return;
   }
 }
-const size_t kMinComplexMemCopy = 8;
+
+// Disable the CopyImpl fast paths as MemCopy has its own fast paths.
+constexpr size_t kMinComplexMemCopy = 0;
+constexpr size_t kBlockCopyLimitForWordsAndTagged = 0;
+
 #endif  // V8_TARGET_ARCH_IA32
 
 // Copies words from |src| to |dst|. The data spans must not overlap.
@@ -241,33 +258,43 @@ inline void CopyImpl(T* dst_ptr, const T* src_ptr, size_t count) {
   DCHECK(((src <= dst) && ((src + count * kTWordSize) <= dst)) ||
          ((dst <= src) && ((dst + count * kTWordSize) <= src)));
 #endif
-  if (count == 0) return;
-
-  // Use block copying MemCopy if the segment we're copying is
-  // enough to justify the extra call/setup overhead.
-  if (count < kBlockCopyLimit) {
-    do {
-      count--;
-      *dst_ptr++ = *src_ptr++;
-    } while (count > 0);
-  } else {
-    MemCopy(dst_ptr, src_ptr, count * kTWordSize);
+  if (count == 0) {
+    return;
   }
+
+  if constexpr (kBlockCopyLimit > 0) {
+    if (count < kBlockCopyLimit) {
+      do {
+        count--;
+        *dst_ptr++ = *src_ptr++;
+      } while (count > 0);
+      return;
+    }
+  }
+
+  MemCopy(dst_ptr, src_ptr, count * kTWordSize);
 }
 
 // Copies kSystemPointerSize-sized words from |src| to |dst|. The data spans
 // must not overlap. |src| and |dst| must be kSystemPointerSize-aligned.
 inline void CopyWords(Address dst, const Address src, size_t num_words) {
-  static const size_t kBlockCopyLimit = 16;
-  CopyImpl<kBlockCopyLimit>(reinterpret_cast<Address*>(dst),
-                            reinterpret_cast<const Address*>(src), num_words);
+  CopyImpl<kBlockCopyLimitForWordsAndTagged>(
+      reinterpret_cast<Address*>(dst), reinterpret_cast<const Address*>(src),
+      num_words);
+}
+
+// Copies tagged words from |src| to |dst|. The data spans must not overlap.
+// |src| and |dst| must be kTaggedSize-aligned.
+inline void CopyTagged(Address dst, const Address src, size_t num_tagged) {
+  CopyImpl<kBlockCopyLimitForWordsAndTagged>(
+      reinterpret_cast<Tagged_t*>(dst), reinterpret_cast<const Tagged_t*>(src),
+      num_tagged);
 }
 
 // Copies data from |src| to |dst|.  The data spans must not overlap.
 template <typename T>
 inline void CopyBytes(T* dst, const T* src, size_t num_bytes) {
   static_assert(sizeof(T) == 1);
-  if (num_bytes == 0) return;
   CopyImpl<kMinComplexMemCopy>(dst, src, num_bytes);
 }
 
