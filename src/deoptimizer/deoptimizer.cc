@@ -7,6 +7,7 @@
 #include <optional>
 
 #include "src/base/memory.h"
+#include "src/codegen/compiler.h"
 #include "src/codegen/interface-descriptors-inl.h"
 #include "src/codegen/register-configuration.h"
 #include "src/codegen/reloc-info.h"
