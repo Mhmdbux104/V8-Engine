@@ -23,6 +23,7 @@
 #include "src/compiler/turboshaft/opmasks.h"
 #include "src/compiler/turboshaft/representations.h"
 #include "src/numbers/conversions-inl.h"
+#include "src/objects/casting.h"
 #include "src/zone/zone-containers.h"
 
 #if V8_ENABLE_WEBASSEMBLY
@@ -1304,7 +1305,7 @@ void InstructionSelector::InitializeCallBuffer(
   // not appear as arguments to the call. Everything else ends up
   // as an InstructionOperand argument to the call.
   auto iter(arguments.begin());
-  size_t pushed_count = 0;
+  int pushed_count = 0;
   for (size_t index = 1; index < input_count; ++iter, ++index) {
     DCHECK_NE(iter, arguments.end());
 
@@ -1336,7 +1337,29 @@ void InstructionSelector::InitializeCallBuffer(
   }
   DCHECK_EQ(input_count, buffer->instruction_args.size() + pushed_count -
                              frame_state_entries);
-  USE(pushed_count);
+
+  if (buffer->descriptor->kind() == CallDescriptor::kCallJSFunction) {
+    // TODO(olivf): Implement the required kArchCallJSFunction specialization
+    // with immediate callee on all architectures.
+#if defined(V8_TARGET_ARCH_X64) || defined(V8_TARGET_ARCH_ARM) || \
+    defined(V8_TARGET_ARCH_ARM64)
+    if (this->IsHeapConstant(callee)) {
+      if (Handle<JSFunction> function; v8::internal::TryCast(
+              this->Cast<ConstantOp>(callee).handle(), &function)) {
+        auto expected =
+            function->shared()->HasBuiltinId()
+                ? Builtins::GetFormalParameterCount(
+                      function->shared()->builtin_id())
+                : IsolateGroup::current()
+                      ->js_dispatch_table()
+                      ->GetParameterCount(function->dispatch_handle());
+        if (expected == pushed_count) {
+          buffer->instruction_args[0] = g.UseImmediate(callee);
+        }
+      }
+    }
+#endif
+  }
   if (V8_TARGET_ARCH_STORES_RETURN_ADDRESS_ON_STACK && is_tail_call &&
       stack_param_delta != 0) {
     // For tail calls that change the size of their parameter list and keep
