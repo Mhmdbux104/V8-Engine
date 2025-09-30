@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc13baf1_6f5407b2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-30T07:09:54Z",
+      "side": 1,
+      "message": "LGTM % comments",
+      "revId": "3136dad989ab663691c42365d3c2827f5a2a36f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a71eedb9_d60c1372",
+        "filename": "src/compiler/turboshaft/wasm-in-js-inlining-reducer-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-30T07:09:54Z",
+      "side": 1,
+      "message": "Just to be safe, `DCHECK_EQ(descriptor-\u003elazy_deopt_on_throw, LazyDeoptOnThrow::kNo)`",
+      "range": {
+        "startLine": 76,
+        "startChar": 3,
+        "endLine": 76,
+        "endChar": 6
+      },
+      "revId": "3136dad989ab663691c42365d3c2827f5a2a36f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54908d41_8c29185b",
+        "filename": "src/wasm/wrappers-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-30T07:09:54Z",
+      "side": 1,
+      "message": "This should just be `lazy_deopt_on_throw`. Right before, you could add a DCHECK like `DCHECK_IMPLIES(lazy_deopt_on_throw \u003d\u003d kYes, ! __ current_catch_block()`.",
+      "range": {
+        "startLine": 209,
+        "startChar": 6,
+        "endLine": 214,
+        "endChar": 53
+      },
+      "revId": "3136dad989ab663691c42365d3c2827f5a2a36f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8b96562_05049f6e",
+        "filename": "src/wasm/wrappers.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-30T07:09:54Z",
+      "side": 1,
+      "message": "I\u0027d remove the default value.",
+      "range": {
+        "startLine": 157,
+        "startChar": 79,
+        "endLine": 158,
+        "endChar": 67
+      },
+      "revId": "3136dad989ab663691c42365d3c2827f5a2a36f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b6416f4_75589d7d",
+        "filename": "src/wasm/wrappers.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-30T07:09:54Z",
+      "side": 1,
+      "message": "same here",
+      "range": {
+        "startLine": 169,
+        "startChar": 53,
+        "endLine": 170,
+        "endChar": 41
+      },
+      "revId": "3136dad989ab663691c42365d3c2827f5a2a36f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
