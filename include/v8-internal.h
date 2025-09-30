@@ -589,6 +589,7 @@ enum ExternalPointerTag : uint16_t {
   kFirstExternalTypeTag,
   kLastExternalTypeTag =
       kFirstExternalTypeTag + V8_EXTERNAL_POINTER_TAG_COUNT - 1,
+  kFastApiExternalTypeTag = kLastExternalTypeTag,
   // This tag essentially stands for a `void*` pointer in the V8 API, and it is
   // the Embedder's responsibility to ensure type safety (against substitution)
   // and lifetime validity of these objects.
