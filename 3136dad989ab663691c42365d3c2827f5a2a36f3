@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "536a5f0e_d8e66e53",
+        "filename": "src/compiler/turboshaft/wasm-in-js-inlining-reducer-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-09-30T08:31:30Z",
+      "side": 1,
+      "message": "Done, but couldn\u0027t the original Call have LazyDeoptOnThrow::kYes?",
+      "parentUuid": "a71eedb9_d60c1372",
+      "range": {
+        "startLine": 76,
+        "startChar": 3,
+        "endLine": 76,
+        "endChar": 6
+      },
+      "revId": "3136dad989ab663691c42365d3c2827f5a2a36f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "54908d41_8c29185b",
@@ -54,6 +78,30 @@
       "writtenOn": "2025-09-30T07:09:54Z",
       "side": 1,
       "message": "This should just be `lazy_deopt_on_throw`. Right before, you could add a DCHECK like `DCHECK_IMPLIES(lazy_deopt_on_throw \u003d\u003d kYes, ! __ current_catch_block()`.",
+      "range": {
+        "startLine": 209,
+        "startChar": 6,
+        "endLine": 214,
+        "endChar": 53
+      },
+      "revId": "3136dad989ab663691c42365d3c2827f5a2a36f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb4a5cdb_7b289da0",
+        "filename": "src/wasm/wrappers-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-09-30T08:31:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "54908d41_8c29185b",
       "range": {
         "startLine": 209,
         "startChar": 6,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "32fb7715_03833660",
+        "filename": "src/wasm/wrappers.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-09-30T08:31:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a8b96562_05049f6e",
+      "range": {
+        "startLine": 157,
+        "startChar": 79,
+        "endLine": 158,
+        "endChar": 67
+      },
+      "revId": "3136dad989ab663691c42365d3c2827f5a2a36f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5b6416f4_75589d7d",
@@ -100,6 +172,30 @@
       "writtenOn": "2025-09-30T07:09:54Z",
       "side": 1,
       "message": "same here",
+      "range": {
+        "startLine": 169,
+        "startChar": 53,
+        "endLine": 170,
+        "endChar": 41
+      },
+      "revId": "3136dad989ab663691c42365d3c2827f5a2a36f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e98e2d94_776efd7e",
+        "filename": "src/wasm/wrappers.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-09-30T08:31:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5b6416f4_75589d7d",
       "range": {
         "startLine": 169,
         "startChar": 53,
