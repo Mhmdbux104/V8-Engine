@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e202cb78_5c4ce2ff",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2992,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-09-30T15:17:43Z",
+      "side": 1,
+      "message": "I thought this message is only relevant when fuzzing, and I wanted to avoid spamming any other user of this API. But it doesn\u0027t really matter, so I removed the condition.",
+      "parentUuid": "a3b15b70_163536da",
+      "range": {
+        "startLine": 2992,
+        "startChar": 2,
+        "endLine": 2992,
+        "endChar": 28
+      },
+      "revId": "b313db536fd16880c7b38f7dde1f0c99bf98d6a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2ee4627c_439d5597",
@@ -54,6 +78,30 @@
       "writtenOn": "2025-09-30T10:44:29Z",
       "side": 1,
       "message": "Interestingly, MSan is still complaining about the version _with_ initialization. False positive? Or misleading attribution, and the bug is elsewhere?",
+      "range": {
+        "startLine": 49,
+        "startChar": 5,
+        "endLine": 49,
+        "endChar": 75
+      },
+      "revId": "b313db536fd16880c7b38f7dde1f0c99bf98d6a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61143630_0630af10",
+        "filename": "src/wasm/wasm-deopt-data.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-09-30T15:17:43Z",
+      "side": 1,
+      "message": "This is fixed via https://crrev.com/c/6999754.\nI undid this change here as this was not the origin of the uninitialized bytes.",
+      "parentUuid": "2ee4627c_439d5597",
       "range": {
         "startLine": 49,
         "startChar": 5,
