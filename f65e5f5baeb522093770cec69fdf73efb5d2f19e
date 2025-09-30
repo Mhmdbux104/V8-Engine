@@ -33,6 +33,24 @@
       "message": "In this pattern, what causes the flag reset in the first alternative?",
       "revId": "f65e5f5baeb522093770cec69fdf73efb5d2f19e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b86dd84e_7e481d60",
+        "filename": "test/mjsunit/regexp-modifiers.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-09-30T07:11:03Z",
+      "side": 1,
+      "message": "The problem was that the inline check traversed the whole sub-graph until `SUCCESS`, resetting the flag. The out-of-line continuation (the check for the third character) then didn\u0027t have the flags set correctly.",
+      "parentUuid": "bb23d37b_70022c95",
+      "revId": "f65e5f5baeb522093770cec69fdf73efb5d2f19e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
