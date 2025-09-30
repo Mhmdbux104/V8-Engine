@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "afc6fc6b_5650d7a0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-09-30T10:44:46Z",
+      "side": 1,
+      "message": "PTAL! Leszek: another pair of eyes on the double logic would be great. Nico: I added the TODOs as discussed.",
+      "revId": "e57ae0564d4eac78976d73469c08bd6358588363",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee3653fb_fabe57f4",
+        "filename": "src/compiler/turboshaft/turbolev-graph-builder.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 5497,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-09-30T10:44:46Z",
+      "side": 1,
+      "message": "Like in the next file, it looks like the representation we pick here (float vs. tagged) is irrelevant.",
+      "revId": "e57ae0564d4eac78976d73469c08bd6358588363",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
