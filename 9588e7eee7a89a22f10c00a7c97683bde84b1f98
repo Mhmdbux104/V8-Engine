@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc9ebe06_7ec6c0a8",
+        "filename": "src/wasm/wasm-deopt-data.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-09-30T15:11:24Z",
+      "side": 0,
+      "message": "FYI, I renamed this to make it clear that this is not byte size.",
+      "revId": "9588e7eee7a89a22f10c00a7c97683bde84b1f98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

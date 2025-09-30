@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f51c3475_29ee996a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-09-30T15:11:24Z",
+      "side": 1,
+      "message": "PTAL; this unblocks https://crrev.com/c/6998009.",
+      "revId": "864d2f4e8053107a7c5b86947ed37b1b1930a818",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
