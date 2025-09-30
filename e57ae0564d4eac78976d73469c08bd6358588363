@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c55f1b90_c6e4051d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-30T14:45:09Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "e57ae0564d4eac78976d73469c08bd6358588363",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ee3653fb_fabe57f4",
@@ -31,6 +48,29 @@
       "writtenOn": "2025-09-30T10:44:46Z",
       "side": 1,
       "message": "Like in the next file, it looks like the representation we pick here (float vs. tagged) is irrelevant.",
+      "revId": "e57ae0564d4eac78976d73469c08bd6358588363",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3fc02d9a_549bfb51",
+        "filename": "test/mjsunit/turboshaft/maglev-frontend/dematerialized-double-array.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-09-30T14:45:09Z",
+      "side": 1,
+      "message": "```suggestion\n  let arr \u003d [ 1.1, /* hole */, 3.3 ]\n```",
+      "range": {
+        "startLine": 35,
+        "startChar": 12,
+        "endLine": 35,
+        "endChar": 47
+      },
       "revId": "e57ae0564d4eac78976d73469c08bd6358588363",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
