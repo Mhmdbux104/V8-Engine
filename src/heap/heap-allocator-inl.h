@@ -315,6 +315,10 @@ HeapAllocator::CollectGarbageAndRetryAllocation(AllocateFunction&& Allocate,
                                             ? PerformHeapLimitCheck::kNo
                                             : PerformHeapLimitCheck::kYes;
 
+  if (v8_flags.ineffective_gcs_forces_last_resort &&
+      heap_for_allocation(allocation)->HasConsecutiveIneffectiveMarkCompact()) {
+    return {};
+  }
   for (int i = 0; i < 2; i++) {
     // Skip the heap limit check in the GC if enabled. The heap limit needs to
     // be enforced by the caller.

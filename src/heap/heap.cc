@@ -1762,6 +1762,10 @@ void Heap::CollectGarbage(AllocationSpace space,
 
 bool Heap::ReachedHeapLimit() { return !CanExpandOldGeneration(0); }
 
+bool Heap::HasConsecutiveIneffectiveMarkCompact() const {
+  return consecutive_ineffective_mark_compacts_ > 0;
+}
+
 void Heap::CheckHeapLimitReached() {
   if (ReachedHeapLimit()) {
     InvokeNearHeapLimitCallback();
@@ -1925,6 +1929,10 @@ void Heap::StartIncrementalMarking(GCFlags gc_flags,
   tracer()->StartCycle(collector, gc_reason, nullptr,
                        GCTracer::MarkingType::kIncremental);
 
+  if (v8_flags.ineffective_gcs_forces_last_resort &&
+      consecutive_ineffective_mark_compacts_ > 0) {
+    gc_flags |= GCFlag::kReduceMemoryFootprint | GCFlag::kLastResort;
+  }
   current_gc_flags_ = gc_flags;
   current_gc_callback_flags_ = gc_callback_flags;
 
@@ -2166,6 +2174,12 @@ void Heap::CollectGarbageWithRetry(AllocationSpace space, GCFlags gc_flags,
         return;
       }
     }
+  }
+
+  if (v8_flags.ineffective_gcs_forces_last_resort &&
+      consecutive_ineffective_mark_compacts_ > 0) {
+    CollectAllAvailableGarbage(GarbageCollectionReason::kLastResort);
+    return;
   }
 
   for (int i = 0; i < 2; i++) {
