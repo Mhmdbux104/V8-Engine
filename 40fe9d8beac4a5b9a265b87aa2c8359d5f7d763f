@@ -16,6 +16,23 @@
       "message": "I agree with timeline and approval rule.\nAlso, big thanks to Brice and Peng for their huge contributions at the initial stage of RISC-V port!",
       "revId": "40fe9d8beac4a5b9a265b87aa2c8359d5f7d763f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88358a4b_080ea392",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-09-30T04:42:26Z",
+      "side": 1,
+      "message": "Michael, can you or someone else take a look at this? We\u0027ve followed the process including the 4 week notice and the remaining owners have all LGTM\u0027ed this.",
+      "revId": "40fe9d8beac4a5b9a265b87aa2c8359d5f7d763f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
