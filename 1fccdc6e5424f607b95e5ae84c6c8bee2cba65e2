@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c704eaca_aef84f28",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-09-30T06:17:19Z",
+      "side": 1,
+      "message": "lgtm as the owners seem inactive and there\u0027s been a waiting period\n\nworst case we simply revert",
+      "revId": "1fccdc6e5424f607b95e5ae84c6c8bee2cba65e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
