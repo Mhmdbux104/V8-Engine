@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "df3bf1dc_7d8240c4",
+        "filename": "src/execution/riscv/simulator-riscv.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 8424,
+      "author": {
+        "id": 1464828
+      },
+      "writtenOn": "2025-09-30T02:43:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "38c91393_12da474e",
+      "revId": "a985b30cf4f266eaf37efca07b982fe078ccedfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "758df576_31d4055e",
@@ -69,6 +87,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7051349_07e59aac",
+        "filename": "src/execution/riscv/simulator-riscv.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 8433,
+      "author": {
+        "id": 1464828
+      },
+      "writtenOn": "2025-09-30T02:43:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "758df576_31d4055e",
+      "revId": "a985b30cf4f266eaf37efca07b982fe078ccedfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f8b51124_d255d908",
@@ -82,6 +118,24 @@
       "writtenOn": "2025-09-29T07:32:12Z",
       "side": 1,
       "message": "This looks wrong. The pointer should be incremented by one, not 4 or 8. I suggest using an index instead.",
+      "revId": "a985b30cf4f266eaf37efca07b982fe078ccedfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4672c423_c73d3ada",
+        "filename": "src/execution/riscv/simulator-riscv.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 8435,
+      "author": {
+        "id": 1464828
+      },
+      "writtenOn": "2025-09-30T02:43:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f8b51124_d255d908",
       "revId": "a985b30cf4f266eaf37efca07b982fe078ccedfc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -105,6 +159,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "6037f82b_528b2e78",
+        "filename": "src/execution/riscv/simulator-riscv.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 1193,
+      "author": {
+        "id": 1464828
+      },
+      "writtenOn": "2025-09-30T02:43:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "038f09ee_e8631644",
+      "revId": "a985b30cf4f266eaf37efca07b982fe078ccedfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "599e1e63_31b09fc2",
         "filename": "test/cctest/test-assembler-riscv64.cc",
         "patchSetId": 6
@@ -122,6 +194,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "605c75d5_b90713b2",
+        "filename": "test/cctest/test-assembler-riscv64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 737,
+      "author": {
+        "id": 1464828
+      },
+      "writtenOn": "2025-09-30T02:43:17Z",
+      "side": 1,
+      "message": "Yes, we need to check overflow and mismatching. I need to find a way to catch fatal trow. I am working on it.",
+      "parentUuid": "599e1e63_31b09fc2",
+      "revId": "a985b30cf4f266eaf37efca07b982fe078ccedfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "37a49285_877989a5",
         "filename": "test/cctest/test-assembler-riscv64.cc",
         "patchSetId": 6
@@ -133,6 +223,24 @@
       "writtenOn": "2025-09-29T07:32:12Z",
       "side": 1,
       "message": "Do you want this code in or out? It feels like it should be in, but I could be wrong about that. I prefer not committing commented out code.",
+      "revId": "a985b30cf4f266eaf37efca07b982fe078ccedfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d4d08ee_2c75e2cd",
+        "filename": "test/cctest/test-assembler-riscv64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 738,
+      "author": {
+        "id": 1464828
+      },
+      "writtenOn": "2025-09-30T02:43:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "37a49285_877989a5",
       "revId": "a985b30cf4f266eaf37efca07b982fe078ccedfc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
