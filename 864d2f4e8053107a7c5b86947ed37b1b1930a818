@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "0098cfdf_dce2d791",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-09-30T15:34:00Z",
+      "side": 1,
+      "message": "This does not seem to be a valid link.",
+      "revId": "864d2f4e8053107a7c5b86947ed37b1b1930a818",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "f51c3475_29ee996a",
@@ -14,6 +31,58 @@
       "writtenOn": "2025-09-30T15:11:24Z",
       "side": 1,
       "message": "PTAL; this unblocks https://crrev.com/c/6998009.",
+      "revId": "864d2f4e8053107a7c5b86947ed37b1b1930a818",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a1ddea4_2b3b6d8b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-09-30T15:34:00Z",
+      "side": 1,
+      "message": "Same broken link as in the description?",
+      "parentUuid": "f51c3475_29ee996a",
+      "revId": "864d2f4e8053107a7c5b86947ed37b1b1930a818",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e366920f_daa9ff08",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-09-30T15:34:00Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "864d2f4e8053107a7c5b86947ed37b1b1930a818",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f7d8d5a_05a7240c",
+        "filename": "src/objects/deoptimization-data.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-09-30T15:34:00Z",
+      "side": 1,
+      "message": "(Same for the write above): Instead of doing the `buffer.size() - kSizeOfKind` and `buffer.data() + kSizeOfKind`, shouldn\u0027t we simply do:\n\n```suggestion\n      static_cast\u003cDeoptimizationLiteralKind\u003e(buffer[0]);\n  buffer \u003d buffer + kSizeOfKind;\n```\nThat would also make sure that size and data pointer are consistent because the `base::Vector` takes care of that.",
       "revId": "864d2f4e8053107a7c5b86947ed37b1b1930a818",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
