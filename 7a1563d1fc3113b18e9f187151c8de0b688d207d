@@ -16,6 +16,23 @@
       "message": "Gentle ping. This CL should not contain the regression and we have branched now.",
       "revId": "7a1563d1fc3113b18e9f187151c8de0b688d207d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64d3f5f0_84b0b1f7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-09-30T16:02:58Z",
+      "side": 1,
+      "message": "Thanks for the review!",
+      "revId": "7a1563d1fc3113b18e9f187151c8de0b688d207d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
