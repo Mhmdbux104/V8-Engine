@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "f65e5f5baeb522093770cec69fdf73efb5d2f19e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb23d37b_70022c95",
+        "filename": "test/mjsunit/regexp-modifiers.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-09-30T05:54:06Z",
+      "side": 1,
+      "message": "In this pattern, what causes the flag reset in the first alternative?",
+      "revId": "f65e5f5baeb522093770cec69fdf73efb5d2f19e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
