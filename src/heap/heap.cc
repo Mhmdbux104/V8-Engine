@@ -1340,7 +1340,8 @@ void Heap::CollectAllAvailableGarbage(GarbageCollectionReason gc_reason) {
 
   GCFlags gc_flags = GCFlag::kReduceMemoryFootprint;
 
-  if (gc_reason == GarbageCollectionReason::kLastResort) {
+  if (gc_reason == GarbageCollectionReason::kLastResort ||
+      gc_reason == GarbageCollectionReason::kExternalMemoryPressure) {
     gc_flags |= GCFlag::kLastResort;
   }
 
@@ -1753,6 +1754,11 @@ void Heap::CollectGarbage(AllocationSpace space,
 
   if (perform_heap_limit_check == PerformHeapLimitCheck::kYes) {
     CheckHeapLimitReached();
+    if (collector == GarbageCollector::MARK_COMPACTOR) {
+      CheckIneffectiveMarkCompact(
+          OldGenerationConsumedBytes(), GlobalConsumedBytes(),
+          tracer()->AverageMarkCompactMutatorUtilization());
+    }
   }
 
   if (collector == GarbageCollector::MARK_COMPACTOR) {
@@ -1761,6 +1767,10 @@ void Heap::CollectGarbage(AllocationSpace space,
 }
 
 bool Heap::ReachedHeapLimit() { return !CanExpandOldGeneration(0); }
+
+bool Heap::HasConsecutiveIneffectiveMarkCompact() const {
+  return consecutive_ineffective_mark_compacts_ > 0;
+}
 
 void Heap::CheckHeapLimitReached() {
   if (ReachedHeapLimit()) {
@@ -2166,6 +2176,12 @@ void Heap::CollectGarbageWithRetry(AllocationSpace space, GCFlags gc_flags,
         return;
       }
     }
+  }
+
+  if (v8_flags.ineffective_gcs_forces_last_resort &&
+      consecutive_ineffective_mark_compacts_ > 0) {
+    CollectAllAvailableGarbage(GarbageCollectionReason::kLastResort);
+    return;
   }
 
   for (int i = 0; i < 2; i++) {
@@ -2595,10 +2611,6 @@ void Heap::RecomputeLimits(GarbageCollector collector, base::TimeTicks time) {
           new_limits.old_generation_allocation_limit,
           new_limits.global_allocation_limit);
     }
-
-    CheckIneffectiveMarkCompact(
-        OldGenerationConsumedBytes(), GlobalConsumedBytes(),
-        tracer()->AverageMarkCompactMutatorUtilization());
   } else {
     DCHECK(HasLowYoungGenerationAllocationRate());
     new_old_generation_allocation_limit = std::min(
@@ -3169,6 +3181,11 @@ void* Heap::AllocateExternalBackingStore(
                      GarbageCollectionReason::kExternalMemoryPressure);
       result = allocate(byte_length);
       if (result) return result;
+
+      if (v8_flags.ineffective_gcs_forces_last_resort &&
+          HasConsecutiveIneffectiveMarkCompact()) {
+        break;
+      }
     }
     CollectAllAvailableGarbage(
         GarbageCollectionReason::kExternalMemoryPressure);
