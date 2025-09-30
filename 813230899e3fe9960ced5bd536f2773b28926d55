@@ -16,6 +16,24 @@
       "message": "I think like this we\u0027ll run into this FATAL a lot on fuzzers. Having this check doesn\u0027t prevent the flag from being passed.\n\nWouldn\u0027t it be better to make this a V8 flag and use our mechanism to reset incompatible flags with fuzzing?\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/src/flags/flags.cc;l\u003d1175?q\u003dflags.cc\n\nOr hard-code such a mechanism here, just for this flag. I.e. print a warning instead and just reset the flag when fuzzing?",
       "revId": "813230899e3fe9960ced5bd536f2773b28926d55",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "963f8c64_c53df484",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 6304,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-09-30T08:46:03Z",
+      "side": 1,
+      "message": "As discussed offline, I would propose to remember hashes of serialized bytes and only allow those to be deserialized again. This is how embedders are supposed to use the API, and it still allows fuzzers to test Wasm serialization and deserialization.\n\nCL: https://crrev.com/c/6998009",
+      "parentUuid": "b945fb0b_1a9ab45e",
+      "revId": "813230899e3fe9960ced5bd536f2773b28926d55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
