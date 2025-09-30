@@ -1798,6 +1798,7 @@ class Heap final {
 
   void CheckHeapLimitReached();
   bool ReachedHeapLimit();
+  bool HasConsecutiveIneffectiveMarkCompact() const;
 
   // Make all LABs of all threads iterable.
   void MakeLinearAllocationAreasIterable();
