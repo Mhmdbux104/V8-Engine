@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "015fdfaa_1a09dfa8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-09-30T17:29:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d64cc2c1_4dbafcd4",
+      "revId": "430ea3323f958c17f5ea6bcf29f326e94f707727",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "e5fbf42b_7f4ad2b2",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -65,6 +83,24 @@
       "writtenOn": "2025-09-29T17:19:45Z",
       "side": 1,
       "message": "Some of these can be skipped now.",
+      "revId": "430ea3323f958c17f5ea6bcf29f326e94f707727",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb6411b3_8c8c3b1d",
+        "filename": "tools/wasm/update-wasm-spec-tests.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-09-30T17:29:09Z",
+      "side": 1,
+      "message": "OK, I removed all of them that are listed in https://github.com/WebAssembly/spec/tree/main/proposals.\nI\u0027ll rerun the script, so that it hopefully now removes these repos / doesn\u0027t include them in whatever it bundles.",
+      "parentUuid": "b1b87b89_03916978",
       "revId": "430ea3323f958c17f5ea6bcf29f326e94f707727",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

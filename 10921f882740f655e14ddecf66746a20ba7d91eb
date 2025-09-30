@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3999d36c_81029f5b",
+        "filename": "test/wasm-spec-tests/wasm-spec-tests.status",
+        "patchSetId": 1
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-09-30T17:29:09Z",
+      "side": 0,
+      "message": "Ah, yeah, there is something in bulk-memory, I guess, I\u0027ll just update the path.",
+      "parentUuid": "83dfde17_bb2a8a49",
+      "revId": "10921f882740f655e14ddecf66746a20ba7d91eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ef1b4b40_1904f1cc",

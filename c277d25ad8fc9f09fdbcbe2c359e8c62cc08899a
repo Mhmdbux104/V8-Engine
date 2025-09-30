@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23219c79_d889e2ec",
+        "filename": "test/wasm-spec-tests/wasm-spec-tests.status",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-09-30T17:29:09Z",
+      "side": 1,
+      "message": "Andreas Rossberg fixed the `noexnref` stuff.",
+      "revId": "c277d25ad8fc9f09fdbcbe2c359e8c62cc08899a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
