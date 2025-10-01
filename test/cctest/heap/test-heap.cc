@@ -6738,7 +6738,7 @@ HEAP_TEST(Regress670675) {
                    i::GarbageCollectionReason::kTesting);
   }
   size_t array_length = 128 * KB;
-  size_t n = heap->OldGenerationSpaceAvailable() / array_length;
+  size_t n = heap->MaxOldGenerationSize() / array_length;
   for (size_t i = 0; i < n + 60; i++) {
     {
       HandleScope inner_scope(isolate);
