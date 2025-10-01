@@ -50,6 +50,23 @@
       "message": "bah, that didn\u0027t help",
       "revId": "224a23c59149f829658754db76e4657a695f2e2d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1077f7b2_0f6970ff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-10-01T11:08:16Z",
+      "side": 1,
+      "message": "*I\u0027m the rubber stamp now*",
+      "revId": "224a23c59149f829658754db76e4657a695f2e2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
