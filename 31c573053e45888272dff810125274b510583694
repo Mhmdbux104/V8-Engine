@@ -45,6 +45,30 @@
       },
       "revId": "31c573053e45888272dff810125274b510583694",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "269714e2_64e2080c",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1203,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-10-01T17:01:00Z",
+      "side": 0,
+      "message": "Yeah, doesn\u0027t seem load-bearing.",
+      "parentUuid": "6662fead_b3eda4e1",
+      "range": {
+        "startLine": 1203,
+        "startChar": 4,
+        "endLine": 1203,
+        "endChar": 78
+      },
+      "revId": "31c573053e45888272dff810125274b510583694",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
