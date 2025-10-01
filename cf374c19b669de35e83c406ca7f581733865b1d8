@@ -52,6 +52,24 @@
       "parentUuid": "55ec7ebc_4cf1a3b0",
       "revId": "cf374c19b669de35e83c406ca7f581733865b1d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b7a9180_e9040d13",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5516,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-10-01T13:06:45Z",
+      "side": 1,
+      "message": "Ok, I\u0027ll work on rebasing it",
+      "parentUuid": "6f659a9b_5ac12915",
+      "revId": "cf374c19b669de35e83c406ca7f581733865b1d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
