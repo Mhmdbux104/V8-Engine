@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "39ce58f7_94712aa0",
+        "filename": "src/objects/slots-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 484,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-10-01T09:51:28Z",
+      "side": 1,
+      "message": "I thought about this but I\u0027d like to keep those out of this file because they needs slots definitions (for compression reasons). Right now `memcopy.h` is working just on low-level primitives.",
+      "parentUuid": "7bc3aa63_48ecd3b7",
+      "range": {
+        "startLine": 484,
+        "startChar": 12,
+        "endLine": 484,
+        "endChar": 24
+      },
+      "revId": "20bd4199e52edd8a9889f0b269d169641a514567",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ba44600e_b2bcc519",
@@ -54,6 +78,30 @@
       "writtenOn": "2025-10-01T09:12:38Z",
       "side": 1,
       "message": "```suggestion\n#endif  // !defined(V8_TARGET_ARCH_IA32) \u0026\u0026 !defined(V8_HOST_ARCH_ARM)\n```",
+      "range": {
+        "startLine": 245,
+        "startChar": 11,
+        "endLine": 245,
+        "endChar": 30
+      },
+      "revId": "20bd4199e52edd8a9889f0b269d169641a514567",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "468f219e_1e028f58",
+        "filename": "src/utils/memcopy.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-10-01T09:51:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ba44600e_b2bcc519",
       "range": {
         "startLine": 245,
         "startChar": 11,
