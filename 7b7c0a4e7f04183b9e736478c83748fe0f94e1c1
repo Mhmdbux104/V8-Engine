@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7f91b93_9bfad728",
+        "filename": "src/wasm/wasm-engine.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1579,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-10-01T15:30:51Z",
+      "side": 1,
+      "message": "Oh, nice, didn\u0027t see yet that this was added in C++20. Done.\n\nThere are also a lot more of these DCHECKs, I\u0027ll upload a cleanup CL.",
+      "parentUuid": "3de84d83_36115b9b",
+      "range": {
+        "startLine": 1579,
+        "startChar": 2,
+        "endLine": 1579,
+        "endChar": 36
+      },
+      "revId": "7b7c0a4e7f04183b9e736478c83748fe0f94e1c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "508adf99_77064bc3",
@@ -81,6 +105,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5d4eea8_889b11ba",
+        "filename": "src/wasm/wasm-engine.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1618,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-10-01T15:30:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "508adf99_77064bc3",
+      "range": {
+        "startLine": 1618,
+        "startChar": 44,
+        "endLine": 1618,
+        "endChar": 52
+      },
+      "revId": "7b7c0a4e7f04183b9e736478c83748fe0f94e1c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3ed434dd_3691720c",
@@ -94,6 +142,30 @@
       "writtenOn": "2025-09-30T13:26:23Z",
       "side": 1,
       "message": "Shouldn\u0027t this be `native_module_info-\u003eisolates`?",
+      "range": {
+        "startLine": 1620,
+        "startChar": 10,
+        "endLine": 1620,
+        "endChar": 38
+      },
+      "revId": "7b7c0a4e7f04183b9e736478c83748fe0f94e1c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3224f885_85bdcba2",
+        "filename": "src/wasm/wasm-engine.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1620,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-10-01T15:30:51Z",
+      "side": 1,
+      "message": "Oh, right, that makes a lot more sense!\nThanks, fixed.",
+      "parentUuid": "3ed434dd_3691720c",
       "range": {
         "startLine": 1620,
         "startChar": 10,
