@@ -16,6 +16,23 @@
       "message": "PTAL.\n+Matthias for src/deoptimizer",
       "revId": "309090c4cac5f30775df88f70cac5b0516723e5e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f150967_dbb3f2ed",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-10-01T12:55:08Z",
+      "side": 1,
+      "message": "LGTM for `src/deoptimizer`",
+      "revId": "309090c4cac5f30775df88f70cac5b0516723e5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
