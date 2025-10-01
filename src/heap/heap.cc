@@ -1772,7 +1772,7 @@ void Heap::CollectGarbage(AllocationSpace space,
   }
 
   if (perform_heap_limit_check == PerformHeapLimitCheck::kYes) {
-    CheckHeapLimitReached();
+    CheckHeapLimitReached(collector);
   }
 
   if (collector == GarbageCollector::MARK_COMPACTOR) {
@@ -1787,7 +1787,7 @@ bool Heap::HasConsecutiveIneffectiveMarkCompact() const {
              std::memory_order_relaxed) > 0;
 }
 
-void Heap::CheckHeapLimitReached() {
+void Heap::CheckHeapLimitReached(GarbageCollector collector) {
   if (ReachedHeapLimit()) {
     InvokeNearHeapLimitCallback();
     if (ReachedHeapLimit()) {
@@ -1796,6 +1796,12 @@ void Heap::CheckHeapLimitReached() {
       }
       FatalProcessOutOfMemory("Reached heap limit");
     }
+  }
+  if (v8_flags.ineffective_gcs_forces_last_resort &&
+      collector == GarbageCollector::MARK_COMPACTOR) {
+    CheckIneffectiveMarkCompact(
+        OldGenerationConsumedBytes(), GlobalConsumedBytes(),
+        tracer()->AverageMarkCompactMutatorUtilization());
   }
 }
 
@@ -2637,10 +2643,11 @@ void Heap::RecomputeLimits(GarbageCollector collector, base::TimeTicks time) {
           new_limits.old_generation_allocation_limit,
           new_limits.global_allocation_limit);
     }
-
-    CheckIneffectiveMarkCompact(
-        OldGenerationConsumedBytes(), GlobalConsumedBytes(),
-        tracer()->AverageMarkCompactMutatorUtilization());
+    if (!v8_flags.ineffective_gcs_forces_last_resort) {
+      CheckIneffectiveMarkCompact(
+          OldGenerationConsumedBytes(), GlobalConsumedBytes(),
+          tracer()->AverageMarkCompactMutatorUtilization());
+    }
   } else {
     DCHECK(HasLowYoungGenerationAllocationRate());
     new_old_generation_allocation_limit = std::min(
