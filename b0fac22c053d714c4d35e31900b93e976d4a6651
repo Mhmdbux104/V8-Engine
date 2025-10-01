@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d677c7ad_6634e08e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-10-01T11:25:48Z",
+      "side": 1,
+      "message": "I ran some pinpoints for you, cf links in the change log of the CL.\n\nFYI, the quicksort-wasm regression in the JetStream2 pinpoint is very likely just noise; I wouldn\u0027t worry too much about it.",
+      "revId": "b0fac22c053d714c4d35e31900b93e976d4a6651",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
