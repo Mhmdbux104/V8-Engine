@@ -1301,13 +1301,20 @@ void CppHeap::CollectGarbage(cppgc::internal::GCConfig config) {
     return;
   }
   // TODO(mlippautz): Respect full config.
-  const auto flags =
-      (config.free_memory_handling ==
-       cppgc::internal::GCConfig::FreeMemoryHandling::kDiscardWherePossible)
-          ? GCFlag::kReduceMemoryFootprint
-          : GCFlag::kNoFlags;
+  GCFlags gc_flags = GCFlag::kNoFlags;
+  if (config.free_memory_handling ==
+      cppgc::internal::GCConfig::FreeMemoryHandling::kDiscardWherePossible) {
+    gc_flags |= GCFlag::kReduceMemoryFootprint;
+  } else if (config.free_memory_handling ==
+             cppgc::internal::GCConfig::FreeMemoryHandling::kLastResort) {
+    gc_flags |= GCFlag::kReduceMemoryFootprint | GCFlag::kLastResort;
+  }
+  const auto perform_heap_limit_check = v8_flags.late_heap_limit_check
+                                            ? PerformHeapLimitCheck::kNo
+                                            : PerformHeapLimitCheck::kYes;
   isolate_->heap()->CollectAllGarbage(
-      flags, GarbageCollectionReason::kCppHeapAllocationFailure);
+      gc_flags, GarbageCollectionReason::kCppHeapAllocationFailure,
+      kNoGCCallbackFlags, perform_heap_limit_check);
   DCHECK_IMPLIES(
       config.sweeping_type == cppgc::internal::GCConfig::SweepingType::kAtomic,
       !sweeper_.IsSweepingInProgress());
