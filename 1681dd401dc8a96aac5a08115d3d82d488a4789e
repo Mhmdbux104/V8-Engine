@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "333129e7_fcdb4bf4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-10-01T15:56:31Z",
+      "side": 1,
+      "message": "Cool, thanks a lot and great catch! LGTM with a comment",
+      "revId": "1681dd401dc8a96aac5a08115d3d82d488a4789e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2921800_c0c14c8f",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 1767,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-10-01T15:56:31Z",
+      "side": 1,
+      "message": "I think we need to turn `consecutive_ineffective_mark_compacts_` into std::atomic\u003cint\u003e with relaxed stores/loads. Otherwise TSAN will complain sooner or later. We will now read this value from background threads because of HeapAllocator (background threads have their own instance of this class). Initially I assumed that this would be okay because we only write to that field in the safepoint when all background threads are stopped. But I just looked and RecomputeLimits/CheckIneffectiveMarkCompact runs outside the safepoint so we can have a data race.\n\nI guess alternatively we could move CheckIneffectiveMarkCompact() into the safepoint (PerformGarbageCollection) but there might be other dependencies.",
+      "revId": "1681dd401dc8a96aac5a08115d3d82d488a4789e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
