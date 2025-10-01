@@ -1,0 +1,101 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6093731f_520ccad0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-10-01T05:38:11Z",
+      "side": 1,
+      "message": "Good stuff!",
+      "revId": "a9932c64170c83e0b37207d81f291a6a0d812ece",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ce3b920_27cb7798",
+        "filename": "src/codegen/riscv/macro-assembler-riscv.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 7598,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-10-01T05:38:11Z",
+      "side": 1,
+      "message": "I think this will now fail if we have more than 256K deopt entries (it will generate a two instruction jump sequence). The DCHECK below will catch it, so I guess it is unlikely to be a problem. Maybe add a comment here and maybe even add a `DCHECK(is_near(jump_deoptimization_entry_label))` to make it clear that we expect this to be a \"near\" call?",
+      "revId": "a9932c64170c83e0b37207d81f291a6a0d812ece",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3975235a_a65c8f5e",
+        "filename": "src/compiler/backend/riscv/code-generator-riscv.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5361,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-10-01T05:38:11Z",
+      "side": 1,
+      "message": "Would this work? It is important that the `CheckTrampolinePoolQuick` call ends up ensuring that we don\u0027t get the trampoline pool emitted in the middle of the deopt entries, because we compute the deopt index from the pc by assuming the entries follow each other with no extra stuff in between.\n\nI also suggest moving the register scope into the loop, so it isn\u0027t alive across the remaining assembler calls in the function.\n\n```suggestion\n  // Check which deopt kinds exist in this InstructionStream object, to avoid\n  // emitting jumps to unused entries.\n  bool saw_deopt_kind[kDeoptimizeKindCount] \u003d {false};\n  for (auto exit : *exits) {\n    saw_deopt_kind[static_cast\u003cint\u003e(exit-\u003ekind())] \u003d true;\n  }\n\n  // Emit the jumps to deoptimization entries. \n  static_assert(static_cast\u003cint\u003e(kFirstDeoptimizeKind) \u003d\u003d 0);\n  for (int i \u003d 0; i \u003c kDeoptimizeKindCount; i++) {\n    if (!saw_deopt_kind[i]) continue;\n    DeoptimizeKind kind \u003d static_cast\u003cDeoptimizeKind\u003e(i);\n    UseScratchRegisterScope temps(masm());\n    Register scratch \u003d temps.Acquire();\n    __ bind(\u0026jump_deoptimization_entry_labels_[i]);\n    __ LoadEntryFromBuiltin(Deoptimizer::GetDeoptimizationEntry(kind), scratch);\n    __ Jump(scratch);\n  }\n\n  // Make sure to avoid getting the trampoline pool emitted in the middle\n  // of the deoptimization exits, because it destroys our ability to compute\n  // the deoptimization index based on the \u0027pc\u0027 and the offset of the start\n  // of the exits section.\n  __ ForceConstantPoolEmissionWithoutJump();\n  int total_size \u003d 0;\n  for (DeoptimizationExit* exit : deoptimization_exits_) {\n    if (exit-\u003eemitted()) continue;  // May have been emitted inline.\n    total_size +\u003d (exit-\u003ekind() \u003d\u003d DeoptimizeKind::kLazy)\n                      ? Deoptimizer::kLazyDeoptExitSize\n                      : Deoptimizer::kEagerDeoptExitSize;\n  }\n  __ CheckTrampolinePoolQuick(total_size);\n```",
+      "range": {
+        "startLine": 5331,
+        "startChar": 2,
+        "endLine": 5361,
+        "endChar": 3
+      },
+      "revId": "a9932c64170c83e0b37207d81f291a6a0d812ece",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5517f94a_5abbe1b9",
+        "filename": "src/deoptimizer/riscv/deoptimizer-riscv.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-10-01T05:38:11Z",
+      "side": 1,
+      "message": "Nice!",
+      "revId": "a9932c64170c83e0b37207d81f291a6a0d812ece",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c8fb87b_ea1abdd2",
+        "filename": "src/maglev/riscv/maglev-assembler-riscv.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-10-01T05:38:11Z",
+      "side": 1,
+      "message": "Essentially same comments as for `code-generator-riscv.cc`.\n\n```suggestion\n  if (eager_deopt_count \u003e 0) {\n    bind(eager_deopt_entry);\n    TemporaryRegisterScope scope(this);\n    Register scratch \u003d scope.AcquireScratch();\n    LoadEntryFromBuiltin(Builtin::kDeoptimizationEntry_Eager, scratch);\n    MacroAssembler::Jump(scratch);\n  }\n  if (lazy_deopt_count \u003e 0) {\n    bind(lazy_deopt_entry);\n    TemporaryRegisterScope scope(this);\n    Register scratch \u003d scope.AcquireScratch();\n    LoadEntryFromBuiltin(Builtin::kDeoptimizationEntry_Lazy, scratch);\n    MacroAssembler::Jump(scratch);\n  }\n  \n  ForceConstantPoolEmissionWithoutJump();\n  size_t total_size \u003d eager_deopt_count * Deoptimizer::kEagerDeoptExitSize +\n                      lazy_deopt_count * Deoptimizer::kLazyDeoptExitSize;\n  CheckTrampolinePoolQuick(static_cast\u003cint\u003e(total_size));  \n```",
+      "range": {
+        "startLine": 249,
+        "startChar": 2,
+        "endLine": 265,
+        "endChar": 3
+      },
+      "revId": "a9932c64170c83e0b37207d81f291a6a0d812ece",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
