@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fcf3df03_d177238d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-10-01T15:13:33Z",
+      "side": 1,
+      "message": "I guess I rediscovered why I did not do it in isel. We currently don\u0027t have access to the heap there.",
+      "revId": "af2d3b8704a850898190cdfd0f05672c8f114213",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
