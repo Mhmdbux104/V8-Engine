@@ -103,6 +103,24 @@
       "parentUuid": "b1b87b89_03916978",
       "revId": "430ea3323f958c17f5ea6bcf29f326e94f707727",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac5c016d_e55ed5eb",
+        "filename": "tools/wasm/update-wasm-spec-tests.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-10-01T09:25:59Z",
+      "side": 1,
+      "message": "Nice, this list got significantly shorter!",
+      "parentUuid": "fb6411b3_8c8c3b1d",
+      "revId": "430ea3323f958c17f5ea6bcf29f326e94f707727",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

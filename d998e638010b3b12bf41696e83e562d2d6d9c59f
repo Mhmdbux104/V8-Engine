@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9e89c20_2c47ba68",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-10-01T09:25:59Z",
+      "side": 1,
+      "message": "A few more lines to clean up in the status file, otherwise LGTM.",
+      "revId": "d998e638010b3b12bf41696e83e562d2d6d9c59f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec370124_5003c677",
+        "filename": "test/wasm-spec-tests/wasm-spec-tests.status",
+        "patchSetId": 3
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-10-01T09:25:59Z",
+      "side": 1,
+      "message": "Except for JSPI, this can all be removed now.",
+      "range": {
+        "startLine": 97,
+        "startChar": 0,
+        "endLine": 105,
+        "endChar": 38
+      },
+      "revId": "d998e638010b3b12bf41696e83e562d2d6d9c59f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
