@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4f13ee9_5ae95f91",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3562289
+      },
+      "writtenOn": "2025-10-01T01:02:21Z",
+      "side": 1,
+      "message": "The bug was approved for M132. PTAL.",
+      "revId": "f1a1adefa7abbd2671a49982587a7e4f2abcf94a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
