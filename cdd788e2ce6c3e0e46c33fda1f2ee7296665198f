@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22c463ce_bad5dbfe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-10-01T14:43:21Z",
+      "side": 1,
+      "message": "I am not an owner of all the touched directories. I also don\u0027t see much value of landing this CL. Does this satisfy any new check or was this flagged by any tool?\nOr is it just a random selection of typos you found across the codebase?",
+      "revId": "cdd788e2ce6c3e0e46c33fda1f2ee7296665198f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
