@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0347501f_3bf945ad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-10-01T07:43:14Z",
+      "side": 1,
+      "message": "oops, OWNERS. dmercadier, ptal",
+      "revId": "8f87ac7d3ca13d9ef821520eb5f259ab3993f811",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b33d805c_510472b7",
@@ -48,6 +65,24 @@
       "writtenOn": "2025-10-01T07:18:30Z",
       "side": 1,
       "message": "you could also first find the correct old_pc value, then reset the iterator to that position and start reading the values.",
+      "revId": "8f87ac7d3ca13d9ef821520eb5f259ab3993f811",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99c759ca_8dc9f8dd",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3087,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-10-01T07:43:14Z",
+      "side": 1,
+      "message": "I tried that a bit, but accessing and storing the raw data pointer which is normally abstracted away by passing an InstructionStream was just so gross that I\u0027d prefer not to.\n\nI also almost had a subtle bug where I forgot to reset done_ when setting the position. That would happen when reusing the same iterator and resetting its position. Creating a new iterator and resetting its position instead is equally bad, since... it\u0027s not trivial to see it\u0027s even correct to just set its position to a uint* we got from somewhere.\n\n-\u003e Keeping the current solution unless someone tunes in with a strong opinion.",
+      "parentUuid": "b33d805c_510472b7",
       "revId": "8f87ac7d3ca13d9ef821520eb5f259ab3993f811",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
