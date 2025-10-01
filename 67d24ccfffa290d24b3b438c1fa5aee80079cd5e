@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ae6decc_68c378b5",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1835,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-10-01T14:02:30Z",
+      "side": 1,
+      "message": "Ack, dropped.",
+      "parentUuid": "4692b318_2f421519",
+      "range": {
+        "startLine": 1835,
+        "startChar": 2,
+        "endLine": 1835,
+        "endChar": 55
+      },
+      "revId": "67d24ccfffa290d24b3b438c1fa5aee80079cd5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2a56434e_64722957",
@@ -71,6 +95,30 @@
       "writtenOn": "2025-08-01T13:15:43Z",
       "side": 1,
       "message": "nit: superfluous word",
+      "range": {
+        "startLine": 255,
+        "startChar": 29,
+        "endLine": 255,
+        "endChar": 32
+      },
+      "revId": "67d24ccfffa290d24b3b438c1fa5aee80079cd5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30957ae1_615ef7be",
+        "filename": "src/objects/objects-body-descriptors.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-10-01T14:02:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2a56434e_64722957",
       "range": {
         "startLine": 255,
         "startChar": 29,
@@ -104,6 +152,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ddcafc3_d71abaa4",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2003,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-10-01T14:02:30Z",
+      "side": 1,
+      "message": "Yes, I always wanted to optimize this.\nI uploaded a CL to fix this, which turned out to be surprisingly easy: https://crrev.com/c/6895241",
+      "parentUuid": "69ce6ce8_9b13c3f7",
+      "range": {
+        "startLine": 2003,
+        "startChar": 36,
+        "endLine": 2003,
+        "endChar": 50
+      },
+      "revId": "67d24ccfffa290d24b3b438c1fa5aee80079cd5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "95224812_6dba3c39",
@@ -127,6 +199,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "97b90459_4357aa1b",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2103,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-10-01T14:02:30Z",
+      "side": 1,
+      "message": "Hm, I\u0027ll look into that later, eventually, as part of the linked issue. It looks like the module is primarily used to know if this is an asm.js module, which uses different function names than Wasm modules. So maybe not critical anyway. I\u0027ll check if I can refactor that.",
+      "parentUuid": "95224812_6dba3c39",
+      "range": {
+        "startLine": 2103,
+        "startChar": 5,
+        "endLine": 2103,
+        "endChar": 49
+      },
+      "revId": "67d24ccfffa290d24b3b438c1fa5aee80079cd5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1a71bdcc_225ef650",
@@ -140,6 +236,30 @@
       "writtenOn": "2025-08-01T13:15:43Z",
       "side": 1,
       "message": "This description sounds fine to me. I think we should fix any places that violate these statements. \n\nStoring the signature additional then becomes an optional memory/speed tradeoff, it wouldn\u0027t be load bearing for security.",
+      "range": {
+        "startLine": 75,
+        "startChar": 2,
+        "endLine": 91,
+        "endChar": 22
+      },
+      "revId": "67d24ccfffa290d24b3b438c1fa5aee80079cd5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fdeec9bc_08f7e61a",
+        "filename": "src/wasm/wasm-objects.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-10-01T14:02:30Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "1a71bdcc_225ef650",
       "range": {
         "startLine": 75,
         "startChar": 2,

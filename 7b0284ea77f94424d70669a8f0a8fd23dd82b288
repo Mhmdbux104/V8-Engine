@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad32f075_2c7ff971",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-10-01T14:02:30Z",
+      "side": 1,
+      "message": "This CL got a bit forgotten. I rebased it now, I think most comments are addressed and the main concern about performance of the slow index lookup is resolved.\nCan you take another look? I think this is mostly a simplification by now, but I still like it.",
+      "revId": "7b0284ea77f94424d70669a8f0a8fd23dd82b288",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
