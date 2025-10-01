@@ -16,6 +16,23 @@
       "message": "gonna revert this, a bigger fix is needed",
       "revId": "224a23c59149f829658754db76e4657a695f2e2d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84d0b9de_c66927c8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-10-01T11:07:36Z",
+      "side": 1,
+      "message": "rubber stamper, pls do your thing...",
+      "revId": "224a23c59149f829658754db76e4657a695f2e2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
