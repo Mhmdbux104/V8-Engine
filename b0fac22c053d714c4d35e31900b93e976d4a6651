@@ -34,6 +34,24 @@
       "parentUuid": "d677c7ad_6634e08e",
       "revId": "b0fac22c053d714c4d35e31900b93e976d4a6651",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "724a2576_812a2309",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-10-01T13:04:53Z",
+      "side": 1,
+      "message": "Mmh, that\u0027s annoying.\n\nI\u0027ll give you the TL;DR: seems perfectly neutral on both Speedometer3 and Jestream2. Maybe a slight regression on bomb-workers.First, but I wouldn\u0027t be surprised if this is just noise.",
+      "parentUuid": "b8e449f7_fabbe2cd",
+      "revId": "b0fac22c053d714c4d35e31900b93e976d4a6651",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
