@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4297fe0_658ac885",
+        "filename": "test/unittests/api/accessor-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 851,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-10-01T13:28:54Z",
+      "side": 0,
+      "message": "This flag must be set before Isolate initialization, so it was just ignored and the code below was just throwing exception because `ShadowRealm` was undefined but we didn\u0027t notice that.",
+      "revId": "201d587c58ac219baeb219687451e7627ec3a198",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
