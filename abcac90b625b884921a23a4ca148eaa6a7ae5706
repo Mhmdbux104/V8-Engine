@@ -39,6 +39,30 @@
       },
       "revId": "abcac90b625b884921a23a4ca148eaa6a7ae5706",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "721fded2_cfe88fe3",
+        "filename": "src/objects/string-table.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2025-10-01T13:27:33Z",
+      "side": 1,
+      "message": "Updated the code to check for ThinStrings after [3] and [4]. If we end up with a ThinString, it\u0027s already internalized at that point so we can quit early. If not, we can use the NonThin code.",
+      "parentUuid": "cf5cf795_cde872ff",
+      "range": {
+        "startLine": 197,
+        "startChar": 20,
+        "endLine": 197,
+        "endChar": 47
+      },
+      "revId": "abcac90b625b884921a23a4ca148eaa6a7ae5706",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
