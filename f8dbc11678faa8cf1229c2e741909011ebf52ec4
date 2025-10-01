@@ -69,6 +69,24 @@
       "parentUuid": "40225382_a0d695eb",
       "revId": "f8dbc11678faa8cf1229c2e741909011ebf52ec4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e66ed60_ad06985d",
+        "filename": "src/profiler/heap-profiler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2025-10-01T17:47:49Z",
+      "side": 1,
+      "message": "I think there are some ideas in the design doc that could support this, but maybe this involves a slight restructuring of how it\u0027s done\n\nFor a native debugging interface, it could definitely be useful to be able to be able to print out one or all retaining paths from root to the target object\n\nA use case our customers care about is primarily finding globals/contexts keeping objects alive, which would also involve traversing the full graph. The original plan was to do that on the NodeJS side using this as an intermediate, but it seems it might be better to support that full graph traversal here\n\nMaybe it would make sense to revisit the variations in the design doc, but a use I\u0027m imagining could be:\n\nQueryHoldersResult {\n  enum EdgeFlags {\n    Merge \u003d 0x80000000, // ID references an earlier node in the list, not\n                        // a snapshot edge index\n    Root  \u003d 0x40000000, // indicates that the edge has no parent (avoid having\n                        // to find the actual edge to check this, and indicates\n                        // next ID in the list is to the target node again)\n    ID    \u003d 0x3FFFFFFF, // hoping this is enough to accommodate most heap graphs)\n  };\n  HeapSnapshot* ref;\n  uint32 edges[N]; // Maybe uint64 if needed? `id(i) \u003d edges[i] \u0026 ID`\n}\n\nWith an internal structure like this, I think it would be pretty simple to debug-print all edges to a particular node, and it should be pretty simple to manage the memory of it for debugging purposes, since the lifetime of the kept result object should be pretty short, and it could be easily adapted to both of those use cases, as well as the one for the Node.js v8 internals API that would complement Joyee\u0027s QueryObjects() method.",
+      "parentUuid": "94fd188e_d64eb75e",
+      "revId": "f8dbc11678faa8cf1229c2e741909011ebf52ec4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
