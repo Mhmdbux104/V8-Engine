@@ -376,9 +376,17 @@ class ObjectPostProcessor final {
     // attached InstructionStream.
     DCHECK(o->is_builtin());
     DCHECK(!o->has_instruction_stream());
+    Builtin builtin = o->builtin_id();
+    auto flags = Builtins::GetJSBuiltinState(builtin);
+    DCHECK_EQ(Builtins::HasJSLinkage(builtin),
+              !(flags & Builtins::JSBuiltinStateFlag::kNonJSLinkage));
+    // Mark disabled non-JS builtins as such.
+    if (!(flags & Builtins::JSBuiltinStateFlag::kNonJSLinkage) &&
+        !(flags & Builtins::JSBuiltinStateFlag::kEnabled)) {
+      o->mark_disabled_builtin();
+    }
     o->SetInstructionStartForOffHeapBuiltin(
-        isolate_,
-        EmbeddedData::FromBlob(isolate_).InstructionStartOf(o->builtin_id()));
+        isolate_, EmbeddedData::FromBlob(isolate_).InstructionStartOf(builtin));
 
 #if V8_ENABLE_GEARBOX
     UpdateGearboxPlaceholderBuiltin(o);
