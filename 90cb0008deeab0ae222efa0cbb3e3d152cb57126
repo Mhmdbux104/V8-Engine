@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87a01f6f_2376762a",
+        "filename": "src/objects/string-table.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-10-01T14:09:13Z",
+      "side": 1,
+      "message": "The class is already `final`, so this doesn\u0027t make a lot of sense.\nAlso this should be `override`. Maybe that\u0027s what you meant to do?",
+      "range": {
+        "startLine": 280,
+        "startChar": 22,
+        "endLine": 280,
+        "endChar": 27
+      },
+      "revId": "90cb0008deeab0ae222efa0cbb3e3d152cb57126",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f720e0c3_663c717d",
+        "filename": "src/objects/string-table.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-10-01T14:09:13Z",
+      "side": 1,
+      "message": "Why is this one not `virtual`?",
+      "range": {
+        "startLine": 34,
+        "startChar": 17,
+        "endLine": 34,
+        "endChar": 33
+      },
+      "revId": "90cb0008deeab0ae222efa0cbb3e3d152cb57126",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
