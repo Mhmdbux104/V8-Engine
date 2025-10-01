@@ -3558,13 +3558,6 @@ Tagged<FixedArrayBase> Heap::LeftTrimFixedArray(Tagged<FixedArrayBase> object,
   if (v8_flags.enable_slow_asserts) {
     // Make sure the stack or other roots (e.g., Handles) don't contain pointers
     // to the original FixedArray (which is now the filler object).
-    std::optional<IsolateSafepointScope> safepoint_scope;
-
-    {
-      AllowGarbageCollection allow_gc;
-      safepoint_scope.emplace(this);
-    }
-
     LeftTrimmerVerifierRootVisitor root_visitor(object);
     ReadOnlyRoots(this).Iterate(&root_visitor);
 
