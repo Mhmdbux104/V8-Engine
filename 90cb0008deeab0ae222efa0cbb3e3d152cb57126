@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbf43c55_45aedb50",
+        "filename": "src/objects/string-table.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2025-10-01T14:19:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "87a01f6f_2376762a",
+      "range": {
+        "startLine": 280,
+        "startChar": 22,
+        "endLine": 280,
+        "endChar": 27
+      },
+      "revId": "90cb0008deeab0ae222efa0cbb3e3d152cb57126",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f720e0c3_663c717d",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-10-01T14:09:13Z",
       "side": 1,
       "message": "Why is this one not `virtual`?",
+      "range": {
+        "startLine": 34,
+        "startChar": 17,
+        "endLine": 34,
+        "endChar": 33
+      },
+      "revId": "90cb0008deeab0ae222efa0cbb3e3d152cb57126",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73a30bd9_a85cddac",
+        "filename": "src/objects/string-table.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2025-10-01T14:19:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f720e0c3_663c717d",
       "range": {
         "startLine": 34,
         "startChar": 17,
