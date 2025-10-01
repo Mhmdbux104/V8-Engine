@@ -16,6 +16,24 @@
       "message": "I ran some pinpoints for you, cf links in the change log of the CL.\n\nFYI, the quicksort-wasm regression in the JetStream2 pinpoint is very likely just noise; I wouldn\u0027t worry too much about it.",
       "revId": "b0fac22c053d714c4d35e31900b93e976d4a6651",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8e449f7_fabbe2cd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4375792
+      },
+      "writtenOn": "2025-10-01T12:16:18Z",
+      "side": 1,
+      "message": "Hi Darius, thank you very much for that. When I open either https://pinpoint-dot-chromeperf.appspot.com/job/11975d08510000 and https://pinpoint-dot-chromeperf.appspot.com/job/15ee5c5a510000 I keep getting 403 and can\u0027t see the reports. I\u0027m wondering if I\u0027m missing any permission to see them, given this status code.",
+      "parentUuid": "d677c7ad_6634e08e",
+      "revId": "b0fac22c053d714c4d35e31900b93e976d4a6651",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
