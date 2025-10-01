@@ -16,6 +16,40 @@
       "message": "ptal",
       "revId": "f85cb3016743bf2a05ac5d948f811283b3310f22",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b4e7fdc_bf16d434",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-10-01T07:24:58Z",
+      "side": 1,
+      "message": "lgtm % comment. very nice speedups :) thanks",
+      "revId": "f85cb3016743bf2a05ac5d948f811283b3310f22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9db75edc_50e17aed",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1806,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-10-01T07:24:58Z",
+      "side": 1,
+      "message": "comment seems to belong to a different line",
+      "revId": "f85cb3016743bf2a05ac5d948f811283b3310f22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
