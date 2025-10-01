@@ -16,6 +16,23 @@
       "message": "The bug was approved for M132. PTAL.",
       "revId": "f1a1adefa7abbd2671a49982587a7e4f2abcf94a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2e5d51b_c33b4124",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1447768
+      },
+      "writtenOn": "2025-10-01T17:27:24Z",
+      "side": 1,
+      "message": "LGTM, but I cannot upvote in V8 repo",
+      "revId": "f1a1adefa7abbd2671a49982587a7e4f2abcf94a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
