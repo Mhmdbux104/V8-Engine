@@ -5514,6 +5514,10 @@ uint64_t Heap::AllocatedExternalMemorySinceMarkCompact() const {
 }
 
 bool Heap::AllocationLimitOvershotByLargeMargin() const {
+  if (v8_flags.disable_eager_allocation_failures) {
+    return false;
+  }
+
   // This guards against too eager finalization in small heaps.
   // The number is chosen based on v8.browsing_mobile on Nexus 7v2.
   constexpr size_t kMarginForSmallHeaps = 32u * MB;
@@ -5603,7 +5607,9 @@ bool Heap::ShouldExpandOldGenerationOnSlowAllocation(LocalHeap* local_heap,
   // Background thread requested GC, allocation should fail
   if (CollectionRequested()) return false;
 
-  if (ShouldOptimizeForMemoryUsage()) return false;
+  if (ShouldOptimizeForMemoryUsage() &&
+      !v8_flags.disable_eager_allocation_failures)
+    return false;
 
   if (ShouldOptimizeForLoadTime()) return true;
 
