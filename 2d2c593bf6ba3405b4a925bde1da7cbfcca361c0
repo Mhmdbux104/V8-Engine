@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "742491a9_69a3a136",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2853,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-10-01T11:46:23Z",
+      "side": 1,
+      "message": "After dropping the assignment on old line 2781, this is now always true: `break_points` is default-initialized in new line 2798 and then never touched again. Is that intentional?",
+      "range": {
+        "startLine": 2853,
+        "startChar": 15,
+        "endLine": 2853,
+        "endChar": 39
+      },
+      "revId": "2d2c593bf6ba3405b4a925bde1da7cbfcca361c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
