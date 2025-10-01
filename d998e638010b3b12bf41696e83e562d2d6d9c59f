@@ -63,6 +63,30 @@
       },
       "revId": "d998e638010b3b12bf41696e83e562d2d6d9c59f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "674cf936_dd6bd563",
+        "filename": "test/wasm-spec-tests/wasm-spec-tests.status",
+        "patchSetId": 3
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-10-01T09:49:21Z",
+      "side": 1,
+      "message": "Yes, that\u0027s just copies of the default SIMD tests. After https://crrev.com/c/5920423 there shouldn\u0027t have been many any more, maybe none at all. But now we can certainly remove those SKIPs.",
+      "parentUuid": "7feb8de9_21b0e692",
+      "range": {
+        "startLine": 97,
+        "startChar": 0,
+        "endLine": 105,
+        "endChar": 38
+      },
+      "revId": "d998e638010b3b12bf41696e83e562d2d6d9c59f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
