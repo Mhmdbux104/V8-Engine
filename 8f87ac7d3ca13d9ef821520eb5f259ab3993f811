@@ -16,6 +16,40 @@
       "message": "ptal",
       "revId": "8f87ac7d3ca13d9ef821520eb5f259ab3993f811",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01166b29_c22a5e83",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-10-01T07:18:30Z",
+      "side": 1,
+      "message": "lgtm, with optional comment",
+      "revId": "8f87ac7d3ca13d9ef821520eb5f259ab3993f811",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b33d805c_510472b7",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3087,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-10-01T07:18:30Z",
+      "side": 1,
+      "message": "you could also first find the correct old_pc value, then reset the iterator to that position and start reading the values.",
+      "revId": "8f87ac7d3ca13d9ef821520eb5f259ab3993f811",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
