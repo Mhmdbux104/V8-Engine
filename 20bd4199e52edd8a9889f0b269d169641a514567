@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa3a89cf_a4974e55",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-10-01T09:12:38Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "20bd4199e52edd8a9889f0b269d169641a514567",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7bc3aa63_48ecd3b7",
+        "filename": "src/objects/slots-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 484,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-10-01T09:12:38Z",
+      "side": 1,
+      "message": "nit: While you are here, you could also move `MemsetTagged`, `Relaxed_MemsetTagged` and `MemsetPointer` to `memcopy.h` for consistency.",
+      "range": {
+        "startLine": 484,
+        "startChar": 12,
+        "endLine": 484,
+        "endChar": 24
+      },
+      "revId": "20bd4199e52edd8a9889f0b269d169641a514567",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba44600e_b2bcc519",
+        "filename": "src/utils/memcopy.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-10-01T09:12:38Z",
+      "side": 1,
+      "message": "```suggestion\n#endif  // !defined(V8_TARGET_ARCH_IA32) \u0026\u0026 !defined(V8_HOST_ARCH_ARM)\n```",
+      "range": {
+        "startLine": 245,
+        "startChar": 11,
+        "endLine": 245,
+        "endChar": 30
+      },
+      "revId": "20bd4199e52edd8a9889f0b269d169641a514567",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
