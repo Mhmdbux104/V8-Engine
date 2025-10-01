@@ -33,6 +33,46 @@
       "message": "LGTM for `src/deoptimizer`",
       "revId": "309090c4cac5f30775df88f70cac5b0516723e5e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9380933d_c1ddee33",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-10-01T13:55:46Z",
+      "side": 1,
+      "message": "LGTM with an unimportant nit; feel free to include that in your next CL to get this one landed sooner.",
+      "revId": "309090c4cac5f30775df88f70cac5b0516723e5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ba612b0_f6593894",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-10-01T13:55:46Z",
+      "side": 1,
+      "message": "nit: `native_module`",
+      "range": {
+        "startLine": 388,
+        "startChar": 17,
+        "endLine": 388,
+        "endChar": 55
+      },
+      "revId": "309090c4cac5f30775df88f70cac5b0516723e5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
