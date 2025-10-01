@@ -2436,6 +2436,7 @@ DEFINE_FLOAT(
     "this is the upper bound for growing factor imposed on external memory.")
 DEFINE_BOOL(gc_speed_includes_incremental_wall_time, false,
             "Old gen GC speed includes entire incremental marking wall time.")
+DEFINE_BOOL(sqrt_allocation_limits, false, "TODO")
 DEFINE_INT(heap_growing_percent, 0,
            "specifies heap growing factor as (1 + heap_growing_percent/100)")
 DEFINE_INT(v8_os_page_size, 0, "override OS page size (in KBytes)")
