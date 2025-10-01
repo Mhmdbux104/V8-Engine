@@ -1904,6 +1904,12 @@ DEFINE_EXPERIMENTAL_FEATURE(wasm_deopt,
 DEFINE_BOOL(wasm_deopt, true, "enable deopts in optimized wasm functions")
 #endif
 
+// This verification doesn't work for debugger tests which set breakpoints
+// into builtin functions and thus make certain core JS builtins look like
+// they are not used.
+DEFINE_BOOL(verify_get_js_builtin_state, true,
+            "Enable verification of Builtins::GetJSBuiltinState().")
+
 // Deopt only works in combination with feedback.
 DEFINE_NEG_NEG_IMPLICATION(liftoff, wasm_deopt)
 
