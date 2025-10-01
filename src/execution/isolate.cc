@@ -517,8 +517,16 @@ size_t Isolate::HashIsolateForEmbeddedBlob() {
                   Code::kParameterCountOffset);
     static_assert(Code::kParameterCountOffsetEnd + 1 == Code::kBuiltinIdOffset);
     static_assert(Code::kBuiltinIdOffsetEnd + 1 == Code::kUnalignedSize);
-    static constexpr int kStartOffset = Code::kFlagsOffset;
 
+    // Hash Code::flags field ignoring the Code::IsDisabledBuiltinField bit.
+    // This bit is set for certain builtins during RO heap deserialization
+    // and thus might differ from the default state.
+    uint32_t flags = code->flags(kRelaxedLoad);
+    flags &= ~Code::IsDisabledBuiltinField::kMask;
+    hash = base::hash_combine(hash, flags);
+
+    // Proceed past the flags field.
+    static constexpr int kStartOffset = Code::kInstructionSizeOffset;
     for (int j = kStartOffset; j < Code::kUnalignedSize; j++) {
       hash = base::hash_combine(hash, size_t{code_ptr[j]});
     }
@@ -7879,7 +7887,9 @@ void Isolate::InitializeBuiltinJSDispatchTable() {
       Builtin builtin = JSBuiltinDispatchHandleRoot::to_builtin(idx);
       DCHECK(Builtins::IsIsolateIndependent(builtin));
       Tagged<Code> code = builtins_.code(builtin);
-      DCHECK_EQ(code->entrypoint_tag(), CodeEntrypointTag::kJSEntrypointTag);
+      DCHECK(code->entrypoint_tag() ==
+                 CodeEntrypointTag::kDisabledBuiltinEntrypointTag ||
+             code->entrypoint_tag() == CodeEntrypointTag::kJSEntrypointTag);
       // Since we are sharing the dispatch handles we need all isolates to
       // share the builtin code objects.
       DCHECK_IMPLIES(!serializer_enabled_, HeapLayout::InReadOnlySpace(code));

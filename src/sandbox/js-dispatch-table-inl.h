@@ -346,6 +346,15 @@ bool JSDispatchTable::IsCompatibleCode(Tagged<Code> code,
     DCHECK_IMPLIES(code->is_builtin(),
                    parameter_count ==
                        Builtins::GetFormalParameterCount(code->builtin_id()));
+#ifdef DEBUG
+    if (code->is_builtin()) {
+      DCHECK_EQ(parameter_count,
+                Builtins::GetFormalParameterCount(code->builtin_id()));
+      Builtins::JSBuiltinStateFlags flags =
+          Builtins::GetJSBuiltinState(code->builtin_id());
+      DCHECK(flags & Builtins::JSBuiltinStateFlag::kEnabled);
+    }
+#endif
     // Dispatch entry and code have the same signature. This is correct.
     return true;
   }
@@ -364,6 +373,12 @@ bool JSDispatchTable::IsCompatibleCode(Tagged<Code> code,
   }
   DCHECK(code->is_builtin());
   DCHECK_EQ(code->parameter_count(), kDontAdaptArgumentsSentinel);
+#ifdef DEBUG
+  Builtins::JSBuiltinStateFlags flags =
+      Builtins::GetJSBuiltinState(code->builtin_id());
+  DCHECK(flags & Builtins::JSBuiltinStateFlag::kJSTrampoline);
+  DCHECK(flags & Builtins::JSBuiltinStateFlag::kEnabled);
+#endif
   switch (code->builtin_id()) {
     case Builtin::kIllegal:
     case Builtin::kCompileLazy:

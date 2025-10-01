@@ -438,6 +438,18 @@ inline bool Code::has_tagged_outgoing_params() const {
 #endif
 }
 
+inline bool Code::is_disabled_builtin() const {
+  DCHECK(is_builtin());
+  return IsDisabledBuiltinField::decode(flags(kRelaxedLoad));
+}
+
+inline void Code::mark_disabled_builtin() {
+  DCHECK(is_builtin());
+  int32_t previous = flags(kRelaxedLoad);
+  int32_t updated = IsDisabledBuiltinField::update(previous, true);
+  set_flags(updated, kRelaxedStore);
+}
+
 inline bool Code::is_context_specialized() const {
   return IsContextSpecializedField::decode(flags(kRelaxedLoad));
 }
@@ -792,8 +804,10 @@ CodeEntrypointTag Code::entrypoint_tag() const {
   switch (kind()) {
     case CodeKind::BYTECODE_HANDLER:
       return kBytecodeHandlerEntrypointTag;
-    case CodeKind::BUILTIN:
+    case CodeKind::BUILTIN: {
+      if (is_disabled_builtin()) return kDisabledBuiltinEntrypointTag;
       return Builtins::EntrypointTagFor(builtin_id());
+    }
     case CodeKind::REGEXP:
       return kRegExpEntrypointTag;
     case CodeKind::WASM_FUNCTION:
