@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dafc2262_ad5fb2fe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-10-01T15:55:08Z",
+      "side": 1,
+      "message": "PTAL. This is mostly what we discussed offline.\n\nActually changing the stack guard will follow later.",
+      "revId": "92103a193b638681197974de4b74ffd96980e4ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "459b631f_7212904a",
+        "filename": "src/objects/backing-store.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 908,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-10-01T15:55:08Z",
+      "side": 1,
+      "message": "Updating the instances previously happened as a side effect of `RefreshSharedBuffer`; now we have to do it here unconditionally.",
+      "range": {
+        "startLine": 908,
+        "startChar": 4,
+        "endLine": 908,
+        "endChar": 44
+      },
+      "revId": "92103a193b638681197974de4b74ffd96980e4ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "801e7f99_9db3e1ea",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1281,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-10-01T15:55:08Z",
+      "side": 1,
+      "message": "This now only holds if the reason we got here wasn\u0027t that we needed to refresh the buffer.",
+      "range": {
+        "startLine": 1281,
+        "startChar": 2,
+        "endLine": 1281,
+        "endChar": 43
+      },
+      "revId": "92103a193b638681197974de4b74ffd96980e4ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

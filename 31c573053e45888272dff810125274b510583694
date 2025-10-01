@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbe99844_4276dae4",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2798,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-10-01T15:55:08Z",
+      "side": 0,
+      "message": "It\u0027s enough to do this once (when allocating the buffer) rather than every time when fetching it.",
+      "range": {
+        "startLine": 2798,
+        "startChar": 16,
+        "endLine": 2798,
+        "endChar": 33
+      },
+      "revId": "31c573053e45888272dff810125274b510583694",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6662fead_b3eda4e1",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1203,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-10-01T15:55:08Z",
+      "side": 0,
+      "message": "This becomes pointless when `memory_object-\u003earray_buffer()` hasn\u0027t been refreshed yet.\nWith the relaxed `_LE` comparison, I\u0027m also not sure what this was really able to protect against... surely if the array buffer had a bigger byte length than the backing store, that would be bad?",
+      "range": {
+        "startLine": 1203,
+        "startChar": 4,
+        "endLine": 1203,
+        "endChar": 78
+      },
+      "revId": "31c573053e45888272dff810125274b510583694",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
