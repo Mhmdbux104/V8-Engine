@@ -62,17 +62,17 @@ class StackCheckLoweringReducer : public Next {
         break;
       }
       case JSStackCheckOp::Kind::kLoop: {
-        V<Word32> limit = __ Load(
-            __ ExternalConstant(
-                ExternalReference::address_of_no_heap_write_interrupt_request(
-                    isolate())),
-            LoadOp::Kind::RawAligned().NotLoadEliminable(),
-            MemoryRepresentation::Uint8());
+        // V<Word32> limit = __ Load(
+        //     __ ExternalConstant(
+        //         ExternalReference::address_of_no_heap_write_interrupt_request(
+        //             isolate())),
+        //     LoadOp::Kind::RawAligned().NotLoadEliminable(),
+        //     MemoryRepresentation::Uint8());
 
-        IF_NOT (LIKELY(__ Word32Equal(limit, 0))) {
-          __ CallRuntime_HandleNoHeapWritesInterrupts(
-              isolate(), frame_state.value(), context);
-        }
+        // IF_NOT (LIKELY(__ Word32Equal(limit, 0))) {
+        //   __ CallRuntime_HandleNoHeapWritesInterrupts(
+        //       isolate(), frame_state.value(), context);
+        // }
         break;
       }
     }
