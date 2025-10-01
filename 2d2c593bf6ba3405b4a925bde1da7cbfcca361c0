@@ -22,6 +22,30 @@
       },
       "revId": "2d2c593bf6ba3405b4a925bde1da7cbfcca361c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8dc95517_1ad27fb1",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2853,
+      "author": {
+        "id": 1369666
+      },
+      "writtenOn": "2025-10-01T13:31:50Z",
+      "side": 1,
+      "message": "Good question and I don\u0027t remember if I had considered this. I do remember that it was necessary to change when breakpoints are evaluated to prevent duplicate evaluations. Has there been a regression? Maybe it makes sense to change this to always be empty.",
+      "parentUuid": "742491a9_69a3a136",
+      "range": {
+        "startLine": 2853,
+        "startChar": 15,
+        "endLine": 2853,
+        "endChar": 39
+      },
+      "revId": "2d2c593bf6ba3405b4a925bde1da7cbfcca361c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
