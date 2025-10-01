@@ -5603,8 +5603,6 @@ bool Heap::ShouldExpandOldGenerationOnSlowAllocation(LocalHeap* local_heap,
   // Background thread requested GC, allocation should fail
   if (CollectionRequested()) return false;
 
-  if (ShouldOptimizeForMemoryUsage()) return false;
-
   if (ShouldOptimizeForLoadTime()) return true;
 
   if (incremental_marking()->IsMajorMarking() &&
