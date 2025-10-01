@@ -1799,7 +1799,8 @@ class Heap final {
                                           GarbageCollectionReason gc_reason,
                                           const char** reason) const;
 
-  void CheckHeapLimitReached();
+  void CheckHeapLimitReached(
+      GarbageCollector collector = GarbageCollector::MARK_COMPACTOR);
   bool ReachedHeapLimit();
   bool HasConsecutiveIneffectiveMarkCompact() const;
 
