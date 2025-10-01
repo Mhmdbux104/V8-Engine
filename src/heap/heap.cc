@@ -1284,9 +1284,11 @@ void Heap::StartMinorMSConcurrentMarkingIfNeeded() {
 
 void Heap::CollectAllGarbage(GCFlags gc_flags,
                              GarbageCollectionReason gc_reason,
-                             const v8::GCCallbackFlags gc_callback_flags) {
+                             const v8::GCCallbackFlags gc_callback_flags,
+                             PerformHeapLimitCheck check_heap_limit_reached) {
   current_gc_flags_ = gc_flags;
-  CollectGarbage(OLD_SPACE, gc_reason, gc_callback_flags);
+  CollectGarbage(OLD_SPACE, gc_reason, gc_callback_flags,
+                 check_heap_limit_reached);
   DCHECK_EQ(GCFlags(GCFlag::kNoFlags), current_gc_flags_);
 }
 

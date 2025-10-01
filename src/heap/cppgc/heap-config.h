@@ -26,7 +26,8 @@ enum class CollectionType : uint8_t {
 // (which doesn't discard on adding) that is fully released after a GC cycle.
 enum class FreeMemoryHandling : uint8_t {
   kDoNotDiscard,
-  kDiscardWherePossible
+  kDiscardWherePossible,
+  kLastResort
 };
 
 struct MarkingConfig {
