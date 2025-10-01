@@ -168,7 +168,7 @@ constexpr GCConfig kOnAllocationFailureGCConfig = {
     CollectionType::kMajor, StackState::kMayContainHeapPointers,
     GCConfig::MarkingType::kAtomic,
     GCConfig::SweepingType::kIncrementalAndConcurrent,
-    GCConfig::FreeMemoryHandling::kDiscardWherePossible};
+    GCConfig::FreeMemoryHandling::kLastResort};
 }  // namespace
 
 void* ObjectAllocator::OutOfLineAllocateImpl(NormalPageSpace& space,
