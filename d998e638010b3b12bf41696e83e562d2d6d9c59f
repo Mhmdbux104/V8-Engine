@@ -39,6 +39,30 @@
       },
       "revId": "d998e638010b3b12bf41696e83e562d2d6d9c59f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7feb8de9_21b0e692",
+        "filename": "test/wasm-spec-tests/wasm-spec-tests.status",
+        "patchSetId": 3
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-10-01T09:45:20Z",
+      "side": 1,
+      "message": "Why did their simd tests disappear and we don\u0027t have to exclude e.g. `memory64/simd*`?\n(There aren\u0027t any `simd*` files in the memory64 directory anymore. Why?)\nOr are these test cases *not* simd tests for e.g. the memory64 proposal (meaning e.g. memory64 loads and stores of simd values) but they are copies of the core wasm simd tests because each proposal copies the core wasm spec?",
+      "parentUuid": "ec370124_5003c677",
+      "range": {
+        "startLine": 97,
+        "startChar": 0,
+        "endLine": 105,
+        "endChar": 38
+      },
+      "revId": "d998e638010b3b12bf41696e83e562d2d6d9c59f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
