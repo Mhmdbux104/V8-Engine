@@ -1451,6 +1451,14 @@ MaglevReducer<BaseT>::TryFoldFloat64BinaryOperationForToNumber(
     ValueNode* right) {
   auto cst_right = TryGetFloat64Constant(right, conversion_type);
   if (!cst_right.has_value()) return {};
+  if (cst_right == Float64Identity<kOperation>()) {
+    // Deopt if {left} is not a Float64.
+    GetFloat64(left);
+    if (left->properties().is_conversion()) {
+      return left->input(0).node();
+    }
+    return left;
+  }
   return TryFoldFloat64BinaryOperationForToNumber<kOperation>(
       conversion_type, left, cst_right.value());
 }
@@ -1462,7 +1470,15 @@ MaglevReducer<BaseT>::TryFoldFloat64BinaryOperationForToNumber(
     TaggedToFloat64ConversionType conversion_type, ValueNode* left,
     double cst_right) {
   auto cst_left = TryGetFloat64Constant(left, conversion_type);
-  if (!cst_left.has_value()) return {};
+  if (!cst_left.has_value()) {
+    // TODO(dmercadier): we could still do strength reduction, like
+    //     x * 2  ==> x + x
+    //     x ** 2 ==> x * x
+    //     etc.
+    // For inspiration, REDUCE(FloatBinop) in machine-optimization-reducer.h
+    // contains a lot of these.
+    return {};
+  }
   switch (kOperation) {
     case Operation::kAdd:
       return GetNumberConstant(cst_left.value() + cst_right);
