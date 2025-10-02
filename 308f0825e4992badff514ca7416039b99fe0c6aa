@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "35fd5f7c_6e31d8e4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115876
+      },
+      "writtenOn": "2025-10-02T16:42:46Z",
+      "side": 1,
+      "message": "caseq-\u003eyangguo as I\u0027m not a V8 committer.",
+      "revId": "308f0825e4992badff514ca7416039b99fe0c6aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89af4aaf_6a806eb5",
+        "filename": "third_party/inspector_protocol/check_protocol_compatibility.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1115876
+      },
+      "writtenOn": "2025-10-02T16:42:46Z",
+      "side": 1,
+      "message": "Can you please `git cl format` this?",
+      "revId": "308f0825e4992badff514ca7416039b99fe0c6aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
