@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e80eb0f1_6c7fad7d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-10-02T20:29:57Z",
+      "side": 1,
+      "message": "I needed to check this for typing my response at https://github.com/WebAssembly/shared-everything-threads/issues/103#issuecomment-3362786699 and realized that I didn\u0027t actually know the current behavior of bigints. Somehow that slipped through when I wrote these test cases...",
+      "revId": "35328325404c094aa17d98e0306d1f37b8aeefcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
