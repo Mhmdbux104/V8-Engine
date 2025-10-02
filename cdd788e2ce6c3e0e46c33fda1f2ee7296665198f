@@ -93,6 +93,30 @@
       },
       "revId": "cdd788e2ce6c3e0e46c33fda1f2ee7296665198f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96132792_b114f9ef",
+        "filename": "AUTHORS",
+        "patchSetId": 1
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 4387553
+      },
+      "writtenOn": "2025-10-02T12:56:14Z",
+      "side": 1,
+      "message": "Thank you for the review. \nI\u0027ve sorted my name into the correct alphabetical order. \nIf you intended for me to sort the entire file, please let me know, and I\u0027d be happy to take care of it.",
+      "parentUuid": "6b439c4d_75633578",
+      "range": {
+        "startLine": 349,
+        "startChar": 5,
+        "endLine": 349,
+        "endChar": 12
+      },
+      "revId": "cdd788e2ce6c3e0e46c33fda1f2ee7296665198f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
