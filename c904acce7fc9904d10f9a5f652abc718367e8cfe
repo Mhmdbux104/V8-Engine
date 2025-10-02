@@ -56,6 +56,30 @@
       },
       "revId": "c904acce7fc9904d10f9a5f652abc718367e8cfe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3934a7bb_12395d69",
+        "filename": "src/wasm/wasm-engine.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 481,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-10-02T13:18:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd93f67c_5aaf1af3",
+      "range": {
+        "startLine": 481,
+        "startChar": 29,
+        "endLine": 481,
+        "endChar": 39
+      },
+      "revId": "c904acce7fc9904d10f9a5f652abc718367e8cfe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
