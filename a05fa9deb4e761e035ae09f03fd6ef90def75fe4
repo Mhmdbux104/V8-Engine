@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96a1474a_efdaf8e7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-10-02T07:48:58Z",
+      "side": 1,
+      "message": "Darius, could you review the changes to `src/compiler/backend/code-generator.cc` and `src/maglev/maglev-code-generator.cc`?\n\nFlorian, the rest is for you 😊",
+      "revId": "a05fa9deb4e761e035ae09f03fd6ef90def75fe4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28feb982_f4948121",
+        "filename": "src/codegen/riscv/assembler-riscv.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 777,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-10-02T07:48:58Z",
+      "side": 1,
+      "message": "I\u0027ll add a newline here.",
+      "revId": "a05fa9deb4e761e035ae09f03fd6ef90def75fe4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
