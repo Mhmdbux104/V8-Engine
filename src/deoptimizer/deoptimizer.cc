@@ -3074,9 +3074,12 @@ Deoptimizer::DeoptInfo Deoptimizer::GetDeoptInfo(Tagged<Code> code,
              RelocInfo::ModeMask(RelocInfo::DEOPT_SCRIPT_OFFSET) |
              RelocInfo::ModeMask(RelocInfo::DEOPT_INLINING_ID) |
              RelocInfo::ModeMask(RelocInfo::DEOPT_NODE_ID);
+  bool found_match = false;
   for (RelocIterator it(code, mask); !it.done(); it.next()) {
     RelocInfo* info = it.rinfo();
-    if (info->pc() >= pc) break;
+    if (info->pc() < pc) continue;
+    if (info->pc() > pc) break;
+    found_match = true;
     if (info->rmode() == RelocInfo::DEOPT_SCRIPT_OFFSET) {
       int script_offset = static_cast<int>(info->data());
       it.next();
@@ -3091,6 +3094,11 @@ Deoptimizer::DeoptInfo Deoptimizer::GetDeoptInfo(Tagged<Code> code,
       last_node_id = static_cast<uint32_t>(info->data());
     }
   }
+  if (v8_flags.trace_deopt) {
+    // We record info for all deopts, so we should have found the data.
+    CHECK(found_match);
+  }
+
   return DeoptInfo(last_position, last_reason, last_node_id, last_deopt_id);
 }
 
