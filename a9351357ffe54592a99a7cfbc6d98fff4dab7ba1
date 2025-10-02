@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68b5621b_fc8024fd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1447768
+      },
+      "writtenOn": "2025-10-02T15:55:13Z",
+      "side": 1,
+      "message": "LGTM, but I cannot vote in v8 repo",
+      "revId": "a9351357ffe54592a99a7cfbc6d98fff4dab7ba1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
