@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "112c4bd7_c9563147",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4375792
+      },
+      "writtenOn": "2025-10-02T17:05:40Z",
+      "side": 1,
+      "message": "Hey Dominik, since a lot of code that I was reading to understand how to implement this counter you were as the last author, I\u0027m picking you as possible reviewer here. Sorry if you are not the best reviewer here.",
+      "revId": "b75d30701b6948c845ea0a9bc3d5062543076da9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
