@@ -4912,12 +4912,7 @@ ReduceResult MaglevGraphBuilder::BuildLoadFixedDoubleArrayElement(
         TryGetUint32Constant(vobject->get(FixedArrayBase::kLengthOffset));
     if (length.has_value()) {
       if (static_cast<uint32_t>(index) < length.value()) {
-        ValueNode* value =
-            vobject->get(FixedDoubleArray::OffsetOfElementAt(index));
-        static_assert(
-            VirtualFixedDoubleArrayShape::kElementsAreFloat64Constant);
-        DCHECK(value->Is<Float64Constant>());
-        return value;
+        return vobject->get(FixedDoubleArray::OffsetOfElementAt(index));
       } else {
         return BuildAbort(AbortReason::kUnreachable);
       }
@@ -12193,11 +12188,8 @@ ValueNode* MaglevGraphBuilder::BuildElementsArray(int length) {
 ValueNode* MaglevGraphBuilder::BuildElementsArray(
     ElementsKind elements_kind, base::Vector<ValueNode*> values) {
   DCHECK_GT(static_cast<int>(values.size()), 1);
-  if (IsDoubleElementsKind(elements_kind)) {
-    UNIMPLEMENTED();
-  }
-
-  return CreateFixedArray(values);
+  return IsDoubleElementsKind(elements_kind) ? CreateFixedDoubleArray(values)
+                                             : CreateFixedArray(values);
 }
 
 MaybeReduceResult MaglevGraphBuilder::TryReduceConstructArrayConstructor(
@@ -12337,11 +12329,6 @@ MaybeReduceResult MaglevGraphBuilder::TryReduceConstructArrayConstructor(
     elements_kind = GetMoreGeneralElementsKind(
         elements_kind,
         IsHoleyElementsKind(elements_kind) ? HOLEY_ELEMENTS : PACKED_ELEMENTS);
-  }
-
-  if (IsDoubleElementsKind(elements_kind)) {
-    // TODO(jgruber): Implement.
-    return {};
   }
 
   // Update the initial map based on our potentially changed elements_kind.
@@ -13436,9 +13423,18 @@ MaglevGraphBuilder::TryReadBoilerplateForFastLiteral(
     if (boilerplate_elements.IsFixedDoubleArray()) {
       int const size = FixedDoubleArray::SizeFor(elements_length);
       if (size > kMaxRegularHeapObjectSize) return {};
-      fast_literal->set(
-          JSObject::kElementsOffset,
-          CreateFixedDoubleArray(boilerplate_elements.AsFixedDoubleArray()));
+
+      compiler::FixedDoubleArrayRef boilerplate_elements_as_fda =
+          boilerplate_elements.AsFixedDoubleArray();
+      base::SmallVector<ValueNode*, 16> values;
+      values.reserve(elements_length);
+      for (uint32_t i = 0; i < elements_length; i++) {
+        values.push_back(GetFloat64Constant(
+            boilerplate_elements_as_fda.GetFromImmutableFixedDoubleArray(i)));
+      }
+
+      fast_literal->set(JSObject::kElementsOffset,
+                        CreateFixedDoubleArray(base::VectorOf(values)));
     } else {
       int const size = FixedArray::SizeFor(elements_length);
       if (size > kMaxRegularHeapObjectSize) return {};
@@ -13491,26 +13487,6 @@ VirtualObject* MaglevGraphBuilder::CreateHeapNumber(ValueNode* value) {
       zone(), 0, NewObjectId(), this, &Shape::kObjectLayout, map, slot_count);
   vobj->set(HeapObject::kMapOffset, GetConstant(map));
   vobj->set(offsetof(HeapNumber, value_), value);
-  return vobj;
-}
-
-VirtualObject* MaglevGraphBuilder::CreateFixedDoubleArray(
-    const compiler::FixedDoubleArrayRef& elements) {
-  using Shape = VirtualFixedDoubleArrayShape;
-  uint32_t length = elements.length();
-  SBXCHECK_GT(length, 0);
-  int slot_count = Shape::header_slot_count + length;
-  compiler::MapRef map = broker()->fixed_double_array_map();
-  VirtualObject* vobj = NodeBase::New<VirtualObject>(
-      zone(), 0, NewObjectId(), this, &Shape::kObjectLayout, map, slot_count);
-  DCHECK_EQ(Shape::header_slot_count, 2);
-  vobj->set(HeapObject::kMapOffset, GetConstant(map));
-  vobj->set(FixedArrayBase::kLengthOffset, GetInt32Constant(length));
-  for (uint32_t i = 0; i < length; i++) {
-    static_assert(Shape::kElementsAreFloat64Constant);
-    vobj->set(FixedDoubleArray::OffsetOfElementAt(i),
-              GetFloat64Constant(elements.GetFromImmutableFixedDoubleArray(i)));
-  }
   return vobj;
 }
 
@@ -13649,6 +13625,29 @@ VirtualObject* MaglevGraphBuilder::CreateFixedArray(
     vobj->set(FixedArray::OffsetOfElementAt(i), values[i]);
   }
 
+  return vobj;
+}
+
+VirtualObject* MaglevGraphBuilder::CreateFixedDoubleArray(
+    base::Vector<ValueNode* const> values) {
+  compiler::MapRef map = broker()->fixed_double_array_map();
+
+  using T = FixedDoubleArray;
+  using Shape = VirtualFixedDoubleArrayShape;
+  uint32_t length = values.length();
+  DCHECK_NE(length, 0);  // Use kEmptyFixedArray instead.
+
+  int slot_count = Shape::header_slot_count + length;
+  VirtualObject* vobj = NodeBase::New<VirtualObject>(
+      zone(), 0, NewObjectId(), this, &Shape::kObjectLayout, map, slot_count);
+  DCHECK_EQ(vobj->size(), T::SizeFor(length));
+
+  DCHECK_EQ(Shape::header_slot_count, 2);
+  vobj->set(HeapObject::kMapOffset, GetConstant(map));
+  vobj->set(FixedArrayBase::kLengthOffset, GetInt32Constant(length));
+  for (uint32_t i = 0; i < length; i++) {
+    vobj->set(T::OffsetOfElementAt(i), values[i]);
+  }
   return vobj;
 }
 
