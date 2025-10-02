@@ -181,6 +181,7 @@ class V8_EXPORT_PRIVATE CppHeap final
 
   // cppgc::internal::GarbageCollector interface.
   void CollectGarbage(cppgc::internal::GCConfig) override;
+  bool HasConsecutiveIneffectiveMarkCompact() const override;
 
   std::optional<cppgc::EmbedderStackState> overridden_stack_state()
       const override;

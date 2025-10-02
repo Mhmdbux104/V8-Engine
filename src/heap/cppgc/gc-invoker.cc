@@ -24,6 +24,7 @@ class GCInvoker::GCInvokerImpl final : public GarbageCollector {
 
   void CollectGarbage(GCConfig) final;
   void StartIncrementalGarbageCollection(GCConfig) final;
+  bool HasConsecutiveIneffectiveMarkCompact() const final;
   size_t epoch() const final { return collector_->epoch(); }
   std::optional<EmbedderStackState> overridden_stack_state() const final {
     return collector_->overridden_stack_state();
@@ -133,6 +134,10 @@ void GCInvoker::GCInvokerImpl::StartIncrementalGarbageCollection(
   collector_->StartIncrementalGarbageCollection(config);
 }
 
+bool GCInvoker::GCInvokerImpl::HasConsecutiveIneffectiveMarkCompact() const {
+  return false;
+}
+
 GCInvoker::GCInvoker(GarbageCollector* collector, cppgc::Platform* platform,
                      cppgc::Heap::StackSupport stack_support)
     : impl_(std::make_unique<GCInvoker::GCInvokerImpl>(collector, platform,
@@ -143,6 +148,8 @@ GCInvoker::~GCInvoker() = default;
 void GCInvoker::CollectGarbage(GCConfig config) {
   impl_->CollectGarbage(config);
 }
+
+bool GCInvoker::HasConsecutiveIneffectiveMarkCompact() const { return false; }
 
 void GCInvoker::StartIncrementalGarbageCollection(GCConfig config) {
   impl_->StartIncrementalGarbageCollection(config);
