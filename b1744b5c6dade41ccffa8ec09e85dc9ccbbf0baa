@@ -16,6 +16,29 @@
       "message": "Fixed nits, PTAL",
       "revId": "b1744b5c6dade41ccffa8ec09e85dc9ccbbf0baa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6abdac9f_6da79188",
+        "filename": "src/base/emulated-virtual-address-subspace.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-10-02T14:18:28Z",
+      "side": 1,
+      "message": "Seems like this is becomming a catch-all API :/",
+      "range": {
+        "startLine": 73,
+        "startChar": 43,
+        "endLine": 73,
+        "endChar": 59
+      },
+      "revId": "b1744b5c6dade41ccffa8ec09e85dc9ccbbf0baa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
