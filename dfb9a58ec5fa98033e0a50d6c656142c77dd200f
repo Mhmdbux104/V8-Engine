@@ -129,6 +129,29 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "78e112f1_e7182feb",
+        "filename": "src/builtins/builtins.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 775,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-10-02T10:53:51Z",
+      "side": 1,
+      "message": "temporal is behind `--harmony` still, so it\u0027s flag dependent + lazy. I\u0027m wondering why the verification didn\u0027t fail?",
+      "range": {
+        "startLine": 775,
+        "startChar": 33,
+        "endLine": 775,
+        "endChar": 44
+      },
+      "revId": "dfb9a58ec5fa98033e0a50d6c656142c77dd200f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "81f7d4dd_e8d1c07d",
