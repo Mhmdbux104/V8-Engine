@@ -4,6 +4,8 @@
 
 #include "src/heap/cppgc/object-allocator.h"
 
+#include <type_traits>
+
 #include "include/cppgc/allocation.h"
 #include "src/base/logging.h"
 #include "src/base/macros.h"
@@ -128,6 +130,35 @@ void* TryAllocateLargeObject(PageBackend& page_backend, LargePageSpace& space,
   return header->ObjectStart();
 }
 
+constexpr GCConfig kOnAllocationFailureLightGCConfig = {
+    CollectionType::kMajor, StackState::kMayContainHeapPointers,
+    GCConfig::MarkingType::kAtomic,
+    GCConfig::SweepingType::kIncrementalAndConcurrent,
+    GCConfig::FreeMemoryHandling::kDoNotDiscard};
+constexpr GCConfig kOnAllocationFailureLastResortGCConfig = {
+    CollectionType::kMajor, StackState::kMayContainHeapPointers,
+    GCConfig::MarkingType::kAtomic,
+    GCConfig::SweepingType::kIncrementalAndConcurrent,
+    GCConfig::FreeMemoryHandling::kLastResort};
+
+template <typename AllocateFunction>
+std::invoke_result_t<AllocateFunction> CollectGarbageAndRetryAllocation(
+    GarbageCollector& garbage_collector, AllocateFunction&& Allocate) {
+  for (int i = 0; i < 2; i++) {
+    if (garbage_collector.HasConsecutiveIneffectiveMarkCompact()) {
+      break;
+    }
+    garbage_collector.CollectGarbage(kOnAllocationFailureLightGCConfig);
+
+    if (auto result = Allocate()) {
+      return result;
+    }
+  }
+
+  garbage_collector.CollectGarbage(kOnAllocationFailureLastResortGCConfig);
+  return Allocate();
+}
+
 }  // namespace
 
 constexpr size_t ObjectAllocator::kSmallestSpaceSize;
@@ -163,14 +194,6 @@ void ObjectAllocator::OutOfLineAllocateGCSafePoint(NormalPageSpace& space,
   }
 }
 
-namespace {
-constexpr GCConfig kOnAllocationFailureGCConfig = {
-    CollectionType::kMajor, StackState::kMayContainHeapPointers,
-    GCConfig::MarkingType::kAtomic,
-    GCConfig::SweepingType::kIncrementalAndConcurrent,
-    GCConfig::FreeMemoryHandling::kDiscardWherePossible};
-}  // namespace
-
 void* ObjectAllocator::OutOfLineAllocateImpl(NormalPageSpace& space,
                                              size_t size, AlignVal alignment,
                                              GCInfoIndex gcinfo) {
@@ -188,14 +211,12 @@ void* ObjectAllocator::OutOfLineAllocateImpl(NormalPageSpace& space,
     void* result = TryAllocateLargeObject(page_backend_, large_space,
                                           stats_collector_, size, gcinfo);
     if (!result) {
-      for (int i = 0; i < 2; i++) {
-        auto config = kOnAllocationFailureGCConfig;
-        garbage_collector_.CollectGarbage(config);
-        result = TryAllocateLargeObject(page_backend_, large_space,
-                                        stats_collector_, size, gcinfo);
-        if (result) {
-          return result;
-        }
+      result = CollectGarbageAndRetryAllocation(garbage_collector_, [&]() {
+        return TryAllocateLargeObject(page_backend_, large_space,
+                                      stats_collector_, size, gcinfo);
+      });
+      if (result) {
+        return result;
       }
 #if defined(CPPGC_CAGED_HEAP)
       const auto last_alloc_status =
@@ -221,14 +242,9 @@ void* ObjectAllocator::OutOfLineAllocateImpl(NormalPageSpace& space,
 
   bool success = TryRefillLinearAllocationBuffer(space, request_size);
   if (!success) {
-    for (int i = 0; i < 2; i++) {
-      auto config = kOnAllocationFailureGCConfig;
-      garbage_collector_.CollectGarbage(config);
-      success = TryRefillLinearAllocationBuffer(space, request_size);
-      if (success) {
-        break;
-      }
-    }
+    success = CollectGarbageAndRetryAllocation(garbage_collector_, [&]() {
+      return TryRefillLinearAllocationBuffer(space, request_size);
+    });
     if (!success) {
 #if defined(CPPGC_CAGED_HEAP)
       const auto last_alloc_status =
@@ -380,7 +396,7 @@ void ObjectAllocator::TriggerGCOnAllocationTimeoutIfNeeded() {
   if (!allocation_timeout_) return;
   DCHECK_GT(*allocation_timeout_, 0);
   if (--*allocation_timeout_ == 0) {
-    garbage_collector_.CollectGarbage(kOnAllocationFailureGCConfig);
+    garbage_collector_.CollectGarbage(kOnAllocationFailureLightGCConfig);
     allocation_timeout_ = garbage_collector_.UpdateAllocationTimeout();
     DCHECK(allocation_timeout_);
     DCHECK_GT(*allocation_timeout_, 0);

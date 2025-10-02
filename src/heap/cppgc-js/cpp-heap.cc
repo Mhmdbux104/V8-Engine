@@ -1300,17 +1300,32 @@ void CppHeap::CollectGarbage(cppgc::internal::GCConfig config) {
   if (!IsGCAllowed()) {
     return;
   }
+  if (config.free_memory_handling ==
+      cppgc::internal::GCConfig::FreeMemoryHandling::kLastResort) {
+    isolate_->heap()->CollectAllAvailableGarbage(
+        GarbageCollectionReason::kLastResort);
+    return;
+  }
   // TODO(mlippautz): Respect full config.
   const auto flags =
       (config.free_memory_handling ==
        cppgc::internal::GCConfig::FreeMemoryHandling::kDiscardWherePossible)
           ? GCFlag::kReduceMemoryFootprint
           : GCFlag::kNoFlags;
+  const auto perform_heap_limit_check = v8_flags.late_heap_limit_check
+                                            ? PerformHeapLimitCheck::kNo
+                                            : PerformHeapLimitCheck::kYes;
   isolate_->heap()->CollectAllGarbage(
-      flags, GarbageCollectionReason::kCppHeapAllocationFailure);
+      flags, GarbageCollectionReason::kCppHeapAllocationFailure,
+      kNoGCCallbackFlags, perform_heap_limit_check);
   DCHECK_IMPLIES(
       config.sweeping_type == cppgc::internal::GCConfig::SweepingType::kAtomic,
       !sweeper_.IsSweepingInProgress());
+}
+
+bool CppHeap::HasConsecutiveIneffectiveMarkCompact() const {
+  return v8_flags.ineffective_gcs_forces_last_resort &&
+         isolate_->heap()->HasConsecutiveIneffectiveMarkCompact();
 }
 
 std::optional<cppgc::EmbedderStackState> CppHeap::overridden_stack_state()

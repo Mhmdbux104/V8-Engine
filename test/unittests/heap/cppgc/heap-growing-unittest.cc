@@ -36,6 +36,8 @@ class FakeGarbageCollector : public GarbageCollector {
     UNREACHABLE();
   }
 
+  bool HasConsecutiveIneffectiveMarkCompact() const override { return false; }
+
   size_t epoch() const override { return callcount_; }
   std::optional<EmbedderStackState> overridden_stack_state() const override {
     return {};
@@ -56,6 +58,8 @@ class MockGarbageCollector : public GarbageCollector {
  public:
   MOCK_METHOD(void, CollectGarbage, (GCConfig), (override));
   MOCK_METHOD(void, StartIncrementalGarbageCollection, (GCConfig), (override));
+  MOCK_METHOD(bool, HasConsecutiveIneffectiveMarkCompact, (),
+              (const, override));
   MOCK_METHOD(size_t, epoch, (), (const, override));
   MOCK_METHOD(std::optional<EmbedderStackState>, overridden_stack_state, (),
               (const, override));

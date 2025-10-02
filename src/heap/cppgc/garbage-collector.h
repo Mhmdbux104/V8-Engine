@@ -21,6 +21,8 @@ class GarbageCollector {
   virtual void CollectGarbage(GCConfig) = 0;
   virtual void StartIncrementalGarbageCollection(GCConfig) = 0;
 
+  virtual bool HasConsecutiveIneffectiveMarkCompact() const = 0;
+
   // The current epoch that the GC maintains. The epoch is increased on every
   // GC invocation.
   virtual size_t epoch() const = 0;

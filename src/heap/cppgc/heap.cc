@@ -130,6 +130,8 @@ void Heap::StartIncrementalGarbageCollection(GCConfig config) {
   StartGarbageCollection(config);
 }
 
+bool Heap::HasConsecutiveIneffectiveMarkCompact() const { return false; }
+
 void Heap::FinalizeIncrementalGarbageCollectionIfRunning(GCConfig config) {
   CheckConfig(config, marking_support_, sweeping_support_);
 
