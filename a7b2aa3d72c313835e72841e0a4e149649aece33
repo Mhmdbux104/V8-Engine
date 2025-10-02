@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "86c251bd_6aeeaff2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2025-10-02T14:07:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f194a38_ae807b82",
+      "revId": "a7b2aa3d72c313835e72841e0a4e149649aece33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d2facb30_3a11c7de",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2893598f_75e9f885",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1800,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2025-10-02T14:07:21Z",
+      "side": 1,
+      "message": "Done.\nI now rely on retry loops going straight to CollectAllAvailableGarbage.",
+      "parentUuid": "d2facb30_3a11c7de",
+      "revId": "a7b2aa3d72c313835e72841e0a4e149649aece33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e5daf150_42d51808",
@@ -48,6 +84,24 @@
       "writtenOn": "2025-10-02T11:15:52Z",
       "side": 1,
       "message": "Let\u0027s require this argument. I believe in HepAllocator::CollectGarbageAndRetryAllocation we are using the wrong GarbageCollector kind for the initial young GCs.",
+      "revId": "a7b2aa3d72c313835e72841e0a4e149649aece33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bcf38a60_877bbce3",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 1803,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2025-10-02T14:07:21Z",
+      "side": 1,
+      "message": "Come to think of it, I don\u0027t think we need to put the check inside CheckHeapLimitReached.\nInstead, we can simply go straight to CollectAllAvailableGarbage and have it handle CheckHeapLimitReached correctly.",
+      "parentUuid": "e5daf150_42d51808",
       "revId": "a7b2aa3d72c313835e72841e0a4e149649aece33",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
