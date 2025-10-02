@@ -2972,7 +2972,7 @@ class WasmDecoder : public Decoder {
       FOREACH_ATOMIC_GC_OPCODE(DECLARE_OPCODE_CASE)
       FOREACH_ASMJS_COMPAT_OPCODE(DECLARE_OPCODE_CASE)
         UNREACHABLE();
-      // clang-format on
+        // clang-format on
 #undef DECLARE_OPCODE_CASE
     }
     // Invalid modules will reach this point.
@@ -5143,9 +5143,8 @@ class WasmFullDecoder : public WasmDecoder<ValidationTag, decoding_mode> {
     // Initialize start- and end-merges of {c} with values according to the
     // in- and out-types of {c} respectively.
     const uint8_t* pc = this->pc_;
-    InitMerge(&new_block->end_merge, imm.out_arity(), [pc, &imm](uint32_t i) {
-      return Value{pc, imm.out_type(i)};
-    });
+    InitMerge(&new_block->end_merge, imm.out_arity(),
+              [pc, &imm](uint32_t i) { return Value{pc, imm.out_type(i)}; });
     InitMerge(&new_block->start_merge, imm.in_arity(),
               [arg_base](uint32_t i) { return arg_base[i]; });
     return new_block;
@@ -6079,6 +6078,12 @@ class WasmFullDecoder : public WasmDecoder<ValidationTag, decoding_mode> {
             imm.type, null_succeeds ? kNullable : kNonNullable);
         Value* value = Push(target_type);
 
+        if (!VALIDATE(!IsSubtypeOf(target_type, kWasmContRef, this->module_))) {
+          this->DecodeError("may not cast %s to continuation type",
+                            target_type.name().c_str());
+          return 0;
+        }
+
         // TODO(403372470): Do we need to special-case casts that always fail
         // or always succeed?
 
@@ -6121,6 +6126,11 @@ class WasmFullDecoder : public WasmDecoder<ValidationTag, decoding_mode> {
               this->pc_,
               "Invalid type for %s: string views are not classifiable",
               WasmOpcodes::OpcodeName(opcode));
+          return 0;
+        }
+        if (!VALIDATE(!IsSubtypeOf(target_type, kWasmContRef, this->module_))) {
+          this->DecodeError("may not cast %s to continuation type",
+                            target_type.name().c_str());
           return 0;
         }
 
@@ -6343,6 +6353,11 @@ class WasmFullDecoder : public WasmDecoder<ValidationTag, decoding_mode> {
         this->DecodeError("invalid types for %s: %s is not a subtype of %s",
                           WasmOpcodes::OpcodeName(opcode),
                           target_type.name().c_str(), src_type.name().c_str());
+        return 0;
+      }
+      if (!VALIDATE(!IsSubtypeOf(src_type, kWasmContRef, this->module_))) {
+        this->DecodeError("may not cast %s to continuation type",
+                          src_type.name().c_str());
         return 0;
       }
     }
@@ -7478,8 +7493,7 @@ class WasmFullDecoder : public WasmDecoder<ValidationTag, decoding_mode> {
 #undef ASMJS_CASE
       {
         // Deal with special asmjs opcodes.
-        if (!VALIDATE(is_asmjs_module(this->module_)))
-          break;
+        if (!VALIDATE(is_asmjs_module(this->module_))) break;
         const FunctionSig* asmJsSig = WasmOpcodes::AsmjsSignature(opcode);
         DCHECK_NOT_NULL(asmJsSig);
         BuildSimpleOperator(opcode, asmJsSig);
