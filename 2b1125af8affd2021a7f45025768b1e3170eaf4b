@@ -16,6 +16,24 @@
       "message": "Hi Andreas,\n\nThis fails a DCHECK on pointer compressed builds with `v8_enable_external_code_space \u003d false` including on x64:\n```\n# out/x64.debug/cctest test-serialize/SnapshotCreatorTemplatesReadOnlyPromotion --random-seed\u003d-2119884035 --nohard-abort --verify-heap --testing-d8-test-runner --stress-incremental-marking\n\n\n#\n# Fatal error in ../../src/objects/slots.h, line 414\n# Debug check failed: ExactTagIsKnown().\n#\n#\n```\nHere is my args file for reference:\n```\nis_component_build \u003d true\nis_debug \u003d true\nsymbol_level \u003d 2\ntarget_cpu \u003d \"x64\"\nv8_enable_backtrace \u003d true\nv8_enable_fast_mksnapshot \u003d true\nv8_enable_slow_dchecks \u003d true\nv8_optimized_debug \u003d false\nv8_enable_pointer_compression \u003d true\nv8_enable_external_code_space \u003d false\nv8_enable_sandbox \u003d false\n```",
       "revId": "2b1125af8affd2021a7f45025768b1e3170eaf4b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e175c9f_31262fed",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2025-10-02T08:31:39Z",
+      "side": 1,
+      "message": "I will take a look.",
+      "parentUuid": "6d6d4e61_e7240065",
+      "revId": "2b1125af8affd2021a7f45025768b1e3170eaf4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
