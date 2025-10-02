@@ -33,6 +33,23 @@
       "message": "LGTM, CC-ing @paolosev@microsoft.com as an owner of the drumbrake code.",
       "revId": "03315fc6776c6729b4dcf3115c68f37c6abd61f8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1272d0d_1d79e454",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-10-02T08:43:11Z",
+      "side": 1,
+      "message": "Wasm jit less mode (i.e. the Wasm interpreter) is maintained by Microsoft.\n\nPaolo, can you review this?",
+      "revId": "03315fc6776c6729b4dcf3115c68f37c6abd61f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
