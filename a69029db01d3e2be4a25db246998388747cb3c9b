@@ -109,6 +109,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e70ce61_d202f5ef",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1042,
+      "author": {
+        "id": 3313062
+      },
+      "writtenOn": "2025-10-02T14:03:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "66b88a66_98210616",
+      "range": {
+        "startLine": 1042,
+        "startChar": 42,
+        "endLine": 1042,
+        "endChar": 53
+      },
+      "revId": "a69029db01d3e2be4a25db246998388747cb3c9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c0ed9f17_0dcf1e4c",
@@ -122,6 +146,24 @@
       "writtenOn": "2025-09-23T15:44:23Z",
       "side": 1,
       "message": "Nit: please move several words to the previous line to make this comment look better.",
+      "revId": "a69029db01d3e2be4a25db246998388747cb3c9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5359507_e6ea762c",
+        "filename": "src/base/platform/platform-posix.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 502,
+      "author": {
+        "id": 3313062
+      },
+      "writtenOn": "2025-10-02T14:03:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c0ed9f17_0dcf1e4c",
       "revId": "a69029db01d3e2be4a25db246998388747cb3c9b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
