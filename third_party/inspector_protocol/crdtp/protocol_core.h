@@ -356,12 +356,14 @@ bool ConvertProtocolValue(const F& from, T* to) {
   friend DeserializableBase<ProtocolType>;                           \
   static const DeserializerDescriptorType& deserializer_descriptor()
 
-#define V8_CRDTP_DESERIALIZE_FILED_IMPL(name, field, is_optional) \
-  {MakeSpan(name), is_optional,                                   \
-   [](DeserializerState* __state, void* __obj) -> bool {          \
-     return ProtocolTypeTraits<decltype(field)>::Deserialize(     \
-         __state, &static_cast<ProtocolType*>(__obj)->field);     \
-   }}
+#define V8_CRDTP_DESERIALIZE_FILED_IMPL(name, field, is_optional)     \
+  {                                                                \
+    MakeSpan(name), is_optional,                                   \
+        [](DeserializerState* __state, void* __obj) -> bool {      \
+          return ProtocolTypeTraits<decltype(field)>::Deserialize( \
+              __state, &static_cast<ProtocolType*>(__obj)->field); \
+        }                                                          \
+  }
 
 // clang-format off
 #define V8_CRDTP_BEGIN_DESERIALIZER(type)                                      \
