@@ -16,6 +16,24 @@
       "message": "Note this ends up in Factory::NewNumber (and not NewHeapNumberFromBits as above). NewNumber does things like smi canonicalization. My understanding is that this doesn\u0027t matter since the deoptimizer will convert value back into the appropriate double representation.",
       "revId": "b0be324a531c6acdee564f027f92fcd6108ff842",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f721425_46d10fbc",
+        "filename": "src/maglev/maglev-code-generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1518,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-10-02T05:38:34Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "0be57cf1_9fa06c70",
+      "revId": "b0be324a531c6acdee564f027f92fcd6108ff842",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
