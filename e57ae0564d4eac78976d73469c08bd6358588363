@@ -73,6 +73,30 @@
       },
       "revId": "e57ae0564d4eac78976d73469c08bd6358588363",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "daf7fb5c_41363497",
+        "filename": "test/mjsunit/turboshaft/maglev-frontend/dematerialized-double-array.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-10-02T05:33:05Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "3fc02d9a_549bfb51",
+      "range": {
+        "startLine": 35,
+        "startChar": 12,
+        "endLine": 35,
+        "endChar": 47
+      },
+      "revId": "e57ae0564d4eac78976d73469c08bd6358588363",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
