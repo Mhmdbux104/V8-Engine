@@ -545,6 +545,10 @@ constexpr int kGearboxGenericBuiltinIdOffset = -2;
   CPP(ArrayBufferPrototypeTransfer, kDontAdaptArgumentsSentinel)               \
   CPP(ArrayBufferPrototypeTransferToFixedLength, kDontAdaptArgumentsSentinel)  \
                                                                                \
+  CPP(XsumSmallInit, kDontAdaptArgumentsSentinel)                              \
+  CPP(XsumSmallAdd1, kDontAdaptArgumentsSentinel)                              \
+  CPP(XsumSmallRound, kDontAdaptArgumentsSentinel)                             \
+                                                                               \
   /* AsyncFunction */                                                          \
   TFS(AsyncFunctionEnter, NeedsContext::kYes, kClosure, kReceiver)             \
   TFS(AsyncFunctionReject, NeedsContext::kYes, kAsyncFunctionObject, kReason)  \
@@ -1163,7 +1167,6 @@ constexpr int kGearboxGenericBuiltinIdOffset = -2;
   CPP(Uint8ArrayPrototypeToBase64, kDontAdaptArgumentsSentinel)                \
   /* proposal-arraybuffer-base64 #sec-uint8array.prototype.tohex */            \
   CPP(Uint8ArrayPrototypeToHex, kDontAdaptArgumentsSentinel)                   \
-                                                                               \
   /* Wasm */                                                                   \
   IF_WASM_DRUMBRAKE(ASM, WasmInterpreterEntry, WasmDummy)                      \
   IF_WASM_DRUMBRAKE(ASM, GenericJSToWasmInterpreterWrapper, JSTrampoline)      \
