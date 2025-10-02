@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96c94161_ab054f20",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-10-02T14:57:57Z",
+      "side": 1,
+      "message": "PTAL, as discussed I made abort return an invalid V\u003cNone\u003e",
+      "revId": "4c2cfa75f68b070922483de58b7a41394fee94db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
