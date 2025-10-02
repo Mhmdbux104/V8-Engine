@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "286a9741_ec519657",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-10-02T09:39:25Z",
+      "side": 1,
+      "message": "General lgtm, see below",
+      "revId": "dfb9a58ec5fa98033e0a50d6c656142c77dd200f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cbf75a68_7a14a32f",
+        "filename": "src/builtins/builtins.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 589,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-10-02T09:39:25Z",
+      "side": 1,
+      "message": "To double-check: In a follow up this state here will be used to install tags somewhere that would crash on using the builtin, right?",
+      "range": {
+        "startLine": 589,
+        "startChar": 40,
+        "endLine": 589,
+        "endChar": 57
+      },
+      "revId": "dfb9a58ec5fa98033e0a50d6c656142c77dd200f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58fc3256_e27465f6",
+        "filename": "src/builtins/builtins.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 618,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-10-02T09:39:25Z",
+      "side": 1,
+      "message": "I have skimmed the list here. Maybe worth getting a better reviewer?",
+      "range": {
+        "startLine": 618,
+        "startChar": 2,
+        "endLine": 618,
+        "endChar": 8
+      },
+      "revId": "dfb9a58ec5fa98033e0a50d6c656142c77dd200f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81f7d4dd_e8d1c07d",
+        "filename": "src/builtins/builtins.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1006,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-10-02T09:39:25Z",
+      "side": 1,
+      "message": "Nice!",
+      "range": {
+        "startLine": 1006,
+        "startChar": 5,
+        "endLine": 1006,
+        "endChar": 7
+      },
+      "revId": "dfb9a58ec5fa98033e0a50d6c656142c77dd200f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
