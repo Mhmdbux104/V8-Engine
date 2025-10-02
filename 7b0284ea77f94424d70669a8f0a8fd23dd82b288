@@ -56,6 +56,30 @@
       },
       "revId": "7b0284ea77f94424d70669a8f0a8fd23dd82b288",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0ca420d_e3c6bcd9",
+        "filename": "src/wasm/wasm-objects.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-10-02T12:33:40Z",
+      "side": 1,
+      "message": "Ack; the one place where I\u0027m really happy that we get rid of any signature lookup is in `WasmInternalFunction::GetOrCreateExternal`. That has call sites where all we have is the `WasmFuncRef`, so we would have to read the signature back from the module based on a function index, and this is not super trivial to always get right.\n\nLet\u0027s land this as is and see if we see any regressions.",
+      "parentUuid": "f54e1d73_a517a303",
+      "range": {
+        "startLine": 113,
+        "startChar": 13,
+        "endLine": 113,
+        "endChar": 29
+      },
+      "revId": "7b0284ea77f94424d70669a8f0a8fd23dd82b288",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
