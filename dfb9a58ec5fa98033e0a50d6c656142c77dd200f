@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "07a9f0d7_2687e3bc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-10-02T10:24:49Z",
+      "side": 1,
+      "message": "Leszek, PTAL at `Builtins::GetJSBuiltinState()`",
+      "revId": "dfb9a58ec5fa98033e0a50d6c656142c77dd200f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cbf75a68_7a14a32f",
@@ -43,6 +60,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a1108b0b_86e5301b",
+        "filename": "src/builtins/builtins.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 589,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-10-02T10:24:49Z",
+      "side": 1,
+      "message": "Yes, see the followup CL.",
+      "parentUuid": "cbf75a68_7a14a32f",
+      "range": {
+        "startLine": 589,
+        "startChar": 40,
+        "endLine": 589,
+        "endChar": 57
+      },
+      "revId": "dfb9a58ec5fa98033e0a50d6c656142c77dd200f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "58fc3256_e27465f6",
         "filename": "src/builtins/builtins.cc",
         "patchSetId": 5
@@ -54,6 +95,30 @@
       "writtenOn": "2025-10-02T09:39:25Z",
       "side": 1,
       "message": "I have skimmed the list here. Maybe worth getting a better reviewer?",
+      "range": {
+        "startLine": 618,
+        "startChar": 2,
+        "endLine": 618,
+        "endChar": 8
+      },
+      "revId": "dfb9a58ec5fa98033e0a50d6c656142c77dd200f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e78d1cf0_7db57b15",
+        "filename": "src/builtins/builtins.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 618,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-10-02T10:24:49Z",
+      "side": 1,
+      "message": "SG. Basically, I used this machinery to get a list of JS builtins that were not installed anywhere and then manually figured out why did that happen and whether the builtin is allowed to be installed into JSFunction at all and if so, under which conditions.",
+      "parentUuid": "58fc3256_e27465f6",
       "range": {
         "startLine": 618,
         "startChar": 2,
