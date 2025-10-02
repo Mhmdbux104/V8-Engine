@@ -39,6 +39,30 @@
       },
       "revId": "b5f150fc15e5931b32a3ee738532b8ba409ce049",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc021263_6e2ec18e",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3060,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-10-02T10:31:08Z",
+      "side": 1,
+      "message": "We still have the hash check above, so be as close as possible to \"production\" (i.e. non-correctness-fuzzing). So if we fail the check below, the fuzzer found a hash collision, which is highly unlikely. So I guess it\u0027s good enough?",
+      "parentUuid": "9add5fcc_61e443ec",
+      "range": {
+        "startLine": 3058,
+        "startChar": 2,
+        "endLine": 3060,
+        "endChar": 28
+      },
+      "revId": "b5f150fc15e5931b32a3ee738532b8ba409ce049",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
