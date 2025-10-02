@@ -2028,9 +2028,13 @@ class MachineOptimizationReducer : public Next {
           if (broker != nullptr) {
             UnparkedScopeIfNeeded scope(broker);
             AllowHandleDereference allow_handle_dereference;
-            OptionalMapRef map = TryMakeRef(broker, base.handle()->map());
-            if (MapLoadCanBeConstantFolded(map)) {
-              return __ HeapConstant(map->object());
+            // We don't expect holes to get here normally, but they might
+            // via some un-eliminated dead code.
+            if (!IsAnyHole(*base.handle())) {
+              OptionalMapRef map = TryMakeRef(broker, base.handle()->map());
+              if (MapLoadCanBeConstantFolded(map)) {
+                return __ HeapConstant(map->object());
+              }
             }
           }
         }
