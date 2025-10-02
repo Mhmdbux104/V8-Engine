@@ -381,6 +381,14 @@ Tagged<Object> StackGuard::HandleInterrupts(InterruptLevel level) {
 
   if (TestAndClear(&interrupt_flags, API_INTERRUPT)) {
     TRACE_EVENT0("v8.execute", "V8.InvokeApiInterruptCallbacks");
+    // We specifically want to accommodate embedder-requested interrupts
+    // on loop back edges. We also want no GC or allocations to happen at
+    // loop back edges, because that would limit the loop-related optimizations
+    // we can perform.
+    // The documentation for v8::Isolate::RequestInterrupt states that the
+    // provided callback must not reenter the interrupted Isolate, which
+    // includes not allocating any objects in it.
+    DisallowHeapAllocation no_gc;
     // Callbacks must be invoked outside of ExecutionAccess lock.
     isolate_->InvokeApiInterruptCallbacks();
   }

@@ -70,7 +70,7 @@ class V8_EXPORT_PRIVATE V8_NODISCARD StackGuard final {
   V(GC_REQUEST, GC, 1, InterruptLevel::kNoHeapWrites)                          \
   V(INSTALL_CODE, InstallCode, 2, InterruptLevel::kAnyEffect)                  \
   V(INSTALL_BASELINE_CODE, InstallBaselineCode, 3, InterruptLevel::kAnyEffect) \
-  V(API_INTERRUPT, ApiInterrupt, 4, InterruptLevel::kNoHeapWrites)             \
+  V(API_INTERRUPT, ApiInterrupt, 4, InterruptLevel::kNoGC)                     \
   V(DEOPT_MARKED_ALLOCATION_SITES, DeoptMarkedAllocationSites, 5,              \
     InterruptLevel::kNoHeapWrites)                                             \
   V(GROW_SHARED_MEMORY, GrowSharedMemory, 6, InterruptLevel::kNoGC)            \
