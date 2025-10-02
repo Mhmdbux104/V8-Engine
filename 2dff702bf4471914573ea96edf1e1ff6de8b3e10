@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f154f7e4_e9ce17eb",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2495,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-10-02T15:17:20Z",
+      "side": 0,
+      "message": "Maybe keep and add a DCHECK(has_migration_targets) after the loop?",
+      "range": {
+        "startLine": 2495,
+        "startChar": 2,
+        "endLine": 2495,
+        "endChar": 37
+      },
+      "revId": "2dff702bf4471914573ea96edf1e1ff6de8b3e10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
