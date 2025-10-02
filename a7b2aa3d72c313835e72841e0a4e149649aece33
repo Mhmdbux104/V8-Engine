@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f194a38_ae807b82",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-10-02T11:15:52Z",
+      "side": 1,
+      "message": "Nit: [heap] instead of [GC]",
+      "revId": "a7b2aa3d72c313835e72841e0a4e149649aece33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2facb30_3a11c7de",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1800,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-10-02T11:15:52Z",
+      "side": 1,
+      "message": "I would honestly prefer if that would be a separate argument to CollectGarbage() from PerformHeapLimitCheck. Currently ReachedHeapLimit doesn\u0027t really change anything but adding CheckIneffectiveMarkCompact now does. We would call this potentially multiple times per GC because of main thread and background threads all might call this. That way we might crash sooner because of \"more\" \"ineffective GCs\".\n\nAs a separate argument we could do that in CollectAllAvailableGarbage only and ensure that we really only trigger this once per GC (or once per CollectAllAvailableGarbage).",
+      "revId": "a7b2aa3d72c313835e72841e0a4e149649aece33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5daf150_42d51808",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 1803,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-10-02T11:15:52Z",
+      "side": 1,
+      "message": "Let\u0027s require this argument. I believe in HepAllocator::CollectGarbageAndRetryAllocation we are using the wrong GarbageCollector kind for the initial young GCs.",
+      "revId": "a7b2aa3d72c313835e72841e0a4e149649aece33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
