@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57781f38_61e2e810",
+        "filename": "src/objects/waiter-queue-node.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-10-02T14:25:44Z",
+      "side": 1,
+      "message": "This should probably be called `SbxCheckNotInList()`",
+      "range": {
+        "startLine": 160,
+        "startChar": 22,
+        "endLine": 160,
+        "endChar": 37
+      },
+      "revId": "e2ba9a7a708169f7e4057fad5f04d61fe16b035f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "698e4bf5_22975cc7",
+        "filename": "test/mjsunit/sandbox/regress-447307165.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-10-02T14:25:44Z",
+      "side": 1,
+      "message": "Do we need the printing here?",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 6
+      },
+      "revId": "e2ba9a7a708169f7e4057fad5f04d61fe16b035f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
