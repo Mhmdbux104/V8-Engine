@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9675f79_125e9a7b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-10-02T10:51:07Z",
+      "side": 1,
+      "message": "Thanks for the review!",
+      "revId": "52ba4f1f080ce5d056c4150cc04b5f8e9f6a3154",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "40a2f5d2_1b63753c",
@@ -48,6 +65,30 @@
       "writtenOn": "2025-10-02T09:47:26Z",
       "side": 1,
       "message": "Not for this CL but can we move this away from `Heap` into its actual component?\n\n`MemoryController` also should not be static. \n\nI think this could really use some rework. Basically all we need should be:\n- An interface to get the GC speeds and the sizes\n- A method `Recompute()` with 2 modes.",
+      "range": {
+        "startLine": 2550,
+        "startChar": 36,
+        "endLine": 2550,
+        "endChar": 58
+      },
+      "revId": "52ba4f1f080ce5d056c4150cc04b5f8e9f6a3154",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3433faf2_44d8c8f8",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2550,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-10-02T10:51:07Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "40a2f5d2_1b63753c",
       "range": {
         "startLine": 2550,
         "startChar": 36,
