@@ -120,7 +120,7 @@ DeclarationContext::DeclarationContext()
   // Do nothing.
 }
 
-constexpr v8::ExternalPointerTypeTag kDeclarationContextTag = 85;
+constexpr v8::ExternalPointerTypeTag kDeclarationContextTag = 27;
 
 void DeclarationContext::InitializeIfNeeded() {
   if (is_initialized_) return;

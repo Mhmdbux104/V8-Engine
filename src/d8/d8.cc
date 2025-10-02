@@ -5853,7 +5853,7 @@ void Worker::SetCurrentWorker(Worker* worker) {
 }
 
 namespace {
-constexpr v8::ExternalPointerTypeTag kWorkerTag = 82;
+constexpr v8::ExternalPointerTypeTag kWorkerTag = 8;
 }  // namespace
 
 // static

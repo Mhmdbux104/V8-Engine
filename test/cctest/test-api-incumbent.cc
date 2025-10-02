@@ -34,7 +34,7 @@ struct IncumbentTestExpectations {
   Local<Context> function_context;
   int call_count = 0;
 };
-constexpr v8::ExternalPointerTypeTag kIncumbentTestExpectationsTag = 96;
+constexpr v8::ExternalPointerTypeTag kIncumbentTestExpectationsTag = 13;
 
 // This callback checks that the incumbent context equals to the expected one
 // and returns the function's context ID (i.e. "globalThis.id").

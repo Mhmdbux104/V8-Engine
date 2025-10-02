@@ -199,7 +199,7 @@ class V8Console : public v8::debug::ConsoleDelegate {
   void queryObjectsCallback(const v8::FunctionCallbackInfo<v8::Value>& info,
                             int sessionId);
 
-  constexpr static v8::ExternalPointerTypeTag kV8ConsoleTag = 98;
+  constexpr static v8::ExternalPointerTypeTag kV8ConsoleTag = 10;
 
   // Lazily creates m_taskInfoKey and returns a local handle to it. We can't
   // initialize m_taskInfoKey in the constructor as it would be part of

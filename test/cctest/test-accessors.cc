@@ -145,7 +145,7 @@ THREADED_TEST(PropertyHandler) {
   }
 }
 
-constexpr v8::ExternalPointerTypeTag kIntPointerTag = 95;
+constexpr v8::ExternalPointerTypeTag kIntPointerTag = 12;
 
 static void GetIntValue(Local<Name> property,
                         const v8::PropertyCallbackInfo<v8::Value>& info) {

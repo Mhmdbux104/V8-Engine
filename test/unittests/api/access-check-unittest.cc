@@ -416,7 +416,7 @@ void IndexedEnumerator(const PropertyCallbackInfo<Array>& info) {
   info.GetReturnValue().Set(names);
 }
 
-constexpr v8::ExternalPointerTypeTag kFunctionTemplateTag = 88;
+constexpr v8::ExternalPointerTypeTag kFunctionTemplateTag = 24;
 
 v8::Intercepted MethodGetter(Local<Name> property,
                              const PropertyCallbackInfo<Value>& info) {

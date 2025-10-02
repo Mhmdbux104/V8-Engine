@@ -105,7 +105,7 @@ static v8::Local<v8::Function> GetFunction(v8::Local<v8::Context> env,
       .As<v8::Function>();
 }
 
-constexpr v8::ExternalPointerTypeTag kTestApiCallbacksTag = 92;
+constexpr v8::ExternalPointerTypeTag kTestApiCallbacksTag = 26;
 
 TEST_F(SamplerTest, LibSamplerCollectSample) {
   v8::HandleScope scope(isolate());
