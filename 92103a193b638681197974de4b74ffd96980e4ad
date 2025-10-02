@@ -122,6 +122,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2eb05d36_9ab4553d",
+        "filename": "src/objects/backing-store.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 914,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-10-02T13:09:32Z",
+      "side": 1,
+      "message": "Oh, that\u0027s what you mean. Yes. As discussed, we probably already fail spec tests for this.\nI thought you are referring to the case of growing by zero. Then we would still need to refresh the associated array buffer, but of course not others.",
+      "parentUuid": "213446ae_de949526",
+      "range": {
+        "startLine": 913,
+        "startChar": 0,
+        "endLine": 914,
+        "endChar": 60
+      },
+      "revId": "92103a193b638681197974de4b74ffd96980e4ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a6d4e5c3_750b57f0",
@@ -188,6 +212,24 @@
       "side": 1,
       "message": "I don\u0027t think it makes much sense to try to check that here. The sandbox has special handling for array buffer backing stores, and needs that because _every_ array buffer related operation would need such hardening.\n\nThe leaf of the call tree is `MacroAssembler::DecodeSandboxedPointer`: a right-shift and an addition provide sandbox safety.",
       "parentUuid": "1c54f8e3_1e54cb63",
+      "revId": "92103a193b638681197974de4b74ffd96980e4ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "008c3bfb_edb121c7",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 855,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-10-02T13:09:32Z",
+      "side": 1,
+      "message": "Ah, thanks.\nYes, I agree that this is safe then. The base address is guaranteed to be within the sandbox, and the byte length is bounded (via `ReadBoundedSizeField`).",
+      "parentUuid": "0de56bf3_c370393d",
       "revId": "92103a193b638681197974de4b74ffd96980e4ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
