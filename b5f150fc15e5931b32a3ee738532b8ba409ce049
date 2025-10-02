@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "b5f150fc15e5931b32a3ee738532b8ba409ce049",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9add5fcc_61e443ec",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3060,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-10-02T10:29:17Z",
+      "side": 1,
+      "message": "Does this go far enough? Isn\u0027t it possible that the empty array returned by serialization is manipulated due to fuzzing instructions? As a result it might no longer be empty?\n\nWould it also be an option to be even less strict here and just ignore the buffer_vec completely?\n\nIf we run into this CHECK in a diff fuzz case, we\u0027d ignore the resulting crash anyways. So no spurious reports would be created, but in this case we could also move on more aggressively?",
+      "range": {
+        "startLine": 3058,
+        "startChar": 2,
+        "endLine": 3060,
+        "endChar": 28
+      },
+      "revId": "b5f150fc15e5931b32a3ee738532b8ba409ce049",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
