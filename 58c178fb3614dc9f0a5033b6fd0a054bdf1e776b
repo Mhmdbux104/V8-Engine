@@ -52,6 +52,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "40980d65_0b569672",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-10-02T15:05:49Z",
+      "side": 1,
+      "message": "thx! darius, ptal",
+      "revId": "58c178fb3614dc9f0a5033b6fd0a054bdf1e776b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a2180d24_2a67cfb8",
@@ -65,6 +82,24 @@
       "writtenOn": "2025-10-02T14:07:57Z",
       "side": 1,
       "message": "Matter of taste, but I would probably do:\n```\nRelocIterator it(code, mask);\nwhile (!it.done() \u0026\u0026 *it-\u003epc() \u003c pc) {++it;}\nif (it-\u003epc() !\u003d pc) {\n  error;\n}\n// read out info\n```",
+      "revId": "58c178fb3614dc9f0a5033b6fd0a054bdf1e776b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "461e2614_e90c50d5",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3080,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-10-02T15:05:49Z",
+      "side": 1,
+      "message": "Done-ish",
+      "parentUuid": "a2180d24_2a67cfb8",
       "revId": "58c178fb3614dc9f0a5033b6fd0a054bdf1e776b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -86,6 +121,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e01c816d_a0a11741",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3099,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-10-02T15:05:49Z",
+      "side": 1,
+      "message": "That\u0027s a good point... let me remove this one, indeed it\u0027s annoying if this fails when trying to do something (also a failing DCHECK would be...)",
+      "parentUuid": "45a0f479_038f0857",
+      "revId": "58c178fb3614dc9f0a5033b6fd0a054bdf1e776b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b7a4eb88_5396a42b",
@@ -99,6 +152,24 @@
       "writtenOn": "2025-10-02T14:07:57Z",
       "side": 1,
       "message": "Can\u0027t we remove this now since AlwaysPreserveDeoptReason implies IsDeoptimizationWithoutCodeInvalidation?",
+      "revId": "58c178fb3614dc9f0a5033b6fd0a054bdf1e776b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92028b2a_0c7ae32c",
+        "filename": "src/maglev/maglev-code-generator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1885,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-10-02T15:05:49Z",
+      "side": 1,
+      "message": "Reworked this a bit",
+      "parentUuid": "b7a4eb88_5396a42b",
       "revId": "58c178fb3614dc9f0a5033b6fd0a054bdf1e776b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
