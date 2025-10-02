@@ -46,6 +46,30 @@
       },
       "revId": "2d2c593bf6ba3405b4a925bde1da7cbfcca361c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d59f3001_9069e055",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2853,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-10-02T09:52:14Z",
+      "side": 1,
+      "message": "No regression, I just randomly stumbled upon this while checking whether that code performs any heap allocations (which it should not do).",
+      "parentUuid": "8dc95517_1ad27fb1",
+      "range": {
+        "startLine": 2853,
+        "startChar": 15,
+        "endLine": 2853,
+        "endChar": 39
+      },
+      "revId": "2d2c593bf6ba3405b4a925bde1da7cbfcca361c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
