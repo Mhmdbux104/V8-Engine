@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45e383de_1343d45e",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 3373,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2025-10-02T18:07:20Z",
+      "side": 1,
+      "message": "Hi Manos,\n\nDoing a port and just wanted to ask why `Adds` is used instead of just `Add`? Do we need to detect/handle overflow or a regular Add will do?`LiftoffAssembler::IncrementSmi` also uses a regular Add.",
+      "revId": "f7d4039af9f8bb7f0ce1e44e087b5bf52d129a6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
