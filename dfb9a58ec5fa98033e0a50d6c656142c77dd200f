@@ -82,6 +82,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4da20e6_d6d13b1f",
+        "filename": "src/builtins/builtins.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 589,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-10-02T14:07:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a1108b0b_86e5301b",
+      "range": {
+        "startLine": 589,
+        "startChar": 40,
+        "endLine": 589,
+        "endChar": 57
+      },
+      "revId": "dfb9a58ec5fa98033e0a50d6c656142c77dd200f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "58fc3256_e27465f6",
