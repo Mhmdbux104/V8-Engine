@@ -94,6 +94,30 @@
       },
       "revId": "4840c92a810dcc62f40b624797fcb2b703526eb3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb5205ef_141a3fcb",
+        "filename": "src/compiler/turboshaft/builtin-call-descriptors.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2025-10-02T09:22:04Z",
+      "side": 1,
+      "message": "There are many ways to make this work but I was trying very hard to keep all the arg descriptions clean and concise. If this is only temporary (until you can use GCC 13) we can go with the base class and put a todo to remove this when possible.",
+      "parentUuid": "b1d97575_e95126a6",
+      "range": {
+        "startLine": 69,
+        "startChar": 2,
+        "endLine": 69,
+        "endChar": 23
+      },
+      "revId": "4840c92a810dcc62f40b624797fcb2b703526eb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
