@@ -1488,8 +1488,7 @@ class MaglevGraphBuilder {
 
   VirtualObject* DeepCopyVirtualObject(VirtualObject* vobj);
   VirtualObject* CreateHeapNumber(ValueNode* value);
-  VirtualObject* CreateFixedDoubleArray(
-      const compiler::FixedDoubleArrayRef& elements);
+  VirtualObject* CreateFixedDoubleArray(base::Vector<ValueNode* const> values);
   VirtualObject* CreateJSObject(compiler::MapRef map);
   VirtualObject* CreateConsString(ValueNode* map, ValueNode* length,
                                   ValueNode* first, ValueNode* second);
