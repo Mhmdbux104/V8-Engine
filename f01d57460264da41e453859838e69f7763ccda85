@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87efa531_be5c3e35",
+        "filename": "src/codegen/riscv/assembler-riscv.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1769,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-10-02T08:28:30Z",
+      "side": 1,
+      "message": "Hmm. Wait. I should fix this. The pc is now wrong in the printing.",
+      "revId": "f01d57460264da41e453859838e69f7763ccda85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96f29def_7d96e9a7",
+        "filename": "src/codegen/riscv/assembler-riscv.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1777,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-10-02T08:28:30Z",
+      "side": 1,
+      "message": "Hmm. Wait. I should fix this. The pc is now wrong in the printing.",
+      "revId": "f01d57460264da41e453859838e69f7763ccda85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
