@@ -63,6 +63,30 @@
       },
       "revId": "b5f150fc15e5931b32a3ee738532b8ba409ce049",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a3ac95d_bdd7ec38",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3060,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-10-02T10:39:23Z",
+      "side": 1,
+      "message": "Yea, I guess it\u0027s fine. I wanted to just note that the result of this CHECK will never bubble up anywhere. It can only happen behind the correctness fuzzing flag, and there, the surrounding caller ignores crashes.",
+      "parentUuid": "bc021263_6e2ec18e",
+      "range": {
+        "startLine": 3058,
+        "startChar": 2,
+        "endLine": 3060,
+        "endChar": 28
+      },
+      "revId": "b5f150fc15e5931b32a3ee738532b8ba409ce049",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
