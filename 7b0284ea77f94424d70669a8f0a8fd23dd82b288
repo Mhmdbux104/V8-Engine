@@ -16,6 +16,46 @@
       "message": "This CL got a bit forgotten. I rebased it now, I think most comments are addressed and the main concern about performance of the slow index lookup is resolved.\nCan you take another look? I think this is mostly a simplification by now, but I still like it.",
       "revId": "7b0284ea77f94424d70669a8f0a8fd23dd82b288",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b517dc04_2f1f41db",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-10-02T11:55:00Z",
+      "side": 1,
+      "message": "LGTM with a comment.",
+      "revId": "7b0284ea77f94424d70669a8f0a8fd23dd82b288",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f54e1d73_a517a303",
+        "filename": "src/wasm/wasm-objects.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-10-02T11:55:00Z",
+      "side": 1,
+      "message": "Recording offline conversation:\nThere are more WasmInternalFunctions on the heap than there are WasmFunctionDatas, and as can be seen from the rest of the patch, we often start with a WFData and have to fetch the WIFunction from it. So we would save memory and indirect loads if we moved the `sig` field into this class, where it would still be shared by the three subclasses.\nI don\u0027t feel strongly about it; arguably the status quo of this CL is somewhat more robust towards possible mixups; and if perf bots let us get away with it then I\u0027m fine with it too. Otherwise we could see if moving the field here improves things overall.",
+      "range": {
+        "startLine": 113,
+        "startChar": 13,
+        "endLine": 113,
+        "endChar": 29
+      },
+      "revId": "7b0284ea77f94424d70669a8f0a8fd23dd82b288",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
