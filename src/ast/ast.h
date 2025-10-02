@@ -1773,8 +1773,9 @@ class Call final : public CallBase {
   }
 
   void adjust_eval_scope_info_index(int delta) {
-    bit_field_ = EvalScopeInfoIndexField::update(
-        bit_field_, eval_scope_info_index() + delta);
+    int new_index = eval_scope_info_index() + delta;
+    CHECK(EvalScopeInfoIndexField::is_valid(new_index));
+    bit_field_ = EvalScopeInfoIndexField::update(bit_field_, new_index);
   }
 
   enum CallType {
