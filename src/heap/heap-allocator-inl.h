@@ -282,16 +282,19 @@ HeapAllocator::AllocateRawWithRetryOrFailSlowPath(AllocateFunction&& Allocate,
     return result;
   }
 
-  if (auto result = CollectGarbageAndRetryAllocation(Allocate, allocation)) {
-    return result;
-  }
-
-  // In the case of young allocations, the GCs above were minor GCs. Try "light"
-  // full GCs before performing the last-resort GCs.
-  if (allocation == AllocationType::kYoung) {
-    if (auto result =
-            CollectGarbageAndRetryAllocation(Allocate, AllocationType::kOld)) {
+  if (heap_for_allocation(allocation)->consecutive_ineffective_mark_compacts_ <=
+      1) {
+    if (auto result = CollectGarbageAndRetryAllocation(Allocate, allocation)) {
       return result;
+    }
+
+    // In the case of young allocations, the GCs above were minor GCs. Try
+    // "light" full GCs before performing the last-resort GCs.
+    if (allocation == AllocationType::kYoung) {
+      if (auto result = CollectGarbageAndRetryAllocation(
+              Allocate, AllocationType::kOld)) {
+        return result;
+      }
     }
   }
 
