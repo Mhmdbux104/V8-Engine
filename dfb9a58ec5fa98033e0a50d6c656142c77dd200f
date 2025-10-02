@@ -154,6 +154,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "ec29754f_e8b4b20a",
+        "filename": "src/builtins/builtins.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 775,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-10-02T11:57:56Z",
+      "side": 1,
+      "message": "Good catch, thanks! Well, Temporal stuff is a special case. I explained that in a comment.",
+      "parentUuid": "78e112f1_e7182feb",
+      "range": {
+        "startLine": 775,
+        "startChar": 33,
+        "endLine": 775,
+        "endChar": 44
+      },
+      "revId": "dfb9a58ec5fa98033e0a50d6c656142c77dd200f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "81f7d4dd_e8d1c07d",
         "filename": "src/builtins/builtins.cc",
         "patchSetId": 5
