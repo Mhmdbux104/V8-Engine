@@ -349,7 +349,7 @@ Global<ObjectTemplate> JsHttpRequestProcessor::map_template_;
 // -----------------------------------
 
 namespace {
-constexpr v8::ExternalPointerTypeTag kMapTag = 80;
+constexpr v8::ExternalPointerTypeTag kMapTag = 6;
 }  // namespace
 
 // Utility function that wraps a C++ http request object in a
@@ -459,7 +459,7 @@ Local<ObjectTemplate> JsHttpRequestProcessor::MakeMapTemplate(
 // -------------------------------------------
 
 namespace {
-constexpr v8::ExternalPointerTypeTag kHttpRequestTag = 79;
+constexpr v8::ExternalPointerTypeTag kHttpRequestTag = 7;
 }  // namespace
 
 /**

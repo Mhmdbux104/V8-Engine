@@ -996,7 +996,7 @@ static const char* native_accessor_test_source =
     "  }\n"
     "}\n";
 
-constexpr v8::ExternalPointerTypeTag kTestApiCallbacksTag = 86;
+constexpr v8::ExternalPointerTypeTag kTestApiCallbacksTag = 19;
 
 class TestApiCallbacks {
  public:

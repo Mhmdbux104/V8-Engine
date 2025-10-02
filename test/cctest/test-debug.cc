@@ -4161,7 +4161,7 @@ TEST(DebugBreakOffThreadTerminate) {
   CHECK(try_catch.HasTerminated());
 }
 
-constexpr v8::ExternalPointerTypeTag kArchiveRestoreThreadTag = 84;
+constexpr v8::ExternalPointerTypeTag kArchiveRestoreThreadTag = 20;
 
 class ArchiveRestoreThread : public v8::base::Thread,
                              public v8::debug::DebugDelegate {
@@ -6057,7 +6057,7 @@ TEST(TerminateOnResumeAtUnhandledRejection) {
 }
 
 namespace {
-constexpr v8::ExternalPointerTypeTag kDataTag = 83;
+constexpr v8::ExternalPointerTypeTag kDataTag = 21;
 
 void RejectPromiseThroughCppInternal(
     const v8::FunctionCallbackInfo<v8::Value>& info, bool silent) {

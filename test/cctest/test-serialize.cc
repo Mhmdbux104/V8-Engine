@@ -3499,7 +3499,7 @@ UNINITIALIZED_TEST(SnapshotCreatorMultipleContexts) {
 }
 
 namespace {
-constexpr v8::ExternalPointerTypeTag kIntPointerTag = 96;
+constexpr v8::ExternalPointerTypeTag kIntPointerTag = 28;
 int serialized_static_field = 314;
 
 void SerializedCallback(const v8::FunctionCallbackInfo<v8::Value>& info) {

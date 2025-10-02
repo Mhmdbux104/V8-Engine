@@ -66,7 +66,7 @@ class UnwindingWin64Callbacks {
 };
 
 namespace {
-constexpr v8::ExternalPointerTypeTag kCallbackTag = 78;
+constexpr v8::ExternalPointerTypeTag kCallbackTag = 22;
 }  // namespace
 
 // Verifies that stack unwinding data has been correctly registered on Win64.

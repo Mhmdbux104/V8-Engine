@@ -47,7 +47,7 @@ V8SerializationDuplicateTracker::LinkExistingOrCreate(
 }
 
 namespace {
-constexpr v8::ExternalPointerTypeTag kDictionaryValueTag = 99;
+constexpr v8::ExternalPointerTypeTag kDictionaryValueTag = 11;
 }  // namespace
 
 void V8SerializationDuplicateTracker::SetKnownSerializedValue(
