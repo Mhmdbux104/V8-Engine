@@ -16,6 +16,24 @@
       "message": "this code is unreachable without allowing the architecture at: https://chromium-review.googlesource.com/c/v8/v8/+/6976514/14/src/compiler/backend/instruction-selector.cc\n\nAlso, would you mind waiting a few days until I am sure I don\u0027t have to revert again?",
       "revId": "53d81962abfd8fbf3a24448eddd3dd68c1bea060",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e9e2ba3_421cbb5e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2025-10-03T15:24:37Z",
+      "side": 1,
+      "message": "Thanks Olivier, I have added our platforms, would you mind reviewing this change? I can land it for now if that\u0027s ok and revert again if needed, it\u0027s a bit easier to track that way.",
+      "parentUuid": "ba55d7bc_c5d81af0",
+      "revId": "53d81962abfd8fbf3a24448eddd3dd68c1bea060",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
