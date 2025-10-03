@@ -136,7 +136,7 @@ void SharedHeapSerializer::SerializeStringTable(StringTable* string_table) {
       UNREACHABLE();
     }
 
-    void VisitRootPointers(Root root, const char* description,
+    void VisitOffHeapTable(Root root, const char* description,
                            OffHeapObjectSlot start,
                            OffHeapObjectSlot end) override {
       DCHECK_EQ(root, Root::kStringTable);
