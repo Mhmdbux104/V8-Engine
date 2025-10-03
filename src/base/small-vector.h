@@ -10,6 +10,7 @@
 #include <utility>
 
 #include "src/base/bits.h"
+#include "src/base/compiler-specific.h"
 #include "src/base/macros.h"
 #include "src/base/vector.h"
 
@@ -132,80 +133,94 @@ class SmallVector {
     return *this;
   }
 
-  T* data() { return begin_; }
-  const T* data() const { return begin_; }
+  V8_NO_SANITIZE_ARRAY_BOUNDS T* data() { return begin_; }
+  V8_NO_SANITIZE_ARRAY_BOUNDS const T* data() const { return begin_; }
 
-  T* begin() { return begin_; }
-  const T* begin() const { return begin_; }
+  V8_NO_SANITIZE_ARRAY_BOUNDS T* begin() { return begin_; }
+  V8_NO_SANITIZE_ARRAY_BOUNDS const T* begin() const { return begin_; }
 
-  T* end() { return end_; }
-  const T* end() const { return end_; }
+  V8_NO_SANITIZE_ARRAY_BOUNDS T* end() { return end_; }
+  V8_NO_SANITIZE_ARRAY_BOUNDS const T* end() const { return end_; }
 
-  auto rbegin() { return std::make_reverse_iterator(end_); }
-  auto rbegin() const { return std::make_reverse_iterator(end_); }
+  V8_NO_SANITIZE_ARRAY_BOUNDS auto rbegin() {
+    return std::make_reverse_iterator(end_);
+  }
+  V8_NO_SANITIZE_ARRAY_BOUNDS auto rbegin() const {
+    return std::make_reverse_iterator(end_);
+  }
 
-  auto rend() { return std::make_reverse_iterator(begin_); }
-  auto rend() const { return std::make_reverse_iterator(begin_); }
+  V8_NO_SANITIZE_ARRAY_BOUNDS auto rend() {
+    return std::make_reverse_iterator(begin_);
+  }
+  V8_NO_SANITIZE_ARRAY_BOUNDS auto rend() const {
+    return std::make_reverse_iterator(begin_);
+  }
 
-  size_t size() const { return end_ - begin_; }
-  bool empty() const { return end_ == begin_; }
-  size_t capacity() const { return end_of_storage_ - begin_; }
+  V8_NO_SANITIZE_ARRAY_BOUNDS size_t size() const { return end_ - begin_; }
+  V8_NO_SANITIZE_ARRAY_BOUNDS bool empty() const { return end_ == begin_; }
+  V8_NO_SANITIZE_ARRAY_BOUNDS size_t capacity() const {
+    return end_of_storage_ - begin_;
+  }
 
-  T& front() {
+  V8_NO_SANITIZE_ARRAY_BOUNDS T& front() {
     DCHECK_NE(0, size());
     return begin_[0];
   }
-  const T& front() const {
+  V8_NO_SANITIZE_ARRAY_BOUNDS const T& front() const {
     DCHECK_NE(0, size());
     return begin_[0];
   }
 
-  T& back() {
+  V8_NO_SANITIZE_ARRAY_BOUNDS T& back() {
     DCHECK_NE(0, size());
     return end_[-1];
   }
-  const T& back() const {
+  V8_NO_SANITIZE_ARRAY_BOUNDS const T& back() const {
     DCHECK_NE(0, size());
     return end_[-1];
   }
 
-  T& at(size_t index) {
+  V8_NO_SANITIZE_ARRAY_BOUNDS T& at(size_t index) {
     DCHECK_GT(size(), index);
     return begin_[index];
   }
 
-  T& operator[](size_t index) {
+  V8_NO_SANITIZE_ARRAY_BOUNDS T& operator[](size_t index) {
     DCHECK_GT(size(), index);
     return begin_[index];
   }
 
-  const T& at(size_t index) const {
+  V8_NO_SANITIZE_ARRAY_BOUNDS const T& at(size_t index) const {
     DCHECK_GT(size(), index);
     return begin_[index];
   }
 
-  const T& operator[](size_t index) const { return at(index); }
+  V8_NO_SANITIZE_ARRAY_BOUNDS const T& operator[](size_t index) const {
+    return at(index);
+  }
 
   template <typename... Args>
-  void emplace_back(Args&&... args) {
+  V8_NO_SANITIZE_ARRAY_BOUNDS void emplace_back(Args&&... args) {
     if (V8_UNLIKELY(end_ == end_of_storage_)) Grow();
     void* storage = end_;
     end_ += 1;
     new (storage) T(std::forward<Args>(args)...);
   }
 
-  void push_back(T x) { emplace_back(std::move(x)); }
+  V8_NO_SANITIZE_ARRAY_BOUNDS void push_back(T x) {
+    emplace_back(std::move(x));
+  }
 
-  void pop_back(size_t count = 1) {
+  V8_NO_SANITIZE_ARRAY_BOUNDS void pop_back(size_t count = 1) {
     DCHECK_GE(size(), count);
     end_ -= count;
     std::destroy_n(end_, count);
   }
 
-  T* insert(T* pos, const T& value) {
+  V8_NO_SANITIZE_ARRAY_BOUNDS T* insert(T* pos, const T& value) {
     return insert(pos, static_cast<size_t>(1), value);
   }
-  T* insert(T* pos, size_t count, const T& value) {
+  V8_NO_SANITIZE_ARRAY_BOUNDS T* insert(T* pos, size_t count, const T& value) {
     DCHECK_LE(pos, end_);
     size_t offset = pos - begin_;
     size_t old_size = size();
@@ -218,7 +233,7 @@ class SmallVector {
     return pos;
   }
   template <typename It>
-  T* insert(T* pos, It begin, It end) {
+  V8_NO_SANITIZE_ARRAY_BOUNDS T* insert(T* pos, It begin, It end) {
     DCHECK_LE(pos, end_);
     size_t offset = pos - begin_;
     size_t count = std::distance(begin, end);
@@ -232,7 +247,8 @@ class SmallVector {
     return pos;
   }
 
-  T* insert(T* pos, std::initializer_list<const T> values) {
+  V8_NO_SANITIZE_ARRAY_BOUNDS T* insert(T* pos,
+                                        std::initializer_list<const T> values) {
     return insert(pos, values.begin(), values.end());
   }
 
@@ -240,11 +256,11 @@ class SmallVector {
     requires requires(const Container& v) {
       std::is_same_v<decltype(std::begin(v)), decltype(std::end(v))>;
     }
-  T* insert(T* pos, const Container& values) {
+  V8_NO_SANITIZE_ARRAY_BOUNDS T* insert(T* pos, const Container& values) {
     return insert(pos, std::begin(values), std::end(values));
   }
 
-  T* erase(T* erase_start, T* erase_end) {
+  V8_NO_SANITIZE_ARRAY_BOUNDS T* erase(T* erase_start, T* erase_end) {
     DCHECK_GE(erase_start, begin_);
     DCHECK_LE(erase_start, erase_end);
     DCHECK_LE(erase_end, end_);
@@ -254,9 +270,9 @@ class SmallVector {
     return erase_start;
   }
 
-  T* erase(T* pos) { return erase(pos, pos + 1); }
+  V8_NO_SANITIZE_ARRAY_BOUNDS T* erase(T* pos) { return erase(pos, pos + 1); }
 
-  void resize(size_t new_size) {
+  V8_NO_SANITIZE_ARRAY_BOUNDS void resize(size_t new_size) {
     if (new_size > capacity()) Grow(new_size);
     T* new_end = begin_ + new_size;
     if constexpr (!kHasTrivialElement) {
@@ -269,7 +285,8 @@ class SmallVector {
     end_ = new_end;
   }
 
-  void resize(size_t new_size, const T& initial_value) {
+  V8_NO_SANITIZE_ARRAY_BOUNDS void resize(size_t new_size,
+                                          const T& initial_value) {
     if (new_size > capacity()) Grow(new_size);
     T* new_end = begin_ + new_size;
     if (new_end > end_) {
@@ -280,25 +297,30 @@ class SmallVector {
     end_ = new_end;
   }
 
-  void reserve(size_t new_capacity) {
+  V8_NO_SANITIZE_ARRAY_BOUNDS void reserve(size_t new_capacity) {
     if (new_capacity > capacity()) Grow(new_capacity);
   }
 
   // Clear without reverting back to inline storage.
-  void clear() {
+  V8_NO_SANITIZE_ARRAY_BOUNDS void clear() {
     std::destroy_n(begin_, end_ - begin_);
     end_ = begin_;
   }
 
-  Allocator get_allocator() const { return allocator_; }
+  V8_NO_SANITIZE_ARRAY_BOUNDS Allocator get_allocator() const {
+    return allocator_;
+  }
 
  private:
   // Grows the backing store by a factor of two. Returns the new end of the used
   // storage (this reduces binary size).
-  V8_NOINLINE V8_PRESERVE_MOST void Grow() { Grow(0); }
+  V8_NO_SANITIZE_ARRAY_BOUNDS V8_NOINLINE V8_PRESERVE_MOST void Grow() {
+    Grow(0);
+  }
 
   // Grows the backing store by a factor of two, and at least to {min_capacity}.
-  V8_NOINLINE V8_PRESERVE_MOST void Grow(size_t min_capacity) {
+  V8_NO_SANITIZE_ARRAY_BOUNDS V8_NOINLINE V8_PRESERVE_MOST void Grow(
+      size_t min_capacity) {
     size_t in_use = end_ - begin_;
     size_t new_capacity =
         base::bits::RoundUpToPowerOfTwo(std::max(min_capacity, 2 * capacity()));
@@ -313,18 +335,19 @@ class SmallVector {
     end_of_storage_ = new_storage + new_capacity;
   }
 
-  T* AllocateDynamicStorage(size_t number_of_elements) {
+  V8_NO_SANITIZE_ARRAY_BOUNDS T* AllocateDynamicStorage(
+      size_t number_of_elements) {
     return allocator_.allocate(number_of_elements);
   }
 
-  V8_NOINLINE V8_PRESERVE_MOST void FreeStorage() {
+  V8_NO_SANITIZE_ARRAY_BOUNDS V8_NOINLINE V8_PRESERVE_MOST void FreeStorage() {
     std::destroy_n(begin_, end_ - begin_);
     if (is_big()) allocator_.deallocate(begin_, end_of_storage_ - begin_);
   }
 
   // Clear and go back to inline storage. Dynamic storage is *not* freed. For
   // internal use only.
-  void reset_to_inline_storage() {
+  V8_NO_SANITIZE_ARRAY_BOUNDS void reset_to_inline_storage() {
     if constexpr (!kHasTrivialElement) {
       if (!is_big()) std::destroy_n(begin_, end_ - begin_);
     }
@@ -333,9 +356,13 @@ class SmallVector {
     end_of_storage_ = begin_ + kInlineSize;
   }
 
-  bool is_big() const { return begin_ != inline_storage_begin(); }
+  V8_NO_SANITIZE_ARRAY_BOUNDS bool is_big() const {
+    return begin_ != inline_storage_begin();
+  }
 
-  T* inline_storage_begin() { return reinterpret_cast<T*>(inline_storage_); }
+  V8_NO_SANITIZE_ARRAY_BOUNDS T* inline_storage_begin() {
+    return reinterpret_cast<T*>(inline_storage_);
+  }
   const T* inline_storage_begin() const {
     return reinterpret_cast<const T*>(inline_storage_);
   }
