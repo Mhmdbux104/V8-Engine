@@ -148,4 +148,13 @@
 #define HAS_CPP_CLASS_TYPES_AS_TEMPLATE_ARGS 1
 #endif
 
+// Excludes a function from Chromium's `-fsanitize=array-bounds`
+// instrumentation. See https://crbug.com/386992829
+//
+// Ideally, we would prefer using a UBSan ignorelist (see
+// `//tools/ubsan/*`), but we can't seem to get it to work. See remarks
+// in the "trouble with the ignorelist" tab of the explainer doc:
+// https://docs.google.com/document/d/1eCtY4AZF-SiFHxhIYWzEytdIx3C24de7ccD6Y5Gn2H8/edit?tab=t.iaos0oosclis
+#define V8_NO_SANITIZE_ARRAY_BOUNDS __attribute__((no_sanitize("array-bounds")))
+
 #endif  // V8_BASE_COMPILER_SPECIFIC_H_
