@@ -76,8 +76,9 @@ enum class FeedbackSlotKind : uint8_t {
   kCloneObject,
   kStringAddAndInternalize,
   kJumpLoop,
+  kForOf,
 
-  kLast = kJumpLoop  // Always update this if the list above changes.
+  kLast = kForOf  // Always update this if the list above changes.
 };
 
 static constexpr int kFeedbackSlotKindCount =
@@ -610,6 +611,8 @@ class V8_EXPORT_PRIVATE FeedbackVectorSpec {
 
   FeedbackSlot AddForInSlot() { return AddSlot(FeedbackSlotKind::kForIn); }
 
+  FeedbackSlot AddForOfSlot() { return AddSlot(FeedbackSlotKind::kForOf); }
+
   FeedbackSlot AddInstanceOfSlot() {
     return AddSlot(FeedbackSlotKind::kInstanceOf);
   }
@@ -972,6 +975,7 @@ class V8_EXPORT_PRIVATE FeedbackNexus final {
   CompareOperationHint GetCompareOperationFeedback() const;
   TypeOfFeedback::Result GetTypeOfFeedback() const;
   ForInHint GetForInFeedback() const;
+  ForOfHint GetForOfFeedback() const;
 
   // For KeyedLoad ICs.
   KeyedAccessLoadMode GetKeyedAccessLoadMode() const;

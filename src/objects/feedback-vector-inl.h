@@ -74,6 +74,7 @@ int FeedbackMetadata::word_count() const {
 int FeedbackMetadata::GetSlotSize(FeedbackSlotKind kind) {
   switch (kind) {
     case FeedbackSlotKind::kForIn:
+    case FeedbackSlotKind::kForOf:
     case FeedbackSlotKind::kInstanceOf:
     case FeedbackSlotKind::kTypeOf:
     case FeedbackSlotKind::kCompareOp:
