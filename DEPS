@@ -130,9 +130,9 @@ vars = {
 
 deps = {
   'build':
-    Var('chromium_url') + '/chromium/src/build.git' + '@' + '7e085630d06eb0d100f551710a6580188b9c4617',
+    Var('chromium_url') + '/chromium/src/build.git' + '@' + 'f6b5f3e896ae352011e3947597718650ff47a0a1',
   'buildtools':
-    Var('chromium_url') + '/chromium/src/buildtools.git' + '@' + '02f9e66e820bb27fed124ce2a46c0fb203cf99a6',
+    Var('chromium_url') + '/chromium/src/buildtools.git' + '@' + '2325cd98715bdbd532669717df8ce48cff9dc407',
   'buildtools/linux64': {
     'packages': [
       {
@@ -232,7 +232,7 @@ deps = {
     'dep_type': 'cipd',
   },
   'third_party/catapult': {
-    'url': Var('chromium_url') + '/catapult.git' + '@' + '0de024c4548973caf0689cab2e7eea489490082b',
+    'url': Var('chromium_url') + '/catapult.git' + '@' + '9557edbf5998b1791dab5e15b05eba3fadf7e32b',
     'condition': 'checkout_android',
   },
   'third_party/clang-format/script':
@@ -246,7 +246,7 @@ deps = {
     'condition': 'checkout_android',
   },
   'third_party/depot_tools':
-    Var('chromium_url') + '/chromium/tools/depot_tools.git' + '@' + '3f15de2ac33315ac4f08c0da2cb723ccf07f8217',
+    Var('chromium_url') + '/chromium/tools/depot_tools.git' + '@' + 'e4185d003f9c08cb49edcb593212481db59d9a54',
   'third_party/dragonbox/src':
     Var('chromium_url') + '/external/github.com/jk-jeon/dragonbox.git' + '@' + '6c7c925b571d54486b9ffae8d9d18a822801cbda',
   'third_party/fp16/src':
@@ -312,7 +312,7 @@ deps = {
   'third_party/libunwind/src':
     Var('chromium_url') + '/external/github.com/llvm/llvm-project/libunwind.git' + '@' + '6dc2f29f93268f9a72340c562cb6d714cc8e7e1b',
   'third_party/llvm-libc/src':
-    Var('chromium_url') + '/external/github.com/llvm/llvm-project/libc.git' + '@' + '761ff0251bf6f14dd19973e7043a8da937925824',
+    Var('chromium_url') + '/external/github.com/llvm/llvm-project/libc.git' + '@' + 'dba78cfc717fd8070616bab0fe09b589b770162c',
   'third_party/llvm-build/Release+Asserts': {
     'dep_type': 'gcs',
     'bucket': 'chromium-browser-clang',
@@ -494,7 +494,7 @@ deps = {
   'third_party/perfetto':
     Var('android_url') + '/platform/external/perfetto.git' + '@' + '40b529923598b739b2892a536a7692eedbed5685',
   'third_party/protobuf':
-    Var('chromium_url') + '/chromium/src/third_party/protobuf.git' + '@' + '6f024571103b1b611404a31141174325bb2cbab3',
+    Var('chromium_url') + '/chromium/src/third_party/protobuf.git' + '@' + '819e9064827d46ba13992edaf1ac99be8c15c61e',
   'third_party/re2/src':
     Var('chromium_url') + '/external/github.com/google/re2.git' + '@' + '61c4644171ee6b480540bf9e569cba06d9090b4b',
   'third_party/requests': {
@@ -506,7 +506,7 @@ deps = {
   'tools/win':
     Var('chromium_url') + '/chromium/src/tools/win' + '@' + '24494b071e019a2baea4355d9870ffc5fc0bbafe',
   'third_party/rust':
-    Var('chromium_url') + '/chromium/src/third_party/rust' + '@' + 'f043793bfab451028aebb631f3a83c9649daa686',
+    Var('chromium_url') + '/chromium/src/third_party/rust' + '@' + '1bc3716d4a830176b98a94863fd429802e39bacd',
   'third_party/rust-toolchain': {
     'dep_type': 'gcs',
     'bucket': 'chromium-browser-clang',
@@ -554,7 +554,7 @@ deps = {
   'third_party/zlib':
     Var('chromium_url') + '/chromium/src/third_party/zlib.git'+ '@' + '85f05b0835f934e52772efc308baa80cdd491838',
   'tools/clang':
-    Var('chromium_url') + '/chromium/src/tools/clang.git' + '@' + '2fa7ecbf9c164e155c0ce9bfc7d90d14c8291e69',
+    Var('chromium_url') + '/chromium/src/tools/clang.git' + '@' + 'd2182ae5ccb9818730a976ce25b3c38a9a7f190f',
   'tools/protoc_wrapper':
     Var('chromium_url') + '/chromium/src/tools/protoc_wrapper.git' + '@' + '3438d4183bfc7c0d6850e8b970204cc8189f0323',
   'third_party/abseil-cpp': {
