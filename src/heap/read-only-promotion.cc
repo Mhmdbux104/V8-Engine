@@ -611,7 +611,7 @@ class ReadOnlyPromotionImpl final : public AllStatic {
       }
 #endif  // V8_ENABLE_SANDBOX
     }
-    void VisitRootPointers(Root root, const char* description,
+    void VisitOffHeapTable(Root root, const char* description,
                            OffHeapObjectSlot start,
                            OffHeapObjectSlot end) override {
       // We shouldn't have moved any string table contents or SharedStructType

@@ -3492,7 +3492,7 @@ class LeftTrimmerVerifierRootVisitor : public RootVisitor {
     }
   }
 
-  void VisitRootPointers(Root root, const char* description,
+  void VisitOffHeapTable(Root root, const char* description,
                          OffHeapObjectSlot start,
                          OffHeapObjectSlot end) override {
     DCHECK(root == Root::kStringTable ||
@@ -6997,7 +6997,7 @@ class UnreachableObjectsFilter : public HeapObjectsFilter {
                            FullObjectSlot start, FullObjectSlot end) override {
       MarkPointersImpl(start, end);
     }
-    void VisitRootPointers(Root root, const char* description,
+    void VisitOffHeapTable(Root root, const char* description,
                            OffHeapObjectSlot start,
                            OffHeapObjectSlot end) override {
       MarkPointersImpl(start, end);
