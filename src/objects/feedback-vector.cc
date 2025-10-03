@@ -189,6 +189,8 @@ const char* FeedbackMetadata::Kind2String(FeedbackSlotKind kind) {
       return "Literal";
     case FeedbackSlotKind::kForIn:
       return "ForIn";
+    case FeedbackSlotKind::kForOf:
+      return "ForOf";
     case FeedbackSlotKind::kInstanceOf:
       return "InstanceOf";
     case FeedbackSlotKind::kTypeOf:
@@ -287,6 +289,7 @@ Handle<FeedbackVector> FeedbackVector::New(
         vector->Set(slot, kClearedWeakValue, SKIP_WRITE_BARRIER);
         break;
       case FeedbackSlotKind::kForIn:
+      case FeedbackSlotKind::kForOf:
       case FeedbackSlotKind::kCompareOp:
       case FeedbackSlotKind::kBinaryOp:
       case FeedbackSlotKind::kTypeOf:
@@ -570,6 +573,7 @@ bool FeedbackNexus::Clear(ClearBehavior behavior) {
   switch (kind()) {
     case FeedbackSlotKind::kCompareOp:
     case FeedbackSlotKind::kForIn:
+    case FeedbackSlotKind::kForOf:
     case FeedbackSlotKind::kBinaryOp:
     case FeedbackSlotKind::kTypeOf:
       if (V8_LIKELY(behavior == ClearBehavior::kDefault)) {
@@ -798,6 +802,10 @@ InlineCacheState FeedbackNexus::ic_state() const {
         return InlineCacheState::GENERIC;
       }
       return InlineCacheState::MONOMORPHIC;
+    }
+    case FeedbackSlotKind::kForOf: {
+      return InlineCacheState::MONOMORPHIC;  // Which state is the right state
+                                             // here?
     }
     case FeedbackSlotKind::kTypeOf: {
       if (feedback == Smi::zero()) {
@@ -1350,6 +1358,13 @@ ForInHint FeedbackNexus::GetForInFeedback() const {
   DCHECK_EQ(kind(), FeedbackSlotKind::kForIn);
   int feedback = GetFeedback().ToSmi().value();
   return ForInHintFromFeedback(static_cast<ForInFeedback>(feedback));
+}
+
+ForOfHint FeedbackNexus::GetForOfFeedback()
+    const {  // what should be done inside this function?
+  DCHECK_EQ(kind(), FeedbackSlotKind::kForOf);
+  int feedback = GetFeedback().ToSmi().value();
+  return ForOfHintFromFeedback(static_cast<ForInFeedback>(feedback));
 }
 
 MaybeDirectHandle<JSObject> FeedbackNexus::GetConstructorFeedback() const {

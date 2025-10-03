@@ -949,9 +949,10 @@ BytecodeArrayBuilder& BytecodeArrayBuilder::GetIterator(
 
 BytecodeArrayBuilder& BytecodeArrayBuilder::ForOfNext(Register object,
                                                       Register next,
-                                                      RegisterList value_done) {
+                                                      RegisterList value_done,
+                                                      int feedback_slot) {
   DCHECK_EQ(2, value_done.register_count());
-  OutputForOfNext(object, next, value_done);
+  OutputForOfNext(object, next, value_done, feedback_slot);
   return *this;
 }
 
