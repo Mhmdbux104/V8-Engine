@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1f4cfea2_ba3d4d8e",
+        "filename": "src/objects/code.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-10-06T10:01:12Z",
+      "side": 1,
+      "message": "performance of `Code::entrypoint_tag()` I guess? Makes me wonder if we should store the actual tag itself in the `Code` bitfield, similar to storing the `CodeKind`. This could be followup work though.",
+      "parentUuid": "8d5cd56b_bd5fbe2f",
+      "range": {
+        "startLine": 468,
+        "startChar": 4,
+        "endLine": 468,
+        "endChar": 26
+      },
+      "revId": "b2fd38ae433f7320df084d9adf9ae446f8dcb7aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c5da4b76_d2c05f17",
         "filename": "src/snapshot/read-only-deserializer.cc",
         "patchSetId": 13
