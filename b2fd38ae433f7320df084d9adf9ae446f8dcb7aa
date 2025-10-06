@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bad253c7_3190d611",
+        "filename": "src/objects/code.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-10-06T09:21:53Z",
+      "side": 1,
+      "message": "why set this as a code field, rather than deriving it from the builtin id?",
+      "range": {
+        "startLine": 468,
+        "startChar": 4,
+        "endLine": 468,
+        "endChar": 26
+      },
+      "revId": "b2fd38ae433f7320df084d9adf9ae446f8dcb7aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5da4b76_d2c05f17",
+        "filename": "src/snapshot/read-only-deserializer.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-10-06T09:21:53Z",
+      "side": 1,
+      "message": "maybe add a predicate \"Builtins::IsDisabled\" or similar?",
+      "range": {
+        "startLine": 387,
+        "startChar": 8,
+        "endLine": 388,
+        "endChar": 57
+      },
+      "revId": "b2fd38ae433f7320df084d9adf9ae446f8dcb7aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f95d45b_95adaeaa",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 27083,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-10-06T09:21:53Z",
+      "side": 1,
+      "message": "optional: you could change this API to receive a string of args, and parse them with `V8::SetFlagsFromString`, so that here you would do instead:\n\n`TEST_WITH_FLAGS(ImportSourceResolveModuleAndSource, \"--js-source-phase-imports\")`",
+      "range": {
+        "startLine": 27083,
+        "startChar": 52,
+        "endLine": 27083,
+        "endChar": 75
+      },
+      "revId": "b2fd38ae433f7320df084d9adf9ae446f8dcb7aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
