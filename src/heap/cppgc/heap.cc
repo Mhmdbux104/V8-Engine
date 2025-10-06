@@ -130,6 +130,10 @@ void Heap::StartIncrementalGarbageCollection(GCConfig config) {
   StartGarbageCollection(config);
 }
 
+intptr_t Heap::AllocateWithRetry(v8::base::FunctionRef<intptr_t()> allocate) {
+  UNIMPLEMENTED();
+}
+
 void Heap::FinalizeIncrementalGarbageCollectionIfRunning(GCConfig config) {
   CheckConfig(config, marking_support_, sweeping_support_);
 

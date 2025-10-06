@@ -36,6 +36,11 @@ class FakeGarbageCollector : public GarbageCollector {
     UNREACHABLE();
   }
 
+  intptr_t AllocateWithRetry(
+      v8::base::FunctionRef<intptr_t()> allocate) override {
+    UNREACHABLE();
+  }
+
   size_t epoch() const override { return callcount_; }
   std::optional<EmbedderStackState> overridden_stack_state() const override {
     return {};
@@ -56,6 +61,8 @@ class MockGarbageCollector : public GarbageCollector {
  public:
   MOCK_METHOD(void, CollectGarbage, (GCConfig), (override));
   MOCK_METHOD(void, StartIncrementalGarbageCollection, (GCConfig), (override));
+  MOCK_METHOD(intptr_t, AllocateWithRetry, (v8::base::FunctionRef<intptr_t()>),
+              (override));
   MOCK_METHOD(size_t, epoch, (), (const, override));
   MOCK_METHOD(std::optional<EmbedderStackState>, overridden_stack_state, (),
               (const, override));
