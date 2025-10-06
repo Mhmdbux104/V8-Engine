@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d7a3433_557a946f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001604
+      },
+      "writtenOn": "2025-10-06T15:11:27Z",
+      "side": 1,
+      "message": "Ready for a second stamp!",
+      "parentUuid": "b3f80d2b_7bc68cf0",
+      "revId": "308f0825e4992badff514ca7416039b99fe0c6aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "89af4aaf_6a806eb5",
