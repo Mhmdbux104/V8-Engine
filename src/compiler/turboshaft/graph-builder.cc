@@ -35,6 +35,7 @@
 #include "src/compiler/turboshaft/deopt-data.h"
 #include "src/compiler/turboshaft/explicit-truncation-reducer.h"
 #include "src/compiler/turboshaft/graph.h"
+#include "src/compiler/turboshaft/machine-optimization-reducer.h"
 #include "src/compiler/turboshaft/operations.h"
 #include "src/compiler/turboshaft/opmasks.h"
 #include "src/compiler/turboshaft/phase.h"
@@ -70,7 +71,7 @@ struct GraphBuilder {
   Zone* graph_zone;
   using AssemblerT =
       TSAssembler<ExplicitTruncationReducer, SimplifiedOptimizationReducer,
-                  VariableReducer>;
+                  MachineOptimizationReducer, VariableReducer>;
   AssemblerT assembler;
   SourcePositionTable* source_positions;
   NodeOriginTable* origins;
