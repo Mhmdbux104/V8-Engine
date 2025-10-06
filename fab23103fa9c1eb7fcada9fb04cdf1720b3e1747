@@ -39,6 +39,30 @@
       },
       "revId": "fab23103fa9c1eb7fcada9fb04cdf1720b3e1747",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e7656e1_feb9fab9",
+        "filename": "test/cctest/test-accessors.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2025-10-06T11:40:11Z",
+      "side": 1,
+      "message": "Are you asking if it is necessary that each test has their own tags, or if all tests could just use the same tags?\n\nIn principle, all tests could just use the same tag. There is not much value in using different tags in the tests, other than testing the code with different tags. That being said, I don\u0027t think it would be good to have a globally defined testing tag somewhere, or to use a default tag, and if the tag is defined in each test, then we can just as well use different values.",
+      "parentUuid": "f0a5672c_e34d9457",
+      "range": {
+        "startLine": 148,
+        "startChar": 56,
+        "endLine": 148,
+        "endChar": 57
+      },
+      "revId": "fab23103fa9c1eb7fcada9fb04cdf1720b3e1747",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
