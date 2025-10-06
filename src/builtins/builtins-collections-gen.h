@@ -198,6 +198,16 @@ class CollectionsBuiltinsAssembler : public BaseCollectionsAssembler {
   TNode<BoolT> TableHasKey(const TNode<Object> context,
                            TNode<OrderedHashMap> table, TNode<JSAny> key);
 
+  TNode<OrderedHashMap> LoadTable(TNode<JSMap> receiver);
+  TNode<JSAny> TableGetIfExists(const TNode<Context> context,
+                                TNode<JSMap> receiver,
+                                TNode<OrderedHashMap> table,
+                                const TNode<Object> key, Label* if_found,
+                                Label* if_not_found);
+  void TableSet(const TNode<Context> context, TNode<JSMap> receiver,
+                TNode<OrderedHashMap> table, TVariable<JSAny>* key,
+                TNode<JSAny> value);
+
   // Adds {value} to a FixedArray keyed by {key} in {groups}.
   //
   // Utility used by Object.groupBy and Map.groupBy.
@@ -547,6 +557,12 @@ class WeakCollectionsBuiltinsAssembler : public BaseCollectionsAssembler {
                                     int offset = 0);
   TNode<EphemeronHashTable> LoadTable(TNode<JSWeakCollection> collection);
   TNode<IntPtrT> LoadTableCapacity(TNode<EphemeronHashTable> table);
+
+  TNode<JSAny> TableGetIfExists(const TNode<Context> context,
+                                TNode<JSWeakMap> receiver,
+                                TNode<EphemeronHashTable> table,
+                                const TNode<JSAny> key, Label* if_found,
+                                Label* if_not_found);
 
   void RemoveEntry(TNode<EphemeronHashTable> table, TNode<IntPtrT> key_index,
                    TNode<IntPtrT> number_of_elements);
