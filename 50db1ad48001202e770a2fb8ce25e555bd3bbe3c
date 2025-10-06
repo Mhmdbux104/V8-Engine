@@ -16,6 +16,92 @@
       "message": "ptal again,\n\n+toon for debug/*",
       "revId": "50db1ad48001202e770a2fb8ce25e555bd3bbe3c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7136bec9_f6dda3de",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-10-06T14:25:29Z",
+      "side": 1,
+      "message": "lgtm with final nits",
+      "revId": "50db1ad48001202e770a2fb8ce25e555bd3bbe3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1fa86122_c45129ab",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1584,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-10-06T14:25:29Z",
+      "side": 1,
+      "message": "JSAny.",
+      "range": {
+        "startLine": 1584,
+        "startChar": 29,
+        "endLine": 1584,
+        "endChar": 35
+      },
+      "revId": "50db1ad48001202e770a2fb8ce25e555bd3bbe3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba6d343f_8e888aae",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1786,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-10-06T14:25:29Z",
+      "side": 1,
+      "message": "Here and below: also `JSAny`.",
+      "range": {
+        "startLine": 1786,
+        "startChar": 8,
+        "endLine": 1786,
+        "endChar": 14
+      },
+      "revId": "50db1ad48001202e770a2fb8ce25e555bd3bbe3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6b1d472_47e9451b",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1801,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-10-06T14:25:29Z",
+      "side": 1,
+      "message": "JSAny.",
+      "range": {
+        "startLine": 1801,
+        "startChar": 34,
+        "endLine": 1801,
+        "endChar": 40
+      },
+      "revId": "50db1ad48001202e770a2fb8ce25e555bd3bbe3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
