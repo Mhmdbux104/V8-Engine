@@ -60,6 +60,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4382d4bf_98bf5a52",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1753,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2025-10-06T15:01:18Z",
+      "side": 1,
+      "message": "What about reusing this function to get the value if it exists (by swapping store_at_existing_entry to read the current value) and otherwise do the store_at_new_entry as before?",
+      "revId": "50db1ad48001202e770a2fb8ce25e555bd3bbe3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ba6d343f_8e888aae",
         "filename": "src/builtins/builtins-collections-gen.cc",
         "patchSetId": 6
