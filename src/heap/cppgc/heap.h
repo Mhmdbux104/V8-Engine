@@ -36,6 +36,7 @@ class V8_EXPORT_PRIVATE Heap final : public HeapBase,
 
   void CollectGarbage(GCConfig) final;
   void StartIncrementalGarbageCollection(GCConfig) final;
+  intptr_t AllocateWithRetry(v8::base::FunctionRef<intptr_t()> allocate) final;
   void FinalizeIncrementalGarbageCollectionIfRunning(GCConfig);
 
   size_t epoch() const final { return epoch_; }
