@@ -3213,23 +3213,11 @@ void* Heap::AllocateExternalBackingStore(
                      GarbageCollectionReason::kExternalMemoryPressure);
     }
   }
-  void* result = allocate(byte_length);
-  if (result) return result;
-  if (!always_allocate()) {
-    for (int i = 0; i < 2; i++) {
-      if (v8_flags.ineffective_gcs_forces_last_resort &&
-          HasConsecutiveIneffectiveMarkCompact()) {
-        break;
-      }
-      CollectGarbage(OLD_SPACE,
-                     GarbageCollectionReason::kExternalMemoryPressure);
-      result = allocate(byte_length);
-      if (result) return result;
-    }
-    CollectAllAvailableGarbage(
-        GarbageCollectionReason::kExternalMemoryPressure);
+  if (always_allocate()) {
+    return allocate(byte_length);
   }
-  return allocate(byte_length);
+  return allocator()->CustomAllocateWithRetry(
+      [&]() { return allocate(byte_length); }, AllocationType::kOld);
 }
 
 // When old generation allocation limit is not configured (before the first full

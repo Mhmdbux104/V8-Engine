@@ -188,6 +188,8 @@ class V8_EXPORT_PRIVATE CppHeap final
   void clear_overridden_stack_state() override;
 
   void StartIncrementalGarbageCollection(cppgc::internal::GCConfig) override;
+  intptr_t AllocateWithRetry(
+      v8::base::FunctionRef<intptr_t()> allocate) override;
   size_t epoch() const override;
 #ifdef V8_ENABLE_ALLOCATION_TIMEOUT
   std::optional<int> UpdateAllocationTimeout() final;
