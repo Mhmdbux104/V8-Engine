@@ -333,7 +333,7 @@ MaglevInliner::InliningResult MaglevInliner::BuildInlineFunction(
     for (auto bb : saved_bb) {
       graph_->Add(bb);
     }
-    RemovePredecessorFollowing(control_node, call_block);
+    call_block->RemovePredecessorFollowing(control_node);
     // TODO(victorgomes): We probably don't need to iterate all the graph to
     // remove unreachable blocks, but only the successors of control_node in
     // saved_bbs.
