@@ -224,7 +224,13 @@ class WasmGCTypedOptimizationReducer : public Next {
       // that the lowering could potentially skip null or smi checks.
       wasm::ValueType from_type =
           wasm::Intersection(type, cast_op.config.from, module_).type;
-      DCHECK(!from_type.is_uninhabited());
+      if (from_type.is_uninhabited()) {
+        // This can happen for certain invalid casts, in particular when
+        // {cast_op.config.from} and {cast_op.config.to} are incompatible.
+        __ TrapIf(1, TrapId::kTrapIllegalCast);
+        __ Unreachable();
+        return OpIndex::Invalid();
+      }
       WasmTypeCheckConfig config{from_type, cast_op.config.to,
                                  cast_op.config.exactness};
       return __ WasmTypeCast(__ MapToNewGraph(cast_op.object()),
