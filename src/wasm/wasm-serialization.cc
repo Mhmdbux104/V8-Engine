@@ -56,7 +56,9 @@ class Writer {
   }
 
   template <typename T>
-  void WriteVector(const base::Vector<T> v) {
+  void WriteVector(const base::Vector<T> v)
+    requires(std::is_trivially_copyable_v<T>)
+  {
     base::Vector<const uint8_t> bytes = base::Vector<const uint8_t>::cast(v);
     DCHECK_GE(current_size(), bytes.size());
     if (!bytes.empty()) {
@@ -104,7 +106,9 @@ class Reader {
   }
 
   template <typename T>
-  base::Vector<const T> ReadVector(size_t size) {
+  base::Vector<const T> ReadVector(size_t size)
+    requires(std::is_trivially_copyable_v<T>)
+  {
     DCHECK_GE(current_size(), size);
     base::Vector<const uint8_t> bytes{pos_, size * sizeof(T)};
     pos_ += size * sizeof(T);
@@ -231,6 +235,7 @@ constexpr size_t kCodeHeaderSize = sizeof(uint8_t) +  // code kind
                                    sizeof(int) +  // inlining positions size
                                    sizeof(int) +  // deopt data size
                                    sizeof(int) +  // protected instructions size
+                                   sizeof(int) +  // effect handler count
                                    sizeof(WasmCode::Kind) +  // code kind
                                    sizeof(ExecutionTier);    // tier
 
@@ -352,7 +357,9 @@ size_t NativeModuleSerializer::MeasureCode(const WasmCode* code) const {
   return kCodeHeaderSize + code->instructions().size() +
          code->reloc_info().size() + code->source_positions().size() +
          code->inlining_positions().size() +
-         code->protected_instructions_data().size() + code->deopt_data().size();
+         code->protected_instructions_data().size() +
+         code->deopt_data().size() +
+         code->effect_handlers().size() * sizeof(WasmCode::EffectHandler);
 }
 
 size_t NativeModuleSerializer::Measure() const {
@@ -460,6 +467,8 @@ void NativeModuleSerializer::WriteCode(
   writer->Write(code->inlining_positions().length());
   writer->Write(code->deopt_data().length());
   writer->Write(code->protected_instructions_data().length());
+  writer->Write(static_cast<int>(code->effect_handlers().size()));
+  writer->WriteVector(code->effect_handlers());
   writer->Write(code->kind());
   writer->Write(code->tier());
 
@@ -923,6 +932,12 @@ DeserializationUnit NativeModuleDeserializer::ReadCode(int fn_index,
   // TODO(mliedtke): protected_instructions_data is the first part of the
   // meta_data_ array. Ideally the sizes would be in the same order...
   int protected_instructions_size = reader->Read<int>();
+  int effect_handlers_count = reader->Read<int>();
+  auto effect_handlers =
+      reader->ReadVector<WasmCode::EffectHandler>(effect_handlers_count);
+  auto owned_effect_handlers =
+      base::OwnedVector<const WasmCode::EffectHandler>::NewByCopying(
+          effect_handlers.begin(), effect_handlers.size());
   WasmCode::Kind kind = reader->Read<WasmCode::Kind>();
   ExecutionTier tier = reader->Read<ExecutionTier>();
 
@@ -959,7 +974,7 @@ DeserializationUnit NativeModuleDeserializer::ReadCode(int fn_index,
       tagged_parameter_slots, safepoint_table_offset, handler_table_offset,
       constant_pool_offset, code_comment_offset, jump_table_info_offset,
       unpadded_binary_size, protected_instructions, reloc_info, source_pos,
-      inlining_pos, deopt_data, kind, tier);
+      inlining_pos, deopt_data, kind, tier, std::move(owned_effect_handlers));
   unit.jump_tables = current_jump_tables_;
   if (v8_flags.wasm_lazy_validation) {
     // There can't be code for it if the function wasn't validated.
