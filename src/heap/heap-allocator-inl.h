@@ -276,8 +276,8 @@ HeapAllocator::AllocateRawWithLightRetrySlowPath(AllocateFunction&& Allocate,
 
 template <typename AllocateFunction>
 std::invoke_result_t<AllocateFunction>
-HeapAllocator::AllocateRawWithRetryOrFailSlowPath(AllocateFunction&& Allocate,
-                                                  AllocationType allocation) {
+HeapAllocator::AllocateRawWithRetrySlowPath(AllocateFunction&& Allocate,
+                                            AllocationType allocation) {
   if (auto result = Allocate()) [[likely]] {
     return result;
   }
@@ -299,7 +299,15 @@ HeapAllocator::AllocateRawWithRetryOrFailSlowPath(AllocateFunction&& Allocate,
   // GCs. It will also enforce the heap limit if still violated.
   CollectAllAvailableGarbage(allocation);
 
-  if (auto result = RetryAllocation(Allocate)) {
+  return RetryAllocation(Allocate);
+}
+
+template <typename AllocateFunction>
+std::invoke_result_t<AllocateFunction>
+HeapAllocator::AllocateRawWithRetryOrFailSlowPath(AllocateFunction&& Allocate,
+                                                  AllocationType allocation) {
+  if (auto result = AllocateRawWithRetrySlowPath(
+          std::forward<AllocateFunction>(Allocate), allocation)) {
     return result;
   }
 
@@ -353,9 +361,17 @@ std::invoke_result_t<AllocateFunction> HeapAllocator::RetryAllocation(
 }
 
 template <typename AllocateFunction>
+V8_WARN_UNUSED_RESULT auto HeapAllocator::CustomAllocateWithRetry(
+    AllocateFunction&& Allocate, AllocationType allocation) {
+  return AllocateRawWithRetrySlowPath(std::forward<AllocateFunction>(Allocate),
+                                      allocation);
+}
+
+template <typename AllocateFunction>
 V8_WARN_UNUSED_RESULT auto HeapAllocator::CustomAllocateWithRetryOrFail(
     AllocateFunction&& Allocate, AllocationType allocation) {
-  return *AllocateRawWithRetryOrFailSlowPath(Allocate, allocation);
+  return AllocateRawWithRetryOrFailSlowPath(
+      std::forward<AllocateFunction>(Allocate), allocation);
 }
 
 }  // namespace internal
