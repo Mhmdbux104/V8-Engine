@@ -87,6 +87,16 @@ std::ostream& operator<<(std::ostream& os, ForInHint hint) {
   UNREACHABLE();
 }
 
+std::ostream& operator<<(std::ostream& os, ForOfHint hint) {
+  switch (hint) {
+    case ForOfHint::kNone:
+      return os << "None";
+    case ForOfHint::kAny:
+      return os << "Any";
+  }
+  UNREACHABLE();
+}
+
 std::ostream& operator<<(std::ostream& os, const StringAddFlags& flags) {
   switch (flags) {
     case STRING_ADD_CHECK_NONE:

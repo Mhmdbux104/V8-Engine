@@ -3359,8 +3359,12 @@ void BytecodeGenerator::VisitForOfStatement(ForOfStatement* stmt) {
                                                       /* is_breakable */ false);
           if (v8_flags.for_of_optimization &&
               iterator.type() != IteratorType::kAsync) {
+            FeedbackSlot slot =
+                feedback_spec()->AddForOfSlot();  // should it be AddCallSlot or
+                                                  // a new ForOfSlot?
             builder()
-                ->ForOfNext(iterator.object(), iterator.next(), output)
+                ->ForOfNext(iterator.object(), iterator.next(), output,
+                            feedback_index(slot))
                 .LoadAccumulatorWithRegister(done);
             // TODO(rezvan): Perform ToBoolean conversion inside ForOfNext.
             loop_builder.BreakIfTrue(ToBooleanMode::kConvertToBoolean);

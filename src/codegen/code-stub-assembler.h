@@ -2315,7 +2315,8 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
       TNode<Context> context);
   using ForOfNextResult = TorqueStructForOfNextResult_0;
   ForOfNextResult ForOfNextHelper(TNode<Context> context, TNode<Object> object,
-                                  TNode<Object> next);
+                                  TNode<Object> next,
+                                  TNode<UintPtrT> feedback_slot);
 
   TNode<JSObject> AllocatePromiseWithResolversResult(TNode<Context> context,
                                                      TNode<Object> promise,

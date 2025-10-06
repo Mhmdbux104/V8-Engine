@@ -3316,8 +3316,11 @@ IGNITION_HANDLER(ForOfNext, InterpreterAssembler) {
   TNode<Object> object = LoadRegisterAtOperandIndex(0);
   TNode<Object> next = LoadRegisterAtOperandIndex(1);
   TNode<Context> context = GetContext();
+  TNode<HeapObject> feedback_vector = LoadFeedbackVector();
+  TNode<TaggedIndex> feedback_slot = BytecodeOperandIdxTaggedIndex(3);
 
-  auto [value, done_value] = ForOfNextHelper(context, object, next);
+  auto [value, done_value] = ForOfNextHelper(
+      context, object, next, Unsigned(TaggedIndexToIntPtr(feedback_slot)));
   StoreRegisterPairAtOperandIndex(value, done_value, 2);
   // To avoid special logic in the deoptimizer to re-materialize the value in
   // the accumulator, we clobber the accumulator after the iterator.next call.

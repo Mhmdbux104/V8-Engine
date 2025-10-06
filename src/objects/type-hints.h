@@ -69,6 +69,10 @@ enum class ForInHint : uint8_t {
 
 std::ostream& operator<<(std::ostream&, ForInHint);
 
+enum class ForOfHint : uint8_t { kNone, kAny };
+
+std::ostream& operator<<(std::ostream&, ForOfHint);
+
 // TODO(ishell): make it an enum class.
 enum StringAddFlags {
   // Omit both parameter checks.

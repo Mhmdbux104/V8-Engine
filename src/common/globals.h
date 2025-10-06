@@ -2447,6 +2447,8 @@ enum class UnicodeEncoding : uint8_t {
   UTF32,  // full UTF32 code unit / Unicode codepoint
 };
 
+enum class ForOfFeedback : uint8_t { kNone = 0x0, kAny = 0x1 };
+
 inline size_t hash_value(UnicodeEncoding encoding) {
   return static_cast<uint8_t>(encoding);
 }

@@ -17417,11 +17417,13 @@ std::pair<TNode<Object>, TNode<Object>> CodeStubAssembler::CallIteratorNext(
 
 using ForOfNextResult = TorqueStructForOfNextResult_0;
 
-ForOfNextResult CodeStubAssembler::ForOfNextHelper(TNode<Context> context,
-                                                   TNode<Object> object,
-                                                   TNode<Object> next) {
+ForOfNextResult CodeStubAssembler::ForOfNextHelper(
+    TNode<Context> context, TNode<Object> object, TNode<Object> next,
+    TNode<UintPtrT> feedback_slot) {
   TVARIABLE(Object, var_value);
   TVARIABLE(Object, var_done);
+
+  TNode<FeedbackVector> feedback_vector = LoadFeedbackVectorForStub();
 
   Label slow_path(this), reach_end(this), return_result(this);
 
@@ -17510,6 +17512,8 @@ ForOfNextResult CodeStubAssembler::ForOfNextHelper(TNode<Context> context,
 
   BIND(&slow_path);
   {
+    UpdateFeedback(SmiConstant(ForOfFeedback::kAny), feedback_vector,
+                   feedback_slot, UpdateFeedbackMode::kGuaranteedFeedback);
     auto [value, done] = CallIteratorNext(object, next, context);
     var_value = value;
     var_done = done;

@@ -1996,6 +1996,10 @@ void FeedbackNexus::Print(std::ostream& os) {
       os << "ForIn:" << GetForInFeedback();
       break;
     }
+    case FeedbackSlotKind::kForOf: {
+      os << "ForOf:" << GetForOfFeedback();
+      break;
+    }
     case FeedbackSlotKind::kLiteral:
       break;
     case FeedbackSlotKind::kJumpLoop:

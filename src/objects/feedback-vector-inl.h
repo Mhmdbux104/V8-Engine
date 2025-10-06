@@ -74,6 +74,7 @@ int FeedbackMetadata::word_count() const {
 int FeedbackMetadata::GetSlotSize(FeedbackSlotKind kind) {
   switch (kind) {
     case FeedbackSlotKind::kForIn:
+    case FeedbackSlotKind::kForOf:
     case FeedbackSlotKind::kInstanceOf:
     case FeedbackSlotKind::kTypeOf:
     case FeedbackSlotKind::kCompareOp:
@@ -409,6 +410,16 @@ ForInHint ForInHintFromFeedback(ForInFeedback type_feedback) {
       return ForInHint::kEnumCacheKeysAndIndices;
     default:
       return ForInHint::kAny;
+  }
+  UNREACHABLE();
+}
+
+ForOfHint ForOfHintFromFeedback(ForOfFeedback type_feedback) {
+  switch (type_feedback) {
+    case ForOfFeedback::kNone:
+      return ForOfHint::kNone;
+    default:
+      return ForOfHint::kAny;
   }
   UNREACHABLE();
 }
