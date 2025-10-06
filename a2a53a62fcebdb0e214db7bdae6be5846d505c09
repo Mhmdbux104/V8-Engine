@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "734a45ff_a12822cd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1118894
+      },
+      "writtenOn": "2025-10-06T13:13:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ffa34030_0bcaadf1",
+      "range": {
+        "startLine": 7,
+        "startChar": 14,
+        "endLine": 7,
+        "endChar": 36
+      },
+      "revId": "a2a53a62fcebdb0e214db7bdae6be5846d505c09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ad4f92f4_1f9dd391",
@@ -37,6 +61,24 @@
       "writtenOn": "2025-10-06T11:13:03Z",
       "side": 1,
       "message": "FullObjectSlot",
+      "revId": "a2a53a62fcebdb0e214db7bdae6be5846d505c09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "619ccc2c_2a0ca658",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1118894
+      },
+      "writtenOn": "2025-10-06T13:13:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad4f92f4_1f9dd391",
       "revId": "a2a53a62fcebdb0e214db7bdae6be5846d505c09",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -134,6 +176,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e4c3c9e_43539378",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 4157,
+      "author": {
+        "id": 1118894
+      },
+      "writtenOn": "2025-10-06T13:13:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "392dea74_3de067fc",
+      "range": {
+        "startLine": 4155,
+        "startChar": 0,
+        "endLine": 4157,
+        "endChar": 54
+      },
+      "revId": "a2a53a62fcebdb0e214db7bdae6be5846d505c09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1b881808_9425c51a",
@@ -151,6 +217,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c903d216_1df38a8e",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 4164,
+      "author": {
+        "id": 1118894
+      },
+      "writtenOn": "2025-10-06T13:13:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1b881808_9425c51a",
+      "revId": "a2a53a62fcebdb0e214db7bdae6be5846d505c09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a21d8785_fe9c92f6",
@@ -164,6 +248,30 @@
       "writtenOn": "2025-10-06T11:13:03Z",
       "side": 1,
       "message": "Ditto.",
+      "range": {
+        "startLine": 4366,
+        "startChar": 25,
+        "endLine": 4366,
+        "endChar": 39
+      },
+      "revId": "a2a53a62fcebdb0e214db7bdae6be5846d505c09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10ff47a5_37ca09c5",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 4366,
+      "author": {
+        "id": 1118894
+      },
+      "writtenOn": "2025-10-06T13:13:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a21d8785_fe9c92f6",
       "range": {
         "startLine": 4366,
         "startChar": 25,
@@ -235,6 +343,30 @@
       "side": 1,
       "message": "I think this gets confusing here because really all we should offer is a `VisitRootPointers` with a reason and the corresponding slots here.\n\nThe callsites can DCHECK/CHECK the instance types then then specialize.",
       "parentUuid": "fc7b325d_778b1d18",
+      "range": {
+        "startLine": 96,
+        "startChar": 15,
+        "endLine": 96,
+        "endChar": 32
+      },
+      "revId": "a2a53a62fcebdb0e214db7bdae6be5846d505c09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b737fac_9bfc1bc2",
+        "filename": "src/objects/visitors.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1118894
+      },
+      "writtenOn": "2025-10-06T13:13:48Z",
+      "side": 1,
+      "message": "Do you have an idea to get around the fact that OffHeapObjectSlot and FullObjectSlot are sometimes two different types, and sometimes the same type? This makes it hard to overload on the slot type, and templates don\u0027t work well with virtual methods.",
+      "parentUuid": "6dc1f367_f17cddde",
       "range": {
         "startLine": 96,
         "startChar": 15,
