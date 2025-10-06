@@ -16,6 +16,23 @@
       "message": "LGTM, but I cannot vote in v8 repo",
       "revId": "a9351357ffe54592a99a7cfbc6d98fff4dab7ba1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5b6e15d_0128b084",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-10-06T08:41:16Z",
+      "side": 1,
+      "message": "LGTM, even though I think we were told that we do not need to do anything for LTS merges. Do we still need to provide reviews?",
+      "revId": "a9351357ffe54592a99a7cfbc6d98fff4dab7ba1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
