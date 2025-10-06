@@ -38,6 +38,7 @@ class V8_EXPORT_PRIVATE GCInvoker final : public GarbageCollector {
 
   void CollectGarbage(GCConfig) final;
   void StartIncrementalGarbageCollection(GCConfig) final;
+  intptr_t AllocateWithRetry(v8::base::FunctionRef<intptr_t()> allocate) final;
   size_t epoch() const final;
   std::optional<EmbedderStackState> overridden_stack_state() const final;
   void set_override_stack_state(EmbedderStackState state) final;

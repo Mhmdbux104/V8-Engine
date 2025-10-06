@@ -1490,7 +1490,7 @@ JSDispatchHandle FactoryBase<Impl>::NewJSDispatchHandle(
   // Dispatch entries are only freed on major GCs.
   AllocationType type = AllocationType::kOld;
   auto allocator = isolate()->heap()->allocator();
-  return allocator->CustomAllocateWithRetryOrFail(Allocate, type);
+  return *allocator->CustomAllocateWithRetryOrFail(Allocate, type);
 }
 
 // Instantiate FactoryBase for the two variants we want.

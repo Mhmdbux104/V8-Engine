@@ -139,6 +139,9 @@ class V8_EXPORT_PRIVATE HeapAllocator final {
   }
 
   template <typename AllocateFunction>
+  V8_WARN_UNUSED_RESULT V8_INLINE auto CustomAllocateWithRetry(
+      AllocateFunction&& Allocate, AllocationType allocation);
+  template <typename AllocateFunction>
   V8_WARN_UNUSED_RESULT V8_INLINE auto CustomAllocateWithRetryOrFail(
       AllocateFunction&& Allocate, AllocationType allocation);
 
@@ -169,6 +172,11 @@ class V8_EXPORT_PRIVATE HeapAllocator final {
   V8_WARN_UNUSED_RESULT AllocationResult AllocateRawLargeInternal(
       int size_in_bytes, AllocationType allocation, AllocationOrigin origin,
       AllocationAlignment alignment, AllocationHint hint);
+
+  template <typename AllocateFunction>
+  V8_WARN_UNUSED_RESULT inline std::invoke_result_t<AllocateFunction>
+  AllocateRawWithRetrySlowPath(AllocateFunction&& Allocate,
+                               AllocationType allocation);
 
   template <typename AllocateFunction>
   V8_WARN_UNUSED_RESULT inline std::invoke_result_t<AllocateFunction>
