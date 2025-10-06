@@ -84,9 +84,11 @@ bool CcTest::should_call_dispose_ = false;
 
 CcTest::CcTest(TestFunction* callback, const char* file, const char* name,
                bool enabled, bool initialize,
+               InitFlagsCallback* init_flags_callback,
                TestPlatformFactory* test_platform_factory)
     : callback_(callback),
       initialize_(initialize),
+      init_flags_callback_(init_flags_callback),
       test_platform_factory_(test_platform_factory) {
   // Find the base name of this test (const_cast required on Windows).
   char *basename = strrchr(const_cast<char *>(file), '/');
@@ -130,6 +132,9 @@ void CcTest::Run(const char* snapshot_directory) {
   cppgc::InitializeProcess(platform->GetPageAllocator());
 
   // Allow changing flags in cctests.
+  if (init_flags_callback_) {
+    init_flags_callback_();
+  }
   // TODO(12887): Fix tests to avoid changing flag values after initialization.
   i::v8_flags.freeze_flags_after_init = false;
 
