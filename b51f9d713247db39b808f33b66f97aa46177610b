@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb3dbe95_4d42db7e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2025-10-06T09:28:23Z",
+      "side": 1,
+      "message": "The formatting indeed seems a bit weird. Past protocol rolls did not introduce this weird formatting. Can you figure out why we e.g. introduce these lines in cbor.h?",
+      "revId": "b51f9d713247db39b808f33b66f97aa46177610b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
