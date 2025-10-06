@@ -39,6 +39,30 @@
       },
       "revId": "a2a53a62fcebdb0e214db7bdae6be5846d505c09",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc7b325d_778b1d18",
+        "filename": "src/objects/visitors.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1118894
+      },
+      "writtenOn": "2025-10-06T09:45:39Z",
+      "side": 1,
+      "message": "I\nI\u0027m only renaming this overload - the normaly VisitRootPointers stays the same. This version is only used for the string table and the struct type registry.\n\nOn the compressed build it can be an overload because those two have off-heap compressed pointers, while all other roots are uncompressed.\n\nBut on the uncompressed build all pointers are uncompressed, so it can\u0027t be an overload - it has the same type as the regular VisitRootPointers.\n\nIdeally, overloads should be used for methods that do the same thing, but with different arguments. In this case they are not doing the same thing, and there are several places where we treat the string tables and struct type registry differently from the other roots. I think in this case it makes sense that they have different names.\n\nFor example in the LeftTrimmerVerifierRootVisitor the VisitOffHeapTable method does nothing. In the InternalizedStringTableCleaner it does something, but the regular VisitRootPointers does nothing. Same for the SharedStructTypeRegistryCleaner. They also work very differently in ReadOnlyPromotionImpl. I could go on.",
+      "parentUuid": "13202b91_b361df36",
+      "range": {
+        "startLine": 96,
+        "startChar": 15,
+        "endLine": 96,
+        "endChar": 32
+      },
+      "revId": "a2a53a62fcebdb0e214db7bdae6be5846d505c09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
