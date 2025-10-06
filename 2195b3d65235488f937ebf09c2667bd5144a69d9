@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88ebb1f0_b1c16054",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-10-06T12:22:20Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "2195b3d65235488f937ebf09c2667bd5144a69d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47ee4cf1_c1d6c411",
+        "filename": "src/deoptimizer/translated-state.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2213,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-10-06T12:22:20Z",
+      "side": 1,
+      "message": "Any chance that there is a canonical HeapNumber NaN available somewhere in V8 so that we don\u0027t have to rematerialize one here?",
+      "range": {
+        "startLine": 2212,
+        "startChar": 32,
+        "endLine": 2213,
+        "endChar": 49
+      },
+      "revId": "2195b3d65235488f937ebf09c2667bd5144a69d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
