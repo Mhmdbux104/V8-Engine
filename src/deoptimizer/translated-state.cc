@@ -2185,11 +2185,13 @@ void TranslatedState::MaterializeFixedDoubleArray(TranslatedFrame* frame,
   for (int i = 0; i < length; i++) {
     CHECK_NE(TranslatedValue::kCapturedObject,
              frame->values_[*value_index].kind());
-    DirectHandle<Object> value = frame->values_[*value_index].GetValue();
-    if (value.is_identical_to(isolate()->factory()->the_hole_value())) {
+    DirectHandle<Number> value =
+        Cast<Number>(frame->values_[*value_index].GetValue());
+    CHECK(IsNumber(*value));
+    if (IsHeapNumber(*value) &&
+        Cast<HeapNumber>(value)->value_as_bits() == kHoleNanInt64) {
       array->set_the_hole(isolate(), i);
     } else {
-      CHECK(IsNumber(*value));
       array->set(i, Object::NumberValue(*value));
     }
     (*value_index)++;
@@ -2202,8 +2204,10 @@ void TranslatedState::MaterializeHeapNumber(TranslatedFrame* frame,
                                             TranslatedValue* slot) {
   CHECK_NE(TranslatedValue::kCapturedObject,
            frame->values_[*value_index].kind());
-  DirectHandle<Object> value = frame->values_[*value_index].GetValue();
+  DirectHandle<Number> value =
+      Cast<Number>(frame->values_[*value_index].GetValue());
   CHECK(IsNumber(*value));
+  // Note this implicitly converts kHoleNanInt64 into quiet_NaN:
   Handle<HeapNumber> box =
       isolate()->factory()->NewHeapNumber(Object::NumberValue(*value));
   (*value_index)++;
