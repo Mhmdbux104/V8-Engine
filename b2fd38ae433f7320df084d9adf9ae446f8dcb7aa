@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8d5cd56b_bd5fbe2f",
+        "filename": "src/objects/code.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-10-06T09:53:18Z",
+      "side": 1,
+      "message": "I decided to do that for performance reasons. I\u0027m worried that adding a `GetJSBuiltinState()` call to `Builtins::EntrypointTagFor()` would make it too expensive.\nAnyway, the `Code::flags` is protected to the same extend as `Code::builtin_id` (it\u0027s a trusted object), so caching the bit looks fine.",
+      "parentUuid": "bad253c7_3190d611",
+      "range": {
+        "startLine": 468,
+        "startChar": 4,
+        "endLine": 468,
+        "endChar": 26
+      },
+      "revId": "b2fd38ae433f7320df084d9adf9ae446f8dcb7aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c5da4b76_d2c05f17",
         "filename": "src/snapshot/read-only-deserializer.cc",
         "patchSetId": 13
@@ -60,6 +84,30 @@
       "writtenOn": "2025-10-06T09:21:53Z",
       "side": 1,
       "message": "optional: you could change this API to receive a string of args, and parse them with `V8::SetFlagsFromString`, so that here you would do instead:\n\n`TEST_WITH_FLAGS(ImportSourceResolveModuleAndSource, \"--js-source-phase-imports\")`",
+      "range": {
+        "startLine": 27083,
+        "startChar": 52,
+        "endLine": 27083,
+        "endChar": 75
+      },
+      "revId": "b2fd38ae433f7320df084d9adf9ae446f8dcb7aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17f45687_fb825436",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 27083,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-10-06T09:53:18Z",
+      "side": 1,
+      "message": "Very nice idea! Thanks!",
+      "parentUuid": "9f95d45b_95adaeaa",
       "range": {
         "startLine": 27083,
         "startChar": 52,
