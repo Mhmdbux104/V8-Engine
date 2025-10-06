@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4499a711_bdfca854",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-10-06T07:19:32Z",
+      "side": 1,
+      "message": "I think ishell@ introduced these over the years and probably knows if we still want them now.",
+      "revId": "a2a53a62fcebdb0e214db7bdae6be5846d505c09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13202b91_b361df36",
+        "filename": "src/objects/visitors.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-10-06T07:19:32Z",
+      "side": 1,
+      "message": "Why is this renamed? `VisitRootPointers` with a `Root` reason was a generic method that worked for many usecases over the years.",
+      "range": {
+        "startLine": 96,
+        "startChar": 15,
+        "endLine": 96,
+        "endChar": 32
+      },
+      "revId": "a2a53a62fcebdb0e214db7bdae6be5846d505c09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
