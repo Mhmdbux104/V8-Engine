@@ -219,6 +219,30 @@
       },
       "revId": "a2a53a62fcebdb0e214db7bdae6be5846d505c09",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6dc1f367_f17cddde",
+        "filename": "src/objects/visitors.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-10-06T11:15:23Z",
+      "side": 1,
+      "message": "I think this gets confusing here because really all we should offer is a `VisitRootPointers` with a reason and the corresponding slots here.\n\nThe callsites can DCHECK/CHECK the instance types then then specialize.",
+      "parentUuid": "fc7b325d_778b1d18",
+      "range": {
+        "startLine": 96,
+        "startChar": 15,
+        "endLine": 96,
+        "endChar": 32
+      },
+      "revId": "a2a53a62fcebdb0e214db7bdae6be5846d505c09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
