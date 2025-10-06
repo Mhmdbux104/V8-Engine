@@ -447,6 +447,30 @@
       },
       "revId": "a2a53a62fcebdb0e214db7bdae6be5846d505c09",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9cc3f5fc_0ea37f9c",
+        "filename": "src/objects/visitors.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-10-06T15:02:44Z",
+      "side": 1,
+      "message": "Anythign that\u0027s not \"Struct\" or \"Table\" (or encoding the call site types) as I don\u0027t want us to rename this thing when we add a third use _or_ people not using the API because it has a too specific name here :)",
+      "parentUuid": "5c59c638_6986b76a",
+      "range": {
+        "startLine": 96,
+        "startChar": 15,
+        "endLine": 96,
+        "endChar": 32
+      },
+      "revId": "a2a53a62fcebdb0e214db7bdae6be5846d505c09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
