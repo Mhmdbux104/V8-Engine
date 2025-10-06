@@ -68,6 +68,23 @@
       "message": "Gentle ping for dinfuehr@, thanks. The CL is mostly reordering declarations, so hopefully it\u0027s fast to review.",
       "revId": "7bcb2f2a707b5e5dc211eaadfe3f4d49fc081b23",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa931d04_c9af268f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-10-06T14:43:11Z",
+      "side": 1,
+      "message": "Sorry I assumed it was already because you got LGTM already, LGTM from me as well",
+      "revId": "7bcb2f2a707b5e5dc211eaadfe3f4d49fc081b23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
