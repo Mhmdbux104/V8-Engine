@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "68f71285_3c5f2ca4",
+        "filename": "src/codegen/riscv/assembler-riscv.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-10-06T08:57:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6696f882_a2ba2ed5",
+      "revId": "6a4d40a88addd7a46b318131fbfd58da01716f6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9102aee9_dee61a8f",
@@ -48,6 +66,24 @@
       "writtenOn": "2025-10-06T08:24:42Z",
       "side": 1,
       "message": "```suggestion\n  GenInstrR(funct7, 0b000, SYSTEM, zero_reg, rs1, rs2);\n```",
+      "revId": "6a4d40a88addd7a46b318131fbfd58da01716f6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1da08f1_1749a798",
+        "filename": "src/codegen/riscv/base-assembler-riscv.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 450,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-10-06T08:57:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9102aee9_dee61a8f",
       "revId": "6a4d40a88addd7a46b318131fbfd58da01716f6c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -69,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "390e86b5_56aa4f42",
+        "filename": "src/codegen/riscv/base-riscv-i.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-10-06T08:57:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fb40d7cd_77dc13ff",
+      "revId": "6a4d40a88addd7a46b318131fbfd58da01716f6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fef2a4eb_1d1d4581",
@@ -82,6 +136,24 @@
       "writtenOn": "2025-10-06T08:24:42Z",
       "side": 1,
       "message": "```suggestion\n  GenInstrI(0b000, MISC_MEM, zero_reg, zero_reg,\n```",
+      "revId": "6a4d40a88addd7a46b318131fbfd58da01716f6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2243422c_a562a1fc",
+        "filename": "src/codegen/riscv/base-riscv-i.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-10-06T08:57:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fef2a4eb_1d1d4581",
       "revId": "6a4d40a88addd7a46b318131fbfd58da01716f6c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -103,6 +175,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d557a5cb_cd41c941",
+        "filename": "src/codegen/riscv/base-riscv-i.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-10-06T08:57:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2451f255_578058b9",
+      "revId": "6a4d40a88addd7a46b318131fbfd58da01716f6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "44c89ad4_7d6fe4fb",
@@ -120,6 +210,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "07137712_e0b04da3",
+        "filename": "src/codegen/riscv/base-riscv-i.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-10-06T08:57:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "44c89ad4_7d6fe4fb",
+      "revId": "6a4d40a88addd7a46b318131fbfd58da01716f6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "47333590_4adb60cf",
@@ -133,6 +241,24 @@
       "writtenOn": "2025-10-06T08:24:42Z",
       "side": 1,
       "message": "```suggestion\n  GenInstrI(0b001, SYSTEM, zero_reg, zero_reg,\n```",
+      "revId": "6a4d40a88addd7a46b318131fbfd58da01716f6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8fa22b6_2e2f8316",
+        "filename": "src/codegen/riscv/base-riscv-i.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-10-06T08:57:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "47333590_4adb60cf",
       "revId": "6a4d40a88addd7a46b318131fbfd58da01716f6c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
