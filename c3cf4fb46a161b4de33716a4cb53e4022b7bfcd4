@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "f20380d8_2fe2c3de",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-10-06T10:08:43Z",
+      "side": 1,
+      "message": "Relands should typically link to the previous commit I think",
+      "revId": "c3cf4fb46a161b4de33716a4cb53e4022b7bfcd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "401d628c_aaf7e19d",
