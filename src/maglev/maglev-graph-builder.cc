@@ -5757,23 +5757,24 @@ MaybeReduceResult MaglevGraphBuilder::TryBuildElementAccessOnString(
 
   ValueNode* length;
   GET_VALUE_OR_ABORT(length, BuildLoadStringLength(object));
-  ValueNode* index;
-  GET_VALUE_OR_ABORT(index, GetInt32ElementIndex(index_object));
-  auto emit_load = [&]() -> ReduceResult {
-    if (is_one_byte_seq_string) {
-      return AddNewNode<SeqOneByteStringAt>({object, index});
-    } else {
-      return AddNewNode<StringAt>({object, index});
-    }
-  };
-
   if (LoadModeHandlesOOB(keyed_mode.load_mode()) &&
       broker()->dependencies()->DependOnNoElementsProtector()) {
     ValueNode* positive_index;
-    GET_VALUE_OR_ABORT(positive_index, GetUint32ElementIndex(index));
+    GET_VALUE_OR_ABORT(positive_index, GetUint32ElementIndex(index_object));
     ValueNode* uint32_length;
     GET_VALUE_OR_ABORT(uint32_length,
                        AddNewNode<UnsafeInt32ToUint32>({length}));
+    auto emit_load = [&]() -> ReduceResult {
+      if (is_one_byte_seq_string) {
+        return AddNewNode<SeqOneByteStringAt>(
+            {object, AddNewNodeNoInputConversion<UnsafeUint32ToInt32>(
+                         {positive_index})});
+      } else {
+        return AddNewNode<StringAt>(
+            {object, AddNewNodeNoInputConversion<UnsafeUint32ToInt32>(
+                         {positive_index})});
+      }
+    };
     return SelectReduction(
         [&](BranchBuilder& builder) {
           return BuildBranchIfUint32Compare(builder, Operation::kLessThan,
@@ -5781,10 +5782,16 @@ MaybeReduceResult MaglevGraphBuilder::TryBuildElementAccessOnString(
         },
         emit_load, [&] { return GetRootConstant(RootIndex::kUndefinedValue); });
   } else {
+    ValueNode* index;
+    GET_VALUE_OR_ABORT(index, GetInt32ElementIndex(index_object));
     RETURN_IF_ABORT(TryBuildCheckInt32Condition(
         index, length, AssertCondition::kUnsignedLessThan,
         DeoptimizeReason::kOutOfBounds));
-    return emit_load();
+    if (is_one_byte_seq_string) {
+      return AddNewNode<SeqOneByteStringAt>({object, index});
+    } else {
+      return AddNewNode<StringAt>({object, index});
+    }
   }
 }
 
