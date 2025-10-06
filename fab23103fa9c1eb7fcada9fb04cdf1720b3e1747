@@ -87,6 +87,30 @@
       },
       "revId": "fab23103fa9c1eb7fcada9fb04cdf1720b3e1747",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11dd4da7_35d884f1",
+        "filename": "test/cctest/test-accessors.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2025-10-06T12:20:28Z",
+      "side": 1,
+      "message": "Tags can be picked arbitrarily, as long as they are within the valid range that is checked by a CHECK.\n\nTests are using the v8 API, and the documentation for v8::ExternalPointerTypeTag mentions the allowed range.\n\nDo you want me to make a comment next to each constant that says that the value has been picked arbitrarily?",
+      "parentUuid": "22dfb414_ce5a4ec6",
+      "range": {
+        "startLine": 148,
+        "startChar": 56,
+        "endLine": 148,
+        "endChar": 57
+      },
+      "revId": "fab23103fa9c1eb7fcada9fb04cdf1720b3e1747",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
