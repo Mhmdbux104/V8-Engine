@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9996772_936201e7",
+        "filename": "src/maglev/maglev-range-analysis.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 497,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-10-06T11:55:41Z",
+      "side": 1,
+      "message": "As a sanity check, you could initialize `predecessor_id` to -1 and DCHECK after the loop that it\u0027s not still -1. \n(feel free to ignore; no strong opinion about this one)",
+      "range": {
+        "startLine": 491,
+        "startChar": 0,
+        "endLine": 497,
+        "endChar": 5
+      },
+      "revId": "17a3f83b1805a9317197ed0d249e073544199066",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

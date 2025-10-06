@@ -693,6 +693,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "91f03dad_bc6e4156",
+        "filename": "src/maglev/maglev-range-analysis.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-10-06T11:55:41Z",
+      "side": 1,
+      "message": "Sounds good.",
+      "parentUuid": "2df3665a_64f13203",
+      "range": {
+        "startLine": 249,
+        "startChar": 7,
+        "endLine": 249,
+        "endChar": 13
+      },
+      "revId": "2ba49b7c6aa4fc5ffcf04a5fe515c852a959e77d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "989784ed_2cf48f2d",
@@ -777,6 +801,30 @@
       "side": 1,
       "message": "I don\u0027t see the benefit of distinguishing them here. Maybe when I change to the SnapshotTable, we can save more memory with it. But I\u0027ll rather do that later.",
       "parentUuid": "8bfb528a_889e6696",
+      "range": {
+        "startLine": 384,
+        "startChar": 6,
+        "endLine": 384,
+        "endChar": 12
+      },
+      "revId": "2ba49b7c6aa4fc5ffcf04a5fe515c852a959e77d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44278f15_85cc8b95",
+        "filename": "src/maglev/maglev-range-analysis.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-10-06T11:55:41Z",
+      "side": 1,
+      "message": "`ProcessPhis` will never do anything if the control node is a conditional control node.\n\nAnd similarly, `ProcessNodeBase(block-\u003econtrol_node()` will never do anything useful if the control node is an unconditional control node.",
+      "parentUuid": "28221359_06877e8b",
       "range": {
         "startLine": 384,
         "startChar": 6,
