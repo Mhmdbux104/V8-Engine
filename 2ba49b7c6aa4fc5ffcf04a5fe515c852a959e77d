@@ -835,6 +835,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8f1b341_ca311bf5",
+        "filename": "src/maglev/maglev-range-analysis.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-10-06T12:14:45Z",
+      "side": 1,
+      "message": "As discussed offline.",
+      "parentUuid": "44278f15_85cc8b95",
+      "range": {
+        "startLine": 384,
+        "startChar": 6,
+        "endLine": 384,
+        "endChar": 12
+      },
+      "revId": "2ba49b7c6aa4fc5ffcf04a5fe515c852a959e77d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "94fae453_204d07c8",
