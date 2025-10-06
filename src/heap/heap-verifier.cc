@@ -84,7 +84,7 @@ class VerifyPointersVisitor : public HeapVisitor<VerifyPointersVisitor>,
 
   void VisitRootPointers(Root root, const char* description,
                          FullObjectSlot start, FullObjectSlot end) override;
-  void VisitRootPointers(Root root, const char* description,
+  void VisitOffHeapTable(Root root, const char* description,
                          OffHeapObjectSlot start,
                          OffHeapObjectSlot end) override;
   void VisitMapPointer(Tagged<HeapObject> host) override;
@@ -132,7 +132,7 @@ void VerifyPointersVisitor::VisitRootPointers(Root root,
   VerifyPointersImpl(start, end);
 }
 
-void VerifyPointersVisitor::VisitRootPointers(Root root,
+void VerifyPointersVisitor::VisitOffHeapTable(Root root,
                                               const char* description,
                                               OffHeapObjectSlot start,
                                               OffHeapObjectSlot end) {

@@ -2587,7 +2587,7 @@ class RootsReferencesExtractor : public RootVisitor {
     }
   }
 
-  void VisitRootPointers(Root root, const char* description,
+  void VisitOffHeapTable(Root root, const char* description,
                          OffHeapObjectSlot start,
                          OffHeapObjectSlot end) override {
     DCHECK_EQ(root, Root::kStringTable);
@@ -3006,7 +3006,7 @@ class NativeContextEnumerator : public RootVisitor {
     VisitRootPointersImpl(root, description, start, end);
   }
 
-  void VisitRootPointers(Root root, const char* description,
+  void VisitOffHeapTable(Root root, const char* description,
                          OffHeapObjectSlot start,
                          OffHeapObjectSlot end) override {
     VisitRootPointersImpl(root, description, start, end);
