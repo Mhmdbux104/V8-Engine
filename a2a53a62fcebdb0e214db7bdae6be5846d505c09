@@ -423,6 +423,30 @@
       },
       "revId": "a2a53a62fcebdb0e214db7bdae6be5846d505c09",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c59c638_6986b76a",
+        "filename": "src/objects/visitors.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1118894
+      },
+      "writtenOn": "2025-10-06T14:06:02Z",
+      "side": 1,
+      "message": "Suggestions:\nVisitRootPointers\n\nand one of\n\nVisitSometimesCompressedRootPointers (a bit heavy)\nVisitOffHeapTable (currently)\nVisitCompressedRootPointers  (but of course they are not compressed if we don\u0027t enable compression, but does that really matter)\nVisitStringTablePointers and VisitStructTypeRegistryPointers (we have to make more if there\u0027s a third use)",
+      "parentUuid": "9a4d6e0e_32665570",
+      "range": {
+        "startLine": 96,
+        "startChar": 15,
+        "endLine": 96,
+        "endChar": 32
+      },
+      "revId": "a2a53a62fcebdb0e214db7bdae6be5846d505c09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
