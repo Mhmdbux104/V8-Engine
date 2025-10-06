@@ -1,0 +1,140 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8cfd54dd_58023cf3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4161775
+      },
+      "writtenOn": "2025-10-06T08:24:42Z",
+      "side": 1,
+      "message": "LGTM.",
+      "revId": "6a4d40a88addd7a46b318131fbfd58da01716f6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6696f882_a2ba2ed5",
+        "filename": "src/codegen/riscv/assembler-riscv.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 4161775
+      },
+      "writtenOn": "2025-10-06T08:24:42Z",
+      "side": 1,
+      "message": "```suggestion\n    // reliably we can also disable the trampoline check here.\n```",
+      "revId": "6a4d40a88addd7a46b318131fbfd58da01716f6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9102aee9_dee61a8f",
+        "filename": "src/codegen/riscv/base-assembler-riscv.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 450,
+      "author": {
+        "id": 4161775
+      },
+      "writtenOn": "2025-10-06T08:24:42Z",
+      "side": 1,
+      "message": "```suggestion\n  GenInstrR(funct7, 0b000, SYSTEM, zero_reg, rs1, rs2);\n```",
+      "revId": "6a4d40a88addd7a46b318131fbfd58da01716f6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb40d7cd_77dc13ff",
+        "filename": "src/codegen/riscv/base-riscv-i.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 4161775
+      },
+      "writtenOn": "2025-10-06T08:24:42Z",
+      "side": 1,
+      "message": "```suggestion\n  GenInstrI(0b000, MISC_MEM, zero_reg, zero_reg,\n```",
+      "revId": "6a4d40a88addd7a46b318131fbfd58da01716f6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fef2a4eb_1d1d4581",
+        "filename": "src/codegen/riscv/base-riscv-i.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 4161775
+      },
+      "writtenOn": "2025-10-06T08:24:42Z",
+      "side": 1,
+      "message": "```suggestion\n  GenInstrI(0b000, MISC_MEM, zero_reg, zero_reg,\n```",
+      "revId": "6a4d40a88addd7a46b318131fbfd58da01716f6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2451f255_578058b9",
+        "filename": "src/codegen/riscv/base-riscv-i.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 4161775
+      },
+      "writtenOn": "2025-10-06T08:24:42Z",
+      "side": 1,
+      "message": "```suggestion\n  GenInstrI(0b000, SYSTEM, zero_reg, zero_reg, 0);\n```",
+      "revId": "6a4d40a88addd7a46b318131fbfd58da01716f6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44c89ad4_7d6fe4fb",
+        "filename": "src/codegen/riscv/base-riscv-i.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 4161775
+      },
+      "writtenOn": "2025-10-06T08:24:42Z",
+      "side": 1,
+      "message": "```suggestion\n  GenInstrI(0b000, SYSTEM, zero_reg, zero_reg, 1);\n```",
+      "revId": "6a4d40a88addd7a46b318131fbfd58da01716f6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47333590_4adb60cf",
+        "filename": "src/codegen/riscv/base-riscv-i.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 4161775
+      },
+      "writtenOn": "2025-10-06T08:24:42Z",
+      "side": 1,
+      "message": "```suggestion\n  GenInstrI(0b001, SYSTEM, zero_reg, zero_reg,\n```",
+      "revId": "6a4d40a88addd7a46b318131fbfd58da01716f6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
