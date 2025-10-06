@@ -16,6 +16,195 @@
       "message": "ptal",
       "revId": "0778837efee5842e5b545dbf35b636b53646e773",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73b0bf14_5e5fc27a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-10-06T11:46:28Z",
+      "side": 1,
+      "message": "looks good, just nits",
+      "revId": "0778837efee5842e5b545dbf35b636b53646e773",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93184d9c_6fb0ab0a",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1563,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-10-06T11:46:28Z",
+      "side": 1,
+      "message": "Here and in below: please consider returning `JSAny` here if CSA/Torque is fine with that.",
+      "range": {
+        "startLine": 1563,
+        "startChar": 6,
+        "endLine": 1563,
+        "endChar": 12
+      },
+      "revId": "0778837efee5842e5b545dbf35b636b53646e773",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9284cde8_8f9ceb0e",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1769,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-10-06T11:46:28Z",
+      "side": 1,
+      "message": "Here and in other builtins: please use stricter type for parameters: `JSReceiver`.",
+      "range": {
+        "startLine": 1769,
+        "startChar": 34,
+        "endLine": 1769,
+        "endChar": 40
+      },
+      "revId": "0778837efee5842e5b545dbf35b636b53646e773",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "620bd050_fb2afb00",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1771,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-10-06T11:46:28Z",
+      "side": 1,
+      "message": "`JSAny`",
+      "range": {
+        "startLine": 1771,
+        "startChar": 31,
+        "endLine": 1771,
+        "endChar": 37
+      },
+      "revId": "0778837efee5842e5b545dbf35b636b53646e773",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46bf8b12_b8ddf869",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1813,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-10-06T11:46:28Z",
+      "side": 1,
+      "message": "Ditto: `JSAny`.",
+      "range": {
+        "startLine": 1813,
+        "startChar": 8,
+        "endLine": 1813,
+        "endChar": 14
+      },
+      "revId": "0778837efee5842e5b545dbf35b636b53646e773",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "709e15cc_15bc3a86",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2950,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-10-06T11:46:28Z",
+      "side": 1,
+      "message": "Ditto: `JSAny`.",
+      "range": {
+        "startLine": 2950,
+        "startChar": 6,
+        "endLine": 2950,
+        "endChar": 12
+      },
+      "revId": "0778837efee5842e5b545dbf35b636b53646e773",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f41df73_27314613",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3182,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-10-06T11:46:28Z",
+      "side": 1,
+      "message": "Ditto: `JSAny`.",
+      "range": {
+        "startLine": 3182,
+        "startChar": 8,
+        "endLine": 3182,
+        "endChar": 14
+      },
+      "revId": "0778837efee5842e5b545dbf35b636b53646e773",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b88e761b_a0d1347c",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4444,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-10-06T11:46:28Z",
+      "side": 1,
+      "message": "Please add something like\n```\n  // TODO(..): remove initial_map_prototype from NC once --upsert flag is removed.\n  USE(v8_flags.js_upsert);\n```",
+      "revId": "0778837efee5842e5b545dbf35b636b53646e773",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6e0f37c_fe2297c8",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4721,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-10-06T11:46:28Z",
+      "side": 1,
+      "message": "Ditto: TODO(..) remove initial_weakmap_prototype...",
+      "revId": "0778837efee5842e5b545dbf35b636b53646e773",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
