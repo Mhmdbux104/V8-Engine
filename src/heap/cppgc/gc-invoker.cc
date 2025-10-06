@@ -24,6 +24,7 @@ class GCInvoker::GCInvokerImpl final : public GarbageCollector {
 
   void CollectGarbage(GCConfig) final;
   void StartIncrementalGarbageCollection(GCConfig) final;
+  intptr_t AllocateWithRetry(v8::base::FunctionRef<intptr_t()> allocate) final;
   size_t epoch() const final { return collector_->epoch(); }
   std::optional<EmbedderStackState> overridden_stack_state() const final {
     return collector_->overridden_stack_state();
@@ -133,6 +134,25 @@ void GCInvoker::GCInvokerImpl::StartIncrementalGarbageCollection(
   collector_->StartIncrementalGarbageCollection(config);
 }
 
+intptr_t GCInvoker::GCInvokerImpl::AllocateWithRetry(
+    v8::base::FunctionRef<intptr_t()> allocate) {
+  auto result = allocate();
+  if (result) {
+    return result;
+  }
+  for (int i = 0; i < 2; i++) {
+    CollectGarbage({CollectionType::kMajor, StackState::kMayContainHeapPointers,
+                    GCConfig::MarkingType::kAtomic,
+                    GCConfig::SweepingType::kIncrementalAndConcurrent,
+                    GCConfig::FreeMemoryHandling::kDiscardWherePossible});
+    result = allocate();
+    if (result) {
+      return result;
+    }
+  }
+  return result;
+}
+
 GCInvoker::GCInvoker(GarbageCollector* collector, cppgc::Platform* platform,
                      cppgc::Heap::StackSupport stack_support)
     : impl_(std::make_unique<GCInvoker::GCInvokerImpl>(collector, platform,
@@ -146,6 +166,11 @@ void GCInvoker::CollectGarbage(GCConfig config) {
 
 void GCInvoker::StartIncrementalGarbageCollection(GCConfig config) {
   impl_->StartIncrementalGarbageCollection(config);
+}
+
+intptr_t GCInvoker::AllocateWithRetry(
+    v8::base::FunctionRef<intptr_t()> allocate) {
+  return impl_->AllocateWithRetry(std::move(allocate));
 }
 
 size_t GCInvoker::epoch() const { return impl_->epoch(); }
