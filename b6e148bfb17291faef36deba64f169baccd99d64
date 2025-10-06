@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39068efd_f10821a9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-10-06T13:18:05Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "b6e148bfb17291faef36deba64f169baccd99d64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4d152db_30ac4508",
+        "filename": "src/maglev/maglev-basic-block.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-10-06T13:18:05Z",
+      "side": 1,
+      "message": "Any particular reason to iterate backwards?",
+      "range": {
+        "startLine": 300,
+        "startChar": 11,
+        "endLine": 300,
+        "endChar": 61
+      },
+      "revId": "b6e148bfb17291faef36deba64f169baccd99d64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
