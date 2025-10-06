@@ -16,6 +16,24 @@
       "message": "The formatting indeed seems a bit weird. Past protocol rolls did not introduce this weird formatting. Can you figure out why we e.g. introduce these lines in cbor.h?",
       "revId": "b51f9d713247db39b808f33b66f97aa46177610b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "748f80e5_5a1f0866",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001604
+      },
+      "writtenOn": "2025-10-06T15:04:28Z",
+      "side": 1,
+      "message": "I think it\u0027s because you all have never matched the upstream inspector_protocol. I.e. it was past rolls that diverged from upstream.\n\nHere\u0027s cbor.h from before the past roll.\nhttps://chromium.googlesource.com/deps/inspector_protocol/+/af7f5a8173fdbc29f0835ec94395932e328b2ea2/crdtp/cbor.h#85\n\nIt looks like it\u0027s because you all modify the files when importing them.",
+      "parentUuid": "cb3dbe95_4d42db7e",
+      "revId": "b51f9d713247db39b808f33b66f97aa46177610b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
