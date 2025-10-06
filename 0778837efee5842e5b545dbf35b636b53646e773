@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "74a3813e_d93a78fe",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1563,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-10-06T14:00:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "93184d9c_6fb0ab0a",
+      "range": {
+        "startLine": 1563,
+        "startChar": 6,
+        "endLine": 1563,
+        "endChar": 12
+      },
+      "revId": "0778837efee5842e5b545dbf35b636b53646e773",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9284cde8_8f9ceb0e",
@@ -129,6 +153,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "22e27e14_9b585996",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1769,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-10-06T14:00:55Z",
+      "side": 1,
+      "message": "sounds good. I now also moved the cast to the type check and made it a differently typed variable after the check.",
+      "parentUuid": "8a37a902_59e13118",
+      "range": {
+        "startLine": 1769,
+        "startChar": 34,
+        "endLine": 1769,
+        "endChar": 40
+      },
+      "revId": "0778837efee5842e5b545dbf35b636b53646e773",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "620bd050_fb2afb00",
@@ -142,6 +190,30 @@
       "writtenOn": "2025-10-06T11:46:28Z",
       "side": 1,
       "message": "`JSAny`",
+      "range": {
+        "startLine": 1771,
+        "startChar": 31,
+        "endLine": 1771,
+        "endChar": 37
+      },
+      "revId": "0778837efee5842e5b545dbf35b636b53646e773",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33ce508d_42d8d794",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1771,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-10-06T14:00:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "620bd050_fb2afb00",
       "range": {
         "startLine": 1771,
         "startChar": 31,
@@ -175,6 +247,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "47141025_b306ff73",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1813,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-10-06T14:00:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "46bf8b12_b8ddf869",
+      "range": {
+        "startLine": 1813,
+        "startChar": 8,
+        "endLine": 1813,
+        "endChar": 14
+      },
+      "revId": "0778837efee5842e5b545dbf35b636b53646e773",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "709e15cc_15bc3a86",
@@ -188,6 +284,30 @@
       "writtenOn": "2025-10-06T11:46:28Z",
       "side": 1,
       "message": "Ditto: `JSAny`.",
+      "range": {
+        "startLine": 2950,
+        "startChar": 6,
+        "endLine": 2950,
+        "endChar": 12
+      },
+      "revId": "0778837efee5842e5b545dbf35b636b53646e773",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64e5112e_18b47fdf",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2950,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-10-06T14:00:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "709e15cc_15bc3a86",
       "range": {
         "startLine": 2950,
         "startChar": 6,
@@ -221,6 +341,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c984663_4076269b",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3182,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-10-06T14:00:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8f41df73_27314613",
+      "range": {
+        "startLine": 3182,
+        "startChar": 8,
+        "endLine": 3182,
+        "endChar": 14
+      },
+      "revId": "0778837efee5842e5b545dbf35b636b53646e773",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b88e761b_a0d1347c",
@@ -238,6 +382,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5567e66f_1d50eda8",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4444,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-10-06T14:00:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b88e761b_a0d1347c",
+      "revId": "0778837efee5842e5b545dbf35b636b53646e773",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e6e0f37c_fe2297c8",
@@ -251,6 +413,24 @@
       "writtenOn": "2025-10-06T11:46:28Z",
       "side": 1,
       "message": "Ditto: TODO(..) remove initial_weakmap_prototype...",
+      "revId": "0778837efee5842e5b545dbf35b636b53646e773",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50f3e6f7_ed912aa3",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4721,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-10-06T14:00:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e6e0f37c_fe2297c8",
       "revId": "0778837efee5842e5b545dbf35b636b53646e773",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
