@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e771102_0283ae2d",
+        "filename": "src/maglev/maglev-range-analysis.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 400,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-10-06T12:25:18Z",
+      "side": 1,
+      "message": "Ooops... I meant to do the opposite! 😊",
+      "parentUuid": "ec6d98a0_4a6cf859",
+      "range": {
+        "startLine": 400,
+        "startChar": 6,
+        "endLine": 400,
+        "endChar": 51
+      },
+      "revId": "ddbe213d2033231635652da0733274d38059c35c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c9c88333_4f8e1164",
@@ -54,6 +78,30 @@
       "writtenOn": "2025-10-06T12:17:34Z",
       "side": 1,
       "message": "```suggestion\n        // Because of split-edge, {succ} cannot have phis.\n        DCHECK_IMPLIES(succ-\u003ehas_state(), !succ-\u003ehas_phi());\n```",
+      "range": {
+        "startLine": 404,
+        "startChar": 8,
+        "endLine": 406,
+        "endChar": 9
+      },
+      "revId": "ddbe213d2033231635652da0733274d38059c35c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fcfc0321_bfc2ec87",
+        "filename": "src/maglev/maglev-range-analysis.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-10-06T12:25:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c9c88333_4f8e1164",
       "range": {
         "startLine": 404,
         "startChar": 8,
