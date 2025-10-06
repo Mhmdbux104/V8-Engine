@@ -1,0 +1,52 @@
+// Copyright 2025 the V8 project authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+#include "src/builtins/builtins-utils-inl.h"
+#include "src/builtins/builtins.h"
+#include "src/builtins/math-xsum-helper.h"
+#include "src/objects/objects-inl.h"
+
+namespace v8 {
+namespace internal {
+
+BUILTIN(XsumSmallInit) {
+  HandleScope scope(isolate);
+  CHECK_RECEIVER(ByteArray, accumulator_byte_array, "XsumSmallInit");
+  CHECK_EQ(accumulator_byte_array->length(), sizeof(XSUM::XsumSmall));
+  XSUM::XsumSmall* xsum =
+      new (sizeof(XSUM::XsumSmall),
+           static_cast<void*>((*accumulator_byte_array)->address()))
+          XSUM::XsumSmall();
+  USE(xsum);
+  return ReadOnlyRoots(isolate).undefined_value();
+}
+
+BUILTIN(XsumSmallAdd1) {
+  HandleScope scope(isolate);
+  CHECK_RECEIVER(ByteArray, accumulator_byte_array, "XsumSmallAdd1");
+  CHECK_EQ(accumulator_byte_array->length(), sizeof(XSUM::XsumSmall));
+  XSUM::XsumSmall* xsum =
+      reinterpret_cast<XSUM::XsumSmall*>((*accumulator_byte_array)->address());
+
+  DirectHandle<Object> value_obj = args.atOrUndefined(isolate, 1);
+
+  double value = Object::NumberValue(*value_obj);
+  xsum->add1(value);
+
+  return ReadOnlyRoots(isolate).undefined_value();
+}
+
+BUILTIN(XsumSmallRound) {
+  HandleScope scope(isolate);
+  CHECK_RECEIVER(ByteArray, accumulator_byte_array, "XsumSmallRound");
+  CHECK_EQ(accumulator_byte_array->length(), sizeof(XSUM::XsumSmall));
+  XSUM::XsumSmall* xsum =
+      reinterpret_cast<XSUM::XsumSmall*>((*accumulator_byte_array)->address());
+
+  double result = xsum->computeRound();
+  return *isolate->factory()->NewNumber(result);
+}
+
+}  // namespace internal
+}  // namespace v8

@@ -2,6 +2,8 @@
 // source code is governed by a BSD-style license that can be found in the
 // LICENSE file.
 
+#include "src/builtins/builtins-math-gen.h"
+
 namespace math {
 
 transitioning macro ReduceToSmiOrFloat64(implicit context: Context)(
@@ -527,5 +529,13 @@ transitioning javascript builtin MathRandom(
   const random: float64 =
       array.values[Convert<intptr>(newSmiIndex)].ValueUnsafeAssumeNotHole();
   return AllocateHeapNumberWithValue(random);
+}
+
+extern transitioning macro MathBuiltinsAssembler::MathSumPreciseHelper(
+    Context, JSAny): Number;
+
+transitioning javascript builtin MathSumPrecise(
+    js-implicit context: NativeContext)(items: JSAny): Number {
+  return MathSumPreciseHelper(context, items);
 }
 }
