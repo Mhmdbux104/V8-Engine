@@ -33,6 +33,24 @@
       "message": "LGTM.\n\nI suspect that this will have to change (as the rule will likely be \"JS primitive values are shareable\"), but having a test for the status quo is good at any rate.",
       "revId": "35328325404c094aa17d98e0306d1f37b8aeefcb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1df9134d_581d690a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-10-06T09:54:56Z",
+      "side": 1,
+      "message": "Yes, I agree. And I assume it isn\u0027t the JS shared structs proposal that will motivate the addition of shared bigints and symbols in V8...",
+      "parentUuid": "fa1c5fe5_a94c9d02",
+      "revId": "35328325404c094aa17d98e0306d1f37b8aeefcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
