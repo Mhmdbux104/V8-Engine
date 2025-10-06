@@ -56,6 +56,30 @@
       },
       "revId": "1d4a7bcaee4e0b5ea2ae2cdddc85bc2275669fb9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8a0b60e_22b265b5",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 684,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-10-06T08:34:08Z",
+      "side": 1,
+      "message": "That\u0027s a good point, but it requires changing TryFoldFloat64BinaryOperationForToNumber so that `cst_right \u003d\u003d Float64Identity\u003ckOperation\u003e()` doesn\u0027t return true when comparing +0.0 and -0.0.\n\n\n...... and while writing this I realized that it was currently wrong for Float64Divide. I updated TryFoldFloat64BinaryOperationForToNumber to fix the div case and support add :)",
+      "parentUuid": "e36035a6_4b81229d",
+      "range": {
+        "startLine": 684,
+        "startChar": 21,
+        "endLine": 684,
+        "endChar": 23
+      },
+      "revId": "1d4a7bcaee4e0b5ea2ae2cdddc85bc2275669fb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
