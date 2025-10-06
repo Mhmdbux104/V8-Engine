@@ -441,13 +441,11 @@ class MaglevGraphBuilder {
 
   // Return true if the given offset is a merge point, i.e. there are jumps
   // targetting it.
-  bool IsOffsetAMergePoint(int offset) {
+  bool IsOffsetAMergePoint(int offset) const {
+    // Loop headers should always be merge points.
+    DCHECK_IMPLIES(bytecode_analysis().IsLoopHeader(offset),
+                   merge_states_[offset] != nullptr);
     return merge_states_[offset] != nullptr;
-  }
-
-  bool IsOffsetAMergePointOrLoopHeapder(int offset) {
-    return IsOffsetAMergePoint(offset) ||
-           bytecode_analysis().IsLoopHeader(offset);
   }
 
   ValueNode* GetContextAtDepth(ValueNode* context, size_t depth);

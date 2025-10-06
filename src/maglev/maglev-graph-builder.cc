@@ -6930,15 +6930,18 @@ MaglevGraphBuilder::FindContinuationForPolymorphicPropertyLoad() {
   }
 
   int start_offset = iterator_.current_offset();
+#ifdef DEBUG
   SourcePositionTableIterator::IndexAndPositionState
       start_source_position_iterator_state =
           source_position_iterator_.GetState();
+#endif
 
   std::optional<ContinuationOffsets> continuation =
       FindContinuationForPolymorphicPropertyLoadImpl();
 
   iterator_.SetOffset(start_offset);
-  source_position_iterator_.RestoreState(start_source_position_iterator_state);
+  DCHECK_EQ(start_source_position_iterator_state,
+            source_position_iterator_.GetState());
   return continuation;
 }
 
@@ -6955,11 +6958,27 @@ MaglevGraphBuilder::FindContinuationForPolymorphicPropertyLoadImpl() {
   // Where <allowed bytecodes> are:
   // - not affecting control flow
   // - not storing into REG
+  // - not the start or end of a try block
   // and the continuation is limited in length.
 
-  // Skip GetnamedProperty.
+  // Try-block starts are not visible as control flow or basic blocks, so detect
+  // them using the bytecode offset.
+  int next_handler_change = kMaxInt;
+  HandlerTable table(*bytecode().object());
+  if (next_handler_table_index_ < table.NumberOfRangeEntries()) {
+    next_handler_change = table.GetRangeStart(next_handler_table_index_);
+  }
+  // Try-block ends are detected via the top end offset in the current handler
+  // stack.
+  if (IsInsideTryBlock()) {
+    const HandlerTableEntry& entry = catch_block_stack_.top();
+    next_handler_change = std::min(next_handler_change, entry.end);
+  }
+
+  // Skip GetNamedProperty.
   iterator_.Advance();
-  if (IsOffsetAMergePointOrLoopHeapder(iterator_.current_offset())) {
+  if (IsOffsetAMergePoint(iterator_.current_offset()) ||
+      iterator_.current_offset() >= next_handler_change) {
     return {};
   }
 
@@ -6981,7 +7000,8 @@ MaglevGraphBuilder::FindContinuationForPolymorphicPropertyLoadImpl() {
   int limit = 20;
   while (--limit > 0) {
     iterator_.Advance();
-    if (IsOffsetAMergePointOrLoopHeapder(iterator_.current_offset())) {
+    if (IsOffsetAMergePoint(iterator_.current_offset()) ||
+        iterator_.current_offset() >= next_handler_change) {
       return {};
     }
 
