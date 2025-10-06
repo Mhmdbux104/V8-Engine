@@ -69,6 +69,16 @@ builder.addFunction("resume_next_with_handler", kSig_v_v)
         kExprEnd,
         kExprDrop,
     ]).exportFunc();
+builder.addFunction("resume_next_twice", kSig_v_v)
+    .addBody([
+        kExprBlock, kWasmRef, cont_index,
+          kExprCallFunction, get_next_index,
+          kExprContNew, cont_index,
+          kExprResume, cont_index, 1, kOnSuspend, tag_index, 0,
+          kExprReturn,
+        kExprEnd,
+        kExprResume, cont_index, 0,
+    ]).exportFunc();
 builder.addFunction("resume_next_with_handler_and_catch_all", kSig_v_v)
     .addBody([
         kExprTryTable, kWasmVoid, 1,
