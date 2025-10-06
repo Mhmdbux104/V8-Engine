@@ -2203,9 +2203,14 @@ void TranslatedState::MaterializeHeapNumber(TranslatedFrame* frame,
   CHECK_NE(TranslatedValue::kCapturedObject,
            frame->values_[*value_index].kind());
   DirectHandle<Object> value = frame->values_[*value_index].GetValue();
-  CHECK(IsNumber(*value));
-  Handle<HeapNumber> box =
-      isolate()->factory()->NewHeapNumber(Object::NumberValue(*value));
+  Handle<HeapNumber> box;
+  if (value.is_identical_to(isolate()->factory()->the_hole_value())) {
+    box = isolate()->factory()->NewHeapNumber(
+        Float64::FromBits(kHoleNanInt64).get_scalar());
+  } else {
+    CHECK(IsNumber(*value));
+    box = isolate()->factory()->NewHeapNumber(Object::NumberValue(*value));
+  }
   (*value_index)++;
   slot->set_storage(box);
 }
