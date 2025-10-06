@@ -1554,38 +1554,61 @@ CollectionsBuiltinsAssembler::NextKeyValueIndexTuple(
   return TorqueStructKeyValueIndexTuple{key, value, next_index};
 }
 
+TNode<OrderedHashMap> CollectionsBuiltinsAssembler::LoadTable(
+    TNode<JSMap> receiver) {
+  CSA_DCHECK(this, HasInstanceType(receiver, JS_MAP_TYPE));
+  return LoadObjectField<OrderedHashMap>(receiver, JSMap::kTableOffset);
+}
+
+TNode<JSAny> CollectionsBuiltinsAssembler::TableGetIfExists(
+    const TNode<Context> context, TNode<JSMap> receiver,
+    TNode<OrderedHashMap> table, const TNode<Object> key, Label* if_found,
+    Label* if_not_found) {
+  const TNode<Smi> index =
+      CAST(CallBuiltin(Builtin::kFindOrderedHashMapEntry, context, table, key));
+
+  Label if_found_internal(this);
+  Branch(SmiGreaterThanOrEqual(index, SmiConstant(0)), &if_found_internal,
+         if_not_found);
+
+  BIND(&if_found_internal);
+  TNode<JSAny> res =
+      CAST(LoadValueFromOrderedHashMapEntry(table, SmiUntag(index)));
+  Goto(if_found);
+
+  return res;
+}
+
 TF_BUILTIN(MapPrototypeGet, CollectionsBuiltinsAssembler) {
-  const auto receiver = Parameter<Object>(Descriptor::kReceiver);
+  const auto orig_receiver = Parameter<JSAny>(Descriptor::kReceiver);
   const auto key = Parameter<Object>(Descriptor::kKey);
   const auto context = Parameter<Context>(Descriptor::kContext);
 
-  ThrowIfNotInstanceType(context, receiver, JS_MAP_TYPE, "Map.prototype.get");
-
-  const TNode<Object> table =
-      LoadObjectField<Object>(CAST(receiver), JSMap::kTableOffset);
-  TNode<Smi> index =
-      CAST(CallBuiltin(Builtin::kFindOrderedHashMapEntry, context, table, key));
+  ThrowIfNotInstanceType(context, orig_receiver, JS_MAP_TYPE,
+                         "Map.prototype.get");
+  const TNode<JSMap> receiver = CAST(orig_receiver);
 
   Label if_found(this), if_not_found(this);
-  Branch(SmiGreaterThanOrEqual(index, SmiConstant(0)), &if_found,
-         &if_not_found);
+  TNode<Object> res = TableGetIfExists(context, receiver, LoadTable(receiver),
+                                       key, &if_found, &if_not_found);
 
   BIND(&if_found);
-  Return(LoadValueFromOrderedHashMapEntry(CAST(table), SmiUntag(index)));
+  Return(res);
 
   BIND(&if_not_found);
   Return(UndefinedConstant());
 }
 
 TF_BUILTIN(MapPrototypeHas, CollectionsBuiltinsAssembler) {
-  const auto receiver = Parameter<Object>(Descriptor::kReceiver);
+  const auto orig_receiver = Parameter<JSAny>(Descriptor::kReceiver);
   const auto key = Parameter<JSAny>(Descriptor::kKey);
   const auto context = Parameter<Context>(Descriptor::kContext);
 
-  ThrowIfNotInstanceType(context, receiver, JS_MAP_TYPE, "Map.prototype.has");
+  ThrowIfNotInstanceType(context, orig_receiver, JS_MAP_TYPE,
+                         "Map.prototype.has");
+  const TNode<JSMap> receiver = CAST(orig_receiver);
 
-  const TNode<OrderedHashMap> table =
-      CAST(LoadObjectField(CAST(receiver), JSMap::kTableOffset));
+  const TNode<OrderedHashMap> table = LoadTable(receiver);
 
   Label if_found(this), if_not_found(this);
   Branch(TableHasKey(context, table, key), &if_found, &if_not_found);
@@ -1704,38 +1727,101 @@ TNode<CollectionType> CollectionsBuiltinsAssembler::AddToOrderedHashTable(
   return table_var.value();
 }
 
-TF_BUILTIN(MapPrototypeSet, CollectionsBuiltinsAssembler) {
-  const auto receiver = Parameter<Object>(Descriptor::kReceiver);
-  auto original_key = Parameter<JSAny>(Descriptor::kKey);
-  const auto value = Parameter<Object>(Descriptor::kValue);
-  const auto context = Parameter<Context>(Descriptor::kContext);
-
-  TVARIABLE(JSAny, key, original_key);
-  ThrowIfNotInstanceType(context, receiver, JS_MAP_TYPE, "Map.prototype.set");
-
+void CollectionsBuiltinsAssembler::TableSet(const TNode<Context> context,
+                                            TNode<JSMap> receiver,
+                                            TNode<OrderedHashMap> table,
+                                            TVariable<JSAny>* key,
+                                            TNode<JSAny> value) {
   GrowCollection<OrderedHashMap> grow = [this, context, receiver]() {
     CallRuntime(Runtime::kMapGrow, context, receiver);
-    return LoadObjectField<OrderedHashMap>(CAST(receiver), JSMap::kTableOffset);
+    return LoadTable(receiver);
   };
 
   StoreAtEntry<OrderedHashMap> store_at_new_entry =
-      [this, &key, value](const TNode<OrderedHashMap> table,
+      [this, &key, value](const TNode<OrderedHashMap> tbl,
                           const TNode<IntPtrT> entry_start) {
-        UnsafeStoreKeyValueInOrderedHashMapEntry(table, key.value(), value,
+        UnsafeStoreKeyValueInOrderedHashMapEntry(tbl, key->value(), value,
                                                  entry_start);
       };
 
   StoreAtEntry<OrderedHashMap> store_at_existing_entry =
-      [this, value](const TNode<OrderedHashMap> table,
+      [this, value](const TNode<OrderedHashMap> tbl,
                     const TNode<IntPtrT> entry_start) {
-        UnsafeStoreValueInOrderedHashMapEntry(table, value, entry_start);
+        UnsafeStoreValueInOrderedHashMapEntry(tbl, value, entry_start);
       };
 
-  const TNode<OrderedHashMap> table =
-      LoadObjectField<OrderedHashMap>(CAST(receiver), JSMap::kTableOffset);
-  AddToOrderedHashTable(table, &key, grow, store_at_new_entry,
+  AddToOrderedHashTable(table, key, grow, store_at_new_entry,
                         store_at_existing_entry);
+}
+
+TF_BUILTIN(MapPrototypeSet, CollectionsBuiltinsAssembler) {
+  const auto orig_receiver = Parameter<JSAny>(Descriptor::kReceiver);
+  auto original_key = Parameter<JSAny>(Descriptor::kKey);
+  const auto value = Parameter<JSAny>(Descriptor::kValue);
+  const auto context = Parameter<Context>(Descriptor::kContext);
+
+  TVARIABLE(JSAny, key, original_key);
+  ThrowIfNotInstanceType(context, orig_receiver, JS_MAP_TYPE,
+                         "Map.prototype.set");
+  const TNode<JSMap> receiver = CAST(orig_receiver);
+
+  TableSet(context, receiver, LoadTable(receiver), &key, value);
+
   Return(receiver);
+}
+
+TF_BUILTIN(MapPrototypeGetOrInsert, CollectionsBuiltinsAssembler) {
+  const auto orig_receiver = Parameter<JSAny>(Descriptor::kReceiver);
+  auto original_key = Parameter<JSAny>(Descriptor::kKey);
+  const auto value = Parameter<JSAny>(Descriptor::kValue);
+  const auto context = Parameter<Context>(Descriptor::kContext);
+
+  TVARIABLE(JSAny, key, original_key);
+  ThrowIfNotInstanceType(context, orig_receiver, JS_MAP_TYPE,
+                         "Map.prototype.getOrInsert");
+  const TNode<JSMap> receiver = CAST(orig_receiver);
+
+  Label if_found(this), if_not_found(this);
+  TNode<OrderedHashMap> table = LoadTable(receiver);
+  TNode<Object> res = TableGetIfExists(context, receiver, table, key.value(),
+                                       &if_found, &if_not_found);
+
+  BIND(&if_found);
+  Return(res);
+
+  BIND(&if_not_found);
+  TableSet(context, receiver, table, &key, value);
+
+  Return(value);
+}
+
+TF_BUILTIN(MapPrototypeGetOrInsertComputed, CollectionsBuiltinsAssembler) {
+  const auto orig_receiver = Parameter<JSAny>(Descriptor::kReceiver);
+  auto original_key = Parameter<JSAny>(Descriptor::kKey);
+  const auto callback = Parameter<Object>(Descriptor::kCallbackfn);
+  const auto context = Parameter<Context>(Descriptor::kContext);
+
+  TVARIABLE(JSAny, key, original_key);
+  ThrowIfNotInstanceType(context, orig_receiver, JS_MAP_TYPE,
+                         "Map.prototype.getOrInsertComputed");
+  const TNode<JSMap> receiver = CAST(orig_receiver);
+  ThrowIfNotCallable(context, callback, "Map.prototype.getOrInsertComputed");
+
+  Label if_found(this), if_not_found(this);
+  TNode<Object> res = TableGetIfExists(context, receiver, LoadTable(receiver),
+                                       key.value(), &if_found, &if_not_found);
+
+  BIND(&if_found);
+  Return(res);
+
+  BIND(&if_not_found);
+  key = NormalizeNumberKey(key.value());
+  TNode<JSAny> value =
+      Call(context, callback, UndefinedConstant(), key.value());
+
+  TableSet(context, receiver, LoadTable(receiver), &key, value);
+
+  Return(value);
 }
 
 template <typename CollectionType>
@@ -2867,39 +2953,55 @@ TF_BUILTIN(WeakMapLookupHashIndex, WeakCollectionsBuiltinsAssembler) {
   Return(SmiConstant(-1));
 }
 
-TF_BUILTIN(WeakMapGet, WeakCollectionsBuiltinsAssembler) {
-  const auto receiver = Parameter<Object>(Descriptor::kReceiver);
-  const auto key = Parameter<Object>(Descriptor::kKey);
+TNode<JSAny> WeakCollectionsBuiltinsAssembler::TableGetIfExists(
+    const TNode<Context> context, TNode<JSWeakMap> receiver,
+    TNode<EphemeronHashTable> table, const TNode<JSAny> key, Label* if_found,
+    Label* if_not_found) {
+  const TNode<Smi> index =
+      CAST(CallBuiltin(Builtin::kWeakMapLookupHashIndex, context, table, key));
+
+  GotoIf(TaggedEqual(index, SmiConstant(-1)), if_not_found);
+
+  TNode<JSAny> res = CAST(LoadFixedArrayElement(table, SmiUntag(index)));
+  Goto(if_found);
+
+  return res;
+}
+
+TF_BUILTIN(WeakMapPrototypeGet, WeakCollectionsBuiltinsAssembler) {
+  const auto orig_receiver = Parameter<JSAny>(Descriptor::kReceiver);
+  const auto key = Parameter<JSAny>(Descriptor::kKey);
   const auto context = Parameter<Context>(Descriptor::kContext);
 
   Label return_undefined(this);
 
-  ThrowIfNotInstanceType(context, receiver, JS_WEAK_MAP_TYPE,
+  ThrowIfNotInstanceType(context, orig_receiver, JS_WEAK_MAP_TYPE,
                          "WeakMap.prototype.get");
+  TNode<JSWeakMap> receiver = CAST(orig_receiver);
 
-  const TNode<EphemeronHashTable> table = LoadTable(CAST(receiver));
-  const TNode<Smi> index =
-      CAST(CallBuiltin(Builtin::kWeakMapLookupHashIndex, context, table, key));
+  Label if_found(this), if_not_found(this);
+  TNode<Object> res = TableGetIfExists(context, receiver, LoadTable(receiver),
+                                       key, &if_found, &if_not_found);
 
-  GotoIf(TaggedEqual(index, SmiConstant(-1)), &return_undefined);
+  BIND(&if_found);
+  Return(res);
 
-  Return(LoadFixedArrayElement(table, SmiUntag(index)));
-
-  BIND(&return_undefined);
+  BIND(&if_not_found);
   Return(UndefinedConstant());
 }
 
 TF_BUILTIN(WeakMapPrototypeHas, WeakCollectionsBuiltinsAssembler) {
-  const auto receiver = Parameter<Object>(Descriptor::kReceiver);
-  const auto key = Parameter<Object>(Descriptor::kKey);
+  const auto orig_receiver = Parameter<JSAny>(Descriptor::kReceiver);
+  const auto key = Parameter<JSAny>(Descriptor::kKey);
   const auto context = Parameter<Context>(Descriptor::kContext);
 
   Label return_false(this);
 
-  ThrowIfNotInstanceType(context, receiver, JS_WEAK_MAP_TYPE,
+  ThrowIfNotInstanceType(context, orig_receiver, JS_WEAK_MAP_TYPE,
                          "WeakMap.prototype.has");
+  TNode<JSWeakMap> receiver = CAST(orig_receiver);
 
-  const TNode<EphemeronHashTable> table = LoadTable(CAST(receiver));
+  const TNode<EphemeronHashTable> table = LoadTable(receiver);
   const TNode<Object> index =
       CallBuiltin(Builtin::kWeakMapLookupHashIndex, context, table, key);
 
@@ -3032,6 +3134,67 @@ TF_BUILTIN(WeakMapPrototypeSet, WeakCollectionsBuiltinsAssembler) {
   ThrowTypeError(context, MessageTemplate::kInvalidWeakMapKey, key);
 }
 
+TF_BUILTIN(WeakMapPrototypeGetOrInsert, WeakCollectionsBuiltinsAssembler) {
+  auto context = Parameter<Context>(Descriptor::kContext);
+  auto orig_receiver = Parameter<JSAny>(Descriptor::kReceiver);
+  auto key = Parameter<JSAny>(Descriptor::kKey);
+  auto value = Parameter<Object>(Descriptor::kValue);
+
+  ThrowIfNotInstanceType(context, orig_receiver, JS_WEAK_MAP_TYPE,
+                         "WeakMap.prototype.getOrInsert");
+  const TNode<JSWeakMap> receiver = CAST(orig_receiver);
+
+  Label throw_invalid_key(this);
+  GotoIfCannotBeHeldWeakly(key, &throw_invalid_key);
+
+  Label if_found(this), if_not_found(this);
+  TNode<Object> res = TableGetIfExists(context, receiver, LoadTable(receiver),
+                                       key, &if_found, &if_not_found);
+
+  BIND(&if_found);
+  Return(res);
+
+  BIND(&if_not_found);
+  CallBuiltin(Builtin::kWeakCollectionSet, context, receiver, key, value);
+  Return(value);
+
+  BIND(&throw_invalid_key);
+  ThrowTypeError(context, MessageTemplate::kInvalidWeakMapKey, key);
+}
+
+TF_BUILTIN(WeakMapPrototypeGetOrInsertComputed,
+           WeakCollectionsBuiltinsAssembler) {
+  auto context = Parameter<Context>(Descriptor::kContext);
+  auto orig_receiver = Parameter<JSAny>(Descriptor::kReceiver);
+  auto key = Parameter<JSAny>(Descriptor::kKey);
+  auto callback = Parameter<Object>(Descriptor::kCallbackfn);
+
+  ThrowIfNotInstanceType(context, orig_receiver, JS_WEAK_MAP_TYPE,
+                         "WeakMap.prototype.getOrInsertComputed");
+  const TNode<JSWeakMap> receiver = CAST(orig_receiver);
+  ThrowIfNotCallable(context, callback,
+                     "WeakMap.prototype.getOrInsertComputed");
+
+  Label throw_invalid_key(this);
+  GotoIfCannotBeHeldWeakly(key, &throw_invalid_key);
+
+  Label if_found(this), if_not_found(this);
+  TNode<Object> res = TableGetIfExists(context, receiver, LoadTable(receiver),
+                                       key, &if_found, &if_not_found);
+
+  BIND(&if_found);
+  Return(res);
+
+  BIND(&if_not_found);
+  TNode<Object> value = Call(context, callback, UndefinedConstant(), key);
+
+  CallBuiltin(Builtin::kWeakCollectionSet, context, receiver, key, value);
+  Return(value);
+
+  BIND(&throw_invalid_key);
+  ThrowTypeError(context, MessageTemplate::kInvalidWeakMapKey, key);
+}
+
 TF_BUILTIN(WeakSetPrototypeAdd, WeakCollectionsBuiltinsAssembler) {
   auto context = Parameter<Context>(Descriptor::kContext);
   auto receiver = Parameter<Object>(Descriptor::kReceiver);
@@ -3065,16 +3228,17 @@ TF_BUILTIN(WeakSetPrototypeDelete, CodeStubAssembler) {
 }
 
 TF_BUILTIN(WeakSetPrototypeHas, WeakCollectionsBuiltinsAssembler) {
-  const auto receiver = Parameter<Object>(Descriptor::kReceiver);
-  const auto key = Parameter<Object>(Descriptor::kKey);
+  const auto orig_receiver = Parameter<JSAny>(Descriptor::kReceiver);
+  const auto key = Parameter<JSAny>(Descriptor::kKey);
   const auto context = Parameter<Context>(Descriptor::kContext);
 
   Label return_false(this);
 
-  ThrowIfNotInstanceType(context, receiver, JS_WEAK_SET_TYPE,
+  ThrowIfNotInstanceType(context, orig_receiver, JS_WEAK_SET_TYPE,
                          "WeakSet.prototype.has");
+  TNode<JSWeakSet> receiver = CAST(orig_receiver);
 
-  const TNode<EphemeronHashTable> table = LoadTable(CAST(receiver));
+  const TNode<EphemeronHashTable> table = LoadTable(receiver);
   const TNode<Object> index =
       CallBuiltin(Builtin::kWeakMapLookupHashIndex, context, table, key);
 
