@@ -2435,6 +2435,7 @@ RUNTIME_FUNCTION(Runtime_WasmAllocateContinuation) {
                                     ->continuation_wrapper()
                                     ->instruction_start();
   cont->stack()->set_func_ref(*func_ref);
+  stack_ptr->set_current_continuation(*cont);
   return *cont;
 }
 
