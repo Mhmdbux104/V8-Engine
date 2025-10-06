@@ -16,6 +16,52 @@
       "message": "PTAL.",
       "revId": "6c57d168188bb102688b9933ae8eb156a44c6a18",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52f2382f_8e218b10",
+        "filename": "src/compiler/turboshaft/wasm-gc-typed-optimization-reducer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-10-06T17:45:02Z",
+      "side": 1,
+      "message": "I am not sure if I can follow.\nIf they are unrelated, `WasmFullDecoder::TypeCheckAlwaysFails` should return true and this `DCHECK` would be unreachable.\nIf decoder types aren\u0027t enough to decide this, then the analyzer should still infer the \"most precise\" type information and we would end up in line 206.\nHow can `type` not contain the information about `cast_op.config.from`? This sounds like a bug in the analyzer, meaning the analyzer does not have the type information it should have?",
+      "range": {
+        "startLine": 229,
+        "startChar": 8,
+        "endLine": 229,
+        "endChar": 74
+      },
+      "revId": "6c57d168188bb102688b9933ae8eb156a44c6a18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c479899d_b324e6f8",
+        "filename": "test/mjsunit/regress/wasm/regress-448404198.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-10-06T17:45:02Z",
+      "side": 1,
+      "message": "I\u0027d assume that in an ideal world, the \"finality\" of descriptor and described type have to match?\nWouldn\u0027t it be good if the spec required this?",
+      "range": {
+        "startLine": 13,
+        "startChar": 46,
+        "endLine": 13,
+        "endChar": 57
+      },
+      "revId": "6c57d168188bb102688b9933ae8eb156a44c6a18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
