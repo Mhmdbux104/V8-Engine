@@ -142,6 +142,30 @@
       },
       "revId": "4840c92a810dcc62f40b624797fcb2b703526eb3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c152da9_e33d2b54",
+        "filename": "src/compiler/turboshaft/builtin-call-descriptors.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2025-10-06T07:52:02Z",
+      "side": 1,
+      "message": "Please rename to `ArgumentsBase` to be consistent with the rest and put a TODO, otherwise this change looks good to me. Thanks",
+      "parentUuid": "a1188e00_dac2cd8c",
+      "range": {
+        "startLine": 69,
+        "startChar": 2,
+        "endLine": 69,
+        "endChar": 23
+      },
+      "revId": "4840c92a810dcc62f40b624797fcb2b703526eb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
