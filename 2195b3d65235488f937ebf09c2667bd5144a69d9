@@ -39,6 +39,30 @@
       },
       "revId": "2195b3d65235488f937ebf09c2667bd5144a69d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de94394a_7badfec8",
+        "filename": "src/deoptimizer/translated-state.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2213,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-10-06T12:26:27Z",
+      "side": 1,
+      "message": "There is, but I explicitly did not use it here since I\u0027m not certain whether this could ever be a mutable heap number.",
+      "parentUuid": "47ee4cf1_c1d6c411",
+      "range": {
+        "startLine": 2212,
+        "startChar": 32,
+        "endLine": 2213,
+        "endChar": 49
+      },
+      "revId": "2195b3d65235488f937ebf09c2667bd5144a69d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
