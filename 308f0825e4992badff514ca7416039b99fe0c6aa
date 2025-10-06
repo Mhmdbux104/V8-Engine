@@ -104,6 +104,24 @@
       "parentUuid": "87d1b551_a0ba619f",
       "revId": "308f0825e4992badff514ca7416039b99fe0c6aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4adf3ed3_d48b999b",
+        "filename": "third_party/inspector_protocol/check_protocol_compatibility.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1001604
+      },
+      "writtenOn": "2025-10-06T15:09:22Z",
+      "side": 1,
+      "message": "https://chromium-review.googlesource.com/c/deps/inspector_protocol/+/7011470",
+      "parentUuid": "12d98ee0_bff150d9",
+      "revId": "308f0825e4992badff514ca7416039b99fe0c6aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
