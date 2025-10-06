@@ -1116,7 +1116,7 @@ std::ostream& operator<<(std::ostream& os, BlockIndex b) {
 }
 
 std::ostream& operator<<(std::ostream& os, const Block* b) {
-  return os << b->index();
+  return os << (b != nullptr ? b->index() : BlockIndex::Invalid());
 }
 
 std::ostream& operator<<(std::ostream& os, OpEffects effects) {
@@ -2145,7 +2145,13 @@ size_t CheckExceptionOp::hash_value(HashingStrategy strategy) const {
   if (strategy == HashingStrategy::kMakeSnapshotStable) {
     // Destructure here to cause a compilation error in case `options` is
     // changed.
-    auto [didnt_throw_block_value, catch_block_value] = options();
+    auto [didnt_throw_block_value, catch_block_value, effect_block_value] =
+        options();
+    if (effect_block_value != nullptr) {
+      return HashWithOptions(index_for_bound_block(didnt_throw_block_value),
+                             index_for_bound_block(catch_block_value),
+                             index_for_bound_block(effect_block_value));
+    }
     return HashWithOptions(index_for_bound_block(didnt_throw_block_value),
                            index_for_bound_block(catch_block_value));
   } else {
