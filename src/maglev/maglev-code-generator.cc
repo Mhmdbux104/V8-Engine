@@ -1507,16 +1507,6 @@ class MaglevFrameTranslationBuilder {
                         const VirtualObjectList& virtual_objects) {
     const Opcode opcode = value->opcode();
     if (IsConstantNode(opcode)) {
-      if (opcode == Opcode::kFloat64Constant) {
-        Float64 value_as_float = value->Cast<Float64Constant>()->value();
-        if (value_as_float.is_hole_nan()) {
-          translation_array_builder_->StoreLiteral(
-              GetDeoptLiteral(ReadOnlyRoots{local_isolate_}.the_hole_value()));
-          return;
-        }
-        // TODO(nicohartmann): Handle is_undefined_nan here.
-        DCHECK(!value_as_float.is_nan());
-      }
       translation_array_builder_->StoreLiteral(
           GetDeoptLiteral(*value->Reify(local_isolate_)));
       return;

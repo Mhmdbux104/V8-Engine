@@ -48,12 +48,23 @@ Handle<Boolean> FactoryBase<Impl>::ToBoolean(bool value) {
 template <typename Impl>
 template <AllocationType allocation>
 Handle<Number> FactoryBase<Impl>::NewNumber(double value) {
-  // Materialize as a SMI if possible.
+  // Materialize as a Smi if possible.
   int32_t int_value;
   if (DoubleToSmiInteger(value, &int_value)) {
     return handle(Smi::FromInt(int_value), isolate());
   }
   return NewHeapNumber<allocation>(value);
+}
+
+template <typename Impl>
+template <AllocationType allocation>
+Handle<Number> FactoryBase<Impl>::NewNumber(Float64 value) {
+  // Materialize as a Smi if possible.
+  int32_t int_value;
+  if (DoubleToSmiInteger(value.get_scalar(), &int_value)) {
+    return handle(Smi::FromInt(int_value), isolate());
+  }
+  return NewHeapNumberFromBits<allocation>(value.get_bits());
 }
 
 template <typename Impl>

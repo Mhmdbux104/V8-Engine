@@ -1229,8 +1229,7 @@ DirectHandle<Object> IntPtrConstant::DoReify(LocalIsolate* isolate) const {
 }
 
 DirectHandle<Object> Float64Constant::DoReify(LocalIsolate* isolate) const {
-  return isolate->factory()->NewNumber<AllocationType::kOld>(
-      value_.get_scalar());
+  return isolate->factory()->NewNumber<AllocationType::kOld>(value_);
 }
 
 DirectHandle<Object> Constant::DoReify(LocalIsolate* isolate) const {
