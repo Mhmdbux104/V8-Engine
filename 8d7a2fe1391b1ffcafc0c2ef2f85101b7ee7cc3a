@@ -1,6 +1,52 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c800a02_bf9c7795",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-10-06T07:41:27Z",
+      "side": 1,
+      "message": "Is that necessary? We usually do run CQ on backmerges.",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 19
+      },
+      "revId": "8d7a2fe1391b1ffcafc0c2ef2f85101b7ee7cc3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3e61dcf_0f4569fb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-10-06T07:41:27Z",
+      "side": 1,
+      "message": "Bug",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 5
+      },
+      "revId": "8d7a2fe1391b1ffcafc0c2ef2f85101b7ee7cc3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "aaad531b_160c6947",
@@ -14,6 +60,23 @@
       "writtenOn": "2025-10-06T05:16:41Z",
       "side": 1,
       "message": "ptal",
+      "revId": "8d7a2fe1391b1ffcafc0c2ef2f85101b7ee7cc3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3e4b4d8_c3a32fdc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-10-06T07:41:27Z",
+      "side": 1,
+      "message": "LGTM",
       "revId": "8d7a2fe1391b1ffcafc0c2ef2f85101b7ee7cc3a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
