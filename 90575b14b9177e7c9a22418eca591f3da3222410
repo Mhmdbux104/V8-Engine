@@ -16,6 +16,40 @@
       "message": "PTAL",
       "revId": "90575b14b9177e7c9a22418eca591f3da3222410",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c23a164_a1cac3ff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-10-06T14:27:09Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "90575b14b9177e7c9a22418eca591f3da3222410",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2a82d27_496e11b4",
+        "filename": "test/wasm-js/testcfg.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-10-06T14:27:09Z",
+      "side": 1,
+      "message": "Typed languages are just superior... 😊",
+      "revId": "90575b14b9177e7c9a22418eca591f3da3222410",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
