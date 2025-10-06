@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b6c36b5_ad51144e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-10-06T08:29:53Z",
+      "side": 1,
+      "message": "DBC.",
+      "revId": "e0fb10b5148ceaf3cea8e7af612c257d593ac94b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8e8223f_aa98712e",
+        "filename": "src/objects/fixed-array.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-10-06T08:29:53Z",
+      "side": 1,
+      "message": "Outdated (as of this CL).",
+      "range": {
+        "startLine": 184,
+        "startChar": 54,
+        "endLine": 186,
+        "endChar": 12
+      },
+      "revId": "e0fb10b5148ceaf3cea8e7af612c257d593ac94b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "515a8ecd_1e166198",
+        "filename": "src/objects/fixed-array.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 427,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-10-06T08:29:53Z",
+      "side": 1,
+      "message": "Same, and there\u0027s one more copy of this comment further down in this file in class `WeakArrayList`.",
+      "range": {
+        "startLine": 425,
+        "startChar": 52,
+        "endLine": 427,
+        "endChar": 12
+      },
+      "revId": "e0fb10b5148ceaf3cea8e7af612c257d593ac94b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a7a4b80_c9e0fdf0",
+        "filename": "src/objects/free-space.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-10-06T08:29:53Z",
+      "side": 1,
+      "message": "With uncompressed 8-byte pointers, the result of this multiplication would be `0x3_ffff_fff8` if it wasn\u0027t truncated to 32 bits `0xffff_fff8`. Is that intentional? So far it seems fine because `FixedArray` \u0026 friends don\u0027t quite max out the limit yet, but that truncation could be the egg from which a future bug might hatch.\n\nAlso, with `kTaggedSize \u003d\u003d 4`, this is `0xffff_fffc`, which seems to be at odds with `size()`, `Size()`, and `SetSize()` still dealing with the size in bytes as a signed `int`.\nPerhaps we should define `FreeSpace::kMaxSizeInPointers \u003d kMaxInt / kTaggedSize`?",
+      "range": {
+        "startLine": 37,
+        "startChar": 6,
+        "endLine": 37,
+        "endChar": 45
+      },
+      "revId": "e0fb10b5148ceaf3cea8e7af612c257d593ac94b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
