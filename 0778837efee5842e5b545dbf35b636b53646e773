@@ -83,6 +83,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "13056c6c_cd6de9db",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1769,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-10-06T13:29:20Z",
+      "side": 1,
+      "message": "I don\u0027t think we can. You can do `Map.prototype.getOrInsert.apply(undefined)`",
+      "parentUuid": "9284cde8_8f9ceb0e",
+      "range": {
+        "startLine": 1769,
+        "startChar": 34,
+        "endLine": 1769,
+        "endChar": 40
+      },
+      "revId": "0778837efee5842e5b545dbf35b636b53646e773",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "620bd050_fb2afb00",
         "filename": "src/builtins/builtins-collections-gen.cc",
         "patchSetId": 4
