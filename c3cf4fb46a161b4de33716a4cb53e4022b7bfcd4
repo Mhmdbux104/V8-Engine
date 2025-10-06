@@ -16,6 +16,46 @@
       "message": "ptal - the fix is https://chromium-review.googlesource.com/c/v8/v8/+/7003400/1..2",
       "revId": "c3cf4fb46a161b4de33716a4cb53e4022b7bfcd4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0152e70_0ba61362",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-10-06T10:08:21Z",
+      "side": 1,
+      "message": "LGTM % comment",
+      "revId": "c3cf4fb46a161b4de33716a4cb53e4022b7bfcd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c02ece46_86a60d1b",
+        "filename": "src/diagnostics/disassembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-10-06T10:08:21Z",
+      "side": 1,
+      "message": "Did you mean to remove this?\n\n(if not, it would be a bit easier to remove the new loop you added after and just add the RelocInfo::IsDeoptMode to this loop\u0027s condition)",
+      "range": {
+        "startLine": 388,
+        "startChar": 6,
+        "endLine": 391,
+        "endChar": 17
+      },
+      "revId": "c3cf4fb46a161b4de33716a4cb53e4022b7bfcd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
