@@ -1346,6 +1346,12 @@ void CppHeap::StartIncrementalGarbageCollection(cppgc::internal::GCConfig) {
   UNIMPLEMENTED();
 }
 
+intptr_t CppHeap::AllocateWithRetry(
+    v8::base::FunctionRef<intptr_t()> allocate) {
+  return isolate_->heap()->allocator()->CustomAllocateWithRetry(
+      std::move(allocate), AllocationType::kOld);
+}
+
 size_t CppHeap::epoch() const { UNIMPLEMENTED(); }
 
 #ifdef V8_ENABLE_ALLOCATION_TIMEOUT
