@@ -5146,6 +5146,12 @@ class GraphBuildingNodeProcessor {
     return maglev::ProcessResult::kContinue;
   }
 
+  maglev::ProcessResult Process(maglev::UnsafeUint32ToInt32* node,
+                                const maglev::ProcessingState&) {
+    SetMap(node, __ Word32SignHintSigned(Map(node->input())));
+    return maglev::ProcessResult::kContinue;
+  }
+
   maglev::ProcessResult Process(maglev::CallSelf*,
                                 const maglev::ProcessingState&) {
     // CallSelf nodes are only created when Maglev is the top-tier compiler
@@ -5156,10 +5162,6 @@ class GraphBuildingNodeProcessor {
 
   // Nodes unused by maglev but still existing.
   maglev::ProcessResult Process(maglev::CallCPPBuiltin*,
-                                const maglev::ProcessingState&) {
-    UNREACHABLE();
-  }
-  maglev::ProcessResult Process(maglev::UnsafeUint32ToInt32*,
                                 const maglev::ProcessingState&) {
     UNREACHABLE();
   }
