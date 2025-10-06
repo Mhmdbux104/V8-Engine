@@ -87,6 +87,24 @@
       "parentUuid": "94fd188e_d64eb75e",
       "revId": "f8dbc11678faa8cf1229c2e741909011ebf52ec4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c286219b_56ba6fcd",
+        "filename": "src/profiler/heap-profiler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-10-06T13:20:56Z",
+      "side": 1,
+      "message": "I wonder if we need all retaining paths. I think for our debugging purposes we generally just need the shortest path. I guess that would simplify it?\n\nI am also aware that this pulls in some ofthe work that would happen on the embedder side but in this case it\u0027s also something we\u0027d find useful for debugging.",
+      "parentUuid": "0e66ed60_ad06985d",
+      "revId": "f8dbc11678faa8cf1229c2e741909011ebf52ec4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
