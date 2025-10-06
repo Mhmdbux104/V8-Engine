@@ -73,6 +73,30 @@
       },
       "revId": "c3cf4fb46a161b4de33716a4cb53e4022b7bfcd4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5316ae7_e1d73048",
+        "filename": "src/diagnostics/disassembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-10-06T10:50:37Z",
+      "side": 1,
+      "message": "No, I meant to have both. I thought it\u0027s clearer to have them in 2 separate loops, but no strong opinion here. The loop condition will need to be:\n\n```\nwhile (!rit.done() \u0026\u0026 (rit.rinfo()-\u003epc() \u003c reinterpret_cast\u003cAddress\u003e(pc) || (rit.rinfo()-\u003epc() \u003d\u003d reinterpret_cast\u003cAddress\u003e(pc) \u0026\u0026 RelocInfo::IsDeoptMode(rit.rinfo()-\u003ermode()))\n```",
+      "parentUuid": "c02ece46_86a60d1b",
+      "range": {
+        "startLine": 388,
+        "startChar": 6,
+        "endLine": 391,
+        "endChar": 17
+      },
+      "revId": "c3cf4fb46a161b4de33716a4cb53e4022b7bfcd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
