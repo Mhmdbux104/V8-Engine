@@ -2677,7 +2677,8 @@ void Heap::RecomputeLimits(GarbageCollector collector, base::TimeTicks time) {
   }
 
   if (collector == GarbageCollector::MARK_COMPACTOR) {
-    const LimitsComputationResult new_limits = UpdateAllocationLimits({});
+    const LimitsComputationResult new_limits = UpdateAllocationLimits(
+        LimitsComputationBoundaries::AtLeastCurrentLimits(this));
 
     if (v8_flags.memory_balancer) {
       // Now recompute the new allocation limit.
