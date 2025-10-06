@@ -139,6 +139,30 @@
       },
       "revId": "c3cf4fb46a161b4de33716a4cb53e4022b7bfcd4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "46f52cb8_063f06c2",
+        "filename": "src/diagnostics/disassembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-10-06T11:29:01Z",
+      "side": 1,
+      "message": "Ah right, RelocInfo::IsDeoptMode is only checked for the current pc, not for the ones before; I hadn\u0027t realized that.\n\nThen either way look good to me; I see that you\u0027ve changed it and landed; that works :)",
+      "parentUuid": "b5316ae7_e1d73048",
+      "range": {
+        "startLine": 388,
+        "startChar": 6,
+        "endLine": 391,
+        "endChar": 17
+      },
+      "revId": "c3cf4fb46a161b4de33716a4cb53e4022b7bfcd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
