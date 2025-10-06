@@ -15,6 +15,7 @@
 #include "src/objects/function-kind.h"
 #include "src/objects/instance-type.h"
 #include "src/roots/roots.h"
+#include "src/utils/boxed-float.h"
 #include "torque-generated/class-forward-declarations.h"
 
 namespace v8 {
@@ -117,6 +118,10 @@ class FactoryBase : public TorqueGeneratedFactory<Impl> {
   // The return value may be a smi or a heap number.
   template <AllocationType allocation = AllocationType::kYoung>
   inline Handle<Number> NewNumber(double value);
+  // Canonicalizes to Smi if possible, and preserves bit patterns (e.g. for
+  // kHoleNanInt64) otherwise.
+  template <AllocationType allocation = AllocationType::kYoung>
+  inline Handle<Number> NewNumber(Float64 value);
   template <AllocationType allocation = AllocationType::kYoung>
   inline Handle<Number> NewNumberFromInt(int32_t value);
   template <AllocationType allocation = AllocationType::kYoung>

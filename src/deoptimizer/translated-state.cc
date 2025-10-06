@@ -2173,6 +2173,15 @@ int TranslatedValue::GetSmiValue() const {
   return Cast<Smi>(value).value();
 }
 
+namespace {
+
+bool IsHeapNumberWithHoleNaN(Tagged<Number> value) {
+  return IsHeapNumber(value) &&
+         Cast<HeapNumber>(value)->value_as_bits() == kHoleNanInt64;
+}
+
+}  // namespace
+
 void TranslatedState::MaterializeFixedDoubleArray(TranslatedFrame* frame,
                                                   int* value_index,
                                                   TranslatedValue* slot,
@@ -2185,11 +2194,12 @@ void TranslatedState::MaterializeFixedDoubleArray(TranslatedFrame* frame,
   for (int i = 0; i < length; i++) {
     CHECK_NE(TranslatedValue::kCapturedObject,
              frame->values_[*value_index].kind());
-    DirectHandle<Object> value = frame->values_[*value_index].GetValue();
-    if (value.is_identical_to(isolate()->factory()->the_hole_value())) {
+    DirectHandle<Number> value =
+        Cast<Number>(frame->values_[*value_index].GetValue());
+    CHECK(IsNumber(*value));
+    if (IsHeapNumberWithHoleNaN(*value)) {
       array->set_the_hole(isolate(), i);
     } else {
-      CHECK(IsNumber(*value));
       array->set(i, Object::NumberValue(*value));
     }
     (*value_index)++;
@@ -2202,10 +2212,16 @@ void TranslatedState::MaterializeHeapNumber(TranslatedFrame* frame,
                                             TranslatedValue* slot) {
   CHECK_NE(TranslatedValue::kCapturedObject,
            frame->values_[*value_index].kind());
-  DirectHandle<Object> value = frame->values_[*value_index].GetValue();
+  DirectHandle<Number> value =
+      Cast<Number>(frame->values_[*value_index].GetValue());
   CHECK(IsNumber(*value));
-  Handle<HeapNumber> box =
-      isolate()->factory()->NewHeapNumber(Object::NumberValue(*value));
+  Handle<HeapNumber> box;
+  if (IsHeapNumberWithHoleNaN(*value)) {
+    box = isolate()->factory()->NewHeapNumber(
+        std::numeric_limits<double>::quiet_NaN());
+  } else {
+    box = isolate()->factory()->NewHeapNumber(Object::NumberValue(*value));
+  }
   (*value_index)++;
   slot->set_storage(box);
 }
