@@ -69,7 +69,7 @@ macro HandleFastAliasedSloppyArgumentsSlice(
     // TODO(turbofan): The verification of this fails at the moment due to
     // missing load elimination.
     StoreFixedArrayElement(
-        resultElements, indexOut++, newElement, UNSAFE_SKIP_WRITE_BARRIER);
+        resultElements, indexOut++, newElement, SKIP_WRITE_BARRIER);
   }
 
   // Fill in the rest of the result that contains the unmapped parameters
