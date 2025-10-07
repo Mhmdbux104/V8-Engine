@@ -33,6 +33,46 @@
       "message": "dmercadier, ptal src/deoptimizer as an OWNER",
       "revId": "8e53270a1a123d3e8c64add8f6c3bf4ce4969a48",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4418f9f0_fe8b4471",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-10-07T09:15:41Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "8e53270a1a123d3e8c64add8f6c3bf4ce4969a48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77dea89b_16c74092",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1811,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-10-07T09:15:41Z",
+      "side": 1,
+      "message": "This comment should be inside the `if` below.",
+      "range": {
+        "startLine": 1810,
+        "startChar": 4,
+        "endLine": 1811,
+        "endChar": 22
+      },
+      "revId": "8e53270a1a123d3e8c64add8f6c3bf4ce4969a48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
