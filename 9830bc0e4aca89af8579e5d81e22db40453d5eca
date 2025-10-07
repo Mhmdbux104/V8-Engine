@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "46402c03_68d1b0a7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-10-07T14:41:41Z",
+      "side": 1,
+      "message": "Thanks for the feedback! I like one of your suggestions better than my initial implementation. PTAL again",
+      "revId": "9830bc0e4aca89af8579e5d81e22db40453d5eca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
