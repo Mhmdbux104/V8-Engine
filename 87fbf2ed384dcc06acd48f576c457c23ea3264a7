@@ -194,6 +194,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ddc01da9_da29844c",
+        "filename": "src/heap/heap-write-barrier-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-10-07T14:18:41Z",
+      "side": 1,
+      "message": "Did you mean to also +1 the CL or will you review it again later? Just checking to be safe.",
+      "parentUuid": "ad1940d7_fdcb3468",
+      "revId": "87fbf2ed384dcc06acd48f576c457c23ea3264a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "10d65d6e_5f2bad29",
