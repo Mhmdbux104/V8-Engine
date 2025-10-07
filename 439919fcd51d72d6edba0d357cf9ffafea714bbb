@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4ff4dfa_7f1874b3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3397972
+      },
+      "writtenOn": "2025-10-07T12:46:13Z",
+      "side": 1,
+      "message": "Hi Simon, would you mind taking a look at this? This fixes an issue reported at https://github.com/nodejs/node/issues/60048. Thank you!",
+      "revId": "439919fcd51d72d6edba0d357cf9ffafea714bbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
