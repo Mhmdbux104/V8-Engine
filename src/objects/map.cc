@@ -413,6 +413,9 @@ VisitorId Map::GetVisitorId(Tagged<Map> map) {
     case PROTOTYPE_INFO_TYPE:
       return kVisitPrototypeInfo;
 
+    case PROTOTYPE_SHARED_CLOSURE_INFO_TYPE:
+      return kVisitPrototypeSharedClosureInfo;
+
     case DEBUG_INFO_TYPE:
       return kVisitDebugInfo;
 
