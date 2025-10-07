@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "814a86d8_c0735a1c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-10-07T09:09:03Z",
+      "side": 1,
+      "message": "Thanks, LGTM with one comment",
+      "revId": "901e160bc926ab3790086e9d69a7452bcb6f8863",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "095af52f_45f81195",
+        "filename": "src/heap/heap-allocator-inl.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-10-07T09:09:03Z",
+      "side": 1,
+      "message": "I think you should add `\u0026\u0026 allocation !\u003d AllocationType::kYoung` here. Otherwise we would only really trigger full GCs once HasConsecutiveIneffectiveMarkCompact() becomes true and I am not sure whether this could regress your experiment.",
+      "revId": "901e160bc926ab3790086e9d69a7452bcb6f8863",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
