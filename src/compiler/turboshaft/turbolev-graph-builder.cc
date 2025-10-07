@@ -6512,7 +6512,7 @@ bool ShouldPrintMaglevGraph(PipelineData* data) {
 }
 
 void RunMaglevOptimizer(PipelineData* data, maglev::Graph* graph,
-                        maglev::NodeRanges* ranges) {
+                        maglev::NodeRanges* ranges = nullptr) {
   maglev::RecomputeKnownNodeAspectsProcessor kna_processor(graph);
   maglev::MaglevGraphOptimizer optimizer(graph, kna_processor, ranges);
   maglev::GraphMultiProcessor<maglev::MaglevGraphOptimizer&,
@@ -6544,6 +6544,17 @@ bool RunMaglevOptimizations(PipelineData* data,
   if (v8_flags.turbolev_non_eager_inlining) {
     maglev::MaglevInliner inliner(maglev_graph);
     if (!inliner.Run()) return false;
+    if (!inliner.inlined_something()) {
+      // The inliner didn't inline anything, which means that the optimizer
+      // didn't run. We thus run it once here, since it will clear Identities,
+      // in particular in loop phis, which may open up optimization
+      // opportunities.
+      RunMaglevOptimizer(data, maglev_graph);
+    }
+  } else {
+    // We need to clear identity Phis. Eventually, this will always be done
+    // above by the inliner, but for now we need this fallback.
+    RunMaglevOptimizer(data, maglev_graph);
   }
 
   // Truncation pass.

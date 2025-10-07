@@ -117,6 +117,7 @@ bool MaglevInliner::InlineCallSites() {
     if (result == InliningResult::kAbort) return false;
     if (result == InliningResult::kFail) continue;
     DCHECK_EQ(result, InliningResult::kDone);
+    inlined_something_ = true;
 
     // Remove unreachable blocks if we have any.
     if (graph_->may_have_unreachable_blocks()) {
