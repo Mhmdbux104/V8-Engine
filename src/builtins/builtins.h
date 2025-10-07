@@ -340,6 +340,20 @@ class Builtins {
   bool IsBuiltinHandle(IndirectHandle<HeapObject> maybe_code,
                        Builtin* index) const;
 
+#if DEBUG
+  bool static IsLoadICHandler(Builtin builtin) {
+    switch (builtin) {
+#define CASE(Name, ...)  \
+  case Builtin::k##Name: \
+    return true;
+      BUILTIN_LOAD_IC_HANDLER_LIST(CASE)
+#undef CASE
+      default:
+        return false;
+    }
+  }
+#endif
+
   // True, iff the given builtin contains no isolate-specific code and can be
   // embedded into the binary.
   static constexpr bool kAllBuiltinsAreIsolateIndependent = true;

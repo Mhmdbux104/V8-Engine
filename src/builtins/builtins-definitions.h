@@ -78,6 +78,29 @@ namespace internal {
   /* size unmodified to avoid unexpected performance implications. */       \
   /* It should be removed. */
 
+#define BUILTIN_LOAD_IC_BASELINE_LIST(V) \
+  V(LoadICBaseline, LoadBaseline)        \
+  BUILTIN_LOAD_IC_HANDLER_LIST(V)
+
+#define BUILTIN_LOAD_IC_HANDLER_LIST(V)                     \
+  V(LoadICInObjectNonDoubleFieldBaseline, LoadBaseline)     \
+  V(LoadICInObjectNonDoubleField0Baseline, LoadBaseline)    \
+  V(LoadICInObjectNonDoubleField1Baseline, LoadBaseline)    \
+  V(LoadICInObjectNonDoubleField2Baseline, LoadBaseline)    \
+  V(LoadICInObjectNonDoubleField3Baseline, LoadBaseline)    \
+  V(LoadICInObjectNonDoubleField4Baseline, LoadBaseline)    \
+  V(LoadICInObjectNonDoubleField5Baseline, LoadBaseline)    \
+  V(LoadICInObjectNonDoubleField6Baseline, LoadBaseline)    \
+  V(LoadICInObjectNonDoubleField7Baseline, LoadBaseline)    \
+  V(LoadICOutOfObjectNonDoubleFieldBaseline, LoadBaseline)  \
+  V(LoadICOutOfObjectNonDoubleField0Baseline, LoadBaseline) \
+  V(LoadICOutOfObjectNonDoubleField1Baseline, LoadBaseline) \
+  V(LoadICOutOfObjectNonDoubleField2Baseline, LoadBaseline) \
+  V(LoadICOutOfObjectNonDoubleField3Baseline, LoadBaseline) \
+  V(LoadICDoubleFieldBaseline, LoadBaseline)                \
+  V(LoadICConstantFromPrototypeBaseline, LoadBaseline)      \
+  V(LoadICGenericBaseline, LoadBaseline)
+
 #ifdef V8_ENABLE_LEAPTIERING
 
 /* Tiering related builtins
@@ -768,7 +791,7 @@ namespace internal {
   TFH(LoadIC_Megamorphic, LoadWithVector)                                      \
   TFH(LoadIC_Noninlined, LoadWithVector)                                       \
   TFH(LoadICTrampoline, Load)                                                  \
-  TFH(LoadICBaseline, LoadBaseline)                                            \
+  BUILTIN_LOAD_IC_BASELINE_LIST(TFH)                                           \
   TFH(LoadICTrampoline_Megamorphic, Load)                                      \
   TFH(LoadSuperIC, LoadWithReceiverAndVector)                                  \
   TFH(LoadSuperICBaseline, LoadWithReceiverBaseline)                           \
