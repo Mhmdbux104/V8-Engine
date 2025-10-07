@@ -18,6 +18,8 @@ namespace internal {
 
 class Heap;
 
+enum class RequestedGCKind { kMajor, kLastResort };
+
 // This class stops and resumes all background threads waiting for GC.
 class CollectionBarrier {
  public:
@@ -25,12 +27,13 @@ class CollectionBarrier {
       Heap* heap, std::shared_ptr<v8::TaskRunner> foreground_task_runner);
 
   // Returns true when collection was requested.
-  bool WasGCRequested();
+  std::optional<RequestedGCKind> RequestedGC();
 
   // Requests a GC from the main thread. Returns whether GC was successfully
   // requested. Requesting a GC can fail when isolate shutdown was already
   // initiated.
   bool TryRequestGC();
+  bool TryRequestLastResortGC();
 
   // Resumes all threads waiting for GC when tear down starts.
   void NotifyShutdownRequested();
@@ -40,6 +43,7 @@ class CollectionBarrier {
 
   // Resumes threads waiting for collection.
   void ResumeThreadsAwaitingCollection();
+  void ResumeThreadsAwaitingLastResortCollection();
 
   // Cancels collection if one was requested and resumes threads waiting for GC.
   void CancelCollectionAndResumeThreads();
@@ -54,9 +58,13 @@ class CollectionBarrier {
   base::ConditionVariable cv_wakeup_;
   base::ElapsedTimer timer_;
 
+  using CollectionRequestedBit = base::BitField8<bool, 0, 1>;
+  using LastResortCollectionRequestedBit =
+      CollectionRequestedBit::Next<bool, 1>;
+
   // Flag that main thread checks whether a GC was requested from the background
   // thread.
-  std::atomic<bool> collection_requested_{false};
+  std::atomic<uint8_t> collection_request_{0};
 
   // This flag is used to detect whether to block for the GC. Only set if the
   // main thread was actually running and is unset when GC resumes background
