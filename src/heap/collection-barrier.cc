@@ -18,27 +18,7 @@
 
 namespace v8 {
 namespace internal {
-
-CollectionBarrier::CollectionBarrier(
-    Heap* heap, std::shared_ptr<v8::TaskRunner> foreground_task_runner)
-    : heap_(heap), foreground_task_runner_(foreground_task_runner) {}
-
-bool CollectionBarrier::WasGCRequested() {
-  return collection_requested_.load();
-}
-
-bool CollectionBarrier::TryRequestGC() {
-  base::MutexGuard guard(&mutex_);
-  if (shutdown_requested_) return false;
-  bool was_already_requested = collection_requested_.exchange(true);
-
-  if (!was_already_requested) {
-    CHECK(!timer_.IsStarted());
-    timer_.Start();
-  }
-
-  return true;
-}
+namespace {
 
 class BackgroundCollectionInterruptTask : public CancelableTask {
  public:
@@ -58,11 +38,73 @@ class BackgroundCollectionInterruptTask : public CancelableTask {
     // available and the cage base is set correctly for multi-cage mode.
     SetCurrentIsolateScope isolate_scope(heap_->isolate());
     SetCurrentLocalHeapScope local_heap_scope(heap_->isolate());
-    heap_->CheckCollectionRequested();
+    heap_->CollectGarbageForBackground(
+        heap_->isolate()->main_thread_local_heap());
   }
 
   Heap* heap_;
 };
+
+}  // namespace
+
+CollectionBarrier::CollectionBarrier(
+    Heap* heap, std::shared_ptr<v8::TaskRunner> foreground_task_runner)
+    : heap_(heap), foreground_task_runner_(foreground_task_runner) {}
+
+std::optional<RequestedGCKind> CollectionBarrier::RequestedGC() {
+  auto collection_requested = collection_request_.load();
+  if (LastResortCollectionRequestedBit::decode(collection_requested)) {
+    return RequestedGCKind::kLastResort;
+  } else if (CollectionRequestedBit::decode(collection_requested)) {
+    return RequestedGCKind::kMajor;
+  }
+  return std::nullopt;
+}
+
+bool CollectionBarrier::TryRequestGC() {
+  base::MutexGuard guard(&mutex_);
+  if (shutdown_requested_) return false;
+  auto previous_collection_request =
+      collection_request_.fetch_or(CollectionRequestedBit::kMask);
+
+  if (previous_collection_request == 0) {
+    CHECK(!timer_.IsStarted());
+    timer_.Start();
+  }
+  if (!CollectionRequestedBit::decode(previous_collection_request)) {
+    Isolate* isolate = heap_->isolate();
+    ExecutionAccess access(isolate);
+    isolate->stack_guard()->RequestGC();
+
+    foreground_task_runner_->PostTask(
+        std::make_unique<BackgroundCollectionInterruptTask>(heap_));
+  }
+
+  return true;
+}
+
+bool CollectionBarrier::TryRequestLastResortGC() {
+  base::MutexGuard guard(&mutex_);
+  if (shutdown_requested_) return false;
+  auto previous_collection_request =
+      collection_request_.fetch_or(LastResortCollectionRequestedBit::kMask);
+
+  if (previous_collection_request == 0) {
+    CHECK(!timer_.IsStarted());
+    timer_.Start();
+  }
+
+  if (!LastResortCollectionRequestedBit::decode(previous_collection_request)) {
+    Isolate* isolate = heap_->isolate();
+    ExecutionAccess access(isolate);
+    isolate->stack_guard()->RequestGC();
+
+    foreground_task_runner_->PostTask(
+        std::make_unique<BackgroundCollectionInterruptTask>(heap_));
+  }
+
+  return true;
+}
 
 void CollectionBarrier::NotifyShutdownRequested() {
   base::MutexGuard guard(&mutex_);
@@ -74,8 +116,18 @@ void CollectionBarrier::NotifyShutdownRequested() {
 void CollectionBarrier::ResumeThreadsAwaitingCollection() {
   base::MutexGuard guard(&mutex_);
   DCHECK(!timer_.IsStarted());
-  collection_requested_.store(false);
-  block_for_collection_ = false;
+  auto previous_collection_request =
+      collection_request_.fetch_and(~CollectionRequestedBit::kMask);
+  if (!LastResortCollectionRequestedBit::decode(previous_collection_request)) {
+    collection_performed_ = true;
+    cv_wakeup_.NotifyAll();
+  }
+}
+
+void CollectionBarrier::ResumeThreadsAwaitingLastResortCollection() {
+  base::MutexGuard guard(&mutex_);
+  DCHECK(!timer_.IsStarted());
+  collection_request_.store(0);
   collection_performed_ = true;
   cv_wakeup_.NotifyAll();
 }
@@ -83,15 +135,12 @@ void CollectionBarrier::ResumeThreadsAwaitingCollection() {
 void CollectionBarrier::CancelCollectionAndResumeThreads() {
   base::MutexGuard guard(&mutex_);
   if (timer_.IsStarted()) timer_.Stop();
-  collection_requested_.store(false);
-  block_for_collection_ = false;
+  collection_request_.store(0);
   collection_performed_ = false;
   cv_wakeup_.NotifyAll();
 }
 
 bool CollectionBarrier::AwaitCollectionBackground(LocalHeap* local_heap) {
-  bool first_thread;
-
   {
     // Update flag before parking this thread, this guarantees that the flag is
     // set before the next GC.
@@ -99,28 +148,16 @@ bool CollectionBarrier::AwaitCollectionBackground(LocalHeap* local_heap) {
     if (shutdown_requested_) return false;
 
     // Collection was cancelled by the main thread.
-    if (!collection_requested_.load()) return false;
+    if (!collection_request_.load()) return false;
 
-    first_thread = !block_for_collection_;
-    block_for_collection_ = true;
     CHECK(timer_.IsStarted());
-  }
-
-  // The first thread needs to activate the stack guard and post the task.
-  if (first_thread) {
-    Isolate* isolate = heap_->isolate();
-    ExecutionAccess access(isolate);
-    isolate->stack_guard()->RequestGC();
-
-    foreground_task_runner_->PostTask(
-        std::make_unique<BackgroundCollectionInterruptTask>(heap_));
   }
 
   bool collection_performed = false;
   local_heap->ExecuteWhileParked([this, &collection_performed]() {
     base::MutexGuard guard(&mutex_);
 
-    while (block_for_collection_) {
+    while (collection_request_.load()) {
       if (shutdown_requested_) {
         collection_performed = false;
         return;
@@ -136,7 +173,7 @@ bool CollectionBarrier::AwaitCollectionBackground(LocalHeap* local_heap) {
 }
 
 void CollectionBarrier::StopTimeToCollectionTimer() {
-  if (collection_requested_.load()) {
+  if (collection_request_.load()) {
     base::MutexGuard guard(&mutex_);
     // The first thread that requests the GC, starts the timer first and *then*
     // parks itself. Since we are in a safepoint here, the timer is always

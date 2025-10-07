@@ -157,7 +157,8 @@ void HeapAllocator::CollectGarbage(
                           kNoGCCallbackFlags, perform_heap_limit_check);
   } else {
     // Request GC from main thread.
-    heap_->CollectGarbageFromAnyThread(local_heap_);
+    heap_->CollectGarbageFromAnyThread(
+        local_heap_, GarbageCollectionReason::kBackgroundAllocationFailure);
   }
 }
 
@@ -178,14 +179,15 @@ AllocationResult HeapAllocator::RetryAllocateRawOrFailSlowPath(
 
 void HeapAllocator::CollectAllAvailableGarbage(AllocationType allocation) {
   if (IsSharedAllocationType(allocation)) {
-    heap_->CollectGarbageShared(heap_->main_thread_local_heap(),
-                                GarbageCollectionReason::kLastResort);
+    heap_->CollectAllAvailableGarbageShared(
+        heap_->main_thread_local_heap(), GarbageCollectionReason::kLastResort);
   } else if (local_heap_->is_main_thread()) {
     // On the main thread we can directly start the GC.
     heap_->CollectAllAvailableGarbage(GarbageCollectionReason::kLastResort);
   } else {
     // Request GC from main thread.
-    heap_->CollectGarbageFromAnyThread(local_heap_);
+    heap_->CollectAllAvailableGarbageFromAnyThread(
+        local_heap_, GarbageCollectionReason::kLastResort);
   }
 }
 
