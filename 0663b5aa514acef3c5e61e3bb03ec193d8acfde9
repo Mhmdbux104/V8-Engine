@@ -16,6 +16,40 @@
       "message": "PTAL",
       "revId": "0663b5aa514acef3c5e61e3bb03ec193d8acfde9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "057b9cd6_0c293cf8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-10-07T06:31:51Z",
+      "side": 1,
+      "message": "Thanks, this is indeed much cleaner! I just have one comment.",
+      "revId": "0663b5aa514acef3c5e61e3bb03ec193d8acfde9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ae11c78_c65d8d79",
+        "filename": "src/heap/heap-allocator-inl.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-10-07T06:31:51Z",
+      "side": 1,
+      "message": "I understand that this was not introduced by your CL but since we are adapting this once more now and I wanted to do this for a while: What about making this non-templatized so we can easily put the retry logic back into the heap-allocator.cc file instead? We could simply expect `base::FunctionRef\u003cbool()\u003e` as allocation function. The bool return value would just tell us whether the allocation was successful or not. The actual allocation address could also be written into some captured local variable by the allocate-lambda. A non-templatized version could probably also be exposed a bit more easily on the API (since you mentioned that).\n\nPerformance-wise this shouldn\u0027t matter because in `HeapAllocator::AllocateRaw` we already use that method only after the allocation failed already once. At this point we need to do a GC, so inling or not for that function shouldn\u0027t matter at all. We should probably invoke \"allocate()\" manually first before using `CustomAllocateWithRetry()` in the other uses as well to handle the most likely case (that allocation succeeds) without regression. This should be: AllocateExternalBackingStore(), CppHeap::AllocateWithRetry and NewJSDispatchHandle.",
+      "revId": "0663b5aa514acef3c5e61e3bb03ec193d8acfde9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
