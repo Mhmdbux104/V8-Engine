@@ -22,6 +22,30 @@
       },
       "revId": "73d43f0b18ee2906ad5def2789fe3db2bc3edac0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b18ae7c3_3995394a",
+        "filename": "src/regexp/regexp-bytecode-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-10-07T17:23:20Z",
+      "side": 1,
+      "message": "Leszek had an idea that worked: Replacing `std::optional\u003cOperand\u003e` with our own simple `OptionalOperand` type.",
+      "parentUuid": "9e88f059_79a44b20",
+      "range": {
+        "startLine": 76,
+        "startChar": 6,
+        "endLine": 86,
+        "endChar": 10
+      },
+      "revId": "73d43f0b18ee2906ad5def2789fe3db2bc3edac0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
