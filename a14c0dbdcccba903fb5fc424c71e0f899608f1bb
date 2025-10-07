@@ -16,6 +16,46 @@
       "message": "A little follow-up cleanup. PTAL.",
       "revId": "a14c0dbdcccba903fb5fc424c71e0f899608f1bb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c202e59f_4575b23d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-10-07T11:41:29Z",
+      "side": 1,
+      "message": "LGTM with a comment",
+      "revId": "a14c0dbdcccba903fb5fc424c71e0f899608f1bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8fe59bee_8b720413",
+        "filename": "test/wasm-js/testcfg.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-10-07T11:41:29Z",
+      "side": 1,
+      "message": "I guess, one could remove the duplication by using the first name as a lookup key as well?\n```suggestion\n    flags_dict \u003d flags[self.path.parts[0]]\n    return flags_dict.get(self.path.parts[1])\n```\n\nwith:\n```\nflags \u003d {\n  \u0027proposals\u0027: {\n    # currently none; if needed add entries in this form:\n    # \u0027exception-handling\u0027: [\u0027--experimental-wasm-exnref\u0027],  \n  },\n  \u0027wpt\u0027: {\u0027memory\u0027: [\u0027--experimental-wasm-rab-integration\u0027]}\n}\n```",
+      "range": {
+        "startLine": 96,
+        "startChar": 0,
+        "endLine": 103,
+        "endChar": 36
+      },
+      "revId": "a14c0dbdcccba903fb5fc424c71e0f899608f1bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
