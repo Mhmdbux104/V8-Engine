@@ -2787,6 +2787,47 @@ MaybeHandle<Code> Pipeline::GenerateCodeForTurboshaftBuiltin(
   return turboshaft_pipeline.FinalizeCode();
 }
 
+MaybeHandle<Code> Pipeline::GenerateCodeForTesting(
+    turboshaft::PipelineData* turboshaft_data, CallDescriptor* call_descriptor,
+    const char* debug_name) {
+  // DCHECK_EQ(builtin, turboshaft_data->info()->builtin());
+  Isolate* isolate = turboshaft_data->isolate();
+
+  PipelineJobScope scope(turboshaft_data,
+                         isolate->counters()->runtime_call_stats());
+  RCS_SCOPE(isolate, RuntimeCallCounterId::kOptimizeCode);
+
+  std::unique_ptr<TurbofanPipelineStatistics> pipeline_statistics(
+      CreatePipelineStatistics(Handle<Script>::null(), turboshaft_data->info(),
+                               isolate, turboshaft_data->zone_stats()));
+
+  turboshaft::BuiltinPipeline turboshaft_pipeline(turboshaft_data);
+  OptimizedCompilationInfo* info = turboshaft_data->info();
+  if (info->trace_turbo_graph() || info->trace_turbo_json()) {
+    turboshaft::ZoneWithName<turboshaft::kTempZoneName> print_zone(
+        turboshaft_data->zone_stats(), turboshaft::kTempZoneName);
+    std::string name_buffer = "TEST: ";
+    name_buffer += debug_name;
+    turboshaft_pipeline.PrintGraph(print_zone, name_buffer.c_str());
+  }
+
+  // Validate pgo profile.
+  // const int initial_graph_hash =
+  //     ComputeInitialGraphHash(builtin, profile_data,
+  //     &turboshaft_data->graph());
+  // profile_data =
+  //     ValidateProfileData(profile_data, initial_graph_hash, debug_name);
+  const int initial_graph_hash = 0;
+  const ProfileDataFromFile* profile_data = nullptr;
+  JumpOptimizationInfo* jump_optimization_info = nullptr;
+
+  turboshaft_pipeline.OptimizeBuiltin();
+  Linkage linkage(call_descriptor);
+  CHECK(turboshaft_pipeline.GenerateCode(&linkage, {}, jump_optimization_info,
+                                         profile_data, initial_graph_hash));
+  return turboshaft_pipeline.FinalizeCode();
+}
+
 #if V8_ENABLE_WEBASSEMBLY
 
 namespace {
