@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9a30566_4ae6ef3d",
+        "filename": "src/objects/js-objects-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-10-07T10:40:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "52ce5fa1_9a866161",
+      "revId": "cdf810195d117e642a6542af089d4cdc9d6d4210",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f7fb182e_706a242e",
@@ -65,6 +83,24 @@
       "writtenOn": "2025-10-07T08:05:14Z",
       "side": 1,
       "message": "Suggestion (here and above): once we reached the most generic kind we can stop iterating.",
+      "revId": "cdf810195d117e642a6542af089d4cdc9d6d4210",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37729e1e_d6afd2da",
+        "filename": "src/objects/js-objects-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-10-07T10:40:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f7fb182e_706a242e",
       "revId": "cdf810195d117e642a6542af089d4cdc9d6d4210",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
