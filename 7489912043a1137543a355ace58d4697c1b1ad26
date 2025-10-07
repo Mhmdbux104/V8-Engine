@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "748b5dc9_15097baa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-10-07T14:37:59Z",
+      "side": 1,
+      "message": "Cool, thanks a lot for the refactoring! LGTM",
+      "revId": "7489912043a1137543a355ace58d4697c1b1ad26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2ecdd06_efc9fcff",
+        "filename": "src/heap/heap-visitor.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-10-07T14:37:59Z",
+      "side": 1,
+      "message": "Nit: kSlotOffset",
+      "revId": "7489912043a1137543a355ace58d4697c1b1ad26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7474825c_de2d3aa4",
+        "filename": "src/heap/heap-visitor.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-10-07T14:37:59Z",
+      "side": 1,
+      "message": "Nit: I guess leftover",
+      "revId": "7489912043a1137543a355ace58d4697c1b1ad26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90055b59_7344b9a9",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1292,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-10-07T14:37:59Z",
+      "side": 1,
+      "message": "Nit: JSFInalization",
+      "revId": "7489912043a1137543a355ace58d4697c1b1ad26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
