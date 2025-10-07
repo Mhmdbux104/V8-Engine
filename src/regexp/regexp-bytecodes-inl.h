@@ -12,6 +12,7 @@
 #include <limits>
 #include <type_traits>
 
+#include "src/execution/isolate.h"
 #include "src/regexp/regexp-macro-assembler.h"  // For StackCheckFlag
 
 namespace v8 {
@@ -203,7 +204,7 @@ class RegExpBytecodeOperandsBase {
  public:
   template <Operand op>
     requires(RegExpOperandTypeTraits<Type(op)>::kIsBasic)
-  static auto Get(const uint8_t* pc) {
+  static auto Get(const uint8_t* pc, const DisallowGarbageCollection& no_gc) {
     constexpr RegExpBytecodeOperandType OperandType = Type(op);
     constexpr int offset = Offset(op);
     using CType = RegExpOperandTypeTraits<OperandType>::kCType;
@@ -218,11 +219,34 @@ class RegExpBytecodeOperandsBase {
   }
 
   template <Operand op>
+    requires(RegExpOperandTypeTraits<Type(op)>::kIsBasic)
+  static auto Get(DirectHandle<TrustedByteArray> bytecode, int offset,
+                  Isolate* isolate) {
+    DisallowGarbageCollection no_gc;
+    return Get<op>(bytecode->begin() + offset, no_gc);
+  }
+
+  template <Operand op>
     requires(Type(op) == RegExpBytecodeOperandType::kBitTable)
-  static auto Get(const uint8_t* pc) {
+  static auto Get(const uint8_t* pc, const DisallowGarbageCollection& no_gc) {
+    static_assert(Size(op) == RegExpMacroAssembler::kTableSize / kBitsPerByte);
     DCHECK_EQ(*pc, RegExpBytecodes::ToByte(bc));
     constexpr int offset = Offset(op);
     return pc + offset;
+  }
+
+  template <Operand op>
+    requires(Type(op) == RegExpBytecodeOperandType::kBitTable)
+  static auto Get(DirectHandle<TrustedByteArray> bytecode, int offset,
+                  Isolate* isolate) {
+    static_assert(Size(op) == RegExpMacroAssembler::kTableSize / kBitsPerByte);
+    DCHECK_EQ(bytecode->get(offset), RegExpBytecodes::ToByte(bc));
+    constexpr int op_offset = Offset(op);
+    DirectHandle<ByteArray> table =
+        isolate->factory()->NewByteArray(RegExpMacroAssembler::kTableSize);
+    MemCopy(table->begin(), bytecode->begin() + offset + op_offset,
+            RegExpMacroAssembler::kTableSize);
+    return table;
   }
 };
 
