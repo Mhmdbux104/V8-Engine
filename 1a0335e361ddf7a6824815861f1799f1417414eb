@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef14cdcc_401decc6",
+        "filename": "src/heap/heap-allocator-inl.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2025-10-07T15:04:41Z",
+      "side": 0,
+      "message": "It seems to me like this + all the \"other\" allocation can simply be replaced by `AllocateRaw()` without regression -\u003e this doesn\u0027t add any condition and AllocateRaw() is inline.",
+      "range": {
+        "startLine": 231,
+        "startChar": 0,
+        "endLine": 241,
+        "endChar": 3
+      },
+      "revId": "1a0335e361ddf7a6824815861f1799f1417414eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
