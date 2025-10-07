@@ -188,6 +188,8 @@ class V8_EXPORT_PRIVATE Factory : public FactoryBase<Factory> {
 
   // Create a new PrototypeInfo struct.
   DirectHandle<PrototypeInfo> NewPrototypeInfo();
+  DirectHandle<PrototypeSharedClosureInfo> NewPrototypeSharedClosureInfo(
+      Tagged<Context> ctx, Tagged<ClosureFeedbackCellArray> feedback_array);
 
   // Create a new EnumCache struct.
   DirectHandle<EnumCache> NewEnumCache(
@@ -232,13 +234,13 @@ class V8_EXPORT_PRIVATE Factory : public FactoryBase<Factory> {
                                       bool convert_encoding = false);
 
   // Internalized strings are created in the old generation (data space).
-  // TODO(b/42203211): InternalizeString and InternalizeName are templatized so
-  // that passing a Handle<T> is not ambiguous when T is a subtype of String or
-  // Name (it could be implicitly converted both to Handle<String> and to
-  // DirectHandle<String>). Here, T should be a subtype of String, which is
-  // enforced by the second template argument and the similar restriction on
-  // Handle's constructor. When the migration to DirectHandle is complete,
-  // these functions can accept simply a DirectHandle<String> or
+  // TODO(b/42203211): InternalizeString and InternalizeName are templatized
+  // so that passing a Handle<T> is not ambiguous when T is a subtype of
+  // String or Name (it could be implicitly converted both to Handle<String>
+  // and to DirectHandle<String>). Here, T should be a subtype of String,
+  // which is enforced by the second template argument and the similar
+  // restriction on Handle's constructor. When the migration to DirectHandle
+  // is complete, these functions can accept simply a DirectHandle<String> or
   // DirectHandle<Name>.
   template <typename T>
     requires(std::is_convertible_v<Handle<T>, Handle<String>>)
@@ -261,9 +263,9 @@ class V8_EXPORT_PRIVATE Factory : public FactoryBase<Factory> {
   // allocated in the old generation. Otherwise the default is
   // AllocationType::kYoung.
   //
-  // Creates a new String object.  There are two String encodings: one-byte and
-  // two-byte.  One should choose between the three string factory functions
-  // based on the encoding of the string buffer that the string is
+  // Creates a new String object.  There are two String encodings: one-byte
+  // and two-byte.  One should choose between the three string factory
+  // functions based on the encoding of the string buffer that the string is
   // initialized from.
   //   - ...FromOneByte (defined in FactoryBase) initializes the string from a
   //     buffer that is Latin1 encoded (it does not check that the buffer is

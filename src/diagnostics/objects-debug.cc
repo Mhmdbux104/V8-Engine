@@ -2411,6 +2411,12 @@ void SyntheticModule::SyntheticModuleVerify(Isolate* isolate) {
   }
 }
 
+void PrototypeSharedClosureInfo::PrototypeSharedClosureInfoVerify(
+    Isolate* isolate) {
+  TorqueGeneratedClassVerifiers::PrototypeSharedClosureInfoVerify(*this,
+                                                                  isolate);
+}
+
 void PrototypeInfo::PrototypeInfoVerify(Isolate* isolate) {
   TorqueGeneratedClassVerifiers::PrototypeInfoVerify(*this, isolate);
   if (IsWeakArrayList(prototype_users())) {

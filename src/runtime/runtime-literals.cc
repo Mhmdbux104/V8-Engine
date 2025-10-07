@@ -595,17 +595,44 @@ RUNTIME_FUNCTION(Runtime_CreateObjectLiteral) {
 }
 
 static DirectHandle<Object> InstantiateIfSharedFunctionInfo(
-    DirectHandle<Context> context, Isolate* isolate, DirectHandle<Object> value,
-    DirectHandle<ClosureFeedbackCellArray> feedback_cell_array,
+    DirectHandle<Context> context, Isolate* isolate,
+    DirectHandle<JSObject> js_proto, DirectHandle<Object> value,
+    DirectHandle<ClosureFeedbackCellArray> feedback_cell_array, int start_slot,
     int& current_slot) {
   if (DirectHandle<SharedFunctionInfo> shared;
       TryCast<SharedFunctionInfo>(value, &shared)) {
-    DirectHandle<FeedbackCell> feedback_cell(
-        feedback_cell_array->get(current_slot), isolate);
-    value = Factory::JSFunctionBuilder{isolate, shared, context}
-                .set_feedback_cell(feedback_cell)
-                .set_allocation_type(AllocationType::kYoung)
-                .Build();
+    Tagged<Map> proto_map = js_proto->map();
+
+    Tagged<PrototypeInfo> proto_info =
+        Cast<PrototypeInfo>(proto_map->prototype_info());
+    if (IsPrototypeSharedClosureInfo(
+            proto_info->prototype_shared_closure_info())) {
+      auto closure_info = Cast<PrototypeSharedClosureInfo>(
+          proto_info->prototype_shared_closure_info());
+      auto closure_ctx = closure_info->context();
+      // We already have closure infos on this prototype, this means we already
+      // called SetPrototypeProperties on it and some closures were set up. We
+      // can only take the lazy closure path it the context is the same.
+      if (closure_ctx == *context) {
+        // fast path
+        shared->set_feedeback_slot(current_slot);
+      } else {
+        // not lazy allocation
+        DirectHandle<FeedbackCell> feedback_cell(
+            feedback_cell_array->get(current_slot), isolate);
+        value = Factory::JSFunctionBuilder{isolate, shared, context}
+                    .set_feedback_cell(feedback_cell)
+                    .set_allocation_type(AllocationType::kYoung)
+                    .Build();
+      }
+    } else {
+      // We do not have closure_info
+      DCHECK_EQ(current_slot, start_slot);
+      proto_info->set_prototype_shared_closure_info(
+          *isolate->factory()->NewPrototypeSharedClosureInfo(
+              *context, *feedback_cell_array));
+      shared->set_feedeback_slot(current_slot);
+    }
     ++current_slot;
   }
 
@@ -632,8 +659,15 @@ static MaybeDirectHandle<Object> SetPrototypePropertiesSlow(
     DirectHandle<Object> value(object_boilerplate_description->value(index),
                                isolate);
 
-    value = InstantiateIfSharedFunctionInfo(context, isolate, value,
-                                            feedback_cell_array, current_slot);
+    if (DirectHandle<SharedFunctionInfo> shared;
+        TryCast<SharedFunctionInfo>(value, &shared)) {
+      DirectHandle<FeedbackCell> feedback_cell(
+          feedback_cell_array->get(current_slot), isolate);
+      value = Factory::JSFunctionBuilder{isolate, shared, context}
+                  .set_feedback_cell(feedback_cell)
+                  .set_allocation_type(AllocationType::kYoung)
+                  .Build();
+    }
 
     RETURN_ON_EXCEPTION(
         isolate, Runtime::SetObjectProperty(isolate, Cast<JSAny>(proto), key,
@@ -690,6 +724,7 @@ RUNTIME_FUNCTION(Runtime_SetPrototypeProperties) {
   DirectHandle<ClosureFeedbackCellArray> feedback_cell_array =
       args.at<ClosureFeedbackCellArray>(2);
   int current_slot = args.smi_value_at(3);
+  int start_slot = current_slot;
 
   // Proxy and any non-function not welcome
   if (!IsJSFunction(*obj)) {
@@ -743,8 +778,9 @@ RUNTIME_FUNCTION(Runtime_SetPrototypeProperties) {
       DirectHandle<Object> value(object_boilerplate_description->value(index),
                                  isolate);
 
-      value = InstantiateIfSharedFunctionInfo(
-          context, isolate, value, feedback_cell_array, current_slot);
+      value = InstantiateIfSharedFunctionInfo(context, isolate, js_proto, value,
+                                              feedback_cell_array, start_slot,
+                                              current_slot);
 
       DirectHandle<String> name = Cast<String>(key);
       DCHECK(!name->IsArrayIndex());
@@ -779,8 +815,9 @@ RUNTIME_FUNCTION(Runtime_SetPrototypeProperties) {
                          feedback_cell_array, current_slot, index));
       }
       DCHECK(!IsTheHole(*value));
-      value = InstantiateIfSharedFunctionInfo(
-          context, isolate, value, feedback_cell_array, current_slot);
+      value = InstantiateIfSharedFunctionInfo(context, isolate, js_proto, value,
+                                              feedback_cell_array, start_slot,
+                                              current_slot);
       DirectHandle<String> name = Cast<String>(key);
       JSObject::SetOwnPropertyIgnoreAttributes(js_proto, name, value, NONE)
           .Check();

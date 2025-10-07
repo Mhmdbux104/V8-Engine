@@ -927,7 +927,7 @@ class SharedFunctionInfoWrapper : public TrustedObject {
   OBJECT_CONSTRUCTORS(SharedFunctionInfoWrapper, TrustedObject);
 };
 
-static constexpr int kStaticRootsSFISize = 48;
+static constexpr int kStaticRootsSFISize = 52;
 #ifdef V8_STATIC_ROOTS
 static_assert(SharedFunctionInfo::kSize == kStaticRootsSFISize);
 #endif  // V8_STATIC_ROOTS
