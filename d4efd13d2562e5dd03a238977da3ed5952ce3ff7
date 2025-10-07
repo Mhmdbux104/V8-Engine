@@ -33,6 +33,24 @@
       "message": "?\n```suggestion\n  //   \u003cconstants\u003e\n  // L:\n```",
       "revId": "d4efd13d2562e5dd03a238977da3ed5952ce3ff7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "712801a8_eb194c30",
+        "filename": "src/codegen/riscv/constant-pool-riscv.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 4166594
+      },
+      "writtenOn": "2025-10-07T10:43:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8ebd59bf_b4d3378b",
+      "revId": "d4efd13d2562e5dd03a238977da3ed5952ce3ff7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
