@@ -31,10 +31,15 @@ void Builtins::Generate_LoadICTrampoline(compiler::CodeAssemblerState* state) {
   AccessorAssembler assembler(state);
   assembler.GenerateLoadICTrampoline();
 }
-void Builtins::Generate_LoadICBaseline(compiler::CodeAssemblerState* state) {
-  AccessorAssembler assembler(state);
-  assembler.GenerateLoadICBaseline();
-}
+
+#define GENERATE_LOAD_IC_BASELINE(Name, ...)                            \
+  void Builtins::Generate_##Name(compiler::CodeAssemblerState* state) { \
+    AccessorAssembler assembler(state);                                 \
+    assembler.Generate##Name();                                         \
+  }
+BUILTIN_LOAD_IC_BASELINE_LIST(GENERATE_LOAD_IC_BASELINE)
+#undef GENERATE_LOAD_IC_BASELINE
+
 void Builtins::Generate_LoadICTrampoline_Megamorphic(
     compiler::CodeAssemblerState* state) {
   AccessorAssembler assembler(state);

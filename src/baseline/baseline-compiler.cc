@@ -948,9 +948,21 @@ void BaselineCompiler::VisitMov() {
 }
 
 void BaselineCompiler::VisitGetNamedProperty() {
-  CallBuiltin<Builtin::kLoadICBaseline>(RegisterOperand(0),  // object
-                                        Constant<Name>(1),   // name
-                                        IndexAsTagged(2));   // slot
+#if V8_TARGET_ARCH_X64 || V8_TARGET_ARCH_ARM64
+  if (v8_flags.sparkplug_plus) {
+    CallBuiltin<Builtin::kLoadICBaseline>(RegisterOperand(0),  // object
+                                          Constant<Name>(1),   // name
+                                          IndexAsTagged(2));   // slot
+  } else {
+    CallBuiltin<Builtin::kLoadICGenericBaseline>(RegisterOperand(0),  // object
+                                                 Constant<Name>(1),   // name
+                                                 IndexAsTagged(2));   // slot
+  }
+#else
+  CallBuiltin<Builtin::kLoadICGenericBaseline>(RegisterOperand(0),  // object
+                                               Constant<Name>(1),   // name
+                                               IndexAsTagged(2));   // slot
+#endif  // V8_TARGET_ARCH_X64 || V8_TARGET_ARCH_ARM64
 }
 
 void BaselineCompiler::VisitGetNamedPropertyFromSuper() {
