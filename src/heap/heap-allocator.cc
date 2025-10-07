@@ -128,14 +128,14 @@ constexpr AllocationSpace AllocationTypeToGCSpace(AllocationType type) {
 
 }  // namespace
 
-AllocationResult HeapAllocator::AllocateRawWithLightRetrySlowPath(
+AllocationResult HeapAllocator::RetryAllocateRawLightSlowPath(
     int size, AllocationType allocation, AllocationOrigin origin,
     AllocationAlignment alignment, AllocationHint hint) {
   auto Allocate = [&]() {
     return AllocateRaw(size, allocation, origin, alignment, hint);
   };
 
-  return AllocateRawWithLightRetrySlowPath(Allocate, allocation);
+  return RetryAllocateRawLightSlowPath(Allocate, allocation);
 }
 
 void HeapAllocator::CollectGarbage(
@@ -155,13 +155,13 @@ void HeapAllocator::CollectGarbage(
   }
 }
 
-AllocationResult HeapAllocator::AllocateRawWithRetryOrFailSlowPath(
+AllocationResult HeapAllocator::RetryAllocateRawOrFailSlowPath(
     int size, AllocationType allocation, AllocationOrigin origin,
     AllocationAlignment alignment, AllocationHint hint) {
   auto Allocate = [&]() {
     return AllocateRaw(size, allocation, origin, alignment, hint);
   };
-  return AllocateRawWithRetryOrFailSlowPath(Allocate, allocation);
+  return RetryAllocateRawOrFailSlowPath(Allocate, allocation);
 }
 
 void HeapAllocator::CollectAllAvailableGarbage(AllocationType allocation) {
@@ -446,6 +446,16 @@ Heap* HeapAllocator::heap_for_allocation(AllocationType allocation) {
   } else {
     return heap_;
   }
+}
+
+bool HeapAllocator::RetryCustomAllocate(base::FunctionRef<bool()> allocate,
+                                        AllocationType allocation) {
+  return RetryAllocateRawSlowPath(std::move(allocate), allocation);
+}
+
+bool HeapAllocator::RetryCustomAllocateOrFail(
+    base::FunctionRef<bool()> allocate, AllocationType allocation) {
+  return RetryAllocateRawOrFailSlowPath(std::move(allocate), allocation);
 }
 
 #if V8_VERIFY_WRITE_BARRIERS
