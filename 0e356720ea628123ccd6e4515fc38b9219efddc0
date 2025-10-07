@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1548b236_26b57508",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2025-10-07T16:40:09Z",
+      "side": 1,
+      "message": "Hi,\n\nWhile working with an Android device configured with 16k page sizes, I noticed builtins were not always remapped because of 4k being hard-coded. This avoids falling back to memcpy() so in practice it decreases memory consumption by ~2M, in exchange for a bit of alignment in the binary.\n\nI took the opportunity to also set the largest alignment for non-android linux, where up to a up to 64k page size can be supported.\n\nWDYT?\n\nThanks,\nPierre",
+      "revId": "0e356720ea628123ccd6e4515fc38b9219efddc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
