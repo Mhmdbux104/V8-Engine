@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d39085c4_1d8e68e0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-10-07T16:15:44Z",
+      "side": 1,
+      "message": "Let me try to submit manually here. We have seen `linux-rel` to be flaky from time to time.",
+      "revId": "d0eef0d0816ec90dbcaa5ed1a4bf4e6d6f505e6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
