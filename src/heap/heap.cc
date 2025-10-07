@@ -1244,7 +1244,7 @@ void Heap::HandleGCRequest() {
   } else if (HighMemoryPressure()) {
     CheckMemoryPressure();
   } else if (CollectionRequested()) {
-    CheckCollectionRequested();
+    CollectGarbageForBackground(main_thread_local_heap_);
   } else if (incremental_marking()->MajorCollectionRequested()) {
     CollectAllGarbage(current_gc_flags_,
                       GarbageCollectionReason::kFinalizeMarkingViaStackGuard,
@@ -1301,9 +1301,11 @@ void Heap::StartMinorMSConcurrentMarkingIfNeeded() {
 
 void Heap::CollectAllGarbage(GCFlags gc_flags,
                              GarbageCollectionReason gc_reason,
-                             const v8::GCCallbackFlags gc_callback_flags) {
+                             const v8::GCCallbackFlags gc_callback_flags,
+                             PerformHeapLimitCheck check_heap_limit_reached) {
   current_gc_flags_ = gc_flags;
-  CollectGarbage(OLD_SPACE, gc_reason, gc_callback_flags);
+  CollectGarbage(OLD_SPACE, gc_reason, gc_callback_flags,
+                 check_heap_limit_reached);
   DCHECK_EQ(GCFlags(GCFlag::kNoFlags), current_gc_flags_);
 }
 
@@ -1414,6 +1416,8 @@ void Heap::CollectAllAvailableGarbage(GarbageCollectionReason gc_reason) {
       v8_flags.heap_snapshot_on_oom) {
     heap_profiler()->WriteSnapshotToDiskAfterGC();
   }
+
+  collection_barrier_->ResumeThreadsAwaitingLastResortCollection();
 }
 
 void Heap::PreciseCollectAllGarbage(GCFlags gc_flags,
@@ -2193,7 +2197,7 @@ template V8_EXPORT_PRIVATE void Heap::CopyRange<MaybeObjectSlot>(
     MaybeObjectSlot src_slot, int len, WriteBarrierMode mode);
 
 bool Heap::CollectionRequested() {
-  return collection_barrier_->WasGCRequested();
+  return collection_barrier_->RequestedGC().has_value();
 }
 
 void Heap::CollectGarbageWithRetry(AllocationSpace space, GCFlags gc_flags,
@@ -2206,17 +2210,20 @@ void Heap::CollectGarbageWithRetry(AllocationSpace space, GCFlags gc_flags,
 
 void Heap::CollectGarbageForBackground(LocalHeap* local_heap) {
   CHECK(local_heap->is_main_thread());
-  CollectGarbageWithRetry(OLD_SPACE, current_gc_flags_,
-                          GarbageCollectionReason::kBackgroundAllocationFailure,
-                          current_gc_callback_flags_);
-}
-
-void Heap::CheckCollectionRequested() {
-  if (!CollectionRequested()) return;
-
-  CollectAllGarbage(current_gc_flags_,
-                    GarbageCollectionReason::kBackgroundAllocationFailure,
-                    current_gc_callback_flags_);
+  auto requested_gc = collection_barrier_->RequestedGC();
+  if (!requested_gc) {
+    return;
+  }
+  switch (*requested_gc) {
+    case RequestedGCKind::kMajor:
+      CollectAllGarbage(current_gc_flags_,
+                        GarbageCollectionReason::kBackgroundAllocationFailure,
+                        kNoGCCallbackFlags, PerformHeapLimitCheck::kNo);
+      break;
+    case RequestedGCKind::kLastResort:
+      CollectAllAvailableGarbage(GarbageCollectionReason::kLastResort);
+      break;
+  }
 }
 
 void Heap::UpdateSurvivalStatistics(int start_new_space_size) {
@@ -2493,6 +2500,45 @@ bool Heap::CollectGarbageFromAnyThread(LocalHeap* local_heap,
       return false;
     }
   }
+}
+
+bool Heap::CollectAllAvailableGarbageFromAnyThread(
+    LocalHeap* local_heap, GarbageCollectionReason gc_reason) {
+  DCHECK(local_heap->IsRunning());
+
+  if (isolate() == local_heap->heap()->isolate() &&
+      local_heap->is_main_thread()) {
+    CollectAllAvailableGarbage(gc_reason);
+    return true;
+  } else {
+    if (!collection_barrier_->TryRequestLastResortGC()) return false;
+
+    const LocalHeap::ThreadState old_state =
+        main_thread_local_heap()->state_.SetCollectionRequested();
+
+    if (old_state.IsRunning()) {
+      const bool performed_gc =
+          collection_barrier_->AwaitCollectionBackground(local_heap);
+      return performed_gc;
+    } else {
+      DCHECK(old_state.IsParked());
+      return false;
+    }
+  }
+}
+
+bool Heap::CollectAllAvailableGarbageShared(LocalHeap* local_heap,
+                                            GarbageCollectionReason gc_reason) {
+  DCHECK(isolate()->has_shared_space());
+
+  if (V8_UNLIKELY(!deserialization_complete_)) {
+    CHECK(always_allocate());
+    FatalProcessOutOfMemory("GC during deserialization");
+  }
+
+  Isolate* shared_space_isolate = isolate()->shared_space_isolate();
+  return shared_space_isolate->heap()->CollectAllAvailableGarbageFromAnyThread(
+      local_heap, gc_reason);
 }
 
 void Heap::CompleteSweepingYoung() {
@@ -6059,7 +6105,8 @@ class StressConcurrentAllocationTask : public CancelableTask {
             WritableFreeSpace::ForNonExecutableMemory(result.ToAddress(),
                                                       kSmallObjectSize));
       } else {
-        heap->CollectGarbageFromAnyThread(&local_heap);
+        heap->CollectGarbageFromAnyThread(
+            &local_heap, GarbageCollectionReason::kBackgroundAllocationFailure);
       }
 
       result = local_heap.AllocateRaw(kMediumObjectSize, AllocationType::kOld,
@@ -6070,7 +6117,8 @@ class StressConcurrentAllocationTask : public CancelableTask {
             WritableFreeSpace::ForNonExecutableMemory(result.ToAddress(),
                                                       kMediumObjectSize));
       } else {
-        heap->CollectGarbageFromAnyThread(&local_heap);
+        heap->CollectGarbageFromAnyThread(
+            &local_heap, GarbageCollectionReason::kBackgroundAllocationFailure);
       }
 
       result = local_heap.AllocateRaw(kLargeObjectSize, AllocationType::kOld,
@@ -6081,7 +6129,8 @@ class StressConcurrentAllocationTask : public CancelableTask {
             WritableFreeSpace::ForNonExecutableMemory(result.ToAddress(),
                                                       kLargeObjectSize));
       } else {
-        heap->CollectGarbageFromAnyThread(&local_heap);
+        heap->CollectGarbageFromAnyThread(
+            &local_heap, GarbageCollectionReason::kBackgroundAllocationFailure);
       }
       local_heap.Safepoint();
     }
