@@ -9,6 +9,13 @@ bitfield struct PrototypeInfoFlags extends uint31 {
 const kPrototypeInfoCachedHandlerCount: constexpr int31
     generates 'PrototypeInfo::kCachedHandlerCount';
 
+extern class PrototypeSharedClosureInfo extends Struct {
+  // Context in which closure(s) where defined
+  context: Context;
+
+  closure_feedback_cell_array: ClosureFeedbackCellArray;
+}
+
 extern class PrototypeInfo extends Struct {
   // [module_namespace]: A backpointer to JSModuleNamespace from its
   // PrototypeInfo (or undefined). This field is only used for JSModuleNamespace
@@ -21,6 +28,10 @@ extern class PrototypeInfo extends Struct {
   prototype_users: WeakArrayList|Zero;
 
   prototype_chain_enum_cache: FixedArray|Zero|Undefined;
+
+  // Use by SetPrototypeProperties Bytecode to store infos for lazy allocation
+  // of closures
+  prototype_shared_closure_info: PrototypeSharedClosureInfo;
 
   // [registry_slot]: Slot in prototype's user registry where this user
   // is stored. Returns UNREGISTERED if this prototype has not been registered.

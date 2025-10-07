@@ -650,6 +650,10 @@ static bool IsDefaultFunctionPrototype(DirectHandle<JSObject> js_proto,
   // Object function prototype's map.
   Tagged<Map> proto_map = js_proto->map();
 
+  Tagged<PrototypeInfo> proto_info =
+      Cast<PrototypeInfo>(proto_map->prototype_info());
+  proto_info->PrototypeInfoPrint(std::cout);
+
   // Check that given function.prototype object has a default initial state:
   // it's extensible.
   if (!proto_map->is_extensible()) {
