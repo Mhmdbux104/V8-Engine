@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e075ccc9_66067370",
+        "filename": "test/fuzzer/wasm/module/regress-449299112.wasm",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-10-07T09:43:39Z",
+      "side": 0,
+      "message": "I assume this gets picked up automatically by our tests?",
+      "revId": "f3a5565df877474e80a060f1dd1968b117f5b016",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
