@@ -190,6 +190,30 @@
       },
       "revId": "4840c92a810dcc62f40b624797fcb2b703526eb3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d104e36_b722e0a8",
+        "filename": "src/compiler/turboshaft/builtin-call-descriptors.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2025-10-07T10:13:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f01db083_7c68281b",
+      "range": {
+        "startLine": 69,
+        "startChar": 2,
+        "endLine": 69,
+        "endChar": 23
+      },
+      "revId": "4840c92a810dcc62f40b624797fcb2b703526eb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
