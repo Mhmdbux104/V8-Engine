@@ -111,6 +111,30 @@
       },
       "revId": "fab23103fa9c1eb7fcada9fb04cdf1720b3e1747",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "865af53a_d165d3b7",
+        "filename": "test/cctest/test-accessors.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2025-10-07T12:41:22Z",
+      "side": 1,
+      "message": "I added now comments to all defined constants that say that the constant was picked arbitrarily, and in which range the value was picked arbitrarily. If someone wants to write new tests using v8::External, then they should see in other tests how they can pick their own constants.\n\nAn alternative would be to define a global enum to define tags for tests, but this seems to me like a complex solution for a non-issue, as in tests any tag value is fine.",
+      "parentUuid": "11dd4da7_35d884f1",
+      "range": {
+        "startLine": 148,
+        "startChar": 56,
+        "endLine": 148,
+        "endChar": 57
+      },
+      "revId": "fab23103fa9c1eb7fcada9fb04cdf1720b3e1747",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
