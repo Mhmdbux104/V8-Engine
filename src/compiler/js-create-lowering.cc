@@ -662,7 +662,7 @@ Reduction JSCreateLowering::ReduceJSCreateArray(Node* node) {
   ElementsKind elements_kind = initial_map->elements_kind();
   if (site_ref) {
     elements_kind = site_ref->GetElementsKind();
-    can_inline_call = site_ref->CanInlineCall();
+    can_inline_call = site_ref->IsSpeculationEnabled();
     allocation = dependencies()->DependOnPretenureMode(*site_ref);
     dependencies()->DependOnElementsKind(*site_ref);
   } else {

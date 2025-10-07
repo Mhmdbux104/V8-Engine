@@ -132,10 +132,10 @@ RUNTIME_FUNCTION(Runtime_NewArray) {
   if (!site.is_null()) {
     if ((old_kind != array->GetElementsKind() || !can_use_type_feedback ||
          !can_inline_array_constructor)) {
-      // The arguments passed in caused a transition. This kind of complexity
-      // can't be dealt with in the inlined optimized array constructor case.
-      // We must mark the allocationsite as un-inlinable.
-      site->SetDoNotInlineCall();
+      // The arguments passed in caused a transition. This may cause a deopt
+      // when speculating on the elements_kind when inlining the array
+      // constructor. Disable speculation to avoid deopt loops.
+      site->SetSpeculationDisabled();
     }
   }
 

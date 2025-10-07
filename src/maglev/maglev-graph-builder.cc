@@ -12228,11 +12228,11 @@ MaybeReduceResult MaglevGraphBuilder::TryReduceConstructArrayConstructor(
 
   // Tells whether we are protected by either the {site} or a
   // call speculation bit to do certain speculative optimizations.
-  bool can_inline_call = false;
+  bool can_inline_call;
   AllocationType allocation_type = AllocationType::kYoung;
 
   if (maybe_allocation_site) {
-    can_inline_call = maybe_allocation_site->CanInlineCall();
+    can_inline_call = maybe_allocation_site->IsSpeculationEnabled();
     allocation_type =
         broker()->dependencies()->DependOnPretenureMode(*maybe_allocation_site);
     broker()->dependencies()->DependOnElementsKind(*maybe_allocation_site);
