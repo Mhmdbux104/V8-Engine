@@ -1309,6 +1309,8 @@ template <bool is_element>
 LookupIterator::State LookupIterator::LookupInSpecialHolder(
     Tagged<Map> const map, Tagged<JSReceiver> const holder) {
   static_assert(INTERCEPTOR == BEFORE_PROPERTY);
+  // std::cout << name_ << std::endl;
+  Print(*name_);
   switch (state_) {
     case NOT_FOUND:
       if (IsJSProxyMap(map)) {
@@ -1362,6 +1364,19 @@ LookupIterator::State LookupIterator::LookupInSpecialHolder(
   UNREACHABLE();
 }
 
+// static Tagged<Object> InstantiateIfSharedFunctionInfo(
+//     DirectHandle<Context> context, Isolate* isolate,
+//     DirectHandle<SharedFunctionInfo> shared,
+//     DirectHandle<ClosureFeedbackCellArray> feedback_cell_array,
+//     int current_slot) {
+//   DirectHandle<FeedbackCell> feedback_cell(
+//       feedback_cell_array->get(current_slot), isolate);
+//   return *(Factory::JSFunctionBuilder{isolate, shared, context}
+//                .set_feedback_cell(feedback_cell)
+//                .set_allocation_type(AllocationType::kYoung)
+//                .Build());
+// }
+
 template <bool is_element>
 LookupIterator::State LookupIterator::LookupInRegularHolder(
     Tagged<Map> const map, Tagged<JSReceiver> const holder) {
@@ -1399,6 +1414,27 @@ LookupIterator::State LookupIterator::LookupInRegularHolder(
       number_ = dict->FindEntry(isolate(), *name_);
       if (number_.is_not_found()) return NotFound(holder);
       property_details_ = dict->DetailsAt(number_);
+
+      // START: Draft Code
+      auto value = dict->ValueAt(number_);
+      if (holder->map()->has_prototype_info()) {
+        if (IsSharedFunctionInfo(value)) {
+          auto SFI = Cast<SharedFunctionInfo>(value);
+          auto proto_info =
+              Cast<PrototypeInfo>(holder->map()->prototype_info());
+          DirectHandle<Context> context;  // get from proto_info
+          DirectHandle<ClosureFeedbackCellArray>
+              feedback_cell_array;  // get from proto_info
+          int current_slot;  // Well, Where to store this? What if used at
+                             // different source location?
+          value = InstantiateIfSharedFunctionInfo(
+              context, isolate(),
+              DirectHandle<SharedFunctionInfo>::New(SFI, isolate()),
+              feedback_cell_array, current_slot);
+        }
+      }
+      // END: Draft Code
+
     } else {
       Tagged<NameDictionary> dict = holder->property_dictionary(isolate_);
       number_ = dict->FindEntry(isolate(), name_);
