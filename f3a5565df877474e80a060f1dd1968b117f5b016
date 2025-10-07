@@ -16,6 +16,24 @@
       "message": "I assume this gets picked up automatically by our tests?",
       "revId": "f3a5565df877474e80a060f1dd1968b117f5b016",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33587132_e820d81b",
+        "filename": "test/fuzzer/wasm/module/regress-449299112.wasm",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-10-07T09:54:40Z",
+      "side": 0,
+      "message": "Yes, this is run as a unittest on the fuzzer.",
+      "parentUuid": "e075ccc9_66067370",
+      "revId": "f3a5565df877474e80a060f1dd1968b117f5b016",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
