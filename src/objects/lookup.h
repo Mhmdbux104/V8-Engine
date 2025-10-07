@@ -360,6 +360,9 @@ class V8_EXPORT_PRIVATE LookupIterator final {
                                                    Configuration configuration,
                                                    DirectHandle<Name> name);
 
+  template <typename TaggedDictType>
+  void AllocateLazyClosureIfNeeded(TaggedDictType dict,
+                                   Tagged<JSReceiver> const holder);
   Tagged<JSReceiver> GetRootForNonJSReceiver() const;
 
   State NotFound(Tagged<JSReceiver> const holder) const;

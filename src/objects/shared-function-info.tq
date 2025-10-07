@@ -117,6 +117,7 @@ extern class SharedFunctionInfo extends HeapObject {
   // TODO(dinfuehr): Merge this field with function_literal_id to save memory.
   age: uint16;
   padding: uint16;
+  feedeback_slot: uint32;
 }
 
 // A wrapper around a SharedFunctionInfo in trusted space.

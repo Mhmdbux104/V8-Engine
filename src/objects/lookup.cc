@@ -1315,6 +1315,8 @@ template <bool is_element>
 LookupIterator::State LookupIterator::LookupInSpecialHolder(
     Tagged<Map> const map, Tagged<JSReceiver> const holder) {
   static_assert(INTERCEPTOR == BEFORE_PROPERTY);
+  // std::cout << name_ << std::endl;
+  Print(*name_);
   switch (state_) {
     case NOT_FOUND:
       if (IsJSProxyMap(map)) {
@@ -1349,6 +1351,7 @@ LookupIterator::State LookupIterator::LookupInSpecialHolder(
         has_property_ = true;
         switch (property_details_.kind()) {
           case v8::internal::PropertyKind::kData:
+            AllocateLazyClosureIfNeeded(dict, holder);
             return DATA;
           case v8::internal::PropertyKind::kAccessor:
             return ACCESSOR;
@@ -1366,6 +1369,53 @@ LookupIterator::State LookupIterator::LookupInSpecialHolder(
       UNREACHABLE();
   }
   UNREACHABLE();
+}
+
+static Tagged<Object> InstantiateIfSharedFunctionInfo(
+    DirectHandle<Context> context, Isolate* isolate,
+    DirectHandle<SharedFunctionInfo> shared,
+    DirectHandle<ClosureFeedbackCellArray> feedback_cell_array,
+    int current_slot) {
+  DirectHandle<FeedbackCell> feedback_cell(
+      feedback_cell_array->get(current_slot), isolate);
+  return *(Factory::JSFunctionBuilder{isolate, shared, context}
+               .set_feedback_cell(feedback_cell)
+               .set_allocation_type(AllocationType::kYoung)
+               .Build());
+}
+template <typename TaggedDictType>
+void LookupIterator::AllocateLazyClosureIfNeeded(
+    TaggedDictType dict, Tagged<JSReceiver> const holder) {
+  // START: Draft Code
+  auto value = dict->ValueAt(number_);
+  if (holder->map()->is_prototype_map() &&
+      holder->map()->has_prototype_info()) {
+    if (IsSharedFunctionInfo(value)) {
+      auto SFI = Cast<SharedFunctionInfo>(value);
+      if (IsPrototypeInfo(holder->map()->prototype_info())) {
+        Tagged<PrototypeInfo> proto_info =
+            Cast<PrototypeInfo>(holder->map()->prototype_info());
+        if (IsPrototypeSharedClosureInfo(
+                proto_info->prototype_shared_closure_info())) {
+          Tagged<Context> context =
+              Cast<PrototypeSharedClosureInfo>(
+                  proto_info->prototype_shared_closure_info())
+                  ->context();
+          Tagged<ClosureFeedbackCellArray> feedback_cell_array =
+              Cast<PrototypeSharedClosureInfo>(
+                  proto_info->prototype_shared_closure_info())
+                  ->closure_feedback_cell_array();
+          value = InstantiateIfSharedFunctionInfo(
+              DirectHandle<Context>::New(context, isolate()), isolate(),
+              DirectHandle<SharedFunctionInfo>::New(SFI, isolate()),
+              DirectHandle<ClosureFeedbackCellArray>::New(feedback_cell_array,
+                                                          isolate()),
+              SFI->feedeback_slot());
+        }
+      }
+    }
+  }
+  // END: Draft Code
 }
 
 template <bool is_element>
@@ -1405,11 +1455,13 @@ LookupIterator::State LookupIterator::LookupInRegularHolder(
       number_ = dict->FindEntry(isolate(), *name_);
       if (number_.is_not_found()) return NotFound(holder);
       property_details_ = dict->DetailsAt(number_);
+      AllocateLazyClosureIfNeeded(dict, holder);
     } else {
       Tagged<NameDictionary> dict = holder->property_dictionary(isolate_);
       number_ = dict->FindEntry(isolate(), name_);
       if (number_.is_not_found()) return NotFound(holder);
       property_details_ = dict->DetailsAt(number_);
+      AllocateLazyClosureIfNeeded(dict, holder);
     }
   }
   has_property_ = true;
