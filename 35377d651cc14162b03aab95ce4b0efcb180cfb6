@@ -16,6 +16,23 @@
       "message": "All done, ptala.",
       "revId": "35377d651cc14162b03aab95ce4b0efcb180cfb6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac49b79c_b2ac9935",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-10-07T10:43:59Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "35377d651cc14162b03aab95ce4b0efcb180cfb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
