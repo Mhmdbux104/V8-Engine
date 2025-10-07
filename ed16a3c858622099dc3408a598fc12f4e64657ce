@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cade894a_d8fb5f97",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4199722
+      },
+      "writtenOn": "2025-10-07T18:21:52Z",
+      "side": 1,
+      "message": "Hi Matthias and Michael,\n\nLet\u0027s approve and merge. Thanks!",
+      "revId": "ed16a3c858622099dc3408a598fc12f4e64657ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
