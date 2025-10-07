@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f4317ff_ea8023e4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323140
+      },
+      "writtenOn": "2025-10-07T05:23:34Z",
+      "side": 1,
+      "message": "Friendly ping - I need one human (trusted contributor) to okay this.\n\nI propose [this macro](https://crrev.com/c/7006054) for now. I\u0027ll introduce something similar in Chromium.",
+      "revId": "24c84d9f1f75f66bfe076286dcaa8b66273be468",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
