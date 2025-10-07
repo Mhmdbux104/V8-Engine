@@ -951,6 +951,8 @@ class MaglevGraphBuilder {
   V(MathRound)                                 \
   V(MathSqrt)                                  \
   V(MathClz32)                                 \
+  V(MathMin)                                   \
+  V(MathMax)                                   \
   V(SetPrototypeHas)                           \
   V(StringConstructor)                         \
   V(StringFromCharCode)                        \
@@ -1013,6 +1015,12 @@ class MaglevGraphBuilder {
 
   MaybeReduceResult DoTryReduceMathRound(CallArguments& args,
                                          Float64Round::Kind kind);
+
+  template <typename EmptyGetter, typename Int32Binop, typename Float64Binop>
+  MaybeReduceResult TryReduceMathMinMax(CallArguments& args,
+                                        EmptyGetter get_empty_value,
+                                        Int32Binop int32_case,
+                                        Float64Binop float64_case);
 
   template <typename CallNode, typename... Args>
   ReduceResult AddNewCallNode(const CallArguments& args, Args&&... extra_args);
@@ -1802,6 +1810,8 @@ class MaglevGraphBuilder {
                                          ValueNode* lhs, ValueNode* rhs);
   BranchResult BuildBranchIfUint32Compare(BranchBuilder& builder, Operation op,
                                           ValueNode* lhs, ValueNode* rhs);
+  BranchResult BuildBranchIfFloat64Compare(BranchBuilder& builder, Operation op,
+                                           ValueNode* lhs, ValueNode* rhs);
   BranchResult BuildBranchIfUndefinedOrNull(BranchBuilder& builder,
                                             ValueNode* node);
   BranchResult BuildBranchIfUndetectable(BranchBuilder& builder,
@@ -1821,6 +1831,9 @@ class MaglevGraphBuilder {
 
   ValueNode* BuildInt32Max(ValueNode* a, ValueNode* b);
   ValueNode* BuildInt32Min(ValueNode* a, ValueNode* b);
+
+  ValueNode* BuildFloat64Max(ValueNode* a, ValueNode* b);
+  ValueNode* BuildFloat64Min(ValueNode* a, ValueNode* b);
 
   ReduceResult SelectReduction(
       base::FunctionRef<BranchResult(BranchBuilder&)> cond,
