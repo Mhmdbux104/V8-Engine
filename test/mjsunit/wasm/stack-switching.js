@@ -11,8 +11,8 @@ let sig_v_v = builder.addType(kSig_v_v);
 let cont_index = builder.addCont(sig_v_v);
 let gc_index = builder.addImport("m", "gc", kSig_v_v);
 builder.addExport("gc", gc_index);
-let suspending_index = builder.addImport("m", "suspending", sig_v_v);
-builder.addExport("suspending", suspending_index);
+let jspi_suspending_index = builder.addImport("m", "jspi_suspending", sig_v_v);
+builder.addExport("jspi_suspending", jspi_suspending_index);
 let call_next_from_js_index =
     builder.addImport("m", "call_next_from_js", kSig_v_v);
 builder.addExport("call_next_from_js", call_next_from_js_index);
@@ -96,10 +96,14 @@ builder.addFunction("throw_exn", kSig_v_v)
     .addBody([
         kExprThrow, tag_index
     ]).exportFunc();
+builder.addFunction("suspend", kSig_v_v)
+    .addBody([
+        kExprSuspend, tag_index
+    ]).exportFunc();
 let instance;
 instance = builder.instantiate( {m: {
   gc,
-  suspending: new WebAssembly.Suspending(() => {}),
+  jspi_suspending: new WebAssembly.Suspending(() => {}),
   call_next_from_js: () => instance.exports.call_stack.value.shift()(),
   get_next: () => instance.exports.call_stack.value.shift(),
   rejecting_promise: new WebAssembly.Suspending(() => Promise.reject())
@@ -141,7 +145,7 @@ instance = builder.instantiate( {m: {
   // Suspend multiple WasmFX stacks with JSPI.
   instance.exports.call_stack.value = [
       instance.exports.call_next_as_cont,
-      instance.exports.suspending
+      instance.exports.jspi_suspending
   ];
   WebAssembly.promising(instance.exports.call_next)();
 
@@ -149,7 +153,7 @@ instance = builder.instantiate( {m: {
   instance.exports.call_stack.value = [
       instance.exports.call_next_as_cont,
       instance.exports.call_next_from_js,
-      instance.exports.suspending
+      instance.exports.jspi_suspending
   ];
   assertThrowsAsync(
       WebAssembly.promising(instance.exports.call_next_as_cont)(),
@@ -160,7 +164,7 @@ instance = builder.instantiate( {m: {
       instance.exports.call_next_as_cont,
       instance.exports.call_next_from_js,
       instance.exports.call_next_as_cont,
-      instance.exports.suspending
+      instance.exports.jspi_suspending
   ];
   assertThrowsAsync(
       WebAssembly.promising(instance.exports.call_next_as_cont)(),
@@ -179,9 +183,9 @@ instance = builder.instantiate( {m: {
   print(arguments.callee.name);
 
   instance.exports.call_stack.value = [
-      instance.exports.nop,
+      instance.exports.suspend
   ];
-  instance.exports.resume_next_with_handler();
+  instance.exports.resume_next_twice();
 
   // A resume instruction within a try scope triggers interesting code paths:
   // the resume builtin call must be able to handle either exceptions or
@@ -190,6 +194,44 @@ instance = builder.instantiate( {m: {
       instance.exports.throw_exn
   ];
   instance.exports.resume_next_with_handler_and_catch_all();
+
+  instance.exports.call_stack.value = [
+      instance.exports.resume_next_with_handler_and_catch_all,
+      instance.exports.suspend
+  ];
+  instance.exports.call_next();
+})();
+
+(function TestSuspendMultipleStacks() {
+  print(arguments.callee.name);
+  instance.exports.call_stack.value = [
+      instance.exports.call_next_as_cont,
+      instance.exports.call_next_as_cont,
+      instance.exports.suspend,
+  ];
+  instance.exports.resume_next_twice();
+})();
+
+(function TestCannotSuspendJS() {
+  print(arguments.callee.name);
+  // Throw if the top WasmFX stack contains JS frames:
+  instance.exports.call_stack.value = [
+      instance.exports.call_next_as_cont,
+      instance.exports.call_next_from_js,
+      instance.exports.suspend,
+  ];
+  assertThrows(instance.exports.resume_next_with_handler,
+      WebAssembly.SuspendError);
+
+  // Throw if an intermediate stack contains JS frames.
+  instance.exports.call_stack.value = [
+      instance.exports.call_next_as_cont,
+      instance.exports.call_next_from_js,
+      instance.exports.call_next_as_cont,
+      instance.exports.suspend,
+  ];
+  assertThrows(instance.exports.resume_next_with_handler,
+      WebAssembly.SuspendError);
 })();
 
 (function TestResumeSuspendReturn() {
