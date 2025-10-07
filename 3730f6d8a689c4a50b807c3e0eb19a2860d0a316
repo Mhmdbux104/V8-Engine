@@ -16,6 +16,24 @@
       "message": "What if we add kNone here as well. I guess then we could just use the enum directly in collection_request_ as std::atomic\u003cRequestedGCKind\u003e.",
       "revId": "3730f6d8a689c4a50b807c3e0eb19a2860d0a316",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "576d738d_7702948f",
+        "filename": "src/heap/collection-barrier.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2025-10-07T17:19:36Z",
+      "side": 1,
+      "message": "\u003e What if we add kNone here as well\n\nWe could do that to avoid std::optional\n\n\u003e use the enum directly in collection_request_ as std::atomic\u003cRequestedGCKind\u003e.\n\nBut I don\u0027t think we can do that (at least simply), because we need the bitfield properties for fetch_or; std::atomic fetch_or doesn\u0027t exist on a enum T.",
+      "parentUuid": "bdacb6e7_876e8a8b",
+      "revId": "3730f6d8a689c4a50b807c3e0eb19a2860d0a316",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
