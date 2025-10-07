@@ -12,6 +12,7 @@
 #include "src/common/globals.h"
 #include "src/objects/cpp-heap-object-wrapper.h"
 #include "src/objects/heap-object.h"
+#include "src/objects/objects.h"
 
 namespace v8::internal {
 
@@ -138,8 +139,9 @@ class V8_EXPORT_PRIVATE WriteBarrier final {
 
  private:
   static inline bool IsSkipWriteBarrierMode(WriteBarrierMode mode) {
-    static_assert(SKIP_WRITE_BARRIER == 0 && SKIP_WRITE_BARRIER_SCOPE == 1);
-    return mode <= SKIP_WRITE_BARRIER_SCOPE;
+    static_assert(SKIP_WRITE_BARRIER == 0 && SKIP_WRITE_BARRIER_SCOPE == 1 &&
+                  UNSAFE_SKIP_WRITE_BARRIER == 2);
+    return mode <= UNSAFE_SKIP_WRITE_BARRIER;
   }
 
   static inline WriteBarrierMode ComputeWriteBarrierModeForObject(
