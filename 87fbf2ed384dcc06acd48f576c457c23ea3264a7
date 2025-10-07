@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0377f2e3_b1aec83c",
+        "filename": "src/heap/heap-visitor.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-10-07T12:40:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5a714ed7_dfc3a01b",
+      "revId": "87fbf2ed384dcc06acd48f576c457c23ea3264a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c2167bdf_ca8172cb",
@@ -65,6 +83,24 @@
       "writtenOn": "2025-09-30T06:06:50Z",
       "side": 1,
       "message": "It seems like we can also get rid of WeakNextHolder and directly case to `Tagged\u003cHeapObject\u003e`, right?",
+      "revId": "87fbf2ed384dcc06acd48f576c457c23ea3264a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52ed2a2b_d2fef82a",
+        "filename": "src/heap/heap-visitor.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-10-07T12:40:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c2167bdf_ca8172cb",
       "revId": "87fbf2ed384dcc06acd48f576c457c23ea3264a7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -86,6 +122,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff4a0145_36a723b3",
+        "filename": "src/heap/heap-write-barrier-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-10-07T12:40:16Z",
+      "side": 1,
+      "message": "I\u0027ll add that in a separate CL since this one is no longer using `UNSAFE_SKIP_WRITE_BARRIER`.",
+      "parentUuid": "bf6593eb_b7a4bef0",
+      "revId": "87fbf2ed384dcc06acd48f576c457c23ea3264a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "10d65d6e_5f2bad29",
@@ -99,6 +153,24 @@
       "writtenOn": "2025-09-30T06:06:50Z",
       "side": 1,
       "message": "I am not sure this condition is correct when we now also need to record OLD_TO_NEW slots. Because afaiu we need to add to OLD_TO_NEW even if compaction is disabled. At least this was the case with the ephemeron keys where I had to debug exactly this. `is_compacting()` is a bit confusing because it is only true if old space pages are evacuated but disregards pages in new space.",
+      "revId": "87fbf2ed384dcc06acd48f576c457c23ea3264a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b79b0d1a_a4e4f723",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1284,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-10-07T12:40:16Z",
+      "side": 1,
+      "message": "Done. Good point. Replaced with `return true;`",
+      "parentUuid": "10d65d6e_5f2bad29",
       "revId": "87fbf2ed384dcc06acd48f576c457c23ea3264a7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -120,6 +192,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac4934a6_0df47427",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1289,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-10-07T12:40:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6be595e3_b2b7a597",
+      "revId": "87fbf2ed384dcc06acd48f576c457c23ea3264a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "efb5ac96_9d44fe0a",
@@ -133,6 +223,24 @@
       "writtenOn": "2025-09-30T06:06:50Z",
       "side": 1,
       "message": "I guess this is unlikely because dirty JSFinalizationRegistries already survived at least one GC (we haven\u0027t added the new ones from this GC yet), so they should all get promoted in this cycle, right? So they are all OLD and usually we shouldn\u0027t need to record a single OLD_TO_NEW here. I think it would be good to add a comment for this. Can we add a DCHECK to this method here that `DCHECK(host.IsFinalizationRegistry())` holds such that once we can observe other types here as well, we are also forced to rethink through this case again?\n\nThis is probably another non-refactoring change that we should mention in the commit message.",
+      "revId": "87fbf2ed384dcc06acd48f576c457c23ea3264a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0732ff5f_02259e9d",
+        "filename": "src/heap/scavenger.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2010,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-10-07T12:40:16Z",
+      "side": 1,
+      "message": "Actually the `V8_UNLIKELY` was wrong here. It was a bad copy from elsewhere. I removed it.\n\nAdded a DCHECK for the type.",
+      "parentUuid": "efb5ac96_9d44fe0a",
       "revId": "87fbf2ed384dcc06acd48f576c457c23ea3264a7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
