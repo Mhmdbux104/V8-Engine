@@ -2448,8 +2448,8 @@ DEFINE_FLOAT(
     external_memory_max_growing_factor, 1.3,
     "When external memory limits are computed as poart of the global limits,"
     "this is the upper bound for growing factor imposed on external memory.")
-DEFINE_BOOL(gc_speed_uses_counters, false,
-            "Old gen GC speed is computed directly from gc tracer counters.")
+DEFINE_BOOL(sqrt_allocation_limits, false, "TODO")
+DEFINE_INT(sqrt_allocation_limits_k_value, 60000, "TODO.")
 DEFINE_INT(heap_growing_percent, 0,
            "specifies heap growing factor as (1 + heap_growing_percent/100)")
 DEFINE_INT(v8_os_page_size, 0, "override OS page size (in KBytes)")

@@ -2575,20 +2575,14 @@ Heap::LimitsComputationResult Heap::UpdateAllocationLimits(
       tracer()->OldGenerationSpeedInBytesPerMillisecond();
   const double v8_mutator_speed =
       tracer()->OldGenerationAllocationThroughputInBytesPerMillisecond();
-  const double v8_growing_factor = MemoryController<V8HeapTrait>::GrowingFactor(
-      this, max_old_generation_size(), v8_gc_speed, v8_mutator_speed, mode);
   const std::optional<double> embedder_gc_speed =
       tracer()->EmbedderSpeedInBytesPerMillisecond();
   const double embedder_speed =
       tracer()->EmbedderAllocationThroughputInBytesPerMillisecond();
-  const double embedder_growing_factor =
-      (embedder_gc_speed.has_value() && embedder_speed > 0)
-          ? MemoryController<GlobalMemoryTrait>::GrowingFactor(
-                this, max_global_memory_size_, embedder_gc_speed,
-                embedder_speed, mode)
-          : BaseControllerTrait::kMinGrowingFactor;
-
   const size_t new_space_capacity = NewSpaceTargetCapacity();
+
+  size_t preliminary_old_generation_allocation_limit;
+  size_t preliminary_global_allocation_limit;
 
 #if defined(V8_USE_PERFETTO)
   TRACE_COUNTER(
@@ -2597,7 +2591,7 @@ Heap::LimitsComputationResult Heap::UpdateAllocationLimits(
       new_space_capacity);
   TRACE_COUNTER(TRACE_DISABLED_BY_DEFAULT("v8.gc"),
                 perfetto::CounterTrack("OldGenerationSpeed", tracing_track()),
-                v8_gc_speed.value_or(0.0));
+                *v8_gc_speed);
   TRACE_COUNTER(TRACE_DISABLED_BY_DEFAULT("v8.gc"),
                 perfetto::CounterTrack("EmbedderSpeed", tracing_track()),
                 embedder_gc_speed.value_or(0.0));
@@ -2605,32 +2599,64 @@ Heap::LimitsComputationResult Heap::UpdateAllocationLimits(
 
   const size_t old_gen_consumed_bytes_at_last_gc =
       OldGenerationConsumedBytesAtLastGC();
-  const size_t preliminary_old_generation_allocation_limit =
-      MemoryController<V8HeapTrait>::BoundAllocationLimit(
-          this, old_gen_consumed_bytes_at_last_gc,
-          old_gen_consumed_bytes_at_last_gc * v8_growing_factor,
-          min_old_generation_size_, max_old_generation_size(),
-          new_space_capacity, mode);
-
-  const double global_growing_factor =
-      std::max(v8_growing_factor, embedder_growing_factor);
-  const double external_growing_factor =
-      std::min(global_growing_factor,
-               v8_flags.external_memory_max_growing_factor.value());
-  DCHECK_GT(global_growing_factor, 0);
-  DCHECK_GT(external_growing_factor, 0);
   const size_t global_consumed_bytes_at_last_gc = GlobalConsumedBytesAtLastGC();
-  const size_t preliminary_global_allocation_limit =
-      MemoryController<GlobalMemoryTrait>::BoundAllocationLimit(
-          this, global_consumed_bytes_at_last_gc,
-          (old_gen_consumed_bytes_at_last_gc + embedder_size_at_last_gc_) *
-                  global_growing_factor +
-              (v8_flags.external_memory_accounted_in_global_limit
-                   ? external_memory_.low_since_mark_compact() *
-                         external_growing_factor
-                   : 0),
-          min_global_memory_size_, max_global_memory_size_, new_space_capacity,
-          mode);
+
+  const double global_mutator_speed = v8_mutator_speed + embedder_speed;
+  if (v8_flags.sqrt_allocation_limits) {
+    preliminary_old_generation_allocation_limit =
+        MemoryController<V8HeapTrait>::BoundAllocationLimit(
+            this, old_gen_consumed_bytes_at_last_gc,
+            old_gen_consumed_bytes_at_last_gc +
+                v8_flags.sqrt_allocation_limits_k_value *
+                    sqrt(old_gen_consumed_bytes_at_last_gc *
+                         global_mutator_speed / *v8_gc_speed),
+            min_old_generation_size_, max_old_generation_size(),
+            new_space_capacity, mode);
+    preliminary_global_allocation_limit =
+        MemoryController<GlobalMemoryTrait>::BoundAllocationLimit(
+            this, global_consumed_bytes_at_last_gc,
+            global_consumed_bytes_at_last_gc +
+                v8_flags.sqrt_allocation_limits_k_value *
+                    sqrt(global_consumed_bytes_at_last_gc *
+                         global_mutator_speed / *v8_gc_speed),
+            min_global_memory_size_, max_global_memory_size_,
+            new_space_capacity, mode);
+  } else {
+    double v8_growing_factor = MemoryController<V8HeapTrait>::GrowingFactor(
+        this, max_old_generation_size(), v8_gc_speed, v8_mutator_speed, mode);
+    double embedder_growing_factor =
+        (embedder_gc_speed.has_value() && embedder_speed > 0)
+            ? MemoryController<GlobalMemoryTrait>::GrowingFactor(
+                  this, max_global_memory_size_, embedder_gc_speed,
+                  embedder_speed, mode)
+            : 0;
+    double global_growing_factor =
+        std::max(v8_growing_factor, embedder_growing_factor);
+
+    preliminary_old_generation_allocation_limit =
+        MemoryController<V8HeapTrait>::BoundAllocationLimit(
+            this, old_gen_consumed_bytes_at_last_gc,
+            old_gen_consumed_bytes_at_last_gc * v8_growing_factor,
+            min_old_generation_size_, max_old_generation_size(),
+            new_space_capacity, mode);
+
+    double external_growing_factor =
+        std::min(global_growing_factor,
+                 v8_flags.external_memory_max_growing_factor.value());
+    DCHECK_GT(global_growing_factor, 0);
+    DCHECK_GT(external_growing_factor, 0);
+    preliminary_global_allocation_limit =
+        MemoryController<GlobalMemoryTrait>::BoundAllocationLimit(
+            this, global_consumed_bytes_at_last_gc,
+            (OldGenerationConsumedBytesAtLastGC() + embedder_size_at_last_gc_) *
+                    global_growing_factor +
+                (v8_flags.external_memory_accounted_in_global_limit
+                     ? external_memory_.low_since_mark_compact() *
+                           external_growing_factor
+                     : 0),
+            min_global_memory_size_, max_global_memory_size_,
+            new_space_capacity, mode);
+  }
 
   // Now enforce provided boundaries on computed/preliminary limits.
   const size_t next_old_generation_allocation_limit =
@@ -2647,9 +2673,8 @@ Heap::LimitsComputationResult Heap::UpdateAllocationLimits(
 
     json.object_start()
         .p("caller", caller)
-        .p("v8_gc_speed", v8_gc_speed.value_or(0))
+        .p("v8_gc_speed", *v8_gc_speed)
         .p("v8_mutator_speed", v8_mutator_speed)
-        .p("v8_growing_factor", v8_growing_factor)
         .p("old_gen_allocation_limit", old_generation_allocation_limit())
         .p("next_old_gen_allocation_limit",
            next_old_generation_allocation_limit)
@@ -2657,9 +2682,8 @@ Heap::LimitsComputationResult Heap::UpdateAllocationLimits(
            preliminary_old_generation_allocation_limit)
         .p("old_gen_consumed_bytes_at_last_gc",
            old_gen_consumed_bytes_at_last_gc)
-        .p("global_gc_speed", embedder_gc_speed.value_or(0))
+        .p("embedder_gc_speed", embedder_gc_speed.value_or(0))
         .p("global_mutator_speed", embedder_speed)
-        .p("global_growing_factor", embedder_growing_factor)
         .p("global_allocation_limit", global_allocation_limit())
         .p("new_global_allocation_limit", next_global_allocation_limit)
         .p("preliminary_global_allocation_limit",
@@ -5671,12 +5695,17 @@ bool Heap::ShouldExpandOldGenerationOnSlowAllocation(LocalHeap* local_heap,
   if (always_allocate()) {
     return true;
   }
-  // Under external_memory_accounted_in_global_limit, we also consider the
-  // global limit.
-  if (OldGenerationSpaceAvailable() > 0 &&
-      (!v8_flags.external_memory_accounted_in_global_limit ||
-       GlobalMemoryAvailable() > 0)) {
-    return true;
+  // Under external_memory_accounted_in_global_limit and
+  // sqrt_allocation_limits, we also consider the global limit.
+  if (v8_flags.external_memory_accounted_in_global_limit ||
+      v8_flags.sqrt_allocation_limits) {
+    if (OldGenerationSpaceAvailable() > 0 && GlobalMemoryAvailable() > 0) {
+      return true;
+    }
+  } else {
+    if (OldGenerationSpaceAvailable() > 0) {
+      return true;
+    }
   }
   // We reached the old generation or global allocation limit.
 
