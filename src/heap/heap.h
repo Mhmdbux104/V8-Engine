@@ -702,8 +702,6 @@ class Heap final {
 
   bool CollectionRequested();
 
-  void CheckCollectionRequested();
-
   void RestoreHeapLimit(size_t heap_limit) {
     // Do not set the limit lower than the live size + some slack.
     size_t min_limit = SizeOfObjects() + SizeOfObjects() / 4;
@@ -977,12 +975,21 @@ class Heap final {
   // Performs a full garbage collection.
   V8_EXPORT_PRIVATE void CollectAllGarbage(
       GCFlags gc_flags, GarbageCollectionReason gc_reason,
-      const GCCallbackFlags gc_callback_flags = kNoGCCallbackFlags);
+      const GCCallbackFlags gc_callback_flags = kNoGCCallbackFlags,
+      PerformHeapLimitCheck check_heap_limit_reached =
+          PerformHeapLimitCheck::kYes);
 
   // Last hope garbage collection. Will try to free as much memory as possible
   // with multiple rounds of garbage collection.
   V8_EXPORT_PRIVATE void CollectAllAvailableGarbage(
       GarbageCollectionReason gc_reason);
+
+  // Requests garbage collection from some other thread.
+  V8_EXPORT_PRIVATE bool CollectAllAvailableGarbageFromAnyThread(
+      LocalHeap* local_heap, GarbageCollectionReason gc_reason);
+
+  V8_EXPORT_PRIVATE bool CollectAllAvailableGarbageShared(
+      LocalHeap* local_heap, GarbageCollectionReason gc_reason);
 
   // Precise garbage collection that potentially finalizes already running
   // incremental marking before performing an atomic garbage collection.
@@ -997,9 +1004,7 @@ class Heap final {
 
   // Requests garbage collection from some other thread.
   V8_EXPORT_PRIVATE bool CollectGarbageFromAnyThread(
-      LocalHeap* local_heap,
-      GarbageCollectionReason gc_reason =
-          GarbageCollectionReason::kBackgroundAllocationFailure);
+      LocalHeap* local_heap, GarbageCollectionReason gc_reason);
 
   // Performs a GC through CollectGarbage(). However, if the GC reaches the heap
   // limit instead of crashing immediately, more and stronger GCs are performed
