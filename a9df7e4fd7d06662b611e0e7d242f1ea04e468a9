@@ -16,6 +16,40 @@
       "message": "PTAL",
       "revId": "a9df7e4fd7d06662b611e0e7d242f1ea04e468a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9015b8d_bc0ac7ff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-10-07T11:39:44Z",
+      "side": 1,
+      "message": "lgtm with comments",
+      "revId": "a9df7e4fd7d06662b611e0e7d242f1ea04e468a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2bbd6aca_0c4107c7",
+        "filename": "src/regexp/regexp-bytecodes-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-10-07T11:39:44Z",
+      "side": 1,
+      "message": "Alternatively we could make a zone-allocated copy, or pass the `bytecode` handle plus the `offset` to `CreateBitTableByteArray`. IMO that\u0027d be better for a temporary object like this.",
+      "revId": "a9df7e4fd7d06662b611e0e7d242f1ea04e468a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
