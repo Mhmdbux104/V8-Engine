@@ -276,7 +276,8 @@ class LargeObjectConcurrentAllocationThread final : public v8::base::Thread {
           kLargeObjectSize, AllocationType::kOld, AllocationOrigin::kRuntime,
           AllocationAlignment::kTaggedAligned);
       if (result.IsFailure()) {
-        heap_->CollectGarbageFromAnyThread(&local_heap);
+        heap_->CollectGarbageFromAnyThread(
+            &local_heap, GarbageCollectionReason::kBackgroundAllocationFailure);
       } else {
         Address address = result.ToAddress();
         CreateFixedArray(heap_, address, kLargeObjectSize);
