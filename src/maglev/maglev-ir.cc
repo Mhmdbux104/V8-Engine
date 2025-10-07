@@ -107,6 +107,83 @@ void NodeBase::CheckCanOverwriteWith(Opcode new_opcode,
 
 #endif  // DEBUG
 
+void NodeBase::OverwriteWith(Opcode new_opcode,
+                             std::optional<OpProperties> maybe_new_properties) {
+  OpProperties new_properties = maybe_new_properties.has_value()
+                                    ? maybe_new_properties.value()
+                                    : StaticPropertiesForOpcode(new_opcode);
+#ifdef DEBUG
+  CheckCanOverwriteWith(new_opcode, new_properties);
+#endif
+  set_opcode(new_opcode);
+  set_properties(new_properties);
+  if (new_opcode == Opcode::kDead) return;
+  int new_input_count = StaticInputCountForOpcode(new_opcode);
+  if (input_count() != new_input_count) {
+    bitfield_ = InputCountField::update(bitfield_, new_input_count);
+  }
+}
+
+void NodeBase::OverwriteWithIdentityTo(ValueNode* node) {
+  // OverwriteWith() checks if the node we're overwriting to has the same
+  // input count and the same properties. Here we don't need to do that, since
+  // overwriting with a node with property pure, we only need to check if
+  // there is at least 1 input. Since the first input is always the one
+  // closest to the input_base().
+  DCHECK_GE(input_count(), 1);
+  // Remove use of all inputs first.
+  for (Input input : inputs()) {
+    input.clear();
+  }
+  // Unfortunately we cannot remove uses from deopt frames, since these could be
+  // shared with other nodes. But we can remove uses from Identity and
+  // ReturnedValue nodes.
+  UnwrapDeoptFrames();
+
+  set_opcode(Opcode::kIdentity);
+  set_properties(StaticPropertiesForOpcode(Opcode::kIdentity));
+  bitfield_ = InputCountField::update(bitfield_, 1);
+  set_input(0, node);
+}
+
+void NodeBase::OverwriteWithReturnValue(ValueNode* node) {
+  DCHECK_EQ(opcode(), Opcode::kCallKnownJSFunction);
+  // This node might eventually be overwritten by conversion nodes which need
+  // a register snapshot.
+  DCHECK(properties().needs_register_snapshot());
+  if (node->is_tagged()) {
+    return OverwriteWithIdentityTo(node);
+  }
+
+  DCHECK_GE(input_count(), 1);
+  // Remove use of all inputs first.
+  for (Input input : inputs()) {
+    input.clear();
+  }
+  // Unfortunately we cannot remove uses from deopt frames, since these could be
+  // shared with other nodes. But we can remove uses from Identity and
+  // ReturnedValue nodes.
+  UnwrapDeoptFrames();
+
+  RegisterSnapshot registers = register_snapshot();
+  set_opcode(Opcode::kReturnedValue);
+  set_properties(StaticPropertiesForOpcode(Opcode::kReturnedValue));
+  bitfield_ = InputCountField::update(bitfield_, 1);
+  // After updating the input count, the possition of the register snapshot is
+  // wrong. We simply write a copy to the new location.
+  set_register_snapshot(registers);
+  set_input(0, node);
+}
+
+void NodeBase::UnwrapIdentityInputs() {
+  for (int i = 0; i < input_count(); i++) {
+    ValueNode* input = input_node(i);
+    if (!input) continue;
+    if (!input->Is<Identity>()) continue;
+    change_input(i, input->UnwrapIdentities());
+  }
+}
+
 std::ostream& operator<<(std::ostream& os, UseRepresentation repr) {
   switch (repr) {
     case UseRepresentation::kTagged:
@@ -167,6 +244,35 @@ void Phi::SetUseRequires31BitValue() {
       phi->SetUseRequires31BitValue();
     }
   }
+}
+
+bool Phi::IsIdentityPhi() const {
+  if (input_count() == 0) {
+    DCHECK(is_exception_phi());
+    return false;
+  }
+  if (merge_state_->is_resumable_loop()) {
+    // Resumable loops aren't always entered through the loop header, which
+    // means that they can contain Phis with a single input but this input is
+    // the backedge, and removing the Phi will mean using the backedge value
+    // instead, but it's possible that it isn't defined yet.
+    return false;
+  }
+
+  const ValueNode* first_input = input_node(0)->UnwrapIdentities();
+  const int skip_backedge = is_loop_phi() ? 1 : 0;
+  for (int i = 1; i < input_count() - skip_backedge; i++) {
+    if (input_node(i)->UnwrapIdentities() != first_input) {
+      return false;
+    }
+  }
+
+  if (!is_loop_phi()) return true;
+
+  // If the backedge if either the phi itself, or equal to the other inputs,
+  // then this is an identity phi.
+  return backedge_input().node() == this ||
+         backedge_input().node() == first_input;
 }
 
 InitialValue::InitialValue(uint64_t bitfield, interpreter::Register source)
@@ -870,8 +976,7 @@ ValueRepresentation ToValueRepresentation(MachineType type) {
 
 void CheckValueInputIs(const NodeBase* node, int i,
                        ValueRepresentation expected) {
-  const ValueNode* input = node->input(i).node();
-  DCHECK(!input->Is<Identity>());
+  const ValueNode* input = node->input(i).node()->UnwrapIdentities();
   ValueRepresentation got = input->properties().value_representation();
   bool valid = ValueRepresentationIs(got, expected);
   if (!valid) {
@@ -887,7 +992,7 @@ void CheckValueInputIs(const NodeBase* node, int i,
 }
 
 void CheckValueInputIs(const NodeBase* node, int i, Opcode expected) {
-  const ValueNode* input = node->input(i).node();
+  const ValueNode* input = node->input(i).node()->UnwrapIdentities();
   Opcode got = input->opcode();
   if (got != expected) {
     std::ostringstream str;

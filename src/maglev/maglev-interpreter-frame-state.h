@@ -72,7 +72,7 @@ class InterpreterFrameState {
                        reg == interpreter::Register::function_closure() ||
                        reg == interpreter::Register::virtual_accumulator() ||
                        reg.ToParameterIndex() >= 0);
-    return frame_[reg];
+    return frame_[reg]->Unwrap();
   }
 
   const RegisterFrameArray<ValueNode*>& frame() const { return frame_; }
@@ -376,6 +376,7 @@ class MergePointInterpreterFrameState {
     MergeDead(compilation_unit);
     // This means that this is no longer a loop.
     clear_is_loop();
+    ClearIdentityPhis();
   }
 
   // Clears dead loop state, after all merges have already be done.
@@ -385,6 +386,7 @@ class MergePointInterpreterFrameState {
     predecessors_so_far_--;
     ReducePhiPredecessorCount(1);
     clear_is_loop();
+    ClearIdentityPhis();
   }
 
   void RemovePredecessorAt(int predecessor_id);
@@ -418,6 +420,12 @@ class MergePointInterpreterFrameState {
 
   bool has_phi() const { return !phis_.is_empty(); }
   Phi::List* phis() { return &phis_; }
+
+  // ClearIdentityPhis iterates {phis_} are removed the nodes that are Identity
+  // instead of Phi. This happens for instance when MergeLoopValue detects that
+  // the backedge of a Phi is the Phi itself, in which case the Phi is replaced
+  // by an identity.
+  void ClearIdentityPhis();
 
   uint32_t predecessor_count() const { return predecessor_count_; }
 
