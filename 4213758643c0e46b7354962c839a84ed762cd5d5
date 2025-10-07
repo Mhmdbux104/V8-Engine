@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "98fe1ffd_7cb61a87",
+        "filename": "src/builtins/builtins-definitions.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 772,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2025-10-07T14:05:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e549a39c_1f7e2f16",
+      "revId": "4213758643c0e46b7354962c839a84ed762cd5d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a5478c7f_41297289",
@@ -37,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5172a4d5_2b09a984",
+        "filename": "src/builtins/builtins-definitions.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 2311,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2025-10-07T14:05:35Z",
+      "side": 1,
+      "message": "Do you means we can generate the enum InlineCacheHint class with the same macro? I\u0027ve introduced `BUILTIN_LOAD_IC_BASELINE_LIST` and I think we can generate the hint with this macro just like the builtin id.",
+      "parentUuid": "a5478c7f_41297289",
+      "revId": "4213758643c0e46b7354962c839a84ed762cd5d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "99eb0242_77f6f7f8",
         "filename": "src/ic/accessor-assembler.cc",
         "patchSetId": 25
@@ -48,6 +84,24 @@
       "writtenOn": "2025-09-29T10:44:19Z",
       "side": 1,
       "message": "We normally use offset to indicate bytesize from start of object, so `+ field_index*kTaggedSize`",
+      "revId": "4213758643c0e46b7354962c839a84ed762cd5d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac54bfe5_349bbe6e",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 3401,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2025-10-07T14:05:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "99eb0242_77f6f7f8",
       "revId": "4213758643c0e46b7354962c839a84ed762cd5d5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
