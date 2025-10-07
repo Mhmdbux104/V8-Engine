@@ -140,6 +140,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "218d2214_0a5c72be",
+        "filename": "src/heap/heap-write-barrier-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-10-07T12:49:43Z",
+      "side": 1,
+      "message": "I have a CL [0] here which removes all the C++ uses of UNSAFE_SKIP_WRITE_BARRIER. So there shouldn\u0027t be anything left to do there.\n\n0: https://chromium-review.googlesource.com/c/v8/v8/+/7014096",
+      "parentUuid": "ff4a0145_36a723b3",
+      "revId": "87fbf2ed384dcc06acd48f576c457c23ea3264a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "10d65d6e_5f2bad29",
