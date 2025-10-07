@@ -1187,10 +1187,9 @@ MaybeHandle<Code> CompileTurbofan(Isolate* isolate, Handle<JSFunction> function,
   }
 
   // Prepare the job and launch concurrent compilation, or compile now.
-  if (IsConcurrent(mode)) {
+  if (IsConcurrent(mode) && OptimizingCompileDispatcher::Enabled()) {
     if (CompileTurbofan_Concurrent(isolate, std::move(job))) return {};
   } else {
-    DCHECK(IsSynchronous(mode));
     if (CompileTurbofan_NotConcurrent(isolate, job.get())) {
       return job->compilation_info()->code();
     }
