@@ -2437,6 +2437,8 @@ class NodeBase : public ZoneObject {
 
   std::optional<int32_t> TryGetInt32ConstantInput(int index);
 
+  void UnwrapIdentityInputs();
+
   // Input iterators, use like:
   //
   //  for (Input input : node->inputs()) { ... }
@@ -2551,13 +2553,13 @@ class NodeBase : public ZoneObject {
     return Cast<NodeT>();
   }
 
-  inline void OverwriteWith(
+  void OverwriteWith(
       Opcode new_opcode,
       std::optional<OpProperties> maybe_new_properties = std::nullopt);
 
   inline void UnwrapDeoptFrames();
-  inline void OverwriteWithIdentityTo(ValueNode* node);
-  inline void OverwriteWithReturnValue(ValueNode* node);
+  void OverwriteWithIdentityTo(ValueNode* node);
+  void OverwriteWithReturnValue(ValueNode* node);
 
   auto options() const { return std::tuple{}; }
 
@@ -2929,7 +2931,7 @@ class ValueNode : public Node {
         input.node()->SetTaggedResultNeedsDecompress();
       }
     } else if (Is<Identity>()) {
-      DCHECK_EQ(input_count(), 0);
+      DCHECK_EQ(input_count(), 1);
       input(0).node()->SetTaggedResultNeedsDecompress();
     }
   }
@@ -10544,6 +10546,7 @@ class Phi : public ValueNodeT<Phi> {
   }
 
   Input backedge_input() { return input(input_count() - 1); }
+  ConstInput backedge_input() const { return input(input_count() - 1); }
 
   interpreter::Register owner() const { return owner_; }
   const MergePointInterpreterFrameState* merge_state() const {
@@ -10587,6 +10590,11 @@ class Phi : public ValueNodeT<Phi> {
   UseRepresentationSet same_loop_use_repr_hints() {
     return same_loop_use_repr_hints_;
   }
+
+  // Returns true if all inputs are the same. If this is a loop phi, then
+  // returns true if all the forward-edge inputs are the same and the backedge
+  // is equal to the Phi itself.
+  bool IsIdentityPhi() const;
 
   void ClearUseHints() {
     use_repr_hints_ = {};

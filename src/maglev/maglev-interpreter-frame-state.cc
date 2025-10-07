@@ -414,6 +414,7 @@ void MergePointInterpreterFrameState::MergeLoop(
                        value, loop_end_state.get(reg));
         PrintAfterMerge(builder, value, known_node_aspects_);
       });
+  ClearIdentityPhis();
   predecessors_so_far_++;
   DCHECK_EQ(predecessors_so_far_, predecessor_count_);
 
@@ -502,6 +503,7 @@ bool MergePointInterpreterFrameState::TryMergeLoop(
                        value, loop_end_state.get(reg));
         PrintAfterMerge(builder, value, known_node_aspects_);
       });
+  ClearIdentityPhis();
   predecessors_so_far_++;
   DCHECK_EQ(predecessors_so_far_, predecessor_count_);
   ClearLoopInfo();
@@ -731,6 +733,7 @@ ValueNode* MergePointInterpreterFrameState::MergeValue(
     const KnownNodeAspects& unmerged_aspects, ValueNode* merged,
     ValueNode* unmerged, Alternatives::List* per_predecessor_alternatives,
     bool optimistic_loop_phis) {
+  unmerged = unmerged->UnwrapIdentities();
   // If the merged node is null, this is a pre-created loop header merge
   // frame will null values for anything that isn't a loop Phi.
   if (merged == nullptr) {
@@ -747,6 +750,7 @@ ValueNode* MergePointInterpreterFrameState::MergeValue(
     }
     return unmerged;
   }
+  merged = merged->UnwrapIdentities();
 
   auto UpdateLoopPhiType = [&](Phi* result, NodeType unmerged_type) {
     DCHECK(result->is_loop_phi());
@@ -1064,6 +1068,26 @@ bool MergePointInterpreterFrameState::IsUnreachableByForwardEdge() const {
       return is_loop();
     default:
       return false;
+  }
+}
+
+void MergePointInterpreterFrameState::ClearIdentityPhis() {
+  if (!has_phi()) return;
+
+  for (auto it = phis_.begin(); it != phis_.end();) {
+    // if (it->Is<Identity>()) {
+    //   phis_.RemoveAt(it);
+    //   continue;
+    // }
+
+    DCHECK(it->Is<Phi>());
+    if (it->IsIdentityPhi()) {
+      it->OverwriteWithIdentityTo(it->input_node(0)->UnwrapIdentities());
+      phis_.RemoveAt(it);
+      continue;
+    }
+
+    ++it;
   }
 }
 

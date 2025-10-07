@@ -52,7 +52,13 @@ MaglevGraphOptimizer::MaglevGraphOptimizer(
 
 BlockProcessResult MaglevGraphOptimizer::PreProcessBasicBlock(
     BasicBlock* block) {
+  // std::cout << "On block " << block->id() << "\n";
   reducer_.set_current_block(block);
+  if (block->has_state()) {
+    // std::cout << "ClearIdentityPhis\n";
+    // std::cout << "Pred count = " << block->predecessor_count() << "\n";
+    block->state()->ClearIdentityPhis();
+  }
   return BlockProcessResult::kContinue;
 }
 
@@ -107,14 +113,6 @@ ProcessResult MaglevGraphOptimizer::ReplaceWith(ValueNode* node) {
   current_value->OverwriteWithIdentityTo(reducer_.ConvertInputTo(
       node, current_value->properties().value_representation()));
   return ProcessResult::kRemove;
-}
-
-void MaglevGraphOptimizer::UnwrapInputs() {
-  for (int i = 0; i < current_node()->input_count(); i++) {
-    ValueNode* input = current_node()->input(i).node();
-    if (!input) continue;
-    current_node()->change_input(i, input->UnwrapIdentities());
-  }
 }
 
 ValueNode* MaglevGraphOptimizer::GetConstantWithRepresentation(
