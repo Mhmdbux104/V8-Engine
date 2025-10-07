@@ -39,8 +39,12 @@ class MaglevInliner {
 
   bool Run();
 
+  bool inlined_something() const { return inlined_something_; }
+  void RunOptimizer();
+
  private:
   Graph* graph_;
+  bool inlined_something_ = false;  // Set to true if a function gets inlined.
 
   int max_inlined_bytecode_size_cumulative() const;
   int max_inlined_bytecode_size_small_total() const;
@@ -56,7 +60,6 @@ class MaglevInliner {
   bool CanInlineCall();
   MaglevCallSiteInfo* ChooseNextCallSite();
   bool InlineCallSites();
-  void RunOptimizer();
 
   enum class InliningResult {
     kDone,

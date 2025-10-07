@@ -152,6 +152,7 @@ void Graph::RemoveUnreachableBlocks() {
     }
     for (int i = bb->predecessor_count() - 1; i >= 0; i--) {
       if (!reachable_blocks[bb->predecessor_at(i)->id()]) {
+        // std::cout << "Removing block " << bb->id() << "\n";
         bb->state()->RemovePredecessorAt(i);
       }
     }

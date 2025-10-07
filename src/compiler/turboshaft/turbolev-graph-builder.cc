@@ -6544,6 +6544,20 @@ bool RunMaglevOptimizations(PipelineData* data,
   if (v8_flags.turbolev_non_eager_inlining) {
     maglev::MaglevInliner inliner(maglev_graph);
     if (!inliner.Run()) return false;
+    if (!inliner.inlined_something()) {
+      // The inliner didn't inline anything, which means that the optimizer
+      // didn't run. We thus run it once here, since it will clear Identities,
+      // in particular in loop phis, which may open up optimization
+      // opportunities.
+      inliner.RunOptimizer();
+    }
+  } else {
+    // We need to clear identity Phis. Eventually, this will always be done
+    // above by the inliner, but for now we need this fallback.
+    maglev::GraphMultiProcessor<maglev::PhiIdentityCleanerProcessor,
+                                maglev::IdentityInputCleanerProcessor>
+        processor;
+    processor.ProcessGraph(maglev_graph);
   }
 
   // Truncation pass.
