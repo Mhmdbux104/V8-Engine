@@ -1023,6 +1023,22 @@ ValueNode* MaglevGraphBuilder::BuildInt32Min(ValueNode* a, ValueNode* b) {
       [&]() -> ValueNode* { return a; }, [&]() -> ValueNode* { return b; });
 }
 
+ValueNode* MaglevGraphBuilder::BuildFloat64Max(ValueNode* a, ValueNode* b) {
+  return Select(
+      [&](BranchBuilder& builder) {
+        return BuildBranchIfFloat64Compare(builder, Operation::kLessThan, a, b);
+      },
+      [&]() -> ValueNode* { return b; }, [&]() -> ValueNode* { return a; });
+}
+
+ValueNode* MaglevGraphBuilder::BuildFloat64Min(ValueNode* a, ValueNode* b) {
+  return Select(
+      [&](BranchBuilder& builder) {
+        return BuildBranchIfFloat64Compare(builder, Operation::kLessThan, a, b);
+      },
+      [&]() -> ValueNode* { return a; }, [&]() -> ValueNode* { return b; });
+}
+
 ReduceResult MaglevGraphBuilder::SelectReduction(
     base::FunctionRef<BranchResult(BranchBuilder&)> cond,
     base::FunctionRef<ReduceResult()> if_true,
@@ -5833,6 +5849,24 @@ bool CompareInt32(int32_t lhs, int32_t rhs, Operation operation) {
 }
 
 bool CompareUint32(uint32_t lhs, uint32_t rhs, Operation operation) {
+  switch (operation) {
+    case Operation::kEqual:
+    case Operation::kStrictEqual:
+      return lhs == rhs;
+    case Operation::kLessThan:
+      return lhs < rhs;
+    case Operation::kLessThanOrEqual:
+      return lhs <= rhs;
+    case Operation::kGreaterThan:
+      return lhs > rhs;
+    case Operation::kGreaterThanOrEqual:
+      return lhs >= rhs;
+    default:
+      UNREACHABLE();
+  }
+}
+
+bool CompareFloat64(double lhs, double rhs, Operation operation) {
   switch (operation) {
     case Operation::kEqual:
     case Operation::kStrictEqual:
@@ -10700,6 +10734,89 @@ MaybeReduceResult MaglevGraphBuilder::DoTryReduceMathRound(
   return AddNewNode<Float64Round>({float64_value}, kind);
 }
 
+MaybeReduceResult MaglevGraphBuilder::TryReduceMathMin(
+    compiler::JSFunctionRef target, CallArguments& args) {
+  return TryReduceMathMinMax(
+      args, [&]() { return GetConstant(broker()->infinity_value()); },
+      [&](ValueNode* v1, ValueNode* v2) -> ValueNode* {
+        return BuildInt32Min(v1, v2);
+      },
+      [&](ValueNode* v1, ValueNode* v2) -> ValueNode* {
+        return BuildFloat64Min(v1, v2);
+      });
+}
+
+MaybeReduceResult MaglevGraphBuilder::TryReduceMathMax(
+    compiler::JSFunctionRef target, CallArguments& args) {
+  return TryReduceMathMinMax(
+      args, [&]() { return GetConstant(broker()->minus_infinity_value()); },
+      [&](ValueNode* v1, ValueNode* v2) -> ValueNode* {
+        return BuildInt32Max(v1, v2);
+      },
+      [&](ValueNode* v1, ValueNode* v2) -> ValueNode* {
+        return BuildFloat64Max(v1, v2);
+      });
+}
+
+template <typename EmptyGetter, typename Int32Binop, typename Float64Binop>
+MaybeReduceResult MaglevGraphBuilder::TryReduceMathMinMax(
+    CallArguments& args, EmptyGetter get_empty_value, Int32Binop int32_case,
+    Float64Binop float64_case) {
+  if (args.count() == 0) {
+    return get_empty_value();
+  }
+
+  bool all_args_are_float64 = true;
+  bool all_args_are_int32_or_smi = true;
+  for (size_t i = 0; i < args.count(); ++i) {
+    ValueNode* arg = args[i];
+    if (arg->properties().value_representation() !=
+        ValueRepresentation::kFloat64) {
+      all_args_are_float64 = false;
+    }
+    if (GetType(arg) != NodeType::kSmi &&
+        arg->properties().value_representation() !=
+            ValueRepresentation::kInt32) {
+      all_args_are_int32_or_smi = false;
+    }
+  }
+
+  if (all_args_are_float64) {
+    ValueNode* result = args[0];
+    for (size_t i = 1; i < args.count(); ++i) {
+      result = float64_case(result, args[i]);
+    }
+    return result;
+  }
+
+  if (all_args_are_int32_or_smi) {
+    ValueNode* result = args[0];
+    if (GetType(result) == NodeType::kSmi) {
+      result = AddNewNodeNoInputConversion<UnsafeSmiUntag>({result});
+    }
+    for (size_t i = 1; i < args.count(); ++i) {
+      ValueNode* arg = args[i];
+      if (GetType(arg) == NodeType::kSmi) {
+        arg = AddNewNodeNoInputConversion<UnsafeSmiUntag>({arg});
+      }
+      result = int32_case(result, arg);
+    }
+    return result;
+  }
+
+  if (!CanSpeculateCall()) return {};
+
+  // Speculate that all parameters will be convertible to Float64.
+  ValueNode* result;
+  GET_VALUE_OR_ABORT(result, GetFloat64(args[0]));
+  for (size_t i = 1; i < args.count(); ++i) {
+    ValueNode* arg;
+    GET_VALUE_OR_ABORT(arg, GetFloat64(args[i]));
+    result = float64_case(result, arg);
+  }
+  return result;
+}
+
 MaybeReduceResult MaglevGraphBuilder::TryReduceArrayConstructor(
     compiler::JSFunctionRef target, CallArguments& args) {
   return TryReduceConstructArrayConstructor(target, args);
@@ -15146,6 +15263,25 @@ MaglevGraphBuilder::BranchResult MaglevGraphBuilder::BuildBranchIfInt32Compare(
     }
   }
   return builder.Build<BranchIfInt32Compare>({lhs, rhs}, op);
+}
+
+MaglevGraphBuilder::BranchResult
+MaglevGraphBuilder::BuildBranchIfFloat64Compare(BranchBuilder& builder,
+                                                Operation op, ValueNode* lhs,
+                                                ValueNode* rhs) {
+  auto lhs_const =
+      TryGetFloat64Constant(UseRepresentation::kFloat64, lhs,
+                            TaggedToFloat64ConversionType::kOnlyNumber);
+  if (lhs_const) {
+    auto rhs_const =
+        TryGetFloat64Constant(UseRepresentation::kFloat64, rhs,
+                              TaggedToFloat64ConversionType::kOnlyNumber);
+    if (rhs_const) {
+      return builder.FromBool(
+          CompareFloat64(lhs_const.value(), rhs_const.value(), op));
+    }
+  }
+  return builder.Build<BranchIfFloat64Compare>({lhs, rhs}, op);
 }
 
 MaglevGraphBuilder::BranchResult MaglevGraphBuilder::BuildBranchIfUint32Compare(
