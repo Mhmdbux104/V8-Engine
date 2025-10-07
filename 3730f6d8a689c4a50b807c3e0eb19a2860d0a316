@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bdacb6e7_876e8a8b",
+        "filename": "src/heap/collection-barrier.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-10-07T17:17:23Z",
+      "side": 1,
+      "message": "What if we add kNone here as well. I guess then we could just use the enum directly in collection_request_ as std::atomic\u003cRequestedGCKind\u003e.",
+      "revId": "3730f6d8a689c4a50b807c3e0eb19a2860d0a316",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
