@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a1b1558_0bebed0e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-10-07T11:52:08Z",
+      "side": 1,
+      "message": "lgtm with comments",
+      "revId": "7034d286089a38ac303e3a5928417a057f44b1f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e190c7aa_42ebb4be",
@@ -14,6 +31,24 @@
       "writtenOn": "2025-10-07T11:23:32Z",
       "side": 1,
       "message": "This semantics negation is a bit strange, wdyt.. Shall we flip this to `IsSpeculationDisabled`? And finally, should we clarify in the name that this is only relevant wrt Array?",
+      "revId": "7034d286089a38ac303e3a5928417a057f44b1f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9425d39e_614ed685",
+        "filename": "src/objects/allocation-site.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-10-07T11:52:08Z",
+      "side": 1,
+      "message": "I\u0027d prefer the `IsSpeculationDisabled()`. I think it\u0027s worth mentioning here in the comment that it\u0027s used for inlining Array constructors and applying other speculative optimizations to Array creation.",
+      "parentUuid": "e190c7aa_42ebb4be",
       "revId": "7034d286089a38ac303e3a5928417a057f44b1f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
