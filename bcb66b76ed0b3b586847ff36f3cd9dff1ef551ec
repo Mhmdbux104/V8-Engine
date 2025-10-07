@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04df8ce9_7362ca42",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-10-07T12:26:36Z",
+      "side": 1,
+      "message": "PTAL again, I\u0027ve had to refine that IsOffsetAMergePoint check to handle loop peeling (which is what the original IsOffsetAMergePointOrLoopHeader was implicitly doing iiuc)",
+      "revId": "bcb66b76ed0b3b586847ff36f3cd9dff1ef551ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
