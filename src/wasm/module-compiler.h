@@ -119,7 +119,7 @@ class AsyncCompileJob {
                   int compilation_id);
   ~AsyncCompileJob();
 
-  void Start();
+  void StartAsyncDecoding();
 
   std::shared_ptr<StreamingDecoder> CreateStreamingDecoder();
 
@@ -137,7 +137,8 @@ class AsyncCompileJob {
   class CompilationStateCallback;
 
   // States of the AsyncCompileJob.
-  // Step 1 (async). Decodes the wasm module.
+  // Step 1 (async). Decodes the wasm module (only called for non-streaming
+  //                 compilation; streaming uses the StreamingDecoder instead).
   // --> Fail on decoding failure,
   // --> PrepareAndStartCompile on success.
   class DecodeModule;
@@ -221,6 +222,7 @@ class AsyncCompileJob {
   WasmDetectedFeatures detected_features_;
   CompileTimeImports compile_imports_;
   base::TimeTicks start_time_;
+
   // Copy of the module wire bytes, moved into the {native_module_} on its
   // creation.
   base::OwnedVector<const uint8_t> bytes_copy_;
