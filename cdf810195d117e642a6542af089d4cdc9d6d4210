@@ -16,6 +16,57 @@
       "message": "PTAL",
       "revId": "cdf810195d117e642a6542af089d4cdc9d6d4210",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68bdab3e_895866ed",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-10-07T08:05:14Z",
+      "side": 1,
+      "message": "lgtm with comments",
+      "revId": "cdf810195d117e642a6542af089d4cdc9d6d4210",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52ce5fa1_9a866161",
+        "filename": "src/objects/js-objects-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-10-07T08:05:14Z",
+      "side": 1,
+      "message": "Another option:\n```\n  TSlot end \u003d elements + count;\n  for (; elements \u003c end; ++elements) {\n    ...\n```",
+      "revId": "cdf810195d117e642a6542af089d4cdc9d6d4210",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7fb182e_706a242e",
+        "filename": "src/objects/js-objects-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-10-07T08:05:14Z",
+      "side": 1,
+      "message": "Suggestion (here and above): once we reached the most generic kind we can stop iterating.",
+      "revId": "cdf810195d117e642a6542af089d4cdc9d6d4210",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
