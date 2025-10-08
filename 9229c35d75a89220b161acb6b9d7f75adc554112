@@ -16,6 +16,115 @@
       "message": "this simple CL seems to already help jetstream2 a bit, ptal. follow-ups incoming...",
       "revId": "9229c35d75a89220b161acb6b9d7f75adc554112",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ad95318_2a53be53",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-10-08T08:57:54Z",
+      "side": 1,
+      "message": "Nice! LGTM!",
+      "revId": "9229c35d75a89220b161acb6b9d7f75adc554112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59805b6c_a4bfe242",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 10770,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-10-08T08:57:54Z",
+      "side": 1,
+      "message": "Nit: You could duplicate \n```\n  if (args.count() \u003d\u003d 0) {\n    return GetConstant(...);\n  }\n```\nAnd avoid the empty argument. We would assume at least 1 argument in  TryReduceMathMinMax.",
+      "range": {
+        "startLine": 10770,
+        "startChar": 0,
+        "endLine": 10770,
+        "endChar": 29
+      },
+      "revId": "9229c35d75a89220b161acb6b9d7f75adc554112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4c127a8_2f41fbbe",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 10779,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-10-08T08:57:54Z",
+      "side": 1,
+      "message": "Nit: if you prefer to pass the empty value, this does not need to be a lambda. Why not pass the ObjectRef value instead?",
+      "range": {
+        "startLine": 10779,
+        "startChar": 37,
+        "endLine": 10779,
+        "endChar": 52
+      },
+      "revId": "9229c35d75a89220b161acb6b9d7f75adc554112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28e0bd01_0ed2686b",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 10792,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-10-08T08:57:54Z",
+      "side": 1,
+      "message": "Nit: Maybe we should have is_all predicate in CallArguments so we could write:\n```\nbool all_args_are_int32_or_smi \u003d args.is_all([](ValueNode* arg) {\n  return GetType(arg) \u003d\u003d NodeType::kSmi ||\n         arg-\u003eproperties().value_representation() \u003d\u003d ValueRepresentation::kInt32);\n});\n```\nWdyt?",
+      "range": {
+        "startLine": 10783,
+        "startChar": 0,
+        "endLine": 10792,
+        "endChar": 3
+      },
+      "revId": "9229c35d75a89220b161acb6b9d7f75adc554112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "477cc71f_c9a78af8",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 10800,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-10-08T08:57:54Z",
+      "side": 1,
+      "message": "Nit: analogous we could have a reduce here.\n```\nreturn args.reduce(int32_case, empty_value);\n```",
+      "range": {
+        "startLine": 10795,
+        "startChar": 0,
+        "endLine": 10800,
+        "endChar": 18
+      },
+      "revId": "9229c35d75a89220b161acb6b9d7f75adc554112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
