@@ -10756,6 +10756,52 @@ MaybeReduceResult MaglevGraphBuilder::DoTryReduceMathRound(
   return AddNewNode<Float64Round>({float64_value}, kind);
 }
 
+MaybeReduceResult MaglevGraphBuilder::TryReduceMathMin(
+    compiler::JSFunctionRef target, CallArguments& args) {
+  return TryReduceMathMinMax(
+      args, [&]() { return GetConstant(broker()->infinity_value()); },
+      [&](ValueNode* v1, ValueNode* v2) -> ValueNode* {
+        return BuildInt32Min(v1, v2);
+      });
+}
+
+MaybeReduceResult MaglevGraphBuilder::TryReduceMathMax(
+    compiler::JSFunctionRef target, CallArguments& args) {
+  return TryReduceMathMinMax(
+      args, [&]() { return GetConstant(broker()->minus_infinity_value()); },
+      [&](ValueNode* v1, ValueNode* v2) -> ValueNode* {
+        return BuildInt32Max(v1, v2);
+      });
+}
+
+template <typename EmptyGetter, typename Int32Binop>
+MaybeReduceResult MaglevGraphBuilder::TryReduceMathMinMax(
+    CallArguments& args, EmptyGetter get_empty_value, Int32Binop int32_case) {
+  if (args.count() == 0) {
+    return get_empty_value();
+  }
+
+  bool all_args_are_int32_or_smi = true;
+  for (size_t i = 0; i < args.count(); ++i) {
+    ValueNode* arg = args[i];
+    if (GetType(arg) != NodeType::kSmi &&
+        arg->properties().value_representation() !=
+            ValueRepresentation::kInt32) {
+      all_args_are_int32_or_smi = false;
+    }
+  }
+
+  if (all_args_are_int32_or_smi) {
+    ValueNode* result = args[0];
+    for (size_t i = 1; i < args.count(); ++i) {
+      result = int32_case(result, args[i]);
+    }
+    return result;
+  }
+
+  return {};
+}
+
 MaybeReduceResult MaglevGraphBuilder::TryReduceArrayConstructor(
     compiler::JSFunctionRef target, CallArguments& args) {
   return TryReduceConstructArrayConstructor(target, args);
