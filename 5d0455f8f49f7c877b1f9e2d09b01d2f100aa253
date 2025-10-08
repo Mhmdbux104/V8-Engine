@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb6b67f8_34f14bf2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-10-08T07:28:31Z",
+      "side": 1,
+      "message": "Could you elaborate your CL here a bit more?",
+      "revId": "5d0455f8f49f7c877b1f9e2d09b01d2f100aa253",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "b4da8888_10b5cf0b",
@@ -14,6 +31,57 @@
       "writtenOn": "2025-10-08T07:13:01Z",
       "side": 1,
       "message": "ptal",
+      "revId": "5d0455f8f49f7c877b1f9e2d09b01d2f100aa253",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55ae32e7_a962b0af",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-10-08T07:28:31Z",
+      "side": 1,
+      "message": "Cool, thanks a lot! LGTM",
+      "revId": "5d0455f8f49f7c877b1f9e2d09b01d2f100aa253",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9726b1f6_3c4e3eee",
+        "filename": "src/heap/heap-write-barrier-inl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-10-08T07:28:31Z",
+      "side": 1,
+      "message": "Nit: Should we use `heap-\u003eIsInGC()` here instead? That way we would check the HeapState itself.",
+      "revId": "5d0455f8f49f7c877b1f9e2d09b01d2f100aa253",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a7c00cc_12212e9f",
+        "filename": "src/objects/js-weak-refs-inl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-10-08T07:28:31Z",
+      "side": 1,
+      "message": "I understand that the SKIP_WRITE_BARRIER_FOR_GC checks this as well. But I think it would be a nice \"prove\" for your comment here, if we would explicitly ensure `DCHECK(isolate-\u003eheap()-\u003eIsInGC())` holds here as well.",
       "revId": "5d0455f8f49f7c877b1f9e2d09b01d2f100aa253",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
