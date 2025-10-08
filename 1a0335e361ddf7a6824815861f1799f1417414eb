@@ -22,6 +22,30 @@
       },
       "revId": "1a0335e361ddf7a6824815861f1799f1417414eb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f80f71f_c0e53d05",
+        "filename": "src/heap/heap-allocator-inl.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-10-08T06:26:38Z",
+      "side": 0,
+      "message": "Good catch! I missed that we have the fast path only for Young and Old. I think I agree with you but IIRC that code path was added for performance reasons. Not really sure what benchmark that was. I think it would be less controversial if we would keep it as is but add the AllocateRaw in an else-branch after handling Young/Old.",
+      "parentUuid": "ef14cdcc_401decc6",
+      "range": {
+        "startLine": 231,
+        "startChar": 0,
+        "endLine": 241,
+        "endChar": 3
+      },
+      "revId": "1a0335e361ddf7a6824815861f1799f1417414eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
