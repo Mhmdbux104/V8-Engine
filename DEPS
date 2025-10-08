@@ -75,7 +75,7 @@ vars = {
   'build_with_chromium': False,
 
   # GN CIPD package version.
-  'gn_version': 'git_revision:81b24e01531ecf0eff12ec9359a555ec3944ec4e',
+  'gn_version': 'git_revision:5ddf42d01f30d9db392aedf2cf7e0f36980c882d',
 
   # ninja CIPD package version
   # https://chrome-infra-packages.appspot.com/p/infra/3pp/tools/ninja
@@ -130,7 +130,7 @@ vars = {
 
 deps = {
   'build':
-    Var('chromium_url') + '/chromium/src/build.git' + '@' + '64edd462a5d96d1109b6ff2569544f9f94937075',
+    Var('chromium_url') + '/chromium/src/build.git' + '@' + 'c23641c5942f8cf829d20b36e0d66b6913bf62ba',
   'buildtools':
     Var('chromium_url') + '/chromium/src/buildtools.git' + '@' + '00586fa43b1dedbd119cfd5c71cb9396d09d53e0',
   'buildtools/linux64': {
@@ -232,7 +232,7 @@ deps = {
     'dep_type': 'cipd',
   },
   'third_party/catapult': {
-    'url': Var('chromium_url') + '/catapult.git' + '@' + 'f724a59d02db629831e1b4b3eff407cec902f49b',
+    'url': Var('chromium_url') + '/catapult.git' + '@' + '179e38564ddc7cdf0b58d5c923f2c5c3b132899a',
     'condition': 'checkout_android',
   },
   'third_party/clang-format/script':
@@ -246,7 +246,7 @@ deps = {
     'condition': 'checkout_android',
   },
   'third_party/depot_tools':
-    Var('chromium_url') + '/chromium/tools/depot_tools.git' + '@' + '88b3c4e0b1f356fce125752dbac35f9745767e0d',
+    Var('chromium_url') + '/chromium/tools/depot_tools.git' + '@' + '88feefca644bde76ceaac55068764b5cb72dc845',
   'third_party/dragonbox/src':
     Var('chromium_url') + '/external/github.com/jk-jeon/dragonbox.git' + '@' + '6c7c925b571d54486b9ffae8d9d18a822801cbda',
   'third_party/fp16/src':
@@ -506,7 +506,7 @@ deps = {
   'tools/win':
     Var('chromium_url') + '/chromium/src/tools/win' + '@' + '24494b071e019a2baea4355d9870ffc5fc0bbafe',
   'third_party/rust':
-    Var('chromium_url') + '/chromium/src/third_party/rust' + '@' + 'bc122a79f1ffa485a5798403f71853bc6e4d2092',
+    Var('chromium_url') + '/chromium/src/third_party/rust' + '@' + '3c44a1ee1c8ad137a48b8363a66d2b0644b9cf6a',
   'third_party/rust-toolchain': {
     'dep_type': 'gcs',
     'bucket': 'chromium-browser-clang',
