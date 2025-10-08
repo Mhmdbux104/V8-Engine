@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "eb1b72f3_41f73130",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-10-08T07:47:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb6b67f8_34f14bf2",
+      "revId": "5d0455f8f49f7c877b1f9e2d09b01d2f100aa253",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "b4da8888_10b5cf0b",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 6
@@ -71,6 +89,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f8e5ca80_d326067e",
+        "filename": "src/heap/heap-write-barrier-inl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-10-08T07:47:42Z",
+      "side": 1,
+      "message": "I think we need to use both. IsInGC would also return true during incremental marking iirc, and at that time we don\u0027t want to skip barriers. We need to know that we\u0027re in a GC and in the atomic pause imo.",
+      "parentUuid": "9726b1f6_3c4e3eee",
+      "revId": "5d0455f8f49f7c877b1f9e2d09b01d2f100aa253",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9a7c00cc_12212e9f",
         "filename": "src/objects/js-weak-refs-inl.h",
         "patchSetId": 6
@@ -82,6 +118,24 @@
       "writtenOn": "2025-10-08T07:28:31Z",
       "side": 1,
       "message": "I understand that the SKIP_WRITE_BARRIER_FOR_GC checks this as well. But I think it would be a nice \"prove\" for your comment here, if we would explicitly ensure `DCHECK(isolate-\u003eheap()-\u003eIsInGC())` holds here as well.",
+      "revId": "5d0455f8f49f7c877b1f9e2d09b01d2f100aa253",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9ac2dcd_0f26385f",
+        "filename": "src/objects/js-weak-refs-inl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-10-08T07:47:42Z",
+      "side": 1,
+      "message": "Same as in `heap-write-barrier-inl.h`",
+      "parentUuid": "9a7c00cc_12212e9f",
       "revId": "5d0455f8f49f7c877b1f9e2d09b01d2f100aa253",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
