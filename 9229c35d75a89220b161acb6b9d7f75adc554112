@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c5c46be_62b98eb5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-10-08T08:36:47Z",
+      "side": 1,
+      "message": "this simple CL seems to already help jetstream2 a bit, ptal. follow-ups incoming...",
+      "revId": "9229c35d75a89220b161acb6b9d7f75adc554112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
